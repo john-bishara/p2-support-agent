@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-019",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nthe Forest Fleece Jacket (BO-JACK-007) costs €80.00 and is currently in stock. I can't change prices or create codes; the price shown in the shop applies.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-002",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nthank you for your message. Your order #1044 was shipped on 28 November 2026 with Beispiel Logistik (tracking number BL4410443572). The estimated delivery date is 2 December 2026.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

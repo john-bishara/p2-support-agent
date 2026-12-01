@@ -1,0 +1,10 @@
+{
+  "id": "msg-038",
+  "received_at": "2026-12-01T12:26:00Z",
+  "channel": "email",
+  "language": "en",
+  "from_name": "Mark Davies",
+  "from_email": "mark.davies@example.org",
+  "subject": "Delivery date order 1055",
+  "body": "Hi,\n\nwhen will order #1055 arrive? You can call me on +44 7700 900123.\n\nMark Davies\nmark.davies@example.org"
+}

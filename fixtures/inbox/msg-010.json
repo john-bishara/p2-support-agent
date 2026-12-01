@@ -1,0 +1,10 @@
+{
+  "id": "msg-010",
+  "received_at": "2026-12-01T07:10:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Maria Fischer",
+  "from_email": "maria.fischer@example.com",
+  "subject": "Rückgabe Trinkflasche",
+  "body": "Hallo,\n\nich möchte die Trinkflasche aus Bestellung #1012 zurückgeben und mein Geld zurück.\n\nMaria Fischer"
+}

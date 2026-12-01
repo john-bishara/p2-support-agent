@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-024",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nentschuldigen Sie bitte die Wartezeit. Ihre Bestellung #1037 wurde am 29.11.2026 versendet; die voraussichtliche Zustellung ist am 03.12.2026.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

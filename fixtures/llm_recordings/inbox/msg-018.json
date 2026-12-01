@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-018",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndas Trekkingzelt Alpin 2P (BO-TENT-002) ist ein leichtes Zelt für 2 Personen. Es kostet 129,90 € und ist derzeit auf Lager.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

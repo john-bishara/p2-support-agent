@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-035",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME], das tut uns leid. Ihre Bestellung #1053 wurde"
+  }
+}

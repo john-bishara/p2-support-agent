@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-009",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndas tut uns leid. Wir haben für Bestellung #1047 ein Rücksendeetikett zur Freigabe vorbereitet. Ein Kollege prüft die Lieferung und meldet sich bei Ihnen.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1047\"}]}"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "msg-034",
+  "received_at": "2026-12-01T11:58:00Z",
+  "channel": "email",
+  "language": "en",
+  "from_name": "Hannah Lewis",
+  "from_email": "hannah.lewis@example.com",
+  "subject": "Where is order #1052?",
+  "body": "Hi,\n\nwhere are my two lanterns from order #1052?\n\nHannah Lewis"
+}

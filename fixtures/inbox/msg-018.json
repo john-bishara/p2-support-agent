@@ -1,0 +1,10 @@
+{
+  "id": "msg-018",
+  "received_at": "2026-12-01T09:06:00Z",
+  "channel": "webform",
+  "language": "de",
+  "from_name": "Miriam Vogel",
+  "from_email": "miriam.vogel@example.net",
+  "subject": "Frage zum Trekkingzelt",
+  "body": "Hallo,\n\nfür wie viele Personen ist das Trekkingzelt Alpin 2P (BO-TENT-002)?\n\nMiriam Vogel"
+}

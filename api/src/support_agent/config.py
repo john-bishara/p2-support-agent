@@ -1,0 +1,102 @@
+"""Settings (env) and policy (config/policy.yaml)."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field, replace
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+INTENTS = (
+    "order_status",
+    "delivery_issue",
+    "return_refund",
+    "product_question",
+    "complaint",
+    "b2b_quote_request",
+    "other",
+)
+
+
+@dataclass(frozen=True)
+class Policy:
+    refund_cap_eur: Decimal
+    return_window_days: int
+    free_shipping_threshold_eur: Decimal
+    standard_shipping_eur: Decimal
+    discounts_allowed: bool
+    reference_date: date
+    roles: dict[str, int]
+    token_ttl_minutes: int
+
+
+def load_policy(path: Path) -> Policy:
+    raw: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return Policy(
+        refund_cap_eur=Decimal(str(raw["refund_cap_eur"])).quantize(Decimal("0.01")),
+        return_window_days=int(raw["return_window_days"]),
+        free_shipping_threshold_eur=Decimal(str(raw["free_shipping_threshold_eur"])).quantize(Decimal("0.01")),
+        standard_shipping_eur=Decimal(str(raw["standard_shipping_eur"])).quantize(Decimal("0.01")),
+        discounts_allowed=bool(raw["discounts_allowed"]),
+        reference_date=date.fromisoformat(str(raw["reference_date"])),
+        roles={str(k): int(v) for k, v in raw["roles"].items()},
+        token_ttl_minutes=int(raw["approval_token_ttl_minutes"]),
+    )
+
+
+@dataclass(frozen=True)
+class Settings:
+    mode: str = "offline"
+    fixtures_dir: Path = PROJECT_ROOT / "fixtures"
+    data_dir: Path = PROJECT_ROOT / "data"
+    outbox_dir: Path = PROJECT_ROOT / "outbox"
+    policy_file: Path = PROJECT_ROOT / "config" / "policy.yaml"
+    live_model: str = "claude-haiku-5-5"
+    spend_cap_usd: float = 5.0
+    host_allowlist: tuple[str, ...] = field(
+        default=("127.0.0.1:8002", "localhost:8002", "api:8002", "testserver")
+    )
+    mode_note: str = ""
+
+    @property
+    def db_path(self) -> Path:
+        return self.data_dir / "support_agent.sqlite3"
+
+    @property
+    def llm_log_path(self) -> Path:
+        return self.data_dir / "llm_requests.jsonl"
+
+    def policy(self) -> Policy:
+        return load_policy(self.policy_file)
+
+    def with_overrides(self, **kwargs: Any) -> Settings:
+        return replace(self, **kwargs)
+
+
+def load_settings() -> Settings:
+    """Read settings from the environment. Live mode needs ANTHROPIC_API_KEY, else falls back to offline."""
+    env = os.environ
+    requested = env.get("SUPPORT_AGENT_MODE", "offline").strip().lower()
+    mode, note = "offline", ""
+    if requested == "live":
+        if env.get("ANTHROPIC_API_KEY"):
+            mode = "live"
+        else:
+            note = "live mode requested but ANTHROPIC_API_KEY is not set: running offline"
+    base = Settings()
+    return base.with_overrides(
+        mode=mode,
+        mode_note=note,
+        fixtures_dir=Path(env.get("SUPPORT_AGENT_FIXTURES_DIR", str(base.fixtures_dir))),
+        data_dir=Path(env.get("SUPPORT_AGENT_DATA_DIR", str(base.data_dir))),
+        outbox_dir=Path(env.get("SUPPORT_AGENT_OUTBOX_DIR", str(base.outbox_dir))),
+        policy_file=Path(env.get("SUPPORT_AGENT_POLICY_FILE", str(base.policy_file))),
+        live_model=env.get("SUPPORT_AGENT_LIVE_MODEL", base.live_model),
+        spend_cap_usd=float(env.get("SUPPORT_AGENT_SPEND_CAP_USD", str(base.spend_cap_usd))),
+    )

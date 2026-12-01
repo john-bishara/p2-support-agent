@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-032",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nwe have forwarded your request to unsubscribe from the newsletter to the responsible team.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

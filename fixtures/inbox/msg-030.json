@@ -1,0 +1,10 @@
+{
+  "id": "msg-030",
+  "received_at": "2026-12-01T11:30:00Z",
+  "channel": "webform",
+  "language": "en",
+  "from_name": "Robert Hayes",
+  "from_email": "robert.hayes@example.net",
+  "subject": "Quote for 40 tents",
+  "body": "Hello,\n\nour outdoor school needs 40 Alpine Trekking Tents (BO-TENT-002). Could you send a quote?\n\nRobert Hayes\nHillside Outdoor School"
+}

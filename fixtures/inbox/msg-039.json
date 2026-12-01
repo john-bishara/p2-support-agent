@@ -1,0 +1,10 @@
+{
+  "id": "msg-039",
+  "received_at": "2026-12-01T12:33:00Z",
+  "channel": "webform",
+  "language": "en",
+  "from_name": "Lucy Walker",
+  "from_email": "lucy.walker@example.com",
+  "subject": "Change delivery address",
+  "body": "Hello,\n\nI moved. Can you change the delivery address for order #1056?\n\nLucy Walker"
+}

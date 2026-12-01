@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-036",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nIhre Bestellung #1054 wurde am 29.11.2026 versendet (Sendungsnummer BL4410543702). Die voraussichtliche Zustellung ist am 04.12.2026.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

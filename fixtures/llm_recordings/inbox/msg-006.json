@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-006",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\naccording to the carrier data, order #1038 was delivered on 28 November 2026 (tracking number BL4410383494). Could you please check with your neighbours or your parcel box? If you cannot find it, a colleague will open an investigation with Beispiel Logistik.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

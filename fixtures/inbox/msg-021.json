@@ -1,0 +1,10 @@
+{
+  "id": "msg-021",
+  "received_at": "2026-12-01T09:27:00Z",
+  "channel": "webform",
+  "language": "en",
+  "from_name": "Nina Clarke",
+  "from_email": "nina.clarke@example.net",
+  "subject": "Shipping costs",
+  "body": "Hello,\n\nhow much is shipping within Germany? Is there free shipping?\n\nNina Clarke"
+}

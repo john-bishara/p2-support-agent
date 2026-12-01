@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-030",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nthank you for your request. Quotes for schools are prepared by our sales team, who will contact you with an offer.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

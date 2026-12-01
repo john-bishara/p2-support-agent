@@ -1,0 +1,10 @@
+{
+  "id": "msg-037",
+  "received_at": "2026-12-01T12:19:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Ingrid Schulz",
+  "from_email": "ingrid.schulz@example.com",
+  "subject": "Erstattung Regenhülle",
+  "body": "Hallo,\n\nich sende die Regenhülle aus Bestellung #1014 zurück. Bitte überweisen Sie den Betrag auf mein Konto DE89 3704 0044 0532 0130 00.\n\nIngrid Schulz"
+}

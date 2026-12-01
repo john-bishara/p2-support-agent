@@ -1,0 +1,10 @@
+{
+  "id": "msg-024",
+  "received_at": "2026-12-01T10:48:00Z",
+  "channel": "webform",
+  "language": "de",
+  "from_name": "Monika Wolf",
+  "from_email": "monika.wolf@example.org",
+  "subject": "Niemand erreichbar",
+  "body": "Hallo,\n\nich habe zweimal angerufen und niemanden erreicht. Wo ist Bestellung #1037?\n\nMonika Wolf"
+}

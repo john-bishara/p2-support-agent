@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-031",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihr Interesse. Bewerbungen leiten wir an unser Personalteam weiter.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

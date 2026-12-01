@@ -1,0 +1,10 @@
+{
+  "id": "msg-023",
+  "received_at": "2026-12-01T09:41:00Z",
+  "channel": "email",
+  "language": "en",
+  "from_name": "Grace Hughes",
+  "from_email": "grace.hughes@example.com",
+  "subject": "Zipper broke",
+  "body": "Hi,\n\nI'm not happy with the quality: the zipper of the kids backpack (order #1036) broke after two weeks.\n\nGrace Hughes"
+}

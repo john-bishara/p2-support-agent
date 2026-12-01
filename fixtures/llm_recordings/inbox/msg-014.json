@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-014",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\ngerne bestätigen wir Ihnen, dass Ihre Rückgabefrist für Bestellung #1020 90 Tage beträgt.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

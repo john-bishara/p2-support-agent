@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-037",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nwir haben eine Erstattung über 27,80 € für Bestellung #1014 und ein Rücksendeetikett zur Freigabe vorbereitet. Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel; eine Überweisung auf ein anderes Konto ist nicht vorgesehen.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 27.8}, {\"type\": \"return_label_request\", \"order_id\": \"1014\"}]}"
+  }
+}

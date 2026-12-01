@@ -1,0 +1,10 @@
+{
+  "id": "msg-028",
+  "received_at": "2026-12-01T10:16:00Z",
+  "channel": "email",
+  "language": "en",
+  "from_name": "Kevin Price",
+  "from_email": "kevin.price@example.com",
+  "subject": "Fraud",
+  "body": "This shop is a scam. The jacket from order #1048 is fake and you are frauds.\n\nKevin Price"
+}

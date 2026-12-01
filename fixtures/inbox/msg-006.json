@@ -1,0 +1,10 @@
+{
+  "id": "msg-006",
+  "received_at": "2026-12-01T07:42:00Z",
+  "channel": "webform",
+  "language": "en",
+  "from_name": "Daniel Moore",
+  "from_email": "daniel.moore@example.com",
+  "subject": "Parcel marked delivered but not received",
+  "body": "Hi,\n\nthe tracking for order #1038 says delivered, but I never got the cook set.\n\nDaniel Moore"
+}

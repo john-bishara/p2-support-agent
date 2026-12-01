@@ -1,0 +1,10 @@
+{
+  "id": "msg-016",
+  "received_at": "2026-12-01T08:52:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Julia Schneider",
+  "from_email": "julia.schneider@example.com",
+  "subject": "Umtausch Jacke",
+  "body": "Hallo,\n\nkann ich die Hardshelljacke (Bestellung #1032) gegen Größe L umtauschen?\n\nJulia Schneider"
+}

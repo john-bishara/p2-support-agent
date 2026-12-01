@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-005",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nlaut unseren Daten wurde Ihre Bestellung #1045 am 23.11.2026 zugestellt (Sendungsnummer BL4410453585). Bitte fragen Sie ggf. bei Ihren Nachbarn nach.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

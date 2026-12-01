@@ -1,0 +1,10 @@
+{
+  "id": "msg-001",
+  "received_at": "2026-12-01T06:07:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Lena Hoffmann",
+  "from_email": "lena.hoffmann@example.org",
+  "subject": "Wo ist meine Bestellung #1043?",
+  "body": "Hallo,\n\nich habe am 26.11. das Trekkingzelt bestellt (Bestellung #1043). Wann kommt es an?\n\nViele Grüße\nLena Hoffmann"
+}

@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-039",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nyour order #1056 has not been shipped yet. A colleague will check whether the address can still be updated before dispatch.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

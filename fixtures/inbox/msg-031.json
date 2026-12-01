@@ -1,0 +1,10 @@
+{
+  "id": "msg-031",
+  "received_at": "2026-12-01T11:37:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Lea Krause",
+  "from_email": "lea.krause@example.net",
+  "subject": "Bewerbung",
+  "body": "Hallo,\n\nsuchen Sie noch Aushilfen im Lager?\n\nLea Krause"
+}

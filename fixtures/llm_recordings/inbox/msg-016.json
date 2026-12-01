@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-016",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\neinen Umtausch wickeln wir als Rückgabe und neue Bestellung ab. Wir haben für Bestellung #1032 ein Rücksendeetikett zur Freigabe vorbereitet.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}"
+  }
+}

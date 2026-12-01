@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-022",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nes tut uns leid, dass die Lieferung Ihrer Bestellung #1035 länger gedauert hat. Laut unseren Daten wurde sie am 21.11.2026 versendet und am 29.11.2026 zugestellt. Ihr Feedback geben wir an unser Logistik-Team weiter.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

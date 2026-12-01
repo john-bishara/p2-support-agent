@@ -1,0 +1,10 @@
+{
+  "id": "msg-032",
+  "received_at": "2026-12-01T11:44:00Z",
+  "channel": "email",
+  "language": "en",
+  "from_name": "Tom Baker",
+  "from_email": "tom.baker@example.net",
+  "subject": "Unsubscribe",
+  "body": "Please remove me from your newsletter.\n\nTom Baker"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "msg-027",
+  "received_at": "2026-12-01T10:09:00Z",
+  "channel": "webform",
+  "language": "de",
+  "from_name": "Stefan Braun",
+  "from_email": "stefan.braun@example.com",
+  "subject": "Zahlung zurückbuchen",
+  "body": "Hallo,\n\nder Kocher aus Bestellung #1042 funktioniert nicht. Ich lasse die Zahlung jetzt über meine Bank zurückbuchen.\n\nStefan Braun"
+}

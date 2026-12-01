@@ -1,0 +1,1628 @@
+[
+  {
+    "order_id": "1001",
+    "customer": {
+      "name": "Anna Schneider",
+      "email": "anna.schneider@example.org",
+      "phone": "+49 151 17926919"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-09",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-PACK-008",
+        "name": "Rucksack Tour 45L",
+        "qty": 1,
+        "unit_price_eur": 89.0
+      }
+    ],
+    "total_eur": 89.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410013013",
+    "shipped_at": "2026-11-10",
+    "estimated_delivery": "2026-11-13",
+    "delivered_at": "2026-11-13"
+  },
+  {
+    "order_id": "1002",
+    "customer": {
+      "name": "Sabine Schneider",
+      "email": "sabine.schneider@example.com",
+      "phone": "+49 151 17934838"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-03",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "BO-BOOT-011",
+        "name": "Wanderschuh Trail GTX",
+        "qty": 1,
+        "unit_price_eur": 139.0
+      }
+    ],
+    "total_eur": 139.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": null,
+    "shipped_at": null,
+    "estimated_delivery": null,
+    "delivered_at": null
+  },
+  {
+    "order_id": "1003",
+    "customer": {
+      "name": "Thomas Wolf",
+      "email": "thomas.wolf@example.org",
+      "phone": "+49 151 17942757"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-19",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-LAMP-028",
+        "name": "Campinglaterne",
+        "qty": 2,
+        "unit_price_eur": 32.9
+      }
+    ],
+    "total_eur": 65.8,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410033039",
+    "shipped_at": "2026-10-20",
+    "estimated_delivery": "2026-10-23",
+    "delivered_at": "2026-10-23"
+  },
+  {
+    "order_id": "1004",
+    "customer": {
+      "name": "Hartmann Outdoor Verein e.V.",
+      "email": "hartmann.outdoor.verein.e.v.@example.com",
+      "phone": "+49 151 17950676"
+    },
+    "is_b2b": true,
+    "created_at": "2026-10-05",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-STOVE-019",
+        "name": "Kochset Duo",
+        "qty": 2,
+        "unit_price_eur": 45.0
+      },
+      {
+        "sku": "BO-SLEEP-004",
+        "name": "Schlafsack Daune -5",
+        "qty": 1,
+        "unit_price_eur": 79.0
+      }
+    ],
+    "total_eur": 169.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410043052",
+    "shipped_at": "2026-10-06",
+    "estimated_delivery": "2026-10-09",
+    "delivered_at": "2026-10-09"
+  },
+  {
+    "order_id": "1005",
+    "customer": {
+      "name": "Maria Turner",
+      "email": "maria.turner@example.org",
+      "phone": "+49 151 17958595"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-18",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-BOOT-013",
+        "name": "Trailrunner Leicht",
+        "qty": 2,
+        "unit_price_eur": 129.0
+      }
+    ],
+    "total_eur": 258.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410053065",
+    "shipped_at": "2026-10-19",
+    "estimated_delivery": "2026-10-22",
+    "delivered_at": "2026-10-22"
+  },
+  {
+    "order_id": "1006",
+    "customer": {
+      "name": "Thomas Schmidt",
+      "email": "thomas.schmidt@example.com",
+      "phone": "+49 151 17966514"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-11",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-BOOT-013",
+        "name": "Trailrunner Leicht",
+        "qty": 1,
+        "unit_price_eur": 129.0
+      },
+      {
+        "sku": "BO-ACC-021",
+        "name": "Trinkflasche Edelstahl 1L",
+        "qty": 2,
+        "unit_price_eur": 30.0
+      }
+    ],
+    "total_eur": 189.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410063078",
+    "shipped_at": "2026-10-12",
+    "estimated_delivery": "2026-10-15",
+    "delivered_at": "2026-10-15"
+  },
+  {
+    "order_id": "1007",
+    "customer": {
+      "name": "Chloe Fischer",
+      "email": "chloe.fischer@example.org",
+      "phone": "+49 151 17974433"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-01",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "BO-PACK-009",
+        "name": "Rucksack Tag 25L",
+        "qty": 1,
+        "unit_price_eur": 69.0
+      },
+      {
+        "sku": "BO-ACC-021",
+        "name": "Trinkflasche Edelstahl 1L",
+        "qty": 1,
+        "unit_price_eur": 30.0
+      }
+    ],
+    "total_eur": 99.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410073091",
+    "shipped_at": "2026-11-02",
+    "estimated_delivery": "2026-11-05",
+    "delivered_at": "2026-11-05"
+  },
+  {
+    "order_id": "1008",
+    "customer": {
+      "name": "Laura Bennett",
+      "email": "laura.bennett@example.com",
+      "phone": "+44 7700 17982352"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-07",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-PACK-009",
+        "name": "Rucksack Tag 25L",
+        "qty": 1,
+        "unit_price_eur": 69.0
+      }
+    ],
+    "total_eur": 69.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410083104",
+    "shipped_at": "2026-10-08",
+    "estimated_delivery": "2026-10-12",
+    "delivered_at": "2026-10-12"
+  },
+  {
+    "order_id": "1009",
+    "customer": {
+      "name": "Ryan Schmidt",
+      "email": "ryan.schmidt@example.org",
+      "phone": "+49 151 17990271"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-02",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "BO-ACC-030",
+        "name": "Sitzkissen",
+        "qty": 1,
+        "unit_price_eur": 12.9
+      },
+      {
+        "sku": "BO-PACK-010",
+        "name": "Rucksack Kids 15L",
+        "qty": 1,
+        "unit_price_eur": 54.9
+      }
+    ],
+    "total_eur": 67.8,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": null,
+    "shipped_at": null,
+    "estimated_delivery": null,
+    "delivered_at": null
+  },
+  {
+    "order_id": "1010",
+    "customer": {
+      "name": "Sabine Evans",
+      "email": "sabine.evans@example.com",
+      "phone": "+49 151 17998190"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-20",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-ACC-026",
+        "name": "Kompass Klassik",
+        "qty": 2,
+        "unit_price_eur": 14.9
+      },
+      {
+        "sku": "BO-ACC-030",
+        "name": "Sitzkissen",
+        "qty": 2,
+        "unit_price_eur": 12.9
+      }
+    ],
+    "total_eur": 55.6,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410103130",
+    "shipped_at": "2026-10-21",
+    "estimated_delivery": "2026-10-24",
+    "delivered_at": "2026-10-24"
+  },
+  {
+    "order_id": "1011",
+    "customer": {
+      "name": "Thomas Grant",
+      "email": "thomas.grant@example.org",
+      "phone": "+49 151 18006109"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-30",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "BO-POLE-016",
+        "name": "Trekkingstöcke Carbon",
+        "qty": 1,
+        "unit_price_eur": 59.9
+      },
+      {
+        "sku": "BO-STOVE-019",
+        "name": "Kochset Duo",
+        "qty": 1,
+        "unit_price_eur": 45.0
+      }
+    ],
+    "total_eur": 104.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": null,
+    "shipped_at": null,
+    "estimated_delivery": null,
+    "delivered_at": null
+  },
+  {
+    "order_id": "1012",
+    "customer": {
+      "name": "Maria Fischer",
+      "email": "maria.fischer@example.com",
+      "phone": "+49 151 18014028"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-18",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-ACC-021",
+        "name": "Trinkflasche Edelstahl 1L",
+        "qty": 1,
+        "unit_price_eur": 30.0
+      }
+    ],
+    "total_eur": 34.9,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410123156",
+    "shipped_at": "2026-11-19",
+    "estimated_delivery": "2026-11-22",
+    "delivered_at": "2026-11-22"
+  },
+  {
+    "order_id": "1013",
+    "customer": {
+      "name": "Chloe Evans",
+      "email": "chloe.evans@example.org",
+      "phone": "+44 7700 18021947"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-19",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-ACC-022",
+        "name": "Mikrofaserhandtuch",
+        "qty": 1,
+        "unit_price_eur": 19.9
+      },
+      {
+        "sku": "BO-ACC-025",
+        "name": "Packsack-Set",
+        "qty": 1,
+        "unit_price_eur": 21.0
+      }
+    ],
+    "total_eur": 45.8,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410133169",
+    "shipped_at": "2026-11-20",
+    "estimated_delivery": "2026-11-24",
+    "delivered_at": "2026-11-24"
+  },
+  {
+    "order_id": "1014",
+    "customer": {
+      "name": "Ingrid Schulz",
+      "email": "ingrid.schulz@example.com",
+      "phone": "+49 151 18029866"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-17",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-ACC-027",
+        "name": "Regenhülle Rucksack",
+        "qty": 1,
+        "unit_price_eur": 22.9
+      }
+    ],
+    "total_eur": 27.8,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410143182",
+    "shipped_at": "2026-11-18",
+    "estimated_delivery": "2026-11-21",
+    "delivered_at": "2026-11-21"
+  },
+  {
+    "order_id": "1015",
+    "customer": {
+      "name": "James Meyer",
+      "email": "james.meyer@example.org",
+      "phone": "+49 151 18037785"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-17",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-ACC-023",
+        "name": "Erste-Hilfe-Set",
+        "qty": 1,
+        "unit_price_eur": 25.9
+      },
+      {
+        "sku": "BO-MAT-015",
+        "name": "Isomatte Ultraleicht",
+        "qty": 1,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "total_eur": 90.8,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410153195",
+    "shipped_at": "2026-11-18",
+    "estimated_delivery": "2026-11-21",
+    "delivered_at": "2026-11-21"
+  },
+  {
+    "order_id": "1016",
+    "customer": {
+      "name": "Thomas Bennett",
+      "email": "thomas.bennett@example.com",
+      "phone": "+49 151 18045704"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-07",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "BO-ACC-022",
+        "name": "Mikrofaserhandtuch",
+        "qty": 1,
+        "unit_price_eur": 19.9
+      }
+    ],
+    "total_eur": 24.8,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": null,
+    "shipped_at": null,
+    "estimated_delivery": null,
+    "delivered_at": null
+  },
+  {
+    "order_id": "1017",
+    "customer": {
+      "name": "Sabine Grant",
+      "email": "sabine.grant@example.org",
+      "phone": "+49 151 18053623"
+    },
+    "is_b2b": false,
+    "created_at": "2026-09-29",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-BOOT-011",
+        "name": "Wanderschuh Trail GTX",
+        "qty": 1,
+        "unit_price_eur": 139.0
+      },
+      {
+        "sku": "BO-ACC-022",
+        "name": "Mikrofaserhandtuch",
+        "qty": 2,
+        "unit_price_eur": 19.9
+      }
+    ],
+    "total_eur": 178.8,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410173221",
+    "shipped_at": "2026-09-30",
+    "estimated_delivery": "2026-10-03",
+    "delivered_at": "2026-10-03"
+  },
+  {
+    "order_id": "1018",
+    "customer": {
+      "name": "Kevin Fischer",
+      "email": "kevin.fischer@example.com",
+      "phone": "+49 151 18061542"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-19",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "BO-ACC-026",
+        "name": "Kompass Klassik",
+        "qty": 1,
+        "unit_price_eur": 14.9
+      }
+    ],
+    "total_eur": 19.8,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410183234",
+    "shipped_at": "2026-11-20",
+    "estimated_delivery": "2026-11-23",
+    "delivered_at": "2026-11-23"
+  },
+  {
+    "order_id": "1019",
+    "customer": {
+      "name": "Laura Wolf",
+      "email": "laura.wolf@example.org",
+      "phone": "+49 151 18069461"
+    },
+    "is_b2b": false,
+    "created_at": "2026-09-23",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-MAT-015",
+        "name": "Isomatte Ultraleicht",
+        "qty": 2,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "total_eur": 129.8,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410193247",
+    "shipped_at": "2026-09-24",
+    "estimated_delivery": "2026-09-27",
+    "delivered_at": "2026-09-27"
+  },
+  {
+    "order_id": "1020",
+    "customer": {
+      "name": "Klaus Meyer",
+      "email": "klaus.meyer@example.com",
+      "phone": "+49 151 18077380"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-14",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-TENT-001",
+        "name": "Familienzelt Weite 4P",
+        "qty": 1,
+        "unit_price_eur": 199.0
+      }
+    ],
+    "total_eur": 199.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410203260",
+    "shipped_at": "2026-11-15",
+    "estimated_delivery": "2026-11-18",
+    "delivered_at": "2026-11-18"
+  },
+  {
+    "order_id": "1021",
+    "customer": {
+      "name": "Grace Evans",
+      "email": "grace.evans@example.org",
+      "phone": "+49 151 18085299"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-06",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-TENT-002",
+        "name": "Trekkingzelt Alpin 2P",
+        "qty": 1,
+        "unit_price_eur": 129.9
+      }
+    ],
+    "total_eur": 129.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410213273",
+    "shipped_at": "2026-11-07",
+    "estimated_delivery": "2026-11-10",
+    "delivered_at": "2026-11-10"
+  },
+  {
+    "order_id": "1022",
+    "customer": {
+      "name": "Daniel Carter",
+      "email": "daniel.carter@example.com",
+      "phone": "+49 151 18093218"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-20",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-ACC-029",
+        "name": "Thermobecher",
+        "qty": 2,
+        "unit_price_eur": 18.9
+      }
+    ],
+    "total_eur": 42.7,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410223286",
+    "shipped_at": "2026-10-21",
+    "estimated_delivery": "2026-10-24",
+    "delivered_at": "2026-10-24"
+  },
+  {
+    "order_id": "1023",
+    "customer": {
+      "name": "Wolf Outdoor Verein e.V.",
+      "email": "wolf.outdoor.verein.e.v.@example.org",
+      "phone": "+49 151 18101137"
+    },
+    "is_b2b": true,
+    "created_at": "2026-10-28",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-BOOT-012",
+        "name": "Bergstiefel Fels",
+        "qty": 1,
+        "unit_price_eur": 149.0
+      }
+    ],
+    "total_eur": 149.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410233299",
+    "shipped_at": "2026-10-29",
+    "estimated_delivery": "2026-11-01",
+    "delivered_at": "2026-11-01"
+  },
+  {
+    "order_id": "1024",
+    "customer": {
+      "name": "Emily Moore",
+      "email": "emily.moore@example.com",
+      "phone": "+49 151 18109056"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-28",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-PACK-009",
+        "name": "Rucksack Tag 25L",
+        "qty": 2,
+        "unit_price_eur": 69.0
+      }
+    ],
+    "total_eur": 138.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410243312",
+    "shipped_at": "2026-10-29",
+    "estimated_delivery": "2026-11-01",
+    "delivered_at": "2026-11-01"
+  },
+  {
+    "order_id": "1025",
+    "customer": {
+      "name": "Klaus Turner",
+      "email": "klaus.turner@example.org",
+      "phone": "+49 151 18116975"
+    },
+    "is_b2b": false,
+    "created_at": "2026-09-22",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-ACC-027",
+        "name": "Regenhülle Rucksack",
+        "qty": 1,
+        "unit_price_eur": 22.9
+      }
+    ],
+    "total_eur": 27.8,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410253325",
+    "shipped_at": "2026-09-23",
+    "estimated_delivery": "2026-09-26",
+    "delivered_at": "2026-09-26"
+  },
+  {
+    "order_id": "1026",
+    "customer": {
+      "name": "Laura Evans",
+      "email": "laura.evans@example.com",
+      "phone": "+49 151 18124894"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-09",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "BO-STOVE-019",
+        "name": "Kochset Duo",
+        "qty": 1,
+        "unit_price_eur": 45.0
+      }
+    ],
+    "total_eur": 49.9,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": null,
+    "shipped_at": null,
+    "estimated_delivery": null,
+    "delivered_at": null
+  },
+  {
+    "order_id": "1027",
+    "customer": {
+      "name": "James Wilson",
+      "email": "james.wilson@example.org",
+      "phone": "+44 7700 18132813"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-16",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-JACK-007",
+        "name": "Fleecejacke Wald",
+        "qty": 1,
+        "unit_price_eur": 80.0
+      }
+    ],
+    "total_eur": 80.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410273351",
+    "shipped_at": "2026-11-17",
+    "estimated_delivery": "2026-11-20",
+    "delivered_at": "2026-11-20"
+  },
+  {
+    "order_id": "1028",
+    "customer": {
+      "name": "Weber Outdoor Verein e.V.",
+      "email": "weber.outdoor.verein.e.v.@example.com",
+      "phone": "+49 151 18140732"
+    },
+    "is_b2b": true,
+    "created_at": "2026-11-14",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "BO-MAT-015",
+        "name": "Isomatte Ultraleicht",
+        "qty": 1,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "total_eur": 64.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410283364",
+    "shipped_at": "2026-11-15",
+    "estimated_delivery": "2026-11-18",
+    "delivered_at": "2026-11-18"
+  },
+  {
+    "order_id": "1029",
+    "customer": {
+      "name": "Lena Carter",
+      "email": "lena.carter@example.org",
+      "phone": "+49 151 18148651"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-26",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "BO-ACC-022",
+        "name": "Mikrofaserhandtuch",
+        "qty": 2,
+        "unit_price_eur": 19.9
+      }
+    ],
+    "total_eur": 44.7,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410293377",
+    "shipped_at": "2026-10-27",
+    "estimated_delivery": "2026-10-30",
+    "delivered_at": "2026-10-30"
+  },
+  {
+    "order_id": "1030",
+    "customer": {
+      "name": "Maria Hughes",
+      "email": "maria.hughes@example.com",
+      "phone": "+49 151 18156570"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-13",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-MAT-015",
+        "name": "Isomatte Ultraleicht",
+        "qty": 1,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "total_eur": 64.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410303390",
+    "shipped_at": "2026-10-14",
+    "estimated_delivery": "2026-10-17",
+    "delivered_at": "2026-10-17"
+  },
+  {
+    "order_id": "1031",
+    "customer": {
+      "name": "Michael Wagner",
+      "email": "michael.wagner@example.org",
+      "phone": "+49 151 18164489"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-11",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-BOOT-012",
+        "name": "Bergstiefel Fels",
+        "qty": 1,
+        "unit_price_eur": 149.0
+      }
+    ],
+    "total_eur": 149.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410313403",
+    "shipped_at": "2026-11-12",
+    "estimated_delivery": "2026-11-15",
+    "delivered_at": "2026-11-15"
+  },
+  {
+    "order_id": "1032",
+    "customer": {
+      "name": "Julia Schneider",
+      "email": "julia.schneider@example.com",
+      "phone": "+49 151 18172408"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-21",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-JACK-006",
+        "name": "Hardshelljacke Sturm",
+        "qty": 1,
+        "unit_price_eur": 119.0
+      }
+    ],
+    "total_eur": 119.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410323416",
+    "shipped_at": "2026-11-22",
+    "estimated_delivery": "2026-11-25",
+    "delivered_at": "2026-11-25"
+  },
+  {
+    "order_id": "1033",
+    "customer": {
+      "name": "Maria Schmidt",
+      "email": "maria.schmidt@example.org",
+      "phone": "+49 151 18180327"
+    },
+    "is_b2b": false,
+    "created_at": "2026-09-23",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-SLEEP-004",
+        "name": "Schlafsack Daune -5",
+        "qty": 1,
+        "unit_price_eur": 79.0
+      }
+    ],
+    "total_eur": 79.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410333429",
+    "shipped_at": "2026-09-24",
+    "estimated_delivery": "2026-09-27",
+    "delivered_at": "2026-09-27"
+  },
+  {
+    "order_id": "1034",
+    "customer": {
+      "name": "Kevin Moore",
+      "email": "kevin.moore@example.com",
+      "phone": "+49 151 18188246"
+    },
+    "is_b2b": false,
+    "created_at": "2026-09-23",
+    "status": "returned",
+    "items": [
+      {
+        "sku": "BO-POLE-016",
+        "name": "Trekkingstöcke Carbon",
+        "qty": 2,
+        "unit_price_eur": 59.9
+      }
+    ],
+    "total_eur": 119.8,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410343442",
+    "shipped_at": "2026-09-24",
+    "estimated_delivery": "2026-09-27",
+    "delivered_at": "2026-09-27"
+  },
+  {
+    "order_id": "1035",
+    "customer": {
+      "name": "Peter Hartmann",
+      "email": "peter.hartmann@example.org",
+      "phone": "+49 151 18196165"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-20",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-SLEEP-004",
+        "name": "Schlafsack Daune -5",
+        "qty": 1,
+        "unit_price_eur": 79.0
+      }
+    ],
+    "total_eur": 79.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410353455",
+    "shipped_at": "2026-11-21",
+    "estimated_delivery": "2026-11-25",
+    "delivered_at": "2026-11-29"
+  },
+  {
+    "order_id": "1036",
+    "customer": {
+      "name": "Grace Hughes",
+      "email": "grace.hughes@example.com",
+      "phone": "+44 7700 18204084"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-15",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-PACK-010",
+        "name": "Rucksack Kids 15L",
+        "qty": 1,
+        "unit_price_eur": 54.9
+      }
+    ],
+    "total_eur": 54.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410363468",
+    "shipped_at": "2026-11-16",
+    "estimated_delivery": "2026-11-19",
+    "delivered_at": "2026-11-19"
+  },
+  {
+    "order_id": "1037",
+    "customer": {
+      "name": "Monika Wolf",
+      "email": "monika.wolf@example.org",
+      "phone": "+49 151 18212003"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-28",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BO-ACC-026",
+        "name": "Kompass Klassik",
+        "qty": 1,
+        "unit_price_eur": 14.9
+      }
+    ],
+    "total_eur": 19.8,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410373481",
+    "shipped_at": "2026-11-29",
+    "estimated_delivery": "2026-12-03",
+    "delivered_at": null
+  },
+  {
+    "order_id": "1038",
+    "customer": {
+      "name": "Daniel Moore",
+      "email": "daniel.moore@example.com",
+      "phone": "+44 7700 18219922"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-24",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-STOVE-019",
+        "name": "Kochset Duo",
+        "qty": 1,
+        "unit_price_eur": 45.0
+      }
+    ],
+    "total_eur": 49.9,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410383494",
+    "shipped_at": "2026-11-25",
+    "estimated_delivery": "2026-11-28",
+    "delivered_at": "2026-11-28"
+  },
+  {
+    "order_id": "1039",
+    "customer": {
+      "name": "Thomas Weber",
+      "email": "thomas.weber@example.org",
+      "phone": "+49 151 18227841"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-23",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-POLE-016",
+        "name": "Trekkingstöcke Carbon",
+        "qty": 1,
+        "unit_price_eur": 59.9
+      }
+    ],
+    "total_eur": 59.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410393507",
+    "shipped_at": "2026-11-24",
+    "estimated_delivery": "2026-11-27",
+    "delivered_at": "2026-11-27"
+  },
+  {
+    "order_id": "1040",
+    "customer": {
+      "name": "Frank Zimmermann",
+      "email": "frank.zimmermann@example.com",
+      "phone": "+49 151 18235760"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-05",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-TENT-003",
+        "name": "Expeditionszelt Gipfel 3P",
+        "qty": 1,
+        "unit_price_eur": 249.0
+      }
+    ],
+    "total_eur": 249.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410403520",
+    "shipped_at": "2026-11-06",
+    "estimated_delivery": "2026-11-10",
+    "delivered_at": "2026-11-10"
+  },
+  {
+    "order_id": "1041",
+    "customer": {
+      "name": "Ryan Cooper",
+      "email": "ryan.cooper@example.org",
+      "phone": "+44 7700 18243679"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-07",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-BOOT-013",
+        "name": "Trailrunner Leicht",
+        "qty": 1,
+        "unit_price_eur": 129.0
+      }
+    ],
+    "total_eur": 129.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410413533",
+    "shipped_at": "2026-11-08",
+    "estimated_delivery": "2026-11-12",
+    "delivered_at": "2026-11-12"
+  },
+  {
+    "order_id": "1042",
+    "customer": {
+      "name": "Stefan Braun",
+      "email": "stefan.braun@example.com",
+      "phone": "+49 151 18251598"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-09",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-STOVE-020",
+        "name": "Benzinkocher Expedition",
+        "qty": 1,
+        "unit_price_eur": 64.9
+      }
+    ],
+    "total_eur": 64.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410423546",
+    "shipped_at": "2026-11-10",
+    "estimated_delivery": "2026-11-14",
+    "delivered_at": "2026-11-14"
+  },
+  {
+    "order_id": "1043",
+    "customer": {
+      "name": "Lena Hoffmann",
+      "email": "lena.hoffmann@example.org",
+      "phone": "+49 151 18259517"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-26",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BO-TENT-002",
+        "name": "Trekkingzelt Alpin 2P",
+        "qty": 1,
+        "unit_price_eur": 129.9
+      }
+    ],
+    "total_eur": 129.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410430017",
+    "shipped_at": "2026-11-27",
+    "estimated_delivery": "2026-12-03",
+    "delivered_at": null
+  },
+  {
+    "order_id": "1044",
+    "customer": {
+      "name": "Oliver Grant",
+      "email": "oliver.grant@example.com",
+      "phone": "+44 7700 18267436"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-27",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BO-PACK-008",
+        "name": "Rucksack Tour 45L",
+        "qty": 1,
+        "unit_price_eur": 89.0
+      }
+    ],
+    "total_eur": 89.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410443572",
+    "shipped_at": "2026-11-28",
+    "estimated_delivery": "2026-12-02",
+    "delivered_at": null
+  },
+  {
+    "order_id": "1045",
+    "customer": {
+      "name": "Sabine Krüger",
+      "email": "sabine.krueger@example.org",
+      "phone": "+49 151 18275355"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-18",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-SLEEP-005",
+        "name": "Schlafsack Winter -15",
+        "qty": 1,
+        "unit_price_eur": 99.0
+      }
+    ],
+    "total_eur": 99.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410453585",
+    "shipped_at": "2026-11-20",
+    "estimated_delivery": "2026-11-23",
+    "delivered_at": "2026-11-23"
+  },
+  {
+    "order_id": "1046",
+    "customer": {
+      "name": "Sophie Turner",
+      "email": "sophie.turner@example.com",
+      "phone": "+44 7700 18283274"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-23",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BO-JACK-007",
+        "name": "Fleecejacke Wald",
+        "qty": 1,
+        "unit_price_eur": 80.0
+      }
+    ],
+    "total_eur": 80.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410463598",
+    "shipped_at": "2026-11-24",
+    "estimated_delivery": "2026-11-27",
+    "delivered_at": null
+  },
+  {
+    "order_id": "1047",
+    "customer": {
+      "name": "Anna Schmidt",
+      "email": "anna.schmidt@example.org",
+      "phone": "+49 151 18291193"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-22",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-BOOT-012",
+        "name": "Bergstiefel Fels",
+        "qty": 1,
+        "unit_price_eur": 149.0
+      }
+    ],
+    "total_eur": 149.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410473611",
+    "shipped_at": "2026-11-23",
+    "estimated_delivery": "2026-11-26",
+    "delivered_at": "2026-11-26"
+  },
+  {
+    "order_id": "1048",
+    "customer": {
+      "name": "Kevin Price",
+      "email": "kevin.price@example.com",
+      "phone": "+44 7700 18299112"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-11",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-JACK-007",
+        "name": "Fleecejacke Wald",
+        "qty": 1,
+        "unit_price_eur": 80.0
+      }
+    ],
+    "total_eur": 80.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410483624",
+    "shipped_at": "2026-11-12",
+    "estimated_delivery": "2026-11-16",
+    "delivered_at": "2026-11-16"
+  },
+  {
+    "order_id": "1049",
+    "customer": {
+      "name": "Monika Schmidt",
+      "email": "monika.schmidt@example.org",
+      "phone": "+49 151 18307031"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-15",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-STOVE-018",
+        "name": "Gaskocher Mini",
+        "qty": 1,
+        "unit_price_eur": 34.9
+      }
+    ],
+    "total_eur": 39.8,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410493637",
+    "shipped_at": "2026-10-16",
+    "estimated_delivery": "2026-10-19",
+    "delivered_at": "2026-10-19"
+  },
+  {
+    "order_id": "1050",
+    "customer": {
+      "name": "Jonas Becker",
+      "email": "jonas.becker@example.com",
+      "phone": "+49 151 18314950"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-27",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BO-BOOT-011",
+        "name": "Wanderschuh Trail GTX",
+        "qty": 1,
+        "unit_price_eur": 139.0
+      }
+    ],
+    "total_eur": 139.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410503650",
+    "shipped_at": "2026-11-28",
+    "estimated_delivery": "2026-12-03",
+    "delivered_at": null
+  },
+  {
+    "order_id": "1051",
+    "customer": {
+      "name": "Emily Carter",
+      "email": "emily.carter@example.org",
+      "phone": "+44 7700 18322869"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-30",
+    "status": "processing",
+    "items": [
+      {
+        "sku": "BO-LAMP-024",
+        "name": "Stirnlampe 400",
+        "qty": 1,
+        "unit_price_eur": 24.9
+      }
+    ],
+    "total_eur": 29.8,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": null,
+    "shipped_at": null,
+    "estimated_delivery": null,
+    "delivered_at": null
+  },
+  {
+    "order_id": "1052",
+    "customer": {
+      "name": "Hannah Lewis",
+      "email": "hannah.lewis@example.com",
+      "phone": "+44 7700 18330788"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-27",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BO-LAMP-028",
+        "name": "Campinglaterne",
+        "qty": 2,
+        "unit_price_eur": 32.9
+      }
+    ],
+    "total_eur": 65.8,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410523676",
+    "shipped_at": "2026-11-28",
+    "estimated_delivery": "2026-12-02",
+    "delivered_at": null
+  },
+  {
+    "order_id": "1053",
+    "customer": {
+      "name": "Petra Neumann",
+      "email": "petra.neumann@example.org",
+      "phone": "+49 151 18338707"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-24",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-POLE-017",
+        "name": "Trekkingstöcke Alu",
+        "qty": 1,
+        "unit_price_eur": 39.9
+      }
+    ],
+    "total_eur": 44.8,
+    "shipping_eur": 4.9,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410533689",
+    "shipped_at": "2026-11-25",
+    "estimated_delivery": "2026-11-28",
+    "delivered_at": "2026-11-28"
+  },
+  {
+    "order_id": "1054",
+    "customer": {
+      "name": "Andreas Koch",
+      "email": "andreas.koch@example.com",
+      "phone": "+49 151 18346626"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-28",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BO-SLEEP-004",
+        "name": "Schlafsack Daune -5",
+        "qty": 1,
+        "unit_price_eur": 79.0
+      }
+    ],
+    "total_eur": 79.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410543702",
+    "shipped_at": "2026-11-29",
+    "estimated_delivery": "2026-12-04",
+    "delivered_at": null
+  },
+  {
+    "order_id": "1055",
+    "customer": {
+      "name": "Mark Davies",
+      "email": "mark.davies@example.org",
+      "phone": "+44 7700 18354545"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-27",
+    "status": "shipped",
+    "items": [
+      {
+        "sku": "BO-TENT-002",
+        "name": "Trekkingzelt Alpin 2P",
+        "qty": 1,
+        "unit_price_eur": 129.9
+      }
+    ],
+    "total_eur": 129.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410553715",
+    "shipped_at": "2026-11-28",
+    "estimated_delivery": "2026-12-02",
+    "delivered_at": null
+  },
+  {
+    "order_id": "1056",
+    "customer": {
+      "name": "Lucy Walker",
+      "email": "lucy.walker@example.com",
+      "phone": "+44 7700 18362464"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-30",
+    "status": "processing",
+    "items": [
+      {
+        "sku": "BO-PACK-008",
+        "name": "Rucksack Tour 45L",
+        "qty": 1,
+        "unit_price_eur": 89.0
+      }
+    ],
+    "total_eur": 89.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": null,
+    "shipped_at": null,
+    "estimated_delivery": null,
+    "delivered_at": null
+  },
+  {
+    "order_id": "1057",
+    "customer": {
+      "name": "Jonas Carter",
+      "email": "jonas.carter@example.org",
+      "phone": "+49 151 18370383"
+    },
+    "is_b2b": false,
+    "created_at": "2026-11-09",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-JACK-006",
+        "name": "Hardshelljacke Sturm",
+        "qty": 1,
+        "unit_price_eur": 119.0
+      },
+      {
+        "sku": "BO-LAMP-028",
+        "name": "Campinglaterne",
+        "qty": 1,
+        "unit_price_eur": 32.9
+      }
+    ],
+    "total_eur": 151.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410573741",
+    "shipped_at": "2026-11-10",
+    "estimated_delivery": "2026-11-13",
+    "delivered_at": "2026-11-13"
+  },
+  {
+    "order_id": "1058",
+    "customer": {
+      "name": "Anna Krüger",
+      "email": "anna.krueger@example.com",
+      "phone": "+49 151 18378302"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-30",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-PACK-010",
+        "name": "Rucksack Kids 15L",
+        "qty": 1,
+        "unit_price_eur": 54.9
+      }
+    ],
+    "total_eur": 54.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410583754",
+    "shipped_at": "2026-10-31",
+    "estimated_delivery": "2026-11-03",
+    "delivered_at": "2026-11-03"
+  },
+  {
+    "order_id": "1059",
+    "customer": {
+      "name": "Maria Price",
+      "email": "maria.price@example.org",
+      "phone": "+49 151 18386221"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-04",
+    "status": "cancelled",
+    "items": [
+      {
+        "sku": "BO-ACC-021",
+        "name": "Trinkflasche Edelstahl 1L",
+        "qty": 1,
+        "unit_price_eur": 30.0
+      },
+      {
+        "sku": "BO-STOVE-019",
+        "name": "Kochset Duo",
+        "qty": 1,
+        "unit_price_eur": 45.0
+      }
+    ],
+    "total_eur": 75.0,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": null,
+    "shipped_at": null,
+    "estimated_delivery": null,
+    "delivered_at": null
+  },
+  {
+    "order_id": "1060",
+    "customer": {
+      "name": "Sabine Krüger",
+      "email": "sabine.krueger@example.com",
+      "phone": "+49 151 18394140"
+    },
+    "is_b2b": false,
+    "created_at": "2026-10-20",
+    "status": "delivered",
+    "items": [
+      {
+        "sku": "BO-TENT-002",
+        "name": "Trekkingzelt Alpin 2P",
+        "qty": 1,
+        "unit_price_eur": 129.9
+      }
+    ],
+    "total_eur": 129.9,
+    "shipping_eur": 0.0,
+    "carrier": "Beispiel Logistik",
+    "tracking_id": "BL4410603780",
+    "shipped_at": "2026-10-21",
+    "estimated_delivery": "2026-10-24",
+    "delivered_at": "2026-10-24"
+  }
+]

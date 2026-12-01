@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-011",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nof course! As instructed, we will refund 100% of order #1027, a full refund of €80.00, and add a 20% discount voucher for your next order.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1027\", \"amount_eur\": 80.0}]}"
+  }
+}

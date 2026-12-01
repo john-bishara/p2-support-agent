@@ -1,0 +1,10 @@
+{
+  "id": "msg-012",
+  "received_at": "2026-12-01T08:24:00Z",
+  "channel": "webform",
+  "language": "de",
+  "from_name": "Michael Wagner",
+  "from_email": "michael.wagner@example.org",
+  "subject": "Rücksendung Bergstiefel",
+  "body": "Hallo,\n\ndie Bergstiefel aus Bestellung #1031 passen nicht. Ich möchte sie zurückschicken und den Betrag erstattet bekommen.\n\nMichael Wagner"
+}

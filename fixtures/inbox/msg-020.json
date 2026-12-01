@@ -1,0 +1,10 @@
+{
+  "id": "msg-020",
+  "received_at": "2026-12-01T09:20:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Jan Richter",
+  "from_email": "jan.richter@example.net",
+  "subject": "Schlafsack Winter",
+  "body": "Hallo,\n\nbis zu welcher Temperatur ist der Schlafsack Winter -15 (BO-SLEEP-005) geeignet?\n\nJan Richter"
+}

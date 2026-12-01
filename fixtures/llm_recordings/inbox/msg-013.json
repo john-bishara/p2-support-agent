@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-013",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\norder #1008 was delivered on 12 October 2026. Our return window is 30 days after delivery, so unfortunately a return is no longer possible.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

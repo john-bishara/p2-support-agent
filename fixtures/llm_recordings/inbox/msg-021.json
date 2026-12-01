@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-021",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nshipping within Germany costs €4.90. For orders of €50.00 or more, shipping is free.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-001",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1043 wurde am 27.11.2026 mit Beispiel Logistik versendet. Die Sendungsnummer lautet BL4410430017. Die voraussichtliche Zustellung ist am 03.12.2026.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

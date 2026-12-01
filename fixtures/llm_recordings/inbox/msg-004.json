@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-004",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nyour order #1051 is still being prepared and has not been shipped yet. As soon as it ships, you will receive a tracking number.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

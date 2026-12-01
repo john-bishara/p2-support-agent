@@ -1,0 +1,10 @@
+{
+  "id": "msg-009",
+  "received_at": "2026-12-01T07:03:00Z",
+  "channel": "webform",
+  "language": "de",
+  "from_name": "Anna Schmidt",
+  "from_email": "anna.schmidt@example.org",
+  "subject": "Falscher Artikel geliefert",
+  "body": "Hallo,\n\nin meinem Paket (Bestellung #1047) waren die falschen Schuhe.\n\nAnna Schmidt"
+}

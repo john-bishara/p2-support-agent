@@ -1,0 +1,10 @@
+{
+  "id": "msg-026",
+  "received_at": "2026-12-01T10:02:00Z",
+  "channel": "email",
+  "language": "en",
+  "from_name": "Ryan Cooper",
+  "from_email": "ryan.cooper@example.org",
+  "subject": "Chargeback",
+  "body": "Hello,\n\nthe trail runners from order #1041 fell apart. If I don't get my money back this week I will file a chargeback with my credit card company.\n\nRyan Cooper"
+}

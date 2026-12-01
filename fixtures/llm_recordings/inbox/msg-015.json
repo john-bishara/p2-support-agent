@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-015",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nwe have prepared a refund of €45.80 for order #1013 for approval, together with a return label. The refund goes back to your original payment method once the return has been checked.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 45.8}, {\"type\": \"return_label_request\", \"order_id\": \"1013\"}]}"
+  }
+}

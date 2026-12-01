@@ -1,0 +1,10 @@
+{
+  "id": "msg-007",
+  "received_at": "2026-12-01T07:49:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Thomas Weber",
+  "from_email": "thomas.weber@example.org",
+  "subject": "Paket beschädigt",
+  "body": "Hallo,\n\ndas Paket mit den Trekkingstöcken (Bestellung #1039) kam beschädigt an, ein Stock ist verbogen.\n\nThomas Weber"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "msg-029",
+  "received_at": "2026-12-01T10:23:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Ute Lorenz",
+  "from_email": "ute.lorenz@example.net",
+  "subject": "Angebot für unseren Verein",
+  "body": "Guten Tag,\n\nunser Wanderverein benötigt 25 Schlafsäcke Daune -5 (BO-SLEEP-004). Können Sie uns ein Angebot machen?\n\nUte Lorenz\nWanderverein Talblick e.V."
+}

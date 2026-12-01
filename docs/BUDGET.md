@@ -7,3 +7,4 @@
 | Commit | Time (EST) | Elapsed (min) | Tool calls (own count) | Live spend (USD) |
 |---|---|---|---|---|
 | chore: scaffold and control plane | 09:45 | 9 | 35 | 0.00 |
+| test: acceptance criteria (red) | 09:55 | 18 | 71 | 0.00 |

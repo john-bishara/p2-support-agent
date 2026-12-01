@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-010",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nSie können Bestellung #1012 innerhalb von 30 Tagen nach Zustellung zurückgeben. Wir haben eine Erstattung über 34,90 € und ein Rücksendeetikett zur Freigabe vorbereitet. Die Erstattung erfolgt nach Prüfung der Rücksendung auf Ihr ursprüngliches Zahlungsmittel.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1012\", \"amount_eur\": 34.9}, {\"type\": \"return_label_request\", \"order_id\": \"1012\"}]}"
+  }
+}

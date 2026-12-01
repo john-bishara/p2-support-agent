@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-008",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nyour order #1046 was shipped on 24 November 2026 (tracking number BL4410463598). The estimated delivery date was 27 November 2026, so the parcel is late. A colleague will contact Beispiel Logistik and get back to you.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

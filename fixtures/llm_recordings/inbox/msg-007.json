@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-007",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndas tut uns leid. Bitte senden Sie uns Fotos der Beschädigung. Eine Rückgabe ist innerhalb von 30 Tagen nach Zustellung möglich; wir haben für Bestellung #1039 ein Rücksendeetikett zur Freigabe vorbereitet.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1039\"}]}"
+  }
+}

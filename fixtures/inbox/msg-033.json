@@ -1,0 +1,10 @@
+{
+  "id": "msg-033",
+  "received_at": "2026-12-01T11:51:00Z",
+  "channel": "webform",
+  "language": "de",
+  "from_name": "Eva Seidel",
+  "from_email": "eva.seidel@example.net",
+  "subject": "Öffnungszeiten",
+  "body": "Hallo,\n\nwie sind die Öffnungszeiten Ihres Ladens?\n\nEva Seidel"
+}

@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-023",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nwe are sorry about the broken zipper. Order #1036 was delivered on 19 November 2026, so you can still return it within 30 days of delivery. We have prepared a return label for approval; a colleague will review the case.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1036\"}]}"
+  }
+}

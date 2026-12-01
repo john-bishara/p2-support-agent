@@ -1,0 +1,10 @@
+{
+  "id": "msg-035",
+  "received_at": "2026-12-01T11:05:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Petra Neumann",
+  "from_email": "petra.neumann@example.org",
+  "subject": "Stöcke defekt angekommen",
+  "body": "Hallo,\n\ndie Trekkingstöcke aus Bestellung #1053 sind defekt angekommen.\n\nPetra Neumann"
+}

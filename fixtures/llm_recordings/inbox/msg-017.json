@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-017",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nthe Trail GTX Hiking Boot (BO-BOOT-011) is a waterproof hiking boot with a membrane. It costs €139.00 and is currently in stock.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

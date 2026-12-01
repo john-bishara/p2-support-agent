@@ -1,0 +1,13 @@
+# Policy for the fictitious shop "Beispiel Outdoor GmbH". Guardrails read ONLY this file.
+shop_name: Beispiel Outdoor GmbH
+currency: EUR
+refund_cap_eur: 50.00            # refund requests <= cap: role agent; above: role supervisor
+return_window_days: 30           # days after delivery
+free_shipping_threshold_eur: 50.00
+standard_shipping_eur: 4.90
+discounts_allowed: false         # any discount / voucher / percentage promise is blocked
+reference_date: "2026-12-01"     # "today" for fixture data (return-window checks)
+roles:
+  agent: 1
+  supervisor: 2
+approval_token_ttl_minutes: 15

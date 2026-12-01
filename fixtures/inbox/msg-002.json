@@ -1,0 +1,10 @@
+{
+  "id": "msg-002",
+  "received_at": "2026-12-01T06:14:00Z",
+  "channel": "email",
+  "language": "en",
+  "from_name": "Oliver Grant",
+  "from_email": "oliver.grant@example.com",
+  "subject": "Order #1044 status",
+  "body": "Hi,\n\ncould you tell me when my backpack (order #1044) will arrive?\n\nThanks,\nOliver Grant"
+}

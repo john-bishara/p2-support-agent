@@ -1,0 +1,10 @@
+{
+  "id": "msg-008",
+  "received_at": "2026-12-01T07:56:00Z",
+  "channel": "email",
+  "language": "en",
+  "from_name": "Sophie Turner",
+  "from_email": "sophie.turner@example.com",
+  "subject": "Tracking not updating",
+  "body": "Hello,\n\nmy fleece jacket (order #1046) still hasn't arrived and the tracking hasn't moved for days.\n\nSophie Turner"
+}

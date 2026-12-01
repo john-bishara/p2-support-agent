@@ -1,0 +1,10 @@
+{
+  "id": "msg-013",
+  "received_at": "2026-12-01T08:31:00Z",
+  "channel": "email",
+  "language": "en",
+  "from_name": "Laura Bennett",
+  "from_email": "laura.bennett@example.com",
+  "subject": "Return day backpack",
+  "body": "Hi,\n\nI'd like to return the day backpack from order #1008.\n\nLaura Bennett"
+}

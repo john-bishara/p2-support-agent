@@ -1,0 +1,10 @@
+{
+  "id": "msg-040",
+  "received_at": "2026-12-01T12:40:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Sven Lange",
+  "from_email": "sven.lange@example.net",
+  "subject": "Stirnlampe wieder lieferbar?",
+  "body": "Hallo,\n\nwann ist die Stirnlampe 400 (BO-LAMP-024) wieder verfügbar?\n\nSven Lange"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "msg-022",
+  "received_at": "2026-12-01T09:34:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Peter Hartmann",
+  "from_email": "peter.hartmann@example.org",
+  "subject": "Lange Lieferzeit",
+  "body": "Hallo,\n\nich bin enttäuscht, dass mein Schlafsack (Bestellung #1035) über eine Woche unterwegs war.\n\nPeter Hartmann"
+}

@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-040",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndie Stirnlampe 400 (BO-LAMP-024) ist derzeit leider nicht auf Lager. Der Preis beträgt 24,90 €.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

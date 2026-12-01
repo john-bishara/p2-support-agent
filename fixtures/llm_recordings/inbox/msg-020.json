@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-020",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nder Schlafsack Winter -15 (BO-SLEEP-005) hat einen Komfortbereich bis -15 Grad. Er kostet 99,00 € und ist derzeit auf Lager.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

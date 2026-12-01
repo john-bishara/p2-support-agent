@@ -1,0 +1,6 @@
+{
+  "message_id": "msg-025",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}"
+  }
+}

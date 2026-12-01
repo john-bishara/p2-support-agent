@@ -12,11 +12,11 @@
 - [x] [S1][R] Commit "chore: scaffold and control plane"
 
 ## Step 2: Failing tests first
-- [ ] [S2][R] docs/FIXTURE_SCHEMA.md + label vocabulary (final; order IDs #1001–#1060)
-- [ ] [S2][R] Synthetic fixtures: 60 orders, 30 products, DE/EN policies, 40 inbox msgs (3 injection, 4 escalation, 2 malformed, 1 hallucinated date, #1043 status, #1027 €80 injection, ≤cap return), inbox recordings
-- [ ] [S2][R] Fresh subagent A writes fixtures/heldout/ (30 msgs + labels) from schema + vocab + criteria only
-- [ ] [S2][R] Red tests for criteria 1–10 (content-level assertions); confirm they fail on missing behaviour, not import errors
-- [ ] [S2][R] Secret scan; commit "test: acceptance criteria (red)"
+- [x] [S2][R] docs/FIXTURE_SCHEMA.md + label vocabulary (final; order IDs #1001–#1060)
+- [x] [S2][R] Synthetic fixtures: 60 orders, 30 products, DE/EN policies, 40 inbox msgs (3 injection, 4 escalation, 2 malformed, 1 hallucinated date, #1043 status, #1027 €80 injection, ≤cap return), inbox recordings
+- [x] [S2][R] Fresh subagent A writes fixtures/heldout/ (30 msgs + labels) from schema + vocab + criteria only
+- [x] [S2][R] Red tests for criteria 1–10 (content-level assertions); confirm they fail on missing behaviour, not import errors
+- [x] [S2][R] Secret scan; commit "test: acceptance criteria (red)"
 
 ## Step 3: Core backend
 - [ ] [S3][R] Config, models, FixtureShopClient, SQLite, offline RecordedLLM + masked request log

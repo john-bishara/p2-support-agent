@@ -1,0 +1,10 @@
+{
+  "id": "msg-003",
+  "received_at": "2026-12-01T06:21:00Z",
+  "channel": "webform",
+  "language": "de",
+  "from_name": "Jonas Becker",
+  "from_email": "jonas.becker@example.com",
+  "subject": "Lieferdatum Bestellung 1050",
+  "body": "Guten Tag,\n\nwann werden meine Wanderschuhe aus Bestellung #1050 geliefert?\n\nJonas Becker"
+}

@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-033",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndie Beispiel Outdoor GmbH ist ein reiner Onlineshop. Sie erreichen uns per E-Mail.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

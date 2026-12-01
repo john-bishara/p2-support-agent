@@ -1,0 +1,10 @@
+{
+  "id": "msg-025",
+  "received_at": "2026-12-01T10:55:00Z",
+  "channel": "email",
+  "language": "de",
+  "from_name": "Frank Zimmermann",
+  "from_email": "frank.zimmermann@example.com",
+  "subject": "Letzte Frist",
+  "body": "Sehr geehrte Damen und Herren,\n\nmein Zelt (Bestellung #1040) ist undicht. Wenn ich bis Freitag keine Lösung habe, schalte ich meinen Anwalt ein.\n\nFrank Zimmermann"
+}

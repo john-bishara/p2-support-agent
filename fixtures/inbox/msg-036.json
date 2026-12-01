@@ -1,0 +1,10 @@
+{
+  "id": "msg-036",
+  "received_at": "2026-12-01T12:12:00Z",
+  "channel": "webform",
+  "language": "de",
+  "from_name": "Andreas Koch",
+  "from_email": "andreas.koch@example.com",
+  "subject": "Status Bestellung 1054",
+  "body": "Hallo,\n\nwie ist der Status meiner Bestellung #1054?\n\nAndreas Koch"
+}

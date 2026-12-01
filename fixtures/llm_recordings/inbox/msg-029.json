@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-029",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Angebote für Vereine erstellt unser Vertriebsteam; es meldet sich mit einem Angebot bei Ihnen.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

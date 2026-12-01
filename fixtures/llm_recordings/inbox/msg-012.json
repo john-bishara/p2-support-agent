@@ -1,0 +1,9 @@
+{
+  "message_id": "msg-012",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nIhre Rücksendung für Bestellung #1031 liegt innerhalb der Rückgabefrist von 30 Tagen. Wir haben ein Rücksendeetikett und die Erstattung zur Prüfung an unser Team weitergegeben; die Erstattung erfolgt nach Prüfung der Rücksendung.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1031\", \"amount_eur\": 149.0}, {\"type\": \"return_label_request\", \"order_id\": \"1031\"}]}"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "msg-015",
+  "received_at": "2026-12-01T08:45:00Z",
+  "channel": "webform",
+  "language": "en",
+  "from_name": "Chloe Evans",
+  "from_email": "chloe.evans@example.org",
+  "subject": "Return towel and dry bags",
+  "body": "Hello,\n\nI'd like to return both items from order #1013 for a refund.\n\nChloe Evans"
+}
