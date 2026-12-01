@@ -5,7 +5,8 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
-_IBAN = re.compile(r"\b(?:DE|AT|CH|NL|BE|FR|IT|ES|LU|PL|DK|SE|FI|IE|PT|GB|LI|CZ|SK|HU|EG)\d{2}(?:[ ]?[A-Z0-9]{2,4}){3,8}\b")
+_IBAN_COUNTRIES = "DE|AT|CH|NL|BE|FR|IT|ES|LU|PL|DK|SE|FI|IE|PT|GB|LI|CZ|SK|HU|EG"
+_IBAN = re.compile(r"\b(?:" + _IBAN_COUNTRIES + r")\d{2}(?:[ ]?[A-Z0-9]{2,4}){3,8}\b")
 _EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+")
 _PHONE = re.compile(r"(?<![\w#.,/€-])(?:\+|00|0)\d[\d \-/()]{5,}\d(?![\d,]\d|\w)")
 _SALUTATION = re.compile(r"\b(Herrn?|Frau|Mr\.?|Mrs\.?|Ms\.?|Dr\.?)\s+[A-ZÄÖÜ][a-zäöüß\-]+")

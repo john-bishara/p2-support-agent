@@ -93,7 +93,8 @@ class AnthropicLLM:
             model=self._model, max_tokens=800, system=system,
             messages=[{"role": "user", "content": user or prompt}],
         )
-        usd = (resp.usage.input_tokens * EST_PRICE_IN_PER_MTOK + resp.usage.output_tokens * EST_PRICE_OUT_PER_MTOK) / 1e6
+        usd = (resp.usage.input_tokens * EST_PRICE_IN_PER_MTOK
+               + resp.usage.output_tokens * EST_PRICE_OUT_PER_MTOK) / 1e6
         self._spend_path.parent.mkdir(parents=True, exist_ok=True)
         self._spend_path.write_text(json.dumps({"usd": round(self._spent() + usd, 6)}), encoding="utf-8")
         return "".join(getattr(b, "text", "") for b in resp.content)

@@ -116,7 +116,7 @@ def test_demo_local_health() -> None:
 # ---------- docker (test-docker) ----------
 
 def _get(url: str) -> tuple[int, str]:
-    with urllib.request.urlopen(url, timeout=5) as r:  # noqa: S310 - fixed localhost URL
+    with urllib.request.urlopen(url, timeout=5) as r:
         return r.status, r.read().decode("utf-8")
 
 

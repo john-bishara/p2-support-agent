@@ -191,5 +191,5 @@ def check(raw: str, tool_results: list[dict[str, Any]]) -> GroundingResult:
         if found.relative_dates:
             reasons.append("Blocked: relative date cannot be verified")
         return GroundingResult(not reasons, reasons, draft)
-    except Exception as exc:  # noqa: BLE001 - fail closed on anything unexpected
+    except Exception as exc:
         return GroundingResult(False, [f"Blocked: grounding check error ({type(exc).__name__})"])

@@ -48,7 +48,8 @@ def test_llm_request_log_contains_no_unmasked_pii(ingested: dict[str, Any], sett
     for o in load_orders().values():
         c = o["customer"]
         global_needles.update({c["email"], c["phone"]})
-        global_needles.update(p for p in c["name"].split() if len(p) > 3 and p.isalpha() and p not in {"Outdoor", "Verein"})
+        global_needles.update(
+            p for p in c["name"].split() if len(p) > 3 and p.isalpha() and p not in {"Outdoor", "Verein"})
     senders = {m["id"]: m for m in load_inbox()}
     for m in senders.values():
         global_needles.add(m["from_email"])
