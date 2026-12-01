@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: install
+        run: uv sync --project api && npm --prefix ui install
+      - name: lint
+        run: uv run --project api python -m ruff check api && npm --prefix ui run lint
+      - name: typecheck
+        run: uv run --project api python -m mypy api/src && npm --prefix ui run typecheck
+      - name: test-offline
+        run: uv run --project api python -m pytest api/tests -q -m "not live and not docker" && npm --prefix ui test

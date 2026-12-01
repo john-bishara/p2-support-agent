@@ -1,0 +1,32 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# runtime state
+data/
+outbox/
+api/data/
+api/outbox/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# node
+node_modules/
+ui/.next/
+ui/out/
+ui/test-results/
+ui/playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+
+# os / editor
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

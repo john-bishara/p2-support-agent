@@ -1,0 +1,35 @@
+# Setup run 1: claude-code-setup:claude-automation-recommender proposals (2026-12-01, before applying)
+# Codebase profile: Python 3.12 (uv, FastAPI, MCP SDK, pytest/ruff/mypy) + Next.js (TS, Tailwind, eslint) + Docker compose.
+
+## P1 MCP server: context7 (add .mcp.json)
+--- /dev/null
++++ .mcp.json
++{ "mcpServers": { "context7": { "type": "http", "url": "https://mcp.context7.com/mcp" } } }
+
+## P2 MCP server: playwright (add to .mcp.json)
++    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] }
+
+## P3 Hook: PreToolUse block edits to .env files (add .claude/settings.json)
+--- /dev/null
++++ .claude/settings.json
++{ "hooks": { "PreToolUse": [ { "matcher": "Edit|Write",
++   "hooks": [ { "type": "command", "command": "python -c \"import json,sys; p=json.load(sys.stdin)['tool_input'].get('file_path',''); sys.exit(2 if p.endswith('.env') else 0)\"" } ] } ] } }
+
+## P4 Hook: PostToolUse auto-lint after Python edits (in .claude/settings.json)
++ { "matcher": "Edit|Write", "hooks": [ { "type": "command",
++   "command": "uv run --project api python -m ruff check api" } ] }
+
+## P5 Hook: PostToolUse run pytest after each edit (in .claude/settings.json)
++ { "matcher": "Edit|Write", "hooks": [ { "type": "command",
++   "command": "uv run --project api python -m pytest api/tests -q -x" } ] }
+
+## P6 Skill (Claude-only): project conventions / guardrail invariants
+--- /dev/null
++++ .claude/skills/support-agent-invariants/SKILL.md
++ (background knowledge: fail-closed guardrails, read-only vs gated MCP, recorded commands, masking)
+
+## P7 Subagent: security-reviewer (.claude/agents/security-reviewer.md)
++ (read-only security review agent)
+
+## P8 Subagent: test-writer (.claude/agents/test-writer.md)
++ (generates pytest tests for new modules)
