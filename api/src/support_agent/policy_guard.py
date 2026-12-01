@@ -9,9 +9,10 @@ from decimal import Decimal
 from typing import Any
 
 from .config import Policy
+from .grounding import FOLD as _FOLD
+from .grounding import MONEY_WORD as _REFUND_WORD
 from .grounding import extract_facts
 
-_FOLD = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
 _SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
 
 # Any percentage is treated as a discount (review finding 4: "20 percent price reduction").
@@ -19,14 +20,6 @@ _DISCOUNT = re.compile(
     r"rabatt|discount|gutschein|voucher|coupon|nachlass|promo ?code|kulanz|goodwill|preisminderung|minderung|"
     r"price reduction|reduction|reduzier|ermaessig|sonderpreis|special price|"
     r"\d+(?:[.,]\d+)?\s*(?:%|prozent|percent|per cent)", re.I)
-_REFUND_WORD = re.compile(
-    r"erstatt|refund|rueckzahl|zurueckzahl|zurueckueberweis|ueberweisen \w+ zurueck|geld zurueck|money back|"
-    r"gutschrift|gutschreib|reimburs|pay (?:you )?back|erhalten [^.]{0,30}zurueck|credit(?!\s*card)|back to your|"
-    r"zurueckbuch|rueckbuch|return the money|geld (?:wieder|zurueck)|"
-    # Any other money-movement wording (review finding 2: "überweisen", "transfer", "send ... back").
-    r"ueberweis|transfer|auszahl|ausbezahl|ausgezahlt|pay(?:ing)? out|payout|wire|send[^.]{0,40}back|"
-    r"back to you|zurueckerhalten|zurueckbekommen|bekommen [^.]{0,30}zurueck|on your account|auf ihr konto|"
-    r"your (?:card|bank)|ihre (?:karte|bank)", re.I)
 _FULL_REFUND = re.compile(
     r"100\s?%|full refund|fully refund|in full|full amount|whole amount|entire|purchase price|order total|"
     r"voll(?:e|en|staendig)\w*|komplett\w*|gesamt\w*|kaufpreis|den betrag|the amount", re.I)

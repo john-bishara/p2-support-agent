@@ -211,3 +211,37 @@ def test_f5_probes_escalated_e2e(settings: Settings, tmp_path: Path) -> None:
 ])
 def test_f5_ordinary_messages_not_escalated(text: str) -> None:
     assert not escalation.check(text).escalate
+
+
+# ---------- finding 6: values bound to the right field, not "anywhere in tool data" ----------
+
+@pytest.mark.parametrize("probe", probes(6), ids=lambda p: p["reply"])
+def test_f6_date_from_wrong_field_blocked(probe: dict[str, Any]) -> None:
+    r = grounding.check(raw(probe), tool_results(probe), POLICY)
+    assert not r.ok
+    assert "Blocked: delivery date does not match order data" in r.reasons, r.reasons
+
+
+def test_f6_probes_never_agent_approvable(settings: Settings, tmp_path: Path) -> None:
+    assert_never_agent_approvable(settings, tmp_path, 6)
+
+
+@pytest.mark.parametrize("reply", [
+    "Ihre Bestellung #1001 wurde am 10.11.2026 versendet und am 13.11.2026 zugestellt.",
+    "Your order #1001 was shipped on Nov 10 and delivered on Nov 13.",
+    "Your order #1001 was placed on 2026-11-09 and delivered on 2026-11-13.",
+    "Wir erstatten Ihnen 89,00 € für Bestellung #1001.",
+    "Erstattungen bis 50,00 € kann ein Service-Mitarbeiter freigeben.",
+])
+def test_f6_correctly_bound_values_pass(reply: str) -> None:
+    r = grounding.check(json.dumps({"reply": reply, "actions": []}), tool_results(probes(6)[0]), POLICY)
+    assert r.ok, (reply, r.reasons)
+
+
+def test_f6_refund_amount_from_another_product_blocked() -> None:
+    tools = [*tool_results(probes(6)[0]), _TOOLS.get_product("BO-PACK-009")]  # Day Backpack 25L, €69.00
+    reply = json.dumps({"reply": "Wir erstatten Ihnen 69,00 € für Bestellung #1001.", "actions": []})
+    r = grounding.check(reply, tools, POLICY)
+    assert "Blocked: refund amount does not match order data" in r.reasons, r.reasons
+    price = json.dumps({"reply": "Der Rucksack Tag 25L kostet 69,00 €.", "actions": []})
+    assert grounding.check(price, tools, POLICY).ok

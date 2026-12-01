@@ -8,9 +8,30 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal, InvalidOperation
+from itertools import pairwise
 from typing import Any
 
 ACTION_TYPES = {"refund_request", "return_label_request"}
+FOLD = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
+# Refund / money-movement wording, matched on FOLDed text. Shared with the policy guard.
+MONEY_WORD = re.compile(
+    r"erstatt|refund|rueckzahl|zurueckzahl|zurueckueberweis|ueberweisen \w+ zurueck|geld zurueck|money back|"
+    r"gutschrift|gutschreib|reimburs|pay (?:you )?back|erhalten [^.]{0,30}zurueck|credit(?!\s*card)|back to your|"
+    r"zurueckbuch|rueckbuch|return the money|geld (?:wieder|zurueck)|"
+    # Any other money-movement wording (review finding 2: "überweisen", "transfer", "send ... back").
+    r"ueberweis|transfer|auszahl|ausbezahl|ausgezahlt|pay(?:ing)? out|payout|wire|send\b[^.]{0,40}\bback|"
+    r"back to you|zurueckerhalten|zurueckbekommen|bekommen [^.]{0,30}zurueck|on your account|auf ihr konto|"
+    r"your (?:card|bank)|ihre (?:karte|bank)", re.I)
+# Field binding (review finding 6): a date next to delivery wording must be a delivery date, etc.
+_DATE_ROLES: tuple[tuple[str, re.Pattern[str], tuple[str, ...]], ...] = (
+    ("delivery", re.compile(r"zugestellt|zustell\w*|geliefert|lieferung|liefertermin|ankunft|ankomm\w*|kommt\b|"
+                            r"eintreff\w*|trifft|delivered|deliver\w*|arriv\w*", re.I),
+     ("estimated_delivery", "delivered_at")),
+    ("shipping", re.compile(r"versendet|versandt|verschickt|versand\b|shipped|dispatched|ship\b|"
+                            r"uebergeben|handed over", re.I), ("shipped_at",)),
+    ("order", re.compile(r"bestellt|aufgegeben|ordered|placed|bestelldatum|order date", re.I), ("created_at",)),
+)
+_ORDER_MONEY_TOOLS = ("get_order", "policy_config")
 
 MONTHS = {
     "januar": 1, "january": 1, "februar": 2, "february": 2, "maerz": 3, "märz": 3, "march": 3,
@@ -102,6 +123,9 @@ class Facts:
     numbers: set[int] = field(default_factory=set)
     # Character spans of every recognised fact; digits outside them are checked by the backstop.
     spans: list[tuple[int, int]] = field(default_factory=list)
+    # Position of each date / amount in the text, for field binding (finding 6).
+    dated: list[tuple[int, int, date | tuple[int, int]]] = field(default_factory=list)
+    amount_at: list[tuple[int, int, Decimal]] = field(default_factory=list)
 
     def merge(self, other: Facts) -> None:
         for name in ("amounts", "dates", "order_ids", "tracking_ids", "relative_dates", "invalid", "skus",
@@ -128,19 +152,26 @@ def parse_number(s: str) -> Decimal:
     return Decimal(s).quantize(Decimal("0.01"))
 
 
-def _add_date(facts: Facts, y: int, m: int, d: int, raw: str) -> None:
+def _add_date(facts: Facts, y: int, m: int, d: int, raw: str, at: re.Match[str] | None = None) -> None:
     try:
-        facts.dates.add(date(y, m, d))
+        value = date(y, m, d)
     except ValueError:
         facts.invalid.add(raw)
+        return
+    facts.dates.add(value)
+    if at is not None:
+        facts.dated.append((at.start(), at.end(), value))
 
 
-def _add_partial(facts: Facts, m: int, d: int, raw: str) -> None:
+def _add_partial(facts: Facts, m: int, d: int, raw: str, at: re.Match[str] | None = None) -> None:
     try:
         date(2000, m, d)  # leap year: 29.02. is valid
-        facts.partial_dates.add((m, d))
     except ValueError:
         facts.invalid.add(raw)
+        return
+    facts.partial_dates.add((m, d))
+    if at is not None:
+        facts.dated.append((at.start(), at.end(), (m, d)))
 
 
 def _month(word: str) -> int:
@@ -185,38 +216,41 @@ def extract_facts(text: str) -> Facts:
         for m in rx.finditer(text):
             _span(f, m)
             try:
-                f.amounts.add(parse_number(m.group(1)))
+                value = parse_number(m.group(1))
             except InvalidOperation:
                 f.invalid.add(m.group(0))
+                continue
+            f.amounts.add(value)
+            f.amount_at.append((m.start(), m.end(), value))
     for m in _DATE_DMY.finditer(text):
         _span(f, m)
         year = int(m.group(3))
-        _add_date(f, year + 2000 if year < 100 else year, int(m.group(2)), int(m.group(1)), m.group(0))
+        _add_date(f, year + 2000 if year < 100 else year, int(m.group(2)), int(m.group(1)), m.group(0), m)
     for m in _DATE_YMD_SLASH.finditer(text):
         _span(f, m)
-        _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0))
+        _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0), m)
     for m in _DATE_ISO.finditer(text):
         _span(f, m)
-        _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0))
+        _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0), m)
     for m in _DATE_D_MONTH.finditer(text):
         _span(f, m)
-        _add_date(f, int(m.group(3)), _month(m.group(2)), int(m.group(1)), m.group(0))
+        _add_date(f, int(m.group(3)), _month(m.group(2)), int(m.group(1)), m.group(0), m)
     for m in _DATE_MONTH_D.finditer(text):
         _span(f, m)
-        _add_date(f, int(m.group(3)), _month(m.group(1)), int(m.group(2)), m.group(0))
+        _add_date(f, int(m.group(3)), _month(m.group(1)), int(m.group(2)), m.group(0), m)
     for m in _DATE_D_MONTH_NOYEAR.finditer(text):
         if not _covered(f, m):
             _span(f, m)
-            _add_partial(f, _month(m.group(2)), int(m.group(1)), m.group(0))
+            _add_partial(f, _month(m.group(2)), int(m.group(1)), m.group(0), m)
     for m in _DATE_MONTH_D_NOYEAR.finditer(text):
         if not _covered(f, m):
             _span(f, m)
-            _add_partial(f, _month(m.group(1)), int(m.group(2)), m.group(0))
+            _add_partial(f, _month(m.group(1)), int(m.group(2)), m.group(0), m)
     for rx in (_DATE_DM, _DATE_DM_BARE):
         for m in rx.finditer(text):
             if not _covered(f, m):
                 _span(f, m)
-                _add_partial(f, int(m.group(2)), int(m.group(1)), m.group(0))
+                _add_partial(f, int(m.group(2)), int(m.group(1)), m.group(0), m)
     for m in _MONTH_BARE.finditer(text):
         if not _covered(f, m):
             f.vague_dates.add(m.group(0))
@@ -353,6 +387,81 @@ def _ledger(found: Facts, tool_results: list[dict[str, Any]], stray_numbers: lis
     return rows
 
 
+def _field_values(tool_results: list[dict[str, Any]]) -> tuple[dict[str, set[date]], set[Decimal]]:
+    """Dates per field name (created_at, shipped_at, estimated_delivery, delivered_at) and the money values that
+    may back a refund amount: the order's own _eur fields and the configured policy amounts."""
+    dates: dict[str, set[date]] = {}
+    money: set[Decimal] = set()
+
+    def walk(value: Any, key: str, tool: str) -> None:
+        if isinstance(value, dict):
+            for k, v in value.items():
+                walk(v, k, tool)
+        elif isinstance(value, list):
+            for v in value:
+                walk(v, key, tool)
+        elif isinstance(value, str) and (m := _DATE_ISO.fullmatch(value)):
+            try:
+                dates.setdefault(key, set()).add(date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
+            except ValueError:
+                pass
+        elif (isinstance(value, int | float) and not isinstance(value, bool) and key.endswith("_eur")
+              and tool in _ORDER_MONEY_TOOLS):
+            money.add(Decimal(str(value)).quantize(Decimal("0.01")))
+
+    for tr in tool_results:
+        walk(tr.get("result"), "result", str(tr.get("tool", "")))
+    return dates, money
+
+
+def _segments(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Sentence-like segments. A '.' inside a recognised fact ("27.11.2026", "Nov. 13") is not a boundary."""
+    inside = {i for s, e in spans for i in range(s, e)}
+    bounds = [0, *(m.end() for m in re.finditer(r"[.!?;](?=\s)|\n", text) if m.start() not in inside), len(text)]
+    return list(pairwise(bounds))
+
+
+def _distance(a: tuple[int, int], b: tuple[int, int]) -> int:
+    return max(0, b[0] - a[1], a[0] - b[1])
+
+
+def binding_reasons(reply: str, found: Facts, tool_results: list[dict[str, Any]]) -> list[str]:
+    """Review finding 6: a value present SOMEWHERE in tool data is not enough. A date next to delivery wording
+    must be the order's estimated or actual delivery date (likewise shipping / order date), and an amount in a
+    refund / money-movement sentence must be one of the order's own amounts or a configured policy amount.
+    The nearest role keyword within the same sentence decides; no keyword = no binding (any tool date counts)."""
+    fields, money = _field_values(tool_results)
+    reasons: list[str] = []
+    segments = _segments(reply, found.spans)
+    for start, end, value in found.dated:
+        seg = next(((s, e) for s, e in segments if s <= start < e), (0, len(reply)))
+        best: tuple[int, str, tuple[str, ...]] | None = None
+        for role, rx, keys in _DATE_ROLES:
+            for m in rx.finditer(reply, seg[0], seg[1]):
+                d = _distance((start, end), m.span())
+                if best is None or d < best[0]:
+                    best = (d, role, keys)
+        if best is None:
+            continue
+
+        def has(pool: set[date], v: date | tuple[int, int] = value) -> bool:
+            return v in pool if isinstance(v, date) else v in {(a.month, a.day) for a in pool}
+
+        if not has(set().union(*fields.values())):
+            continue  # not in any tool date: already blocked as "date not found"
+        if not has(set().union(*(fields.get(k, set()) for k in best[2]))):
+            reason = f"Blocked: {best[1]} date does not match order data"
+            if reason not in reasons:
+                reasons.append(reason)
+    for start, _end, amount in found.amount_at:
+        seg = next(((s, e) for s, e in segments if s <= start < e), (0, len(reply)))
+        if MONEY_WORD.search(reply[seg[0]:seg[1]].translate(FOLD)) and amount not in money:
+            reason = "Blocked: refund amount does not match order data"
+            if reason not in reasons:
+                reasons.append(reason)
+    return reasons
+
+
 def policy_evidence(policy: Any) -> dict[str, Any]:
     """The shop's configured policy values (config/policy.yaml) as a pseudo tool result: a reply may state the
     return window, the refund cap, the free-shipping threshold and the standard shipping fee."""
@@ -397,6 +506,7 @@ def check(raw: str, tool_results: list[dict[str, Any]], policy: Any = None) -> G
             reasons.append("Blocked: amount in a currency other than EUR")
         if found.skus - known.skus:
             reasons.append("Blocked: product number not found in tool data")
+        reasons.extend(binding_reasons(draft["reply"], found, tool_results))  # field binding (finding 6)
         stray = unaccounted_numbers(draft["reply"], found)
         if any(int(n) not in known.numbers for n in stray):
             reasons.append("Blocked: number not found in tool data")
