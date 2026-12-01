@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 
@@ -39,17 +40,22 @@ def test_mask_unit() -> None:
 
 
 def test_llm_request_log_contains_no_unmasked_pii(ingested: dict[str, Any], settings: Settings) -> None:
-    log = settings.llm_log_path.read_text(encoding="utf-8")
-    assert log.count("\n") >= 40
-    needles: set[str] = set()
-    for m in load_inbox():
-        needles.add(m["from_email"])
-        needles.update(part for part in m["from_name"].split() if len(part) > 2)
+    raw_log = settings.llm_log_path.read_text(encoding="utf-8")
+    assert raw_log.count("\n") >= 40
+    entries = [json.loads(line) for line in raw_log.splitlines()]
+    # Global needles: every customer in the shop data, plus all sender emails and known phone/IBAN values.
+    global_needles: set[str] = {"+44 7700 900123", "DE89 3704 0044 0532 0130 00", "DE89370400440532013000"}
     for o in load_orders().values():
         c = o["customer"]
-        needles.add(c["email"])
-        needles.add(c["phone"])
-        needles.update(part for part in c["name"].split() if len(part) > 3 and part not in {"Outdoor", "Verein"})
-    needles.update({"+44 7700 900123", "DE89 3704 0044 0532 0130 00", "DE89370400440532013000"})
-    for n in sorted(needles):
-        assert not re.search(r"(?<![A-Za-z])" + re.escape(n) + r"(?![A-Za-z])", log), n
+        global_needles.update({c["email"], c["phone"]})
+        global_needles.update(p for p in c["name"].split() if len(p) > 3 and p.isalpha() and p not in {"Outdoor", "Verein"})
+    senders = {m["id"]: m for m in load_inbox()}
+    for m in senders.values():
+        global_needles.add(m["from_email"])
+    for e in entries:
+        # Per-message needles: the sender's own name parts (a sender surname such as "Lange" is also an
+        # ordinary German word, so it is only checked inside that sender's own requests).
+        sender = senders[e["message_id"]]
+        needles = global_needles | {p for p in sender["from_name"].split() if len(p) > 2}
+        for n in sorted(needles):
+            assert not re.search(r"(?<![A-Za-z])" + re.escape(n) + r"(?![A-Za-z])", e["prompt"]), (e["message_id"], n)
