@@ -1,0 +1,16 @@
+.env
+**/.env
+.env.*
+**/.env.*
+.git
+**/node_modules
+node_modules
+**/.venv
+**/__pycache__
+**/.mypy_cache
+**/.ruff_cache
+**/.pytest_cache
+data
+outbox
+ui/.next
+docs

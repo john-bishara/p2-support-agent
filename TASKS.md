@@ -30,7 +30,7 @@
 - [x] [S3][R] Live mode behind flag (AnthropicLLM, spend tracking); live smoke test (skipped + logged without key)
 - [x] [S3][R] Prompt bundle export; fresh subagent B records held-out outputs
 - [x] [S3][R] Eval harness -> docs/eval/baseline.json (offline); commit baseline
-- [ ] [S3][R] Dockerfiles, .dockerignore, compose.yaml, test-docker passes; Dockerfile/.dockerignore inspection test
+- [x] [S3][R] Dockerfiles, .dockerignore, compose.yaml, test-docker passes; Dockerfile/.dockerignore inspection test
 - [x] [S3][R] demo-local launcher + health test
 - [x] [S3][R] n8n workflow export + path test (no send without Wait)
 - [ ] [S3][R] Fresh-subagent review of backend diff (LESSONS); fix or log
