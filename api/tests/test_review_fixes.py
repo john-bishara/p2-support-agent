@@ -169,3 +169,23 @@ def test_outbox_reply_endpoint_only_after_approval(client: Any, ingested: Any) -
     client.post("/api/drafts/draft-msg-001/approve", headers=AGENT)
     rec = client.get("/api/outbox/replies/msg-001").json()
     assert rec["kind"] == "reply" and rec["sent"] is False and rec["to"] == "lena.hoffmann@example.org"
+
+
+def test_draft_carries_evidence_ledger(ingested: Any) -> None:
+    facts = ingested["msg-003"]["draft"]["grounding"]["facts"]
+    assert {"kind": "date", "value": "2026-12-05", "source": None, "grounded": False} in facts
+    assert {"kind": "tracking ID", "value": "BL4410503650", "source": "get_order", "grounded": True} in facts
+    ok = ingested["msg-001"]["draft"]["grounding"]["facts"]
+    assert ok and all(f["grounded"] for f in ok)
+
+
+@pytest.mark.parametrize("text", [
+    "shipping costs €4.90. For orders", "Der Preis beträgt 24,90 €. Danke", "costs €24.90.",
+])
+def test_prices_at_sentence_end_are_not_dates(text: str) -> None:
+    f = grounding.extract_facts(text)
+    assert not f.invalid and not f.dates
+
+
+def test_short_date_still_parsed() -> None:
+    assert date(2026, 11, 26) in grounding.extract_facts("bestellt am 26.11. bei Ihnen").dates

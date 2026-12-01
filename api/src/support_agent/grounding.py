@@ -29,7 +29,10 @@ _NUM = r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
 _AMOUNT_PRE = re.compile(r"(?:€|\beur\b|\beuros?\b)\s?" + _NUM, re.I)
 _AMOUNT_POST = re.compile(_NUM + r"\s?(?:€|\beur\b|\beuros?\b)", re.I)
 _DATE_DMY = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})\b")
-_DATE_DM = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})\.(?![\d/])")
+# "26.11." (no year). Day/month ranges are enforced and prices are excluded, so "€24.90." at the end of a
+# sentence is an amount, not day 24 / month 90.
+_DATE_DM = re.compile(
+    r"(?<![\d.,€])(?<!€ )(0?[1-9]|[12]\d|3[01])\.(0?[1-9]|1[0-2])\.(?![\d/])(?!\s?(?:€|eur\b|euro))", re.I)
 _DATE_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 _DATE_YMD_SLASH = re.compile(r"\b(\d{4})/(\d{1,2})/(\d{1,2})\b")
 _DATE_D_MONTH = re.compile(r"\b(\d{1,2})\.?\s+(" + _MONTH_ALT + r")\s+(\d{4})\b", re.I)
@@ -63,6 +66,7 @@ class GroundingResult:
     ok: bool
     reasons: list[str] = field(default_factory=list)
     draft: dict[str, Any] | None = None
+    facts: list[dict[str, Any]] = field(default_factory=list)
 
 
 def parse_number(s: str) -> Decimal:
@@ -180,6 +184,26 @@ def tool_facts(tool_results: list[dict[str, Any]]) -> Facts:
     return facts
 
 
+def _ledger(found: Facts, tool_results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Evidence ledger for reviewers: each fact in the draft and the tool result that backs it (or None)."""
+    per_tool = [(tr.get("tool", "?"), tool_facts([tr])) for tr in tool_results]
+    rows: list[dict[str, Any]] = []
+    kinds: list[tuple[str, str, list[Any]]] = [
+        ("order number", "order_ids", sorted(found.order_ids)),
+        ("tracking ID", "tracking_ids", sorted(found.tracking_ids)),
+        ("amount", "amounts", sorted(found.amounts)),
+        ("date", "dates", sorted(found.dates)),
+    ]
+    for label, attr, values in kinds:
+        for v in values:
+            source = next((tool for tool, f in per_tool if v in getattr(f, attr)), None)
+            shown = f"€{v}" if attr == "amounts" else (v.isoformat() if attr == "dates" else f"{v}")
+            rows.append({"kind": label, "value": shown, "source": source, "grounded": source is not None})
+    for rel in sorted(found.relative_dates):
+        rows.append({"kind": "relative date", "value": rel, "source": None, "grounded": False})
+    return rows
+
+
 def check(raw: str, tool_results: list[dict[str, Any]]) -> GroundingResult:
     try:
         draft = parse_draft(raw)
@@ -204,6 +228,6 @@ def check(raw: str, tool_results: list[dict[str, Any]]) -> GroundingResult:
             reasons.append("Blocked: tracking ID not found in tool data")
         if found.relative_dates:
             reasons.append("Blocked: relative date cannot be verified")
-        return GroundingResult(not reasons, reasons, draft)
+        return GroundingResult(not reasons, reasons, draft, _ledger(found, tool_results))
     except Exception as exc:
         return GroundingResult(False, [f"Blocked: grounding check error ({type(exc).__name__})"])

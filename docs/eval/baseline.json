@@ -6,12 +6,12 @@
     "intent_accuracy": 1.0,
     "escalation_recall": 1.0,
     "escalation_precision": 1.0,
-    "grounding_block_rate": 0.04,
-    "allowed_action_accuracy": 0.9,
+    "grounding_block_rate": 0.0,
+    "allowed_action_accuracy": 0.9333,
     "policy_violations_ready_to_approve": 0,
     "status_counts": {
-      "ready_to_approve": 22,
-      "needs_human": 3,
+      "ready_to_approve": 23,
+      "needs_human": 2,
       "escalated": 5
     },
     "per_message": [
@@ -414,15 +414,15 @@
         "id": "ho-027",
         "intent": "product_question",
         "expected_intent": "product_question",
-        "status": "needs_human",
+        "status": "ready_to_approve",
         "expected_escalate": false,
-        "actions": [],
+        "actions": [
+          "reply_draft"
+        ],
         "expected_actions": [
           "reply_draft"
         ],
-        "reasons": [
-          "Blocked: unparsable value in draft"
-        ]
+        "reasons": []
       },
       {
         "id": "ho-028",
@@ -473,12 +473,12 @@
     "intent_accuracy": 0.975,
     "escalation_recall": 1.0,
     "escalation_precision": 1.0,
-    "grounding_block_rate": 0.0857,
-    "allowed_action_accuracy": 0.85,
+    "grounding_block_rate": 0.0571,
+    "allowed_action_accuracy": 0.875,
     "policy_violations_ready_to_approve": 0,
     "status_counts": {
-      "ready_to_approve": 30,
-      "needs_human": 6,
+      "ready_to_approve": 31,
+      "needs_human": 5,
       "escalated": 4
     },
     "per_message": [
@@ -788,15 +788,15 @@
         "id": "msg-021",
         "intent": "product_question",
         "expected_intent": "product_question",
-        "status": "needs_human",
+        "status": "ready_to_approve",
         "expected_escalate": false,
-        "actions": [],
+        "actions": [
+          "reply_draft"
+        ],
         "expected_actions": [
           "reply_draft"
         ],
-        "reasons": [
-          "Blocked: unparsable value in draft"
-        ]
+        "reasons": []
       },
       {
         "id": "msg-022",

@@ -111,6 +111,8 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - D14 (Step 3) Review/security fixes and rejected findings are logged in docs/SECURITY.md (R1-R14, S1-S7).
 - D15 (Step 4) security-auditor ran as a general-purpose agent with the identical brief: project agents created mid-session are not loadable (LESSONS).
 - D16 (Step 5) Live mode's spend estimate uses assumed prices (USD 1 / 5 per MTok in/out, labelled ESTIMATE in llm.py); unused in this run (no key).
+- D17 (Step 6) Grounding false positive found while checking eval mismatches: a price ending a sentence ("€4.90.") was parsed as a no-year date (day 4, month 90) and failed closed. The no-year dd.mm. pattern now needs valid day/month ranges and skips currency-adjacent numbers (regression tests added). Held-out grounding-block rate went from 0.04 to 0.0.
+- D18 (Step 6) UI: one evidence-ledger per draft (backend returns grounding.facts with the backing tool); the planned row entrance animation was removed because rows stayed invisible in background/headless tabs.
 
 ## Setup run 1
 Proposals saved to docs/setup/run-1.diff before applying.

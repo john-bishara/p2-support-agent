@@ -163,7 +163,7 @@ class Pipeline:
             "actions": parsed["actions"] if parsed else [],
             "raw": None if parsed else raw[:2000],
             "tool_results_used": tool_results,
-            "grounding": {"ok": ground.ok, "reasons": ground.reasons},
+            "grounding": {"ok": ground.ok, "reasons": ground.reasons, "facts": ground.facts},
             "guard": {"ok": guard.ok if parsed else False, "reasons": guard.reasons},
         }
         record["reasons"] = reasons
