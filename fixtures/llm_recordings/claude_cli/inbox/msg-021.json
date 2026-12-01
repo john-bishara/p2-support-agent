@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-021",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message.\\n\\nShipping within Germany costs €4.90. Shipping is free for orders of €50.00 or more.\\n\\nIf you have any further questions, please don't hesitate to contact us.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

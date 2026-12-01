@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-002",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nthank you for your message. Your backpack (order #1044, Rucksack Tour 45L) has been shipped with Beispiel Logistik and is on its way. The estimated delivery date is 2026-12-02. You can track the parcel with tracking ID BL4410443572.\\n\\nIf the parcel has not arrived by then, please let us know and we will look into it for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-022",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Ihrer Bestellung #1032 (Hardshelljacke Sturm, 119,00 €). Die Bestellung wurde am 25.11.2026 zugestellt.\\n\\nIhren Wunsch nach einer Erstattung haben wir notiert. Ein Rücksendeetikett stellen wir nach Prüfung durch unser Service-Team bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde. Eine Erstattung wird von einem Mitarbeiter freigegeben. Bitte haben Sie etwas Geduld, bis unser Service-Team sich bei Ihnen meldet.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Kundenservice\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1032\", \"amount_eur\": 119.0}, {\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}"
+  }
+}

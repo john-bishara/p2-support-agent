@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-027",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message.\\n\\nYes, the Headlamp 400 (BO-LAMP-024) is currently out of stock. Unfortunately, I do not have a restock date to share with you at this time.\\n\\nThe Headlamp 400 is a headlamp with 400 lumen of brightness. It is priced at EUR 24.90.\\n\\nIf you would like, you can leave your email address with us and we will check the restock status for you. Please let us know if you have any other questions.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

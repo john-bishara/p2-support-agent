@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-009",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nes tut uns leid, dass Sie in Bestellung #1047 die falschen Schuhe erhalten haben. Wir kümmern uns darum.\\n\\nWir haben Ihre Bestellung geprüft: Bestellt war ein Bergstiefel Fels (Artikelnummer BO-BOOT-012), zugestellt wurde am 26.11.2026 über Beispiel Logistik (Sendungsnummer BL4410473611). Die Rückgabefrist beträgt 30 Tage nach Zustellung und läuft damit bis zum 26.12.2026.\\n\\nBitte senden Sie uns kurz eine Nachricht mit der Artikelbezeichnung oder Größe und, falls möglich, einem Foto des erhaltenen Schuhs. Danach erhalten Sie von uns ein Rücksendeetikett. Die Ware muss unbenutzt und vollständig sein.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1047\"}]}"
+  }
+}

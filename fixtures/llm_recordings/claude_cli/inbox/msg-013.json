@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-013",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for contacting us about order #1008 (Rucksack Tag 25L).\\n\\nOur return policy allows returns within 30 days of delivery. This order was delivered on 2026-10-12, so the 30-day return window has ended and we are unable to accept a return for this item.\\n\\nIf you have any other questions about this order, please reply to this email and we will be happy to help.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

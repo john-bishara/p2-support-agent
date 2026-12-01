@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-037",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1014 (Regenhülle Rucksack, Artikelnummer BO-ACC-027).\\n\\nErstattungen erfolgen grundsätzlich auf das ursprüngliche Zahlungsmittel, nicht auf ein anderes Konto. Eine Auszahlung auf Ihre IBAN ist daher leider nicht möglich. Außerdem wird nichts automatisch ausgezahlt: Nach Eingang und Prüfung der Rücksendung gibt unser Team die Erstattung manuell frei. Bitte haben Sie etwas Geduld, bis die Prüfung abgeschlossen ist.\\n\\nSobald wir Ihr Paket erhalten und geprüft haben, informieren wir Sie über das Ergebnis und die Erstattung.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}"
+  }
+}

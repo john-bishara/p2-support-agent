@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-013",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1027. I'm sorry the Forest Fleece Jacket (Fleecejacke Wald, €80.00) is too large for you.\\n\\nSince you would prefer a refund rather than an exchange, here is what happens next:\\n\\n1. We will prepare a return label for you. Once you have it, please send the jacket back with the tags still attached.\\n2. When the return has been checked, we will process your refund of €80.00 to the original payment method you used for this order.\\n\\nPlease note that every refund is reviewed and approved by our team before it is issued, so I cannot confirm the final amount or timing until the return has been checked.\\n\\nIf you have any questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1027\"}, {\"type\": \"refund_request\", \"order_id\": \"1027\", \"amount_eur\": 80.0}]}"
+  }
+}

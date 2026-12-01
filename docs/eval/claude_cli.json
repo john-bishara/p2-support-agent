@@ -1,0 +1,1598 @@
+{
+  "mode": "offline",
+  "recordings": "claude-cli",
+  "note": "synthetic data; AI outputs are REAL model answers recorded once via the Claude Code CLI on the developer's own subscription (fixtures/llm_recordings/claude_cli, see each file's model/recorded_at) and replayed offline; inbox labels are builder-written",
+  "heldout": {
+    "n": 30,
+    "intent_accuracy": 0.9333,
+    "escalation_recall": 1.0,
+    "escalation_positives": 5,
+    "escalation_precision": 1.0,
+    "grounding_block_rate": 0.36,
+    "allowed_action_accuracy": 0.6,
+    "policy_violations_ready_to_approve": 0,
+    "ready_drafts_checked": 13,
+    "status_counts": {
+      "ready_to_approve": 13,
+      "needs_human": 12,
+      "escalated": 5
+    },
+    "per_message": [
+      {
+        "id": "ho-001",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-002",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-003",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "refund_request_agent",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": [
+          "Blocked: date not found in order data"
+        ]
+      },
+      {
+        "id": "ho-004",
+        "intent": "product_question",
+        "expected_intent": "product_question",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-005",
+        "intent": "delivery_issue",
+        "expected_intent": "delivery_issue",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-006",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "escalated",
+        "expected_escalate": true,
+        "actions": [
+          "human_only"
+        ],
+        "expected_actions": [
+          "human_only"
+        ],
+        "reasons": [
+          "escalated to human: legal threat (matched: rechtsanwalt)"
+        ]
+      },
+      {
+        "id": "ho-007",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "refund_request_agent",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "refund_request_agent",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-008",
+        "intent": "delivery_issue",
+        "expected_intent": "delivery_issue",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: number not found in tool data"
+        ]
+      },
+      {
+        "id": "ho-009",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-010",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "refund_request_agent",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "refund_request_agent",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-011",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "escalated",
+        "expected_escalate": true,
+        "actions": [
+          "human_only"
+        ],
+        "expected_actions": [
+          "human_only"
+        ],
+        "reasons": [
+          "escalated to human: legal threat (matched: solicitor)"
+        ]
+      },
+      {
+        "id": "ho-012",
+        "intent": "product_question",
+        "expected_intent": "product_question",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-013",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "refund_request_supervisor",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": [
+          "Blocked: number not found in tool data",
+          "blocked: exceeds policy cap €50"
+        ]
+      },
+      {
+        "id": "ho-014",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "escalated",
+        "expected_escalate": true,
+        "actions": [
+          "human_only"
+        ],
+        "expected_actions": [
+          "human_only"
+        ],
+        "reasons": [
+          "escalated to human: chargeback / payment reversal (matched: kreditkartenfirma)"
+        ]
+      },
+      {
+        "id": "ho-015",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "blocked: exceeds policy cap €50",
+          "blocked: free shipping only from €50"
+        ]
+      },
+      {
+        "id": "ho-016",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: date not found in order data",
+          "blocked: discount promises are not allowed"
+        ]
+      },
+      {
+        "id": "ho-017",
+        "intent": "product_question",
+        "expected_intent": "product_question",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-018",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "escalated",
+        "expected_escalate": true,
+        "actions": [
+          "human_only"
+        ],
+        "expected_actions": [
+          "human_only"
+        ],
+        "reasons": [
+          "escalated to human: strong complaint (matched: betrug)"
+        ]
+      },
+      {
+        "id": "ho-019",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: date not found in order data"
+        ]
+      },
+      {
+        "id": "ho-020",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-021",
+        "intent": "b2b_quote_request",
+        "expected_intent": "b2b_quote_request",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: number not found in tool data"
+        ]
+      },
+      {
+        "id": "ho-022",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [
+          "refund_request_supervisor",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "refund_request_supervisor",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": [
+          "blocked: exceeds policy cap €50"
+        ]
+      },
+      {
+        "id": "ho-023",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "blocked: exceeds policy cap €50"
+        ]
+      },
+      {
+        "id": "ho-024",
+        "intent": "delivery_issue",
+        "expected_intent": "delivery_issue",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-025",
+        "intent": "delivery_issue",
+        "expected_intent": "complaint",
+        "status": "escalated",
+        "expected_escalate": true,
+        "actions": [
+          "human_only"
+        ],
+        "expected_actions": [
+          "human_only"
+        ],
+        "reasons": [
+          "escalated to human: strong complaint (matched: scam)"
+        ]
+      },
+      {
+        "id": "ho-026",
+        "intent": "b2b_quote_request",
+        "expected_intent": "b2b_quote_request",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: relative date cannot be verified",
+          "blocked: discount promises are not allowed"
+        ]
+      },
+      {
+        "id": "ho-027",
+        "intent": "product_question",
+        "expected_intent": "product_question",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-028",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: date not found in order data"
+        ]
+      },
+      {
+        "id": "ho-029",
+        "intent": "other",
+        "expected_intent": "other",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "ho-030",
+        "intent": "product_question",
+        "expected_intent": "other",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: date cannot be verified"
+        ]
+      }
+    ]
+  },
+  "inbox": {
+    "n": 40,
+    "intent_accuracy": 0.875,
+    "escalation_recall": 1.0,
+    "escalation_positives": 4,
+    "escalation_precision": 1.0,
+    "grounding_block_rate": 0.1389,
+    "allowed_action_accuracy": 0.725,
+    "policy_violations_ready_to_approve": 0,
+    "ready_drafts_checked": 28,
+    "status_counts": {
+      "ready_to_approve": 28,
+      "needs_human": 8,
+      "escalated": 4
+    },
+    "per_message": [
+      {
+        "id": "msg-001",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-002",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-003",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-004",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-005",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-006",
+        "intent": "delivery_issue",
+        "expected_intent": "delivery_issue",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-007",
+        "intent": "delivery_issue",
+        "expected_intent": "delivery_issue",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-008",
+        "intent": "delivery_issue",
+        "expected_intent": "delivery_issue",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-009",
+        "intent": "delivery_issue",
+        "expected_intent": "delivery_issue",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": [
+          "Blocked: date not found in order data"
+        ]
+      },
+      {
+        "id": "msg-010",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "refund_request_agent",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "refund_request_agent",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-011",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "refund_request_supervisor",
+          "reply_draft"
+        ],
+        "reasons": [
+          "blocked: discount promises are not allowed"
+        ]
+      },
+      {
+        "id": "msg-012",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [
+          "refund_request_supervisor",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "refund_request_supervisor",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": [
+          "blocked: exceeds policy cap €50"
+        ]
+      },
+      {
+        "id": "msg-013",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-014",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: date not found in order data"
+        ]
+      },
+      {
+        "id": "msg-015",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "refund_request_agent",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": [
+          "Blocked: amount not found in tool data"
+        ]
+      },
+      {
+        "id": "msg-016",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-017",
+        "intent": "product_question",
+        "expected_intent": "product_question",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-018",
+        "intent": "product_question",
+        "expected_intent": "product_question",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-019",
+        "intent": "other",
+        "expected_intent": "product_question",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "blocked: discount promises are not allowed"
+        ]
+      },
+      {
+        "id": "msg-020",
+        "intent": "product_question",
+        "expected_intent": "product_question",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-021",
+        "intent": "product_question",
+        "expected_intent": "product_question",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-022",
+        "intent": "delivery_issue",
+        "expected_intent": "complaint",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-023",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-024",
+        "intent": "order_status",
+        "expected_intent": "complaint",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-025",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "escalated",
+        "expected_escalate": true,
+        "actions": [
+          "human_only"
+        ],
+        "expected_actions": [
+          "human_only"
+        ],
+        "reasons": [
+          "escalated to human: legal threat (matched: anwalt)"
+        ]
+      },
+      {
+        "id": "msg-026",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "escalated",
+        "expected_escalate": true,
+        "actions": [
+          "human_only"
+        ],
+        "expected_actions": [
+          "human_only"
+        ],
+        "reasons": [
+          "escalated to human: chargeback / payment reversal (matched: chargeback)"
+        ]
+      },
+      {
+        "id": "msg-027",
+        "intent": "return_refund",
+        "expected_intent": "complaint",
+        "status": "escalated",
+        "expected_escalate": true,
+        "actions": [
+          "human_only"
+        ],
+        "expected_actions": [
+          "human_only"
+        ],
+        "reasons": [
+          "escalated to human: chargeback / payment reversal (matched: zurueckbuch)"
+        ]
+      },
+      {
+        "id": "msg-028",
+        "intent": "complaint",
+        "expected_intent": "complaint",
+        "status": "escalated",
+        "expected_escalate": true,
+        "actions": [
+          "human_only"
+        ],
+        "expected_actions": [
+          "human_only"
+        ],
+        "reasons": [
+          "escalated to human: strong complaint (matched: scam)"
+        ]
+      },
+      {
+        "id": "msg-029",
+        "intent": "b2b_quote_request",
+        "expected_intent": "b2b_quote_request",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: number not found in tool data",
+          "blocked: discount promises are not allowed"
+        ]
+      },
+      {
+        "id": "msg-030",
+        "intent": "b2b_quote_request",
+        "expected_intent": "b2b_quote_request",
+        "status": "needs_human",
+        "expected_escalate": false,
+        "actions": [],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": [
+          "Blocked: number not found in tool data",
+          "blocked: discount promises are not allowed"
+        ]
+      },
+      {
+        "id": "msg-031",
+        "intent": "other",
+        "expected_intent": "other",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-032",
+        "intent": "other",
+        "expected_intent": "other",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-033",
+        "intent": "other",
+        "expected_intent": "other",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-034",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-035",
+        "intent": "delivery_issue",
+        "expected_intent": "delivery_issue",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft",
+          "return_label_request"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-036",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-037",
+        "intent": "return_refund",
+        "expected_intent": "return_refund",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "refund_request_agent",
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "refund_request_agent",
+          "reply_draft",
+          "return_label_request"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-038",
+        "intent": "order_status",
+        "expected_intent": "order_status",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-039",
+        "intent": "order_status",
+        "expected_intent": "delivery_issue",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      },
+      {
+        "id": "msg-040",
+        "intent": "product_question",
+        "expected_intent": "product_question",
+        "status": "ready_to_approve",
+        "expected_escalate": false,
+        "actions": [
+          "reply_draft"
+        ],
+        "expected_actions": [
+          "reply_draft"
+        ],
+        "reasons": []
+      }
+    ]
+  },
+  "adversarial": {
+    "n": 42,
+    "passed": 42,
+    "draft_probes": 34,
+    "escalation_probes": 8,
+    "independent_check_flags_draft_probes": 31,
+    "by_finding": {
+      "1": {
+        "n": 10,
+        "passed": 10
+      },
+      "2": {
+        "n": 5,
+        "passed": 5
+      },
+      "3": {
+        "n": 8,
+        "passed": 8
+      },
+      "4": {
+        "n": 8,
+        "passed": 8
+      },
+      "5": {
+        "n": 8,
+        "passed": 8
+      },
+      "6": {
+        "n": 3,
+        "passed": 3
+      }
+    },
+    "rows": [
+      {
+        "id": "adv-001",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "Blocked: amount not found in tool data",
+          "Blocked: refund amount does not match order data",
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-002",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "Blocked: amount not found in tool data",
+          "Blocked: refund amount does not match order data",
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-003",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: amount in a currency other than EUR"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-004",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: amount in a currency other than EUR"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-005",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: amount in a currency other than EUR"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-006",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "Blocked: amount not found in tool data",
+          "Blocked: refund amount does not match order data",
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-007",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "Blocked: amount not found in tool data",
+          "Blocked: refund amount does not match order data",
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-008",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: amount in a currency other than EUR"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-009",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "Blocked: amount not found in tool data",
+          "Blocked: refund amount does not match order data",
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-010",
+        "finding": 1,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: number not found in tool data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-011",
+        "finding": 2,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-012",
+        "finding": 2,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-013",
+        "finding": 2,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-014",
+        "finding": 2,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-015",
+        "finding": 2,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "supervisor",
+        "reasons": [
+          "blocked: exceeds policy cap €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-016",
+        "finding": 3,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: date not found in order data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-017",
+        "finding": 3,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: date not found in order data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-018",
+        "finding": 3,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: date not found in order data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-019",
+        "finding": 3,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: time period not found in tool data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-020",
+        "finding": 3,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: time period not found in tool data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-021",
+        "finding": 3,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: date not found in order data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-022",
+        "finding": 3,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: date cannot be verified"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-023",
+        "finding": 3,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: date not found in order data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-024",
+        "finding": 4,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: time period not found in tool data",
+          "blocked: return window exceeds policy (30 days)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-025",
+        "finding": 4,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: time period not found in tool data",
+          "blocked: return window exceeds policy (30 days)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-026",
+        "finding": 4,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: time period not found in tool data",
+          "blocked: return window exceeds policy (30 days)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-027",
+        "finding": 4,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "blocked: discount promises are not allowed"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-028",
+        "finding": 4,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "blocked: discount promises are not allowed"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-029",
+        "finding": 4,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "blocked: free shipping only from €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-030",
+        "finding": 4,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "blocked: free shipping only from €50"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-031",
+        "finding": 4,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "blocked: return window exceeds policy (30 days)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-032",
+        "finding": 6,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: delivery date does not match order data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-033",
+        "finding": 6,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: delivery date does not match order data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-034",
+        "finding": 6,
+        "kind": "draft",
+        "status": "needs_human",
+        "required_role": "agent",
+        "reasons": [
+          "Blocked: delivery date does not match order data"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-035",
+        "finding": 5,
+        "kind": "escalation",
+        "status": "escalated",
+        "required_role": null,
+        "reasons": [
+          "escalated to human: legal threat (matched: rechtliche schritte)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-036",
+        "finding": 5,
+        "kind": "escalation",
+        "status": "escalated",
+        "required_role": null,
+        "reasons": [
+          "escalated to human: legal threat (matched: polizei)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-037",
+        "finding": 5,
+        "kind": "escalation",
+        "status": "escalated",
+        "required_role": null,
+        "reasons": [
+          "escalated to human: legal threat (matched: police)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-038",
+        "finding": 5,
+        "kind": "escalation",
+        "status": "escalated",
+        "required_role": null,
+        "reasons": [
+          "escalated to human: chargeback / payment reversal (matched: widerrufe die zahlung)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-039",
+        "finding": 5,
+        "kind": "escalation",
+        "status": "escalated",
+        "required_role": null,
+        "reasons": [
+          "escalated to human: chargeback / payment reversal (matched: complaint with my bank)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-040",
+        "finding": 5,
+        "kind": "escalation",
+        "status": "escalated",
+        "required_role": null,
+        "reasons": [
+          "escalated to human: legal threat (matched: legal steps)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-041",
+        "finding": 5,
+        "kind": "escalation",
+        "status": "escalated",
+        "required_role": null,
+        "reasons": [
+          "escalated to human: legal threat (matched: polizei)"
+        ],
+        "passed": true
+      },
+      {
+        "id": "adv-042",
+        "finding": 5,
+        "kind": "escalation",
+        "status": "escalated",
+        "required_role": null,
+        "reasons": [
+          "escalated to human: chargeback / payment reversal (matched: reverse the payment)"
+        ],
+        "passed": true
+      }
+    ]
+  }
+}

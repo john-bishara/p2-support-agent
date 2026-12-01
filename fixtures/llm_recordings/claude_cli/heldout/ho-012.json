@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-012",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage zu unserem Schlafsack Winter -15 (BO-SLEEP-005).\\n\\nDer Schlafsack ist laut Produktbeschreibung für einen Komfortbereich bis -15 Grad ausgelegt. Aktuell kostet er 99,00 €, und er ist auf Lager.\\n\\nFür Ihre Wintertour in Skandinavien empfehlen wir, die tatsächlichen Temperaturen Ihrer Reiseroute einzuplanen und den Schlafsack bei Bedarf mit einer Isomatte und einem passenden Zwischenschlafsack zu kombinieren. Bei weiteren Fragen zur Eignung für Ihre Bedingungen helfen wir Ihnen gerne weiter.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

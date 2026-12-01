@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-016",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie uns Ihre Erfahrungen mit den Bergstiefeln Fels aus Bestellung #1031 mitteilen. Es tut uns leid, dass Sie enttäuscht sind. Dass die Schnürhaken angelaufen sind und das Leder an der Spitze nach drei Touren stark mitgenommen aussieht, nehmen wir ernst.\\n\\nEinen Gutschein als Entschädigung können wir Ihnen an dieser Stelle leider nicht zusagen. Ihre Beanstandung haben wir an unser Service-Team weitergeleitet, das den Zustand der Stiefel prüft und sich dann direkt bei Ihnen meldet.\\n\\nFalls Sie es sich doch noch anders überlegen und die Stiefel zurücksenden möchten: Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Ihre Bestellung wurde am 15.11.2026 zugestellt, die Rückgabefrist endet also am 15.12.2026. Die Ware muss dabei unbenutzt und vollständig sein. Ein Rücksendeetikett stellt unser Service-Team nach Prüfung bereit, die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

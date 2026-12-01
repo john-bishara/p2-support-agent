@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-005",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung 1045 (Schlafsack Winter -15) wurde laut unserer Sendungsverfolgung am 23.11.2026 zugestellt. Die Sendung wurde am 20.11.2026 an Beispiel Logistik übergeben, die Sendungsnummer lautet BL4410453585.\\n\\nFalls Sie das Paket nicht erhalten haben, sollten Sie zunächst bei Nachbarn oder in der Hausgemeinschaft nachfragen. Melden Sie sich bei uns, wenn Sie es danach immer noch nicht finden, dann prüfen wir den Fall gemeinsam mit dem Versanddienstleister.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

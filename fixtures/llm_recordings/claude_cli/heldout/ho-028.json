@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-028",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Rückmeldung und dass Sie uns das mitteilen. Es tut uns leid, dass die Anleitung zum Benzinkocher Expedition aus Bestellung 1042 nur auf Englisch beilag und der Kocher länger zum Vorheizen braucht, als Sie erwartet hatten. Wir nehmen beides als Feedback an und geben es an unser Team weiter.\\n\\nSchön zu hören, dass der Kocher funktioniert und Sie ihn behalten möchten.\\n\\nFalls Sie es sich doch noch anders überlegen sollten: Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, sofern sie unbenutzt und vollständig sind. Die Zustellung erfolgte am 14.11.2026, die Rückgabefrist endet also am 14.12.2026.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

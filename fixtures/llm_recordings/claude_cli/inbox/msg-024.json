@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-024",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nes tut uns leid, dass Sie uns telefonisch nicht erreicht haben. Vielen Dank für Ihre Geduld.\\n\\nIhre Bestellung #1037 wurde am 29.11.2026 versandt und ist derzeit unterwegs. Der Versanddienstleister ist Beispiel Logistik, die Sendungsnummer lautet BL4410373481. Der voraussichtliche Liefertermin ist der 03.12.2026. Eine Zustellung wurde bisher noch nicht bestätigt.\\n\\nSie können den aktuellen Status jederzeit unter Angabe der Sendungsnummer BL4410373481 bei Beispiel Logistik verfolgen. Sollte die Sendung bis zum 03.12.2026 nicht eingetroffen sein, melden Sie sich bitte bei uns, dann prüfen wir den Vorgang weiter.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

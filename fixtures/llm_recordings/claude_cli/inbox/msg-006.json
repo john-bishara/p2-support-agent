@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-006",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order #1038. I'm sorry to hear the cook set has not arrived.\\n\\nOur records show that the parcel (tracking ID BL4410383494, carrier Beispiel Logistik) was shipped on 2026-11-25 and marked as delivered on 2026-11-28. Our policy states that the delivery address cannot be changed once a parcel has been shipped.\\n\\nOur support team will look into this with the carrier and get back to you on next steps. In the meantime, please check with your household, neighbours, or any collection point the carrier may have used, and let us know if you find anything.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1038\"}]}"
+  }
+}

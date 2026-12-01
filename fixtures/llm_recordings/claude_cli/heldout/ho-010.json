@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-010",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Bestellung 1014. Wir haben Ihre Rücksendung der Regenhülle Rucksack (Artikelnummer BO-ACC-027) erhalten und bearbeiten sie.\\n\\nNach Eingang und Prüfung der Rücksendung erstatten wir den Kaufpreis auf das ursprüngliche Zahlungsmittel. Sobald die Prüfung abgeschlossen ist, meldet sich unser Team bei Ihnen. Das Rücksendeetikett stellen wir Ihnen separat zur Verfügung.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}, {\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-007",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1038. Our records show the Kochset Duo (SKU BO-STOVE-019) was delivered on 28 November 2026. Our returns policy allows returns within 30 days of delivery, provided the item is unused and complete. Your request is within that window and the item is sealed, so it is eligible.\\n\\nI have passed your request to our service team, who will review it and send you a return label. Returns within Germany are free of charge for you.\\n\\nOnce the returned item has been received and checked, the refund will go back to your original payment method. Refunds are approved by a member of our team, so there is no automatic payout. Your refund for the item is EUR 45.00.\\n\\nIf you have any questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1038\"}, {\"type\": \"refund_request\", \"order_id\": \"1038\", \"amount_eur\": 45.0}]}"
+  }
+}

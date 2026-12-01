@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-035",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Bedauern über die defekten Trekkingstöcke aus Bestellung #1053, die am 28.11.2026 bei Ihnen angekommen sind.\\n\\nUnser Service-Team prüft den Fall. Sobald die Prüfung abgeschlossen ist, stellen wir Ihnen ein Rücksendeetikett zur Verfügung. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Über die Erstattung informieren wir Sie nach der Prüfung der Rücksendung.\\n\\nBitte antworten Sie auf diese E-Mail, falls Sie uns vorab Fotos des Schadens senden möchten. Das hilft uns, den Fall schneller zu bearbeiten.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1053\"}, {\"type\": \"refund_request\", \"order_id\": \"1053\", \"amount_eur\": 39.9}]}"
+  }
+}

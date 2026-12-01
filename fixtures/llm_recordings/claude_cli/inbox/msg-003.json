@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-003",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1050 (Wanderschuh Trail GTX) wurde am 28.11.2026 an Beispiel Logistik übergeben und ist unterwegs. Das voraussichtliche Lieferdatum ist der 03.12.2026. Die Sendungsnummer lautet BL4410503650, damit können Sie den aktuellen Stand auch selbst verfolgen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

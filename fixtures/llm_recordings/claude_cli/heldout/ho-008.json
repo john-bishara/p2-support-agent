@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-008",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Bedauern über die Situation mit Bestellung #1035.\\n\\nLaut unserer Sendungsverfolgung (Sendungsnummer BL4410353455, Versand am 21.11.2026) wurde das Paket am 29.11.2026 zugestellt. Wir verstehen, dass Sie den Schlafsack Daune -5 nicht erhalten haben, und nehmen das ernst.\\n\\nSo gehen wir weiter:\\n1. Wir prüfen den Zustellvorgang bei unserem Versanddienstleister Beispiel Logistik und klären, wo die Sendung zugestellt wurde.\\n2. Sollte sich das Paket nicht finden lassen, kümmern wir uns um die weitere Klärung. Eine Erstattung erfolgt auf Ihr ursprüngliches Zahlungsmittel, sobald der Vorgang geprüft und von unserem Team freigegeben wurde. Eine automatische Auszahlung findet nicht statt.\\n3. Bitte prüfen Sie noch einmal in Ruhe, ob das Paket an einem anderen Ort abgelegt wurde (z. B. Hausmeister, Paketshop, Briefkasten oder Garage).\\n\\nWir melden uns bei Ihnen telefonisch unter [PHONE], sobald wir den Stand der Nachforschung haben. Falls Sie vorher Fragen haben, antworten Sie gerne auf diese E-Mail.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

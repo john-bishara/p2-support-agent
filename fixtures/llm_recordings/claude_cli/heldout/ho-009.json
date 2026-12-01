@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-009",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. I checked order 1051 (Stirnlampe 400, 1 x €24.90 plus €4.90 shipping, total €29.80). It was created on 2026-11-30 and is currently in processing. It has not shipped yet, so no tracking number has been issued and there is no estimated delivery date. You will receive a shipping email with your tracking number once the parcel has been dispatched.\\n\\nIf you have any further questions, please reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

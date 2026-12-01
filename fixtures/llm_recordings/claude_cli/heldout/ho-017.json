@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-017",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message about the Summit Expedition Tent 3P (BO-TENT-003).\\n\\nOur product information describes this tent as a storm-proof tent for 3 people. I don't have details on how comfortable it is for three people, such as floor dimensions or interior space, or on its performance in exposed ridge conditions beyond that storm-proof description. Rather than guess, I'd suggest checking the full product specifications on our website, or letting our service team answer these questions directly. They can also tell you whether it suits your planned use.\\n\\nThe tent is currently in stock at a price of 249.00 EUR.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}"
+  }
+}

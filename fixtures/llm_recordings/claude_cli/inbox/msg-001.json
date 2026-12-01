@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-001",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Ihr Trekkingzelt Alpin 2P (Bestellung #1043) wurde am 27.11.2026 versendet. Der Versand erfolgt mit Beispiel Logistik unter der Sendungsnummer BL4410430017. Die voraussichtliche Lieferung ist für den 03.12.2026 vorgesehen.\\n\\nSie können den Sendungsstatus mit dieser Sendungsnummer direkt beim Paketdienst verfolgen. Sollte sich etwas am Liefertermin ändern oder das Paket nicht wie geplant ankommen, melden Sie sich gerne bei uns.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}"
+  }
+}

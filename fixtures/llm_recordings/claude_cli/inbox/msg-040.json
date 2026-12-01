@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-040",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Die Stirnlampe 400 (BO-LAMP-024) ist derzeit leider nicht auf Lager. Einen Termin für die Wiederverfügbarkeit können wir Ihnen zum jetzigen Zeitpunkt nicht nennen. Bitte schauen Sie in unserem Shop gerne wieder vorbei, dort sehen Sie den aktuellen Lagerstatus.\\n\\nBei weiteren Fragen melden Sie sich gerne jederzeit.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

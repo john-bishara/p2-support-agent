@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-026",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte Damen und Herren,\\n\\nvielen Dank für Ihre Anfrage zu den Schlafsäcken für die Klassenfahrt.\\n\\nDer Schlafsack Daune -5 (Artikelnummer BO-SLEEP-004) ist aktuell verfügbar. Der Listenpreis liegt bei 79,00 EUR pro Stück (Stand heute, inkl. MwSt.). Ein Angebot für Schulen mit Rechnung und Lieferung an die Schuladresse erstellt unser Vertriebsteam. Der Kundenservice kann keine Sonderpreise nennen. Das Vertriebsteam meldet sich bei Ihnen zu Preis, Rechnungsstellung und Lieferung.\\n\\nBitte teilen Sie uns bei Rückfragen Ihre Telefonnummer bzw. die gewünschte Kontaktperson mit, falls sich diese seit Ihrer Nachricht geändert hat.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

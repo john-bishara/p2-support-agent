@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-015",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for contacting us. We have received your return request for order #1013, which contains the Mikrofaserhandtuch (microfiber towel) and the Packsack-Set (dry bags). Your order was delivered on 2026-11-24, so it is within our 30-day return window.\\n\\nTo be eligible, the items must be unused and complete, including all parts that came with them. Once we have received and checked the returned items, the refund will go back to your original payment method. Our team reviews and approves every refund personally, so we will confirm the final amount with you.\\n\\nWe will send you the return label for this order shortly. Please keep the original packaging if possible.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 40.9}]}"
+  }
+}

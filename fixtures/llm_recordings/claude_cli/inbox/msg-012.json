@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-012",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1031. Laut unseren Unterlagen wurden die Bergstiefel Fels (Artikelnummer BO-BOOT-012) am 15.11.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurücksenden. Die Ware muss unbenutzt und vollständig sein.\\n\\nUnser Service-Team prüft Ihre Rücksendung und stellt Ihnen danach ein Rücksendeetikett bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n\\nSobald die Rücksendung bei uns eingegangen und geprüft ist, erstatten wir den Kaufpreis von 149,00 EUR. Die Sendungsnummer Ihrer Lieferung lautet BL4410313403.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1031\"}, {\"type\": \"refund_request\", \"order_id\": \"1031\", \"amount_eur\": 149.0}]}"
+  }
+}

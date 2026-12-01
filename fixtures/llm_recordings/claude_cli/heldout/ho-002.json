@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-002",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Your order #1044 (Tour Backpack 45L) has been shipped by Beispiel Logistik on 2026-11-28.\\n\\nTracking number: BL4410443572\\nEstimated delivery: 2026-12-02\\n\\nYou can use the tracking number on the Beispiel Logistik website to follow the parcel. Please note that the delivery date is an estimate. If you want to be sure someone is at home, please check the tracking page on the day of delivery.\\n\\nIf you have any further questions, please don't hesitate to contact us.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

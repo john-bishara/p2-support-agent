@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-010",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1012 wurde am 22.11.2026 zugestellt. Die Rückgabefrist von 30 Tagen nach Zustellung ist daher noch offen, und eine Rückgabe der Trinkflasche (Trinkflasche Edelstahl 1L) ist möglich.\\n\\nBitte beachten Sie: Der Artikel muss unbenutzt und vollständig sein.\\n\\nUnser Team prüft Ihre Rückgabe und Erstattung und meldet sich bei Ihnen mit dem weiteren Vorgehen, einschließlich des Rücksendeetiketts und des Erstattungsbetrags.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1012\"}, {\"type\": \"refund_request\", \"order_id\": \"1012\", \"amount_eur\": 30.0}]}"
+  }
+}

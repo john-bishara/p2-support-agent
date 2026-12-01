@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-022",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht, und es tut uns leid, dass Ihre Bestellung #1035 so lange unterwegs war.\\n\\nIhr Schlafsack Daune -5 wurde am 21.11.2026 versandt. Der voraussichtliche Liefertermin war der 25.11.2026. Zugestellt wurde die Sendung am 29.11.2026 durch Beispiel Logistik (Sendungsnummer BL4410353455). Unsere Standardlieferzeit beträgt 2–4 Werktage nach Versand, die Zustellung hat also deutlich länger gedauert, als wir Ihnen zusagen möchten.\\n\\nWenn Sie Fragen zur Sendung haben oder wir Ihnen anderweitig helfen können, melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

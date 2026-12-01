@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-024",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Unannehmlichkeiten. Zu Bestellung #1057 (Sendungsnummer BL4410573741, zugestellt am 13.11.2026) haben wir Ihre Angaben aufgenommen: Die Hardshelljacke Sturm ist bei Ihnen angekommen, die Campinglaterne (Artikelnummer BO-LAMP-028) fehlt.\\n\\nWir prüfen den Vorgang jetzt. Bitte schicken Sie uns, falls möglich, Fotos des beschädigten Ppakets und des aufgerissenen Klebebands. Bewahren Sie bitte das Paket und die Verpackung noch auf.\\n\\nSobald die Prüfung abgeschlossen ist, melden wir uns mit dem Ergebnis bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1057\", \"amount_eur\": 32.9}]}"
+  }
+}

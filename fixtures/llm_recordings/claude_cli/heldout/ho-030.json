@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-030",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for planning a visit to Germany in January.\\n\\nUnfortunately, I do not have information about a physical store or its opening hours. I would not want to give you incorrect details, so please check with our service team before you travel. They can confirm whether a store location is available to visit and, if so, its current opening hours.\\n\\nWe are happy to help with any questions about your orders, deliveries, or returns in the meantime.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

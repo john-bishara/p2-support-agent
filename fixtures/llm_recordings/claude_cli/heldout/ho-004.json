@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-004",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage.\\n\\nJa, der Wanderschuh Trail GTX (BO-BOOT-011) ist ein wasserdichter Wanderschuh mit Membran. Für Wanderungen im Mittelgebirge bei Regen ist er entsprechend ausgelegt.\\n\\nDer Schuh ist aktuell auf Lager. Der Preis beträgt 139,00 EUR.\\n\\nBei weiteren Fragen zu Größe oder Passform helfen wir Ihnen gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

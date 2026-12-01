@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-015",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order 1019. Our records show two Isomatte Ultraleicht (SKU BO-MAT-015) at €64.90 each, delivered on 2026-09-27, for a total of €129.80 with free shipping.\\n\\nWe are checking whether these mats are eligible for return under our current return policy, and we will confirm the next steps with you as soon as we have an answer. Any refund above €50.00 requires approval from a team lead, so please allow us some time to process your request.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1019\", \"amount_eur\": 129.8}]}"
+  }
+}

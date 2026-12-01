@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-032",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir haben Ihre Anfrage erhalten und bestätigen, dass Sie vom Newsletter abgemeldet werden möchten. Ein Mitarbeiter von Beispiel Outdoor GmbH wird die Abmeldung bearbeiten und sich bei Bedarf noch einmal bei Ihnen melden.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

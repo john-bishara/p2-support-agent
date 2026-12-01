@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-021",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your enquiry about the Day Backpack 25L (BO-PACK-009) for your company hiking day.\\n\\nThe backpack is currently in stock, and we have enough units for your order of 20. The list price is EUR 69.00 per unit. We cannot quote special or volume prices through customer service, so I have passed your request to our sales team for business customers. They will prepare a quote for 20 units, including volume pricing and an invoice made out to your company. They can reach you at [PHONE].\\n\\nFor delivery, our standard shipping takes 2–4 working days after dispatch, with shipments made by Beispiel Logistik. Our sales team can confirm the delivery time to Frankfurt together with the quote.\\n\\nBest regards,\\nCustomer Service\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

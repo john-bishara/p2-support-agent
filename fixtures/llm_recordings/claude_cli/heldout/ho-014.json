@@ -1,0 +1,9 @@
+{
+  "message_id": "ho-014",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}"
+  }
+}

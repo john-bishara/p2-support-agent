@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-039",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1056 (Rucksack Tour 45L).\\n\\nThe order has not shipped yet, so the delivery address may still be changeable. I can't confirm that a change is possible from here, though. Our support team needs to check it with the warehouse before the parcel leaves. Please send us your new full delivery address, including street, house number, postal code, city, and country, and we will check it as soon as possible. If the parcel has already left the warehouse by then, we won't be able to change the address and will let you know what options remain.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

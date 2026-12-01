@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-008",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message, and I am sorry that your fleece jacket (order #1046) has not arrived yet.\\n\\nOur records show that the order was shipped on 24 November 2026 with Beispiel Logistik, tracking ID BL4410463598. The estimated delivery date was 27 November 2026, and we have no confirmed delivery yet. Our system currently shows the status as \\\"shipped\\\" without any new tracking updates.\\n\\nWe will look into this with the carrier and contact you as soon as we have an update. If you have any further information, such as a delivery notice or a neighbour who may have received the parcel, please reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}"
+  }
+}

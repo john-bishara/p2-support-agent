@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-031",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und Ihr Interesse an einer Tätigkeit bei Beispiel Outdoor GmbH.\\n\\nZu aktuell offenen Stellen im Lager kann ich Ihnen leider keine verlässliche Auskunft geben. Ich leite Ihre Anfrage an unser zuständiges Team weiter, damit sich jemand bei Ihnen meldet.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

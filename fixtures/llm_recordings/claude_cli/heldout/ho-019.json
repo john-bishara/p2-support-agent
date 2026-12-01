@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-019",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for letting us know about the pilling on your Forest Fleece Jacket from order 1048. We're sorry the quality didn't meet your expectations, especially after only two gentle washes. We have passed your feedback to our product team.\\n\\nFor your information: items can be returned within 30 days of delivery, provided they are unused and complete. Your order was delivered on 16.11.2026, so the return window runs until 16.12.2026. If you would like to return the jacket within that window, please reply to this email and we will send you the next steps.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

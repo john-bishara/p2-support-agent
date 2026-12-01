@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-030",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your inquiry about the Alpine Trekking Tent 2P (BO-TENT-002) for Hillside Outdoor School.\\n\\nQuotes for schools and other business customers are prepared by our sales team, so I have passed your request on to them. Customer service cannot issue special prices. For your information, the standard list price is EUR 129.90 per tent. We currently have 12 units in stock, so the sales team will also confirm availability and delivery time for the 40 tents you need.\\n\\nIf you have any other questions in the meantime, please let me know.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}"
+  }
+}

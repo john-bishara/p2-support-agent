@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-017",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nthank you for your message. Yes, the Trail GTX Hiking Boot (BO-BOOT-011) is waterproof. It is a waterproof hiking boot with a membrane.\\n\\nThe boot is currently in stock. Please let us know if you have any other questions.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

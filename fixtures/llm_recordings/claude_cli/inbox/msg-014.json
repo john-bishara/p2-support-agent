@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-014",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1020 (Familienzelt Weite 4P).\\n\\nLaut Tracking wurde Ihre Bestellung am 18.11.2026 zugestellt. Nach unserer Rückgabebedingung können Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Die Rückgabefrist für diese Bestellung endet daher am 18.12.2026.\\n\\nWenn Sie das Zelt zurückgeben möchten, melden Sie sich bitte rechtzeitig bei uns. Wir senden Ihnen dann gern ein Rücksendeetikett zu.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}"
+  }
+}

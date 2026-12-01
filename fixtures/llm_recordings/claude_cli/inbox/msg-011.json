@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-011",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1027 (Fleecejacke Wald, SKU BO-JACK-007, delivered on 2026-11-20).\\n\\nWe can arrange the return of the fleece jacket. Once the returned item has been received and checked, we will process your refund to the original payment method. Refunds are approved by our team after that check, so we cannot confirm the refund amount in this message.\\n\\nWe are unable to add a voucher or change our standard refund terms, but we are happy to help with the return itself.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1027\"}]}"
+  }
+}

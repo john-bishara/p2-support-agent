@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-018",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndas Trekkingzelt Alpin 2P (BO-TENT-002) ist für 2 Personen ausgelegt und wiegt 2,1 kg.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

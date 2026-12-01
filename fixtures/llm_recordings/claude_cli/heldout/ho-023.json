@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-023",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for contacting us about order 1055 (Trekkingzelt Alpin 2P, 129.90 EUR). I understand you have changed your mind.\\n\\nThe order has been shipped with Beispiel Logistik (tracking ID BL4410553715). The estimated delivery date is 2026-12-02, and it has not been delivered yet.\\n\\nOur return policy allows returns within 30 days of delivery, and items must be unused and complete. Because the parcel has not been delivered, the return period has not started yet. Once it arrives, you can request a return. Please do not open the parcel until you have decided, and keep the item unused and complete.\\n\\nPlease also note that refunds are not paid out automatically. After the returned item has been checked, a member of our team approves the refund, and it goes back to your original payment method. I am not able to confirm an immediate refund.\\n\\nIf you have any other questions, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

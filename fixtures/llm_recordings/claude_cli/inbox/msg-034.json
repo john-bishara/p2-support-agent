@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-034",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Your order #1052 for two Campinglaterne (SKU BO-LAMP-028) was shipped on 2026-11-28 with our carrier Beispiel Logistik. It is currently in transit and has not been delivered yet. The estimated delivery date is 2026-12-02.\\n\\nYou can follow the shipment with tracking number BL4410523676 on the Beispiel Logistik website.\\n\\nIf the parcel has not arrived by 2026-12-02, please reply to this email and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-001",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Anfrage. Ihre Bestellung 1043 (Trekkingzelt Alpin 2P) wurde am 27.11.2026 versandt und ist unterwegs mit Beispiel Logistik. Die voraussichtliche Lieferung ist für den 03.12.2026 vorgesehen. Die Sendungsnummer lautet BL4410430017, damit können Sie den aktuellen Stand direkt beim Versanddienstleister verfolgen.\\n\\nBitte beachten Sie, dass es sich um eine voraussichtliche Lieferzeit handelt. Sollte sich am Liefertermin etwas ändern, melden wir uns bei Ihnen.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

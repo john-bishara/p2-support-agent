@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import sys
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,12 @@ from .pipeline import Pipeline
 
 NOTE = ("mechanism demo on synthetic data and recorded AI outputs (offline); held-out recordings were produced "
         "by a separate agent acting as the model, not by a live API")
+NOTE_CLI = ("synthetic data; AI outputs are REAL model answers recorded once via the Claude Code CLI on the "
+            "developer's "
+            "own subscription (fixtures/llm_recordings/claude_cli, see each file's model/recorded_at) and replayed "
+            "offline; inbox labels are builder-written")
+# Which recordings an eval replays: the scripted demo set (deliberately bad drafts included) or the real CLI run.
+RECORDINGS = {"scripted": "{split}", "claude-cli": "claude_cli/{split}"}
 
 
 def _labels(settings: Settings, split: str) -> dict[str, dict[str, Any]]:
@@ -140,11 +147,11 @@ def predicted_actions(record: dict[str, Any], approvals: list[dict[str, Any]]) -
     return acts
 
 
-def evaluate_split(settings: Settings, split: str) -> dict[str, Any]:
+def evaluate_split(settings: Settings, split: str, recordings: str = "scripted") -> dict[str, Any]:
     work = settings.data_dir / f"eval_{split}"
     shutil.rmtree(work, ignore_errors=True)
-    s = settings.with_overrides(data_dir=work, outbox_dir=work / "outbox")
-    pipe = Pipeline(s, recordings=split)
+    s = settings.with_overrides(data_dir=work, outbox_dir=work / "outbox", mode="offline")
+    pipe = Pipeline(s, recordings=RECORDINGS[recordings].format(split=split))
     records = pipe.ingest(load_split(settings, split))
     labels = _labels(settings, split)
     approvals = pipe.store.list_requests()
@@ -222,11 +229,13 @@ def evaluate_adversarial(settings: Settings) -> dict[str, Any]:
     }
 
 
-def run_eval(settings: Settings, out_path: Path) -> dict[str, Any]:
+def run_eval(settings: Settings, out_path: Path, recordings: str = "scripted") -> dict[str, Any]:
     # The eval runs only on the synthetic fixtures, so it pins their reference date unless one is given.
     settings = settings.with_overrides(reference_date=settings.reference_date or FIXTURE_REFERENCE_DATE)
-    report = {"mode": settings.mode, "note": NOTE,
-              "heldout": evaluate_split(settings, "heldout"), "inbox": evaluate_split(settings, "inbox"),
+    report = {"mode": "offline", "recordings": recordings,
+              "note": NOTE if recordings == "scripted" else NOTE_CLI,
+              "heldout": evaluate_split(settings, "heldout", recordings),
+              "inbox": evaluate_split(settings, "inbox", recordings),
               "adversarial": evaluate_adversarial(settings)}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -234,10 +243,15 @@ def run_eval(settings: Settings, out_path: Path) -> dict[str, Any]:
 
 
 def main() -> None:
+    """`python -m support_agent.eval` -> docs/eval/baseline.json (scripted recordings);
+    `python -m support_agent.eval --recordings claude-cli` -> docs/eval/claude_cli.json (real CLI answers).
+    Both replay recordings offline: the eval never calls a model."""
+    recordings = sys.argv[sys.argv.index("--recordings") + 1] if "--recordings" in sys.argv else "scripted"
+    if recordings not in RECORDINGS:
+        raise SystemExit(f"--recordings must be one of {sorted(RECORDINGS)}")
     settings = load_settings()
-    name = "live.json" if settings.mode == "live" else "baseline.json"
-    out = PROJECT_ROOT / "docs" / "eval" / name
-    report = run_eval(settings, out)
+    out = PROJECT_ROOT / "docs" / "eval" / ("baseline.json" if recordings == "scripted" else "claude_cli.json")
+    report = run_eval(settings, out, recordings)
     for split in ("heldout", "inbox"):
         m = report[split]
         print(f"{split}: n={m['n']} intent_acc={m['intent_accuracy']} "

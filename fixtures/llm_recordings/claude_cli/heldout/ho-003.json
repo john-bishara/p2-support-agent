@@ -1,0 +1,12 @@
+{
+  "message_id": "ho-003",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Rückgabe der Trinkflasche Edelstahl 1L aus Bestellung #1012.\\n\\nDie Bestellung wurde am 22.11.2026 zugestellt. Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, also bis einschließlich 22.12.2026. Voraussetzung ist, dass die Ware unbenutzt und vollständig ist. Ihre Angabe, dass der Artikel noch originalverpackt ist, haben wir notiert.\\n\\nUnser Service-Team prüft Ihre Rücksendung und stellt Ihnen anschließend das Rücksendeetikett bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n\\nNach Eingang und Prüfung der Ware erstatten wir Ihnen den Artikelpreis von 30,00 EUR auf die von Ihnen angegebene Bankverbindung.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1012\"}]}"
+  }
+}

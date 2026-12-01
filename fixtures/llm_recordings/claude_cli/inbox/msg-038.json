@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-038",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nthank you for your message. Order #1055 (Trekkingzelt Alpin 2P) has been shipped with Beispiel Logistik. The tracking ID is BL4410553715, and the estimated delivery date is 2026-12-02. The order has not been marked as delivered yet.\\n\\nYou can follow the current status with the tracking ID on the Beispiel Logistik website.\\n\\nIf you have any further questions, please reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

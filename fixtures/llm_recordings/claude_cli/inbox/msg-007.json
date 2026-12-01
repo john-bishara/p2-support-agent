@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-007",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Bedauern über den beschädigten Trekkingstock. Wir haben Ihre Bestellung #1039 (Trekkingstöcke Carbon, 1 Stück, 59,90 EUR) geprüft. Laut Sendungsverfolgung wurde das Paket am 27.11.2026 zugestellt (Sendungsnummer BL4410393507, Beispiel Logistik).\\n\\nNach Prüfung durch unser Service-Team stellen wir Ihnen ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1039\"}]}"
+  }
+}

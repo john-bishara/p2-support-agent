@@ -1,0 +1,76 @@
+"""Record REAL model outputs for the held-out set and the 40-message inbox via the Claude Code CLI.
+
+Local testing on the developer's own Claude Code subscription only (clients use their own API key, live mode).
+Runs the real pipeline (masking, deterministic tool calls, the same prompts) with SUPPORT_AGENT_MODE=claude-cli
+semantics and saves every answer to fixtures/llm_recordings/claude_cli/<split>/<message_id>.json with
+{"model": <model id reported by the CLI>, "source": "claude-code-cli", "recorded_at": <date>}.
+Resumable: answers already recorded are reused, failed calls are not recorded (re-run to retry).
+
+    uv run --project api python scripts/record_claude_cli.py heldout inbox
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+from datetime import date
+from pathlib import Path
+
+from support_agent.config import FIXTURE_REFERENCE_DATE, PROJECT_ROOT, Settings
+from support_agent.export_prompts import load_split
+from support_agent.llm import Answer, ClaudeCodeCLILLM, source_of
+from support_agent.pipeline import Pipeline
+
+OUT = PROJECT_ROOT / "fixtures" / "llm_recordings" / "claude_cli"
+
+
+class RecordingCLI:
+    mode = "claude-cli"
+
+    def __init__(self, inner: ClaudeCodeCLILLM, out_dir: Path) -> None:
+        self.inner = inner
+        self.out_dir = out_dir
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+    def _answer(self, kind: str, message_id: str, prompt: str) -> str:
+        path = self.out_dir / f"{message_id}.json"
+        rec = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"message_id": message_id}
+        if kind in rec:
+            return Answer(rec[kind]["raw"], f"recorded ({rec.get('source')}, {rec.get('model')})")
+        answer = getattr(self.inner, kind)(message_id, prompt)
+        src = source_of(answer, "")
+        if not src.startswith("claude-code-cli"):
+            print(f"{message_id} {kind}: NOT recorded ({src})", flush=True)
+            return answer
+        rec.update({"model": src[src.find("(") + 1:-1], "source": "claude-code-cli",
+                    "recorded_at": date.today().isoformat(), kind: {"raw": str(answer)}})
+        path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"{message_id} {kind}: recorded", flush=True)
+        return answer
+
+    def classify(self, message_id: str, prompt: str) -> str:
+        return self._answer("classify", message_id, prompt)
+
+    def draft(self, message_id: str, prompt: str) -> str:
+        return self._answer("draft", message_id, prompt)
+
+
+def main(splits: list[str]) -> int:
+    if shutil.which("claude") is None:
+        print("the claude CLI is not on PATH")
+        return 2
+    for split in splits:
+        work = PROJECT_ROOT / "data" / f"record_cli_{split}"
+        shutil.rmtree(work, ignore_errors=True)
+        s = Settings(mode="claude-cli", data_dir=work, outbox_dir=work / "outbox",
+                     reference_date=FIXTURE_REFERENCE_DATE)
+        pipe = Pipeline(s, llm=RecordingCLI(ClaudeCodeCLILLM(s), OUT / split))
+        records = pipe.ingest(load_split(s, split))
+        pipe.db._conn.close()
+        print(f"{split}: {len(records)} messages processed", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:] or ["heldout", "inbox"]))

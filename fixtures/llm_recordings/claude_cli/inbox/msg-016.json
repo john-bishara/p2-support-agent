@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-016",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-01",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1032.\\n\\nEin Umtausch in eine andere Größe wird bei uns als Rücksendung und anschließende neue Bestellung abgewickelt. Für die Hardshelljacke Sturm (Artikelnummer BO-JACK-006, Lieferung am 25.11.2026, Sendungsnummer BL4410323416) bedeutet das: Wir senden Ihnen ein Rücksendeetikett zu, Sie schicken die Jacke in Größe M zurück, und anschließend bestellen wir die Jacke in Größe L für Sie.\\n\\nSobald Ihre Rückfrage von unserem Team bestätigt ist, erhalten Sie das Rücksendeetikett. Bitte antworten Sie auf diese Nachricht, falls Sie den Umtausch wie beschrieben wünschen. Die Verfügbarkeit von Größe L prüfen wir vor der Bestellung.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}"
+  }
+}
