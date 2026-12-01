@@ -8,6 +8,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
 from .bm25 import BM25Index
+from .pii import mask_customer
 from .shop_client import ShopClient
 
 READ_ONLY_TOOL_NAMES = ("get_order", "get_tracking", "get_product", "search_policy")
@@ -53,8 +54,9 @@ def build_server(shop: ShopClient) -> MCPServer:
 
     @server.tool(annotations=_RO)
     def get_order(order_id: str) -> dict[str, Any]:
-        """Return one order by its 4-digit order ID (read-only)."""
-        return tools.get_order(order_id)["result"] or {"error": "order not found"}
+        """Return one order by its 4-digit order ID (read-only). The customer block is masked: MCP clients
+        may be LLMs, and personal data must not reach an LLM."""
+        return mask_customer(tools.get_order(order_id)["result"]) or {"error": "order not found"}
 
     @server.tool(annotations=_RO)
     def get_tracking(order_id: str) -> dict[str, Any]:

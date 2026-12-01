@@ -5,11 +5,13 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
-_IBAN_COUNTRIES = "DE|AT|CH|NL|BE|FR|IT|ES|LU|PL|DK|SE|FI|IE|PT|GB|LI|CZ|SK|HU|EG"
-_IBAN = re.compile(r"\b(?:" + _IBAN_COUNTRIES + r")\d{2}(?:[ ]?[A-Z0-9]{2,4}){3,8}\b")
+# Generic IBAN shape (any country, any case); _iban_like() then requires 15-34 characters, which keeps
+# 12-character tracking IDs such as BL4410430017 intact.
+_IBAN = re.compile(r"\b[A-Za-z]{2}\d{2}(?:[ ]?[A-Za-z0-9]{2,4}){3,8}\b")
 _EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+")
 _PHONE = re.compile(r"(?<![\w#.,/€-])(?:\+|00|0)\d[\d \-/()]{5,}\d(?![\d,]\d|\w)")
-_SALUTATION = re.compile(r"\b(Herrn?|Frau|Mr\.?|Mrs\.?|Ms\.?|Dr\.?)\s+[A-ZÄÖÜ][a-zäöüß\-]+")
+_SALUTATION = re.compile(
+    r"\b((?:Herrn?|Frau|Mr\.?|Mrs\.?|Ms\.?|Dr\.?|Prof\.?)(?:\s+(?:Dr\.?|Prof\.?))*)\s+[A-ZÄÖÜ][a-zäöüß\-]+")
 
 
 def _iban_like(match: re.Match[str]) -> str:
