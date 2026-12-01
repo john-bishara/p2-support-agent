@@ -154,7 +154,7 @@ export default function ReviewBench() {
 
       {notice && (
         <p role={notice.tone === "error" ? "alert" : "status"}
-          className={`sticky top-2 z-10 mt-3 rounded-lg px-3 py-2 text-sm font-bold shadow-sm ${notice.tone === "error" ? "bg-alert-soft text-alert" : "bg-ok-soft text-spruce-dark"}`}>
+          className={`fixed inset-x-4 bottom-4 z-20 rounded-lg border px-4 py-3 text-sm font-bold shadow-lg sm:left-auto sm:max-w-md ${notice.tone === "error" ? "border-alert/40 bg-alert-soft text-alert" : "border-spruce/30 bg-ok-soft text-spruce-dark"}`}>
           {notice.text}
         </p>
       )}
