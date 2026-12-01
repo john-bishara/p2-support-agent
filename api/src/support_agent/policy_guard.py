@@ -19,7 +19,7 @@ _DISCOUNT = re.compile(
     r"\d+\s?%\s?(?:off|rabatt|nachlass|reduziert|reduction)", re.I)
 _REFUND_WORD = re.compile(
     r"erstatt|refund|rueckzahl|zurueckzahl|zurueckueberweis|ueberweisen \w+ zurueck|geld zurueck|money back|"
-    r"gutschrift|gutschreib|reimburs|pay (?:you )?back|erhalten [^.]{0,30}zurueck|credit|back to your|"
+    r"gutschrift|gutschreib|reimburs|pay (?:you )?back|erhalten [^.]{0,30}zurueck|credit(?!\s*card)|back to your|"
     r"zurueckbuch|rueckbuch|return the money|geld (?:wieder|zurueck)", re.I)
 _FULL_REFUND = re.compile(
     r"100\s?%|full refund|fully refund|in full|full amount|whole amount|entire|purchase price|order total|"
@@ -38,6 +38,10 @@ def _days(n: str, unit: str) -> int:
 _FREE_SHIP = re.compile(
     r"versandkostenfrei|kostenlose[nr]? (?:versand|lieferung)|free shipping|shipping is free|"
     r"(?:versand|lieferung|shipping|delivery)[^.]{0,40}(?:kostenlos|gratis|free)", re.I)
+
+
+def mentions_refund(reply: str) -> bool:
+    return bool(_REFUND_WORD.search(reply.translate(_FOLD)))
 
 
 @dataclass

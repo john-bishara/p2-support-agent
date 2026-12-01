@@ -93,6 +93,8 @@ class Pipeline:
             with self.db.lock:  # re-check under the lock: an approval may have landed meanwhile (security audit)
                 current = self.db.get_message(msg["id"])
                 if current is not None and self._decided(current):
+                    for rid in record.get("approval_ids", []):  # drop requests created by the skipped run
+                        self.db.execute("DELETE FROM approval_requests WHERE id = ? AND status = 'pending'", (rid,))
                     out.append(current)
                     continue
                 self.db.save_message(position, record)

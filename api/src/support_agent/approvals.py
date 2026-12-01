@@ -169,6 +169,7 @@ class ApprovalStore:
             claimed = self.db.execute("UPDATE approval_requests SET status = 'executing' WHERE id = ? AND "
                                       "status = 'pending'", (approval_id,)).rowcount
         if claimed != 1:
+            self.db.execute("DELETE FROM tokens WHERE token_hash = ?", (_token_hash(token),))  # no orphan tokens
             raise ApprovalError("approval request is no longer pending", 409)
         self.db.audit("approval_granted", {"approval_id": approval_id, "role": role})
         release = "UPDATE approval_requests SET status = 'pending' WHERE id = ? AND status = 'executing'"

@@ -9,8 +9,9 @@ from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
+from . import policy_guard
 from .approvals import ApprovalError
 from .config import Settings, load_settings
 from .mcp_actions import ActionTools
@@ -48,6 +49,13 @@ class IngestIn(BaseModel):
     source: Literal["fixtures", "inline"] = "fixtures"
     messages: list[MessageIn] | None = Field(default=None, max_length=500)
 
+    @model_validator(mode="after")
+    def unique_ids(self) -> IngestIn:
+        ids = [m.id for m in self.messages or []]
+        if len(ids) != len(set(ids)):
+            raise ValueError("duplicate message ids in one batch")
+        return self
+
 
 class RejectIn(BaseModel):
     reason: str = Field(default="", max_length=500)
@@ -62,6 +70,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     store = pipeline.store
     actions = ActionTools(store)
     app = FastAPI(title="Guarded Support & Order Agent", docs_url=None, redoc_url=None, openapi_url=None)
+    app.state.pipeline = pipeline
     allowed_hosts = set(settings.host_allowlist)
 
     @app.middleware("http")
@@ -140,16 +149,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if m["status"] != "ready_to_approve":
                 raise HTTPException(409, f"draft is not approvable (status {m['status']})")
             cap = store.policy.refund_cap_eur
-            # Supervisor whenever the draft proposes OR merely states an amount above the cap, whatever the wording
-            # (final security audit: "credit EUR 89 back to your card" contains no refund keyword).
+            # Supervisor when the draft proposes a refund above the cap, or when a reply with refund/money-back
+            # wording states any amount above the cap (final security audit F1). Product prices and order totals
+            # in replies without refund wording stay approvable by an agent (/code-review finding).
+            refund_context = policy_guard.mentions_refund(m["draft"]["reply"])
             over_cap = any(a["type"] == "refund_request" and Decimal(str(a["amount_eur"])) > cap
-                           for a in m["draft"]["actions"]) or any(
+                           for a in m["draft"]["actions"]) or (refund_context and any(
                 Decimal(f["value"].lstrip("€")) > cap for f in m["draft"]["grounding"].get("facts", [])
-                if f["kind"] == "amount")
+                if f["kind"] == "amount"))
             if over_cap and store.role_rank(role) < store.policy.roles["supervisor"]:
                 pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
                                                             "required_role": "supervisor"})
-                raise HTTPException(403, "this draft proposes a refund above the cap: supervisor required")
+                raise HTTPException(403, "this reply involves a refund above the €50 cap: supervisor required")
             reply = m["draft"]["reply"].replace("[NAME]", m["from_name"] or "")  # unmasked locally, after the LLM
             record = {"kind": "reply", "message_id": m["id"], "to": m["from_email"], "subject": f"Re: {m['subject']}",
                       "reply": render_customer_reply(reply, m["language"] or "en"), "label": m["draft"]["label"],

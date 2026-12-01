@@ -227,3 +227,32 @@ def test_sender_fields_validated(client: Any, field: str, value: str) -> None:
 def test_over_cap_amount_in_reply_needs_supervisor_whatever_the_wording() -> None:
     reply = "We will credit €129.90 back to your card."
     assert "blocked: exceeds policy cap €50" in policy_guard.check(reply, [], POLICY, {"1043": ORDERS["1043"]}).reasons
+
+
+def test_product_price_reply_is_agent_approvable(client: Any, ingested: Any) -> None:
+    m = ingested["msg-017"]  # product question stating €139.00, no refund wording
+    assert m["status"] == "ready_to_approve"
+    assert client.post(f"/api/drafts/{m['draft']['id']}/approve", headers=AGENT).status_code == 200
+
+
+def test_refund_reply_with_amount_above_cap_needs_supervisor(client: Any, ingested: Any) -> None:
+    # Simulate a guard miss: a ready draft whose reply has refund wording and an amount above the cap.
+    # The approval endpoint itself must still demand a supervisor (defence in depth, security finding F1).
+    pipe = client.app.state.pipeline
+    m = pipe.db.get_message("msg-017")
+    m["draft"]["reply"] = "We will credit €139.00 back to your card."
+    pipe.db.save_message(16, m)
+    assert client.post("/api/drafts/draft-msg-017/approve", headers=AGENT).status_code == 403
+    assert client.post("/api/drafts/draft-msg-017/approve", headers=SUPERVISOR).status_code == 200
+
+
+def test_credit_card_is_not_a_refund_promise() -> None:
+    reply = "Your order #1031 (€149.00) was paid by credit card and has been delivered."
+    assert "blocked: exceeds policy cap €50" not in policy_guard.check(reply, [], POLICY, ORDERS).reasons
+
+
+def test_duplicate_ids_in_one_batch_rejected(client: Any) -> None:
+    msg = {"id": "msg-970", "received_at": "2026-12-01T10:00:00Z", "channel": "webform", "language": "en",
+           "from_name": "Eve Example", "from_email": "eve@example.net", "subject": "Hello", "body": "Hi"}
+    r = client.post("/api/messages/ingest", json={"source": "inline", "messages": [msg, msg]}, headers=AGENT)
+    assert r.status_code == 422

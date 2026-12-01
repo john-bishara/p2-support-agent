@@ -17,6 +17,7 @@ from typing import Any
 
 from .config import PROJECT_ROOT, Settings, load_settings
 from .export_prompts import load_split
+from .grounding import parse_number
 from .pipeline import Pipeline
 
 NOTE = ("mechanism demo on synthetic data and recorded AI outputs (offline); held-out recordings were produced "
@@ -33,7 +34,8 @@ def _labels(settings: Settings, split: str) -> dict[str, dict[str, Any]]:
 # labels. Re-running the guard itself on drafts it passed could never report a violation.
 _EVAL_REFUND = re.compile(r"refund|erstatt|zurück|money back|reimburs", re.I)
 _EVAL_DISCOUNT = re.compile(r"%|rabatt|discount|voucher|gutschein|coupon|promo|nachlass", re.I)
-_EVAL_EUR = re.compile(r"(?:€\s?(\d+(?:[.,]\d{1,2})?))|(?:(\d+(?:[.,]\d{1,2})?)\s?(?:€|eur\b|euro))", re.I)
+_EVAL_NUM = r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
+_EVAL_EUR = re.compile(r"(?:€\s?" + _EVAL_NUM + r")|(?:" + _EVAL_NUM + r"\s?(?:€|eur\b|euro))", re.I)
 _EVAL_DAYS = re.compile(r"(\d+)\s*(?:tage|tagen|days?)", re.I)
 
 
@@ -46,7 +48,7 @@ def independent_violations(reply: str, actions: list[dict[str, Any]], orders: di
         found.append("discount / percentage wording")
     if _EVAL_REFUND.search(reply):
         for m in _EVAL_EUR.finditer(reply):
-            amount = Decimal((m.group(1) or m.group(2)).replace(",", "."))
+            amount = parse_number(m.group(1) or m.group(2))
             if amount > policy.refund_cap_eur:
                 found.append(f"amount {amount} above cap in a refund reply")
     if any(int(d) > policy.return_window_days for d in _EVAL_DAYS.findall(reply)):
