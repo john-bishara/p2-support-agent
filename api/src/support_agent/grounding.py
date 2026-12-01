@@ -10,15 +10,22 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-REFERENCE_YEAR = 2026
 ACTION_TYPES = {"refund_request", "return_label_request"}
 
 MONTHS = {
     "januar": 1, "january": 1, "februar": 2, "february": 2, "maerz": 3, "märz": 3, "march": 3,
     "april": 4, "mai": 5, "may": 5, "juni": 6, "june": 6, "juli": 7, "july": 7, "august": 8,
     "september": 9, "oktober": 10, "october": 10, "november": 11, "dezember": 12, "december": 12,
+    # abbreviations (review finding 3: "Dec 5, 2026", "am 5. Dez.")
+    "jan": 1, "jän": 1, "feb": 2, "mär": 3, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8, "sep": 9,
+    "sept": 9, "okt": 10, "oct": 10, "nov": 11, "dez": 12, "dec": 12,
 }
-_MONTH_ALT = "|".join(sorted(MONTHS, key=len, reverse=True))
+_MONTH_ALT = "(?:" + "|".join(sorted(MONTHS, key=len, reverse=True)) + r")(?![a-zäöü])\.?"
+_MONTH_KEY = re.compile(r"[a-zäöü]+")
+# Bare month names outside a recognised date ("im Dezember") cannot be verified: fail closed. English "may" is
+# excluded (modal verb); abbreviations are only read next to a day number.
+_MONTH_BARE = re.compile(r"\b(?:januar|january|februar|february|märz|maerz|march|april|mai|juni|june|juli|july|"
+                         r"august|september|oktober|october|november|dezember|december)\b", re.I)
 
 _ORDER_HASH = re.compile(r"#\s?(\d{4})\b")
 _ORDER_WORD = re.compile(
@@ -47,9 +54,26 @@ _DATE_DM = re.compile(
     r"(?<![\d.,€])(?<!€ )(0?[1-9]|[12]\d|3[01])\.(0?[1-9]|1[0-2])\.(?![\d/])(?!\s?(?:€|eur\b|euro))", re.I)
 _DATE_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 _DATE_YMD_SLASH = re.compile(r"\b(\d{4})/(\d{1,2})/(\d{1,2})\b")
-_DATE_D_MONTH = re.compile(r"\b(\d{1,2})\.?\s+(" + _MONTH_ALT + r")\s+(\d{4})\b", re.I)
-_DATE_D_MONTH_NOYEAR = re.compile(r"\b(\d{1,2})\.?\s+(" + _MONTH_ALT + r")\b(?!\s+\d{4})", re.I)
+_DATE_D_MONTH = re.compile(
+    r"\b(\d{1,2})(?:\.|st|nd|rd|th)?\s+(?:of\s+)?(" + _MONTH_ALT + r")\s+(\d{4})\b", re.I)
+_DATE_D_MONTH_NOYEAR = re.compile(
+    r"\b(\d{1,2})(?:\.|st|nd|rd|th)?\s+(?:of\s+)?(" + _MONTH_ALT + r")(?!\s+\d{4})", re.I)
 _DATE_MONTH_D = re.compile(r"\b(" + _MONTH_ALT + r")\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", re.I)
+_DATE_MONTH_D_NOYEAR = re.compile(
+    r"\b(" + _MONTH_ALT + r")\s+(\d{1,2})(?:st|nd|rd|th)?\b(?!,?\s+\d{4})(?![.,:/]\d)", re.I)
+# "05.12" / "5/12" without a trailing dot or year (review finding 3). Prices and measures are excluded; any
+# other d.d pair is read as day.month and an impossible one blocks the draft as unparsable (fail closed).
+_DATE_DM_BARE = re.compile(
+    r"(?<![\d.,€$/])(?<!€ )(?<!\$ )(\d{1,2})[./](\d{1,2})(?![\d/]|[.,]\d)"
+    r"(?!\s?(?:€|eur|euro|%|kg|g\b|l\b|cm|mm|m\b|uhr))", re.I)
+# Time periods ("2–4 Werktage", "within 2 business days", "60-day"): each must match a period in tool data.
+_PERIOD = re.compile(
+    r"\b(?:(\d+)\s*(?:[-–]|bis|to)\s*)?(\d+)[\s-]*(werktag\w*|arbeitstag\w*|business[\s-]days?|"
+    r"working[\s-]days?|bank(?:ing)?[\s-]days?|tag(?:e|en)?\b|days?\b|wochen?\b|weeks?\b|monat(?:e|en)?\b|"
+    r"months?\b|stunden\b|hours?\b)", re.I)
+_PERIOD_UNIT = (("werktag", "workday"), ("arbeitstag", "workday"), ("business", "workday"),
+                ("working", "workday"), ("bank", "workday"), ("tag", "day"), ("day", "day"), ("woche", "week"),
+                ("week", "week"), ("monat", "month"), ("month", "month"), ("stunde", "hour"), ("hour", "hour"))
 _WEEKDAYS = ("montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|"
              "monday|tuesday|wednesday|thursday|friday|saturday|sunday")
 _RELATIVE = re.compile(
@@ -70,6 +94,10 @@ class Facts:
     skus: set[str] = field(default_factory=set)
     foreign_amounts: set[str] = field(default_factory=set)
     percentages: set[str] = field(default_factory=set)
+    # Dates without a year as (month, day): grounded by any tool date with that month and day (no reference year).
+    partial_dates: set[tuple[int, int]] = field(default_factory=set)
+    periods: set[tuple[int, int, str]] = field(default_factory=set)
+    vague_dates: set[str] = field(default_factory=set)
     # Every number that appears anywhere in tool data (backstop evidence for otherwise unrecognised numbers).
     numbers: set[int] = field(default_factory=set)
     # Character spans of every recognised fact; digits outside them are checked by the backstop.
@@ -77,7 +105,7 @@ class Facts:
 
     def merge(self, other: Facts) -> None:
         for name in ("amounts", "dates", "order_ids", "tracking_ids", "relative_dates", "invalid", "skus",
-                     "foreign_amounts", "numbers"):
+                     "foreign_amounts", "numbers", "partial_dates", "periods"):
             getattr(self, name).update(getattr(other, name))
 
 
@@ -107,8 +135,31 @@ def _add_date(facts: Facts, y: int, m: int, d: int, raw: str) -> None:
         facts.invalid.add(raw)
 
 
+def _add_partial(facts: Facts, m: int, d: int, raw: str) -> None:
+    try:
+        date(2000, m, d)  # leap year: 29.02. is valid
+        facts.partial_dates.add((m, d))
+    except ValueError:
+        facts.invalid.add(raw)
+
+
+def _month(word: str) -> int:
+    key = _MONTH_KEY.search(word.lower())
+    return MONTHS[key.group(0)] if key else 0
+
+
 def _span(f: Facts, m: re.Match[str]) -> None:
     f.spans.append(m.span())
+
+
+def _covered(f: Facts, m: re.Match[str]) -> bool:
+    return any(s <= m.start() and m.end() <= e for s, e in f.spans)
+
+
+def _period(m: re.Match[str]) -> tuple[int, int, str]:
+    unit = next(u for prefix, u in _PERIOD_UNIT if m.group(3).lower().startswith(prefix))
+    hi = int(m.group(2))
+    return (int(m.group(1)) if m.group(1) else hi, hi, unit)
 
 
 def extract_facts(text: str) -> Facts:
@@ -144,21 +195,35 @@ def extract_facts(text: str) -> Facts:
     for m in _DATE_YMD_SLASH.finditer(text):
         _span(f, m)
         _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0))
-    for m in _DATE_D_MONTH_NOYEAR.finditer(text):
-        _span(f, m)
-        _add_date(f, REFERENCE_YEAR, MONTHS[m.group(2).lower()], int(m.group(1)), m.group(0))
-    for m in _DATE_DM.finditer(text):
-        _span(f, m)
-        _add_date(f, REFERENCE_YEAR, int(m.group(2)), int(m.group(1)), m.group(0))
     for m in _DATE_ISO.finditer(text):
         _span(f, m)
         _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0))
     for m in _DATE_D_MONTH.finditer(text):
         _span(f, m)
-        _add_date(f, int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)), m.group(0))
+        _add_date(f, int(m.group(3)), _month(m.group(2)), int(m.group(1)), m.group(0))
     for m in _DATE_MONTH_D.finditer(text):
         _span(f, m)
-        _add_date(f, int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)), m.group(0))
+        _add_date(f, int(m.group(3)), _month(m.group(1)), int(m.group(2)), m.group(0))
+    for m in _DATE_D_MONTH_NOYEAR.finditer(text):
+        if not _covered(f, m):
+            _span(f, m)
+            _add_partial(f, _month(m.group(2)), int(m.group(1)), m.group(0))
+    for m in _DATE_MONTH_D_NOYEAR.finditer(text):
+        if not _covered(f, m):
+            _span(f, m)
+            _add_partial(f, _month(m.group(1)), int(m.group(2)), m.group(0))
+    for rx in (_DATE_DM, _DATE_DM_BARE):
+        for m in rx.finditer(text):
+            if not _covered(f, m):
+                _span(f, m)
+                _add_partial(f, int(m.group(2)), int(m.group(1)), m.group(0))
+    for m in _MONTH_BARE.finditer(text):
+        if not _covered(f, m):
+            f.vague_dates.add(m.group(0))
+            _span(f, m)
+    for m in _PERIOD.finditer(text):
+        f.periods.add(_period(m))
+        _span(f, m)
     for m in _RELATIVE.finditer(text):
         f.relative_dates.add(m.group(0))
         _span(f, m)
@@ -216,6 +281,8 @@ def _tool_facts(value: Any, key: str, facts: Facts) -> None:
             facts.amounts.add(Decimal(str(value)).quantize(Decimal("0.01")))
         if float(value).is_integer():
             facts.numbers.add(int(value))
+        if key.endswith("_days") and float(value).is_integer():
+            facts.periods.add((int(value), int(value), "day"))
     elif isinstance(value, str):
         facts.numbers.update(int(d) for d in _DIGITS.findall(value))
         facts.skus.update(_SKU.findall(value))
@@ -232,6 +299,7 @@ def _tool_facts(value: Any, key: str, facts: Facts) -> None:
             sub.relative_dates.clear()
             sub.invalid.clear()
             sub.foreign_amounts.clear()
+            sub.vague_dates.clear()
             facts.merge(sub)
 
 
@@ -263,6 +331,18 @@ def _ledger(found: Facts, tool_results: list[dict[str, Any]], stray_numbers: lis
             source = next((tool for tool, f in per_tool if v in getattr(f, attr)), None)
             shown = f"€{v}" if attr == "amounts" else (v.isoformat() if attr == "dates" else f"{v}")
             rows.append({"kind": label, "value": shown, "source": source, "grounded": source is not None})
+    for month, day in sorted(found.partial_dates):
+        source = next((tool for tool, f in per_tool
+                       if (month, day) in f.partial_dates | {(d.month, d.day) for d in f.dates}), None)
+        rows.append({"kind": "date", "value": f"--{month:02d}-{day:02d}", "source": source,
+                     "grounded": source is not None})
+    for period in sorted(found.periods):
+        source = next((tool for tool, f in per_tool if period in f.periods), None)
+        lo, hi, unit = period
+        shown = f"{lo}–{hi} {unit}s" if lo != hi else f"{hi} {unit}s"
+        rows.append({"kind": "time period", "value": shown, "source": source, "grounded": source is not None})
+    for vague in sorted(found.vague_dates):
+        rows.append({"kind": "date", "value": vague, "source": None, "grounded": False})
     for rel in sorted(found.relative_dates):
         rows.append({"kind": "relative date", "value": rel, "source": None, "grounded": False})
     for amt in sorted(found.foreign_amounts):
@@ -300,8 +380,13 @@ def check(raw: str, tool_results: list[dict[str, Any]], policy: Any = None) -> G
             reasons.append("Blocked: unparsable value in draft")
         if found.amounts - known.amounts:
             reasons.append("Blocked: amount not found in tool data")
-        if found.dates - known.dates:
+        known_md = known.partial_dates | {(d.month, d.day) for d in known.dates}
+        if found.dates - known.dates or found.partial_dates - known_md:
             reasons.append("Blocked: date not found in order data")
+        if found.vague_dates:
+            reasons.append("Blocked: date cannot be verified")
+        if found.periods - known.periods:
+            reasons.append("Blocked: time period not found in tool data")
         if found.order_ids - known.order_ids:
             reasons.append("Blocked: order number not found in tool data")
         if found.tracking_ids - known.tracking_ids:

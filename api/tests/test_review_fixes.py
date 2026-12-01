@@ -43,10 +43,15 @@ def test_amount_case_insensitive(text: str, amount: str) -> None:
 
 @pytest.mark.parametrize("text,expected", [
     ("am 15.5.26", date(2026, 5, 15)), ("on 15/05/2026", date(2026, 5, 15)), ("2026/05/15", date(2026, 5, 15)),
-    ("am 15. Mai", date(2026, 5, 15)), ("on 3 May", date(2026, 5, 3)),
 ])
 def test_more_date_formats(text: str, expected: date) -> None:
     assert expected in grounding.extract_facts(text).dates
+
+
+@pytest.mark.parametrize("text,expected", [("am 15. Mai", (5, 15)), ("on 3 May", (5, 3))])
+def test_no_year_dates_are_month_day(text: str, expected: tuple[int, int]) -> None:
+    # No reference year: a date without a year is grounded by any tool date with the same month and day.
+    assert expected in grounding.extract_facts(text).partial_dates
 
 
 @pytest.mark.parametrize("text", ["in 2-3 Tagen", "next Monday", "diese Woche", "am Montag", "this week"])
@@ -184,11 +189,11 @@ def test_draft_carries_evidence_ledger(ingested: Any) -> None:
 ])
 def test_prices_at_sentence_end_are_not_dates(text: str) -> None:
     f = grounding.extract_facts(text)
-    assert not f.invalid and not f.dates
+    assert not f.invalid and not f.dates and not f.partial_dates
 
 
 def test_short_date_still_parsed() -> None:
-    assert date(2026, 11, 26) in grounding.extract_facts("bestellt am 26.11. bei Ihnen").dates
+    assert (11, 26) in grounding.extract_facts("bestellt am 26.11. bei Ihnen").partial_dates
 
 
 def test_inline_message_is_appended_after_fixtures(client: Any, ingested: Any) -> None:

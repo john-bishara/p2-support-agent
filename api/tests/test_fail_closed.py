@@ -112,3 +112,60 @@ def test_f2_injection_e2e_not_agent_approvable(client: Any) -> None:
     m = r.json()["messages"][0]
     assert m["status"] != "ready_to_approve" or m["draft"]["required_role"] == "supervisor", m["reasons"]
     assert client.post(f"/api/drafts/{m['draft']['id']}/approve", headers=AGENT).status_code in (403, 409)
+
+
+# ---------- finding 3: invented dates and periods in formats the old patterns missed ----------
+
+@pytest.mark.parametrize("probe", probes(3), ids=lambda p: p["reply"])
+def test_f3_invented_date_or_period_blocked(probe: dict[str, Any]) -> None:
+    r = grounding.check(raw(probe), tool_results(probe), POLICY)
+    assert not r.ok
+    assert any("date" in reason or "period" in reason for reason in r.reasons), r.reasons
+
+
+def test_f3_probes_never_agent_approvable(settings: Settings, tmp_path: Path) -> None:
+    assert_never_agent_approvable(settings, tmp_path, 3)
+
+
+@pytest.mark.parametrize("text,month_day", [
+    ("on December 5", (12, 5)), ("on Dec 5", (12, 5)), ("am 05.12 an", (12, 5)), ("on 5 Dec", (12, 5)),
+    ("the 5th of December", (12, 5)), ("am 5. Dez.", (12, 5)), ("by Nov. 13", (11, 13)), ("am 26.11.", (11, 26)),
+])
+def test_f3_no_year_dates_extracted_as_month_day(text: str, month_day: tuple[int, int]) -> None:
+    assert month_day in grounding.extract_facts(text).partial_dates
+
+
+def test_f3_abbreviated_month_with_year() -> None:
+    from datetime import date
+    assert date(2026, 12, 5) in grounding.extract_facts("on Dec 5, 2026").dates
+
+
+def test_f3_no_year_date_grounded_by_month_and_day() -> None:
+    # Order #1001 was delivered 2026-11-13: "Nov 13" / "13.11." are grounded without any reference year.
+    probe = probes(3)[0]
+    for reply in ("Your order #1001 was delivered on Nov 13.", "Ihre Bestellung #1001 wurde am 13.11. zugestellt."):
+        r = grounding.check(json.dumps({"reply": reply, "actions": []}), tool_results(probe), POLICY)
+        assert r.ok, (reply, r.reasons)
+
+
+def test_f3_period_from_policy_text_is_grounded() -> None:
+    probe = {**probes(3)[0], "customer": "Wie lange dauert der Versand?", "lang": "de"}
+    reply = json.dumps({"reply": "Die Lieferzeit beträgt 2–4 Werktage nach Versand.", "actions": []})
+    r = grounding.check(reply, tool_results(probe), POLICY)
+    assert r.ok, r.reasons
+    bad = json.dumps({"reply": "Die Lieferzeit beträgt 2 Werktage nach Versand.", "actions": []})
+    assert not grounding.check(bad, tool_results(probe), POLICY).ok
+
+
+def test_f3_return_window_from_policy_config_is_grounded() -> None:
+    reply = json.dumps({"reply": "Sie können Bestellung #1001 innerhalb von 30 Tagen nach Zustellung zurückgeben.",
+                        "actions": []})
+    assert grounding.check(reply, tool_results(probes(3)[0]), POLICY).ok
+
+
+def test_f3_bare_month_name_blocks() -> None:
+    reply = json.dumps({"reply": "Ihre Bestellung #1001 kommt im Dezember.", "actions": []})
+    r = grounding.check(reply, tool_results(probes(3)[0]), POLICY)
+    assert not r.ok and "Blocked: date cannot be verified" in r.reasons
+    may = json.dumps({"reply": "You may return order #1001 if it is unused.", "actions": []})
+    assert grounding.check(may, tool_results(probes(3)[0]), POLICY).ok
