@@ -43,18 +43,18 @@
 - [x] [S5][R] Compare code vs ARCHITECTURE.md; fix + log; commit "docs: architecture check before UI"
 
 ## Step 6: UI
-- [ ] [S6][R] Next.js UI: mode badge, inbox with intent badges/counts, draft review with grounding tick + KI-generiert label, approve/reject, role switch, approvals, outbox + audit, ROI panel (editable, labelled estimates)
-- [ ] [S6][R] UI unit tests (node --test): roi, labels
-- [ ] [S6][R] test-offline, typecheck, lint pass; code-simplifier; re-test; commit
-- [ ] [S6][O] CI e2e Playwright smoke test
-- [ ] [S6][O] Extra UI polish
+- [x] [S6][R] Next.js UI: mode badge, inbox with intent badges/counts, draft review with grounding tick + KI-generiert label, approve/reject, role switch, approvals, outbox + audit, ROI panel (editable, labelled estimates)
+- [x] [S6][R] UI unit tests (node --test): roi, labels
+- [x] [S6][R] test-offline, typecheck, lint pass; code-simplifier; re-test; commit
+- [ ] [S6][O] CI e2e Playwright smoke test — SKIPPED (optional; budget kept for required QA; Step 7 Playwright MCP QA covers the flow)
+- [x] [S6][O] Extra UI polish (compact queue, sticky notices)
 
 ## Step 7: Browser QA and README
-- [ ] [S7][R] Playwright MCP run of DEMO_SCRIPT at 1440 px and 390 px; fix layout bugs (commit each)
-- [ ] [S7][R] Screenshots to docs/media/
-- [ ] [S7][O] GIF to docs/media/
-- [ ] [S7][R] README (all sections; "mechanism demo on synthetic data"; "structure-tested, not import-tested in n8n"; LinkedIn contact only)
-- [ ] [S7][R] docs/COMPLIANCE.md complete
+- [x] [S7][R] Playwright MCP run of DEMO_SCRIPT at 1440 px and 390 px; fix layout bugs (commit each)
+- [x] [S7][R] Screenshots to docs/media/
+- [ ] [S7][O] GIF to docs/media/ — SKIPPED (optional; Playwright MCP here records no video)
+- [x] [S7][R] README (all sections; "mechanism demo on synthetic data"; "structure-tested, not import-tested in n8n"; LinkedIn contact only)
+- [x] [S7][R] docs/COMPLIANCE.md complete
 - [ ] [S7][R] security-auditor final sign-off in docs/SECURITY.md; commit
 
 ## Step 8: Review, DoD, retro

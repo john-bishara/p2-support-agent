@@ -29,3 +29,6 @@
 - Secret-looking test literals kept on their own line with the allowlist pragma.
 - `.claude/settings.json` permission writes are blocked in auto mode → proposals logged, not retried.
 - Git identity: repo-local GitHub no-reply address; no personal email/phone in tracked files; README contact = LinkedIn only.
+
+## Step 7 note
+- playwright MCP: unpinned `@playwright/mcp@latest`; the resolved version was not discoverable from the npm cache on this machine (the MCP server is launched by the plugin). QA ran on 2026-12-01 with Chromium via that server.
