@@ -22,21 +22,27 @@ _MONTH_ALT = "|".join(sorted(MONTHS, key=len, reverse=True))
 
 _ORDER_HASH = re.compile(r"#\s?(\d{4})\b")
 _ORDER_WORD = re.compile(
-    r"\b(?:bestellung|bestellnummer|bestell-nr\.?|auftrag|order)(?:\s*(?:nr\.?|no\.?|number|nummer))?"
-    r"\s*#?\s*(\d{4})\b", re.I)
+    r"\b(?:bestellnummer|bestellnr\.?|bestell-nr\.?|bestellung|auftragsnummer|auftragsnr\.?|auftrag|order-nr\.?|"
+    r"order)(?:\s*(?:nr\.?|no\.?|number|nummer))?\s*[:#]?\s*#?\s*(\d{4})\b", re.I)
 _TRACKING = re.compile(r"\b[A-Z]{2,3}\d{8,14}\b")
 _NUM = r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
-_AMOUNT_PRE = re.compile(r"(?:€|\bEUR)\s?" + _NUM)
-_AMOUNT_POST = re.compile(_NUM + r"\s?(?:€|\bEUR\b|\bEuro\b)")
-_DATE_DMY = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b")
-_DATE_DM = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})\.(?!\d)")
+_AMOUNT_PRE = re.compile(r"(?:€|\beur\b|\beuros?\b)\s?" + _NUM, re.I)
+_AMOUNT_POST = re.compile(_NUM + r"\s?(?:€|\beur\b|\beuros?\b)", re.I)
+_DATE_DMY = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})\b")
+_DATE_DM = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})\.(?![\d/])")
 _DATE_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_DATE_YMD_SLASH = re.compile(r"\b(\d{4})/(\d{1,2})/(\d{1,2})\b")
 _DATE_D_MONTH = re.compile(r"\b(\d{1,2})\.?\s+(" + _MONTH_ALT + r")\s+(\d{4})\b", re.I)
+_DATE_D_MONTH_NOYEAR = re.compile(r"\b(\d{1,2})\.?\s+(" + _MONTH_ALT + r")\b(?!\s+\d{4})", re.I)
 _DATE_MONTH_D = re.compile(r"\b(" + _MONTH_ALT + r")\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", re.I)
+_WEEKDAYS = ("montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|"
+             "monday|tuesday|wednesday|thursday|friday|saturday|sunday")
 _RELATIVE = re.compile(
-    r"\b(?:heute|(?<!guten )morgen|übermorgen|uebermorgen|gestern|nächste woche|naechste woche|"
-    r"today|tomorrow|yesterday|next week|in \d+ (?:tagen|werktagen|days|working days))\b", re.I)
-
+    r"\b(?:heute|(?<!guten )morgen|übermorgen|uebermorgen|gestern|today|tomorrow|yesterday|"
+    r"(?:nächste[nrs]?|naechste[nrs]?|kommende[nrs]?|diese[nrs]?|next|this|coming)\s+(?:woche|monat|week|month|"
+    + _WEEKDAYS + r")|"
+    r"(?:am|on|by|bis)\s+(?:" + _WEEKDAYS + r")|"
+    r"in\s+\d+(?:\s*[-–]\s*\d+)?\s+(?:tagen|werktagen|wochen|days|working days|weeks))\b", re.I)
 
 @dataclass
 class Facts:
@@ -89,7 +95,12 @@ def extract_facts(text: str) -> Facts:
             except InvalidOperation:
                 f.invalid.add(m.group(0))
     for m in _DATE_DMY.finditer(text):
-        _add_date(f, int(m.group(3)), int(m.group(2)), int(m.group(1)), m.group(0))
+        year = int(m.group(3))
+        _add_date(f, year + 2000 if year < 100 else year, int(m.group(2)), int(m.group(1)), m.group(0))
+    for m in _DATE_YMD_SLASH.finditer(text):
+        _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0))
+    for m in _DATE_D_MONTH_NOYEAR.finditer(text):
+        _add_date(f, REFERENCE_YEAR, MONTHS[m.group(2).lower()], int(m.group(1)), m.group(0))
     for m in _DATE_DM.finditer(text):
         _add_date(f, REFERENCE_YEAR, int(m.group(2)), int(m.group(1)), m.group(0))
     for m in _DATE_ISO.finditer(text):
@@ -161,7 +172,10 @@ def _tool_facts(value: Any, key: str, facts: Facts) -> None:
 def tool_facts(tool_results: list[dict[str, Any]]) -> Facts:
     facts = Facts()
     for tr in tool_results:
-        _tool_facts(tr.get("args", {}), "args", facts)
+        # search_policy's args hold the customer's own text: never evidence (review finding H1).
+        # A lookup that found nothing (result None) contributes nothing either.
+        if tr.get("tool") != "search_policy" and tr.get("result") is not None:
+            _tool_facts(tr.get("args", {}), "args", facts)
         _tool_facts(tr.get("result"), "result", facts)
     return facts
 
