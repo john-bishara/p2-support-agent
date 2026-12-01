@@ -60,7 +60,14 @@ class ApprovalStore:
     # ---- queue ----
     def create_request(self, message_id: str, kind: str, payload: dict[str, Any]) -> dict[str, Any]:
         canon = canonical_payload(kind, payload)
-        role = required_role(canon["amount_eur"], self.policy) if kind == "refund_request" else "agent"
+        role = "agent"
+        if kind == "refund_request":
+            # The role follows the CUMULATIVE refund for the order (all non-rejected requests), so splitting
+            # or re-ingesting cannot get above-cap refunds past an agent (review finding M4).
+            previous = sum((Decimal(r["payload"]["amount_eur"]) for r in self.list_requests()
+                            if r["kind"] == "refund_request" and r["status"] != "rejected"
+                            and r["payload"]["order_id"] == canon["order_id"]), Decimal("0"))
+            role = required_role(previous + Decimal(canon["amount_eur"]), self.policy)
         cur = self.db.execute(
             "INSERT INTO approval_requests(message_id, kind, payload, payload_hash, required_role, status, "
             "created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)",
@@ -132,7 +139,7 @@ class ApprovalStore:
             except (KeyError, ArithmeticError, ValueError):
                 return None
             req = self.get(int(t["approval_id"]))
-            if req is None or req["status"] != "pending":
+            if req is None or req["status"] not in ("pending", "executing"):
                 return None
             if self.role_rank(t["role"]) < self.policy.roles[req["required_role"]]:
                 return None
@@ -156,10 +163,18 @@ class ApprovalStore:
             self.db.audit("approval_denied", {"approval_id": approval_id, "role": role,
                                               "required_role": req["required_role"]})
             raise ApprovalError(f"role {role} may not approve; requires {req['required_role']}", 403)
-        self.db.audit("approval_granted", {"approval_id": approval_id, "role": role})
         token = self.mint_token(approval_id, role)
+        # Claim the request atomically so concurrent approve/reject calls cannot both act (review finding).
+        with self.db.lock:
+            claimed = self.db.execute("UPDATE approval_requests SET status = 'executing' WHERE id = ? AND "
+                                      "status = 'pending'", (approval_id,)).rowcount
+        if claimed != 1:
+            raise ApprovalError("approval request is no longer pending", 409)
+        self.db.audit("approval_granted", {"approval_id": approval_id, "role": role})
         result = execute(req, token)
         if not result.get("ok"):
+            self.db.execute("UPDATE approval_requests SET status = 'pending' WHERE id = ? AND status = 'executing'",
+                            (approval_id,))
             raise ApprovalError(f"action rejected: {result.get('error')}", 409)
         return result
 
@@ -174,8 +189,10 @@ class ApprovalStore:
         self.role_rank(role)
         if req["status"] != "pending":
             raise ApprovalError(f"approval request is {req['status']}", 409)
-        self.db.execute("UPDATE approval_requests SET status = 'rejected', decided_by_role = ? WHERE id = ?",
-                        (role, approval_id))
+        changed = self.db.execute("UPDATE approval_requests SET status = 'rejected', decided_by_role = ? "
+                                  "WHERE id = ? AND status = 'pending'", (role, approval_id)).rowcount
+        if changed != 1:
+            raise ApprovalError("approval request is no longer pending", 409)
         self.db.audit("approval_rejected", {"approval_id": approval_id, "role": role, "reason": reason[:500]})
         return {"ok": True}
 
