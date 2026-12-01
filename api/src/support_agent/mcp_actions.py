@@ -84,3 +84,19 @@ def build_server(tools: ActionTools) -> MCPServer:
         return tools.create_return_label_request(order_id, approval_token)
 
     return server
+
+
+def main() -> None:
+    """`python -m support_agent.mcp_actions`: serve shop-actions over stdio. It shares the API's database
+    (SUPPORT_AGENT_DATA_DIR), so it accepts only tokens that the API minted after a human approval. Tokens are
+    never returned to a client, so an external MCP client cannot complete an action on its own."""
+    from .config import load_settings
+    from .db import Database
+
+    settings = load_settings()
+    store = ApprovalStore(Database(settings.db_path), settings.policy(), settings.outbox_dir)
+    build_server(ActionTools(store)).run("stdio")
+
+
+if __name__ == "__main__":
+    main()

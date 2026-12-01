@@ -1,7 +1,7 @@
 # ARCHITECTURE: Guarded Support & Order Agent
 
 AI customer-service agent for EU shops (DE/EN). Reads inbound messages, answers order, delivery and return
-questions from order data via READ-ONLY MCP tools and the shop's policy documents. Deterministic guardrails
+questions from order data via READ-ONLY tools (MCP-compatible) and the shop's policy documents. Deterministic guardrails
 (escalation, grounding, policy guard) sit between the model and a human approval queue. Nothing is sent or paid.
 Fictitious shop: "Beispiel Outdoor GmbH". All fixtures synthetic.
 
@@ -12,8 +12,12 @@ api/                         Python 3.12 + uv package `support_agent`
     config.py                Settings (env + config/policy.yaml): MODE, paths, ports, host allowlist
     shop_client.py           ShopClient Protocol + FixtureShopClient (reads fixtures/*.json, read-only)
     bm25.py                  Pure-Python BM25 (DE/EN tokeniser, umlaut folding) over fixtures/policies/
-    mcp_readonly.py          MCPServer (MCP SDK v2) "shop-readonly": get_order (customer masked), get_tracking, get_product, search_policy
-    mcp_actions.py           MCPServer "shop-actions": create_refund_request, create_return_label_request (token-gated)
+    mcp_readonly.py          ReadOnlyTools (called directly by the pipeline) + MCPServer (MCP SDK v2) "shop-readonly":
+                             get_order (customer masked), get_tracking, get_product, search_policy.
+                             stdio entrypoint: `python -m support_agent.mcp_readonly`
+    mcp_actions.py           ActionTools (called by ApprovalStore.approve) + MCPServer "shop-actions": create_refund_request,
+                             create_return_label_request (token-gated). stdio entrypoint: `python -m support_agent.mcp_actions`
+                             (shares the API's DB; tokens are never handed to clients, so it can only refuse on its own)
     approvals.py             Roles (cumulative refund per order -> role), token mint/verify (DB-backed, single-use,
                              content-hash + role bound, 15-min TTL), atomic approve/reject claim, outbox writer
     db.py                    SQLite (stdlib sqlite3): messages (record incl. its draft), approval_requests, tokens, audit_log
@@ -98,6 +102,7 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - D1 (Step 2) Held-out subagent A was also given read access to fixtures/orders.json, products.json and policies/: refund/role labels depend on real order totals. It was NOT given ARCHITECTURE/TASKS/code.
 - D2 (Step 2) Inbox labels for the eval's inbox split are generated with the fixtures (fixtures/inbox_labels.json). They are written by the builder, so only the held-out split is an independent measure.
 - D3 (Step 3) MCP Python SDK resolved to v2.3.0: servers use `mcp.server.mcpserver.MCPServer`; tests connect in-process with `mcp.Client(server)` (the v1 `create_connected_server_and_client_session` no longer exists).
+- D21 (review fix 7) The MCP servers are MCP-compatible packagings of the tool layer, runnable over stdio and tested that way (`test_mcp_stdio.py`). The web pipeline does NOT go through an MCP connection: it calls `ReadOnlyTools` / `ActionTools` directly (same functions). The approval token is minted and consumed inside one `approve()` call; it guards the tool boundary (the stdio `shop-actions` server can only refuse, because tokens never leave the API), it is not a separate human hand-off.
 - D4 (Step 3) `models.py` dropped: the only validated input (MessageIn) lives in app.py; records are plain dicts. Drafts are stored inside the message record (draft id `draft-<message_id>`) instead of a separate drafts table.
 - D5 (Step 3) search_policy is queried with the masked message text (not the intent), so the tool calls never depend on model output and the held-out prompt bundle is complete before classification.
 - D6 (Step 3) PII masking masks every known customer name (all orders) plus the sender name. Over-masking ordinary words (e.g. the surname "Lange" = German "long") is the safe direction. The PII test checks each sender's name only inside that sender's own LLM requests, and skips non-alphabetic name parts ("e.V.").

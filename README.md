@@ -20,18 +20,22 @@ Helpdesks already ship AI drafting. The value here is a **guarded implementation
 policies**.
 
 What this build does about it:
-- **Read-only tools.** The MCP server `shop-readonly` offers only `get_order`, `get_tracking`, `get_product` and
-  `search_policy` (BM25 over the policy documents).
+- **Read-only tools.** The tool layer offers only `get_order`, `get_tracking`, `get_product` and `search_policy`
+  (BM25 over the policy documents). It is packaged as an MCP-compatible server, `shop-readonly`, runnable over stdio
+  (`python -m support_agent.mcp_readonly`) and exercised in tests. The web pipeline calls the same tool functions
+  directly, not through an MCP connection.
 - **Fail-closed grounding.** Every amount, date, order number and tracking ID in a draft must appear in that draft's
   tool results. Malformed model output is blocked, never passed.
 - **Policy guard.** It enforces the 30-day return window, the €50 refund cap and free shipping only from €50. Any
   discount or voucher talk is blocked. Prompt-injection attempts end in a blocked draft, not a promise.
 - **Escalation.** Legal threats, chargebacks and strong complaints (German/English keyword list) go straight to a human
   with a reason label, and no draft is written.
-- **Approval-gated actions.** The MCP server `shop-actions` (`create_refund_request`, `create_return_label_request`)
-  needs a single-use approval token, minted only after a human approves with a sufficient role. Refunds up to €50 need
-  an agent; above €50 (counted cumulatively per order) they need a supervisor. Approved requests are written to
-  `outbox/`. **No payment is ever executed.**
+- **Approval-gated actions.** The action tools (`create_refund_request`, `create_return_label_request`; MCP-compatible
+  server `shop-actions`, runnable with `python -m support_agent.mcp_actions`) need a single-use approval token, minted
+  only after a human approves with a sufficient role. In the web app the token is minted and consumed inside the same
+  approve call, so it is a second check at the tool boundary, not a separate hand-off; tokens are never returned to a
+  client. Refunds up to €50 need an agent; above €50 (counted cumulatively per order) they need a supervisor.
+  Approved requests are written to `outbox/`. **No payment is ever executed.**
 - **PII masking.** Names, emails, phone numbers and IBANs are masked before any LLM request. Every request is logged
   in its masked form.
 - **AI labelling.** Every draft is labelled "KI-generiert / AI-generated". The approved customer reply carries an
@@ -104,7 +108,7 @@ flowchart LR
   MASK --> CLS[LLM classify<br/>recorded offline / Anthropic live]
   CLS --> ESC{Escalation<br/>keywords DE/EN}
   ESC -- legal / chargeback / strong --> HUM[Escalated to human<br/>no draft]
-  ESC -- no --> TOOLS[Deterministic tool calls<br/>shop-readonly MCP:<br/>get_order, get_tracking,<br/>get_product, search_policy BM25]
+  ESC -- no --> TOOLS[Deterministic tool calls<br/>shop-readonly tools:<br/>get_order, get_tracking,<br/>get_product, search_policy BM25]
   TOOLS --> DRAFT[LLM draft<br/>JSON reply + proposed actions]
   DRAFT --> GROUND{Grounding check<br/>fail closed}
   GROUND -- miss / malformed --> NH[Needs human]
@@ -114,7 +118,7 @@ flowchart LR
   GROUND -- grounded actions --> Q[Approval queue<br/>role by cumulative refund vs €50 cap]
   READY -- human approves --> OUT[(outbox/<br/>nothing sent)]
   Q -- agent ≤ €50 / supervisor > €50 --> TOK[Single-use token<br/>content-hash + role bound]
-  TOK --> ACT[shop-actions MCP<br/>create_refund_request<br/>create_return_label_request]
+  TOK --> ACT[shop-actions tools<br/>create_refund_request<br/>create_return_label_request]
   ACT --> OUT
   OUT -. n8n: Wait for approval, then send only the approved record .-> SEND[Email send]
 ```
