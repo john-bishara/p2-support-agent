@@ -1,87 +1,69 @@
-# SECURITY
+# Security review
 
 ## Threat model (demo)
 - The app is local-only: ports are published on 127.0.0.1, and the API and UI proxy enforce Host allowlists.
-- The role comes from the self-asserted `X-Demo-Role` header. This is **demo only**; production needs SSO/RBAC (README limitation).
-- Approval tokens are minted only server-side inside `approve()`, after the role check. They are random, stored hashed, single-use, expire after 15 minutes, and are bound to the kind, the SHA-256 of the canonical payload and the role.
-- Model output and customer text are untrusted data. Tool calls are chosen by the deterministic orchestrator, and gated tools are never exposed to the model.
+- The role comes from the self-asserted `X-Demo-Role` header. This is **demo only**; production needs SSO/RBAC.
+- Approval tokens are minted only server-side inside `approve()`, after the role check. They are random, stored
+  hashed, single-use, expire after 15 minutes, and are bound to the kind, the SHA-256 of the canonical payload and
+  the role. They are never returned to a client.
+- Model output and customer text are untrusted data. The deterministic orchestrator chooses every tool lookup, and
+  gated tools are never exposed to the model.
 - Nothing is sent or paid. The only effect is files in `outbox/`, written after human approval.
 
-## Step 3: fresh-subagent backend review (read-only reviewer)
-| # | Sev | Finding | Status |
-|---|---|---|---|
-| R1 | high | The customer's text (search_policy `args.query`) counted as grounding evidence | **Fixed** dff3cf9. Only results count; null lookups add nothing |
-| R2 | high | Amount regex case-sensitive ("120 euro" not extracted) | **Fixed** dff3cf9 |
-| R3 | high | Refund cap checked per sentence; "purchase price"/"Kaufpreis" phrasings missed; agent could approve such drafts | **Fixed** 0fedd46 (whole-reply check, more phrasings) + f31152f (draft approval needs supervisor when it proposes an over-cap refund) |
-| R4 | med | Refunds could add up past the cap via re-ingest or split requests | **Fixed** 979c6b1 (role from the cumulative non-rejected refunds per order) + 36529fa (decided messages are not re-processed) |
-| R5 | med | Approval requests created even when grounding or the guard failed | **Partly fixed** 36529fa: requests are created only from **grounded** drafts. **Rejected** for guard-blocked replies: by design (D7), a grounded draft whose *reply text* is blocked still yields its validated, order-total-capped, role-gated request. DEMO_SCRIPT step 5 needs exactly this (a supervisor-only €80 request for the injection message). The request cannot reach the outbox without the required role |
-| R6 | med | Unauthenticated ingest overwrote decided records | **Fixed** 36529fa + f31152f (role required; approved/rejected messages and messages with decided requests are kept) |
-| R7 | med | Date / relative-date / order-number / return-window format gaps | **Fixed** dff3cf9 / 0fedd46 (dd.mm.yy, d/m/Y, Y/m/d, "15. Mai", "3 May", weekdays, "next/this week", "in 2-3 Tagen", Order-Nr./Bestellnr./Auftragsnummer, weeks/months). **Rejected:** "block any unrecognised digit group". It would block legitimate facts such as "2 Personen", "-15 Grad", "400 Lumen" and "45L". Logged as a limitation |
-| R8 | med | n8n send used attacker-supplied resume body; webhooks unauthenticated | **Fixed** 0517ec3 (header auth on both webhooks; after Wait the workflow fetches `/api/outbox/replies/{id}` and sends only that human-approved record) |
-| R9 | low | PII: country-limited/uppercase-only IBAN; "Herr Dr. Müller"; MCP `get_order` returned unmasked customer | **Fixed** baa3968 |
-| R10 | low | PII: lowercase / unknown third-party names; phones written with dots | **Rejected (logged):** case-insensitive name matching would mask ordinary words ("price", "koch", "lange") in every prompt. Dotted phone patterns collide with dates ("03.12.2026"). Both are listed as README limitations |
-| R11 | low | Approve/approve and approve/reject race (check-then-act) | **Fixed** 979c6b1 (atomic `pending → executing` claim; conditional reject) + f31152f (draft approval under the DB lock) |
-| R12 | low | Free-shipping check passes if €50 appears anywhere | **Fixed** 0fedd46 (threshold must be in the same sentence) |
-| R13 | low | Bad recording / API error aborted the whole ingest | **Fixed** 36529fa (per-message isolation → `needs_human`) |
-| R14 | low | 401 without `WWW-Authenticate`; approval IDs can be probed | **Rejected:** a demo header, not an auth scheme. IDs are sequential integers and are listed publicly by `GET /api/approvals` anyway |
+## Findings and fixes
+Each fix has regression tests (`api/tests/test_fail_closed.py`, `test_review_fixes.py`, `test_live_modes.py`,
+`test_mcp_stdio.py`). Commit hashes are given where the fix is a single commit in this repository's history.
 
-## Step 4: security-auditor
-Fallback logged (LESSONS): `.claude/agents/security-auditor.md` (since moved out of the repo with the other build logs) was created during this session and is not loadable until a new session starts. A general-purpose agent ran with the **identical brief**, read-only.
+### Grounding and policy guard (fail closed)
+| Sev | Finding | Fix |
+|---|---|---|
+| critical | Invented amounts in other notations passed grounding, the guard and the eval's check ("EUR500", "500,- €", "$500") | b444818: currency matching without word boundaries, "500,-" is an amount, non-EUR amounts block; any number not covered by a verified fact must appear in tool data |
+| critical | An above-cap amount passed when the verb was not in the refund list ("wir überweisen Ihnen die 89,00 €" was agent-approvable) | 7ce2a0f: any amount above €50 in a reply needs a supervisor (recomputed at approval); money-movement wording with an above-cap amount is blocked |
+| high | Invented dates and periods passed ("December 5", "Dec 5, 2026", "am 05.12 an", "within 2 business days") | 3c68b78: abbreviated and no-year dates, bare d.m dates, periods matched against tool data; bare month names block |
+| high | Return-window, discount and free-shipping rewordings ("60-day return window", "Preisminderung von 20 Prozent", "Wir übernehmen die Versandkosten") | ab68a33 |
+| high | The customer's own text (the policy-search query) counted as grounding evidence | Only tool results count; failed lookups add nothing |
+| high | Amount matching was case-sensitive ("120 euro") | Case-insensitive matching |
+| high | Refund cap checked per sentence; "purchase price" / "Kaufpreis" phrasings missed | Whole-reply check, more phrasings |
+| medium | Any value anywhere in tool data counted as evidence (a creation date stated as the delivery date) | 7622b80: dates bound to delivery/shipping/order fields, refund amounts to the order's own amounts |
+| medium | Date, relative-date, order-number and return-window format gaps | More formats; weeks and months |
+| low | Free-shipping check passed if €50 appeared anywhere in the reply | Threshold must be in the same sentence |
 
-| # | Sev | Finding | Status |
-|---|---|---|---|
-| S1 | high | Grounding counted customer text and non-existent order IDs | **Fixed** dff3cf9 (same as R1) |
-| S2 | high | n8n send reachable with attacker recipient/text | **Fixed** 0517ec3 (same as R8) |
-| S3 | med | UI proxy: CSRF (text/plain form → JSON) and DNS rebinding bypass the API Host check | **Fixed** 6c4435b (proxy Host allowlist; POST must be same-origin `application/json`) + f31152f (API refuses foreign `Origin`; ingest needs a role) |
-| S4 | med | Refund cap only per sentence; agent can approve over-cap promise | **Fixed** (same as R3) |
-| S5 | med | No check that the order belongs to the sender (data disclosure, refund requests for others' orders) | **Fixed** 36529fa (order data withheld when `from_email` ≠ order email → `needs_human`) |
-| S6 | low | IBAN country list / case; unmasked third-party names | **Fixed / rejected** as R9 / R10 |
-| S7 | low | Double-approval race | **Fixed** (same as R11) |
+### Escalation
+| Sev | Finding | Fix |
+|---|---|---|
+| high | Legal steps, police, criminal complaints and bank payment revocation were not escalated | 4010173 |
 
-Initial verdict: `SIGN-OFF: no`. All high and medium findings are fixed above. The final sign-off is recorded below in Step 7.
+### Approvals, roles and data access
+| Sev | Finding | Fix |
+|---|---|---|
+| medium | Refunds could add up past the cap via re-ingest or split requests | Role from the cumulative non-rejected refunds per order; decided messages are not re-processed |
+| medium | No check that the order belongs to the sender | Order data withheld when the sender is not the order's customer |
+| medium | Read endpoints returned unmasked customer data without a role | 062e7a8: role header required on every read that returns customer data |
+| medium | Unauthenticated ingest overwrote decided records | Ingest needs a role; decided messages are kept |
+| medium | A grounded over-cap promise without a refund keyword ("credit €89.00 back to your card") | Supervisor for any above-cap amount (now independent of wording, 7ce2a0f) |
+| low-med | A refund reply was approvable while its refund request was pending or rejected | 7b9490d, 0dea493 |
+| low | Approve/approve and approve/reject races; a request stuck in `executing` on error; orphan tokens | Atomic claim, release on error, token cleanup (d7c2500) |
+| low | Sender fields unvalidated (multi-recipient, CR/LF injection via n8n) | Patterns on the input model |
+| low | Duplicate IDs in one inline batch; duplicate pending requests after a skipped re-ingest | d7c2500 |
 
-## Step 7: final security-auditor run (same fallback agent, identical brief)
-All earlier fixes were confirmed (R1–R13, S1–S5). New findings:
+### Integrations, UI and deployment
+| Sev | Finding | Fix |
+|---|---|---|
+| high | n8n send used the resume body; webhooks unauthenticated | Header auth; after the Wait node the workflow fetches the human-approved record from the API and sends only that |
+| medium | UI proxy: CSRF (text/plain form → JSON) and DNS rebinding | Proxy Host allowlist, same-origin JSON-only POSTs, API refuses a foreign `Origin` |
+| medium | Live mode silently replayed recordings after the spend cap; no timeout | 93b3f76: fails closed, per-answer source, timeout and retries |
+| low | The Docker demo started with state left over from an earlier run | 44a04ac: tmpfs for runtime state |
+| low | `next start` bound to all interfaces | Bound to 127.0.0.1 (Docker sets HOSTNAME explicitly) |
+| low | PII: IBAN country list and case; "Herr Dr. Müller"; MCP `get_order` returned the unmasked customer | Fixed masking; MCP result masked |
 
-| # | Sev | Finding | Status |
-|---|---|---|---|
-| F1 | med | A grounded over-cap promise without a refund keyword ("credit €89.00 back to your card") could be approved by an agent | **Fixed** 45b66a8. Draft approval needs `supervisor` when ANY amount fact in the draft is above the cap, or any refund action is. Refund wording broadened (credit, back to your, gutschreib, …) |
-| F1b | med | Currency-less or spelled-out numbers in refund/return sentences ("erstatten Ihnen 120", "sixty days") | **Rejected (logged, README limitation):** extracting bare numbers would block quantities ("2 Personen", "400 Lumen"). F1's supervisor rule covers every amount the extractor recognises, and refund **requests** stay capped and role-gated server-side whatever the text says |
-| F2 | low | from_name/from_email/subject unvalidated (multi-recipient, CR/LF header injection via n8n) | **Fixed** 45b66a8 (patterns on MessageIn; regression tests) |
-| F3 | low | reject_draft without lock | **Fixed** 45b66a8 |
-| F4 | low | Ingest decided-check vs save race | **Fixed** 45b66a8 (re-check and save under the DB lock) |
-| F5 | low | Request stuck in `executing` if execute() raises | **Fixed** 45b66a8 (try/except releases the claim; test) |
-| F6 | low | UI CSP only `frame-ancestors` | **Rejected:** Next.js App Router injects inline bootstrap scripts, so `script-src 'self'` needs a nonce/middleware setup. React escapes output; the app is localhost-only; frame-ancestors/X-Frame-Options are set. Listed for a production hardening pass |
-| F7 | low | `next start` without `-H` | **Fixed** c89a028 (`-H 127.0.0.1`; Docker sets HOSTNAME explicitly) |
-
-## Step 8: fresh read-only code review of `5bc6709..HEAD`
-A fresh read-only subagent reviewed the diff first (findings C1–C9). The `/code-review` command was then also run (medium effort, inline); its findings are listed below as CR1–CR6.
-
-| # | Sev | Finding | Status |
-|---|---|---|---|
-| C1 | med | UI showed no reason for needs-human messages without a draft | **Fixed** c89a028 |
-| C2 | med | "Policy violations reached ready" re-ran the guard on its own output, so it could never fail | **Fixed** 0d3a897 (independent rule set + escalation labels; test proves it can fail) |
-| C3 | low | reject_draft race | **Fixed** (= F3) |
-| C4 | low | Rejecting a reply leaves its refund/label requests pending | **Intended (logged):** requests are separate decisions with their own roles; the UI now says "Each request is decided separately from the reply" |
-| C5 | low | Request stuck in executing | **Fixed** (= F5) |
-| C6 | low | Supervisor pill said "Above €50 cap" for a cumulative case | **Fixed** c89a028 |
-| C7 | low | Hard-coded "40 messages"; misleading heading | **Fixed** c89a028 |
-| C8 | low | `test_outbox_files_only_after_approval` checked less than its name | **Fixed** 45b66a8 (new test: approve → exactly one outbox file with role) |
-| C9 | low | Inline ingest reordered the inbox | **Fixed** 45b66a8 |
-
-| CR1 | important | Any amount above €50 in a reply (e.g. a product price) forced a supervisor; misleading 403 text | **Fixed**: supervisor only for refund-context amounts or above-cap refund actions; endpoint tests for both cases |
-| CR2 | nit | "credit card" matched the refund wording | **Fixed** (`credit(?!\s*card)`; test) |
-| CR3 | nit | Eval amount regex misparsed thousands separators | **Fixed** (reuses grounding.parse_number) |
-| CR4 | nit | Orphan token when the approve claim loses a race | **Fixed** (token deleted) |
-| CR5 | nit | Duplicate pending requests after a skipped re-ingest save | **Fixed** (requests of the skipped run deleted) — closes L1 below |
-| CR6 | nit | Duplicate IDs in one inline batch | **Fixed** (422) |
-
-## Sign-off
-Re-verification (same fallback auditor, read-only, 2026-12-01): F1–F7 fixed or reasonably rejected; offline suite
-149 passed. Two new **low** items, accepted because both fail safe:
-- L1: an ingest racing with a human decision can leave a duplicate *pending* request in the queue. Cumulative refunds
-  per order still decide the role, so an above-cap total still needs a supervisor.
-- L2: over-blocking. Any amount above €50 in a draft needs a supervisor at approval, and "credit card" matches the
-  broadened refund wording, so such drafts go to a human.
-
-**`SIGN-OFF: yes`**: no open high or medium findings.
+## Accepted risks
+- **Self-asserted roles.** The demo header is not authentication.
+- **Lower-case or unknown third-party names, phone numbers written with dots** are not masked: case-insensitive name
+  matching would mask ordinary words in every prompt, and dotted phone patterns collide with dates.
+- **UI Content-Security-Policy** sets only `frame-ancestors`: Next.js inline bootstrap scripts would need a nonce
+  setup. React escapes all output and the app is localhost-only.
+- **Approval IDs** are sequential integers; any role can list them via `GET /api/approvals` anyway.
+- **Over-blocking** is the intended failure direction: product prices above €50 need a supervisor, and computed dates
+  or customer-quoted quantities go to a human.
+- **Rejecting a reply leaves its refund/label requests pending**: requests are separate decisions with their own
+  roles, and the UI says so.

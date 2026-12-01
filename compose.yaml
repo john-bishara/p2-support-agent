@@ -21,7 +21,7 @@ services:
       - ./fixtures:/app/fixtures:ro
       - ./config:/app/config:ro
     # Demo state (SQLite, outbox files) lives in memory only: every fresh `docker compose up` starts clean, with no
-    # approvals left over from an earlier session (review finding 13). Owned by the image's non-root user 10001.
+    # approvals left over from an earlier run (review finding 13). Owned by the image's non-root user 10001.
     tmpfs:
       - /data:uid=10001,gid=10001,mode=0700
       - /outbox:uid=10001,gid=10001,mode=0700

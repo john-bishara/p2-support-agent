@@ -1,4 +1,4 @@
-"""Regression tests for findings from the fresh-subagent backend review (Step 3)."""
+"""Regression tests for findings from the backend security review (docs/SECURITY.md)."""
 
 from __future__ import annotations
 

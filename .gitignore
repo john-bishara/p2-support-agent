@@ -34,11 +34,3 @@ Thumbs.db
 # playwright MCP scratch
 .playwright-mcp/
 
-# build-process logs (kept outside the repo)
-TASKS.md
-docs/STATE.md
-docs/RETRO.md
-docs/BUDGET.md
-docs/PREFLIGHT.md
-docs/setup/
-.claude/

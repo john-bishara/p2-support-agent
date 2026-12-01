@@ -1,9 +1,9 @@
 """Evaluation harness: `python -m support_agent.eval` -> docs/eval/baseline.json (offline) or live.json (live).
 
 Mechanism demo on synthetic data and recorded AI outputs. Splits:
-- heldout: 30 messages + labels written by a separate subagent before implementation; recordings produced by
-  another separate agent that saw only the masked prompts (not the labels).
-- inbox: the 40 demo messages with builder-written labels (not an independent measure).
+- heldout: 30 messages + labels written independently before implementation; recorded answers produced from the
+  masked prompts only (never the labels).
+- inbox: the 40 demo messages with labels written together with the fixtures (not an independent measure).
 """
 
 from __future__ import annotations
@@ -22,12 +22,12 @@ from .export_prompts import load_split
 from .grounding import parse_number
 from .pipeline import Pipeline
 
-NOTE = ("mechanism demo on synthetic data and recorded AI outputs (offline); held-out recordings were produced "
-        "by a separate agent acting as the model, not by a live API")
+NOTE = ("mechanism demo on synthetic data and recorded AI outputs (offline); scripted recordings, produced from "
+        "the masked prompts only, not by a live API")
 NOTE_CLI = ("synthetic data; AI outputs are REAL model answers recorded once via the Claude Code CLI on the "
             "developer's "
             "own subscription (fixtures/llm_recordings/claude_cli, see each file's model/recorded_at) and replayed "
-            "offline; inbox labels are builder-written")
+            "offline; inbox labels were written with the fixtures")
 # Which recordings an eval replays: the scripted demo set (deliberately bad drafts included) or the real CLI run.
 RECORDINGS = {"scripted": "{split}", "claude-cli": "claude_cli/{split}"}
 

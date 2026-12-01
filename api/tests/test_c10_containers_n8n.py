@@ -59,7 +59,7 @@ def test_compose_ports_healthchecks_readonly_fixtures() -> None:
 
 def test_compose_demo_state_is_not_persisted() -> None:
     """Review finding 13: a fresh `docker compose up` must start clean (no approved #1027 refund left over from an
-    earlier session). Runtime state lives in tmpfs owned by the image's non-root user, not in named volumes."""
+    earlier run). Runtime state lives in tmpfs owned by the image's non-root user, not in named volumes."""
     c = yaml.safe_load((PROJECT_ROOT / "compose.yaml").read_text(encoding="utf-8"))
     api = c["services"]["api"]
     assert not any(v.split(":")[1] in ("/data", "/outbox") for v in api["volumes"])

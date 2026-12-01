@@ -53,7 +53,7 @@ fixtures/                    orders.json (60), products.json (30), policies/{de,
                              llm_recordings/claude_cli/{inbox,heldout}/*.json (real answers via the Claude Code CLI, with
                              model / source / recorded_at), heldout/{messages,labels}.json, inbox_labels.json,
                              adversarial/probes.json (review probes + variants)
-docs/eval/                   baseline.json, claude_cli.json (eval outputs), heldout_prompt_bundle.json (masked prompts given to subagent B)
+docs/eval/                   baseline.json, claude_cli.json (eval outputs), heldout_prompt_bundle.json (the masked prompts used to record the held-out answers)
 integrations/n8n/support_agent.workflow.json
 scripts/demo_local.py        No-Docker fallback launcher (api via uvicorn + ui via next dev); --smoke mode for the health test
 scripts/gen_fixtures.py      Deterministic generator for orders, products, inbox, inbox recordings, inbox labels
@@ -77,7 +77,7 @@ outbox/, data/               runtime state (gitignored)
    f. Parse: invalid JSON or schema -> `needs_human` ("malformed model output"); a ```json fence is unwrapped, nothing else is tolerated. An empty answer (no recording, spend cap, timeout, API/CLI error) -> `needs_human` ("no AI output: <reason>"). FAIL CLOSED.
    g. grounding.check(): every amount, date, period, order number, tracking ID and SKU in reply/actions must appear in that draft's tool results or the configured policy values (tool RESULTS only: policy hits count; the customer's own text and failed lookups never do). Amounts in any currency notation are recognised ("EUR500", "500,- €"); non-EUR amounts block. Dates without a year match by month and day. A date next to delivery/shipping/order wording must come from that field; an amount in a refund/money sentence must be one of the order's own amounts or a configured policy amount. Backstop: any digit run not covered by a recognised fact must appear somewhere in tool data. Bare month names, relative dates and extraction errors block. -> `needs_human` with the reason (e.g. "Blocked: date not found in order data").
    h. policy_guard.check(): discount/percentage wording, money-movement wording with an amount above the cap, return windows longer than policy (incl. "60-day", number words), free/covered shipping below threshold -> `needs_human` ("blocked: exceeds policy cap €50"). policy_guard.required_role(): ANY amount above the cap in the reply -> supervisor.
-   i. For a GROUNDED draft, the orchestrator validates the model's proposed actions (order delivered and inside the return window; refunds only for return_refund) and creates approval requests: refund_request(amount = min(requested, order total)) with required_role = agent if the order's cumulative non-rejected refunds <= cap else supervisor; return_label_request (agent). This also happens when the guard blocked the reply text (D7).
+   i. For a GROUNDED draft, the orchestrator validates the model's proposed actions (order delivered and inside the return window; refunds only for return_refund) and creates approval requests: refund_request(amount = min(requested, order total)) with required_role = agent if the order's cumulative non-rejected refunds <= cap else supervisor; return_label_request (agent). This also happens when the guard blocked the reply text (see Design decisions).
    j. A passing draft becomes `ready_to_approve`, labelled "KI-generiert / AI-generated".
 3. Human approval: POST /api/approvals/{id}/approve (role header) checks role >= required_role, mints a single-use token bound to sha256(payload)+role, then calls the shop-actions tool with it. The tool verifies the token (exists, unused, unexpired, hash match, role) and writes outbox/<id>.json. No payment and no send ever happen. Every step goes to audit_log. Calls without a valid token are rejected and logged.
 4. Draft approval (reply): POST /api/drafts/{id}/approve (supervisor if the reply states any amount above the cap or proposes an above-cap refund, recomputed from the stored reply; 409 while a refund request of the message is pending, or if it was rejected) writes the unmasked reply + AI-disclosure sentence to outbox/reply-<id>.json with "nothing was sent". GET /api/outbox/replies/{id} returns only such approved records (the n8n send path). Re-ingest never resets a decided message.
@@ -87,7 +87,7 @@ GET /api/health · GET /api/mode · POST /api/messages/ingest · GET /api/messag
 POST /api/drafts/{id}/approve · POST /api/drafts/{id}/reject · GET /api/approvals · POST /api/approvals/{id}/approve
 POST /api/approvals/{id}/reject · GET /api/outbox · GET /api/outbox/replies/{id} · GET /api/audit · GET /api/roi/defaults
 State-changing POSTs (incl. ingest) and every read that returns customer data (GET messages, approvals, outbox,
-audit) require X-Demo-Role (review fix 9); only health, mode and roi/defaults are open.
+audit) require X-Demo-Role; only health, mode and roi/defaults are open.
 Middleware: Host allowlist {127.0.0.1:8002, localhost:8002, api:8002}, X-Frame-Options DENY,
 CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Role header X-Demo-Role ∈ {agent, supervisor} (self-asserted, demo only).
 
@@ -184,30 +184,34 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - secret-scan:  uv run --project api python -m detect_secrets.pre_commit_hook --baseline .secrets.baseline $(git ls-files)
 (ui `test` = `node --test lib/*.test.ts`; ui e2e (optional) = `npx playwright test`)
 
-## Decisions
-- D1 (Step 2) Held-out subagent A was also given read access to fixtures/orders.json, products.json and policies/: refund/role labels depend on real order totals. It was NOT given ARCHITECTURE/TASKS/code.
-- D2 (Step 2) Inbox labels for the eval's inbox split are generated with the fixtures (fixtures/inbox_labels.json). They are written by the builder, so only the held-out split is an independent measure.
-- D3 (Step 3) MCP Python SDK resolved to v2.3.0: servers use `mcp.server.mcpserver.MCPServer`; tests connect in-process with `mcp.Client(server)` (the v1 `create_connected_server_and_client_session` no longer exists).
-- D21 (review fix 7) The MCP servers are MCP-compatible packagings of the tool layer, runnable over stdio and tested that way (`test_mcp_stdio.py`). The web pipeline does NOT go through an MCP connection: it calls `ReadOnlyTools` / `ActionTools` directly (same functions). The approval token is minted and consumed inside one `approve()` call; it guards the tool boundary (the stdio `shop-actions` server can only refuse, because tokens never leave the API), it is not a separate human hand-off.
-- D4 (Step 3) `models.py` dropped: the only validated input (MessageIn) lives in app.py; records are plain dicts. Drafts are stored inside the message record (draft id `draft-<message_id>`) instead of a separate drafts table.
-- D5 (Step 3) search_policy is queried with the masked message text (not the intent), so the tool calls never depend on model output and the held-out prompt bundle is complete before classification.
-- D6 (Step 3) PII masking masks every known customer name (all orders) plus the sender name. Over-masking ordinary words (e.g. the surname "Lange" = German "long") is the safe direction. The PII test checks each sender's name only inside that sender's own LLM requests, and skips non-alphabetic name parts ("e.V.").
-- D7 (Step 3) Model-proposed actions are validated by the orchestrator (order exists, delivered, inside return window; refunds only for return_refund intent; amount capped at the order total) and become approval requests even when the reply text is blocked. This yields the demo's single supervisor-gated €80 request for the injection message.
-- D8 (Step 3) The policy guard blocks ANY mention of discounts/vouchers/coupons/goodwill (not only promises): CPU-light, lower-risk choice; negated mentions also go to a human.
-- D9 (Step 3) `testserver` is not in the default Host allowlist; only the test settings add it.
-- D10 (Step 3) UI -> API proxy is a route handler (app/api/[...path]/route.ts) reading API_URL at runtime, not next.config rewrites (which are fixed at build time in standalone output).
-- D11 (Step 3) uv image pinned to ghcr.io/astral-sh/uv:0.13.9 to match the local uv that wrote uv.lock.
-- D12 (Step 3) The PII test was refined twice (sender names only within that sender's requests; non-alphabetic parts skipped). The masking code was not loosened.
-- D13 (Step 3, corrected in Step 8) Held-out exposure, in full: (a) while spot-checking the prompt bundle the builder saw part of one masked held-out message (ho-003); (b) in Step 6 the builder printed the eval's per-message mismatches, which include expected actions for ho-016, ho-022 and ho-027, inspected ho-027's recorded reply, and fixed the no-year date parser (D17). That fix was driven partly by a held-out mismatch (msg-021 in the inbox showed the same bug) and moved the held-out grounding-block rate from 0.04 to 0.0. The held-out split is therefore no longer fully blind for the grounding metric.
-- D14 (Step 3) Review/security fixes and rejected findings are logged in docs/SECURITY.md (R1-R14, S1-S7).
-- D15 (Step 4) security-auditor ran as a general-purpose agent with the identical brief: project agents created mid-session are not loadable (LESSONS).
-- D16 (Step 5) Live mode's spend estimate uses assumed prices (USD 1 / 5 per MTok in/out, labelled ESTIMATE in llm.py); unused in this run (no key).
-- D17 (Step 6) Grounding false positive found while checking eval mismatches: a price ending a sentence ("€4.90.") was parsed as a no-year date (day 4, month 90) and failed closed. The no-year dd.mm. pattern now needs valid day/month ranges and skips currency-adjacent numbers (regression tests added). Held-out grounding-block rate went from 0.04 to 0.0.
-- D19 (Step 8) Step 3.1 tools: superpowers TDD was followed as a practice (red tests first, Step 2) but the superpowers skills were not invoked; context7 was not used — library APIs (MCP SDK 2.3.0, Next 16) were checked against the installed packages instead (probe script, node_modules/next/dist/docs). superpowers:verification-before-completion was invoked at the end of Step 8.
-- D20 (Step 8) /code-review ran inline (Skill tool, medium); its 6 findings were fixed (see docs/SECURITY.md). Earlier notes calling it user-only were wrong.
-- D18 (Step 6) UI: one evidence-ledger per draft (backend returns grounding.facts with the backing tool); the planned row entrance animation was removed because rows stayed invisible in background/headless tabs.
-- D22 (review fixes) Fail-closed backstop: after all recognised facts are verified, any remaining digit run in a reply must appear somewhere in the tool data; percentages are left to the policy guard (all blocked). Customer text is never evidence, so quantities repeated from the customer (held-out ho-021, ho-026) now go to a human.
-- D23 (review fixes) The configured policy values (return window, refund cap, free-shipping threshold, shipping fee) are evidence ("policy_config"): stating the 30-day window is grounded even when BM25 misses that policy section. Found while checking which recorded drafts the new backstop blocked (held-out ho-010/013/015 and inbox msg-007/023); disclosed in the README.
-- D24 (review fixes) Any amount above the cap in a reply needs a supervisor, whatever the verb; this deliberately reverses the earlier /code-review exception for product prices.
-- D25 (review fixes) Real-model answers: recorded once via the Claude Code CLI (claude-haiku-5-5, 2026-12-01) into fixtures/llm_recordings/claude_cli/ and evaluated offline (docs/eval/claude_cli.json). The scripted recordings stay, because the demo and tests rely on their deliberately bad drafts. No guard was changed after the real-model results were seen.
-- D26 (review fixes) Build-process logs (TASKS.md, docs/STATE.md, RETRO.md, BUDGET.md, PREFLIGHT.md, docs/setup/ and the .claude/ agent and skills, including the Setup run 1/2 proposal logs) were moved out of the repository into the author's private build log; git history keeps them.
+## Design decisions
+- Tool calls are chosen by the orchestrator from the masked message text, never by the model. search_policy is
+  queried with the masked text, so the tool calls and the prompts never depend on model output.
+- Model-proposed actions are proposals: the orchestrator checks them against the order (exists, delivered, inside the
+  return window; refunds only for return/refund messages; amount capped at the order total). A grounded draft whose
+  reply text the guard blocked still yields its validated, role-gated request (the demo's supervisor-only €80
+  request for the injection message).
+- Grounding fails closed: besides the recognised facts (amounts in any notation, dates, periods, order numbers,
+  tracking IDs, SKUs), any remaining number must appear somewhere in the tool data. Customer text is never evidence.
+  The configured policy values (return window, refund cap, free-shipping threshold, shipping fee) count as evidence.
+- Dates without a year match by month and day, so grounding needs no reference year. "Today" for return-window checks
+  is the real date; the synthetic fixtures pin 2026-12-01 through SUPPORT_AGENT_REFERENCE_DATE.
+- Any amount above the refund cap in a reply needs a supervisor, whatever the verb (including product prices: fail
+  closed). The approval endpoint recomputes this from the stored reply.
+- The policy guard blocks any discount, voucher, goodwill or percentage wording, including refusals (lower risk;
+  some harmless replies go to a human).
+- PII masking masks every known customer name plus the sender name. Over-masking ordinary words (the surname "Lange"
+  = German "long") is the safe direction.
+- The MCP servers are MCP-compatible packagings of the tool layer, runnable over stdio and tested that way. The web
+  pipeline calls the same functions directly; the approval token is minted and consumed inside one approve() call
+  and never leaves the API, so the stdio shop-actions server can only refuse on its own.
+- Every model answer carries its source; any failure (no recording, spend cap, timeout, API or CLI error) returns an
+  empty answer, which fails closed. Live spend uses assumed prices (USD 1 / 5 per MTok in/out, labelled ESTIMATE).
+- Drafts are stored inside the message record (draft id `draft-<message_id>`); records are plain dicts and the only
+  validated input model (MessageIn) lives in app.py.
+- MCP Python SDK 2.3.0 (`mcp.server.mcpserver.MCPServer`; tests connect in-process with `mcp.Client(server)` and over
+  stdio). The uv image is pinned to the uv version that wrote uv.lock.
+- The UI reaches the API through a route handler (app/api/[...path]/route.ts) that reads API_URL at runtime
+  (next.config rewrites are fixed at build time in standalone output). `testserver` is only in the test Host allowlist.
+- Real-model answers were recorded once via the Claude Code CLI (claude-haiku-5-5) and are replayed offline; the
+  scripted recordings stay, because the demo and the tests rely on their deliberately bad drafts.

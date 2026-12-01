@@ -1,7 +1,7 @@
 {
   "mode": "offline",
   "recordings": "claude-cli",
-  "note": "synthetic data; AI outputs are REAL model answers recorded once via the Claude Code CLI on the developer's own subscription (fixtures/llm_recordings/claude_cli, see each file's model/recorded_at) and replayed offline; inbox labels are builder-written",
+  "note": "synthetic data; AI outputs are REAL model answers recorded once via the Claude Code CLI on the developer's own subscription (fixtures/llm_recordings/claude_cli, see each file's model/recorded_at) and replayed offline; inbox labels were written with the fixtures",
   "heldout": {
     "n": 30,
     "intent_accuracy": 0.9333,

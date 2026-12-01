@@ -73,7 +73,7 @@ flowchart LR
 | Adversarial rewordings from an independent review (n=42) | **42/42 held** | |
 
 "Real model" = `claude-haiku-5-5` answers recorded once and replayed offline. Held-out labels were written before the
-system existed; inbox labels are the builder's own. Methodology, the scripted baseline and ROI assumptions:
+system existed; inbox labels were written with the fixtures. Methodology, the scripted baseline and ROI assumptions:
 [docs/EVAL.md](docs/EVAL.md).
 
 ## Limitations

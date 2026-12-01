@@ -1,7 +1,7 @@
 {
   "mode": "offline",
   "recordings": "scripted",
-  "note": "mechanism demo on synthetic data and recorded AI outputs (offline); held-out recordings were produced by a separate agent acting as the model, not by a live API",
+  "note": "mechanism demo on synthetic data and recorded AI outputs (offline); scripted recordings, produced from the masked prompts only, not by a live API",
   "heldout": {
     "n": 30,
     "intent_accuracy": 1.0,

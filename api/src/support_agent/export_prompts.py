@@ -1,6 +1,6 @@
 """Export the exact (masked) prompts the pipeline would send for a message split.
 
-Used to record held-out LLM outputs with a separate agent that never sees the labels:
+Used to record held-out LLM outputs from the masked prompts only (the labels are never part of it):
 `uv run --project api python -m support_agent.export_prompts heldout docs/eval/heldout_prompt_bundle.json`
 """
 

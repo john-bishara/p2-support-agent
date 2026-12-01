@@ -45,7 +45,6 @@ Retention: SQLite (`data/`) and `outbox/` stay on the client's machine. The clie
 | Zendesk / helpdesk APIs | Not called | Apply only in a live integration |
 | n8n | Optional workflow export | n8n Sustainable Use License (self-hosted) or n8n Cloud terms |
 | Google Fonts (Atkinson Hyperlegible, Familjen Grotesk) via `next/font/google` | UI build only | SIL Open Font License; fonts are downloaded at **build time** and self-hosted by Next.js, so visitors' browsers make **no requests to Google** (no IP transfer). The Docker/CI build needs network access |
-| context7 MCP (build-time docs) | Development only | Sends library names and queries only, never project data |
 
 ## 7. Fixtures
 All fixtures are **synthetic** and belong to the fictitious shop "Beispiel Outdoor GmbH". Names are invented, and email domains are `example.com/.org/.net`. The phone numbers are fictitious, including the UK 07700 900xxx drama range. The IBANs are documented example or zero values. There is no real customer, order or brand data.
