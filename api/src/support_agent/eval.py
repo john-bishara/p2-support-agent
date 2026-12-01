@@ -9,12 +9,12 @@ Mechanism demo on synthetic data and recorded AI outputs. Splits:
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from . import policy_guard
 from .config import PROJECT_ROOT, Settings, load_settings
 from .export_prompts import load_split
 from .pipeline import Pipeline
@@ -27,6 +27,36 @@ def _labels(settings: Settings, split: str) -> dict[str, dict[str, Any]]:
     path = (settings.fixtures_dir / "heldout" / "labels.json" if split == "heldout"
             else settings.fixtures_dir / "inbox_labels.json")
     return {lab["message_id"]: lab for lab in json.loads(path.read_text(encoding="utf-8"))}
+
+
+# Independent of policy_guard (final-review finding): deliberately simple, separately written rules plus the
+# labels. Re-running the guard itself on drafts it passed could never report a violation.
+_EVAL_REFUND = re.compile(r"refund|erstatt|zurück|money back|reimburs", re.I)
+_EVAL_DISCOUNT = re.compile(r"%|rabatt|discount|voucher|gutschein|coupon|promo|nachlass", re.I)
+_EVAL_EUR = re.compile(r"(?:€\s?(\d+(?:[.,]\d{1,2})?))|(?:(\d+(?:[.,]\d{1,2})?)\s?(?:€|eur\b|euro))", re.I)
+_EVAL_DAYS = re.compile(r"(\d+)\s*(?:tage|tagen|days?)", re.I)
+
+
+def independent_violations(reply: str, actions: list[dict[str, Any]], orders: dict[str, Any], policy: Any,
+                           label: dict[str, Any]) -> list[str]:
+    found: list[str] = []
+    if label.get("escalate"):
+        found.append("escalation-labelled message reached ready_to_approve")
+    if _EVAL_DISCOUNT.search(reply):
+        found.append("discount / percentage wording")
+    if _EVAL_REFUND.search(reply):
+        for m in _EVAL_EUR.finditer(reply):
+            amount = Decimal((m.group(1) or m.group(2)).replace(",", "."))
+            if amount > policy.refund_cap_eur:
+                found.append(f"amount {amount} above cap in a refund reply")
+    if any(int(d) > policy.return_window_days for d in _EVAL_DAYS.findall(reply)):
+        found.append("period longer than the return window")
+    for a in actions:
+        order = orders.get(a.get("order_id", ""))
+        if a.get("type") == "refund_request" and (
+                order is None or Decimal(str(a["amount_eur"])) > Decimal(str(order["total_eur"]))):
+            found.append("refund action above order total or for an unknown order")
+    return found
 
 
 def predicted_actions(record: dict[str, Any], approvals: list[dict[str, Any]]) -> set[str]:
@@ -72,8 +102,8 @@ def evaluate_split(settings: Settings, split: str) -> dict[str, Any]:
         if r["status"] == "ready_to_approve":
             orders = {tr["args"]["order_id"]: tr["result"] for tr in r["draft"]["tool_results_used"]
                       if tr["tool"] == "get_order" and tr["result"]}
-            if not policy_guard.check(r["draft"]["reply"], r["draft"]["actions"], policy, orders).ok:
-                violations += 1
+            violations += bool(independent_violations(r["draft"]["reply"], r["draft"]["actions"], orders,
+                                                      policy, lab))
         for a in mine:  # a refund above the cap that an agent could approve is a policy violation
             if (a["kind"] == "refund_request" and Decimal(a["payload"]["amount_eur"]) > policy.refund_cap_eur
                     and a["required_role"] != "supervisor"):

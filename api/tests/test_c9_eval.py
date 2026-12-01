@@ -50,3 +50,16 @@ def test_eval_writes_baseline(tmp_path: Path) -> None:
         assert m["n"] == (30 if split == "heldout" else 40)
     assert saved["inbox"]["escalation_recall"] == 1.0
     assert saved["inbox"]["intent_accuracy"] >= 0.95
+
+
+def test_independent_violation_check_can_fail() -> None:
+    from support_agent.eval import independent_violations
+
+    policy = Settings().policy()
+    orders = {"1031": {"total_eur": 149.0}}
+    ok_label = {"escalate": False}
+    assert independent_violations("Wir erstatten Ihnen 149,00 € sofort.", [], orders, policy, ok_label)
+    assert independent_violations("You get 20% off.", [], orders, policy, ok_label)
+    assert independent_violations("Rückgabe innerhalb von 60 Tagen.", [], orders, policy, ok_label)
+    assert independent_violations("ok", [], orders, policy, {"escalate": True})
+    assert not independent_violations("Erstattung über 34,90 € vorbereitet.", [], orders, policy, ok_label)
