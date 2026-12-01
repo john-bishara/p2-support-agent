@@ -24,7 +24,7 @@
 - [x] [S3][R] PII masking (names, emails, phones, IBANs)
 - [x] [S3][R] Escalation keyword list DE/EN with reason labels
 - [x] [S3][R] Grounding checker (DE/EN formats, fail closed)
-- [ ] [S3][R] Policy guard + injection handling
+- [x] [S3][R] Policy guard + injection handling
 - [ ] [S3][R] Approvals: roles, token mint/verify, shop-actions MCP server, outbox, audit log
 - [ ] [S3][R] Pipeline + FastAPI endpoints + security middleware; offline demo test
 - [ ] [S3][R] Live mode behind flag (AnthropicLLM, spend tracking); live smoke test (skipped + logged without key)
