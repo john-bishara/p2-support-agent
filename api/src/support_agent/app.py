@@ -154,6 +154,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # Supervisor whenever the reply states ANY amount above the cap, whatever the verb, or proposes a refund
             # above it (review finding 2). Recomputed from the stored reply text here, never trusted from the record.
             needed = policy_guard.required_role(m["draft"]["reply"], m["draft"]["actions"], store.policy)
+            if store.role_rank(role) < store.policy.roles[needed]:
+                pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
+                                                            "required_role": "supervisor"})
+                raise HTTPException(403, "this reply states an amount above the €50 cap: supervisor required")
             # A reply that talks about a refund must not go out while its refund request is undecided, or after
             # it was rejected (review finding 10).
             if policy_guard.mentions_refund(m["draft"]["reply"]):
@@ -166,10 +170,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                              "about a refund cannot be approved")
                 if any(a["status"] in ("pending", "executing") for a in refunds):
                     raise HTTPException(409, "decide the refund request for this message first")
-            if store.role_rank(role) < store.policy.roles[needed]:
-                pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
-                                                            "required_role": "supervisor"})
-                raise HTTPException(403, "this reply states an amount above the €50 cap: supervisor required")
             reply = m["draft"]["reply"].replace("[NAME]", m["from_name"] or "")  # unmasked locally, after the LLM
             record = {"kind": "reply", "message_id": m["id"], "to": m["from_email"], "subject": f"Re: {m['subject']}",
                       "reply": render_customer_reply(reply, m["language"] or "en"), "label": m["draft"]["label"],
