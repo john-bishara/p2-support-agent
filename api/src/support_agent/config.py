@@ -60,7 +60,7 @@ class Settings:
     live_model: str = "claude-haiku-5-5"
     spend_cap_usd: float = 5.0
     host_allowlist: tuple[str, ...] = field(
-        default=("127.0.0.1:8002", "localhost:8002", "api:8002", "testserver")
+        default=("127.0.0.1:8002", "localhost:8002", "api:8002")
     )
     mode_note: str = ""
 

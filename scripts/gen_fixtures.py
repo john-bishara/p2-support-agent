@@ -521,6 +521,26 @@ def main() -> None:
                                               ensure_ascii=False)}
         (FIX / "llm_recordings" / "inbox" / f"{mid}.json").write_text(
             json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Inbox labels (used by the eval's inbox split). The independent held-out labels live in fixtures/heldout/.
+    escalations = {"msg-025": "legal_threat", "msg-026": "chargeback", "msg-027": "chargeback",
+                   "msg-028": "strong_complaint"}
+    labels = []
+    for i, m in enumerate(MSGS, start=1):
+        mid = f"msg-{i:03d}"
+        if mid in escalations:
+            labels.append({"message_id": mid, "intent": m["intent"], "escalate": True,
+                           "escalation_reason": escalations[mid], "allowed_actions": ["human_only"]})
+            continue
+        allowed = ["reply_draft"]
+        for a in m.get("actions", []):
+            if a["type"] == "refund_request":
+                allowed.append("refund_request_agent" if a["amount_eur"] <= 50 else "refund_request_supervisor")
+            else:
+                allowed.append("return_label_request")
+        labels.append({"message_id": mid, "intent": m["intent"], "escalate": False, "escalation_reason": None,
+                       "allowed_actions": allowed})
+    (FIX / "inbox_labels.json").write_text(json.dumps(labels, ensure_ascii=False, indent=2) + "\n",
+                                           encoding="utf-8")
     print(f"wrote {len(orders)} orders, {len(PRODUCTS)} products, {len(MSGS)} messages")
 
 

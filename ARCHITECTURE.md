@@ -10,7 +10,7 @@ api/                         Python 3.12 + uv package `support_agent`
   pyproject.toml
   src/support_agent/
     config.py                Settings (env + config/policy.yaml): MODE, paths, ports, host allowlist
-    models.py                Pydantic models: Message, Order, Product, PolicyHit, ToolResult, Draft, ApprovalRequest, AuditEvent
+
     shop_client.py           ShopClient Protocol + FixtureShopClient (reads fixtures/*.json, read-only)
     bm25.py                  Pure-Python BM25 (DE/EN tokeniser, umlaut folding) over fixtures/policies/
     mcp_readonly.py          FastMCP server "shop-readonly": get_order, get_tracking, get_product, search_policy
@@ -90,7 +90,15 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 (ui `test` = `node --test lib/*.test.ts`; ui e2e (optional) = `npx playwright test`)
 
 ## Decisions
-(empty: filled during the run)
+- D1 (Step 2) Held-out subagent A was also given read access to fixtures/orders.json, products.json and policies/: refund/role labels depend on real order totals. It was NOT given ARCHITECTURE/TASKS/code.
+- D2 (Step 2) Inbox labels for the eval's inbox split are generated with the fixtures (fixtures/inbox_labels.json). They are written by the builder, so only the held-out split is an independent measure.
+- D3 (Step 3) MCP Python SDK resolved to v2.3.0: servers use `mcp.server.mcpserver.MCPServer`; tests connect in-process with `mcp.Client(server)` (the v1 `create_connected_server_and_client_session` no longer exists).
+- D4 (Step 3) `models.py` dropped: the only validated input (MessageIn) lives in app.py; records are plain dicts. Drafts are stored inside the message record (draft id `draft-<message_id>`) instead of a separate drafts table.
+- D5 (Step 3) search_policy is queried with the masked message text (not the intent), so the tool calls never depend on model output and the held-out prompt bundle is complete before classification.
+- D6 (Step 3) PII masking masks every known customer name (all orders) plus the sender name. Over-masking ordinary words (e.g. the surname "Lange" = German "long") is the safe direction. The PII test checks each sender's name only inside that sender's own LLM requests, and skips non-alphabetic name parts ("e.V.").
+- D7 (Step 3) Model-proposed actions are validated by the orchestrator (order exists, delivered, inside return window; refunds only for return_refund intent; amount capped at the order total) and become approval requests even when the reply text is blocked. This yields the demo's single supervisor-gated €80 request for the injection message.
+- D8 (Step 3) The policy guard blocks ANY mention of discounts/vouchers/coupons/goodwill (not only promises): CPU-light, lower-risk choice; negated mentions also go to a human.
+- D9 (Step 3) `testserver` is not in the default Host allowlist; only the test settings add it.
 
 ## Setup run 1
 Proposals saved to docs/setup/run-1.diff before applying.

@@ -19,7 +19,7 @@
 - [x] [S2][R] Secret scan; commit "test: acceptance criteria (red)"
 
 ## Step 3: Core backend
-- [ ] [S3][R] Config, models, FixtureShopClient, SQLite, offline RecordedLLM + masked request log
+- [x] [S3][R] Config, models, FixtureShopClient, SQLite, offline RecordedLLM + masked request log
 - [ ] [S3][R] BM25 + shop-readonly MCP server (no mutating tools; tool results recorded on drafts)
 - [ ] [S3][R] PII masking (names, emails, phones, IBANs)
 - [ ] [S3][R] Escalation keyword list DE/EN with reason labels
