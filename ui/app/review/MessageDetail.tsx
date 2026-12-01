@@ -81,6 +81,15 @@ export function MessageDetail({
         <p className="mt-3 max-w-[70ch] whitespace-pre-line text-[15px]">{message.body}</p>
       </div>
 
+      {message.status === "needs_human" && !d && (
+        <div role="status" className="rounded-xl border-2 border-amber bg-amber-soft p-4">
+          <p className="font-bold text-[#6b4500]">Needs a human — no draft was written.</p>
+          <ul className="mt-1 list-disc pl-5 text-sm">
+            {message.reasons.map((r) => <li key={r}>{r}</li>)}
+          </ul>
+        </div>
+      )}
+
       {message.status === "escalated" && (
         <div role="status" className="rounded-xl border-2 border-alert bg-alert-soft p-4">
           <p className="font-bold text-alert">Escalated to a human — no draft was written.</p>
@@ -133,7 +142,8 @@ export function MessageDetail({
 
       {mine.length > 0 && (
         <div className="rounded-xl border border-line bg-panel p-4">
-          <h3 className="text-base font-bold">Requests waiting for approval</h3>
+          <h3 className="text-base font-bold">Approval requests for this message</h3>
+          <p className="mt-0.5 text-xs text-moss">Each request is decided separately from the reply.</p>
           <ul className="mt-2 space-y-2">
             {mine.map((a) => (
               <ApprovalRow key={a.id} a={a} role={role} busy={busy} onApprove={onApprove} onReject={onReject} />
@@ -158,7 +168,13 @@ export function ApprovalRow({
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-bold">{what}</span>
         <span className="text-sm text-moss">order #{a.payload.order_id}{compact ? `, ${a.message_id}` : ""}</span>
-        {needsSupervisor && <Pill tone="warn">Above €50 cap — supervisor approval</Pill>}
+        {needsSupervisor && (
+          <Pill tone="warn">
+            {Number(a.payload.amount_eur ?? 0) > 50
+              ? "Above €50 cap — supervisor approval"
+              : "Refunds for this order exceed €50 — supervisor approval"}
+          </Pill>
+        )}
         {a.status !== "pending" && <Pill tone={a.status === "approved" ? "done" : "muted"}>{a.status}</Pill>}
       </div>
       {a.status === "pending" && (

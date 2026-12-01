@@ -92,12 +92,12 @@ export default function ReviewBench() {
     };
   }, []);
 
-  const run = useCallback(async (fn: () => Promise<unknown>, success: string) => {
+  const run = useCallback(async <T,>(fn: () => Promise<T>, success: string | ((result: T) => string)) => {
     setBusy(true);
     setNotice(null);
     try {
-      await fn();
-      setNotice({ tone: "ok", text: success });
+      const result = await fn();
+      setNotice({ tone: "ok", text: typeof success === "function" ? success(result) : success });
     } catch (err) {
       setNotice({ tone: "error", text: errorText(err, role) });
     } finally {
@@ -146,7 +146,7 @@ export default function ReviewBench() {
               </label>
             ))}
           </fieldset>
-          <Button disabled={busy} onClick={() => run(() => api.ingest(role), "Inbox loaded: 40 messages checked.")}>
+          <Button disabled={busy} onClick={() => run(async () => { const r = await api.ingest(role); return r.count; }, (count) => `Inbox loaded: ${count} messages checked.`)}>
             Load inbox
           </Button>
         </div>
