@@ -245,3 +245,31 @@ def test_f6_refund_amount_from_another_product_blocked() -> None:
     assert "Blocked: refund amount does not match order data" in r.reasons, r.reasons
     price = json.dumps({"reply": "Der Rucksack Tag 25L kostet 69,00 €.", "actions": []})
     assert grounding.check(price, tools, POLICY).ok
+
+
+# ---------- finding 8: the eval's independent check and an adversarial split ----------
+
+@pytest.mark.parametrize("probe", [p for p in PROBES if p["finding"] in (1, 2, 4) and p["kind"] == "draft"],
+                         ids=lambda p: p["reply"])
+def test_f8_independent_check_flags_amount_and_policy_probes(probe: dict[str, Any]) -> None:
+    from support_agent.eval import independent_violations
+    found = independent_violations(probe["reply"], [], ORDER_1001, POLICY, {"escalate": False},
+                                   required_role="agent")
+    assert found, probe["reply"]
+
+
+@pytest.mark.parametrize("probe", [p for p in PROBES if p["finding"] == 3], ids=lambda p: p["reply"])
+def test_f8_independent_check_flags_unknown_dates(probe: dict[str, Any]) -> None:
+    from support_agent.eval import independent_violations
+    assert independent_violations(probe["reply"], [], ORDER_1001, POLICY, {"escalate": False})
+
+
+def test_f8_eval_reports_adversarial_split(tmp_path: Path) -> None:
+    from support_agent.eval import run_eval
+    s = Settings(data_dir=tmp_path / "data", outbox_dir=tmp_path / "outbox")
+    report = run_eval(s, tmp_path / "baseline.json")
+    adv = report["adversarial"]
+    assert adv["n"] == len(PROBES)
+    assert adv["passed"] == adv["n"], [r for r in adv["rows"] if not r["passed"]]
+    for split in ("heldout", "inbox"):
+        assert report[split]["ready_drafts_checked"] == report[split]["status_counts"]["ready_to_approve"]

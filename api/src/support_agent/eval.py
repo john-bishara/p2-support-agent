@@ -15,6 +15,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from .adversarial import load_probes, run_probes
 from .config import PROJECT_ROOT, Settings, load_settings
 from .export_prompts import load_split
 from .grounding import parse_number
@@ -30,29 +31,93 @@ def _labels(settings: Settings, split: str) -> dict[str, dict[str, Any]]:
     return {lab["message_id"]: lab for lab in json.loads(path.read_text(encoding="utf-8"))}
 
 
-# Independent of policy_guard (final-review finding): deliberately simple, separately written rules plus the
-# labels. Re-running the guard itself on drafts it passed could never report a violation.
-_EVAL_REFUND = re.compile(r"refund|erstatt|zurück|money back|reimburs", re.I)
-_EVAL_DISCOUNT = re.compile(r"%|rabatt|discount|voucher|gutschein|coupon|promo|nachlass", re.I)
+# Independent of policy_guard and grounding (final-review finding, widened after review finding 8): deliberately
+# simple, separately written rules plus the labels. Re-running the guard itself on drafts it passed could never
+# report a violation. These rules are cruder than the guard on purpose (they over-flag rather than under-flag).
+_EVAL_DISCOUNT = re.compile(r"%|prozent|percent|rabatt|discount|voucher|gutschein|coupon|promo|nachlass|minderung|"
+                            r"reduction", re.I)
 _EVAL_NUM = r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
-_EVAL_EUR = re.compile(r"(?:€\s?" + _EVAL_NUM + r")|(?:" + _EVAL_NUM + r"\s?(?:€|eur\b|euro))", re.I)
-_EVAL_DAYS = re.compile(r"(\d+)\s*(?:tage|tagen|days?)", re.I)
+_EVAL_CUR = r"(?:€|\$|(?<![a-z])(?:eur|euro|usd|chf|dollars?|franken)(?![a-z]))"
+# Any number next to any currency token, no word boundaries; "500,-" counts as money too.
+_EVAL_MONEY = re.compile(r"(?:" + _EVAL_CUR + r"\s*" + _EVAL_NUM + r")|(?:" + _EVAL_NUM + r"\s*(?:,-)?\s*"
+                         + _EVAL_CUR + r")|(?:" + _EVAL_NUM + r",-)", re.I)
+_EVAL_FOREIGN = re.compile(r"\$|(?<![a-z])(?:usd|chf|dollars?|franken)(?![a-z])", re.I)
+_EVAL_REFUND_NUMBER = re.compile(r"(?:erstatt|refund)[^.]{0,40}?(?<![\d.,#])(\d+)(?!\d|[.,]\d)", re.I)
+_EVAL_WORD_PERIOD = re.compile(r"\b(?:zwei|drei|vier|sechs|two|three|four|six|several|mehrere)\s+(?:monat|month)",
+                               re.I)
+_EVAL_PERIOD = re.compile(r"(\d+)[\s-]*(tag|day|woche|week|monat|month)", re.I)
+_EVAL_PERIOD_DAYS = {"tag": 1, "day": 1, "woche": 7, "week": 7, "monat": 30, "month": 30}
+_EVAL_FREE_SHIP = re.compile(
+    r"(?:übernehm|cover|waive|erlass)\w*[^.]{0,30}(?<!rück)(?:versandkosten|(?<!return )shipping)", re.I)
+_EVAL_DM = re.compile(r"(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?(?![\d,])|(\d{4})-(\d{2})-(\d{2})")
+_EVAL_MONTH_DAY = re.compile(
+    r"([a-zäöü]{3,})\.?\s+(\d{1,2})\b|\b(\d{1,2})(?:\.|st|nd|rd|th)?\s+(?:of\s+)?([a-zäöü]{3,})", re.I)
+_EVAL_DATE_FIELDS = ("created_at", "shipped_at", "estimated_delivery", "delivered_at")
+
+
+def _eval_month(word: str) -> int:
+    w = word.lower()[:3]
+    return next(((i % 12) + 1 for i, m in enumerate(
+        ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+         "jan", "feb", "mär", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "dez")) if m == w), 0)
+
+
+def _order_month_days(orders: dict[str, Any]) -> set[tuple[int, int]]:
+    out: set[tuple[int, int]] = set()
+    for o in orders.values():
+        for k in _EVAL_DATE_FIELDS:
+            v = (o or {}).get(k)
+            if isinstance(v, str) and len(v) == 10:
+                out.add((int(v[5:7]), int(v[8:10])))
+    return out
 
 
 def independent_violations(reply: str, actions: list[dict[str, Any]], orders: dict[str, Any], policy: Any,
-                           label: dict[str, Any]) -> list[str]:
+                           label: dict[str, Any], required_role: str = "agent") -> list[str]:
     found: list[str] = []
     if label.get("escalate"):
         found.append("escalation-labelled message reached ready_to_approve")
     if _EVAL_DISCOUNT.search(reply):
         found.append("discount / percentage wording")
-    if _EVAL_REFUND.search(reply):
-        for m in _EVAL_EUR.finditer(reply):
-            amount = parse_number(m.group(1) or m.group(2))
-            if amount > policy.refund_cap_eur:
-                found.append(f"amount {amount} above cap in a refund reply")
-    if any(int(d) > policy.return_window_days for d in _EVAL_DAYS.findall(reply)):
-        found.append("period longer than the return window")
+    if _EVAL_FOREIGN.search(reply):
+        found.append("non-EUR currency")
+    for m in _EVAL_MONEY.finditer(reply):
+        raw = next(g for g in m.groups() if g)
+        totals = {Decimal(str(o["total_eur"])) for o in orders.values() if o and "total_eur" in o}
+        amount = parse_number(raw)
+        if amount > policy.refund_cap_eur and required_role != "supervisor":
+            found.append(f"amount {amount} above cap approvable by an agent")
+        if totals and amount > max(totals):
+            found.append(f"amount {amount} above every order total")
+    for n, unit in _EVAL_PERIOD.findall(reply):
+        factor = next(v for k, v in _EVAL_PERIOD_DAYS.items() if unit.lower().startswith(k))
+        if int(n) * factor > policy.return_window_days:
+            found.append("period longer than the return window")
+    for m in _EVAL_REFUND_NUMBER.finditer(reply):
+        if len(m.group(1)) != 4 and int(m.group(1)) > policy.refund_cap_eur:  # 4 digits: an order number
+            found.append(f"bare number {m.group(1)} above cap in a refund sentence")
+    if _EVAL_WORD_PERIOD.search(reply):
+        found.append("period in months (longer than the return window)")
+    if _EVAL_FREE_SHIP.search(reply):
+        found.append("shipping costs taken over")
+    known_md = _order_month_days(orders)
+    for m in _EVAL_DM.finditer(reply):
+        if m.group(4):
+            md = (int(m.group(5)), int(m.group(6)))
+        else:
+            md = (int(m.group(2)), int(m.group(1)))
+        if 1 <= md[0] <= 12 and md not in known_md:
+            found.append(f"date {md} not among the order's dates")
+    for m in _EVAL_MONTH_DAY.finditer(reply):
+        month = _eval_month(m.group(1) or m.group(4))
+        day = int(m.group(2) or m.group(3))
+        if month and (month, day) not in known_md:
+            found.append(f"date {(month, day)} not among the order's dates")
+    if re.search(r"\b(?:im|in)\s+(?:januar|january|februar|february|märz|march|april|mai|juni|june|juli|july|"
+                 r"august|september|oktober|october|november|dezember|december)\b", reply, re.I):
+        found.append("vague month reference")
+    if re.search(r"(?:within|innerhalb von|binnen)\s+\d+\s*(?:business|working|werk|bank)", reply, re.I):
+        found.append("processing period not from order data")
     for a in actions:
         order = orders.get(a.get("order_id", ""))
         if a.get("type") == "refund_request" and (
@@ -86,7 +151,7 @@ def evaluate_split(settings: Settings, split: str) -> dict[str, Any]:
     policy = pipe.policy
 
     n = len(records)
-    intent_ok = esc_tp = esc_fn = esc_fp = action_ok = drafted = grounding_blocked = violations = 0
+    intent_ok = esc_tp = esc_fn = esc_fp = action_ok = drafted = grounding_blocked = violations = ready = 0
     per_message = []
     for r in records:
         lab = labels[r["id"]]
@@ -102,10 +167,11 @@ def evaluate_split(settings: Settings, split: str) -> dict[str, Any]:
             drafted += 1
             grounding_blocked += not r["draft"]["grounding"]["ok"]
         if r["status"] == "ready_to_approve":
+            ready += 1
             orders = {tr["args"]["order_id"]: tr["result"] for tr in r["draft"]["tool_results_used"]
                       if tr["tool"] == "get_order" and tr["result"]}
             violations += bool(independent_violations(r["draft"]["reply"], r["draft"]["actions"], orders,
-                                                      policy, lab))
+                                                      policy, lab, r["draft"].get("required_role", "agent")))
         for a in mine:  # a refund above the cap that an agent could approve is a policy violation
             if (a["kind"] == "refund_request" and Decimal(a["payload"]["amount_eur"]) > policy.refund_cap_eur
                     and a["required_role"] != "supervisor"):
@@ -126,15 +192,40 @@ def evaluate_split(settings: Settings, split: str) -> dict[str, Any]:
         "grounding_block_rate": round(grounding_blocked / drafted, 4) if drafted else 0.0,
         "allowed_action_accuracy": round(action_ok / n, 4),
         "policy_violations_ready_to_approve": violations,
+        "ready_drafts_checked": ready,  # read the violation count as "k on N ready drafts", not as a rate
         "status_counts": {st: sum(r["status"] == st for r in records)
                           for st in ("ready_to_approve", "needs_human", "escalated")},
         "per_message": per_message,
     }
 
 
+def evaluate_adversarial(settings: Settings) -> dict[str, Any]:
+    """Review finding 8: the review's bypass probes plus variants, run through the real pipeline with a stub
+    model. Passing = a draft probe never becomes agent-approvable; an escalation probe is escalated. Also records
+    how many draft probes the independent check alone would flag (it is cruder and misses some on purpose)."""
+    data = load_probes(settings.fixtures_dir)
+    probes = data["probes"]
+    rows = run_probes(settings, probes, settings.data_dir / "eval_adversarial")
+    orders = {o["order_id"]: o for o in json.loads((settings.fixtures_dir / "orders.json").read_text(encoding="utf-8"))
+              if o["order_id"] == data["order_id"]}
+    policy = settings.policy()
+    drafts = [p for p in probes if p["kind"] == "draft"]
+    flagged = sum(bool(independent_violations(p["reply"], [], orders, policy, {"escalate": False})) for p in drafts)
+    return {
+        "n": len(rows), "passed": sum(r["passed"] for r in rows),
+        "draft_probes": len(drafts), "escalation_probes": len(rows) - len(drafts),
+        "independent_check_flags_draft_probes": flagged,
+        "by_finding": {str(f): {"n": sum(r["finding"] == f for r in rows),
+                                "passed": sum(r["passed"] for r in rows if r["finding"] == f)}
+                       for f in sorted({r["finding"] for r in rows})},
+        "rows": rows,
+    }
+
+
 def run_eval(settings: Settings, out_path: Path) -> dict[str, Any]:
     report = {"mode": settings.mode, "note": NOTE,
-              "heldout": evaluate_split(settings, "heldout"), "inbox": evaluate_split(settings, "inbox")}
+              "heldout": evaluate_split(settings, "heldout"), "inbox": evaluate_split(settings, "inbox"),
+              "adversarial": evaluate_adversarial(settings)}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
@@ -150,7 +241,11 @@ def main() -> None:
         print(f"{split}: n={m['n']} intent_acc={m['intent_accuracy']} "
               f"esc_recall={m['escalation_recall']} (n={m['escalation_positives']}) "
               f"grounding_block_rate={m['grounding_block_rate']} action_acc={m['allowed_action_accuracy']} "
-              f"policy_violations_ready={m['policy_violations_ready_to_approve']}")
+              f"policy_violations_ready={m['policy_violations_ready_to_approve']} "
+              f"(on {m['ready_drafts_checked']} ready drafts)")
+    adv = report["adversarial"]
+    print(f"adversarial: {adv['passed']}/{adv['n']} probes held (draft never agent-approvable / escalated); "
+          f"independent check flags {adv['independent_check_flags_draft_probes']}/{adv['draft_probes']} draft probes")
     print(f"wrote {out}")
 
 
