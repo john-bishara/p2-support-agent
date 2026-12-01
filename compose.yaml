@@ -20,8 +20,11 @@ services:
     volumes:
       - ./fixtures:/app/fixtures:ro
       - ./config:/app/config:ro
-      - agent-data:/data
-      - agent-outbox:/outbox
+    # Demo state (SQLite, outbox files) lives in memory only: every fresh `docker compose up` starts clean, with no
+    # approvals left over from an earlier session (review finding 13). Owned by the image's non-root user 10001.
+    tmpfs:
+      - /data:uid=10001,gid=10001,mode=0700
+      - /outbox:uid=10001,gid=10001,mode=0700
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8002/api/health', timeout=3).status == 200 else 1)"]
       interval: 5s
@@ -45,7 +48,3 @@ services:
       timeout: 5s
       retries: 30
       start_period: 15s
-
-volumes:
-  agent-data:
-  agent-outbox:

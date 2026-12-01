@@ -57,6 +57,18 @@ def test_compose_ports_healthchecks_readonly_fixtures() -> None:
     assert "env_file" not in api and "env_file" not in ui
 
 
+def test_compose_demo_state_is_not_persisted() -> None:
+    """Review finding 13: a fresh `docker compose up` must start clean (no approved #1027 refund left over from an
+    earlier session). Runtime state lives in tmpfs owned by the image's non-root user, not in named volumes."""
+    c = yaml.safe_load((PROJECT_ROOT / "compose.yaml").read_text(encoding="utf-8"))
+    api = c["services"]["api"]
+    assert not any(v.split(":")[1] in ("/data", "/outbox") for v in api["volumes"])
+    tmpfs = api["tmpfs"]
+    assert any(t.startswith("/data:") and "uid=10001" in t for t in tmpfs)
+    assert any(t.startswith("/outbox:") and "uid=10001" in t for t in tmpfs)
+    assert "volumes" not in c or not c["volumes"]
+
+
 # ---------- n8n ----------
 
 def no_send_without_wait(wf: dict[str, Any]) -> bool:
@@ -115,9 +127,42 @@ def test_demo_local_health() -> None:
 
 # ---------- docker (test-docker) ----------
 
-def _get(url: str) -> tuple[int, str]:
-    with urllib.request.urlopen(url, timeout=5) as r:
+def _get(url: str, role: str | None = None) -> tuple[int, str]:
+    req = urllib.request.Request(url, headers={"X-Demo-Role": role} if role else {})
+    with urllib.request.urlopen(req, timeout=5) as r:
         return r.status, r.read().decode("utf-8")
+
+
+def _post(url: str, role: str, body: dict[str, Any]) -> tuple[int, str]:
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                 headers={"X-Demo-Role": role, "content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.status, r.read().decode("utf-8")
+
+
+def _compose_up() -> None:
+    up = subprocess.run(["docker", "compose", "up", "--build", "-d", "--wait", "--wait-timeout", "600"],
+                        cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=1500)
+    assert up.returncode == 0, up.stdout + up.stderr
+
+
+@pytest.mark.docker
+def test_docker_fresh_up_starts_clean() -> None:
+    """up -> ingest + approve the €80 request as supervisor -> down -> up: no messages, approvals or outbox left."""
+    api = "http://127.0.0.1:8002/api"
+    try:
+        _compose_up()
+        _post(f"{api}/messages/ingest", "agent", {"source": "fixtures"})
+        approvals = json.loads(_get(f"{api}/approvals", "agent")[1])["approvals"]
+        req = next(a for a in approvals if a["message_id"] == "msg-011")
+        assert _post(f"{api}/approvals/{req['id']}/approve", "supervisor", {})[0] == 200
+        subprocess.run(["docker", "compose", "down"], cwd=PROJECT_ROOT, capture_output=True, timeout=300)
+        _compose_up()
+        assert json.loads(_get(f"{api}/messages", "agent")[1])["messages"] == []
+        assert json.loads(_get(f"{api}/approvals", "agent")[1])["approvals"] == []
+        assert json.loads(_get(f"{api}/outbox", "agent")[1])["items"] == []
+    finally:
+        subprocess.run(["docker", "compose", "down"], cwd=PROJECT_ROOT, capture_output=True, timeout=300)
 
 
 @pytest.mark.docker
