@@ -43,7 +43,7 @@
   - Six low items were fixed; two over-blocking items were accepted.
 
 ## Numbers
-About 78 of 270 minutes and about 460 of 700 tool calls. Live spend USD 0. 149 API tests and 7 UI tests.
+About 91 of 270 minutes and about 560 of 700 tool calls. Live spend USD 0. 153 API tests and 7 UI tests.
 Held-out: intent 1.00, escalation recall 1.00, policy violations at ready-to-approve 0.
 
 ## Template changes I recommend

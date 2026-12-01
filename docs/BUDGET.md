@@ -16,10 +16,13 @@
 | UI + grounding fix | 10:31 | 55 | 330 | 0.00 |
 | Final review + security fixes, sign-off, DoD, retro | 10:53 | 77 | 460 | 0.00 |
 
+| /code-review fixes, disclosure corrections, final QA on final image | 11:07 | 91 | 560 | 0.00 |
+
 ## Final figures (Step 8)
-- Elapsed: **77 of 270 minutes** (start 09:36:18 EST, end 10:53 EST).
-- Tool calls (own count, approximate): **~460 of 700**, plus subagents: held-out writer A, held-out recorder B,
+- Elapsed: **91 of 270 minutes** (start 09:36:18 EST, end 11:07 EST).
+- Tool calls (own count, approximate): **~560 of 700**, plus subagents: held-out writer A, held-out recorder B,
   backend reviewer, security auditor (x3 runs), code-simplifier, final reviewer.
 - Live API spend: **USD 0.00** (no ANTHROPIC_API_KEY; offline throughout). Cap USD 5 not reached.
 - Skipped live tests: `test-live` → 1 skipped (`test_live_smoke`, reason: ANTHROPIC_API_KEY not set). Logged above and in STATE.md.
 - Optional tasks skipped: CI Playwright e2e test, GIF (TASKS.md).
+- Note: BUDGET was updated at milestone commits, not at every commit (logged in RETRO).
