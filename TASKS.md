@@ -39,8 +39,8 @@
 - [x] [S4][R] Run security-auditor; fix each finding (one commit each); log rejects in docs/SECURITY.md
 
 ## Step 5: Setup run 2 and architecture check
-- [ ] [S5][R] Setup run 2 -> docs/setup/run-2.diff; log; hooks/allowlist match recorded commands
-- [ ] [S5][R] Compare code vs ARCHITECTURE.md; fix + log; commit "docs: architecture check before UI"
+- [x] [S5][R] Setup run 2 -> docs/setup/run-2.diff; log; hooks/allowlist match recorded commands
+- [x] [S5][R] Compare code vs ARCHITECTURE.md; fix + log; commit "docs: architecture check before UI"
 
 ## Step 6: UI
 - [ ] [S6][R] Next.js UI: mode badge, inbox with intent badges/counts, draft review with grounding tick + KI-generiert label, approve/reject, role switch, approvals, outbox + audit, ROI panel (editable, labelled estimates)

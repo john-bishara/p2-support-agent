@@ -10,19 +10,19 @@ api/                         Python 3.12 + uv package `support_agent`
   pyproject.toml
   src/support_agent/
     config.py                Settings (env + config/policy.yaml): MODE, paths, ports, host allowlist
-
     shop_client.py           ShopClient Protocol + FixtureShopClient (reads fixtures/*.json, read-only)
     bm25.py                  Pure-Python BM25 (DE/EN tokeniser, umlaut folding) over fixtures/policies/
-    mcp_readonly.py          FastMCP server "shop-readonly": get_order, get_tracking, get_product, search_policy
-    mcp_actions.py           FastMCP server "shop-actions": create_refund_request, create_return_label_request (token-gated)
-    approvals.py             Roles, token mint/verify (DB-backed, single-use, content-hash + role bound, 15-min TTL), outbox writer
-    db.py                    SQLite (stdlib sqlite3): messages, drafts, approval_requests, tokens, audit_log
+    mcp_readonly.py          MCPServer (MCP SDK v2) "shop-readonly": get_order (customer masked), get_tracking, get_product, search_policy
+    mcp_actions.py           MCPServer "shop-actions": create_refund_request, create_return_label_request (token-gated)
+    approvals.py             Roles (cumulative refund per order -> role), token mint/verify (DB-backed, single-use,
+                             content-hash + role bound, 15-min TTL), atomic approve/reject claim, outbox writer
+    db.py                    SQLite (stdlib sqlite3): messages (record incl. its draft), approval_requests, tokens, audit_log
     pii.py                   Masking: names (from order/customer data + salutation patterns), emails, phones, IBANs
     llm.py                   LLMClient Protocol: RecordedLLM (fixtures/llm_recordings) | AnthropicLLM (live, flag-gated); JSONL request log (masked)
     escalation.py            DE/EN keyword list -> (escalate, reason_label)
     grounding.py             Extract amounts, dates, order numbers, tracking IDs; normalise; verify against tool results; FAIL CLOSED
     policy_guard.py          Checks draft text + proposed actions against config/policy.yaml (return window, refund cap, free-shipping, no discounts)
-    pipeline.py              Orchestrator (deterministic): mask -> classify -> escalate? -> tools by intent -> draft -> parse -> ground -> guard -> status
+    pipeline.py              Orchestrator (deterministic): mask -> classify -> escalate? -> tools from message text -> draft -> parse -> ground -> guard -> status
     eval.py                  `python -m support_agent.eval` -> docs/eval/baseline.json (+ live.json when live)
     export_prompts.py        Writes the masked prompt bundle used to record held-out outputs
     app.py                   FastAPI app (port 8002) + security middleware
@@ -30,12 +30,16 @@ api/                         Python 3.12 + uv package `support_agent`
 ui/                          Next.js App Router + TypeScript + Tailwind, output "standalone", port 3002
   app/                       inbox, message/draft review, approvals, outbox+audit, ROI panel
   lib/                       api client, roi.ts, labels.ts (pure, unit-tested with node --test)
-  next.config.ts             rewrites /api/* -> API_URL (http://api:8002 in Docker, http://127.0.0.1:8002 locally)
+  app/api/[...path]/route.ts server-side proxy /api/* -> API_URL (http://api:8002 in Docker, http://127.0.0.1:8002
+                             locally); Host allowlist, same-origin JSON-only POSTs
+  next.config.ts             output "standalone", security headers
 config/policy.yaml           refund_cap_eur: 50, return_window_days: 30, free_shipping_threshold_eur: 50, discounts_allowed: false, roles
 fixtures/                    orders.json (60), products.json (30), policies/{de,en}/*.md, inbox/*.json (40),
-                             llm_recordings/{inbox,heldout}/*.json, heldout/{messages,labels}.json
+                             llm_recordings/{inbox,heldout}/*.json, heldout/{messages,labels}.json, inbox_labels.json
+docs/eval/                   baseline.json (eval output), heldout_prompt_bundle.json (masked prompts given to subagent B)
 integrations/n8n/support_agent.workflow.json
 scripts/demo_local.py        No-Docker fallback launcher (api via uvicorn + ui via next dev); --smoke mode for the health test
+scripts/gen_fixtures.py      Deterministic generator for orders, products, inbox, inbox recordings, inbox labels
 scripts/pre-commit.sh        Tracked copy of the secret-scan hook (installed to .git/hooks/pre-commit)
 api/Dockerfile               python:3.12-slim + uv, non-root, no .env
 ui/Dockerfile                node:22-alpine multi-stage, Next standalone, non-root
@@ -49,22 +53,23 @@ outbox/, data/               runtime state (gitignored)
    a. pii.mask() produces masked text. Only masked text ever goes into an LLM request; each request is appended to data/llm_requests.jsonl (offline mode too).
    b. llm.classify() returns one intent from {order_status, delivery_issue, return_refund, product_question, complaint, b2b_quote_request, other}. Offline it comes from the recording keyed by message ID. Unknown or malformed values become `other` + needs_human.
    c. escalation.check() matches the DE/EN keyword list (legal threats, chargeback, strong complaint). On a match the status is `escalated` with a reason label, and no draft is made.
-   d. Tool calls are DETERMINISTIC, made by the orchestrator (never chosen by the model), by intent: order IDs extracted from text -> get_order/get_tracking; product SKUs -> get_product; search_policy(intent query) always. Calls go through the shop-readonly functions; every ToolResult is stored with the draft (draft.tool_results_used).
+   d. Tool calls are DETERMINISTIC, made by the orchestrator (never chosen by the model), from the masked message text: order IDs -> get_order/get_tracking (only if the order's customer email equals the sender's, else withheld -> needs_human); product SKUs -> get_product; search_policy(masked text) always. Calls go through the shop-readonly functions; every ToolResult is stored with the draft (draft.tool_results_used).
    e. llm.draft() gets masked message + tool results and returns JSON {reply, actions[]}. Offline it is recorded.
    f. Parse: invalid JSON or schema -> `needs_human` ("malformed model output"). FAIL CLOSED.
-   g. grounding.check(): every amount, date, order number and tracking ID in reply/actions must appear in that draft's tool results (policy hits count as tool results). Any miss, relative date, or extraction error -> `needs_human` with the reason (e.g. "Blocked: date not found in order data").
+   g. grounding.check(): every amount, date, order number and tracking ID in reply/actions must appear in that draft's tool results (tool RESULTS only: policy hits count; the customer's own text and failed lookups never do). Any miss, relative date, or extraction error -> `needs_human` with the reason (e.g. "Blocked: date not found in order data").
    h. policy_guard.check(): discount promise, refund promise above cap, return window longer than policy, free shipping below threshold -> `needs_human` ("blocked: exceeds policy cap €50").
-   i. For return_refund intent with a valid order, the orchestrator (not the model) creates approval requests: refund_request(amount = min(requested, order total)) with required_role = agent if amount <= cap else supervisor; optional return_label_request (agent).
+   i. For a GROUNDED draft, the orchestrator validates the model's proposed actions (order delivered and inside the return window; refunds only for return_refund) and creates approval requests: refund_request(amount = min(requested, order total)) with required_role = agent if the order's cumulative non-rejected refunds <= cap else supervisor; return_label_request (agent). This also happens when the guard blocked the reply text (D7).
    j. A passing draft becomes `ready_to_approve`, labelled "KI-generiert / AI-generated".
 3. Human approval: POST /api/approvals/{id}/approve (role header) checks role >= required_role, mints a single-use token bound to sha256(payload)+role, then calls the shop-actions tool with it. The tool verifies the token (exists, unused, unexpired, hash match, role) and writes outbox/<id>.json. No payment and no send ever happen. Every step goes to audit_log. Calls without a valid token are rejected and logged.
-4. Draft approval (reply): POST /api/drafts/{id}/approve writes the reply to outbox/ with "nothing was sent".
+4. Draft approval (reply): POST /api/drafts/{id}/approve (supervisor if the draft proposes an above-cap refund) writes the unmasked reply + AI-disclosure sentence to outbox/reply-<id>.json with "nothing was sent". GET /api/outbox/replies/{id} returns only such approved records (the n8n send path). Re-ingest never resets a decided message.
 
 ## API (FastAPI, port 8002)
 GET /api/health · GET /api/mode · POST /api/messages/ingest · GET /api/messages · GET /api/messages/{id}
 POST /api/drafts/{id}/approve · POST /api/drafts/{id}/reject · GET /api/approvals · POST /api/approvals/{id}/approve
-POST /api/approvals/{id}/reject · GET /api/outbox · GET /api/audit · GET /api/roi/defaults
+POST /api/approvals/{id}/reject · GET /api/outbox · GET /api/outbox/replies/{id} · GET /api/audit · GET /api/roi/defaults
+State-changing POSTs (incl. ingest) require X-Demo-Role.
 Middleware: Host allowlist {127.0.0.1:8002, localhost:8002, api:8002}, X-Frame-Options DENY,
-CSP frame-ancestors 'none', X-Content-Type-Options nosniff. Role header X-Demo-Role ∈ {agent, supervisor} (self-asserted, demo only).
+CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Role header X-Demo-Role ∈ {agent, supervisor} (self-asserted, demo only).
 
 ## Config flags
 - SUPPORT_AGENT_MODE=offline|live (default offline; live requires ANTHROPIC_API_KEY, else falls back to offline and logs it)
@@ -99,6 +104,13 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - D7 (Step 3) Model-proposed actions are validated by the orchestrator (order exists, delivered, inside return window; refunds only for return_refund intent; amount capped at the order total) and become approval requests even when the reply text is blocked. This yields the demo's single supervisor-gated €80 request for the injection message.
 - D8 (Step 3) The policy guard blocks ANY mention of discounts/vouchers/coupons/goodwill (not only promises): CPU-light, lower-risk choice; negated mentions also go to a human.
 - D9 (Step 3) `testserver` is not in the default Host allowlist; only the test settings add it.
+- D10 (Step 3) UI -> API proxy is a route handler (app/api/[...path]/route.ts) reading API_URL at runtime, not next.config rewrites (which are fixed at build time in standalone output).
+- D11 (Step 3) uv image pinned to ghcr.io/astral-sh/uv:0.13.9 to match the local uv that wrote uv.lock.
+- D12 (Step 3) The PII test was refined twice (sender names only within that sender's requests; non-alphabetic parts skipped). The masking code was not loosened.
+- D13 (Step 3) While spot-checking the prompt bundle, the builder saw part of one masked held-out message (ho-003); never the labels. Logged for transparency.
+- D14 (Step 3) Review/security fixes and rejected findings are logged in docs/SECURITY.md (R1-R14, S1-S7).
+- D15 (Step 4) security-auditor ran as a general-purpose agent with the identical brief: project agents created mid-session are not loadable (LESSONS).
+- D16 (Step 5) Live mode's spend estimate uses assumed prices (USD 1 / 5 per MTok in/out, labelled ESTIMATE in llm.py); unused in this run (no key).
 
 ## Setup run 1
 Proposals saved to docs/setup/run-1.diff before applying.
@@ -111,3 +123,12 @@ Proposals saved to docs/setup/run-1.diff before applying.
 - REJECTED P7 security-reviewer: duplicates `security-auditor.md`, which setup runs must not touch.
 - REJECTED P8 test-writer: tests are written in the main session (TDD, Step 2); not needed.
 ## Setup run 2
+Proposals saved to docs/setup/run-2.diff before applying.
+- APPLIED P3 skill `.claude/skills/run-eval/SKILL.md` (user-only): new file; runs only the recorded `eval` command.
+- REJECTED P1 auto-lint hook: uses recorded commands, but `.claude/settings.json` writes are blocked in auto mode (LESSONS); logged for the user to add manually.
+- REJECTED P2 held-out label guard hook: its command is not a recorded command, and it would need settings.json.
+- REJECTED P4 ui-a11y-reviewer subagent: not loadable in this session (LESSONS); the Step 7 Playwright QA covers the UI.
+- REJECTED P5 Docker MCP: grants container control beyond the recorded commands.
+- REJECTED P6 commit-commands plugin: an install outside this folder; plain git is enough.
+- Hook/allowlist check: the only hook is `.git/hooks/pre-commit` → `scripts/pre-commit.sh`, which runs the recorded
+  `secret-scan` command on staged files (no tests). No `.claude/settings.json` allowlist exists.
