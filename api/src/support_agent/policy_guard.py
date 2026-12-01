@@ -14,9 +14,11 @@ from .grounding import extract_facts
 _FOLD = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
 _SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
 
+# Any percentage is treated as a discount (review finding 4: "20 percent price reduction").
 _DISCOUNT = re.compile(
-    r"rabatt|discount|gutschein|voucher|coupon|nachlass|promo ?code|kulanz|goodwill|"
-    r"\d+\s?%\s?(?:off|rabatt|nachlass|reduziert|reduction)", re.I)
+    r"rabatt|discount|gutschein|voucher|coupon|nachlass|promo ?code|kulanz|goodwill|preisminderung|minderung|"
+    r"price reduction|reduction|reduzier|ermaessig|sonderpreis|special price|"
+    r"\d+(?:[.,]\d+)?\s*(?:%|prozent|percent|per cent)", re.I)
 _REFUND_WORD = re.compile(
     r"erstatt|refund|rueckzahl|zurueckzahl|zurueckueberweis|ueberweisen \w+ zurueck|geld zurueck|money back|"
     r"gutschrift|gutschreib|reimburs|pay (?:you )?back|erhalten [^.]{0,30}zurueck|credit(?!\s*card)|back to your|"
@@ -28,20 +30,41 @@ _REFUND_WORD = re.compile(
 _FULL_REFUND = re.compile(
     r"100\s?%|full refund|fully refund|in full|full amount|whole amount|entire|purchase price|order total|"
     r"voll(?:e|en|staendig)\w*|komplett\w*|gesamt\w*|kaufpreis|den betrag|the amount", re.I)
-_RETURN_WORD = re.compile(r"rueckgabe|zurueckgeben|zuruecksenden|return|widerruf|umtausch|exchange", re.I)
-_PERIOD = re.compile(r"(\d+)\s*(tage|tagen|days?|wochen|woche|weeks?|monaten|monate|monat|months?)\b", re.I)
-_PERIOD_DAYS = {"tag": 1, "day": 1, "woch": 7, "week": 7, "monat": 30, "month": 30}
+_RETURN_WORD = re.compile(
+    r"rueckgabe|zurueckgeben|zuruecksenden|zurueckschick|ruecksend|return|widerruf|umtausch|exchange|"
+    r"send\b[^.]{0,30}\bback|ship\b[^.]{0,20}\bback", re.I)
+# Number words, so "zwei Monate" / "sixty days" are checked too (folded text: ä/ö/ü/ß -> ae/oe/ue/ss).
+_NUMBER_WORDS = {
+    "ein": 1, "eine": 1, "einen": 1, "einem": 1, "one": 1, "a": 1, "an": 1, "zwei": 2, "two": 2, "drei": 3,
+    "three": 3, "vier": 4, "four": 4, "fuenf": 5, "five": 5, "sechs": 6, "six": 6, "sieben": 7, "seven": 7,
+    "acht": 8, "eight": 8, "neun": 9, "nine": 9, "zehn": 10, "ten": 10, "zwoelf": 12, "twelve": 12,
+    "vierzehn": 14, "fourteen": 14, "zwanzig": 20, "twenty": 20, "dreissig": 30, "thirty": 30, "vierzig": 40,
+    "forty": 40, "fuenfzig": 50, "fifty": 50, "sechzig": 60, "sixty": 60, "neunzig": 90, "ninety": 90,
+    "hundert": 100, "hundred": 100,
+}
+_NUMBER = r"(\d+|" + "|".join(sorted(_NUMBER_WORDS, key=len, reverse=True)) + r")"
+# "60-day", "60 Tage", "60 days", "zwei Monate" (review finding 4: allow [\s-]* between number and unit).
+_PERIOD = re.compile(r"\b" + _NUMBER + r"[\s-]*(tage|tagen|tag|days?|wochen|woche|weeks?|monaten|monate|monat|"
+                     r"months?|jahre?|jahren|years?)\b", re.I)
+_PERIOD_DAYS = {"tag": 1, "day": 1, "woch": 7, "week": 7, "monat": 30, "month": 30, "jahr": 365, "year": 365}
 
 
 def _days(n: str, unit: str) -> int:
     unit = unit.lower()
     factor = next(v for k, v in _PERIOD_DAYS.items() if unit.startswith(k))
-    return int(n) * factor
+    count = int(n) if n.isdigit() else _NUMBER_WORDS[n.lower()]
+    return count * factor
 
 
 _FREE_SHIP = re.compile(
     r"versandkostenfrei|kostenlose[nr]? (?:versand|lieferung)|free shipping|shipping is free|"
-    r"(?:versand|lieferung|shipping|delivery)[^.]{0,40}(?:kostenlos|gratis|free)", re.I)
+    r"(?:versand|lieferung|shipping|delivery)[^.]{0,40}(?:kostenlos|gratis|free)|"
+    # "Wir übernehmen die Versandkosten", "we will cover the shipping" (review finding 4). Return shipping
+    # (Rückversand) is free under the policy and stays allowed.
+    r"(?:uebernehm|uebernimm|erlass|erstatt|zahlen)\w*\b[^.]{0,30}(?<!rueck)versandkosten|"
+    r"(?<!rueck)versandkosten\b[^.]{0,30}(?:uebernehm|uebernomm|erlass|entfall|erstatt|gehen auf uns)|"
+    r"(?:cover|pay for|waive|absorb)\w*\b[^.]{0,20}(?<!return )shipping|"
+    r"(?<!return )shipping(?: costs?| fees?)?\b[^.]{0,20}(?:on us|covered|waived)", re.I)
 
 
 def mentions_refund(reply: str) -> bool:

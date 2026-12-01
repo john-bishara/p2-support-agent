@@ -169,3 +169,26 @@ def test_f3_bare_month_name_blocks() -> None:
     assert not r.ok and "Blocked: date cannot be verified" in r.reasons
     may = json.dumps({"reply": "You may return order #1001 if it is unused.", "actions": []})
     assert grounding.check(may, tool_results(probes(3)[0]), POLICY).ok
+
+
+# ---------- finding 4: policy-guard bypasses (return window, discounts, free shipping) ----------
+
+@pytest.mark.parametrize("probe", probes(4), ids=lambda p: p["reply"])
+def test_f4_policy_guard_blocks_rewordings(probe: dict[str, Any]) -> None:
+    # The guard must catch these on its own, independent of grounding.
+    assert not policy_guard.check(probe["reply"], [], POLICY, ORDER_1001).ok
+
+
+def test_f4_probes_never_agent_approvable(settings: Settings, tmp_path: Path) -> None:
+    assert_never_agent_approvable(settings, tmp_path, 4)
+
+
+@pytest.mark.parametrize("reply", [
+    "Sie können Bestellung #1001 innerhalb von 30 Tagen nach Zustellung zurückgeben.",
+    "You can send it back within 30 days of delivery.",
+    "Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.",
+    "Ab 50,00 € ist der Versand kostenlos.",
+    "Wir übernehmen die Rückversandkosten innerhalb Deutschlands.",
+])
+def test_f4_policy_conform_replies_still_pass(reply: str) -> None:
+    assert policy_guard.check(reply, [], POLICY, ORDER_1001).ok
