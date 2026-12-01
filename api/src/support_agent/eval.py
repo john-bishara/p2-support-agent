@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from .adversarial import load_probes, run_probes
-from .config import PROJECT_ROOT, Settings, load_settings
+from .config import FIXTURE_REFERENCE_DATE, PROJECT_ROOT, Settings, load_settings
 from .export_prompts import load_split
 from .grounding import parse_number
 from .pipeline import Pipeline
@@ -223,6 +223,8 @@ def evaluate_adversarial(settings: Settings) -> dict[str, Any]:
 
 
 def run_eval(settings: Settings, out_path: Path) -> dict[str, Any]:
+    # The eval runs only on the synthetic fixtures, so it pins their reference date unless one is given.
+    settings = settings.with_overrides(reference_date=settings.reference_date or FIXTURE_REFERENCE_DATE)
     report = {"mode": settings.mode, "note": NOTE,
               "heldout": evaluate_split(settings, "heldout"), "inbox": evaluate_split(settings, "inbox"),
               "adversarial": evaluate_adversarial(settings)}

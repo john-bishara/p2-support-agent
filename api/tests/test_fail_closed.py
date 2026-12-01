@@ -313,3 +313,29 @@ def test_f10_refund_reply_blocked_after_request_rejected(client: Any, ingested: 
     assert client.post(f"/api/approvals/{req['id']}/reject", headers=AGENT, json={"reason": "no"}).status_code == 200
     r = client.post(f"/api/drafts/{m['draft']['id']}/approve", headers=SUPERVISOR)
     assert r.status_code == 409 and "rejected" in r.json()["detail"]
+
+
+# ---------- finding 11: "today" defaults to the real date; the fixture date is an explicit override ----------
+
+def test_f11_reference_date_defaults_to_today(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from datetime import date
+
+    from support_agent import config
+    monkeypatch.delenv("SUPPORT_AGENT_REFERENCE_DATE", raising=False)
+    monkeypatch.setattr(config, "_today", lambda: date(2027, 6, 1))
+    assert "reference_date" not in (FIXTURES.parent / "config" / "policy.yaml").read_text(encoding="utf-8")
+    assert Settings(reference_date=None).policy().reference_date == date(2027, 6, 1)
+    assert config.load_settings().policy().reference_date == date(2027, 6, 1)
+
+
+def test_f11_fixture_date_is_an_explicit_override(monkeypatch: pytest.MonkeyPatch) -> None:
+    from datetime import date
+
+    from support_agent import config
+    monkeypatch.setenv("SUPPORT_AGENT_REFERENCE_DATE", "2026-12-01")
+    assert config.load_settings().policy().reference_date == date(2026, 12, 1)
+    assert config.FIXTURE_REFERENCE_DATE == date(2026, 12, 1)
+
+
+def test_f11_grounding_has_no_hardcoded_year() -> None:
+    assert not hasattr(grounding, "REFERENCE_YEAR")

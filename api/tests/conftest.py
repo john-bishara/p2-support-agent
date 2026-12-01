@@ -1,10 +1,15 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
 import pytest
+
+# The synthetic fixtures are dated around 2026-12-01: pin "today" for every test (and every subprocess a test
+# starts), so the suite does not depend on the real date (review finding 11).
+os.environ["SUPPORT_AGENT_REFERENCE_DATE"] = "2026-12-01"
 
 from support_agent.config import PROJECT_ROOT, Settings
 

@@ -6,7 +6,8 @@ return_window_days: 30           # days after delivery
 free_shipping_threshold_eur: 50.00
 standard_shipping_eur: 4.90
 discounts_allowed: false         # any discount / voucher / percentage promise is blocked
-reference_date: "2026-12-01"     # "today" for fixture data (return-window checks)
+# "Today" for return-window checks is the real date. The synthetic fixtures need 2026-12-01: that is set as an
+# explicit override (SUPPORT_AGENT_REFERENCE_DATE) by the tests, the eval, compose.yaml and demo_local.py.
 roles:
   agent: 1
   supervisor: 2

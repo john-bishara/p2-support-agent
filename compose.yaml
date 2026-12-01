@@ -9,6 +9,9 @@ services:
       - "127.0.0.1:8002:8002"
     environment:
       SUPPORT_AGENT_MODE: offline
+      # The synthetic fixtures are dated around 2026-12-01 ("today" for return-window checks). Without this
+      # override the real date is used.
+      SUPPORT_AGENT_REFERENCE_DATE: "2026-12-01"
     volumes:
       - ./fixtures:/app/fixtures:ro
       - ./config:/app/config:ro

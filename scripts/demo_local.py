@@ -59,7 +59,9 @@ def main() -> int:
     if npm is None:
         print("npm not found")
         return 2
+    # The demo runs on the synthetic fixtures, which are dated around 2026-12-01.
     env = dict(os.environ, API_URL="http://127.0.0.1:8002", NEXT_TELEMETRY_DISABLED="1")
+    env.setdefault("SUPPORT_AGENT_REFERENCE_DATE", "2026-12-01")
     out = subprocess.DEVNULL if smoke else None
     api = subprocess.Popen(  # noqa: S603 - fixed argv
         [sys.executable, "-m", "uvicorn", "support_agent.app:create_app", "--factory",

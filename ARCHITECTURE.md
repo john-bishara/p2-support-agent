@@ -38,6 +38,7 @@ ui/                          Next.js App Router + TypeScript + Tailwind, output 
                              locally); Host allowlist, same-origin JSON-only POSTs
   next.config.ts             output "standalone", security headers
 config/policy.yaml           refund_cap_eur: 50, return_window_days: 30, free_shipping_threshold_eur: 50, discounts_allowed: false, roles
+                             (no reference_date: "today" is the real date unless SUPPORT_AGENT_REFERENCE_DATE overrides it)
 fixtures/                    orders.json (60), products.json (30), policies/{de,en}/*.md, inbox/*.json (40),
                              llm_recordings/{inbox,heldout}/*.json, heldout/{messages,labels}.json, inbox_labels.json
 docs/eval/                   baseline.json (eval output), heldout_prompt_bundle.json (masked prompts given to subagent B)
@@ -79,6 +80,9 @@ CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign
 ## Config flags
 - SUPPORT_AGENT_MODE=offline|live (default offline; live requires ANTHROPIC_API_KEY, else falls back to offline and logs it)
 - SUPPORT_AGENT_DATA_DIR (default ./data), SUPPORT_AGENT_OUTBOX_DIR (default ./outbox)
+- SUPPORT_AGENT_REFERENCE_DATE (default: the real date): "today" for return-window checks. Set to 2026-12-01 only
+  for the synthetic fixtures (tests via conftest, eval, compose.yaml, demo_local.py). Dates without a year in a
+  draft are matched by month and day against tool data, so no reference year is involved in grounding.
 - SUPPORT_AGENT_FIXTURES_DIR (default ./fixtures), SUPPORT_AGENT_POLICY_FILE (default ./config/policy.yaml)
 - SUPPORT_AGENT_LIVE_MODEL (default claude-haiku-5-5), SUPPORT_AGENT_SPEND_CAP_USD=5
 - API_URL (ui -> api proxy target)
