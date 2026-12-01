@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
@@ -78,6 +79,7 @@ class Settings:
     policy_file: Path = PROJECT_ROOT / "config" / "policy.yaml"
     live_model: str = "claude-haiku-5-5"
     spend_cap_usd: float = 5.0
+    live_timeout_s: float = 60.0
     host_allowlist: tuple[str, ...] = field(
         default=("127.0.0.1:8002", "localhost:8002", "api:8002")
     )
@@ -100,7 +102,8 @@ class Settings:
 
 
 def load_settings() -> Settings:
-    """Read settings from the environment. Live mode needs ANTHROPIC_API_KEY, else falls back to offline."""
+    """Read settings from the environment. Live mode needs ANTHROPIC_API_KEY, claude-cli mode needs the `claude` CLI
+    on PATH (host only); otherwise the app runs offline and says why."""
     env = os.environ
     requested = env.get("SUPPORT_AGENT_MODE", "offline").strip().lower()
     mode, note = "offline", ""
@@ -109,6 +112,11 @@ def load_settings() -> Settings:
             mode = "live"
         else:
             note = "live mode requested but ANTHROPIC_API_KEY is not set: running offline"
+    elif requested == "claude-cli":
+        if shutil.which("claude"):
+            mode = "claude-cli"
+        else:
+            note = "claude-cli mode requested but the claude CLI is not on PATH (e.g. in Docker): running offline"
     base = Settings()
     return base.with_overrides(
         mode=mode,
@@ -119,5 +127,6 @@ def load_settings() -> Settings:
         policy_file=Path(env.get("SUPPORT_AGENT_POLICY_FILE", str(base.policy_file))),
         live_model=env.get("SUPPORT_AGENT_LIVE_MODEL", base.live_model),
         spend_cap_usd=float(env.get("SUPPORT_AGENT_SPEND_CAP_USD", str(base.spend_cap_usd))),
+        live_timeout_s=float(env.get("SUPPORT_AGENT_LIVE_TIMEOUT_S", str(base.live_timeout_s))),
         reference_date=_env_reference_date(),
     )

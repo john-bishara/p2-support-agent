@@ -108,7 +108,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/api/mode")
     def mode() -> dict[str, str]:
-        label = "LIVE (Anthropic API)" if settings.mode == "live" else "OFFLINE (recorded AI)"
+        label = {"live": "LIVE (Anthropic API)",
+                 "claude-cli": "LIVE (Claude Code CLI, developer's own subscription: local testing only)"}.get(
+            settings.mode, "OFFLINE (recorded AI)")
         return {"mode": settings.mode, "label": label, "note": settings.mode_note}
 
     @app.post("/api/messages/ingest")

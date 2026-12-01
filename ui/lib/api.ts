@@ -15,6 +15,7 @@ export type Draft = {
   tool_results_used: ToolResult[];
   grounding: { ok: boolean; reasons: string[]; facts?: Fact[] };
   guard: { ok: boolean; reasons: string[] };
+  required_role?: Role;
 };
 
 export type Message = {
@@ -32,6 +33,9 @@ export type Message = {
   draft: Draft | null;
   approval_ids: number[];
   mode: string;
+  // Where each AI answer came from ("recorded (...)", "live (Anthropic API, <model>)", "claude-code-cli (<model>)",
+  // or "none: <reason>"): per answer, not per app mode (review finding 12).
+  ai_source?: { classify?: string; draft?: string };
 };
 
 export type Approval = {

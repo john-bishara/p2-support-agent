@@ -147,10 +147,15 @@ uv run --project api python -m support_agent.eval
 ```
 
 ## Live mode
-Set `ANTHROPIC_API_KEY` in your environment and `SUPPORT_AGENT_MODE=live`. The model defaults to `claude-haiku-5-5`
-and can be changed with `SUPPORT_AGENT_LIVE_MODEL`. If the key is missing, the app runs offline and says so. Live
-spend is estimated per call and capped by `SUPPORT_AGENT_SPEND_CAP_USD` (default 5); once the cap is reached it falls
-back to the recordings. The same guards apply to live output.
+Set `ANTHROPIC_API_KEY` in your environment and `SUPPORT_AGENT_MODE=live` (with Docker: export both in your shell
+or `.env`; `compose.yaml` passes them through and defaults to offline). The model defaults to `claude-haiku-5-5` and
+can be changed with `SUPPORT_AGENT_LIVE_MODEL`. If the key is missing, the app runs offline and says so. Calls have a
+timeout (`SUPPORT_AGENT_LIVE_TIMEOUT_S`, default 60) and SDK retries. Live spend is estimated per call and capped by
+`SUPPORT_AGENT_SPEND_CAP_USD` (default 5); once the cap is reached the app makes no further calls and every new
+message goes to a human ("no AI output: live spend cap reached"). It never silently replays recordings. Each draft
+shows where its AI answer came from ("AI source: live (Anthropic API, <model>)", "recorded (...)" or "none: <reason>").
+Fenced JSON (```json … ```) is accepted; anything else that is not the exact JSON schema fails closed. The same guards
+apply to live output.
 
 `.env.example` contains only `ANTHROPIC_API_KEY=`, and `.env` is ignored by git and Docker. **This build was not
 run live:** `test-live` was skipped (no key), and the skip is logged in `docs/BUDGET.md`.

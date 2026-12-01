@@ -8,7 +8,12 @@ services:
     ports:
       - "127.0.0.1:8002:8002"
     environment:
-      SUPPORT_AGENT_MODE: offline
+      # offline by default. live needs ANTHROPIC_API_KEY in your shell / .env. claude-cli is host-only (no CLI in the
+      # image), so the container falls back to offline and says so.
+      SUPPORT_AGENT_MODE: ${SUPPORT_AGENT_MODE:-offline}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      SUPPORT_AGENT_LIVE_MODEL: ${SUPPORT_AGENT_LIVE_MODEL:-claude-haiku-5-5}
+      SUPPORT_AGENT_SPEND_CAP_USD: ${SUPPORT_AGENT_SPEND_CAP_USD:-5}
       # The synthetic fixtures are dated around 2026-12-01 ("today" for return-window checks). Without this
       # override the real date is used.
       SUPPORT_AGENT_REFERENCE_DATE: "2026-12-01"

@@ -103,6 +103,9 @@ export function MessageDetail({
             <h3 className="text-base font-bold">Draft reply</h3>
             <AiLabel />
           </div>
+          {message.ai_source?.draft && (
+            <p className="mt-1 text-xs text-moss">AI source: {message.ai_source.draft}</p>
+          )}
 
           {blocked && (
             <ul className="mt-3 space-y-1" aria-label="Why this draft is blocked">

@@ -273,10 +273,19 @@ def unaccounted_numbers(text: str, facts: Facts) -> list[str]:
     return [m.group(0) for m in _DIGITS.finditer(text) if not any(covered[m.start():m.end()])]
 
 
+_FENCE = re.compile(r"\s*```(?:json)?[ \t]*\n?(.*?)\n?```\s*", re.S | re.I)
+
+
+def strip_fences(raw: str) -> str:
+    """Models often wrap JSON in a ```json fence: unwrap exactly that (nothing else is tolerated)."""
+    m = _FENCE.fullmatch(raw or "")
+    return m.group(1) if m else raw
+
+
 def parse_draft(raw: str) -> dict[str, Any] | None:
     """Strict schema: {"reply": non-empty str, "actions": [ {type, order_id, amount_eur?} ]}. Else None."""
     try:
-        data = json.loads(raw)
+        data = json.loads(strip_fences(raw))
     except (TypeError, ValueError):
         return None
     if not isinstance(data, dict) or set(data) - {"reply", "actions"}:

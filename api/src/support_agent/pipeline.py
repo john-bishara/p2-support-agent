@@ -13,7 +13,7 @@ from . import escalation, grounding, pii, policy_guard
 from .approvals import ApprovalStore
 from .config import INTENTS, Settings
 from .db import Database
-from .llm import LLMClient, build_llm
+from .llm import LLMClient, build_llm, source_of
 from .mcp_readonly import ReadOnlyTools
 from .shop_client import FixtureShopClient
 
@@ -48,7 +48,7 @@ def render_customer_reply(reply: str, lang: str) -> str:
 
 def _parse_intent(raw: str) -> str | None:
     try:
-        data = json.loads(raw)
+        data = json.loads(grounding.strip_fences(raw))
     except (TypeError, ValueError):
         return None
     if isinstance(data, dict) and set(data) == {"intent"} and data["intent"] in INTENTS:
@@ -136,6 +136,7 @@ class Pipeline:
             "language": msg.get("language"), "from_name": msg.get("from_name"), "from_email": msg.get("from_email"),
             "subject": msg["subject"], "body": msg["body"], "intent": "other", "status": "needs_human",
             "reasons": [], "escalation_reason": None, "draft": None, "approval_ids": [], "mode": self.llm.mode,
+            "ai_source": {},
         }
 
     def _position_of(self, message_id: str, default: int) -> int:
@@ -151,7 +152,9 @@ class Pipeline:
     def process(self, msg: dict[str, Any]) -> dict[str, Any]:
         record = self._base_record(msg)
         masked = self.masked_text(msg)
-        intent = _parse_intent(self.llm.classify(msg["id"], f"{CLASSIFY_SYSTEM}\n\n### INPUT\n{masked}"))
+        raw_intent = self.llm.classify(msg["id"], f"{CLASSIFY_SYSTEM}\n\n### INPUT\n{masked}")
+        record["ai_source"] = {"classify": source_of(raw_intent, self.llm.mode)}
+        intent = _parse_intent(raw_intent)
         record["intent"] = intent or "other"
 
         esc = escalation.check(f"{msg['subject']}\n{msg['body']}")
@@ -161,11 +164,14 @@ class Pipeline:
                                    + f" (matched: {esc.matched})"])
             return record
         if intent is None:
-            record["reasons"] = ["Blocked: malformed model output (classification)"]
+            src = record["ai_source"]["classify"]
+            record["reasons"] = ([f"needs human: no AI output ({src.removeprefix('none: ')})"]
+                                 if src.startswith("none") else ["Blocked: malformed model output (classification)"])
             return record
 
         tool_results = self.tool_calls(msg, masked)
         raw = self.llm.draft(msg["id"], self.draft_prompt(masked, tool_results))
+        record["ai_source"]["draft"] = source_of(raw, self.llm.mode)
         ground = grounding.check(raw, tool_results, self.policy)
         parsed = ground.draft
         orders = {tr["args"]["order_id"]: tr["result"] for tr in tool_results
@@ -173,6 +179,8 @@ class Pipeline:
         guard = (policy_guard.check(parsed["reply"], parsed["actions"], self.policy, orders)
                  if parsed is not None else policy_guard.GuardResult(False, []))
         reasons = ground.reasons + guard.reasons
+        if record["ai_source"]["draft"].startswith("none"):
+            reasons.insert(0, f"needs human: no AI output ({record['ai_source']['draft'].removeprefix('none: ')})")
         if any(tr.get("note") == "order does not belong to sender" for tr in tool_results):
             reasons.append("needs human: order does not belong to sender")
         record["draft"] = {
