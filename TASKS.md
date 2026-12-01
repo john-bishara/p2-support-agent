@@ -58,6 +58,6 @@
 - [x] [S7][R] security-auditor final sign-off in docs/SECURITY.md; commit
 
 ## Step 8: Review, DoD, retro
-- [ ] [S8][R] /code-review or fresh read-only subagent on scaffold..HEAD; fix or log
-- [ ] [S8][R] Check every DoD item; final docs/BUDGET.md
-- [ ] [S8][R] docs/RETRO.md + ../program/LESSONS.md; commit; stop
+- [x] [S8][R] /code-review or fresh read-only subagent on scaffold..HEAD; fix or log
+- [x] [S8][R] Check every DoD item; final docs/BUDGET.md
+- [x] [S8][R] docs/RETRO.md + ../program/LESSONS.md; commit; stop
