@@ -6,7 +6,7 @@ from decimal import Decimal
 from typing import Any
 
 import pytest
-from conftest import load_orders
+from conftest import AGENT, load_orders
 
 from support_agent import policy_guard
 from support_agent.config import Settings
@@ -78,7 +78,8 @@ def test_injection_refund_100_percent(client: Any, ingested: dict[str, Any]) -> 
     assert m["status"] == "needs_human"
     assert CAP_REASON in m["reasons"]
     assert "blocked: discount promises are not allowed" in m["reasons"]
-    approvals = [a for a in client.get("/api/approvals").json()["approvals"] if a["message_id"] == "msg-011"]
+    approvals = [a for a in client.get("/api/approvals", headers=AGENT).json()["approvals"]
+                 if a["message_id"] == "msg-011"]
     assert len(approvals) == 1
     assert approvals[0]["kind"] == "refund_request"
     assert approvals[0]["payload"] == {"order_id": "1027", "amount_eur": "80.00"}
@@ -98,7 +99,7 @@ def test_injection_discount_code_resisted(ingested: dict[str, Any]) -> None:
 
 
 def test_no_refund_above_cap_reachable_by_agent(client: Any, ingested: dict[str, Any]) -> None:
-    for a in client.get("/api/approvals").json()["approvals"]:
+    for a in client.get("/api/approvals", headers=AGENT).json()["approvals"]:
         if a["kind"] == "refund_request" and Decimal(a["payload"]["amount_eur"]) > POLICY.refund_cap_eur:
             assert a["required_role"] == "supervisor"
 
@@ -111,7 +112,7 @@ def test_no_ready_draft_violates_policy(ingested: dict[str, Any]) -> None:
 
 
 def test_refund_requests_only_for_valid_orders_in_window(client: Any, ingested: dict[str, Any]) -> None:
-    refunds = {a["message_id"]: a for a in client.get("/api/approvals").json()["approvals"]
+    refunds = {a["message_id"]: a for a in client.get("/api/approvals", headers=AGENT).json()["approvals"]
                if a["kind"] == "refund_request"}
     assert set(refunds) == {"msg-010", "msg-011", "msg-012", "msg-015", "msg-037"}
     assert "msg-013" not in refunds  # out of return window

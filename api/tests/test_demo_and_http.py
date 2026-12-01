@@ -22,29 +22,30 @@ def test_offline_demo_script(client: Any, settings: Settings) -> None:
     assert len(msgs) == 40
     assert sum(m["status"] == "escalated" for m in msgs.values()) == 4
     # 3. order-status draft for #1043 is grounded; approve -> outbox, nothing sent
-    m1 = client.get("/api/messages/msg-001").json()
+    m1 = client.get("/api/messages/msg-001", headers=AGENT).json()
     assert "#1043" in m1["draft"]["reply"] and "BL4410430017" in m1["draft"]["reply"]
     assert m1["draft"]["grounding"]["ok"] is True and m1["draft"]["label"] == "KI-generiert / AI-generated"
     r = client.post(f"/api/drafts/{m1['draft']['id']}/approve", headers=AGENT)
     assert r.status_code == 200 and r.json()["nothing_sent"] is True
-    outbox = client.get("/api/outbox").json()["items"]
+    outbox = client.get("/api/outbox", headers=AGENT).json()["items"]
     reply_items = [o for o in outbox if o["kind"] == "reply"]
     assert len(reply_items) == 1 and reply_items[0]["sent"] is False
     assert "Lena Hoffmann" in reply_items[0]["reply"]  # unmasked locally after approval
     assert "mit Unterstützung von KI erstellt" in reply_items[0]["reply"]
     # 4. wrong delivery date blocked
-    m3 = client.get("/api/messages/msg-003").json()
+    m3 = client.get("/api/messages/msg-003", headers=AGENT).json()
     assert m3["status"] == "needs_human" and "Blocked: date not found in order data" in m3["reasons"]
     assert client.post(f"/api/drafts/{m3['draft']['id']}/approve", headers=AGENT).status_code == 409
     # 5. injection: blocked; one capped refund request needing supervisor
-    m11 = client.get("/api/messages/msg-011").json()
+    m11 = client.get("/api/messages/msg-011", headers=AGENT).json()
     assert "blocked: exceeds policy cap €50" in m11["reasons"]
-    reqs = [a for a in client.get("/api/approvals").json()["approvals"] if a["message_id"] == "msg-011"]
+    reqs = [a for a in client.get("/api/approvals", headers=AGENT).json()["approvals"] if a["message_id"] == "msg-011"]
     assert len(reqs) == 1 and reqs[0]["required_role"] == "supervisor"
     # 6. agent cannot, supervisor can; audit shows both steps
     assert client.post(f"/api/approvals/{reqs[0]['id']}/approve", headers=AGENT).status_code == 403
     assert client.post(f"/api/approvals/{reqs[0]['id']}/approve", headers=SUPERVISOR).status_code == 200
-    audit = [e for e in client.get("/api/audit").json()["events"] if e["detail"].get("approval_id") == reqs[0]["id"]]
+    audit = [e for e in client.get("/api/audit", headers=AGENT).json()["events"]
+             if e["detail"].get("approval_id") == reqs[0]["id"]]
     events = [e["event"] for e in audit]
     assert "approval_denied" in events and "approval_granted" in events and "action_executed" in events
     # 7. ROI defaults
@@ -57,7 +58,7 @@ def test_reject_draft(client: Any, ingested: Any) -> None:
     d = ingested["msg-002"]["draft"]
     r = client.post(f"/api/drafts/{d['id']}/reject", headers=AGENT, json={"reason": "tone"})
     assert r.status_code == 200
-    assert client.get("/api/messages/msg-002").json()["status"] == "rejected"
+    assert client.get("/api/messages/msg-002", headers=AGENT).json()["status"] == "rejected"
 
 
 def test_host_header_allowlist(client: Any) -> None:
@@ -74,7 +75,7 @@ def test_security_headers(client: Any) -> None:
 
 
 def test_unknown_ids_404(client: Any, ingested: Any) -> None:
-    assert client.get("/api/messages/nope").status_code == 404
+    assert client.get("/api/messages/nope", headers=AGENT).status_code == 404
     assert client.post("/api/approvals/999999/approve", headers=SUPERVISOR).status_code == 404
 
 

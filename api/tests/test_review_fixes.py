@@ -98,15 +98,15 @@ def test_reingest_does_not_reset_decided_messages(client: Any, ingested: Any) ->
     d = ingested["msg-001"]["draft"]
     assert client.post(f"/api/drafts/{d['id']}/approve", headers=AGENT).status_code == 200
     client.post("/api/messages/ingest", json={"source": "fixtures"}, headers=AGENT)
-    assert client.get("/api/messages/msg-001").json()["status"] == "approved"
+    assert client.get("/api/messages/msg-001", headers=AGENT).json()["status"] == "approved"
     assert client.post(f"/api/drafts/{d['id']}/approve", headers=AGENT).status_code == 409
 
 
 def test_reingest_does_not_duplicate_refunds(client: Any, ingested: Any) -> None:
-    a = next(x for x in client.get("/api/approvals").json()["approvals"] if x["message_id"] == "msg-010")
+    a = next(x for x in client.get("/api/approvals", headers=AGENT).json()["approvals"] if x["message_id"] == "msg-010")
     assert client.post(f"/api/approvals/{a['id']}/approve", headers=AGENT).status_code == 200
     client.post("/api/messages/ingest", json={"source": "fixtures"}, headers=AGENT)
-    again = [x for x in client.get("/api/approvals").json()["approvals"]
+    again = [x for x in client.get("/api/approvals", headers=AGENT).json()["approvals"]
              if x["message_id"] == "msg-010" and x["kind"] == "refund_request"]
     assert len(again) == 1
 
@@ -155,6 +155,16 @@ def test_order_of_another_customer_is_not_disclosed(settings: Settings) -> None:
                        "note": "order does not belong to sender"}]
 
 
+def test_n8n_reads_send_a_role() -> None:
+    from support_agent.config import PROJECT_ROOT
+
+    wf = json.loads((PROJECT_ROOT / "integrations" / "n8n" / "support_agent.workflow.json").read_text(encoding="utf-8"))
+    for n in wf["nodes"]:
+        if n["type"] == "n8n-nodes-base.httpRequest" and "8002/api/" in json.dumps(n["parameters"]):
+            headers = n["parameters"].get("headerParameters", {}).get("parameters", [])
+            assert {"name": "X-Demo-Role", "value": "agent"} in headers, n["name"]
+
+
 def test_n8n_webhooks_authenticated_and_send_uses_api_record() -> None:
     from support_agent.config import PROJECT_ROOT
 
@@ -170,9 +180,9 @@ def test_n8n_webhooks_authenticated_and_send_uses_api_record() -> None:
 
 
 def test_outbox_reply_endpoint_only_after_approval(client: Any, ingested: Any) -> None:
-    assert client.get("/api/outbox/replies/msg-001").status_code == 404
+    assert client.get("/api/outbox/replies/msg-001", headers=AGENT).status_code == 404
     client.post("/api/drafts/draft-msg-001/approve", headers=AGENT)
-    rec = client.get("/api/outbox/replies/msg-001").json()
+    rec = client.get("/api/outbox/replies/msg-001", headers=AGENT).json()
     assert rec["kind"] == "reply" and rec["sent"] is False and rec["to"] == "lena.hoffmann@example.org"
 
 
@@ -200,7 +210,7 @@ def test_inline_message_is_appended_after_fixtures(client: Any, ingested: Any) -
     msg = {"id": "msg-950", "received_at": "2026-12-01T10:00:00Z", "channel": "webform", "language": "en",
            "from_name": "Eve Example", "from_email": "eve@example.net", "subject": "Hello", "body": "Hi there"}
     client.post("/api/messages/ingest", json={"source": "inline", "messages": [msg]}, headers=AGENT)
-    ids = [m["id"] for m in client.get("/api/messages").json()["messages"]]
+    ids = [m["id"] for m in client.get("/api/messages", headers=AGENT).json()["messages"]]
     assert ids[-1] == "msg-950" and ids[0] == "msg-001"
 
 

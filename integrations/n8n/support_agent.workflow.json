@@ -80,6 +80,8 @@
       "parameters": {
         "method": "GET",
         "url": "={{ 'http://127.0.0.1:8002/api/outbox/replies/' + $('Ingest message (Support Agent API)').item.json.messages[0].id }}",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [{ "name": "X-Demo-Role", "value": "agent" }] },
         "options": { "response": { "response": { "neverError": true, "fullResponse": true } } }
       }
     },

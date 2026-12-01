@@ -60,8 +60,8 @@ function errorText(err: unknown, role: Role): string {
 
 type BenchData = { messages: Message[]; approvals: Approval[]; outbox: OutboxItem[]; audit: AuditEvent[] };
 
-async function loadBench(): Promise<BenchData> {
-  const [m, a, o, e] = await Promise.all([api.messages(), api.approvals(), api.outbox(), api.audit()]);
+async function loadBench(role: Role): Promise<BenchData> {
+  const [m, a, o, e] = await Promise.all([api.messages(role), api.approvals(role), api.outbox(role), api.audit(role)]);
   return { messages: m.messages, approvals: a.approvals, outbox: o.items, audit: e.events };
 }
 
@@ -80,7 +80,7 @@ export default function ReviewBench() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([api.mode(), loadBench()])
+    Promise.all([api.mode(), loadBench("agent")])
       .then(([md, bench]) => {
         if (!alive) return;
         setMode(md);
@@ -101,7 +101,7 @@ export default function ReviewBench() {
     } catch (err) {
       setNotice({ tone: "error", text: errorText(err, role) });
     } finally {
-      await loadBench().then(setBench).catch(() => undefined);
+      await loadBench(role).then(setBench).catch(() => undefined);
       setBusy(false);
     }
   }, [role]);

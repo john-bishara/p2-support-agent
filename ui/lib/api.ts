@@ -55,12 +55,13 @@ export class ApiError extends Error {
   }
 }
 
+// Reads send the role too: the API returns customer data only to a (self-asserted, demo) role.
 async function call<T>(path: string, role: Role | null, body?: unknown): Promise<T> {
-  const init: RequestInit = { cache: "no-store" };
-  if (body !== undefined || role) {
+  const init: RequestInit = { cache: "no-store", headers: role ? { "X-Demo-Role": role } : {} };
+  if (body !== undefined) {
     init.method = "POST";
     init.headers = { "content-type": "application/json", ...(role ? { "X-Demo-Role": role } : {}) };
-    init.body = JSON.stringify(body ?? {});
+    init.body = JSON.stringify(body);
   }
   const res = await fetch(`/api/${path}`, init);
   const data = await res.json().catch(() => ({}));
@@ -70,11 +71,11 @@ async function call<T>(path: string, role: Role | null, body?: unknown): Promise
 
 export const api = {
   mode: () => call<{ mode: string; label: string; note: string }>("mode", null),
-  messages: () => call<{ messages: Message[] }>("messages", null),
+  messages: (role: Role) => call<{ messages: Message[] }>("messages", role),
   ingest: (role: Role) => call<{ count: number; messages: Message[] }>("messages/ingest", role, { source: "fixtures" }),
-  approvals: () => call<{ approvals: Approval[] }>("approvals", null),
-  outbox: () => call<{ items: OutboxItem[] }>("outbox", null),
-  audit: () => call<{ events: AuditEvent[] }>("audit", null),
+  approvals: (role: Role) => call<{ approvals: Approval[] }>("approvals", role),
+  outbox: (role: Role) => call<{ items: OutboxItem[] }>("outbox", role),
+  audit: (role: Role) => call<{ events: AuditEvent[] }>("audit", role),
   approveDraft: (id: string, role: Role) => call<{ ok: boolean; nothing_sent: boolean }>(`drafts/${id}/approve`, role, {}),
   rejectDraft: (id: string, role: Role) => call<{ ok: boolean }>(`drafts/${id}/reject`, role, { reason: "rejected in review" }),
   approve: (id: number, role: Role) => call<{ ok: boolean }>(`approvals/${id}/approve`, role, {}),

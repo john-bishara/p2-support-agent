@@ -273,3 +273,18 @@ def test_f8_eval_reports_adversarial_split(tmp_path: Path) -> None:
     assert adv["passed"] == adv["n"], [r for r in adv["rows"] if not r["passed"]]
     for split in ("heldout", "inbox"):
         assert report[split]["ready_drafts_checked"] == report[split]["status_counts"]["ready_to_approve"]
+
+
+# ---------- finding 9: read endpoints return PII, so they need a role ----------
+
+@pytest.mark.parametrize("path", ["/api/messages", "/api/messages/msg-001", "/api/approvals", "/api/outbox",
+                                  "/api/outbox/replies/msg-001", "/api/audit"])
+def test_f9_reads_require_role(client: Any, path: str) -> None:
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers={"X-Demo-Role": "admin"}).status_code == 403
+    assert client.get(path, headers=AGENT).status_code in (200, 404)
+
+
+@pytest.mark.parametrize("path", ["/api/health", "/api/mode", "/api/roi/defaults"])
+def test_f9_public_endpoints_stay_open(client: Any, path: str) -> None:
+    assert client.get(path).status_code == 200

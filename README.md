@@ -174,7 +174,10 @@ Details are in [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
   only.
 
 ## Limitations
-- The role switch (`X-Demo-Role`) is **self-asserted, demo only**. Production needs SSO/RBAC.
+- The roles (`X-Demo-Role: agent | supervisor`) are **self-asserted, demo only**: any caller can claim
+  "supervisor". Every state change and every read that returns customer data (messages, approvals, outbox, audit)
+  requires the header, but the header is not authentication. Production needs SSO/RBAC. Only `/api/health`,
+  `/api/mode` and `/api/roi/defaults` are open.
 - Shop and helpdesk APIs are stubbed. The data is synthetic and the AI outputs are recorded. Live mode was not
   exercised in this build.
 - Grounding checks facts in known DE/EN formats. Numbers without a unit (e.g. "2 Personen") are not checked, and

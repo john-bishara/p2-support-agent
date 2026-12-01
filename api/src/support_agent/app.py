@@ -124,12 +124,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         records = pipeline.ingest(msgs)
         return {"count": len(records), "messages": records}
 
+    # Reads return unmasked customer data (names, emails, order details): they need a role too (review
+    # finding 9). The role is self-asserted (demo); see README → Limitations.
     @app.get("/api/messages")
-    def list_messages() -> dict[str, Any]:
+    def list_messages(x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        check_role(x_demo_role)
         return {"messages": pipeline.db.list_messages()}
 
     @app.get("/api/messages/{message_id}")
-    def get_message(message_id: str) -> dict[str, Any]:
+    def get_message(message_id: str, x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        check_role(x_demo_role)
         return message_or_404(message_id)
 
     def message_for_draft(draft_id: str) -> dict[str, Any]:
@@ -179,7 +183,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"ok": True}
 
     @app.get("/api/approvals")
-    def list_approvals() -> dict[str, Any]:
+    def list_approvals(x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        check_role(x_demo_role)
         return {"approvals": store.list_requests()}
 
     @app.post("/api/approvals/{approval_id}/approve")
@@ -191,7 +196,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return store.reject(approval_id, x_demo_role, body.reason if body else "")
 
     @app.get("/api/outbox")
-    def outbox() -> dict[str, Any]:
+    def outbox(x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        check_role(x_demo_role)
         items = []
         if settings.outbox_dir.exists():
             for p in sorted(settings.outbox_dir.glob("*.json")):
@@ -199,8 +205,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"items": items}
 
     @app.get("/api/outbox/replies/{message_id}")
-    def outbox_reply(message_id: str) -> dict[str, Any]:
+    def outbox_reply(message_id: str, x_demo_role: RoleHeader = None) -> dict[str, Any]:
         """The human-approved reply record (what an external sender such as n8n may send, and nothing else)."""
+        check_role(x_demo_role)
         m = message_or_404(message_id)
         path = settings.outbox_dir / f"reply-{m['id']}.json"
         if m["status"] != "approved" or not path.exists():
@@ -208,7 +215,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return dict(json.loads(path.read_text(encoding="utf-8")))
 
     @app.get("/api/audit")
-    def audit() -> dict[str, Any]:
+    def audit(x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        check_role(x_demo_role)
         return {"events": pipeline.db.list_audit()}
 
     @app.get("/api/roi/defaults")

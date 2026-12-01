@@ -71,7 +71,8 @@ outbox/, data/               runtime state (gitignored)
 GET /api/health · GET /api/mode · POST /api/messages/ingest · GET /api/messages · GET /api/messages/{id}
 POST /api/drafts/{id}/approve · POST /api/drafts/{id}/reject · GET /api/approvals · POST /api/approvals/{id}/approve
 POST /api/approvals/{id}/reject · GET /api/outbox · GET /api/outbox/replies/{id} · GET /api/audit · GET /api/roi/defaults
-State-changing POSTs (incl. ingest) require X-Demo-Role.
+State-changing POSTs (incl. ingest) and every read that returns customer data (GET messages, approvals, outbox,
+audit) require X-Demo-Role (review fix 9); only health, mode and roi/defaults are open.
 Middleware: Host allowlist {127.0.0.1:8002, localhost:8002, api:8002}, X-Frame-Options DENY,
 CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Role header X-Demo-Role ∈ {agent, supervisor} (self-asserted, demo only).
 

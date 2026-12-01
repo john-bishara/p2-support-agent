@@ -81,7 +81,7 @@ def test_required_role_by_cap(settings: Settings) -> None:
 
 
 def _approval_for(client: Any, message_id: str, kind: str) -> dict[str, Any]:
-    items = [a for a in client.get("/api/approvals").json()["approvals"]
+    items = [a for a in client.get("/api/approvals", headers=AGENT).json()["approvals"]
              if a["message_id"] == message_id and a["kind"] == kind]
     assert len(items) == 1, items
     return items[0]
