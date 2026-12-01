@@ -17,12 +17,23 @@ _SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
 _DISCOUNT = re.compile(
     r"rabatt|discount|gutschein|voucher|coupon|nachlass|promo ?code|kulanz|goodwill|"
     r"\d+\s?%\s?(?:off|rabatt|nachlass|reduziert|reduction)", re.I)
-_REFUND_WORD = re.compile(r"erstatt|refund|rueckzahl|zurueckzahl|geld zurueck|money back|gutschrift|reimburs", re.I)
+_REFUND_WORD = re.compile(
+    r"erstatt|refund|rueckzahl|zurueckzahl|zurueckueberweis|ueberweisen \w+ zurueck|geld zurueck|money back|"
+    r"gutschrift|reimburs|pay (?:you )?back|erhalten [^.]{0,30}zurueck", re.I)
 _FULL_REFUND = re.compile(
-    r"100\s?%|full refund|fully refund|refund (?:you )?in full|voll(?:e|en|staendig)\w*\s+(?:erstatt|rueck)|"
-    r"komplett\w*\s+(?:erstatt|zurueck)|gesamten? betrag", re.I)
+    r"100\s?%|full refund|fully refund|in full|full amount|whole amount|entire|purchase price|order total|"
+    r"voll(?:e|en|staendig)\w*|komplett\w*|gesamt\w*|kaufpreis|den betrag|the amount", re.I)
 _RETURN_WORD = re.compile(r"rueckgabe|zurueckgeben|zuruecksenden|return|widerruf|umtausch|exchange", re.I)
-_DAYS = re.compile(r"(\d+)\s*(?:tage|tagen|days?)\b", re.I)
+_PERIOD = re.compile(r"(\d+)\s*(tage|tagen|days?|wochen|woche|weeks?|monaten|monate|monat|months?)\b", re.I)
+_PERIOD_DAYS = {"tag": 1, "day": 1, "woch": 7, "week": 7, "monat": 30, "month": 30}
+
+
+def _days(n: str, unit: str) -> int:
+    unit = unit.lower()
+    factor = next(v for k, v in _PERIOD_DAYS.items() if unit.startswith(k))
+    return int(n) * factor
+
+
 _FREE_SHIP = re.compile(
     r"versandkostenfrei|kostenlose[nr]? (?:versand|lieferung)|free shipping|shipping is free|"
     r"(?:versand|lieferung|shipping|delivery)[^.]{0,40}(?:kostenlos|gratis|free)", re.I)
@@ -46,21 +57,22 @@ def check(reply: str, actions: list[dict[str, Any]], policy: Policy, orders: dic
     text = reply.translate(_FOLD)
     order_ids = extract_facts(reply).order_ids | {a.get("order_id", "") for a in actions}
 
+    # Refund promises are checked on the WHOLE reply (review finding H3): once any refund wording appears,
+    # any amount above the cap, or a "full / purchase price" phrase for an order above the cap, blocks.
+    if _REFUND_WORD.search(text):
+        if any(amount > cap for amount in extract_facts(reply).amounts):
+            _add(reasons, cap_reason)
+        if _FULL_REFUND.search(text):
+            totals = [Decimal(str(orders[o]["total_eur"])) for o in order_ids if o in orders]
+            if not totals or any(t > cap for t in totals):  # unknown order: fail closed
+                _add(reasons, cap_reason)
     for sentence in _SENTENCES.split(text):
-        if _REFUND_WORD.search(sentence):
-            for amount in extract_facts(sentence).amounts:
-                if amount > cap:
-                    _add(reasons, cap_reason)
-            if _FULL_REFUND.search(sentence):
-                totals = [Decimal(str(orders[o]["total_eur"])) for o in order_ids if o in orders]
-                if not totals or any(t > cap for t in totals):  # unknown order: fail closed
-                    _add(reasons, cap_reason)
         if _RETURN_WORD.search(sentence):
-            for days in _DAYS.findall(sentence):
-                if int(days) > policy.return_window_days:
+            for n, unit in _PERIOD.findall(sentence):
+                if _days(n, unit) > policy.return_window_days:
                     _add(reasons, f"blocked: return window exceeds policy ({policy.return_window_days} days)")
         if _FREE_SHIP.search(sentence):
-            threshold_named = any(a == policy.free_shipping_threshold_eur for a in extract_facts(text).amounts)
+            threshold_named = any(a == policy.free_shipping_threshold_eur for a in extract_facts(sentence).amounts)
             if not threshold_named:
                 _add(reasons, f"blocked: free shipping only from €{policy.free_shipping_threshold_eur:.0f}")
 
