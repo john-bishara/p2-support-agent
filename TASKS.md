@@ -26,7 +26,7 @@
 - [x] [S3][R] Grounding checker (DE/EN formats, fail closed)
 - [x] [S3][R] Policy guard + injection handling
 - [x] [S3][R] Approvals: roles, token mint/verify, shop-actions MCP server, outbox, audit log
-- [ ] [S3][R] Pipeline + FastAPI endpoints + security middleware; offline demo test
+- [x] [S3][R] Pipeline + FastAPI endpoints + security middleware; offline demo test
 - [ ] [S3][R] Live mode behind flag (AnthropicLLM, spend tracking); live smoke test (skipped + logged without key)
 - [ ] [S3][R] Prompt bundle export; fresh subagent B records held-out outputs
 - [ ] [S3][R] Eval harness -> docs/eval/baseline.json (offline); commit baseline

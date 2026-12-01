@@ -22,7 +22,8 @@ def load_orders() -> dict[str, dict[str, Any]]:
 
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
-    return Settings(data_dir=tmp_path / "data", outbox_dir=tmp_path / "outbox")
+    return Settings(data_dir=tmp_path / "data", outbox_dir=tmp_path / "outbox",
+                    host_allowlist=("127.0.0.1:8002", "localhost:8002", "api:8002", "testserver"))
 
 
 @pytest.fixture

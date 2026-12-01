@@ -1,9 +1,192 @@
-"""FastAPI app."""
+"""FastAPI app (port 8002). Nothing here sends messages or executes payments."""
 
 from __future__ import annotations
 
-from typing import Any
+import json
+from collections.abc import Awaitable, Callable
+from typing import Annotated, Any, Literal
+
+from fastapi import FastAPI, Header, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+
+from .approvals import ApprovalError
+from .config import Settings, load_settings
+from .mcp_actions import ActionTools
+from .pipeline import Pipeline, render_customer_reply
+
+ROI_DEFAULTS: dict[str, dict[str, Any]] = {
+    "tickets_per_month": {"value": 1000, "estimate": True, "source": "ESTIMATE, small shop"},
+    "routine_share": {"value": 0.4, "estimate": True, "source": "ESTIMATE: order status, returns, delivery"},
+    "minutes_saved_per_ticket": {"value": 4, "estimate": True, "source": "ESTIMATE"},
+    "loaded_hourly_cost": {"value": 45, "estimate": False, "source": "Destatis 2025 (published 2026-04-29)"},
+}
 
 
-def create_app(settings: Any = None) -> Any:
-    raise NotImplementedError
+def roi_monthly_saving(tickets: float, share: float, minutes: float, hourly: float) -> float:
+    return round(tickets * share * minutes / 60 * hourly, 2)
+
+
+class MessageIn(BaseModel):
+    id: str = Field(pattern=r"^[a-z]{2,4}-\d{3}$")
+    received_at: str = Field(max_length=40)
+    channel: Literal["email", "webform"]
+    language: Literal["de", "en"]
+    from_name: str = Field(min_length=1, max_length=200)
+    from_email: str = Field(min_length=3, max_length=254)
+    subject: str = Field(max_length=500)
+    body: str = Field(max_length=20000)
+
+
+class IngestIn(BaseModel):
+    source: Literal["fixtures", "inline"] = "fixtures"
+    messages: list[MessageIn] | None = Field(default=None, max_length=500)
+
+
+class RejectIn(BaseModel):
+    reason: str = Field(default="", max_length=500)
+
+
+RoleHeader = Annotated[str | None, Header(alias="X-Demo-Role")]
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or load_settings()
+    pipeline = Pipeline(settings)
+    store = pipeline.store
+    actions = ActionTools(store)
+    app = FastAPI(title="Guarded Support & Order Agent", docs_url=None, redoc_url=None, openapi_url=None)
+    allowed_hosts = set(settings.host_allowlist)
+
+    @app.middleware("http")
+    async def security(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+        if request.headers.get("host", "") not in allowed_hosts:
+            return JSONResponse({"detail": "invalid host header"}, status_code=400)
+        response = await call_next(request)
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @app.exception_handler(ApprovalError)
+    async def approval_error(_: Request, exc: ApprovalError) -> JSONResponse:
+        return JSONResponse({"detail": str(exc)}, status_code=exc.status_code)
+
+    def message_or_404(message_id: str) -> dict[str, Any]:
+        m = pipeline.db.get_message(message_id)
+        if m is None:
+            raise HTTPException(404, "message not found")
+        return m
+
+    def check_role(role: str | None) -> str:
+        store.role_rank(role)
+        assert role is not None
+        return role
+
+    @app.get("/api/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.get("/api/mode")
+    def mode() -> dict[str, str]:
+        label = "LIVE (Anthropic API)" if settings.mode == "live" else "OFFLINE (recorded AI)"
+        return {"mode": settings.mode, "label": label, "note": settings.mode_note}
+
+    @app.post("/api/messages/ingest")
+    def ingest(body: IngestIn) -> dict[str, Any]:
+        if body.source == "inline":
+            if not body.messages:
+                raise HTTPException(422, "messages required for inline ingest")
+            msgs = [m.model_dump() for m in body.messages]
+        else:
+            files = sorted((settings.fixtures_dir / "inbox").glob("msg-*.json"))
+            msgs = [MessageIn.model_validate_json(p.read_text(encoding="utf-8")).model_dump() for p in files]
+        records = pipeline.ingest(msgs)
+        return {"count": len(records), "messages": records}
+
+    @app.get("/api/messages")
+    def list_messages() -> dict[str, Any]:
+        return {"messages": pipeline.db.list_messages()}
+
+    @app.get("/api/messages/{message_id}")
+    def get_message(message_id: str) -> dict[str, Any]:
+        return message_or_404(message_id)
+
+    def message_for_draft(draft_id: str) -> dict[str, Any]:
+        if not draft_id.startswith("draft-"):
+            raise HTTPException(404, "draft not found")
+        m = message_or_404(draft_id.removeprefix("draft-"))
+        if m["draft"] is None:
+            raise HTTPException(404, "draft not found")
+        return m
+
+    @app.post("/api/drafts/{draft_id}/approve")
+    def approve_draft(draft_id: str, x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        role = check_role(x_demo_role)
+        m = message_for_draft(draft_id)
+        if m["status"] != "ready_to_approve":
+            raise HTTPException(409, f"draft is not approvable (status {m['status']})")
+        reply = m["draft"]["reply"].replace("[NAME]", m["from_name"] or "")  # unmasked locally, after the LLM
+        record = {"kind": "reply", "message_id": m["id"], "to": m["from_email"],
+                  "reply": render_customer_reply(reply, m["language"] or "en"), "label": m["draft"]["label"],
+                  "approved_by_role": role, "sent": False,
+                  "note": "Approved reply stored in the outbox. Nothing was sent."}
+        store.write_outbox(f"reply-{m['id']}", record)
+        m["status"] = "approved"
+        pipeline.db.save_message(_position(pipeline, m["id"]), m)
+        pipeline.db.audit("draft_approved", {"message_id": m["id"], "role": role})
+        return {"ok": True, "nothing_sent": True, "outbox_file": f"reply-{m['id']}.json"}
+
+    @app.post("/api/drafts/{draft_id}/reject")
+    def reject_draft(draft_id: str, body: RejectIn | None = None, x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        role = check_role(x_demo_role)
+        m = message_for_draft(draft_id)
+        if m["status"] in ("approved", "rejected"):
+            raise HTTPException(409, f"draft already {m['status']}")
+        m["status"] = "rejected"
+        pipeline.db.save_message(_position(pipeline, m["id"]), m)
+        pipeline.db.audit("draft_rejected", {"message_id": m["id"], "role": role,
+                                             "reason": (body.reason if body else "")})
+        return {"ok": True}
+
+    @app.get("/api/approvals")
+    def list_approvals() -> dict[str, Any]:
+        return {"approvals": store.list_requests()}
+
+    @app.post("/api/approvals/{approval_id}/approve")
+    def approve(approval_id: int, x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        return store.approve(approval_id, x_demo_role, actions.execute)
+
+    @app.post("/api/approvals/{approval_id}/reject")
+    def reject(approval_id: int, body: RejectIn | None = None, x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        return store.reject(approval_id, x_demo_role, body.reason if body else "")
+
+    @app.get("/api/outbox")
+    def outbox() -> dict[str, Any]:
+        items = []
+        if settings.outbox_dir.exists():
+            for p in sorted(settings.outbox_dir.glob("*.json")):
+                items.append({"file": p.name, **json.loads(p.read_text(encoding="utf-8"))})
+        return {"items": items}
+
+    @app.get("/api/audit")
+    def audit() -> dict[str, Any]:
+        return {"events": pipeline.db.list_audit()}
+
+    @app.get("/api/roi/defaults")
+    def roi() -> dict[str, Any]:
+        v = {k: float(x["value"]) for k, x in ROI_DEFAULTS.items()}
+        saving = roi_monthly_saving(v["tickets_per_month"], v["routine_share"], v["minutes_saved_per_ticket"],
+                                    v["loaded_hourly_cost"])
+        return {"inputs": ROI_DEFAULTS, "monthly_saving_eur": saving,
+                "formula": "tickets_per_month × routine_share × minutes_saved_per_ticket / 60 × loaded_hourly_cost",
+                "note": "Avoided wrong-refund costs are not counted."}
+
+    return app
+
+
+def _position(pipeline: Pipeline, message_id: str) -> int:
+    rows = pipeline.db.query("SELECT position FROM messages WHERE id = ?", (message_id,))
+    return int(rows[0]["position"]) if rows else 0
