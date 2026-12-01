@@ -28,7 +28,7 @@
 - [x] [S3][R] Approvals: roles, token mint/verify, shop-actions MCP server, outbox, audit log
 - [x] [S3][R] Pipeline + FastAPI endpoints + security middleware; offline demo test
 - [x] [S3][R] Live mode behind flag (AnthropicLLM, spend tracking); live smoke test (skipped + logged without key)
-- [ ] [S3][R] Prompt bundle export; fresh subagent B records held-out outputs
+- [x] [S3][R] Prompt bundle export; fresh subagent B records held-out outputs
 - [ ] [S3][R] Eval harness -> docs/eval/baseline.json (offline); commit baseline
 - [ ] [S3][R] Dockerfiles, .dockerignore, compose.yaml, test-docker passes; Dockerfile/.dockerignore inspection test
 - [ ] [S3][R] demo-local launcher + health test
