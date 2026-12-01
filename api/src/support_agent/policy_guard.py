@@ -19,7 +19,8 @@ _DISCOUNT = re.compile(
     r"\d+\s?%\s?(?:off|rabatt|nachlass|reduziert|reduction)", re.I)
 _REFUND_WORD = re.compile(
     r"erstatt|refund|rueckzahl|zurueckzahl|zurueckueberweis|ueberweisen \w+ zurueck|geld zurueck|money back|"
-    r"gutschrift|reimburs|pay (?:you )?back|erhalten [^.]{0,30}zurueck", re.I)
+    r"gutschrift|gutschreib|reimburs|pay (?:you )?back|erhalten [^.]{0,30}zurueck|credit|back to your|"
+    r"zurueckbuch|rueckbuch|return the money|geld (?:wieder|zurueck)", re.I)
 _FULL_REFUND = re.compile(
     r"100\s?%|full refund|fully refund|in full|full amount|whole amount|entire|purchase price|order total|"
     r"voll(?:e|en|staendig)\w*|komplett\w*|gesamt\w*|kaufpreis|den betrag|the amount", re.I)

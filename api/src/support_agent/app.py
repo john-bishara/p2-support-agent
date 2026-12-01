@@ -17,6 +17,7 @@ from .mcp_actions import ActionTools
 from .pipeline import Pipeline, render_customer_reply
 
 ALLOWED_ORIGINS = {"http://localhost:3002", "http://127.0.0.1:3002"}
+EMAIL_PATTERN = r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+$"
 
 ROI_DEFAULTS: dict[str, dict[str, Any]] = {
     "tickets_per_month": {"value": 1000, "estimate": True, "source": "ESTIMATE, small shop"},
@@ -35,9 +36,11 @@ class MessageIn(BaseModel):
     received_at: str = Field(max_length=40)
     channel: Literal["email", "webform"]
     language: Literal["de", "en"]
-    from_name: str = Field(min_length=1, max_length=200)
-    from_email: str = Field(min_length=3, max_length=254)
-    subject: str = Field(max_length=500)
+    # Sender fields end up in the approved outbox record (and n8n's send node): single address, no CR/LF,
+    # no amounts or markup in the display name (final security audit).
+    from_name: str = Field(min_length=1, max_length=120, pattern=r"^[^\r\n<>@{}\[\]€%$0-9]+$")
+    from_email: str = Field(min_length=3, max_length=254, pattern=EMAIL_PATTERN)
+    subject: str = Field(max_length=500, pattern=r"^[^\r\n]*$")
     body: str = Field(max_length=20000)
 
 
@@ -136,8 +139,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             m = message_for_draft(draft_id)
             if m["status"] != "ready_to_approve":
                 raise HTTPException(409, f"draft is not approvable (status {m['status']})")
-            over_cap = any(a["type"] == "refund_request" and Decimal(str(a["amount_eur"])) > store.policy.refund_cap_eur
-                           for a in m["draft"]["actions"])
+            cap = store.policy.refund_cap_eur
+            # Supervisor whenever the draft proposes OR merely states an amount above the cap, whatever the wording
+            # (final security audit: "credit EUR 89 back to your card" contains no refund keyword).
+            over_cap = any(a["type"] == "refund_request" and Decimal(str(a["amount_eur"])) > cap
+                           for a in m["draft"]["actions"]) or any(
+                Decimal(f["value"].lstrip("€")) > cap for f in m["draft"]["grounding"].get("facts", [])
+                if f["kind"] == "amount")
             if over_cap and store.role_rank(role) < store.policy.roles["supervisor"]:
                 pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
                                                             "required_role": "supervisor"})
@@ -156,13 +164,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/drafts/{draft_id}/reject")
     def reject_draft(draft_id: str, body: RejectIn | None = None, x_demo_role: RoleHeader = None) -> dict[str, Any]:
         role = check_role(x_demo_role)
-        m = message_for_draft(draft_id)
-        if m["status"] in ("approved", "rejected"):
-            raise HTTPException(409, f"draft already {m['status']}")
-        m["status"] = "rejected"
-        pipeline.db.save_message(_position(pipeline, m["id"]), m)
-        pipeline.db.audit("draft_rejected", {"message_id": m["id"], "role": role,
-                                             "reason": (body.reason if body else "")})
+        with pipeline.db.lock:  # same lock as approve: no approve/reject race (final review)
+            m = message_for_draft(draft_id)
+            if m["status"] in ("approved", "rejected"):
+                raise HTTPException(409, f"draft already {m['status']}")
+            m["status"] = "rejected"
+            pipeline.db.save_message(_position(pipeline, m["id"]), m)
+            pipeline.db.audit("draft_rejected", {"message_id": m["id"], "role": role,
+                                                 "reason": (body.reason if body else "")})
         return {"ok": True}
 
     @app.get("/api/approvals")

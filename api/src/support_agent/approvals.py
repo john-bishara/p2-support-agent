@@ -171,10 +171,14 @@ class ApprovalStore:
         if claimed != 1:
             raise ApprovalError("approval request is no longer pending", 409)
         self.db.audit("approval_granted", {"approval_id": approval_id, "role": role})
-        result = execute(req, token)
+        release = "UPDATE approval_requests SET status = 'pending' WHERE id = ? AND status = 'executing'"
+        try:
+            result = execute(req, token)
+        except Exception:
+            self.db.execute(release, (approval_id,))  # never leave a request stuck in 'executing'
+            raise
         if not result.get("ok"):
-            self.db.execute("UPDATE approval_requests SET status = 'pending' WHERE id = ? AND status = 'executing'",
-                            (approval_id,))
+            self.db.execute(release, (approval_id,))
             raise ApprovalError(f"action rejected: {result.get('error')}", 409)
         return result
 

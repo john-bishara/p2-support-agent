@@ -125,3 +125,12 @@ def test_double_approval_rejected(client: Any, ingested: Any) -> None:
 
 def test_outbox_files_only_after_approval(client: Any, ingested: Any, settings: Settings) -> None:
     assert not settings.outbox_dir.exists() or list(Path(settings.outbox_dir).iterdir()) == []
+
+
+def test_outbox_gets_exactly_one_file_per_approval(client: Any, ingested: Any, settings: Settings) -> None:
+    a = _approval_for(client, "msg-016", "return_label_request")
+    assert client.post(f"/api/approvals/{a['id']}/approve", headers=AGENT).status_code == 200
+    files = sorted(p.name for p in settings.outbox_dir.iterdir())
+    assert files == [f"{a['id']}.json"]
+    out = json.loads((settings.outbox_dir / files[0]).read_text(encoding="utf-8"))
+    assert out["approved_by_role"] == "agent" and out["kind"] == "return_label_request" and out["sent"] is False

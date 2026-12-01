@@ -189,3 +189,41 @@ def test_prices_at_sentence_end_are_not_dates(text: str) -> None:
 
 def test_short_date_still_parsed() -> None:
     assert date(2026, 11, 26) in grounding.extract_facts("bestellt am 26.11. bei Ihnen").dates
+
+
+def test_inline_message_is_appended_after_fixtures(client: Any, ingested: Any) -> None:
+    msg = {"id": "msg-950", "received_at": "2026-12-01T10:00:00Z", "channel": "webform", "language": "en",
+           "from_name": "Eve Example", "from_email": "eve@example.net", "subject": "Hello", "body": "Hi there"}
+    client.post("/api/messages/ingest", json={"source": "inline", "messages": [msg]}, headers=AGENT)
+    ids = [m["id"] for m in client.get("/api/messages").json()["messages"]]
+    assert ids[-1] == "msg-950" and ids[0] == "msg-001"
+
+
+def test_execute_exception_releases_claim(settings: Settings) -> None:
+    settings.data_dir.mkdir(parents=True, exist_ok=True)
+    store = ApprovalStore(Database(settings.db_path), POLICY, settings.outbox_dir)
+    req = store.create_request("m1", "return_label_request", {"order_id": "1012"})
+
+    def boom(_r: dict[str, Any], _t: str) -> dict[str, Any]:
+        raise OSError("disk full")
+
+    with pytest.raises(OSError):
+        store.approve(req["id"], "agent", boom)
+    assert store.get(req["id"])["status"] == "pending"
+
+
+@pytest.mark.parametrize("field,value", [
+    ("from_email", "a@example.com, b@example.org"), ("from_email", "a@example.com\r\nBcc: x@example.org"),
+    ("subject", "Hi\r\nBcc: x@example.org"), ("from_name", "Refund 100 € voucher"),
+])
+def test_sender_fields_validated(client: Any, field: str, value: str) -> None:
+    msg = {"id": "msg-960", "received_at": "2026-12-01T10:00:00Z", "channel": "webform", "language": "en",
+           "from_name": "Eve Example", "from_email": "eve@example.net", "subject": "Hello", "body": "Hi"}
+    msg[field] = value
+    r = client.post("/api/messages/ingest", json={"source": "inline", "messages": [msg]}, headers=AGENT)
+    assert r.status_code == 422
+
+
+def test_over_cap_amount_in_reply_needs_supervisor_whatever_the_wording() -> None:
+    reply = "We will credit €129.90 back to your card."
+    assert "blocked: exceeds policy cap €50" in policy_guard.check(reply, [], POLICY, {"1043": ORDERS["1043"]}).reasons

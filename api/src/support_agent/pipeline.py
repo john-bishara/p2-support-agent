@@ -71,7 +71,14 @@ class Pipeline:
     # ---- public ----
     def ingest(self, messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         out = []
-        for position, msg in enumerate(messages):
+        known = {m["id"] for m in self.db.list_messages()}
+        next_free = len(known)
+        for index, msg in enumerate(messages):
+            # Fixture messages keep their order; new (e.g. inline/n8n) messages are appended at the end.
+            if msg["id"] in known:
+                position = self._position_of(msg["id"], index)
+            else:
+                position, next_free = next_free, next_free + 1
             existing = self.db.get_message(msg["id"])
             if existing is not None and self._decided(existing):
                 # Never reset a message a human already decided on (review finding M6).
@@ -83,7 +90,12 @@ class Pipeline:
             except Exception as exc:
                 record = self._base_record(msg)
                 record["reasons"] = [f"needs human: processing error ({type(exc).__name__})"]
-            self.db.save_message(position, record)
+            with self.db.lock:  # re-check under the lock: an approval may have landed meanwhile (security audit)
+                current = self.db.get_message(msg["id"])
+                if current is not None and self._decided(current):
+                    out.append(current)
+                    continue
+                self.db.save_message(position, record)
             out.append(record)
         self.db.audit("ingested", {"count": len(out), "mode": self.llm.mode})
         return out
@@ -123,6 +135,10 @@ class Pipeline:
             "subject": msg["subject"], "body": msg["body"], "intent": "other", "status": "needs_human",
             "reasons": [], "escalation_reason": None, "draft": None, "approval_ids": [], "mode": self.llm.mode,
         }
+
+    def _position_of(self, message_id: str, default: int) -> int:
+        rows = self.db.query("SELECT position FROM messages WHERE id = ?", (message_id,))
+        return int(rows[0]["position"]) if rows else default
 
     def _decided(self, record: dict[str, Any]) -> bool:
         if record["status"] in ("approved", "rejected"):
