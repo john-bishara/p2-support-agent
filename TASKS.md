@@ -23,7 +23,7 @@
 - [x] [S3][R] BM25 + shop-readonly MCP server (no mutating tools; tool results recorded on drafts)
 - [x] [S3][R] PII masking (names, emails, phones, IBANs)
 - [x] [S3][R] Escalation keyword list DE/EN with reason labels
-- [ ] [S3][R] Grounding checker (DE/EN formats, fail closed)
+- [x] [S3][R] Grounding checker (DE/EN formats, fail closed)
 - [ ] [S3][R] Policy guard + injection handling
 - [ ] [S3][R] Approvals: roles, token mint/verify, shop-actions MCP server, outbox, audit log
 - [ ] [S3][R] Pipeline + FastAPI endpoints + security middleware; offline demo test

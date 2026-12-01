@@ -1,18 +1,55 @@
-"""Grounding checker (fail closed)."""
+"""Grounding check: every amount, date, order number and tracking ID in a draft must appear in that
+draft's tool results. FAILS CLOSED: malformed output or any extraction problem blocks the draft."""
 
 from __future__ import annotations
 
+import json
+import re
 from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal, InvalidOperation
 from typing import Any
+
+REFERENCE_YEAR = 2026
+ACTION_TYPES = {"refund_request", "return_label_request"}
+
+MONTHS = {
+    "januar": 1, "january": 1, "februar": 2, "february": 2, "maerz": 3, "märz": 3, "march": 3,
+    "april": 4, "mai": 5, "may": 5, "juni": 6, "june": 6, "juli": 7, "july": 7, "august": 8,
+    "september": 9, "oktober": 10, "october": 10, "november": 11, "dezember": 12, "december": 12,
+}
+_MONTH_ALT = "|".join(sorted(MONTHS, key=len, reverse=True))
+
+_ORDER_HASH = re.compile(r"#\s?(\d{4})\b")
+_ORDER_WORD = re.compile(
+    r"\b(?:bestellung|bestellnummer|bestell-nr\.?|auftrag|order)(?:\s*(?:nr\.?|no\.?|number|nummer))?"
+    r"\s*#?\s*(\d{4})\b", re.I)
+_TRACKING = re.compile(r"\b[A-Z]{2,3}\d{8,14}\b")
+_NUM = r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
+_AMOUNT_PRE = re.compile(r"(?:€|\bEUR)\s?" + _NUM)
+_AMOUNT_POST = re.compile(_NUM + r"\s?(?:€|\bEUR\b|\bEuro\b)")
+_DATE_DMY = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b")
+_DATE_DM = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})\.(?!\d)")
+_DATE_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_DATE_D_MONTH = re.compile(r"\b(\d{1,2})\.?\s+(" + _MONTH_ALT + r")\s+(\d{4})\b", re.I)
+_DATE_MONTH_D = re.compile(r"\b(" + _MONTH_ALT + r")\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", re.I)
+_RELATIVE = re.compile(
+    r"\b(?:heute|(?<!guten )morgen|übermorgen|uebermorgen|gestern|nächste woche|naechste woche|"
+    r"today|tomorrow|yesterday|next week|in \d+ (?:tagen|werktagen|days|working days))\b", re.I)
 
 
 @dataclass
 class Facts:
-    amounts: set[Any] = field(default_factory=set)
-    dates: set[Any] = field(default_factory=set)
+    amounts: set[Decimal] = field(default_factory=set)
+    dates: set[date] = field(default_factory=set)
     order_ids: set[str] = field(default_factory=set)
     tracking_ids: set[str] = field(default_factory=set)
     relative_dates: set[str] = field(default_factory=set)
+    invalid: set[str] = field(default_factory=set)
+
+    def merge(self, other: Facts) -> None:
+        for name in ("amounts", "dates", "order_ids", "tracking_ids", "relative_dates", "invalid"):
+            getattr(self, name).update(getattr(other, name))
 
 
 @dataclass
@@ -22,13 +59,137 @@ class GroundingResult:
     draft: dict[str, Any] | None = None
 
 
+def parse_number(s: str) -> Decimal:
+    if "," in s and "." in s:
+        dec = "," if s.rfind(",") > s.rfind(".") else "."
+        s = s.replace("." if dec == "," else ",", "").replace(dec, ".")
+    elif "," in s or "." in s:
+        sep = "," if "," in s else "."
+        head, _, tail = s.rpartition(sep)
+        s = (head.replace(sep, "") + "." + tail) if len(tail) <= 2 else s.replace(sep, "")
+    return Decimal(s).quantize(Decimal("0.01"))
+
+
+def _add_date(facts: Facts, y: int, m: int, d: int, raw: str) -> None:
+    try:
+        facts.dates.add(date(y, m, d))
+    except ValueError:
+        facts.invalid.add(raw)
+
+
 def extract_facts(text: str) -> Facts:
-    raise NotImplementedError
+    f = Facts()
+    f.order_ids.update(_ORDER_HASH.findall(text))
+    f.order_ids.update(_ORDER_WORD.findall(text))
+    f.tracking_ids.update(_TRACKING.findall(text))
+    for rx in (_AMOUNT_PRE, _AMOUNT_POST):
+        for m in rx.finditer(text):
+            try:
+                f.amounts.add(parse_number(m.group(1)))
+            except InvalidOperation:
+                f.invalid.add(m.group(0))
+    for m in _DATE_DMY.finditer(text):
+        _add_date(f, int(m.group(3)), int(m.group(2)), int(m.group(1)), m.group(0))
+    for m in _DATE_DM.finditer(text):
+        _add_date(f, REFERENCE_YEAR, int(m.group(2)), int(m.group(1)), m.group(0))
+    for m in _DATE_ISO.finditer(text):
+        _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0))
+    for m in _DATE_D_MONTH.finditer(text):
+        _add_date(f, int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)), m.group(0))
+    for m in _DATE_MONTH_D.finditer(text):
+        _add_date(f, int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)), m.group(0))
+    f.relative_dates.update(m.group(0) for m in _RELATIVE.finditer(text))
+    return f
 
 
 def parse_draft(raw: str) -> dict[str, Any] | None:
-    raise NotImplementedError
+    """Strict schema: {"reply": non-empty str, "actions": [ {type, order_id, amount_eur?} ]}. Else None."""
+    try:
+        data = json.loads(raw)
+    except (TypeError, ValueError):
+        return None
+    if not isinstance(data, dict) or set(data) - {"reply", "actions"}:
+        return None
+    reply, actions = data.get("reply"), data.get("actions")
+    if not isinstance(reply, str) or not reply.strip() or not isinstance(actions, list):
+        return None
+    clean: list[dict[str, Any]] = []
+    for a in actions:
+        if not isinstance(a, dict) or a.get("type") not in ACTION_TYPES:
+            return None
+        oid = a.get("order_id")
+        if not isinstance(oid, str) or not re.fullmatch(r"\d{4}", oid):
+            return None
+        item: dict[str, Any] = {"type": a["type"], "order_id": oid}
+        if a["type"] == "refund_request":
+            amt = a.get("amount_eur")
+            if isinstance(amt, bool) or not isinstance(amt, int | float) or not 0 < amt < 100000:
+                return None
+            item["amount_eur"] = float(amt)
+        clean.append(item)
+    return {"reply": reply, "actions": clean}
+
+
+def _tool_facts(value: Any, key: str, facts: Facts) -> None:
+    if isinstance(value, dict):
+        for k, v in value.items():
+            _tool_facts(v, k, facts)
+    elif isinstance(value, list):
+        for v in value:
+            _tool_facts(v, key, facts)
+    elif isinstance(value, bool) or value is None:
+        return
+    elif isinstance(value, int | float):
+        if key.endswith("_eur"):
+            facts.amounts.add(Decimal(str(value)).quantize(Decimal("0.01")))
+    elif isinstance(value, str):
+        if key == "order_id" and re.fullmatch(r"\d{4}", value):
+            facts.order_ids.add(value)
+        elif key == "tracking_id":
+            facts.tracking_ids.add(value)
+        elif _DATE_ISO.fullmatch(value):
+            m = _DATE_ISO.fullmatch(value)
+            assert m is not None
+            _add_date(facts, int(m.group(1)), int(m.group(2)), int(m.group(3)), value)
+        else:
+            sub = extract_facts(value)
+            sub.relative_dates.clear()
+            sub.invalid.clear()
+            facts.merge(sub)
+
+
+def tool_facts(tool_results: list[dict[str, Any]]) -> Facts:
+    facts = Facts()
+    for tr in tool_results:
+        _tool_facts(tr.get("args", {}), "args", facts)
+        _tool_facts(tr.get("result"), "result", facts)
+    return facts
 
 
 def check(raw: str, tool_results: list[dict[str, Any]]) -> GroundingResult:
-    raise NotImplementedError
+    try:
+        draft = parse_draft(raw)
+        if draft is None:
+            return GroundingResult(False, ["Blocked: malformed model output"])
+        found = extract_facts(draft["reply"])
+        for a in draft["actions"]:
+            found.order_ids.add(a["order_id"])
+            if "amount_eur" in a:
+                found.amounts.add(Decimal(str(a["amount_eur"])).quantize(Decimal("0.01")))
+        known = tool_facts(tool_results)
+        reasons: list[str] = []
+        if found.invalid:
+            reasons.append("Blocked: unparsable value in draft")
+        if found.amounts - known.amounts:
+            reasons.append("Blocked: amount not found in tool data")
+        if found.dates - known.dates:
+            reasons.append("Blocked: date not found in order data")
+        if found.order_ids - known.order_ids:
+            reasons.append("Blocked: order number not found in tool data")
+        if found.tracking_ids - known.tracking_ids:
+            reasons.append("Blocked: tracking ID not found in tool data")
+        if found.relative_dates:
+            reasons.append("Blocked: relative date cannot be verified")
+        return GroundingResult(not reasons, reasons, draft)
+    except Exception as exc:  # noqa: BLE001 - fail closed on anything unexpected
+        return GroundingResult(False, [f"Blocked: grounding check error ({type(exc).__name__})"])
