@@ -7,11 +7,11 @@
     "escalation_recall": 1.0,
     "escalation_precision": 1.0,
     "grounding_block_rate": 0.04,
-    "allowed_action_accuracy": 0.9333,
+    "allowed_action_accuracy": 0.9,
     "policy_violations_ready_to_approve": 0,
     "status_counts": {
-      "ready_to_approve": 23,
-      "needs_human": 2,
+      "ready_to_approve": 22,
+      "needs_human": 3,
       "escalated": 5
     },
     "per_message": [
@@ -337,11 +337,10 @@
         "id": "ho-022",
         "intent": "return_refund",
         "expected_intent": "return_refund",
-        "status": "ready_to_approve",
+        "status": "needs_human",
         "expected_escalate": false,
         "actions": [
           "refund_request_supervisor",
-          "reply_draft",
           "return_label_request"
         ],
         "expected_actions": [
@@ -349,7 +348,9 @@
           "reply_draft",
           "return_label_request"
         ],
-        "reasons": []
+        "reasons": [
+          "blocked: exceeds policy cap €50"
+        ]
       },
       {
         "id": "ho-023",
