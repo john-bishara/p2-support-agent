@@ -8,3 +8,6 @@
 |---|---|---|---|---|
 | chore: scaffold and control plane | 09:45 | 9 | 35 | 0.00 |
 | test: acceptance criteria (red) | 09:55 | 18 | 71 | 0.00 |
+
+## Skipped live tests
+- 2026-12-01 10:20 EST: `test-live` → 1 skipped (`test_live_smoke`): ANTHROPIC_API_KEY not set. Live spend USD 0.00.
