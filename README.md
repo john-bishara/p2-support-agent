@@ -71,7 +71,7 @@ Mobile (390 px): ![inbox](docs/media/06-mobile-390-inbox.png) ![blocked draft](d
 refund replies, periods longer than the window, refunds above the order total) plus the escalation labels. A test
 shows this check can fail.
 
-Read these as a check that the mechanism works, not as model quality. The held-out outputs come from an agent acting
+Read these as a check that the mechanism works, not as model quality. **Disclosure:** one parser fix (a price at the end of a sentence read as a date) was found while explaining an eval mismatch that included a held-out message, and it changed the held-out grounding-block rate from 0.04 to 0.0. The held-out split is not fully blind for that metric (ARCHITECTURE.md D13). The held-out outputs come from an agent acting
 as the model, and the inbox recordings deliberately contain bad drafts: an invented date, two malformed outputs and
 three injection attempts. Held-out action mismatches are cases where the guard blocked a reply a human might still
 send. One customer asked about vouchers, and the guard blocks any voucher wording.

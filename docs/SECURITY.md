@@ -55,7 +55,7 @@ All earlier fixes were confirmed (R1–R13, S1–S5). New findings:
 | F7 | low | `next start` without `-H` | **Fixed** c89a028 (`-H 127.0.0.1`; Docker sets HOSTNAME explicitly) |
 
 ## Step 8: fresh read-only code review of `5bc6709..HEAD`
-`/code-review` can only be typed by the user, so a fresh read-only subagent reviewed the diff (template fallback).
+A fresh read-only subagent reviewed the diff first (findings C1–C9). The `/code-review` command was then also run (medium effort, inline); its findings are listed below as CR1–CR6.
 
 | # | Sev | Finding | Status |
 |---|---|---|---|
@@ -68,6 +68,13 @@ All earlier fixes were confirmed (R1–R13, S1–S5). New findings:
 | C7 | low | Hard-coded "40 messages"; misleading heading | **Fixed** c89a028 |
 | C8 | low | `test_outbox_files_only_after_approval` checked less than its name | **Fixed** 45b66a8 (new test: approve → exactly one outbox file with role) |
 | C9 | low | Inline ingest reordered the inbox | **Fixed** 45b66a8 |
+
+| CR1 | important | Any amount above €50 in a reply (e.g. a product price) forced a supervisor; misleading 403 text | **Fixed**: supervisor only for refund-context amounts or above-cap refund actions; endpoint tests for both cases |
+| CR2 | nit | "credit card" matched the refund wording | **Fixed** (`credit(?!\s*card)`; test) |
+| CR3 | nit | Eval amount regex misparsed thousands separators | **Fixed** (reuses grounding.parse_number) |
+| CR4 | nit | Orphan token when the approve claim loses a race | **Fixed** (token deleted) |
+| CR5 | nit | Duplicate pending requests after a skipped re-ingest save | **Fixed** (requests of the skipped run deleted) — closes L1 below |
+| CR6 | nit | Duplicate IDs in one inline batch | **Fixed** (422) |
 
 ## Sign-off
 Re-verification (same fallback auditor, read-only, 2026-12-01): F1–F7 fixed or reasonably rejected; offline suite

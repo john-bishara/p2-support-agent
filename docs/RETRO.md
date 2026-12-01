@@ -24,13 +24,20 @@
   animation.
 - **Sticky notice.** It left a gap and overlapped content in full-page view, so it became a fixed toast.
 - **The bash heredoc mangled `\d` escapes** (a LESSONS item I hit again), so I switched to the Edit tool.
-- **Process slip.** While spot-checking the held-out prompt bundle, I printed part of one masked held-out message.
-  Labels were never seen. Logged as D13.
+- **Process slips.**
+  - While spot-checking the held-out prompt bundle, I printed part of one masked held-out message.
+  - In Step 6 I printed the eval mismatches, which include expected held-out actions, and fixed a parser bug partly
+    because of one held-out message. So the held-out split is not fully blind for the grounding metric (D13,
+    corrected).
+  - docs/BUDGET.md was updated at milestone commits, not at every commit as the template asks.
+  - I first assumed `/code-review` was user-only and used the subagent fallback. It can be invoked, and when run it
+    found one more important issue (CR1).
 - **Not done (optional):** the CI Playwright e2e test and the GIF.
 
 - **The final reviews still found issues (Step 7/8).**
-  - An over-cap promise without a refund keyword could pass. Fixed: draft approval now needs a supervisor whenever
-    any recognised amount is above the cap.
+  - An over-cap promise without a refund keyword could pass. Fixed: broader refund wording, and draft approval needs a
+    supervisor when a reply with refund wording states an amount above the cap. My first version applied this to every
+    amount, including product prices. `/code-review` caught that (CR1), and it was narrowed.
   - The policy-violation metric re-ran the guard on its own output, so it could never fail. Fixed with an
     independent rule set.
   - Six low items were fixed; two over-blocking items were accepted.

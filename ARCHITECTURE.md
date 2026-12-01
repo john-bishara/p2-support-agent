@@ -107,11 +107,13 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - D10 (Step 3) UI -> API proxy is a route handler (app/api/[...path]/route.ts) reading API_URL at runtime, not next.config rewrites (which are fixed at build time in standalone output).
 - D11 (Step 3) uv image pinned to ghcr.io/astral-sh/uv:0.13.9 to match the local uv that wrote uv.lock.
 - D12 (Step 3) The PII test was refined twice (sender names only within that sender's requests; non-alphabetic parts skipped). The masking code was not loosened.
-- D13 (Step 3) While spot-checking the prompt bundle, the builder saw part of one masked held-out message (ho-003); never the labels. Logged for transparency.
+- D13 (Step 3, corrected in Step 8) Held-out exposure, in full: (a) while spot-checking the prompt bundle the builder saw part of one masked held-out message (ho-003); (b) in Step 6 the builder printed the eval's per-message mismatches, which include expected actions for ho-016, ho-022 and ho-027, inspected ho-027's recorded reply, and fixed the no-year date parser (D17). That fix was driven partly by a held-out mismatch (msg-021 in the inbox showed the same bug) and moved the held-out grounding-block rate from 0.04 to 0.0. The held-out split is therefore no longer fully blind for the grounding metric.
 - D14 (Step 3) Review/security fixes and rejected findings are logged in docs/SECURITY.md (R1-R14, S1-S7).
 - D15 (Step 4) security-auditor ran as a general-purpose agent with the identical brief: project agents created mid-session are not loadable (LESSONS).
 - D16 (Step 5) Live mode's spend estimate uses assumed prices (USD 1 / 5 per MTok in/out, labelled ESTIMATE in llm.py); unused in this run (no key).
 - D17 (Step 6) Grounding false positive found while checking eval mismatches: a price ending a sentence ("€4.90.") was parsed as a no-year date (day 4, month 90) and failed closed. The no-year dd.mm. pattern now needs valid day/month ranges and skips currency-adjacent numbers (regression tests added). Held-out grounding-block rate went from 0.04 to 0.0.
+- D19 (Step 8) Step 3.1 tools: superpowers TDD was followed as a practice (red tests first, Step 2) but the superpowers skills were not invoked; context7 was not used — library APIs (MCP SDK 2.3.0, Next 16) were checked against the installed packages instead (probe script, node_modules/next/dist/docs). superpowers:verification-before-completion was invoked at the end of Step 8.
+- D20 (Step 8) /code-review ran inline (Skill tool, medium); its 6 findings were fixed (see docs/SECURITY.md). Earlier notes calling it user-only were wrong.
 - D18 (Step 6) UI: one evidence-ledger per draft (backend returns grounding.facts with the backing tool); the planned row entrance animation was removed because rows stayed invisible in background/headless tabs.
 
 ## Setup run 1
