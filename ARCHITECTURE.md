@@ -103,6 +103,69 @@ CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign
 - SUPPORT_AGENT_LIVE_MODEL (default claude-haiku-5-5), SUPPORT_AGENT_SPEND_CAP_USD=5
 - API_URL (ui -> api proxy target)
 
+
+## Model modes
+### Live mode (Anthropic API)
+Set `ANTHROPIC_API_KEY` in your environment and `SUPPORT_AGENT_MODE=live` (with Docker: export both in your shell
+or `.env`; `compose.yaml` passes them through and defaults to offline). The model defaults to `claude-haiku-5-5` and
+can be changed with `SUPPORT_AGENT_LIVE_MODEL`. If the key is missing, the app runs offline and says so. Calls have a
+timeout (`SUPPORT_AGENT_LIVE_TIMEOUT_S`, default 60) and SDK retries. Live spend is estimated per call and capped by
+`SUPPORT_AGENT_SPEND_CAP_USD` (default 5); once the cap is reached the app makes no further calls and every new
+message goes to a human ("no AI output: live spend cap reached"). It never silently replays recordings. Each draft
+shows where its AI answer came from ("AI source: live (Anthropic API, <model>)", "recorded (...)" or "none: <reason>").
+Fenced JSON (```json … ```) is accepted; anything else that is not the exact JSON schema fails closed. The same guards
+apply to live output.
+
+`.env.example` contains only `ANTHROPIC_API_KEY=`, and `.env` is ignored by git and Docker. **This build was not
+run against the Anthropic API** (no key; `test-live` is skipped without one). The live client is tested with a mocked
+SDK.
+
+### claude-cli mode (local testing on the developer's own subscription only)
+`SUPPORT_AGENT_MODE=claude-cli` sends each (masked) prompt to the locally installed Claude Code CLI
+(`claude -p --output-format json`, no tools, no MCP servers, no settings or session files, a timeout). It runs on the
+host only; inside Docker it falls back to offline and says so. It exists so the developer can test with real model
+answers without an API key: the real-model numbers in docs/EVAL.md were recorded this way
+(`uv run --project api python scripts/record_claude_cli.py heldout inbox`). **Clients use their own API key (live
+mode), not this.**
+
+## n8n integration
+`integrations/n8n/support_agent.workflow.json`: an authenticated webhook triggers an HTTP call to the ingest API. A
+**Wait** node then waits for approval in the agent UI. After that, the workflow fetches the approved reply record
+from the API and sends only that record. A test checks that no send node can be reached without passing the Wait node.
+**Structure-tested, not import-tested in n8n.**
+
+## Known limitations (full list)
+- The roles (`X-Demo-Role: agent | supervisor`) are **self-asserted, demo only**: any caller can claim
+  "supervisor". Every state change and every read that returns customer data (messages, approvals, outbox, audit)
+  requires the header, but the header is not authentication. Production needs SSO/RBAC. Only `/api/health`,
+  `/api/mode` and `/api/roi/defaults` are open.
+- Shop and helpdesk APIs are stubbed. The data is synthetic and the AI outputs are recorded. Live mode (Anthropic
+  API) was not run in this build; real model answers come from one recorded Claude Code CLI run.
+- The tool servers are MCP-compatible and runnable over stdio, but the web pipeline calls the same tool functions
+  directly, and the approval token is minted and consumed inside one approve call (a tool-boundary check, not a
+  separate hand-off).
+- Grounding is fail-closed but pattern-based. Remaining gaps: a date with no delivery/shipping/order wording nearby
+  is accepted if it matches any order date; a number outside an amount/date/period context is accepted if it appears
+  anywhere in the tool data; written-out numbers ("sixty days") are read only by the policy guard's return-window
+  check, not by grounding. The cost of failing closed: legitimate replies with computed dates or quantities quoted from
+  the customer go to a human (see the real-model grounding-block rate).
+- Name masking uses known customer names, the sender name and salutations (Herr/Frau/Dr./Mr …). An unknown third
+  party's name written in lower case may slip through. Phone numbers written with dots are not masked, because that
+  pattern collides with dates.
+- Draft approval needs a supervisor whenever a recognised amount above €50 appears in the reply, including plain
+  product prices (fail closed). A reply about a refund cannot be approved while its refund request is pending or after
+  it was rejected. Refund **requests** are always capped and role-gated server-side. Amounts written out in words are
+  not recognised.
+- Escalation is a keyword list. It now covers police, legal steps and bank payment revocation, but new phrasings can
+  still slip through; the adversarial split only shows that the known ones are caught.
+- The UI's Content-Security-Policy sets only `frame-ancestors` (Next.js inline bootstrap scripts would need a nonce
+  setup). The app is localhost-only, and React escapes all output.
+- The discount guard blocks *any* discount or voucher wording, including refusals, which sends some harmless replies
+  to a human.
+- On Docker Desktop for Windows, the first "Load inbox" can take 5–20 s (bind-mounted fixture reads).
+- The Docker demo keeps its state in memory (tmpfs): every fresh `docker compose up` starts clean, and nothing
+  survives a container restart.
+
 ## Ports
 api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internally (HOSTNAME=0.0.0.0 for Next).
 
