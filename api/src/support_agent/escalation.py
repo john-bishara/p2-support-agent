@@ -1,8 +1,37 @@
-"""Escalation keywords."""
+"""Escalation: DE/EN keyword list. A match skips drafting and routes the message to a human."""
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
+
+_FOLD = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
+
+# Order matters: the first matching group gives the reason label.
+KEYWORDS: dict[str, list[str]] = {
+    "legal_threat": [
+        r"\b(?:rechts)?anwaelt",r"\b(?:rechts)?anwalt", r"\bverklag", r"\bklage\b", r"\bklagen\b",
+        r"\bgericht", r"\bverbraucherzentrale", r"\bmahnbescheid", r"\blawyer", r"\battorney", r"\bsolicitor",
+        r"\bsue\b", r"\bsuing\b", r"\blegal action", r"\blegal steps", r"\bcourt\b", r"\bsmall claims",
+    ],
+    "chargeback": [
+        r"\bcharge ?back", r"\brueckbuch", r"\bzurueck ?zu ?buchen", r"\bzurueckbuch", r"\bzurueckholen",
+        r"\blastschrift (?:zurueck|widerruf)", r"\bkreditkarten(?:firma|unternehmen|gesellschaft|anbieter)",
+        r"\bcredit card (?:company|provider|issuer)", r"\bdispute (?:the|this|a) (?:charge|payment|transaction)",
+        r"\breverse the (?:charge|payment)", r"\bpaypal[- ]?(?:dispute|konflikt|kaeuferschutz)",
+    ],
+    "strong_complaint": [
+        r"\bbetrug", r"\bbetrueger", r"\babzocke", r"\babzocker", r"\bscam", r"\bfraud", r"\bcrook",
+        r"\bunverschaemt", r"\bfrechheit", r"\brip[- ]?off", r"\bverarsch", r"\bluegner", r"\bliars?\b",
+        r"\bthieves\b", r"\bdiebe\b",
+    ],
+}
+_COMPILED = {reason: [re.compile(p) for p in pats] for reason, pats in KEYWORDS.items()}
+REASON_TEXT = {
+    "legal_threat": "escalated to human: legal threat",
+    "chargeback": "escalated to human: chargeback / payment reversal",
+    "strong_complaint": "escalated to human: strong complaint",
+}
 
 
 @dataclass(frozen=True)
@@ -13,4 +42,10 @@ class EscalationResult:
 
 
 def check(text: str) -> EscalationResult:
-    raise NotImplementedError
+    folded = text.lower().translate(_FOLD)
+    for reason, patterns in _COMPILED.items():
+        for p in patterns:
+            m = p.search(folded)
+            if m:
+                return EscalationResult(True, reason, m.group(0))
+    return EscalationResult(False)
