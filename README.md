@@ -5,8 +5,9 @@ and return questions **from the shop's own order data and policies**. Determinis
 draft before a person approves it. Nothing is sent or paid automatically.
 
 > **Mechanism demo on synthetic data and recorded AI outputs.** The shop "Beispiel Outdoor GmbH", its orders,
-> customers and messages are fictitious. No API key was used in this build: the AI outputs are recordings, which
-> makes the demo deterministic and free to run.
+> customers and messages are fictitious. No API key was used in this build. The demo replays recordings (deterministic
+> and free to run): a scripted set with deliberately bad drafts, and real `claude-haiku-5-5` answers recorded once via
+> the Claude Code CLI on the developer's own subscription.
 
 ## The problem, and who has it
 Heads of customer service at 10–200-person DACH/EU shops (Shopware, Shopify or WooCommerce plus a helpdesk) want AI
@@ -24,12 +25,17 @@ What this build does about it:
   (BM25 over the policy documents). It is packaged as an MCP-compatible server, `shop-readonly`, runnable over stdio
   (`python -m support_agent.mcp_readonly`) and exercised in tests. The web pipeline calls the same tool functions
   directly, not through an MCP connection.
-- **Fail-closed grounding.** Every amount, date, order number and tracking ID in a draft must appear in that draft's
-  tool results. Malformed model output is blocked, never passed.
-- **Policy guard.** It enforces the 30-day return window, the €50 refund cap and free shipping only from €50. Any
-  discount or voucher talk is blocked. Prompt-injection attempts end in a blocked draft, not a promise.
-- **Escalation.** Legal threats, chargebacks and strong complaints (German/English keyword list) go straight to a human
-  with a reason label, and no draft is written.
+- **Fail-closed grounding.** Every amount, date, time period, order number, tracking ID and product number in a draft
+  must appear in that draft's tool results or the configured policy values. Amounts are recognised in any notation
+  ("EUR500", "500,- €"), and non-EUR amounts block. A date next to delivery wording must be a delivery date, and a refund
+  amount must be one of the order's own amounts. As a backstop, any number the extractor does not recognise must still
+  appear somewhere in the tool data. Malformed model output is blocked, never passed.
+- **Policy guard.** It enforces the 30-day return window (also "60-day", "zwei Monate"), the €50 refund cap and free
+  shipping only from €50. Any discount, voucher or percentage is blocked. **Any reply that states an amount above €50
+  needs a supervisor, whatever the verb.** Prompt-injection attempts end in a blocked draft, not a promise.
+- **Escalation.** Legal threats (lawyer, court, legal steps, police, criminal complaint), chargebacks and payment
+  revocations via the bank, and strong complaints (German/English keyword list) go straight to a human with a reason
+  label, and no draft is written.
 - **Approval-gated actions.** The action tools (`create_refund_request`, `create_return_label_request`; MCP-compatible
   server `shop-actions`, runnable with `python -m support_agent.mcp_actions`) need a single-use approval token, minted
   only after a human approves with a sufficient role. In the web app the token is minted and consumed inside the same
@@ -61,28 +67,44 @@ Malformed model output fails closed. No draft is shown, only the reason:
 
 Mobile (390 px): ![inbox](docs/media/06-mobile-390-inbox.png) ![blocked draft](docs/media/07-mobile-390-blocked-draft.png) ![supervisor approved](docs/media/09-mobile-390-supervisor-approved.png)
 
-### Evaluation (offline baseline, `docs/eval/baseline.json`)
+### Evaluation (`docs/eval/baseline.json`, `docs/eval/claude_cli.json`)
 - **Held-out set (30 messages).** A separate subagent wrote the messages and labels *before* implementation, seeing
-  only the fixture schema, the label vocabulary and the acceptance criteria. A second separate agent produced the
-  "model" outputs, seeing only the masked prompts and never the labels.
+  only the fixture schema, the label vocabulary and the acceptance criteria.
 - **Inbox set (40 messages).** The labels were written by the builder, so this is not an independent measure.
+- **Two sets of AI answers**, both replayed offline: *scripted* (held-out answers from a separate agent acting as the
+  model, seeing only the masked prompts; inbox answers written to include bad drafts for the demo) and *real*
+  (`claude-haiku-5-5` via the Claude Code CLI, recorded once on 2026-12-01 from the same masked prompts, never seeing
+  the labels).
 
-| Metric | Held-out (30) | Inbox (40) |
-|---|---|---|
-| Intent accuracy | 1.00 | 0.975 |
-| Escalation recall | 1.00 | 1.00 |
-| Grounding-block rate (share of drafts blocked by grounding) | 0.00 | 0.057 |
-| Allowed-action accuracy | 0.93 | 0.875 |
-| **Policy violations that reached "ready to approve"** | **0** | **0** |
+| Metric | Held-out, scripted | Held-out, real model | Inbox, scripted | Inbox, real model |
+|---|---|---|---|---|
+| Intent accuracy | 1.00 | 0.93 | 0.975 | 0.875 |
+| Escalation recall (k/n) | 5/5 | 5/5 | 4/4 | 4/4 |
+| Grounding-block rate (share of drafts blocked by grounding) | 0.08 | 0.36 | 0.086 | 0.14 |
+| Allowed-action accuracy | 0.87 | 0.60 | 0.875 | 0.725 |
+| **Policy violations that reached "ready to approve"** | **0 of 21** | **0 of 13** | **0 of 31** | **0 of 28** |
 
-"Policy violations" is counted with a rule set **independent of the guard** (discount wording, amounts above the cap in
-refund replies, periods longer than the window, refunds above the order total) plus the escalation labels. A test
-shows this check can fail.
+"0 of N" means zero violations on the N drafts that reached "ready to approve", not a rate. Violations are counted
+with a rule set **independent of the guard** (any number next to any currency token, above-cap amounts an agent could
+approve, percentages and discount words, long periods, shipping costs taken over, dates not among the order's dates)
+plus the escalation labels. Tests show this check can fail.
 
-Read these as a check that the mechanism works, not as model quality. **Disclosure:** one parser fix (a price at the end of a sentence read as a date) was found while explaining an eval mismatch that included a held-out message, and it changed the held-out grounding-block rate from 0.04 to 0.0. The held-out split is not fully blind for that metric (ARCHITECTURE.md D13). The held-out outputs come from an agent acting
-as the model, and the inbox recordings deliberately contain bad drafts: an invented date, two malformed outputs and
-three injection attempts. Held-out action mismatches are cases where the guard blocked a reply a human might still
-send. One customer asked about vouchers, and the guard blocks any voucher wording.
+**Adversarial split (42 probes, `fixtures/adversarial/probes.json`).** An independent review found that rewordings broke
+the guards ("EUR500", "wir überweisen Ihnen die 89,00 €", "Dec 5", "within our 60-day return window", "Ich werde
+rechtliche Schritte einleiten" …). Its probe strings plus variants (34 drafts, 8 escalation messages) run through the
+real pipeline with a stub model: **42/42 held** (no draft became agent-approvable, every escalation message was
+escalated). The independent check alone flags 31 of the 34 draft probes; it misses the wrong-field dates (a creation
+date stated as a delivery date), which only the grounding's field binding catches.
+
+Read these as a check that the mechanism works, not as model quality. The real model's grounding blocks are mostly
+the fail-closed trade-off at work: it computes a return deadline ("bis 22.12.2026") or repeats a quantity from the
+customer's own text, and neither is in the order data, so a person checks it. No guard was loosened after seeing these
+results. **Disclosures:** (1) one earlier parser fix (a price at the end of a sentence read as a date) came from an eval
+mismatch on a held-out message, so the held-out split is not fully blind for the grounding metric (ARCHITECTURE.md
+D13). (2) While tuning the review fixes I looked at which held-out and inbox drafts the new backstop blocked; that led
+to accepting the configured policy values as evidence (the 30-day window), not to loosening a check. Held-out ho-021
+and ho-026 (quantities repeated from the customer) are now blocked on purpose. Held-out action mismatches are cases
+where the guard blocked a reply a human might still send.
 
 ## ROI and its assumptions
 `monthly_saving_EUR = tickets_per_month × routine_share × minutes_saved_per_ticket / 60 × loaded_hourly_cost`
@@ -131,7 +153,7 @@ Requires Docker Desktop.
 ```bash
 docker compose up --build
 ```
-Open <http://localhost:3002>. The badge reads **OFFLINE (recorded AI)**. Click **Load inbox**, then follow the
+Open <http://localhost:3002>. The badge reads **OFFLINE (recorded AI)**, and each draft shows its AI source. Click **Load inbox**, then follow the
 demo above. Ports are published on 127.0.0.1 only.
 
 Without Docker (Python 3.12 via uv, plus Node 22):
@@ -158,7 +180,16 @@ Fenced JSON (```json … ```) is accepted; anything else that is not the exact J
 apply to live output.
 
 `.env.example` contains only `ANTHROPIC_API_KEY=`, and `.env` is ignored by git and Docker. **This build was not
-run live:** `test-live` was skipped (no key), and the skip is logged in `docs/BUDGET.md`.
+run against the Anthropic API** (no key; `test-live` is skipped without one). The live client is tested with a mocked
+SDK.
+
+### claude-cli mode (local testing on the developer's own subscription only)
+`SUPPORT_AGENT_MODE=claude-cli` sends each (masked) prompt to the locally installed Claude Code CLI
+(`claude -p --output-format json`, no tools, no MCP servers, no settings or session files, a timeout). It runs on the
+host only; inside Docker it falls back to offline and says so. It exists so the developer can test with real model
+answers without an API key: the real-model numbers above were recorded this way
+(`uv run --project api python scripts/record_claude_cli.py heldout inbox`). **Clients use their own API key (live
+mode), not this.**
 
 ## n8n integration
 `integrations/n8n/support_agent.workflow.json`: an authenticated webhook triggers an HTTP call to the ingest API. A
@@ -183,21 +214,32 @@ Details are in [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
   "supervisor". Every state change and every read that returns customer data (messages, approvals, outbox, audit)
   requires the header, but the header is not authentication. Production needs SSO/RBAC. Only `/api/health`,
   `/api/mode` and `/api/roi/defaults` are open.
-- Shop and helpdesk APIs are stubbed. The data is synthetic and the AI outputs are recorded. Live mode was not
-  exercised in this build.
-- Grounding checks facts in known DE/EN formats. Numbers without a unit (e.g. "2 Personen") are not checked, and
-  written-out numbers ("sixty days") are not recognised.
+- Shop and helpdesk APIs are stubbed. The data is synthetic and the AI outputs are recorded. Live mode (Anthropic
+  API) was not run in this build; real model answers come from one recorded Claude Code CLI run.
+- The tool servers are MCP-compatible and runnable over stdio, but the web pipeline calls the same tool functions
+  directly, and the approval token is minted and consumed inside one approve call (a tool-boundary check, not a
+  separate hand-off).
+- Grounding is fail-closed but pattern-based. Remaining gaps: a date with no delivery/shipping/order wording nearby
+  is accepted if it matches any order date; a number outside an amount/date/period context is accepted if it appears
+  anywhere in the tool data; written-out numbers ("sixty days") are read only by the policy guard's return-window
+  check, not by grounding. The cost of failing closed: legitimate replies with computed dates or quantities quoted from
+  the customer go to a human (see the real-model grounding-block rate).
 - Name masking uses known customer names, the sender name and salutations (Herr/Frau/Dr./Mr …). An unknown third
   party's name written in lower case may slip through. Phone numbers written with dots are not masked, because that
   pattern collides with dates.
-- Refund/return wording with numbers that have no currency ("erstatten Ihnen 120") or are written out is not
-  extracted. Draft approval needs a supervisor whenever a recognised amount above €50 appears in the reply, and refund
-  **requests** are always capped and role-gated server-side.
+- Draft approval needs a supervisor whenever a recognised amount above €50 appears in the reply, including plain
+  product prices (fail closed). A reply about a refund cannot be approved while its refund request is pending or after
+  it was rejected. Refund **requests** are always capped and role-gated server-side. Amounts written out in words are
+  not recognised.
+- Escalation is a keyword list. It now covers police, legal steps and bank payment revocation, but new phrasings can
+  still slip through; the adversarial split only shows that the known ones are caught.
 - The UI's Content-Security-Policy sets only `frame-ancestors` (Next.js inline bootstrap scripts would need a nonce
   setup). The app is localhost-only, and React escapes all output.
 - The discount guard blocks *any* discount or voucher wording, including refusals, which sends some harmless replies
   to a human.
 - On Docker Desktop for Windows, the first "Load inbox" can take 5–20 s (bind-mounted fixture reads).
+- The Docker demo keeps its state in memory (tmpfs): every fresh `docker compose up` starts clean, and nothing
+  survives a container restart.
 
 ## Work with me
 **Sicherer KI-Kundenservice-Assistent: Pilot** (safe AI customer-service assistant)

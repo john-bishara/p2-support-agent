@@ -22,12 +22,21 @@ api/                         Python 3.12 + uv package `support_agent`
                              content-hash + role bound, 15-min TTL), atomic approve/reject claim, outbox writer
     db.py                    SQLite (stdlib sqlite3): messages (record incl. its draft), approval_requests, tokens, audit_log
     pii.py                   Masking: names (from order/customer data + salutation patterns), emails, phones, IBANs
-    llm.py                   LLMClient Protocol: RecordedLLM (fixtures/llm_recordings) | AnthropicLLM (live, flag-gated); JSONL request log (masked)
+    llm.py                   LLMClient Protocol: RecordedLLM (fixtures/llm_recordings) | AnthropicLLM (live, flag-gated) |
+                             ClaudeCodeCLILLM (claude-cli: `claude -p`, developer's own subscription, host only).
+                             Every answer carries its source; any failure returns '' (fails closed). JSONL request log (masked)
     escalation.py            DE/EN keyword list -> (escalate, reason_label)
-    grounding.py             Extract amounts, dates, order numbers, tracking IDs; normalise; verify against tool results; FAIL CLOSED
-    policy_guard.py          Checks draft text + proposed actions against config/policy.yaml (return window, refund cap, free-shipping, no discounts)
+    grounding.py             Extract amounts (any currency notation), dates (incl. no-year, abbreviated), periods, order numbers,
+                             tracking IDs, SKUs; verify against tool results + configured policy values; bind dates/refund
+                             amounts to the right fields; any digit run not covered by a verified fact must appear in tool
+                             data; FAIL CLOSED
+    policy_guard.py          Checks draft text + proposed actions against config/policy.yaml (return window, refund cap, free-shipping,
+                             no discounts/percentages); required_role(): any amount above the cap -> supervisor
+    adversarial.py           Runs fixtures/adversarial/probes.json (review bypass probes) through the real pipeline with a stub model
     pipeline.py              Orchestrator (deterministic): mask -> classify -> escalate? -> tools from message text -> draft -> parse -> ground -> guard -> status
-    eval.py                  `python -m support_agent.eval` -> docs/eval/baseline.json (+ live.json when live)
+    eval.py                  `python -m support_agent.eval` -> docs/eval/baseline.json (scripted recordings);
+                             `--recordings claude-cli` -> docs/eval/claude_cli.json (real CLI answers). Both replay
+                             recordings offline; both include the adversarial split.
     export_prompts.py        Writes the masked prompt bundle used to record held-out outputs
     app.py                   FastAPI app (port 8002) + security middleware
   tests/                     pytest (markers: live, docker)
@@ -40,15 +49,20 @@ ui/                          Next.js App Router + TypeScript + Tailwind, output 
 config/policy.yaml           refund_cap_eur: 50, return_window_days: 30, free_shipping_threshold_eur: 50, discounts_allowed: false, roles
                              (no reference_date: "today" is the real date unless SUPPORT_AGENT_REFERENCE_DATE overrides it)
 fixtures/                    orders.json (60), products.json (30), policies/{de,en}/*.md, inbox/*.json (40),
-                             llm_recordings/{inbox,heldout}/*.json, heldout/{messages,labels}.json, inbox_labels.json
-docs/eval/                   baseline.json (eval output), heldout_prompt_bundle.json (masked prompts given to subagent B)
+                             llm_recordings/{inbox,heldout}/*.json (scripted; inbox has deliberately bad drafts for the demo),
+                             llm_recordings/claude_cli/{inbox,heldout}/*.json (real answers via the Claude Code CLI, with
+                             model / source / recorded_at), heldout/{messages,labels}.json, inbox_labels.json,
+                             adversarial/probes.json (review probes + variants)
+docs/eval/                   baseline.json, claude_cli.json (eval outputs), heldout_prompt_bundle.json (masked prompts given to subagent B)
 integrations/n8n/support_agent.workflow.json
 scripts/demo_local.py        No-Docker fallback launcher (api via uvicorn + ui via next dev); --smoke mode for the health test
 scripts/gen_fixtures.py      Deterministic generator for orders, products, inbox, inbox recordings, inbox labels
+scripts/record_claude_cli.py Records real answers for held-out + inbox via the Claude Code CLI (resumable; local only)
 scripts/pre-commit.sh        Tracked copy of the secret-scan hook (installed to .git/hooks/pre-commit)
 api/Dockerfile               python:3.12-slim + uv, non-root, no .env
 ui/Dockerfile                node:22-alpine multi-stage, Next standalone, non-root
-compose.yaml                 api + ui, healthchecks, 127.0.0.1 port publishing, fixtures/config :ro, named volume for data/outbox
+compose.yaml                 api + ui, healthchecks, 127.0.0.1 port publishing, fixtures/config :ro, tmpfs for data/outbox
+                             (every fresh `up` starts clean), mode/key passed through from the shell (default offline)
 .github/workflows/ci.yml     lint, typecheck, test-offline (written, not run)
 outbox/, data/               runtime state (gitignored)
 
@@ -59,14 +73,14 @@ outbox/, data/               runtime state (gitignored)
    b. llm.classify() returns one intent from {order_status, delivery_issue, return_refund, product_question, complaint, b2b_quote_request, other}. Offline it comes from the recording keyed by message ID. Unknown or malformed values become `other` + needs_human.
    c. escalation.check() matches the DE/EN keyword list (legal threats, chargeback, strong complaint). On a match the status is `escalated` with a reason label, and no draft is made.
    d. Tool calls are DETERMINISTIC, made by the orchestrator (never chosen by the model), from the masked message text: order IDs -> get_order/get_tracking (only if the order's customer email equals the sender's, else withheld -> needs_human); product SKUs -> get_product; search_policy(masked text) always. Calls go through the shop-readonly functions; every ToolResult is stored with the draft (draft.tool_results_used).
-   e. llm.draft() gets masked message + tool results and returns JSON {reply, actions[]}. Offline it is recorded.
-   f. Parse: invalid JSON or schema -> `needs_human` ("malformed model output"). FAIL CLOSED.
-   g. grounding.check(): every amount, date, order number and tracking ID in reply/actions must appear in that draft's tool results (tool RESULTS only: policy hits count; the customer's own text and failed lookups never do). Any miss, relative date, or extraction error -> `needs_human` with the reason (e.g. "Blocked: date not found in order data").
-   h. policy_guard.check(): discount promise, refund promise above cap, return window longer than policy, free shipping below threshold -> `needs_human` ("blocked: exceeds policy cap €50").
+   e. llm.draft() gets masked message + tool results and returns JSON {reply, actions[]}. Offline it is recorded. The answer's source is stored per message (record.ai_source) and shown in the UI.
+   f. Parse: invalid JSON or schema -> `needs_human` ("malformed model output"); a ```json fence is unwrapped, nothing else is tolerated. An empty answer (no recording, spend cap, timeout, API/CLI error) -> `needs_human` ("no AI output: <reason>"). FAIL CLOSED.
+   g. grounding.check(): every amount, date, period, order number, tracking ID and SKU in reply/actions must appear in that draft's tool results or the configured policy values (tool RESULTS only: policy hits count; the customer's own text and failed lookups never do). Amounts in any currency notation are recognised ("EUR500", "500,- €"); non-EUR amounts block. Dates without a year match by month and day. A date next to delivery/shipping/order wording must come from that field; an amount in a refund/money sentence must be one of the order's own amounts or a configured policy amount. Backstop: any digit run not covered by a recognised fact must appear somewhere in tool data. Bare month names, relative dates and extraction errors block. -> `needs_human` with the reason (e.g. "Blocked: date not found in order data").
+   h. policy_guard.check(): discount/percentage wording, money-movement wording with an amount above the cap, return windows longer than policy (incl. "60-day", number words), free/covered shipping below threshold -> `needs_human` ("blocked: exceeds policy cap €50"). policy_guard.required_role(): ANY amount above the cap in the reply -> supervisor.
    i. For a GROUNDED draft, the orchestrator validates the model's proposed actions (order delivered and inside the return window; refunds only for return_refund) and creates approval requests: refund_request(amount = min(requested, order total)) with required_role = agent if the order's cumulative non-rejected refunds <= cap else supervisor; return_label_request (agent). This also happens when the guard blocked the reply text (D7).
    j. A passing draft becomes `ready_to_approve`, labelled "KI-generiert / AI-generated".
 3. Human approval: POST /api/approvals/{id}/approve (role header) checks role >= required_role, mints a single-use token bound to sha256(payload)+role, then calls the shop-actions tool with it. The tool verifies the token (exists, unused, unexpired, hash match, role) and writes outbox/<id>.json. No payment and no send ever happen. Every step goes to audit_log. Calls without a valid token are rejected and logged.
-4. Draft approval (reply): POST /api/drafts/{id}/approve (supervisor if the draft proposes an above-cap refund) writes the unmasked reply + AI-disclosure sentence to outbox/reply-<id>.json with "nothing was sent". GET /api/outbox/replies/{id} returns only such approved records (the n8n send path). Re-ingest never resets a decided message.
+4. Draft approval (reply): POST /api/drafts/{id}/approve (supervisor if the reply states any amount above the cap or proposes an above-cap refund, recomputed from the stored reply; 409 while a refund request of the message is pending, or if it was rejected) writes the unmasked reply + AI-disclosure sentence to outbox/reply-<id>.json with "nothing was sent". GET /api/outbox/replies/{id} returns only such approved records (the n8n send path). Re-ingest never resets a decided message.
 
 ## API (FastAPI, port 8002)
 GET /api/health · GET /api/mode · POST /api/messages/ingest · GET /api/messages · GET /api/messages/{id}
@@ -78,7 +92,9 @@ Middleware: Host allowlist {127.0.0.1:8002, localhost:8002, api:8002}, X-Frame-O
 CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Role header X-Demo-Role ∈ {agent, supervisor} (self-asserted, demo only).
 
 ## Config flags
-- SUPPORT_AGENT_MODE=offline|live (default offline; live requires ANTHROPIC_API_KEY, else falls back to offline and logs it)
+- SUPPORT_AGENT_MODE=offline|live|claude-cli (default offline; live requires ANTHROPIC_API_KEY, claude-cli requires the
+  `claude` CLI on PATH (host only, developer's own subscription, local testing); otherwise offline with a note)
+- SUPPORT_AGENT_LIVE_TIMEOUT_S (default 60; claude-cli uses twice this), SDK max_retries=2
 - SUPPORT_AGENT_DATA_DIR (default ./data), SUPPORT_AGENT_OUTBOX_DIR (default ./outbox)
 - SUPPORT_AGENT_REFERENCE_DATE (default: the real date): "today" for return-window checks. Set to 2026-12-01 only
   for the synthetic fixtures (tests via conftest, eval, compose.yaml, demo_local.py). Dates without a year in a
@@ -98,6 +114,8 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - lint:         uv run --project api python -m ruff check api && npm --prefix ui run lint
 - typecheck:    uv run --project api python -m mypy api/src && npm --prefix ui run typecheck
 - eval:         uv run --project api python -m support_agent.eval
+- eval-cli:     uv run --project api python -m support_agent.eval --recordings claude-cli
+- record-cli:   uv run --project api python scripts/record_claude_cli.py heldout inbox   (uses the developer's subscription)
 - demo:         docker compose up --build
 - demo-local:   uv run --project api python scripts/demo_local.py
 - secret-scan:  uv run --project api python -m detect_secrets.pre_commit_hook --baseline .secrets.baseline $(git ls-files)
@@ -125,24 +143,8 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - D19 (Step 8) Step 3.1 tools: superpowers TDD was followed as a practice (red tests first, Step 2) but the superpowers skills were not invoked; context7 was not used — library APIs (MCP SDK 2.3.0, Next 16) were checked against the installed packages instead (probe script, node_modules/next/dist/docs). superpowers:verification-before-completion was invoked at the end of Step 8.
 - D20 (Step 8) /code-review ran inline (Skill tool, medium); its 6 findings were fixed (see docs/SECURITY.md). Earlier notes calling it user-only were wrong.
 - D18 (Step 6) UI: one evidence-ledger per draft (backend returns grounding.facts with the backing tool); the planned row entrance animation was removed because rows stayed invisible in background/headless tabs.
-
-## Setup run 1
-Proposals saved to docs/setup/run-1.diff before applying.
-- APPLIED P6 skill `.claude/skills/support-agent-invariants/SKILL.md`: new file, edits nothing, grants nothing.
-- REJECTED P1 context7 `.mcp.json`: redundant (installed at user scope per ../program/TOOLS.md); would add a network-reaching server config to the repo.
-- REJECTED P2 playwright in `.mcp.json`: redundant (user-scope plugin); unpinned `@latest` command is not a recorded command.
-- REJECTED P3 .env-block hook: the hook command is not a recorded command; `.claude/settings.json` writes are blocked in auto mode (LESSONS).
-- REJECTED P4 auto-lint hook: uses the recorded lint command, but `.claude/settings.json` writes are blocked in auto mode (LESSONS); proposal logged for the user to add manually.
-- REJECTED P5 test-on-edit hook: runs tests from a hook (rule forbids test-running hooks on commit; also CPU-heavy on an i3).
-- REJECTED P7 security-reviewer: duplicates `security-auditor.md`, which setup runs must not touch.
-- REJECTED P8 test-writer: tests are written in the main session (TDD, Step 2); not needed.
-## Setup run 2
-Proposals saved to docs/setup/run-2.diff before applying.
-- APPLIED P3 skill `.claude/skills/run-eval/SKILL.md` (user-only): new file; runs only the recorded `eval` command.
-- REJECTED P1 auto-lint hook: uses recorded commands, but `.claude/settings.json` writes are blocked in auto mode (LESSONS); logged for the user to add manually.
-- REJECTED P2 held-out label guard hook: its command is not a recorded command, and it would need settings.json.
-- REJECTED P4 ui-a11y-reviewer subagent: not loadable in this session (LESSONS); the Step 7 Playwright QA covers the UI.
-- REJECTED P5 Docker MCP: grants container control beyond the recorded commands.
-- REJECTED P6 commit-commands plugin: an install outside this folder; plain git is enough.
-- Hook/allowlist check: the only hook is `.git/hooks/pre-commit` → `scripts/pre-commit.sh`, which runs the recorded
-  `secret-scan` command on staged files (no tests). No `.claude/settings.json` allowlist exists.
+- D22 (review fixes) Fail-closed backstop: after all recognised facts are verified, any remaining digit run in a reply must appear somewhere in the tool data; percentages are left to the policy guard (all blocked). Customer text is never evidence, so quantities repeated from the customer (held-out ho-021, ho-026) now go to a human.
+- D23 (review fixes) The configured policy values (return window, refund cap, free-shipping threshold, shipping fee) are evidence ("policy_config"): stating the 30-day window is grounded even when BM25 misses that policy section. Found while checking which recorded drafts the new backstop blocked (held-out ho-010/013/015 and inbox msg-007/023); disclosed in the README.
+- D24 (review fixes) Any amount above the cap in a reply needs a supervisor, whatever the verb; this deliberately reverses the earlier /code-review exception for product prices.
+- D25 (review fixes) Real-model answers: recorded once via the Claude Code CLI (claude-haiku-5-5, 2026-12-01) into fixtures/llm_recordings/claude_cli/ and evaluated offline (docs/eval/claude_cli.json). The scripted recordings stay, because the demo and tests rely on their deliberately bad drafts. No guard was changed after the real-model results were seen.
+- D26 (review fixes) Build-process logs (TASKS.md, docs/STATE.md, RETRO.md, BUDGET.md, PREFLIGHT.md, docs/setup/ and the .claude/ agent and skills, including the Setup run 1/2 proposal logs) were moved out of the repository into the author's private build log; git history keeps them.

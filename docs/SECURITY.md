@@ -26,7 +26,7 @@
 | R14 | low | 401 without `WWW-Authenticate`; approval IDs can be probed | **Rejected:** a demo header, not an auth scheme. IDs are sequential integers and are listed publicly by `GET /api/approvals` anyway |
 
 ## Step 4: security-auditor
-Fallback logged (LESSONS): `.claude/agents/security-auditor.md` was created during this session and is not loadable until a new session starts. A general-purpose agent ran with the **identical brief**, read-only.
+Fallback logged (LESSONS): `.claude/agents/security-auditor.md` (since moved out of the repo with the other build logs) was created during this session and is not loadable until a new session starts. A general-purpose agent ran with the **identical brief**, read-only.
 
 | # | Sev | Finding | Status |
 |---|---|---|---|

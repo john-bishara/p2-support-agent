@@ -82,7 +82,7 @@ def test_unknown_ids_404(client: Any, ingested: Any) -> None:
 @pytest.mark.live
 def test_live_smoke(tmp_path: Any) -> None:
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        pytest.skip("ANTHROPIC_API_KEY not set: live smoke test skipped (logged in docs/BUDGET.md)")
+        pytest.skip("ANTHROPIC_API_KEY not set: live smoke test skipped")
     from support_agent.config import load_settings
     from support_agent.pipeline import Pipeline
 
