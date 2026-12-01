@@ -1,0 +1,149 @@
+{
+  "name": "Guarded Support Agent - draft, human approval, then send",
+  "nodes": [
+    {
+      "id": "5b0d7a3e-0001-4a1e-9c00-000000000001",
+      "name": "Inbound support email (webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "webhookId": "5b0d7a3e-0001-4a1e-9c00-0000000000a1",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-inbound",
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "id": "5b0d7a3e-0001-4a1e-9c00-000000000002",
+      "name": "Ingest message (Support Agent API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8002/api/messages/ingest",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source: 'inline', messages: [$json.body] }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "5b0d7a3e-0001-4a1e-9c00-000000000003",
+      "name": "Ready to approve?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [520, 300],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.messages[0].status }}",
+              "rightValue": "ready_to_approve",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5b0d7a3e-0001-4a1e-9c00-000000000004",
+      "name": "Wait for human approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [780, 200],
+      "webhookId": "5b0d7a3e-0001-4a1e-9c00-0000000000a4",
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "options": {}
+      }
+    },
+    {
+      "id": "5b0d7a3e-0001-4a1e-9c00-000000000005",
+      "name": "Approved by reviewer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1040, 200],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.body.decision }}",
+              "rightValue": "approve",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5b0d7a3e-0001-4a1e-9c00-000000000006",
+      "name": "Send approved reply",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1300, 120],
+      "parameters": {
+        "fromEmail": "support@example.com",
+        "toEmail": "={{ $json.body.to }}",
+        "subject": "={{ $json.body.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.body.reply }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "5b0d7a3e-0001-4a1e-9c00-000000000007",
+      "name": "Needs human / escalated (no send)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [780, 420],
+      "parameters": {}
+    },
+    {
+      "id": "5b0d7a3e-0001-4a1e-9c00-000000000008",
+      "name": "Rejected (no send)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1300, 300],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Inbound support email (webhook)": {
+      "main": [[{ "node": "Ingest message (Support Agent API)", "type": "main", "index": 0 }]]
+    },
+    "Ingest message (Support Agent API)": {
+      "main": [[{ "node": "Ready to approve?", "type": "main", "index": 0 }]]
+    },
+    "Ready to approve?": {
+      "main": [
+        [{ "node": "Wait for human approval", "type": "main", "index": 0 }],
+        [{ "node": "Needs human / escalated (no send)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Wait for human approval": {
+      "main": [[{ "node": "Approved by reviewer?", "type": "main", "index": 0 }]]
+    },
+    "Approved by reviewer?": {
+      "main": [
+        [{ "node": "Send approved reply", "type": "main", "index": 0 }],
+        [{ "node": "Rejected (no send)", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "pinData": {},
+  "meta": { "templateCredsSetupCompleted": false },
+  "tags": []
+}
