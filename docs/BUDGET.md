@@ -11,3 +11,5 @@
 
 ## Skipped live tests
 - 2026-12-01 10:20 EST: `test-live` → 1 skipped (`test_live_smoke`): ANTHROPIC_API_KEY not set. Live spend USD 0.00.
+| Step 3 backend checkboxes (12 commits) | 10:09 | 33 | 150 | 0.00 |
+| Step 3 review + Step 4 security fixes (9 commits) | 10:19 | 43 | 215 | 0.00 |

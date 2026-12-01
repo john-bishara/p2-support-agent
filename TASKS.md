@@ -33,10 +33,10 @@
 - [x] [S3][R] Dockerfiles, .dockerignore, compose.yaml, test-docker passes; Dockerfile/.dockerignore inspection test
 - [x] [S3][R] demo-local launcher + health test
 - [x] [S3][R] n8n workflow export + path test (no send without Wait)
-- [ ] [S3][R] Fresh-subagent review of backend diff (LESSONS); fix or log
+- [x] [S3][R] Fresh-subagent review of backend diff (LESSONS); fix or log
 
 ## Step 4: Security check
-- [ ] [S4][R] Run security-auditor; fix each finding (one commit each); log rejects in docs/SECURITY.md
+- [x] [S4][R] Run security-auditor; fix each finding (one commit each); log rejects in docs/SECURITY.md
 
 ## Step 5: Setup run 2 and architecture check
 - [ ] [S5][R] Setup run 2 -> docs/setup/run-2.diff; log; hooks/allowlist match recorded commands
