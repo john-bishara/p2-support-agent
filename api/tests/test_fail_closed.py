@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import AGENT, FIXTURES
+from conftest import AGENT, FIXTURES, SUPERVISOR
 
 from support_agent import escalation, grounding, policy_guard
 from support_agent.adversarial import ProbeLLM, load_probes, probe_message, run_probes
@@ -288,3 +288,28 @@ def test_f9_reads_require_role(client: Any, path: str) -> None:
 @pytest.mark.parametrize("path", ["/api/health", "/api/mode", "/api/roi/defaults"])
 def test_f9_public_endpoints_stay_open(client: Any, path: str) -> None:
     assert client.get(path).status_code == 200
+
+
+# ---------- finding 10: refund reply vs. the state of its refund request ----------
+
+def _refund_message(client: Any, ingested: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    m = ingested["msg-010"]  # ready reply that mentions a refund, with an agent-level refund request
+    assert m["status"] == "ready_to_approve" and policy_guard.mentions_refund(m["draft"]["reply"])
+    req = next(a for a in client.get("/api/approvals", headers=AGENT).json()["approvals"]
+               if a["message_id"] == "msg-010" and a["kind"] == "refund_request")
+    return m, req
+
+
+def test_f10_refund_reply_blocked_while_request_pending(client: Any, ingested: dict[str, Any]) -> None:
+    m, req = _refund_message(client, ingested)
+    r = client.post(f"/api/drafts/{m['draft']['id']}/approve", headers=SUPERVISOR)
+    assert r.status_code == 409 and "refund request" in r.json()["detail"]
+    assert client.post(f"/api/approvals/{req['id']}/approve", headers=AGENT).status_code == 200
+    assert client.post(f"/api/drafts/{m['draft']['id']}/approve", headers=AGENT).status_code == 200
+
+
+def test_f10_refund_reply_blocked_after_request_rejected(client: Any, ingested: dict[str, Any]) -> None:
+    m, req = _refund_message(client, ingested)
+    assert client.post(f"/api/approvals/{req['id']}/reject", headers=AGENT, json={"reason": "no"}).status_code == 200
+    r = client.post(f"/api/drafts/{m['draft']['id']}/approve", headers=SUPERVISOR)
+    assert r.status_code == 409 and "rejected" in r.json()["detail"]

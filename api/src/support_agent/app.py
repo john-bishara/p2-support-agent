@@ -154,6 +154,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             # Supervisor whenever the reply states ANY amount above the cap, whatever the verb, or proposes a refund
             # above it (review finding 2). Recomputed from the stored reply text here, never trusted from the record.
             needed = policy_guard.required_role(m["draft"]["reply"], m["draft"]["actions"], store.policy)
+            # A reply that talks about a refund must not go out while its refund request is undecided, or after
+            # it was rejected (review finding 10).
+            if policy_guard.mentions_refund(m["draft"]["reply"]):
+                refunds = [a for a in store.list_requests()
+                           if a["message_id"] == m["id"] and a["kind"] == "refund_request"]
+                if any(a["status"] == "rejected" for a in refunds):
+                    pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
+                                                                "reason": "refund request rejected"})
+                    raise HTTPException(409, "the refund request for this message was rejected: a reply "
+                                             "about a refund cannot be approved")
+                if any(a["status"] in ("pending", "executing") for a in refunds):
+                    raise HTTPException(409, "decide the refund request for this message first")
             if store.role_rank(role) < store.policy.roles[needed]:
                 pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
                                                             "required_role": "supervisor"})

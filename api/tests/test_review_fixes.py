@@ -115,6 +115,11 @@ def test_draft_with_over_cap_refund_action_needs_supervisor(client: Any, ingeste
     d = ingested["msg-012"]["draft"]  # reply ready, refund action €149 proposed
     assert ingested["msg-012"]["status"] == "ready_to_approve"
     assert client.post(f"/api/drafts/{d['id']}/approve", headers=AGENT).status_code == 403
+    # Review finding 10: the refund request must be decided before a reply about it can be approved.
+    assert client.post(f"/api/drafts/{d['id']}/approve", headers=SUPERVISOR).status_code == 409
+    req = next(a for a in client.get("/api/approvals", headers=AGENT).json()["approvals"]
+               if a["message_id"] == "msg-012" and a["kind"] == "refund_request")
+    assert client.post(f"/api/approvals/{req['id']}/approve", headers=SUPERVISOR).status_code == 200
     assert client.post(f"/api/drafts/{d['id']}/approve", headers=SUPERVISOR).status_code == 200
 
 
