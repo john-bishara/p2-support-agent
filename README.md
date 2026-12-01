@@ -51,7 +51,11 @@ What this build does about it:
 The supervisor approves the €80 request, and the audit log shows the refusal and then the approval. Changing
 tickets/month in the ROI panel updates the saving.
 
-Mobile (390 px): ![inbox](docs/media/06-mobile-390-inbox.png) ![blocked draft](docs/media/07-mobile-390-blocked-draft.png)
+Malformed model output fails closed. No draft is shown, only the reason:
+
+![No draft, malformed output](docs/media/08-no-draft-malformed-1440.png)
+
+Mobile (390 px): ![inbox](docs/media/06-mobile-390-inbox.png) ![blocked draft](docs/media/07-mobile-390-blocked-draft.png) ![supervisor approved](docs/media/09-mobile-390-supervisor-approved.png)
 
 ### Evaluation (offline baseline, `docs/eval/baseline.json`)
 - **Held-out set (30 messages).** A separate subagent wrote the messages and labels *before* implementation, seeing
