@@ -118,9 +118,13 @@ export default function ReviewBench() {
   const select = (id: string) => {
     setSelectedId(id);
     setNotice(null);
-    if (window.matchMedia("(max-width: 1023px)").matches) {
-      requestAnimationFrame(() => detailRef.current?.scrollIntoView({ block: "start" }));
-    }
+    // Bring the draft into view on phones, and on desktop whenever the page is scrolled past its top.
+    requestAnimationFrame(() => {
+      const el = detailRef.current;
+      if (!el) return;
+      const narrow = window.matchMedia("(max-width: 1023px)").matches;
+      if (narrow || el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    });
   };
 
   return (
