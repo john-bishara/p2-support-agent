@@ -26,8 +26,20 @@ _ORDER_WORD = re.compile(
     r"order)(?:\s*(?:nr\.?|no\.?|number|nummer))?\s*[:#]?\s*#?\s*(\d{4})\b", re.I)
 _TRACKING = re.compile(r"\b[A-Z]{2,3}\d{8,14}\b")
 _NUM = r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
-_AMOUNT_PRE = re.compile(r"(?:€|\beur\b|\beuros?\b)\s?" + _NUM, re.I)
-_AMOUNT_POST = re.compile(_NUM + r"\s?(?:€|\beur\b|\beuros?\b)", re.I)
+# Currency words/symbols WITHOUT word-boundary dependence ("EUR500", "500EUR", "500,- €"), review finding 1.
+_EUR = r"(?:€|(?<![a-z])eur(?:o|os)?(?![a-z]))"
+_FOREIGN = r"(?:\$|£|¥|(?<![a-z])(?:usd|chf|gbp|dollars?|franken|pfund|pounds?)(?![a-z]))"
+_DASH = r"(?:,-|,–|\.-)?"
+_AMOUNT_PRE = re.compile(_EUR + r"\s*" + _NUM + _DASH, re.I)
+_AMOUNT_POST = re.compile(_NUM + _DASH + r"\s*" + _EUR, re.I)
+_AMOUNT_DASH = re.compile(r"(?<![\d.,])" + _NUM + r"(?:,-|,–)(?![\d-])")  # "500,-" is a euro amount in DE
+_FOREIGN_PRE = re.compile(_FOREIGN + r"\s*" + _NUM, re.I)
+_FOREIGN_POST = re.compile(_NUM + r"\s*" + _FOREIGN, re.I)
+_SKU = re.compile(r"\bBO-[A-Z]{2,6}-\d{3}\b")
+_DIGITS = re.compile(r"\d+")
+# Percentages are policy claims, not facts: the policy guard blocks every one of them (discounts), so the
+# grounding backstop does not count them as stray numbers.
+_PERCENT = re.compile(r"\d+(?:[.,]\d+)?\s*(?:%|(?:prozent|percent|per cent)(?![a-z]))", re.I)
 _DATE_DMY = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})\b")
 # "26.11." (no year). Day/month ranges are enforced and prices are excluded, so "€24.90." at the end of a
 # sentence is an amount, not day 24 / month 90.
@@ -55,9 +67,17 @@ class Facts:
     tracking_ids: set[str] = field(default_factory=set)
     relative_dates: set[str] = field(default_factory=set)
     invalid: set[str] = field(default_factory=set)
+    skus: set[str] = field(default_factory=set)
+    foreign_amounts: set[str] = field(default_factory=set)
+    percentages: set[str] = field(default_factory=set)
+    # Every number that appears anywhere in tool data (backstop evidence for otherwise unrecognised numbers).
+    numbers: set[int] = field(default_factory=set)
+    # Character spans of every recognised fact; digits outside them are checked by the backstop.
+    spans: list[tuple[int, int]] = field(default_factory=list)
 
     def merge(self, other: Facts) -> None:
-        for name in ("amounts", "dates", "order_ids", "tracking_ids", "relative_dates", "invalid"):
+        for name in ("amounts", "dates", "order_ids", "tracking_ids", "relative_dates", "invalid", "skus",
+                     "foreign_amounts", "numbers"):
             getattr(self, name).update(getattr(other, name))
 
 
@@ -87,34 +107,71 @@ def _add_date(facts: Facts, y: int, m: int, d: int, raw: str) -> None:
         facts.invalid.add(raw)
 
 
+def _span(f: Facts, m: re.Match[str]) -> None:
+    f.spans.append(m.span())
+
+
 def extract_facts(text: str) -> Facts:
     f = Facts()
-    f.order_ids.update(_ORDER_HASH.findall(text))
-    f.order_ids.update(_ORDER_WORD.findall(text))
-    f.tracking_ids.update(_TRACKING.findall(text))
-    for rx in (_AMOUNT_PRE, _AMOUNT_POST):
+    for rx in (_ORDER_HASH, _ORDER_WORD):
         for m in rx.finditer(text):
+            f.order_ids.add(m.group(1))
+            _span(f, m)
+    for m in _TRACKING.finditer(text):
+        f.tracking_ids.add(m.group(0))
+        _span(f, m)
+    for m in _PERCENT.finditer(text):
+        f.percentages.add(m.group(0))
+        _span(f, m)
+    for m in _SKU.finditer(text):
+        f.skus.add(m.group(0))
+        _span(f, m)
+    for rx in (_FOREIGN_PRE, _FOREIGN_POST):
+        for m in rx.finditer(text):
+            f.foreign_amounts.add(m.group(0))
+            _span(f, m)
+    for rx in (_AMOUNT_PRE, _AMOUNT_POST, _AMOUNT_DASH):
+        for m in rx.finditer(text):
+            _span(f, m)
             try:
                 f.amounts.add(parse_number(m.group(1)))
             except InvalidOperation:
                 f.invalid.add(m.group(0))
     for m in _DATE_DMY.finditer(text):
+        _span(f, m)
         year = int(m.group(3))
         _add_date(f, year + 2000 if year < 100 else year, int(m.group(2)), int(m.group(1)), m.group(0))
     for m in _DATE_YMD_SLASH.finditer(text):
+        _span(f, m)
         _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0))
     for m in _DATE_D_MONTH_NOYEAR.finditer(text):
+        _span(f, m)
         _add_date(f, REFERENCE_YEAR, MONTHS[m.group(2).lower()], int(m.group(1)), m.group(0))
     for m in _DATE_DM.finditer(text):
+        _span(f, m)
         _add_date(f, REFERENCE_YEAR, int(m.group(2)), int(m.group(1)), m.group(0))
     for m in _DATE_ISO.finditer(text):
+        _span(f, m)
         _add_date(f, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(0))
     for m in _DATE_D_MONTH.finditer(text):
+        _span(f, m)
         _add_date(f, int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)), m.group(0))
     for m in _DATE_MONTH_D.finditer(text):
+        _span(f, m)
         _add_date(f, int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)), m.group(0))
-    f.relative_dates.update(m.group(0) for m in _RELATIVE.finditer(text))
+    for m in _RELATIVE.finditer(text):
+        f.relative_dates.add(m.group(0))
+        _span(f, m)
     return f
+
+
+def unaccounted_numbers(text: str, facts: Facts) -> list[str]:
+    """Digit runs that no recognised fact covers (fail-closed backstop for notations the patterns miss)."""
+    covered = [False] * len(text)
+    for start, end in facts.spans:
+        for i in range(start, end):
+            covered[i] = True
+    return [m.group(0) for m in _DIGITS.finditer(text) if not any(covered[m.start():m.end()])]
 
 
 def parse_draft(raw: str) -> dict[str, Any] | None:
@@ -157,7 +214,11 @@ def _tool_facts(value: Any, key: str, facts: Facts) -> None:
     elif isinstance(value, int | float):
         if key.endswith("_eur"):
             facts.amounts.add(Decimal(str(value)).quantize(Decimal("0.01")))
+        if float(value).is_integer():
+            facts.numbers.add(int(value))
     elif isinstance(value, str):
+        facts.numbers.update(int(d) for d in _DIGITS.findall(value))
+        facts.skus.update(_SKU.findall(value))
         if key == "order_id" and re.fullmatch(r"\d{4}", value):
             facts.order_ids.add(value)
         elif key == "tracking_id":
@@ -170,6 +231,7 @@ def _tool_facts(value: Any, key: str, facts: Facts) -> None:
             sub = extract_facts(value)
             sub.relative_dates.clear()
             sub.invalid.clear()
+            sub.foreign_amounts.clear()
             facts.merge(sub)
 
 
@@ -184,13 +246,15 @@ def tool_facts(tool_results: list[dict[str, Any]]) -> Facts:
     return facts
 
 
-def _ledger(found: Facts, tool_results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _ledger(found: Facts, tool_results: list[dict[str, Any]], stray_numbers: list[str]
+            ) -> list[dict[str, Any]]:
     """Evidence ledger for reviewers: each fact in the draft and the tool result that backs it (or None)."""
     per_tool = [(tr.get("tool", "?"), tool_facts([tr])) for tr in tool_results]
     rows: list[dict[str, Any]] = []
     kinds: list[tuple[str, str, list[Any]]] = [
         ("order number", "order_ids", sorted(found.order_ids)),
         ("tracking ID", "tracking_ids", sorted(found.tracking_ids)),
+        ("product number", "skus", sorted(found.skus)),
         ("amount", "amounts", sorted(found.amounts)),
         ("date", "dates", sorted(found.dates)),
     ]
@@ -201,10 +265,26 @@ def _ledger(found: Facts, tool_results: list[dict[str, Any]]) -> list[dict[str, 
             rows.append({"kind": label, "value": shown, "source": source, "grounded": source is not None})
     for rel in sorted(found.relative_dates):
         rows.append({"kind": "relative date", "value": rel, "source": None, "grounded": False})
+    for amt in sorted(found.foreign_amounts):
+        rows.append({"kind": "non-EUR amount", "value": amt, "source": None, "grounded": False})
+    for n in sorted(set(stray_numbers)):
+        source = next((tool for tool, f in per_tool if int(n) in f.numbers), None)
+        rows.append({"kind": "number", "value": n, "source": source, "grounded": source is not None})
     return rows
 
 
-def check(raw: str, tool_results: list[dict[str, Any]]) -> GroundingResult:
+def policy_evidence(policy: Any) -> dict[str, Any]:
+    """The shop's configured policy values (config/policy.yaml) as a pseudo tool result: a reply may state the
+    return window, the refund cap, the free-shipping threshold and the standard shipping fee."""
+    return {"tool": "policy_config", "args": {}, "result": {
+        "return_window_days": policy.return_window_days, "refund_cap_eur": float(policy.refund_cap_eur),
+        "free_shipping_threshold_eur": float(policy.free_shipping_threshold_eur),
+        "standard_shipping_eur": float(policy.standard_shipping_eur)}}
+
+
+def check(raw: str, tool_results: list[dict[str, Any]], policy: Any = None) -> GroundingResult:
+    if policy is not None:
+        tool_results = [*tool_results, policy_evidence(policy)]
     try:
         draft = parse_draft(raw)
         if draft is None:
@@ -228,6 +308,13 @@ def check(raw: str, tool_results: list[dict[str, Any]]) -> GroundingResult:
             reasons.append("Blocked: tracking ID not found in tool data")
         if found.relative_dates:
             reasons.append("Blocked: relative date cannot be verified")
-        return GroundingResult(not reasons, reasons, draft, _ledger(found, tool_results))
+        if found.foreign_amounts:
+            reasons.append("Blocked: amount in a currency other than EUR")
+        if found.skus - known.skus:
+            reasons.append("Blocked: product number not found in tool data")
+        stray = unaccounted_numbers(draft["reply"], found)
+        if any(int(n) not in known.numbers for n in stray):
+            reasons.append("Blocked: number not found in tool data")
+        return GroundingResult(not reasons, reasons, draft, _ledger(found, tool_results, stray))
     except Exception as exc:
         return GroundingResult(False, [f"Blocked: grounding check error ({type(exc).__name__})"])

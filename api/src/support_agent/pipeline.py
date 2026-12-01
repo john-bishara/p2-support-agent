@@ -166,7 +166,7 @@ class Pipeline:
 
         tool_results = self.tool_calls(msg, masked)
         raw = self.llm.draft(msg["id"], self.draft_prompt(masked, tool_results))
-        ground = grounding.check(raw, tool_results)
+        ground = grounding.check(raw, tool_results, self.policy)
         parsed = ground.draft
         orders = {tr["args"]["order_id"]: tr["result"] for tr in tool_results
                   if tr["tool"] == "get_order" and tr["result"] is not None}
