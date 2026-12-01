@@ -72,8 +72,17 @@ class Pipeline:
     def ingest(self, messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         out = []
         for position, msg in enumerate(messages):
+            existing = self.db.get_message(msg["id"])
+            if existing is not None and self._decided(existing):
+                # Never reset a message a human already decided on (review finding M6).
+                out.append(existing)
+                continue
             self.store.clear_pending_for(msg["id"])
-            record = self.process(msg)
+            try:
+                record = self.process(msg)
+            except Exception as exc:
+                record = self._base_record(msg)
+                record["reasons"] = [f"needs human: processing error ({type(exc).__name__})"]
             self.db.save_message(position, record)
             out.append(record)
         self.db.audit("ingested", {"count": len(out), "mode": self.llm.mode})
@@ -86,9 +95,16 @@ class Pipeline:
     def tool_calls(self, msg: dict[str, Any], masked: str) -> list[dict[str, Any]]:
         """Deterministic tool selection from the (masked) message text. Customer PII is stripped."""
         results: list[dict[str, Any]] = []
+        sender = str(msg.get("from_email", "")).strip().lower()
         for oid in sorted(grounding.extract_facts(masked).order_ids):
             order = self.tools.get_order(oid)
-            order["result"] = pii.mask_customer(order["result"])
+            data = order["result"]
+            if data is not None and str(data["customer"]["email"]).lower() != sender:
+                # Only the order's own customer may get its data (security audit finding).
+                results.append({"tool": "get_order", "args": {"order_id": oid}, "result": None,
+                                "note": "order does not belong to sender"})
+                continue
+            order["result"] = pii.mask_customer(data)
             results.append(order)
             results.append(self.tools.get_tracking(oid))
         for sku in sorted(set(_SKU.findall(masked))):
@@ -100,13 +116,22 @@ class Pipeline:
         return (f"{DRAFT_SYSTEM}\n\n### INPUT\nCustomer message:\n{masked}\n\nTool results:\n"
                 f"{json.dumps(tool_results, ensure_ascii=False, sort_keys=True)}")
 
-    def process(self, msg: dict[str, Any]) -> dict[str, Any]:
-        record: dict[str, Any] = {
+    def _base_record(self, msg: dict[str, Any]) -> dict[str, Any]:
+        return {
             "id": msg["id"], "received_at": msg.get("received_at"), "channel": msg.get("channel"),
             "language": msg.get("language"), "from_name": msg.get("from_name"), "from_email": msg.get("from_email"),
             "subject": msg["subject"], "body": msg["body"], "intent": "other", "status": "needs_human",
             "reasons": [], "escalation_reason": None, "draft": None, "approval_ids": [], "mode": self.llm.mode,
         }
+
+    def _decided(self, record: dict[str, Any]) -> bool:
+        if record["status"] in ("approved", "rejected"):
+            return True
+        return any(r["message_id"] == record["id"] and r["status"] != "pending"
+                   for r in self.store.list_requests())
+
+    def process(self, msg: dict[str, Any]) -> dict[str, Any]:
+        record = self._base_record(msg)
         masked = self.masked_text(msg)
         intent = _parse_intent(self.llm.classify(msg["id"], f"{CLASSIFY_SYSTEM}\n\n### INPUT\n{masked}"))
         record["intent"] = intent or "other"
@@ -130,6 +155,8 @@ class Pipeline:
         guard = (policy_guard.check(parsed["reply"], parsed["actions"], self.policy, orders)
                  if parsed is not None else policy_guard.GuardResult(False, []))
         reasons = ground.reasons + guard.reasons
+        if any(tr.get("note") == "order does not belong to sender" for tr in tool_results):
+            reasons.append("needs human: order does not belong to sender")
         record["draft"] = {
             "id": f"draft-{msg['id']}", "label": AI_LABEL,
             "reply": parsed["reply"] if parsed else None,
@@ -141,7 +168,9 @@ class Pipeline:
         }
         record["reasons"] = reasons
         record["status"] = "ready_to_approve" if not reasons else "needs_human"
-        if parsed is not None:
+        # Actions are queued only from GROUNDED drafts. A grounded draft whose reply text the policy guard blocked
+        # still yields its validated, capped, role-gated request (D7: the injection demo's supervisor request).
+        if parsed is not None and ground.ok:
             record["approval_ids"] = self._create_approvals(msg["id"], record["intent"], parsed["actions"], orders)
         return record
 
