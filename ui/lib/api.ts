@@ -1,0 +1,82 @@
+// Thin client for the backend (through the UI's own /api proxy). Every POST is same-origin JSON with a role.
+
+export type Role = "agent" | "supervisor";
+
+export type Fact = { kind: string; value: string; source: string | null; grounded: boolean };
+export type ToolResult = { tool: string; args: Record<string, unknown>; result: unknown; note?: string };
+export type Action = { type: "refund_request" | "return_label_request"; order_id: string; amount_eur?: number };
+
+export type Draft = {
+  id: string;
+  label: string;
+  reply: string | null;
+  actions: Action[];
+  raw: string | null;
+  tool_results_used: ToolResult[];
+  grounding: { ok: boolean; reasons: string[]; facts?: Fact[] };
+  guard: { ok: boolean; reasons: string[] };
+};
+
+export type Message = {
+  id: string;
+  received_at: string;
+  language: "de" | "en";
+  from_name: string;
+  from_email: string;
+  subject: string;
+  body: string;
+  intent: string;
+  status: string;
+  reasons: string[];
+  escalation_reason: string | null;
+  draft: Draft | null;
+  approval_ids: number[];
+  mode: string;
+};
+
+export type Approval = {
+  id: number;
+  message_id: string;
+  kind: "refund_request" | "return_label_request";
+  payload: { order_id: string; amount_eur?: string };
+  required_role: Role;
+  status: string;
+  decided_by_role: string | null;
+};
+
+export type OutboxItem = { file: string; kind: string; [k: string]: unknown };
+export type AuditEvent = { id: number; ts: string; event: string; detail: Record<string, unknown> };
+
+export class ApiError extends Error {
+  readonly status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+async function call<T>(path: string, role: Role | null, body?: unknown): Promise<T> {
+  const init: RequestInit = { cache: "no-store" };
+  if (body !== undefined || role) {
+    init.method = "POST";
+    init.headers = { "content-type": "application/json", ...(role ? { "X-Demo-Role": role } : {}) };
+    init.body = JSON.stringify(body ?? {});
+  }
+  const res = await fetch(`/api/${path}`, init);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(res.status, (data as { detail?: string }).detail ?? `Request failed (${res.status})`);
+  return data as T;
+}
+
+export const api = {
+  mode: () => call<{ mode: string; label: string; note: string }>("mode", null),
+  messages: () => call<{ messages: Message[] }>("messages", null),
+  ingest: (role: Role) => call<{ count: number; messages: Message[] }>("messages/ingest", role, { source: "fixtures" }),
+  approvals: () => call<{ approvals: Approval[] }>("approvals", null),
+  outbox: () => call<{ items: OutboxItem[] }>("outbox", null),
+  audit: () => call<{ events: AuditEvent[] }>("audit", null),
+  approveDraft: (id: string, role: Role) => call<{ ok: boolean; nothing_sent: boolean }>(`drafts/${id}/approve`, role, {}),
+  rejectDraft: (id: string, role: Role) => call<{ ok: boolean }>(`drafts/${id}/reject`, role, { reason: "rejected in review" }),
+  approve: (id: number, role: Role) => call<{ ok: boolean }>(`approvals/${id}/approve`, role, {}),
+  reject: (id: number, role: Role) => call<{ ok: boolean }>(`approvals/${id}/reject`, role, { reason: "rejected in review" }),
+};

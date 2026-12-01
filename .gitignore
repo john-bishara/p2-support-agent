@@ -30,3 +30,6 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# playwright MCP scratch
+.playwright-mcp/

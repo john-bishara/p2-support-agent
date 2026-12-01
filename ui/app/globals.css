@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Beispiel Outdoor review bench: cool lichen paper, pine ink, spruce actions. */
+@theme {
+  --color-paper: #eef1ec;
+  --color-panel: #f8faf7;
+  --color-pine: #1f2a24;
+  --color-moss: #56645b;
+  --color-line: #c9d2cb;
+  --color-spruce: #2f5d50;
+  --color-spruce-dark: #234a3f;
+  --color-glacier: #3d6e8f;
+  --color-glacier-soft: #e3edf3;
+  --color-amber: #a86b00;
+  --color-amber-soft: #f6ead2;
+  --color-alert: #b3261e;
+  --color-alert-soft: #f7dfdc;
+  --color-ok-soft: #dcebe3;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-head), var(--font-body), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-paper);
+  color: var(--color-pine);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-glacier);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -29,9 +29,7 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   }
   const { path } = await ctx.params;
   const joined = path.join("/");
-  if (!SAFE_PATH.test(joined) || joined.includes("..")) {
-    return NextResponse.json({ detail: "invalid path" }, { status: 400 });
-  }
+  if (!SAFE_PATH.test(joined) || joined.includes("..")) return refuse("invalid path", 400);
   const headers = new Headers({ "content-type": "application/json" });
   const role = req.headers.get("x-demo-role");
   if (role) headers.set("X-Demo-Role", role);
@@ -44,7 +42,7 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
       headers: { "content-type": upstream.headers.get("content-type") ?? "application/json" },
     });
   } catch {
-    return NextResponse.json({ detail: "API unreachable" }, { status: 502 });
+    return refuse("API unreachable", 502);
   }
 }
 
