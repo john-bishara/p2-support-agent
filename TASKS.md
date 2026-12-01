@@ -55,7 +55,7 @@
 - [ ] [S7][O] GIF to docs/media/ — SKIPPED (optional; Playwright MCP here records no video)
 - [x] [S7][R] README (all sections; "mechanism demo on synthetic data"; "structure-tested, not import-tested in n8n"; LinkedIn contact only)
 - [x] [S7][R] docs/COMPLIANCE.md complete
-- [ ] [S7][R] security-auditor final sign-off in docs/SECURITY.md; commit
+- [x] [S7][R] security-auditor final sign-off in docs/SECURITY.md; commit
 
 ## Step 8: Review, DoD, retro
 - [ ] [S8][R] /code-review or fresh read-only subagent on scaffold..HEAD; fix or log

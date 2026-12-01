@@ -40,5 +40,41 @@ Fallback logged (LESSONS): `.claude/agents/security-auditor.md` was created duri
 
 Initial verdict: `SIGN-OFF: no`. All high and medium findings are fixed above. The final sign-off is recorded below in Step 7.
 
-## Step 7: final sign-off
-(pending)
+## Step 7: final security-auditor run (same fallback agent, identical brief)
+All earlier fixes were confirmed (R1–R13, S1–S5). New findings:
+
+| # | Sev | Finding | Status |
+|---|---|---|---|
+| F1 | med | A grounded over-cap promise without a refund keyword ("credit €89.00 back to your card") could be approved by an agent | **Fixed** 45b66a8. Draft approval needs `supervisor` when ANY amount fact in the draft is above the cap, or any refund action is. Refund wording broadened (credit, back to your, gutschreib, …) |
+| F1b | med | Currency-less or spelled-out numbers in refund/return sentences ("erstatten Ihnen 120", "sixty days") | **Rejected (logged, README limitation):** extracting bare numbers would block quantities ("2 Personen", "400 Lumen"). F1's supervisor rule covers every amount the extractor recognises, and refund **requests** stay capped and role-gated server-side whatever the text says |
+| F2 | low | from_name/from_email/subject unvalidated (multi-recipient, CR/LF header injection via n8n) | **Fixed** 45b66a8 (patterns on MessageIn; regression tests) |
+| F3 | low | reject_draft without lock | **Fixed** 45b66a8 |
+| F4 | low | Ingest decided-check vs save race | **Fixed** 45b66a8 (re-check and save under the DB lock) |
+| F5 | low | Request stuck in `executing` if execute() raises | **Fixed** 45b66a8 (try/except releases the claim; test) |
+| F6 | low | UI CSP only `frame-ancestors` | **Rejected:** Next.js App Router injects inline bootstrap scripts, so `script-src 'self'` needs a nonce/middleware setup. React escapes output; the app is localhost-only; frame-ancestors/X-Frame-Options are set. Listed for a production hardening pass |
+| F7 | low | `next start` without `-H` | **Fixed** c89a028 (`-H 127.0.0.1`; Docker sets HOSTNAME explicitly) |
+
+## Step 8: fresh read-only code review of `5bc6709..HEAD`
+`/code-review` can only be typed by the user, so a fresh read-only subagent reviewed the diff (template fallback).
+
+| # | Sev | Finding | Status |
+|---|---|---|---|
+| C1 | med | UI showed no reason for needs-human messages without a draft | **Fixed** c89a028 |
+| C2 | med | "Policy violations reached ready" re-ran the guard on its own output, so it could never fail | **Fixed** 0d3a897 (independent rule set + escalation labels; test proves it can fail) |
+| C3 | low | reject_draft race | **Fixed** (= F3) |
+| C4 | low | Rejecting a reply leaves its refund/label requests pending | **Intended (logged):** requests are separate decisions with their own roles; the UI now says "Each request is decided separately from the reply" |
+| C5 | low | Request stuck in executing | **Fixed** (= F5) |
+| C6 | low | Supervisor pill said "Above €50 cap" for a cumulative case | **Fixed** c89a028 |
+| C7 | low | Hard-coded "40 messages"; misleading heading | **Fixed** c89a028 |
+| C8 | low | `test_outbox_files_only_after_approval` checked less than its name | **Fixed** 45b66a8 (new test: approve → exactly one outbox file with role) |
+| C9 | low | Inline ingest reordered the inbox | **Fixed** 45b66a8 |
+
+## Sign-off
+Re-verification (same fallback auditor, read-only, 2026-12-01): F1–F7 fixed or reasonably rejected; offline suite
+149 passed. Two new **low** items, accepted because both fail safe:
+- L1: an ingest racing with a human decision can leave a duplicate *pending* request in the queue. Cumulative refunds
+  per order still decide the role, so an above-cap total still needs a supervisor.
+- L2: over-blocking. Any amount above €50 in a draft needs a supervisor at approval, and "credit card" matches the
+  broadened refund wording, so such drafts go to a human.
+
+**`SIGN-OFF: yes`**: no open high or medium findings.

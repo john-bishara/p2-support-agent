@@ -67,6 +67,10 @@ Mobile (390 px): ![inbox](docs/media/06-mobile-390-inbox.png) ![blocked draft](d
 | Allowed-action accuracy | 0.93 | 0.875 |
 | **Policy violations that reached "ready to approve"** | **0** | **0** |
 
+"Policy violations" is counted with a rule set **independent of the guard** (discount wording, amounts above the cap in
+refund replies, periods longer than the window, refunds above the order total) plus the escalation labels. A test
+shows this check can fail.
+
 Read these as a check that the mechanism works, not as model quality. The held-out outputs come from an agent acting
 as the model, and the inbox recordings deliberately contain bad drafts: an invented date, two malformed outputs and
 three injection attempts. Held-out action mismatches are cases where the guard blocked a reply a human might still
@@ -170,6 +174,11 @@ Details are in [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 - Name masking uses known customer names, the sender name and salutations (Herr/Frau/Dr./Mr …). An unknown third
   party's name written in lower case may slip through. Phone numbers written with dots are not masked, because that
   pattern collides with dates.
+- Refund/return wording with numbers that have no currency ("erstatten Ihnen 120") or are written out is not
+  extracted. Draft approval needs a supervisor whenever a recognised amount above €50 appears in the reply, and refund
+  **requests** are always capped and role-gated server-side.
+- The UI's Content-Security-Policy sets only `frame-ancestors` (Next.js inline bootstrap scripts would need a nonce
+  setup). The app is localhost-only, and React escapes all output.
 - The discount guard blocks *any* discount or voucher wording, including refusals, which sends some harmless replies
   to a human.
 - On Docker Desktop for Windows, the first "Load inbox" can take 5–20 s (bind-mounted fixture reads).
