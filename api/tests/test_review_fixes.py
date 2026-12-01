@@ -229,10 +229,14 @@ def test_over_cap_amount_in_reply_needs_supervisor_whatever_the_wording() -> Non
     assert "blocked: exceeds policy cap €50" in policy_guard.check(reply, [], POLICY, {"1043": ORDERS["1043"]}).reasons
 
 
-def test_product_price_reply_is_agent_approvable(client: Any, ingested: Any) -> None:
+def test_product_price_reply_above_cap_needs_supervisor(client: Any, ingested: Any) -> None:
+    # Reversed on purpose (review finding 2): ANY amount above the cap in a reply needs a supervisor, whatever
+    # the verb. A product price of €139.00 is therefore supervisor-approvable only (fail closed).
     m = ingested["msg-017"]  # product question stating €139.00, no refund wording
     assert m["status"] == "ready_to_approve"
-    assert client.post(f"/api/drafts/{m['draft']['id']}/approve", headers=AGENT).status_code == 200
+    assert m["draft"]["required_role"] == "supervisor"
+    assert client.post(f"/api/drafts/{m['draft']['id']}/approve", headers=AGENT).status_code == 403
+    assert client.post(f"/api/drafts/{m['draft']['id']}/approve", headers=SUPERVISOR).status_code == 200
 
 
 def test_refund_reply_with_amount_above_cap_needs_supervisor(client: Any, ingested: Any) -> None:

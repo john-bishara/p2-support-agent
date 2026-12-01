@@ -183,6 +183,8 @@ class Pipeline:
             "tool_results_used": tool_results,
             "grounding": {"ok": ground.ok, "reasons": ground.reasons, "facts": ground.facts},
             "guard": {"ok": guard.ok if parsed else False, "reasons": guard.reasons},
+            "required_role": (policy_guard.required_role(parsed["reply"], parsed["actions"], self.policy)
+                              if parsed else "supervisor"),
         }
         record["reasons"] = reasons
         record["status"] = "ready_to_approve" if not reasons else "needs_human"

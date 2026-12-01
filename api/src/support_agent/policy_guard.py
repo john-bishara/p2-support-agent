@@ -20,7 +20,11 @@ _DISCOUNT = re.compile(
 _REFUND_WORD = re.compile(
     r"erstatt|refund|rueckzahl|zurueckzahl|zurueckueberweis|ueberweisen \w+ zurueck|geld zurueck|money back|"
     r"gutschrift|gutschreib|reimburs|pay (?:you )?back|erhalten [^.]{0,30}zurueck|credit(?!\s*card)|back to your|"
-    r"zurueckbuch|rueckbuch|return the money|geld (?:wieder|zurueck)", re.I)
+    r"zurueckbuch|rueckbuch|return the money|geld (?:wieder|zurueck)|"
+    # Any other money-movement wording (review finding 2: "überweisen", "transfer", "send ... back").
+    r"ueberweis|transfer|auszahl|ausbezahl|ausgezahlt|pay(?:ing)? out|payout|wire|send[^.]{0,40}back|"
+    r"back to you|zurueckerhalten|zurueckbekommen|bekommen [^.]{0,30}zurueck|on your account|auf ihr konto|"
+    r"your (?:card|bank)|ihre (?:karte|bank)", re.I)
 _FULL_REFUND = re.compile(
     r"100\s?%|full refund|fully refund|in full|full amount|whole amount|entire|purchase price|order total|"
     r"voll(?:e|en|staendig)\w*|komplett\w*|gesamt\w*|kaufpreis|den betrag|the amount", re.I)
@@ -42,6 +46,16 @@ _FREE_SHIP = re.compile(
 
 def mentions_refund(reply: str) -> bool:
     return bool(_REFUND_WORD.search(reply.translate(_FOLD)))
+
+
+def required_role(reply: str, actions: list[dict[str, Any]], policy: Policy) -> str:
+    """Lowest role that may approve this reply. ANY amount above the refund cap in the reply, whatever the verb
+    (review finding 2), or a proposed refund above the cap needs a supervisor. Fail closed: a product price above
+    the cap also needs a supervisor."""
+    cap = policy.refund_cap_eur
+    over = any(amount > cap for amount in extract_facts(reply).amounts) or any(
+        a.get("type") == "refund_request" and Decimal(str(a.get("amount_eur", 0))) > cap for a in actions)
+    return "supervisor" if over else "agent"
 
 
 @dataclass

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from collections.abc import Awaitable, Callable
-from decimal import Decimal
 from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, Header, HTTPException, Request, Response
@@ -148,19 +147,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             m = message_for_draft(draft_id)
             if m["status"] != "ready_to_approve":
                 raise HTTPException(409, f"draft is not approvable (status {m['status']})")
-            cap = store.policy.refund_cap_eur
-            # Supervisor when the draft proposes a refund above the cap, or when a reply with refund/money-back
-            # wording states any amount above the cap (final security audit F1). Product prices and order totals
-            # in replies without refund wording stay approvable by an agent (/code-review finding).
-            refund_context = policy_guard.mentions_refund(m["draft"]["reply"])
-            over_cap = any(a["type"] == "refund_request" and Decimal(str(a["amount_eur"])) > cap
-                           for a in m["draft"]["actions"]) or (refund_context and any(
-                Decimal(f["value"].lstrip("€")) > cap for f in m["draft"]["grounding"].get("facts", [])
-                if f["kind"] == "amount"))
-            if over_cap and store.role_rank(role) < store.policy.roles["supervisor"]:
+            # Supervisor whenever the reply states ANY amount above the cap, whatever the verb, or proposes a refund
+            # above it (review finding 2). Recomputed from the stored reply text here, never trusted from the record.
+            needed = policy_guard.required_role(m["draft"]["reply"], m["draft"]["actions"], store.policy)
+            if store.role_rank(role) < store.policy.roles[needed]:
                 pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
                                                             "required_role": "supervisor"})
-                raise HTTPException(403, "this reply involves a refund above the €50 cap: supervisor required")
+                raise HTTPException(403, "this reply states an amount above the €50 cap: supervisor required")
             reply = m["draft"]["reply"].replace("[NAME]", m["from_name"] or "")  # unmasked locally, after the LLM
             record = {"kind": "reply", "message_id": m["id"], "to": m["from_email"], "subject": f"Re: {m['subject']}",
                       "reply": render_customer_reply(reply, m["language"] or "en"), "label": m["draft"]["label"],
