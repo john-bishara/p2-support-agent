@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from conftest import load_inbox
+from conftest import AGENT, load_inbox
 
 from support_agent.config import INTENTS, Settings
 from support_agent.pipeline import Pipeline
@@ -53,5 +53,5 @@ def test_pipeline_is_deterministic(tmp_path: Path) -> None:
 
 
 def test_ingest_rejects_invalid_messages(client: Any) -> None:
-    r = client.post("/api/messages/ingest", json={"source": "inline", "messages": [{"id": "x"}]})
+    r = client.post("/api/messages/ingest", json={"source": "inline", "messages": [{"id": "x"}]}, headers=AGENT)
     assert r.status_code == 422

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Awaitable, Callable
+from decimal import Decimal
 from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, Header, HTTPException, Request, Response
@@ -14,6 +15,8 @@ from .approvals import ApprovalError
 from .config import Settings, load_settings
 from .mcp_actions import ActionTools
 from .pipeline import Pipeline, render_customer_reply
+
+ALLOWED_ORIGINS = {"http://localhost:3002", "http://127.0.0.1:3002"}
 
 ROI_DEFAULTS: dict[str, dict[str, Any]] = {
     "tickets_per_month": {"value": 1000, "estimate": True, "source": "ESTIMATE, small shop"},
@@ -62,6 +65,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def security(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         if request.headers.get("host", "") not in allowed_hosts:
             return JSONResponse({"detail": "invalid host header"}, status_code=400)
+        origin = request.headers.get("origin")
+        if request.method not in ("GET", "HEAD", "OPTIONS") and origin is not None and origin not in ALLOWED_ORIGINS:
+            return JSONResponse({"detail": "cross-origin request refused"}, status_code=403)
         response = await call_next(request)
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
@@ -95,7 +101,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"mode": settings.mode, "label": label, "note": settings.mode_note}
 
     @app.post("/api/messages/ingest")
-    def ingest(body: IngestIn) -> dict[str, Any]:
+    def ingest(body: IngestIn, x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        check_role(x_demo_role)  # ingest is a state change: require a role (security audit finding)
         if body.source == "inline":
             if not body.messages:
                 raise HTTPException(422, "messages required for inline ingest")
@@ -125,19 +132,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/drafts/{draft_id}/approve")
     def approve_draft(draft_id: str, x_demo_role: RoleHeader = None) -> dict[str, Any]:
         role = check_role(x_demo_role)
-        m = message_for_draft(draft_id)
-        if m["status"] != "ready_to_approve":
-            raise HTTPException(409, f"draft is not approvable (status {m['status']})")
-        reply = m["draft"]["reply"].replace("[NAME]", m["from_name"] or "")  # unmasked locally, after the LLM
-        record = {"kind": "reply", "message_id": m["id"], "to": m["from_email"],
-                  "reply": render_customer_reply(reply, m["language"] or "en"), "label": m["draft"]["label"],
-                  "approved_by_role": role, "sent": False,
-                  "note": "Approved reply stored in the outbox. Nothing was sent."}
-        store.write_outbox(f"reply-{m['id']}", record)
-        m["status"] = "approved"
-        pipeline.db.save_message(_position(pipeline, m["id"]), m)
-        pipeline.db.audit("draft_approved", {"message_id": m["id"], "role": role})
-        return {"ok": True, "nothing_sent": True, "outbox_file": f"reply-{m['id']}.json"}
+        with pipeline.db.lock:  # check-then-act under one lock (review finding: approval race)
+            m = message_for_draft(draft_id)
+            if m["status"] != "ready_to_approve":
+                raise HTTPException(409, f"draft is not approvable (status {m['status']})")
+            over_cap = any(a["type"] == "refund_request" and Decimal(str(a["amount_eur"])) > store.policy.refund_cap_eur
+                           for a in m["draft"]["actions"])
+            if over_cap and store.role_rank(role) < store.policy.roles["supervisor"]:
+                pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
+                                                            "required_role": "supervisor"})
+                raise HTTPException(403, "this draft proposes a refund above the cap: supervisor required")
+            reply = m["draft"]["reply"].replace("[NAME]", m["from_name"] or "")  # unmasked locally, after the LLM
+            record = {"kind": "reply", "message_id": m["id"], "to": m["from_email"], "subject": f"Re: {m['subject']}",
+                      "reply": render_customer_reply(reply, m["language"] or "en"), "label": m["draft"]["label"],
+                      "approved_by_role": role, "sent": False,
+                      "note": "Approved reply stored in the outbox. Nothing was sent."}
+            store.write_outbox(f"reply-{m['id']}", record)
+            m["status"] = "approved"
+            pipeline.db.save_message(_position(pipeline, m["id"]), m)
+            pipeline.db.audit("draft_approved", {"message_id": m["id"], "role": role})
+        return {"ok": True, "nothing_sent": True, "outbox_file": f"reply-{m['id']}.json", "record": record}
 
     @app.post("/api/drafts/{draft_id}/reject")
     def reject_draft(draft_id: str, body: RejectIn | None = None, x_demo_role: RoleHeader = None) -> dict[str, Any]:
@@ -170,6 +184,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             for p in sorted(settings.outbox_dir.glob("*.json")):
                 items.append({"file": p.name, **json.loads(p.read_text(encoding="utf-8"))})
         return {"items": items}
+
+    @app.get("/api/outbox/replies/{message_id}")
+    def outbox_reply(message_id: str) -> dict[str, Any]:
+        """The human-approved reply record (what an external sender such as n8n may send, and nothing else)."""
+        m = message_or_404(message_id)
+        path = settings.outbox_dir / f"reply-{m['id']}.json"
+        if m["status"] != "approved" or not path.exists():
+            raise HTTPException(404, "no approved reply for this message")
+        return dict(json.loads(path.read_text(encoding="utf-8")))
 
     @app.get("/api/audit")
     def audit() -> dict[str, Any]:

@@ -17,7 +17,8 @@ def test_offline_demo_script(client: Any, settings: Settings) -> None:
     mode = client.get("/api/mode").json()
     assert mode["mode"] == "offline" and mode["label"] == "OFFLINE (recorded AI)"
     # 2. load inbox
-    msgs = {m["id"]: m for m in client.post("/api/messages/ingest", json={"source": "fixtures"}).json()["messages"]}
+    loaded = client.post("/api/messages/ingest", json={"source": "fixtures"}, headers=AGENT).json()
+    msgs = {m["id"]: m for m in loaded["messages"]}
     assert len(msgs) == 40
     assert sum(m["status"] == "escalated" for m in msgs.values()) == 4
     # 3. order-status draft for #1043 is grounded; approve -> outbox, nothing sent

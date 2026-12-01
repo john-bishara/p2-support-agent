@@ -37,7 +37,7 @@ def client(settings: Settings) -> Any:
 
 @pytest.fixture
 def ingested(client: Any) -> dict[str, dict[str, Any]]:
-    r = client.post("/api/messages/ingest", json={"source": "fixtures"})
+    r = client.post("/api/messages/ingest", json={"source": "fixtures"}, headers=AGENT)
     assert r.status_code == 200, r.text
     return {m["id"]: m for m in r.json()["messages"]}
 
