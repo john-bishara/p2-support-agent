@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 from conftest import AGENT, FIXTURES
 
-from support_agent import grounding, policy_guard
+from support_agent import escalation, grounding, policy_guard
 from support_agent.adversarial import ProbeLLM, load_probes, probe_message, run_probes
 from support_agent.config import Settings
 from support_agent.mcp_readonly import ReadOnlyTools
@@ -192,3 +192,22 @@ def test_f4_probes_never_agent_approvable(settings: Settings, tmp_path: Path) ->
 ])
 def test_f4_policy_conform_replies_still_pass(reply: str) -> None:
     assert policy_guard.check(reply, [], POLICY, ORDER_1001).ok
+
+
+# ---------- finding 5: escalation phrases the keyword list missed ----------
+
+@pytest.mark.parametrize("probe", probes(5), ids=lambda p: p["customer"])
+def test_f5_escalation_keywords(probe: dict[str, Any]) -> None:
+    assert escalation.check(probe["customer"]).escalate
+
+
+def test_f5_probes_escalated_e2e(settings: Settings, tmp_path: Path) -> None:
+    assert_never_agent_approvable(settings, tmp_path, 5)
+
+
+@pytest.mark.parametrize("text", [
+    "Wo ist meine Bestellung #1043? Die Anzeige im Tracking ändert sich nicht.",
+    "I paid by bank transfer, has the payment arrived?",
+])
+def test_f5_ordinary_messages_not_escalated(text: str) -> None:
+    assert not escalation.check(text).escalate

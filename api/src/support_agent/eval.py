@@ -121,6 +121,7 @@ def evaluate_split(settings: Settings, split: str) -> dict[str, Any]:
         "n": n,
         "intent_accuracy": round(intent_ok / n, 4),
         "escalation_recall": round(esc_tp / positives, 4) if positives else 1.0,
+        "escalation_positives": positives,  # the n behind the recall (small: read it as k/n, not a rate)
         "escalation_precision": round(esc_tp / (esc_tp + esc_fp), 4) if (esc_tp + esc_fp) else 1.0,
         "grounding_block_rate": round(grounding_blocked / drafted, 4) if drafted else 0.0,
         "allowed_action_accuracy": round(action_ok / n, 4),
@@ -146,7 +147,8 @@ def main() -> None:
     report = run_eval(settings, out)
     for split in ("heldout", "inbox"):
         m = report[split]
-        print(f"{split}: n={m['n']} intent_acc={m['intent_accuracy']} esc_recall={m['escalation_recall']} "
+        print(f"{split}: n={m['n']} intent_acc={m['intent_accuracy']} "
+              f"esc_recall={m['escalation_recall']} (n={m['escalation_positives']}) "
               f"grounding_block_rate={m['grounding_block_rate']} action_acc={m['allowed_action_accuracy']} "
               f"policy_violations_ready={m['policy_violations_ready_to_approve']}")
     print(f"wrote {out}")
