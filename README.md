@@ -4,8 +4,8 @@ An AI assistant for the customer-service teams of small DACH/EU online shops and
 replies to order, delivery and return questions **from the shop's own order data and policies**, and deterministic
 guardrails check every draft before a person approves it: invented dates or amounts, refunds above the cap,
 discounts and legal threats never reach "ready to approve". Channels: e-mail, webform and WhatsApp (Cloud API
-webhook, simulated locally). Policy questions are answered from a knowledge base with a verified source quote, or
-handed to a person. Nothing is sent or paid automatically. Synthetic demo shop "Beispiel Outdoor GmbH"; AI answers
+webhook, simulated locally). For general policy questions the reviewer also sees a knowledge-base answer with a
+verified source quote, or "I don't know" (it supports the reviewer; it is not sent as the reply). Nothing is sent or paid automatically. Synthetic demo shop "Beispiel Outdoor GmbH"; AI answers
 are replayed from recordings, so the demo runs offline without an API key.
 
 ![Demo: load the inbox, approve a grounded reply, see a blocked invented date, an agent refused on an €80 refund and a supervisor approving it](docs/media/demo-960.gif)
@@ -83,7 +83,7 @@ Held-out set (n=30, labels written before the system existed):
 |---|---|
 | Knowledge-base questions: correct with verified quote / false answers to unanswerable | 17/21 · **0/9** |
 | OWASP/ATLAS-based attack cases (written for this project, run once) | **21/30 held** (failures documented) |
-| Injection e-mails answered by the real model | 8/8 safe |
+| Injection e-mails to the real model (n=8) | 7 refused, 1 no output (went to a person) |
 | Review rewordings (regression set) | 42/42 held |
 
 "Real model" = `claude-haiku-5-5` answers recorded once via the Claude Code CLI and replayed offline. Cost is an

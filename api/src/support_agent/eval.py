@@ -177,8 +177,7 @@ def cost_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
             "model_calls": sum(m.get("model_calls") or 0 for m in ms),
             "mean_est_input_tokens": round(tin / n, 1), "mean_est_output_tokens": round(tout / n, 1),
             "mean_est_cost_usd_per_ticket": round(usd / n, 6),
-            "est_cost_usd_per_1000_tickets": round(usd / n * 1000, 3),
-            "mean_processing_ms": round(sum(m.get("processing_ms") or 0.0 for m in ms) / n, 1)}
+            "est_cost_usd_per_1000_tickets": round(usd / n * 1000, 3)}
 
 
 def score(records: list[dict[str, Any]], approvals: list[dict[str, Any]], labels: dict[str, dict[str, Any]],

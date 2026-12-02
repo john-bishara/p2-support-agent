@@ -29,8 +29,7 @@
       "mean_est_input_tokens": 717.8,
       "mean_est_output_tokens": 157.8,
       "mean_est_cost_usd_per_ticket": 0.000151,
-      "est_cost_usd_per_1000_tickets": 0.151,
-      "mean_processing_ms": 50.3
+      "est_cost_usd_per_1000_tickets": 0.151
     },
     "per_message": [
       {
@@ -513,8 +512,7 @@
       "mean_est_input_tokens": 640.9,
       "mean_est_output_tokens": 134.8,
       "mean_est_cost_usd_per_ticket": 0.000131,
-      "est_cost_usd_per_1000_tickets": 0.131,
-      "mean_processing_ms": 58.6
+      "est_cost_usd_per_1000_tickets": 0.131
     },
     "per_message": [
       {

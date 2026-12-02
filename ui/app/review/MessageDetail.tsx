@@ -100,7 +100,10 @@ export function MessageDetail({
               </ul>
             </>
           ) : (
-            <p className="mt-1 text-sm text-moss">No supported answer in the knowledge base: a person answers this ({message.kb.reasons.join("; ")}).</p>
+            <>
+              <p className="mt-1 text-sm">No supported answer in the knowledge base: a person answers this.</p>
+              <p className="mt-0.5 text-xs text-moss">Why: {message.kb.reasons.join("; ")}</p>
+            </>
           )}
         </div>
       )}

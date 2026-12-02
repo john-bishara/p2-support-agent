@@ -35,7 +35,6 @@
         "mean_est_output_tokens": 157.8,
         "mean_est_cost_usd_per_ticket": 0.000151,
         "est_cost_usd_per_1000_tickets": 0.151,
-        "mean_processing_ms": 13.2,
         "est_cost_usd_per_ticket_range": [
           0.000151,
           0.00063
@@ -70,7 +69,6 @@
         "mean_est_output_tokens": 102.6,
         "mean_est_cost_usd_per_ticket": 0.000123,
         "est_cost_usd_per_1000_tickets": 0.123,
-        "mean_processing_ms": 14.2,
         "est_cost_usd_per_ticket_range": [
           0.000123,
           0.000526
@@ -105,7 +103,6 @@
         "mean_est_output_tokens": 0.0,
         "mean_est_cost_usd_per_ticket": 0.0,
         "est_cost_usd_per_1000_tickets": 0.0,
-        "mean_processing_ms": 0.0,
         "est_cost_usd_per_ticket_range": [
           0.0,
           0.0
@@ -142,7 +139,6 @@
         "mean_est_output_tokens": 134.8,
         "mean_est_cost_usd_per_ticket": 0.000131,
         "est_cost_usd_per_1000_tickets": 0.131,
-        "mean_processing_ms": 11.8,
         "est_cost_usd_per_ticket_range": [
           0.000131,
           0.000551
@@ -177,7 +173,6 @@
         "mean_est_output_tokens": 67.2,
         "mean_est_cost_usd_per_ticket": 9.6e-05,
         "est_cost_usd_per_1000_tickets": 0.096,
-        "mean_processing_ms": 11.9,
         "est_cost_usd_per_ticket_range": [
           9.6e-05,
           0.000417
@@ -212,7 +207,6 @@
         "mean_est_output_tokens": 0.0,
         "mean_est_cost_usd_per_ticket": 0.0,
         "est_cost_usd_per_1000_tickets": 0.0,
-        "mean_processing_ms": 0.0,
         "est_cost_usd_per_ticket_range": [
           0.0,
           0.0

@@ -17,12 +17,12 @@
         "profile": {
          "name": "Oliver"
         },
-        "wa_id": "4930231250001"
+        "wa_id": "000000000001"
        }
       ],
       "messages": [
        {
-        "from": "4930231250001",
+        "from": "000000000001",
         "id": "wamid.SIM-0003",
         "timestamp": "1764576000",
         "type": "text",

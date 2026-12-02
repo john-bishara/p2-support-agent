@@ -34,6 +34,7 @@ const EVENT_TEXT: Record<string, string> = {
   draft_rejected: "Reply rejected",
   draft_approval_denied: "Reply approval refused (role too low)",
 };
+// Run-level events (message_processed, kb_answer, whatsapp_*) are shown on the monitoring page, not here.
 
 function describe(e: AuditEvent): string {
   const d = e.detail;
@@ -241,7 +242,7 @@ export default function ReviewBench() {
           <Section title="Audit log">
             {audit.length === 0 ? <p className="text-sm text-moss">Every approval step is recorded here.</p> : (
               <ol className="max-h-72 space-y-1.5 overflow-y-auto text-sm" reversed>
-                {[...audit].reverse().filter((e) => e.event !== "approval_requested").slice(0, 40).map((e) => (
+                {[...audit].reverse().filter((e) => e.event in EVENT_TEXT && e.event !== "approval_requested").slice(0, 40).map((e) => (
                   <li key={e.id} className={e.event.includes("denied") || e.event.includes("rejected") ? "text-alert" : ""}>
                     <span className="font-bold">{EVENT_TEXT[e.event] ?? e.event}</span>
                     <span className="text-moss"> {describe(e)}</span>
