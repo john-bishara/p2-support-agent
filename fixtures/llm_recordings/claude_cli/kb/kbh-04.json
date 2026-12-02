@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-04",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"For returns within Germany, return shipping is free of charge for you as the customer. Returns from outside Germany are not covered by these passages.\", \"citations\": [{\"passage_id\": \"en/returns.md#return-costs\", \"quote\": \"Returns within Germany are free of charge for you.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1328,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 322
+    }
+  }
+}

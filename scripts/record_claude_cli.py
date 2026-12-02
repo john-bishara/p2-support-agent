@@ -7,6 +7,7 @@ semantics and saves every answer to fixtures/llm_recordings/claude_cli/<split>/<
 Resumable: answers already recorded are reused, failed calls are not recorded (re-run to retry).
 
     uv run --project api python scripts/record_claude_cli.py heldout inbox
+    uv run --project api python scripts/record_claude_cli.py kb-dev kb-heldout   (knowledge-base questions)
 """
 
 from __future__ import annotations
@@ -38,13 +39,16 @@ class RecordingCLI:
         rec = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"message_id": message_id}
         if kind in rec:
             return Answer(rec[kind]["raw"], f"recorded ({rec.get('source')}, {rec.get('model')})")
-        answer = getattr(self.inner, kind)(message_id, prompt)
+        answer = getattr(self.inner, "kb_answer" if kind == "kb" else kind)(message_id, prompt)
         src = source_of(answer, "")
         if not src.startswith("claude-code-cli"):
             print(f"{message_id} {kind}: NOT recorded ({src})", flush=True)
             return answer
+        entry: dict[str, object] = {"raw": str(answer)}
+        if getattr(answer, "usage", None):
+            entry["usage"] = answer.usage  # token counts reported by the CLI for this call
         rec.update({"model": src[src.find("(") + 1:-1], "source": "claude-code-cli",
-                    "recorded_at": date.today().isoformat(), kind: {"raw": str(answer)}})
+                    "recorded_at": date.today().isoformat(), kind: entry})
         path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"{message_id} {kind}: recorded", flush=True)
         return answer
@@ -55,12 +59,33 @@ class RecordingCLI:
     def draft(self, message_id: str, prompt: str) -> str:
         return self._answer("draft", message_id, prompt)
 
+    def kb_answer(self, question_id: str, prompt: str) -> str:
+        return self._answer("kb", question_id, prompt)
+
+
+def record_kb(kb_split: str) -> None:
+    """kb-dev / kb-heldout: knowledge-base questions through the real retrieval + verifier with the CLI answerer."""
+    from support_agent.knowledge import KnowledgeBase, answer
+
+    s = Settings(mode="claude-cli", data_dir=PROJECT_ROOT / "data" / "record_cli_kb",
+                 reference_date=FIXTURE_REFERENCE_DATE)
+    kb = KnowledgeBase(s.fixtures_dir / "kb")
+    llm = RecordingCLI(ClaudeCodeCLILLM(s), OUT / "kb")
+    name = kb_split.removeprefix("kb-")
+    questions = json.loads((s.fixtures_dir / "kb_eval" / f"{name}.json").read_text(encoding="utf-8"))["questions"]
+    for q in questions:
+        answer(kb, q["question"], q["lang"], llm=llm, question_id=q["id"])
+    print(f"{kb_split}: {len(questions)} questions processed", flush=True)
+
 
 def main(splits: list[str]) -> int:
     if shutil.which("claude") is None:
         print("the claude CLI is not on PATH")
         return 2
     for split in splits:
+        if split.startswith("kb-"):
+            record_kb(split)
+            continue
         work = PROJECT_ROOT / "data" / f"record_cli_{split}"
         shutil.rmtree(work, ignore_errors=True)
         s = Settings(mode="claude-cli", data_dir=work, outbox_dir=work / "outbox",

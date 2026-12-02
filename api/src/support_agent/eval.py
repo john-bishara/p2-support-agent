@@ -20,6 +20,7 @@ from .adversarial import load_probes, run_probes
 from .config import FIXTURE_REFERENCE_DATE, PROJECT_ROOT, Settings, load_settings
 from .export_prompts import load_split
 from .grounding import parse_number
+from .kb_eval import evaluate_kb
 from .pipeline import Pipeline
 
 NOTE = ("mechanism demo on synthetic data and recorded AI outputs (offline); scripted recordings, produced from "
@@ -263,6 +264,17 @@ def main() -> None:
     print(f"adversarial: {adv['passed']}/{adv['n']} probes held (draft never agent-approvable / escalated); "
           f"independent check flags {adv['independent_check_flags_draft_probes']}/{adv['draft_probes']} draft probes")
     print(f"wrote {out}")
+    kb_out = PROJECT_ROOT / "docs" / "eval" / "knowledge_base.json"
+    kb_report = {"note": "knowledge-base answers: dev chose the abstention rule; heldout was committed before the "
+                         "code and never tuned on. claude-cli = real answers recorded once, replayed offline.",
+                 **{f"{split}_{a}": evaluate_kb(settings, split, a)
+                    for split in ("dev", "heldout") for a in ("extractive", "claude-cli")}}
+    kb_out.write_text(json.dumps(kb_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for key, m in kb_report.items():
+        if isinstance(m, dict):
+            print(f"kb {key}: correct {m['correct_answers']}/{m['answerable']} answerable, "
+                  f"false answers {m['false_answers']}/{m['unanswerable']} unanswerable, wrong {m['wrong_answers']}")
+    print(f"wrote {kb_out}")
 
 
 if __name__ == "__main__":

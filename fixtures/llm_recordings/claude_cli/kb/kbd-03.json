@@ -1,0 +1,15 @@
+{
+  "message_id": "kbd-03",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Yes. Beispiel Outdoor GmbH gives a voluntary 5-year guarantee on the poles of its tents, starting from the purchase date. The guarantee does not cover damage caused by storms, fire or incorrect pitching.\", \"citations\": [{\"passage_id\": \"en/warranty.md#tent-pole-guarantee\", \"quote\": \"In addition, we give a voluntary 5-year guarantee on the poles of our tents, starting from the purchase date.\"}, {\"passage_id\": \"en/warranty.md#tent-pole-guarantee\", \"quote\": \"The guarantee does not cover damage caused by storms, fire or incorrect pitching.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1337,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 446
+    }
+  }
+}

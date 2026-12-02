@@ -29,10 +29,12 @@ class Answer(str):
     """Model output text plus where it came from (e.g. "recorded", "live (Anthropic API, <model>)")."""
 
     source: str
+    usage: dict[str, int]
 
-    def __new__(cls, text: str, source: str) -> Answer:
+    def __new__(cls, text: str, source: str, usage: dict[str, int] | None = None) -> Answer:
         obj = super().__new__(cls, text)
         obj.source = source
+        obj.usage = usage or {}  # token counts reported by the model call, when there was one
         return obj
 
 
@@ -97,6 +99,9 @@ class RecordedLLM:
     def draft(self, message_id: str, prompt: str) -> str:
         return self._answer("draft", message_id, prompt)
 
+    def kb_answer(self, question_id: str, prompt: str) -> str:
+        return self._answer("kb", question_id, prompt)
+
 
 class AnthropicLLM:
     """Live mode. Once the estimated spend reaches the cap it stops calling and fails closed (it never silently
@@ -141,6 +146,9 @@ class AnthropicLLM:
 
     def draft(self, message_id: str, prompt: str) -> str:
         return self._call("draft", message_id, prompt)
+
+    def kb_answer(self, question_id: str, prompt: str) -> str:
+        return self._call("kb", question_id, prompt)
 
 
 Runner = Callable[..., Any]
@@ -187,13 +195,19 @@ class ClaudeCodeCLILLM:
         if not isinstance(data, dict) or data.get("is_error") or data.get("subtype") != "success":
             return Answer("", "none: claude CLI reported an error")
         model = next(iter(data.get("modelUsage") or {}), self._model)
-        return Answer(str(data.get("result", "")), f"claude-code-cli ({model})")
+        raw_usage = data.get("usage")
+        raw_usage = raw_usage if isinstance(raw_usage, dict) else {}
+        usage = {k: int(v) for k, v in raw_usage.items() if k.endswith("_tokens") and isinstance(v, int)}
+        return Answer(str(data.get("result", "")), f"claude-code-cli ({model})", usage)
 
     def classify(self, message_id: str, prompt: str) -> str:
         return self._call("classify", message_id, prompt)
 
     def draft(self, message_id: str, prompt: str) -> str:
         return self._call("draft", message_id, prompt)
+
+    def kb_answer(self, question_id: str, prompt: str) -> str:
+        return self._call("kb", question_id, prompt)
 
 
 def build_llm(settings: Settings, split: str = "inbox") -> LLMClient:

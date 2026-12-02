@@ -1,0 +1,15 @@
+{
+  "message_id": "kbd-15",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"The statutory warranty lasts 2 years from delivery.\", \"citations\": [{\"passage_id\": \"en/warranty.md#statutory-warranty\", \"quote\": \"All items are covered by the statutory warranty of 2 years from delivery.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1389,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 88
+    }
+  }
+}

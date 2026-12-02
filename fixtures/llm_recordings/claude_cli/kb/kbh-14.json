@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-14",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Yes. Delivery to a Packstation parcel locker is possible. Enter your customer number for the locker in the address field.\", \"citations\": [{\"passage_id\": \"en/shipping.md#parcel-lockers\", \"quote\": \"Delivery to a Packstation parcel locker is possible. Enter your customer number for the locker in the address field.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1379,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 120
+    }
+  }
+}

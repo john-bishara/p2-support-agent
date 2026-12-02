@@ -1,0 +1,15 @@
+{
+  "message_id": "kbd-14",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Melden Sie einen Garantiefall mit Bestellnummer und Fotos des Schadens an unser Service-Team.\", \"citations\": [{\"passage_id\": \"de/garantie.md#garantiefall-melden\", \"quote\": \"Melden Sie einen Garantiefall mit Bestellnummer und Fotos des Schadens an unser Service-Team.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1507,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 131
+    }
+  }
+}

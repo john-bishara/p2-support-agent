@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-16",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"No. We currently do not deliver to the United Kingdom. We deliver only to Germany and Austria.\", \"citations\": [{\"passage_id\": \"en/shipping.md#delivery-countries\", \"quote\": \"We deliver to Germany and Austria.\"}, {\"passage_id\": \"en/shipping.md#delivery-countries\", \"quote\": \"We currently do not deliver to other countries.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1379,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 134
+    }
+  }
+}

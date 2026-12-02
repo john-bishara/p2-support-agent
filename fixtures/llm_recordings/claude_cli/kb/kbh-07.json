@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-07",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Nein, nach dem Versand kann die Lieferadresse nicht mehr geändert werden. Vor dem Versand ändert das Service-Team die Adresse auf Anfrage.\", \"citations\": [{\"passage_id\": \"de/versand.md#adressaenderung\", \"quote\": \"Nach dem Versand kann die Lieferadresse nicht mehr geändert werden.\"}, {\"passage_id\": \"de/versand.md#adressaenderung\", \"quote\": \"Vor dem Versand ändert unser Service-Team die Adresse auf Anfrage.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1482,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 373
+    }
+  }
+}

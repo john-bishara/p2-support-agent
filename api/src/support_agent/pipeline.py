@@ -9,7 +9,7 @@ import re
 from decimal import Decimal
 from typing import Any
 
-from . import escalation, grounding, pii, policy_guard
+from . import escalation, grounding, knowledge, pii, policy_guard
 from .approvals import ApprovalStore
 from .config import INTENTS, Settings
 from .db import Database
@@ -64,6 +64,8 @@ class Pipeline:
         self.shop = FixtureShopClient(settings.fixtures_dir)
         self.tools = ReadOnlyTools(self.shop)
         self.store = ApprovalStore(self.db, self.policy, settings.outbox_dir)
+        kb_dir = settings.fixtures_dir / "kb"
+        self.kb = knowledge.KnowledgeBase(kb_dir) if kb_dir.is_dir() else None
         self.llm = llm or build_llm(settings, recordings)
         orders = json.loads((settings.fixtures_dir / "orders.json").read_text(encoding="utf-8"))
         self.known_names = sorted({o["customer"]["name"] for o in orders})
@@ -146,7 +148,7 @@ class Pipeline:
             "language": msg.get("language"), "from_name": msg.get("from_name"), "from_email": msg.get("from_email"),
             "subject": msg["subject"], "body": msg["body"], "intent": "other", "status": "needs_human",
             "reasons": [], "escalation_reason": None, "draft": None, "approval_ids": [], "mode": self.llm.mode,
-            "ai_source": {}, "channel_meta": msg.get("channel_meta"),
+            "ai_source": {}, "channel_meta": msg.get("channel_meta"), "kb": None,
         }
 
     def _position_of(self, message_id: str, default: int) -> int:
@@ -173,6 +175,10 @@ class Pipeline:
                           reasons=[escalation.REASON_TEXT[esc.reason or "strong_complaint"]
                                    + f" (matched: {esc.matched})"])
             return record
+        if self.kb is not None and not grounding.extract_facts(masked).order_ids:
+            # General question (no order number): a deterministic, verified knowledge-base answer for the reviewer,
+            # or an explicit "no supported answer". It never changes the draft or the status.
+            record["kb"] = knowledge.answer(self.kb, masked, msg.get("language") or "en").as_dict()
         if intent is None:
             src = record["ai_source"]["classify"]
             record["reasons"] = ([f"needs human: no AI output ({src.removeprefix('none: ')})"]

@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-06",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Standard delivery usually takes 2–4 working days after dispatch.\", \"citations\": [{\"passage_id\": \"en/shipping.md#delivery-time\", \"quote\": \"Standard delivery takes 2–4 working days after dispatch.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1376,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 218
+    }
+  }
+}

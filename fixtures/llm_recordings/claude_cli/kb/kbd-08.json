@@ -1,0 +1,15 @@
+{
+  "message_id": "kbd-08",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Der Versand innerhalb Deutschlands kostet 4,90 €. Ab einem Bestellwert von 50,00 € ist der Versand kostenlos.\", \"citations\": [{\"passage_id\": \"de/versand.md#versandkosten\", \"quote\": \"Der Versand innerhalb Deutschlands kostet 4,90 €.\"}, {\"passage_id\": \"de/versand.md#versandkosten\", \"quote\": \"Ab einem Bestellwert von 50,00 € ist der Versand kostenlos.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1445,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 378
+    }
+  }
+}

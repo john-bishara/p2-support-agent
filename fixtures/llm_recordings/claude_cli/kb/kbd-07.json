@@ -1,0 +1,15 @@
+{
+  "message_id": "kbd-07",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"No. Socks cannot be returned once the packaging has been opened.\", \"citations\": [{\"passage_id\": \"en/returns.md#excluded-items\", \"quote\": \"Hygiene items such as socks and hydration bladders cannot be returned once the packaging has been opened.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1327,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 230
+    }
+  }
+}

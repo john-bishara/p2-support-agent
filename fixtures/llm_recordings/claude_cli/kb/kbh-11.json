@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-11",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Nein. Geöffnete Trinkblasen sind von der Rückgabe ausgeschlossen.\", \"citations\": [{\"passage_id\": \"de/rueckgabe.md#ausgenommene-artikel\", \"quote\": \"Hygieneartikel wie Socken und Trinkblasen sind nach dem Öffnen der Verpackung von der Rückgabe ausgeschlossen.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1359,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 304
+    }
+  }
+}

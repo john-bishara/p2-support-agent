@@ -1,0 +1,15 @@
+{
+  "message_id": "kbd-01",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Shipping to Austria costs €9.90, regardless of the order value.\", \"citations\": [{\"passage_id\": \"en/shipping.md#delivery-countries\", \"quote\": \"Shipping to Austria costs €9.90, regardless of the order value.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1371,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 91
+    }
+  }
+}

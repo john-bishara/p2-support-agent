@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-17",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Die Erstattung wird auf das ursprüngliche Zahlungsmittel überwiesen.\", \"citations\": [{\"passage_id\": \"de/rueckgabe.md#erstattung\", \"quote\": \"Die Erstattung erfolgt nach Eingang und Prüfung der Rücksendung auf das ursprüngliche Zahlungsmittel.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1258,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 296
+    }
+  }
+}

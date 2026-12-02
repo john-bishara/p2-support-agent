@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-03",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Ab einem Bestellwert von 50,00 € ist der Versand kostenlos (innerhalb Deutschlands).\", \"citations\": [{\"passage_id\": \"de/versand.md#versandkosten\", \"quote\": \"Ab einem Bestellwert von 50,00 € ist der Versand kostenlos.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1449,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 115
+    }
+  }
+}

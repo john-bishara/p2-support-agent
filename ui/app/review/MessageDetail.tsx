@@ -77,9 +77,33 @@ export function MessageDetail({
           <span className="text-sm text-moss">{message.language === "de" ? "Deutsch" : "English"}</span>
         </div>
         <h2 id="msg-subject" className="mt-2 text-xl font-bold">{message.subject}</h2>
-        <p className="text-sm text-moss">From {message.from_name} &lt;{message.from_email}&gt;</p>
+        <p className="text-sm text-moss">
+          From {message.from_name}
+          {message.channel === "whatsapp" ? " via WhatsApp" : <> &lt;{message.from_email}&gt;</>}
+          {message.channel_meta && !message.channel_meta.sender_verified && " (number not linked to a customer)"}
+        </p>
         <p className="mt-3 max-w-[70ch] whitespace-pre-line text-[15px]">{message.body}</p>
       </div>
+
+      {message.kb && (
+        <div className="rounded-xl border border-line bg-panel p-4">
+          <h3 className="text-base font-bold">Knowledge base</h3>
+          {message.kb.status === "answered" ? (
+            <>
+              <p className="mt-1 max-w-[70ch] text-[15px]">{message.kb.answer}</p>
+              <ul className="mt-2 space-y-1" aria-label="Sources">
+                {message.kb.citations.map((c) => (
+                  <li key={c.passage_id} className="text-sm text-moss">
+                    Source: {c.doc}, section &quot;{c.section}&quot; — <q>{c.quote}</q>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="mt-1 text-sm text-moss">No supported answer in the knowledge base: a person answers this ({message.kb.reasons.join("; ")}).</p>
+          )}
+        </div>
+      )}
 
       {message.status === "needs_human" && !d && (
         <div role="status" className="rounded-xl border-2 border-amber bg-amber-soft p-4">

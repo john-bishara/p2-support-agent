@@ -1,0 +1,15 @@
+{
+  "message_id": "kbd-04",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Ja. Die Lieferung an eine Packstation ist möglich. Geben Sie dazu Ihre Postnummer im Adressfeld an.\", \"citations\": [{\"passage_id\": \"de/versand.md#packstation\", \"quote\": \"Die Lieferung an eine Packstation ist möglich. Geben Sie dazu Ihre Postnummer im Adressfeld an.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1457,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 139
+    }
+  }
+}

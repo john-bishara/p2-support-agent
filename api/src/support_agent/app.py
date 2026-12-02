@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 
-from . import policy_guard, whatsapp
+from . import knowledge, pii, policy_guard, whatsapp
 from .approvals import ApprovalError
 from .config import Settings, load_settings
 from .mcp_actions import ActionTools
@@ -56,6 +56,11 @@ class IngestIn(BaseModel):
         if len(ids) != len(set(ids)):
             raise ValueError("duplicate message ids in one batch")
         return self
+
+
+class KbQuestionIn(BaseModel):
+    question: str = Field(min_length=3, max_length=2000)
+    language: Literal["de", "en"] = "en"
 
 
 class RejectIn(BaseModel):
@@ -239,6 +244,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def audit(x_demo_role: RoleHeader = None) -> dict[str, Any]:
         check_role(x_demo_role)
         return {"events": pipeline.db.list_audit()}
+
+    @app.post("/api/kb/answer")
+    def kb_answer(body: KbQuestionIn, x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        """Knowledge-base answer with verified citations, or an abstention. Offline: the deterministic extractive
+        answerer; live / claude-cli: the model (masked question) behind the same verifier."""
+        check_role(x_demo_role)
+        if pipeline.kb is None:
+            raise HTTPException(503, "no knowledge base configured")
+        question = pii.mask(body.question, pipeline.known_names)
+        llm = pipeline.llm if settings.mode in ("live", "claude-cli") else None
+        result = knowledge.answer(pipeline.kb, question, body.language, llm=llm, question_id="api")
+        pipeline.db.audit("kb_answer", {"status": result.status, "answerer": result.answerer,
+                                        "citations": [c["passage_id"] for c in result.citations]})
+        return result.as_dict()
 
     # ---- WhatsApp Business Cloud API webhook (mocked channel; authenticated by signature, not by role) ----
     @app.get("/api/channels/whatsapp/webhook")

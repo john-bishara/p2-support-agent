@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-29",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Ja, Socken können zurückgegeben werden, solange die Verpackung nicht geöffnet wurde. Die Rückgabe ist innerhalb von 30 Tagen nach Zustellung möglich, und die Ware muss unbenutzt und vollständig sein.\", \"citations\": [{\"passage_id\": \"de/rueckgabe.md#ausgenommene-artikel\", \"quote\": \"Hygieneartikel wie Socken und Trinkblasen sind nach dem Öffnen der Verpackung von der Rückgabe ausgeschlossen.\"}, {\"passage_id\": \"de/rueckgabe.md#rueckgabefrist\", \"quote\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1363,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 653
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-08",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Yes. A size exchange is handled as a return plus a new order, so you would return the jacket and order the bigger size.\", \"citations\": [{\"passage_id\": \"en/returns.md#exchanges\", \"quote\": \"An exchange for a different size is handled as a return plus a new order.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1199,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 293
+    }
+  }
+}

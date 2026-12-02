@@ -1,0 +1,15 @@
+{
+  "message_id": "kbd-02",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Sie haben 30 Tage nach Zustellung Zeit, Artikel zurückzuschicken. Die Ware muss unbenutzt und vollständig sein.\", \"citations\": [{\"passage_id\": \"de/rueckgabe.md#rueckgabefrist\", \"quote\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1244,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 163
+    }
+  }
+}

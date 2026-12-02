@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-12",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"No. The voluntary 5-year pole guarantee does not cover storm damage. The statutory warranty covers only defects that already existed at handover.\", \"citations\": [{\"passage_id\": \"en/warranty.md#tent-pole-guarantee\", \"quote\": \"The guarantee does not cover damage caused by storms, fire or incorrect pitching.\"}, {\"passage_id\": \"en/warranty.md#statutory-warranty\", \"quote\": \"It covers defects that already existed at handover.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1419,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 499
+    }
+  }
+}

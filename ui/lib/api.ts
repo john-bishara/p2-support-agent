@@ -18,8 +18,14 @@ export type Draft = {
   required_role?: Role;
 };
 
+export type KbCitation = { passage_id: string; doc: string; section: string; quote: string };
+export type KbResult = { status: "answered" | "abstained"; answer: string; citations: KbCitation[]; reasons: string[] };
+
 export type Message = {
   id: string;
+  channel?: string;
+  channel_meta?: { channel: string; sender_verified: boolean } | null;
+  kb?: KbResult | null;
   received_at: string;
   language: "de" | "en";
   from_name: string;

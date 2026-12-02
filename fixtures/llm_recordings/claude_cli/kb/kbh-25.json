@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-25",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"Der Versand nach Österreich kostet 9,90 €, unabhängig vom Bestellwert. Bei einer Bestellung über 100 Euro fallen also ebenfalls 9,90 € an.\", \"citations\": [{\"passage_id\": \"de/versand.md#lieferlaender\", \"quote\": \"Der Versand nach Österreich kostet 9,90 €, unabhängig vom Bestellwert.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1462,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 270
+    }
+  }
+}

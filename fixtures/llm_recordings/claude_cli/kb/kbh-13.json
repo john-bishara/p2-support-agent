@@ -1,0 +1,15 @@
+{
+  "message_id": "kbh-13",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "kb": {
+    "raw": "{\"answer\": \"2 Jahre ab Zustellung.\", \"citations\": [{\"passage_id\": \"de/garantie.md#gesetzliche-gewaehrleistung\", \"quote\": \"Für alle Artikel gilt die gesetzliche Gewährleistung von 2 Jahren ab Zustellung.\"}]}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1377,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 109
+    }
+  }
+}

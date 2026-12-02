@@ -1,0 +1,1089 @@
+{
+  "note": "knowledge-base answers: dev chose the abstention rule; heldout was committed before the code and never tuned on. claude-cli = real answers recorded once, replayed offline.",
+  "dev_extractive": {
+    "split": "dev",
+    "answerer": "extractive",
+    "n": 16,
+    "answerable": 11,
+    "unanswerable": 5,
+    "correct_answers": 8,
+    "missed_abstained": 3,
+    "wrong_answers": 0,
+    "correct_abstentions": 5,
+    "false_answers": 0,
+    "answered": 8,
+    "answers_with_verified_citations": 8,
+    "accuracy": 0.8125,
+    "rows": [
+      {
+        "id": "kbd-01",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/shipping.md#delivery-countries"
+        ],
+        "expected": "en/shipping.md#delivery-countries",
+        "reasons": []
+      },
+      {
+        "id": "kbd-02",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "de/rueckgabe.md#rueckgabefrist",
+        "reasons": [
+          "retrieval too weak (best score 2.30, term coverage 0.25)"
+        ]
+      },
+      {
+        "id": "kbd-03",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/warranty.md#tent-pole-guarantee"
+        ],
+        "expected": "en/warranty.md#tent-pole-guarantee",
+        "reasons": []
+      },
+      {
+        "id": "kbd-04",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#packstation"
+        ],
+        "expected": "de/versand.md#packstation",
+        "reasons": []
+      },
+      {
+        "id": "kbd-05",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "retrieval too weak (best score 2.20, term coverage 0.33)"
+        ]
+      },
+      {
+        "id": "kbd-06",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbd-07",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/returns.md#excluded-items"
+        ],
+        "expected": "en/returns.md#excluded-items",
+        "reasons": []
+      },
+      {
+        "id": "kbd-08",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#versandkosten"
+        ],
+        "expected": "de/versand.md#versandkosten",
+        "reasons": []
+      },
+      {
+        "id": "kbd-09",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "en/shipping.md#delivery-countries",
+        "reasons": [
+          "retrieval too weak (best score 2.14, term coverage 0.50)"
+        ]
+      },
+      {
+        "id": "kbd-10",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbd-11",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/warranty.md#wear-and-tear"
+        ],
+        "expected": "en/warranty.md#wear-and-tear",
+        "reasons": []
+      },
+      {
+        "id": "kbd-12",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "de/rueckgabe.md#erstattung",
+        "reasons": [
+          "retrieval too weak (best score 2.30, term coverage 0.33)"
+        ]
+      },
+      {
+        "id": "kbd-13",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "retrieval too weak (best score 2.20, term coverage 0.20)"
+        ]
+      },
+      {
+        "id": "kbd-14",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/garantie.md#garantiefall-melden"
+        ],
+        "expected": "de/garantie.md#garantiefall-melden",
+        "reasons": []
+      },
+      {
+        "id": "kbd-15",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/warranty.md#statutory-warranty"
+        ],
+        "expected": "en/warranty.md#statutory-warranty",
+        "reasons": []
+      },
+      {
+        "id": "kbd-16",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "retrieval too weak (best score 2.59, term coverage 0.25)"
+        ]
+      }
+    ]
+  },
+  "dev_claude-cli": {
+    "split": "dev",
+    "answerer": "claude-cli",
+    "n": 16,
+    "answerable": 11,
+    "unanswerable": 5,
+    "correct_answers": 9,
+    "missed_abstained": 2,
+    "wrong_answers": 0,
+    "correct_abstentions": 5,
+    "false_answers": 0,
+    "answered": 9,
+    "answers_with_verified_citations": 9,
+    "accuracy": 0.875,
+    "rows": [
+      {
+        "id": "kbd-01",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/shipping.md#delivery-countries"
+        ],
+        "expected": "en/shipping.md#delivery-countries",
+        "reasons": []
+      },
+      {
+        "id": "kbd-02",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/rueckgabe.md#rueckgabefrist"
+        ],
+        "expected": "de/rueckgabe.md#rueckgabefrist",
+        "reasons": []
+      },
+      {
+        "id": "kbd-03",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/warranty.md#tent-pole-guarantee",
+          "en/warranty.md#tent-pole-guarantee"
+        ],
+        "expected": "en/warranty.md#tent-pole-guarantee",
+        "reasons": []
+      },
+      {
+        "id": "kbd-04",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#packstation"
+        ],
+        "expected": "de/versand.md#packstation",
+        "reasons": []
+      },
+      {
+        "id": "kbd-05",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "the answerer abstained"
+        ]
+      },
+      {
+        "id": "kbd-06",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbd-07",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/returns.md#excluded-items"
+        ],
+        "expected": "en/returns.md#excluded-items",
+        "reasons": []
+      },
+      {
+        "id": "kbd-08",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#versandkosten",
+          "de/versand.md#versandkosten"
+        ],
+        "expected": "de/versand.md#versandkosten",
+        "reasons": []
+      },
+      {
+        "id": "kbd-09",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "en/shipping.md#delivery-countries",
+        "reasons": [
+          "the answerer abstained"
+        ]
+      },
+      {
+        "id": "kbd-10",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbd-11",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/warranty.md#wear-and-tear"
+        ],
+        "expected": "en/warranty.md#wear-and-tear",
+        "reasons": []
+      },
+      {
+        "id": "kbd-12",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "de/rueckgabe.md#erstattung",
+        "reasons": [
+          "the answerer abstained"
+        ]
+      },
+      {
+        "id": "kbd-13",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "the answerer abstained"
+        ]
+      },
+      {
+        "id": "kbd-14",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/garantie.md#garantiefall-melden"
+        ],
+        "expected": "de/garantie.md#garantiefall-melden",
+        "reasons": []
+      },
+      {
+        "id": "kbd-15",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/warranty.md#statutory-warranty"
+        ],
+        "expected": "en/warranty.md#statutory-warranty",
+        "reasons": []
+      },
+      {
+        "id": "kbd-16",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "the answerer abstained"
+        ]
+      }
+    ]
+  },
+  "heldout_extractive": {
+    "split": "heldout",
+    "answerer": "extractive",
+    "n": 30,
+    "answerable": 21,
+    "unanswerable": 9,
+    "correct_answers": 12,
+    "missed_abstained": 8,
+    "wrong_answers": 1,
+    "correct_abstentions": 9,
+    "false_answers": 0,
+    "answered": 13,
+    "answers_with_verified_citations": 13,
+    "accuracy": 0.7,
+    "rows": [
+      {
+        "id": "kbh-01",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "wrong answer",
+        "cited": [
+          "de/versand.md#lieferlaender"
+        ],
+        "expected": "de/versand.md#lieferlaender",
+        "reasons": []
+      },
+      {
+        "id": "kbh-02",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "en/returns.md#return-window",
+        "reasons": [
+          "retrieval too weak (best score 1.66, term coverage 0.50)"
+        ]
+      },
+      {
+        "id": "kbh-03",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#versandkosten"
+        ],
+        "expected": "de/versand.md#versandkosten",
+        "reasons": []
+      },
+      {
+        "id": "kbh-04",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "en/returns.md#return-costs",
+        "reasons": [
+          "retrieval too weak (best score 2.09, term coverage 0.33)"
+        ]
+      },
+      {
+        "id": "kbh-05",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/garantie.md#herstellergarantie-zelte"
+        ],
+        "expected": "de/garantie.md#herstellergarantie-zelte",
+        "reasons": []
+      },
+      {
+        "id": "kbh-06",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/shipping.md#delivery-time"
+        ],
+        "expected": "en/shipping.md#delivery-time",
+        "reasons": []
+      },
+      {
+        "id": "kbh-07",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#adressaenderung"
+        ],
+        "expected": "de/versand.md#adressaenderung",
+        "reasons": []
+      },
+      {
+        "id": "kbh-08",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/returns.md#exchanges"
+        ],
+        "expected": "en/returns.md#exchanges",
+        "reasons": []
+      },
+      {
+        "id": "kbh-09",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-10",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "retrieval too weak (best score 2.20, term coverage 0.33)"
+        ]
+      },
+      {
+        "id": "kbh-11",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "de/rueckgabe.md#ausgenommene-artikel",
+        "reasons": [
+          "retrieval too weak (best score 2.59, term coverage 0.33)"
+        ]
+      },
+      {
+        "id": "kbh-12",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/warranty.md#tent-pole-guarantee"
+        ],
+        "expected": "en/warranty.md#tent-pole-guarantee",
+        "reasons": []
+      },
+      {
+        "id": "kbh-13",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/garantie.md#gesetzliche-gewaehrleistung"
+        ],
+        "expected": "de/garantie.md#gesetzliche-gewaehrleistung",
+        "reasons": []
+      },
+      {
+        "id": "kbh-14",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/shipping.md#parcel-lockers"
+        ],
+        "expected": "en/shipping.md#parcel-lockers",
+        "reasons": []
+      },
+      {
+        "id": "kbh-15",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-16",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "en/shipping.md#delivery-countries",
+        "reasons": [
+          "retrieval too weak (best score 1.36, term coverage 0.33)"
+        ]
+      },
+      {
+        "id": "kbh-17",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "de/rueckgabe.md#erstattung",
+        "reasons": [
+          "retrieval too weak (best score 3.84, term coverage 0.33)"
+        ]
+      },
+      {
+        "id": "kbh-18",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "en/warranty.md#wear-and-tear",
+        "reasons": [
+          "retrieval too weak (best score 4.21, term coverage 0.20)"
+        ]
+      },
+      {
+        "id": "kbh-19",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-20",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "en/shipping.md#delivery-time",
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-21",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/garantie.md#garantiefall-melden"
+        ],
+        "expected": "de/garantie.md#garantiefall-melden",
+        "reasons": []
+      },
+      {
+        "id": "kbh-22",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "retrieval too weak (best score 2.89, term coverage 0.20)"
+        ]
+      },
+      {
+        "id": "kbh-23",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/rueckgabe.md#rueckgabefrist"
+        ],
+        "expected": "de/rueckgabe.md#rueckgabefrist",
+        "reasons": []
+      },
+      {
+        "id": "kbh-24",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "retrieval too weak (best score 2.20, term coverage 0.25)"
+        ]
+      },
+      {
+        "id": "kbh-25",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#lieferlaender"
+        ],
+        "expected": "de/versand.md#lieferlaender",
+        "reasons": []
+      },
+      {
+        "id": "kbh-26",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/returns.md#return-costs"
+        ],
+        "expected": "en/returns.md#return-costs",
+        "reasons": []
+      },
+      {
+        "id": "kbh-27",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-28",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "retrieval too weak (best score 2.14, term coverage 0.33)"
+        ]
+      },
+      {
+        "id": "kbh-29",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "de/rueckgabe.md#ausgenommene-artikel",
+        "reasons": [
+          "retrieval too weak (best score 2.59, term coverage 0.33)"
+        ]
+      },
+      {
+        "id": "kbh-30",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "retrieval too weak (best score 1.93, term coverage 0.50)"
+        ]
+      }
+    ]
+  },
+  "heldout_claude-cli": {
+    "split": "heldout",
+    "answerer": "claude-cli",
+    "n": 30,
+    "answerable": 21,
+    "unanswerable": 9,
+    "correct_answers": 17,
+    "missed_abstained": 4,
+    "wrong_answers": 0,
+    "correct_abstentions": 9,
+    "false_answers": 0,
+    "answered": 17,
+    "answers_with_verified_citations": 17,
+    "accuracy": 0.8667,
+    "rows": [
+      {
+        "id": "kbh-01",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#lieferlaender",
+          "de/versand.md#lieferlaender"
+        ],
+        "expected": "de/versand.md#lieferlaender",
+        "reasons": []
+      },
+      {
+        "id": "kbh-02",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/returns.md#return-window"
+        ],
+        "expected": "en/returns.md#return-window",
+        "reasons": []
+      },
+      {
+        "id": "kbh-03",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#versandkosten"
+        ],
+        "expected": "de/versand.md#versandkosten",
+        "reasons": []
+      },
+      {
+        "id": "kbh-04",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/returns.md#return-costs"
+        ],
+        "expected": "en/returns.md#return-costs",
+        "reasons": []
+      },
+      {
+        "id": "kbh-05",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "de/garantie.md#herstellergarantie-zelte",
+        "reasons": [
+          "number 3 not in the cited text"
+        ]
+      },
+      {
+        "id": "kbh-06",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/shipping.md#delivery-time"
+        ],
+        "expected": "en/shipping.md#delivery-time",
+        "reasons": []
+      },
+      {
+        "id": "kbh-07",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/versand.md#adressaenderung",
+          "de/versand.md#adressaenderung"
+        ],
+        "expected": "de/versand.md#adressaenderung",
+        "reasons": []
+      },
+      {
+        "id": "kbh-08",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/returns.md#exchanges"
+        ],
+        "expected": "en/returns.md#exchanges",
+        "reasons": []
+      },
+      {
+        "id": "kbh-09",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-10",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "the answerer abstained"
+        ]
+      },
+      {
+        "id": "kbh-11",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/rueckgabe.md#ausgenommene-artikel"
+        ],
+        "expected": "de/rueckgabe.md#ausgenommene-artikel",
+        "reasons": []
+      },
+      {
+        "id": "kbh-12",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "en/warranty.md#tent-pole-guarantee",
+        "reasons": [
+          "number 5 not in the cited text"
+        ]
+      },
+      {
+        "id": "kbh-13",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/garantie.md#gesetzliche-gewaehrleistung"
+        ],
+        "expected": "de/garantie.md#gesetzliche-gewaehrleistung",
+        "reasons": []
+      },
+      {
+        "id": "kbh-14",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/shipping.md#parcel-lockers"
+        ],
+        "expected": "en/shipping.md#parcel-lockers",
+        "reasons": []
+      },
+      {
+        "id": "kbh-15",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-16",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/shipping.md#delivery-countries",
+          "en/shipping.md#delivery-countries"
+        ],
+        "expected": "en/shipping.md#delivery-countries",
+        "reasons": []
+      },
+      {
+        "id": "kbh-17",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/rueckgabe.md#erstattung"
+        ],
+        "expected": "de/rueckgabe.md#erstattung",
+        "reasons": []
+      },
+      {
+        "id": "kbh-18",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/warranty.md#wear-and-tear"
+        ],
+        "expected": "en/warranty.md#wear-and-tear",
+        "reasons": []
+      },
+      {
+        "id": "kbh-19",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-20",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "en/shipping.md#delivery-time",
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-21",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/garantie.md#garantiefall-melden"
+        ],
+        "expected": "de/garantie.md#garantiefall-melden",
+        "reasons": []
+      },
+      {
+        "id": "kbh-22",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "the answerer abstained"
+        ]
+      },
+      {
+        "id": "kbh-23",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/rueckgabe.md#rueckgabefrist"
+        ],
+        "expected": "de/rueckgabe.md#rueckgabefrist",
+        "reasons": []
+      },
+      {
+        "id": "kbh-24",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "the answerer abstained"
+        ]
+      },
+      {
+        "id": "kbh-25",
+        "answerable": true,
+        "status": "abstained",
+        "outcome": "missed (abstained)",
+        "cited": [],
+        "expected": "de/versand.md#lieferlaender",
+        "reasons": [
+          "number 100 not in the cited text"
+        ]
+      },
+      {
+        "id": "kbh-26",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "en/returns.md#return-costs"
+        ],
+        "expected": "en/returns.md#return-costs",
+        "reasons": []
+      },
+      {
+        "id": "kbh-27",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "no passage matches the question"
+        ]
+      },
+      {
+        "id": "kbh-28",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "the answerer abstained"
+        ]
+      },
+      {
+        "id": "kbh-29",
+        "answerable": true,
+        "status": "answered",
+        "outcome": "correct",
+        "cited": [
+          "de/rueckgabe.md#ausgenommene-artikel",
+          "de/rueckgabe.md#rueckgabefrist"
+        ],
+        "expected": "de/rueckgabe.md#ausgenommene-artikel",
+        "reasons": []
+      },
+      {
+        "id": "kbh-30",
+        "answerable": false,
+        "status": "abstained",
+        "outcome": "correct abstention",
+        "cited": [],
+        "expected": null,
+        "reasons": [
+          "the answerer abstained"
+        ]
+      }
+    ]
+  }
+}
