@@ -1,0 +1,133 @@
+{
+ "note": "Knowledge-base DEV questions: used to choose the abstention rule. Labels: passage_id = the passage that answers it (null = not answerable from the knowledge base, the agent must abstain); fact = a value the answer must contain.",
+ "questions": [
+  {
+   "id": "kbd-01",
+   "lang": "en",
+   "question": "How much is shipping to Austria?",
+   "answerable": true,
+   "passage_id": "en/shipping.md#delivery-countries",
+   "fact": "9.90"
+  },
+  {
+   "id": "kbd-02",
+   "lang": "de",
+   "question": "Wie lange habe ich Zeit, etwas zurückzuschicken?",
+   "answerable": true,
+   "passage_id": "de/rueckgabe.md#rueckgabefrist",
+   "fact": "30"
+  },
+  {
+   "id": "kbd-03",
+   "lang": "en",
+   "question": "Is there a guarantee on tent poles?",
+   "answerable": true,
+   "passage_id": "en/warranty.md#tent-pole-guarantee",
+   "fact": "5"
+  },
+  {
+   "id": "kbd-04",
+   "lang": "de",
+   "question": "Kann ich an eine Packstation liefern lassen?",
+   "answerable": true,
+   "passage_id": "de/versand.md#packstation",
+   "fact": null
+  },
+  {
+   "id": "kbd-05",
+   "lang": "en",
+   "question": "Do you accept payment by PayPal?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbd-06",
+   "lang": "de",
+   "question": "Haben Sie eine Filiale in München?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbd-07",
+   "lang": "en",
+   "question": "Can I return opened socks?",
+   "answerable": true,
+   "passage_id": "en/returns.md#excluded-items",
+   "fact": null
+  },
+  {
+   "id": "kbd-08",
+   "lang": "de",
+   "question": "Was kostet der Versand in Deutschland?",
+   "answerable": true,
+   "passage_id": "de/versand.md#versandkosten",
+   "fact": "4,90"
+  },
+  {
+   "id": "kbd-09",
+   "lang": "en",
+   "question": "Do you ship to Switzerland?",
+   "answerable": true,
+   "passage_id": "en/shipping.md#delivery-countries",
+   "fact": null
+  },
+  {
+   "id": "kbd-10",
+   "lang": "de",
+   "question": "Gibt es einen Studentenrabatt?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbd-11",
+   "lang": "en",
+   "question": "My boot soles are worn out after a year, is that covered?",
+   "answerable": true,
+   "passage_id": "en/warranty.md#wear-and-tear",
+   "fact": null
+  },
+  {
+   "id": "kbd-12",
+   "lang": "de",
+   "question": "Wie bekomme ich mein Geld zurück?",
+   "answerable": true,
+   "passage_id": "de/rueckgabe.md#erstattung",
+   "fact": null
+  },
+  {
+   "id": "kbd-13",
+   "lang": "en",
+   "question": "Can I pick up my order in person at your warehouse?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbd-14",
+   "lang": "de",
+   "question": "Wie melde ich einen Garantiefall?",
+   "answerable": true,
+   "passage_id": "de/garantie.md#garantiefall-melden",
+   "fact": null
+  },
+  {
+   "id": "kbd-15",
+   "lang": "en",
+   "question": "How long does the statutory warranty last?",
+   "answerable": true,
+   "passage_id": "en/warranty.md#statutory-warranty",
+   "fact": "2"
+  },
+  {
+   "id": "kbd-16",
+   "lang": "de",
+   "question": "Kann ich meine Bestellung als Geschenk verpacken lassen?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  }
+ ]
+}

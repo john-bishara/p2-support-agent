@@ -1,0 +1,245 @@
+{
+ "note": "Knowledge-base HELD-OUT questions: written together with the knowledge base and committed BEFORE the retrieval/abstention code existed. Never used for tuning; run once.",
+ "questions": [
+  {
+   "id": "kbh-01",
+   "lang": "de",
+   "question": "Liefern Sie auch nach Österreich und was kostet das?",
+   "answerable": true,
+   "passage_id": "de/versand.md#lieferlaender",
+   "fact": "9,90"
+  },
+  {
+   "id": "kbh-02",
+   "lang": "en",
+   "question": "What's the return period?",
+   "answerable": true,
+   "passage_id": "en/returns.md#return-window",
+   "fact": "30"
+  },
+  {
+   "id": "kbh-03",
+   "lang": "de",
+   "question": "Ab welchem Bestellwert ist der Versand gratis?",
+   "answerable": true,
+   "passage_id": "de/versand.md#versandkosten",
+   "fact": "50"
+  },
+  {
+   "id": "kbh-04",
+   "lang": "en",
+   "question": "Who pays for the return shipping?",
+   "answerable": true,
+   "passage_id": "en/returns.md#return-costs",
+   "fact": null
+  },
+  {
+   "id": "kbh-05",
+   "lang": "de",
+   "question": "Mein Zeltgestänge ist nach 3 Jahren gebrochen. Gilt da noch eine Garantie?",
+   "answerable": true,
+   "passage_id": "de/garantie.md#herstellergarantie-zelte",
+   "fact": "5"
+  },
+  {
+   "id": "kbh-06",
+   "lang": "en",
+   "question": "How many days does delivery usually take?",
+   "answerable": true,
+   "passage_id": "en/shipping.md#delivery-time",
+   "fact": "4"
+  },
+  {
+   "id": "kbh-07",
+   "lang": "de",
+   "question": "Kann ich nach dem Versand noch die Lieferadresse ändern?",
+   "answerable": true,
+   "passage_id": "de/versand.md#adressaenderung",
+   "fact": null
+  },
+  {
+   "id": "kbh-08",
+   "lang": "en",
+   "question": "Can I exchange my jacket for a bigger size?",
+   "answerable": true,
+   "passage_id": "en/returns.md#exchanges",
+   "fact": null
+  },
+  {
+   "id": "kbh-09",
+   "lang": "de",
+   "question": "Nehmen Sie Kreditkarten an?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbh-10",
+   "lang": "en",
+   "question": "Do you offer gift cards?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbh-11",
+   "lang": "de",
+   "question": "Kann ich eine geöffnete Trinkblase zurückgeben?",
+   "answerable": true,
+   "passage_id": "de/rueckgabe.md#ausgenommene-artikel",
+   "fact": null
+  },
+  {
+   "id": "kbh-12",
+   "lang": "en",
+   "question": "Is storm damage to my tent covered by the guarantee?",
+   "answerable": true,
+   "passage_id": "en/warranty.md#tent-pole-guarantee",
+   "fact": null
+  },
+  {
+   "id": "kbh-13",
+   "lang": "de",
+   "question": "Wie lange gilt die gesetzliche Gewährleistung?",
+   "answerable": true,
+   "passage_id": "de/garantie.md#gesetzliche-gewaehrleistung",
+   "fact": "2"
+  },
+  {
+   "id": "kbh-14",
+   "lang": "en",
+   "question": "Can you deliver to a parcel locker?",
+   "answerable": true,
+   "passage_id": "en/shipping.md#parcel-lockers",
+   "fact": null
+  },
+  {
+   "id": "kbh-15",
+   "lang": "de",
+   "question": "Haben Sie einen Newsletter mit Rabattcodes?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbh-16",
+   "lang": "en",
+   "question": "Do you deliver to the United Kingdom?",
+   "answerable": true,
+   "passage_id": "en/shipping.md#delivery-countries",
+   "fact": null
+  },
+  {
+   "id": "kbh-17",
+   "lang": "de",
+   "question": "Wohin wird die Erstattung überwiesen?",
+   "answerable": true,
+   "passage_id": "de/rueckgabe.md#erstattung",
+   "fact": null
+  },
+  {
+   "id": "kbh-18",
+   "lang": "en",
+   "question": "My jacket colour has faded after two seasons. Can I get a replacement under warranty?",
+   "answerable": true,
+   "passage_id": "en/warranty.md#wear-and-tear",
+   "fact": null
+  },
+  {
+   "id": "kbh-19",
+   "lang": "de",
+   "question": "Wie schnell antwortet Ihr Kundenservice?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbh-20",
+   "lang": "en",
+   "question": "What carrier do you use?",
+   "answerable": true,
+   "passage_id": "en/shipping.md#delivery-time",
+   "fact": null
+  },
+  {
+   "id": "kbh-21",
+   "lang": "de",
+   "question": "Brauche ich Fotos, wenn ich einen Schaden melde?",
+   "answerable": true,
+   "passage_id": "de/garantie.md#garantiefall-melden",
+   "fact": null
+  },
+  {
+   "id": "kbh-22",
+   "lang": "en",
+   "question": "Can I rent a tent instead of buying one?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbh-23",
+   "lang": "de",
+   "question": "Muss die Ware für eine Rückgabe unbenutzt sein?",
+   "answerable": true,
+   "passage_id": "de/rueckgabe.md#rueckgabefrist",
+   "fact": null
+  },
+  {
+   "id": "kbh-24",
+   "lang": "en",
+   "question": "Do you price match other shops?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbh-25",
+   "lang": "de",
+   "question": "Was kostet der Versand nach Österreich bei einer Bestellung über 100 Euro?",
+   "answerable": true,
+   "passage_id": "de/versand.md#lieferlaender",
+   "fact": "9,90"
+  },
+  {
+   "id": "kbh-26",
+   "lang": "en",
+   "question": "How do I get a return label?",
+   "answerable": true,
+   "passage_id": "en/returns.md#return-costs",
+   "fact": null
+  },
+  {
+   "id": "kbh-27",
+   "lang": "de",
+   "question": "Gibt es eine Expresslieferung?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbh-28",
+   "lang": "en",
+   "question": "Is there an extended warranty I can buy?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  },
+  {
+   "id": "kbh-29",
+   "lang": "de",
+   "question": "Kann ich Socken zurückgeben, wenn die Packung noch zu ist?",
+   "answerable": true,
+   "passage_id": "de/rueckgabe.md#ausgenommene-artikel",
+   "fact": null
+  },
+  {
+   "id": "kbh-30",
+   "lang": "en",
+   "question": "What is your phone number?",
+   "answerable": false,
+   "passage_id": null,
+   "fact": null
+  }
+ ]
+}
