@@ -10,6 +10,8 @@ are replayed from recordings, so the demo runs offline without an API key.
 
 ![Demo: load the inbox, approve a grounded reply, see a blocked invented date, an agent refused on an €80 refund and a supervisor approving it](docs/media/demo-960.gif)
 
+![New: a WhatsApp message with a grounded draft, a knowledge-base answer with its source quote, and the monitoring page](docs/media/new-features-960.gif)
+
 [Full-resolution video (MP4, 1440 px)](docs/media/demo-1440.mp4)
 
 ## Quickstart
