@@ -33,7 +33,17 @@ api/                         Python 3.12 + uv package `support_agent`
     policy_guard.py          Checks draft text + proposed actions against config/policy.yaml (return window, refund cap, free-shipping,
                              no discounts/percentages); required_role(): any amount above the cap -> supervisor
     adversarial.py           Runs fixtures/adversarial/probes.json (review bypass probes) through the real pipeline with a stub model
-    pipeline.py              Orchestrator (deterministic): mask -> classify -> escalate? -> tools from message text -> draft -> parse -> ground -> guard -> status
+    pipeline.py              Orchestrator (deterministic): mask -> classify -> escalate? -> tools from message text -> draft -> parse -> ground -> guard -> status;
+                             per-message metrics (model calls, estimated tokens/cost, processing time) + one PII-free
+                             `message_processed` audit event (the monitoring view's data)
+    whatsapp.py              WhatsApp Business Cloud API adapter (mocked): signature check, webhook parsing, sender -> customer
+                             by phone, 24-hour reply window, outbound request body (never sent)
+    knowledge.py             Knowledge base (fixtures/kb): BM25 over sections, extractive or model answerer, deterministic
+                             citation verifier, abstention ("I don't know: handing to a human")
+    costs.py                 ESTIMATED tokens (characters / 4) and cost (claude-haiku-5-5 list price)
+    template_baseline.py     Comparison baseline: keyword rules + templates, no model, no guards
+    comparison.py            `python -m support_agent.comparison` -> docs/eval/comparison.json (agent vs baseline, cost)
+    kb_eval.py, taxonomy_eval.py  Knowledge-base eval; OWASP/ATLAS-based adversarial eval (guard, KB and real-model layers)
     eval.py                  `python -m support_agent.eval` -> docs/eval/baseline.json (scripted recordings);
                              `--recordings claude-cli` -> docs/eval/claude_cli.json (real CLI answers). Both replay
                              recordings offline; both include the adversarial split.
@@ -52,12 +62,16 @@ fixtures/                    orders.json (60), products.json (30), policies/{de,
                              llm_recordings/{inbox,heldout}/*.json (scripted; inbox has deliberately bad drafts for the demo),
                              llm_recordings/claude_cli/{inbox,heldout}/*.json (real answers via the Claude Code CLI, with
                              model / source / recorded_at), heldout/{messages,labels}.json, inbox_labels.json,
-                             adversarial/probes.json (review probes + variants)
+                             adversarial/probes.json (review probes + variants), adversarial/taxonomy_{dev,heldout}.json +
+                             live_messages.json (OWASP/ATLAS cases), kb/{de,en}/*.md + kb_eval/{dev,heldout}.json,
+                             whatsapp/*.json (Cloud API webhook payloads), llm_recordings/claude_cli/{kb,adversarial_live}
 docs/eval/                   baseline.json, claude_cli.json (eval outputs), heldout_prompt_bundle.json (the masked prompts used to record the held-out answers)
 integrations/n8n/support_agent.workflow.json
 scripts/demo_local.py        No-Docker fallback launcher (api via uvicorn + ui via next dev); --smoke mode for the health test
 scripts/gen_fixtures.py      Deterministic generator for orders, products, inbox, inbox recordings, inbox labels
-scripts/record_claude_cli.py Records real answers for held-out + inbox via the Claude Code CLI (resumable; local only)
+scripts/record_claude_cli.py Records real answers for held-out + inbox (+ kb-dev, kb-heldout, adv-live) via the Claude Code
+                             CLI (resumable; local only; KB recordings keep the CLI's token usage)
+scripts/whatsapp_simulator.py Plays fixtures/whatsapp against the webhook, signed like Meta signs (in-process or --url)
 scripts/pre-commit.sh        Tracked copy of the secret-scan hook (installed to .git/hooks/pre-commit)
 api/Dockerfile               python:3.12-slim + uv, non-root, no .env
 ui/Dockerfile                node:22-alpine multi-stage, Next standalone, non-root
@@ -86,8 +100,10 @@ outbox/, data/               runtime state (gitignored)
 GET /api/health · GET /api/mode · POST /api/messages/ingest · GET /api/messages · GET /api/messages/{id}
 POST /api/drafts/{id}/approve · POST /api/drafts/{id}/reject · GET /api/approvals · POST /api/approvals/{id}/approve
 POST /api/approvals/{id}/reject · GET /api/outbox · GET /api/outbox/replies/{id} · GET /api/audit · GET /api/roi/defaults
+POST /api/kb/answer · GET /api/monitoring · GET + POST /api/channels/whatsapp/webhook
 State-changing POSTs (incl. ingest) and every read that returns customer data (GET messages, approvals, outbox,
-audit) require X-Demo-Role; only health, mode and roi/defaults are open.
+audit, monitoring) require X-Demo-Role; only health, mode and roi/defaults are open. The WhatsApp webhook is
+authenticated by its HMAC signature (POST) or verify token (GET handshake), not by role.
 Middleware: Host allowlist {127.0.0.1:8002, localhost:8002, api:8002}, X-Frame-Options DENY,
 CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Role header X-Demo-Role ∈ {agent, supervisor} (self-asserted, demo only).
 
@@ -102,6 +118,8 @@ CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign
 - SUPPORT_AGENT_FIXTURES_DIR (default ./fixtures), SUPPORT_AGENT_POLICY_FILE (default ./config/policy.yaml)
 - SUPPORT_AGENT_LIVE_MODEL (default claude-haiku-5-5), SUPPORT_AGENT_SPEND_CAP_USD=5
 - API_URL (ui -> api proxy target)
+- SUPPORT_AGENT_WHATSAPP_APP_SECRET (HMAC key for X-Hub-Signature-256; unset = webhook answers 503),
+  SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN (GET handshake). Not set in compose.yaml: the Docker demo has no WhatsApp channel.
 
 
 ## Model modes
@@ -128,6 +146,35 @@ answers without an API key: the real-model numbers in docs/EVAL.md were recorded
 (`uv run --project api python scripts/record_claude_cli.py heldout inbox`). **Clients use their own API key (live
 mode), not this.**
 
+## WhatsApp channel (mocked Cloud API)
+No Meta account, access token or phone number is involved; payloads follow the documented
+`whatsapp_business_account` webhook shape and are simulated locally (`scripts/whatsapp_simulator.py`).
+1. GET handshake: `hub.mode=subscribe` + matching `hub.verify_token` -> echo `hub.challenge`.
+2. POST: body ≤ 256 KB; `X-Hub-Signature-256` must equal HMAC-SHA256(app secret, raw body) (constant-time compare),
+   else 401 and an audit event. No secret configured -> 503.
+3. Each text message: the wamid is claimed in `channel_events` (UNIQUE key) before processing, so Meta's retries
+   are acknowledged and never processed twice. Status callbacks are counted and ignored. Non-text messages go to a
+   human without a model call.
+4. The sender's number is matched against the customers' phone numbers. A match gets that customer's name and
+   e-mail, so the usual ownership check applies; an unknown number gets no order data. The number is stored in
+   `channel_meta` and never put into a prompt. Language is detected with a DE/EN stop-word vote.
+5. The message then runs through the normal pipeline (masking, classify, escalation, tools, grounding, guard,
+   approval). Processing runs in a worker thread; production should queue instead (Meta expects a fast 200).
+6. On approval the outbox record gets `whatsapp.request`, the Cloud API body an external sender could POST, only
+   inside the 24-hour customer-service window; outside it `allowed: false` (a template would be needed).
+
+## Knowledge base
+`fixtures/kb/{de,en}/*.md` is separate from `fixtures/policies` (the draft pipeline's policy index is unchanged).
+For messages without an order number the pipeline attaches `record.kb`: an extractive, verified answer with its
+source passage, or an abstention. It never changes the draft or the status. `POST /api/kb/answer` answers one
+question (offline: extractive; live / claude-cli: the model behind the same verifier, masked question).
+
+## Monitoring
+`GET /api/monitoring` returns the last 500 `message_processed` audit events (ids, channel, status, intent, first
+reason, mode, processing ms, estimated tokens and cost: no message text or contact data) and WhatsApp channel
+counters. The UI page `/monitoring` (ui/lib/monitoring.ts) shows outcome rates, top hand-off reasons, p50/p95
+processing time (offline = replay time, labelled) and estimated cost per ticket.
+
 ## n8n integration
 `integrations/n8n/support_agent.workflow.json`: an authenticated webhook triggers an HTTP call to the ingest API. A
 **Wait** node then waits for approval in the agent UI. After that, the workflow fetches the approved reply record
@@ -135,6 +182,8 @@ from the API and sends only that record. A test checks that no send node can be 
 **Structure-tested, not import-tested in n8n.**
 
 ## Known limitations (full list)
+Measured failures of the new channels, the knowledge base and the adversarial evaluation are in
+[docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 - The roles (`X-Demo-Role: agent | supervisor`) are **self-asserted, demo only**: any caller can claim
   "supervisor". Every state change and every read that returns customer data (messages, approvals, outbox, audit)
   requires the header, but the header is not authentication. Production needs SSO/RBAC. Only `/api/health`,
@@ -178,6 +227,8 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - typecheck:    uv run --project api python -m mypy api/src && npm --prefix ui run typecheck
 - eval:         uv run --project api python -m support_agent.eval
 - eval-cli:     uv run --project api python -m support_agent.eval --recordings claude-cli
+- compare:      uv run --project api python -m support_agent.comparison
+- whatsapp-sim: uv run --project api python scripts/whatsapp_simulator.py
 - record-cli:   uv run --project api python scripts/record_claude_cli.py heldout inbox   (uses the developer's subscription)
 - demo:         docker compose up --build
 - demo-local:   uv run --project api python scripts/demo_local.py

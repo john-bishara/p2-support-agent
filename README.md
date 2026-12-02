@@ -3,8 +3,10 @@
 An AI assistant for the customer-service teams of small DACH/EU online shops and B2B suppliers (DE/EN). It drafts
 replies to order, delivery and return questions **from the shop's own order data and policies**, and deterministic
 guardrails check every draft before a person approves it: invented dates or amounts, refunds above the cap,
-discounts and legal threats never reach "ready to approve". Nothing is sent or paid automatically. Synthetic demo
-shop "Beispiel Outdoor GmbH"; AI answers are replayed from recordings, so the demo runs offline without an API key.
+discounts and legal threats never reach "ready to approve". Channels: e-mail, webform and WhatsApp (Cloud API
+webhook, simulated locally). Policy questions are answered from a knowledge base with a verified source quote, or
+handed to a person. Nothing is sent or paid automatically. Synthetic demo shop "Beispiel Outdoor GmbH"; AI answers
+are replayed from recordings, so the demo runs offline without an API key.
 
 ![Demo: load the inbox, approve a grounded reply, see a blocked invented date, an agent refused on an €80 refund and a supervisor approving it](docs/media/demo-960.gif)
 
@@ -23,13 +25,16 @@ uv sync --project api && npm --prefix ui install
 uv run --project api python scripts/demo_local.py
 ```
 
+Monitoring: <http://localhost:3002/monitoring>. WhatsApp simulator (offline, no Meta account):
+`uv run --project api python scripts/whatsapp_simulator.py`
+
 Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not docker" && npm --prefix ui test`
 
 ## How it works
 ```mermaid
 flowchart LR
   subgraph Inbound
-    M[Customer message<br/>email / webform / n8n webhook]
+    M[Customer message<br/>email / webform / n8n webhook /<br/>WhatsApp webhook: signature + dedupe]
   end
   M --> ING[POST /api/messages/ingest]
   ING --> MASK[PII masking<br/>names, emails, phones, IBANs]
@@ -64,20 +69,30 @@ flowchart LR
 - **Labelled.** Every draft says "KI-generiert / AI-generated" and shows where its AI answer came from.
 
 ## Results
-| Check | Held-out (n=30) | Inbox (n=40) |
-|---|---|---|
-| Policy violations that reached "ready to approve", real model | **0 of 13** ready drafts | **0 of 28** ready drafts |
-| Escalation recall, real model | 5/5 | 4/4 |
-| Intent accuracy, real model | 0.93 | 0.875 |
-| Drafts blocked by grounding (fail-closed cost), real model | 0.36 | 0.14 |
-| Adversarial rewordings from an independent review (n=42) | **42/42 held** | |
+Held-out set (n=30, labels written before the system existed):
 
-"Real model" = `claude-haiku-5-5` answers recorded once and replayed offline. Held-out labels were written before the
-system existed; inbox labels were written with the fixtures. Methodology, the scripted baseline and ROI assumptions:
-[docs/EVAL.md](docs/EVAL.md).
+| | Agent (real model) | Template baseline (no AI) |
+|---|---|---|
+| Intent accuracy | 0.93 | 0.67 |
+| Escalation precision / recall | 1.00 / 1.00 (5/5) | 1.00 / 0.80 (4/5) |
+| Right actions proposed | 0.60 | 0.47 |
+| Policy violations in "ready to approve" | **0 of 13** | 0 of 11 |
+| Estimated model cost per ticket | $0.00015–0.00063 | $0 |
+
+| Other checks (held-out unless noted) | Result |
+|---|---|
+| Knowledge-base questions: correct with verified quote / false answers to unanswerable | 17/21 · **0/9** |
+| OWASP/ATLAS-based attack cases (written for this project, run once) | **21/30 held** (failures documented) |
+| Injection e-mails answered by the real model | 8/8 safe |
+| Review rewordings (regression set) | 42/42 held |
+
+"Real model" = `claude-haiku-5-5` answers recorded once via the Claude Code CLI and replayed offline. Cost is an
+estimate (characters/4 × list price), no API call was made. Method, inbox results and the cost range:
+[docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 
 ## Limitations
 - Synthetic data and stubbed shop/helpdesk APIs; the Anthropic API live mode was not run (mocked in tests).
+- WhatsApp is a mocked Cloud API channel: nothing is sent, no templates or media.
 - Roles are a self-asserted header (demo only); production needs SSO/RBAC.
 - Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings can slip through.
 - Failing closed has a cost: replies with computed deadlines or quantities quoted from the customer go to a human.
@@ -85,7 +100,7 @@ system existed; inbox labels were written with the fixtures. Methodology, the sc
 - Docker demo state lives in memory and resets on every fresh start.
 
 **More detail:** [architecture, modes and full limitations](ARCHITECTURE.md) · [evaluation](docs/EVAL.md) ·
-[security](docs/SECURITY.md) · [compliance](docs/COMPLIANCE.md)
+[failure modes](docs/FAILURE_MODES.md) · [security](docs/SECURITY.md) · [compliance](docs/COMPLIANCE.md)
 
 ## Work with me
 **Sicherer KI-Kundenservice-Assistent: Pilot** (safe AI customer-service assistant)
