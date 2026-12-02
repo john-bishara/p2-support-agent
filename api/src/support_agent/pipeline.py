@@ -6,10 +6,11 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from decimal import Decimal
 from typing import Any
 
-from . import escalation, grounding, knowledge, pii, policy_guard
+from . import costs, escalation, grounding, knowledge, pii, policy_guard
 from .approvals import ApprovalStore
 from .config import INTENTS, Settings
 from .db import Database
@@ -87,11 +88,14 @@ class Pipeline:
                 out.append(existing)
                 continue
             self.store.clear_pending_for(msg["id"])
+            started = time.perf_counter()
             try:
                 record = self.process(msg)
             except Exception as exc:
                 record = self._base_record(msg)
                 record["reasons"] = [f"needs human: processing error ({type(exc).__name__})"]
+            record.setdefault("metrics", costs.call_metrics([]))
+            record["metrics"]["processing_ms"] = round((time.perf_counter() - started) * 1000, 1)
             with self.db.lock:  # re-check under the lock: an approval may have landed meanwhile (security audit)
                 current = self.db.get_message(msg["id"])
                 if current is not None and self._decided(current):
@@ -100,6 +104,7 @@ class Pipeline:
                     out.append(current)
                     continue
                 self.db.save_message(position, record)
+                self.audit_run(record)
             out.append(record)
         self.db.audit("ingested", {"count": len(out), "mode": self.llm.mode})
         return out
@@ -109,10 +114,26 @@ class Pipeline:
         call."""
         record = self._base_record(msg)
         record["reasons"] = [f"needs human: {reason}"]
+        record["metrics"] = {**costs.call_metrics([]), "processing_ms": 0.0}
         with self.db.lock:
             rows = self.db.query("SELECT COUNT(*) AS n FROM messages")
             self.db.save_message(int(rows[0]["n"]), record)
+            self.audit_run(record)
         return record
+
+    def audit_run(self, record: dict[str, Any]) -> None:
+        """One audit event per processed message, for the monitoring view. No message text, names or addresses:
+        ids, outcome, the first reason, timing and the ESTIMATED model cost."""
+        m = record.get("metrics") or {}
+        src = record.get("ai_source") or {}
+        self.db.audit("message_processed", {
+            "message_id": record["id"], "channel": record.get("channel"), "status": record["status"],
+            "intent": record.get("intent"), "escalation_reason": record.get("escalation_reason"),
+            "first_reason": (record.get("reasons") or [None])[0], "mode": self.llm.mode,
+            "ai_output": not str(src.get("draft") or src.get("classify") or "none").startswith("none"),
+            "processing_ms": m.get("processing_ms"), "model_calls": m.get("model_calls"),
+            "est_input_tokens": m.get("est_input_tokens"), "est_output_tokens": m.get("est_output_tokens"),
+            "est_cost_usd": m.get("est_cost_usd")})
 
     def masked_text(self, msg: dict[str, Any]) -> str:
         text = f"Subject: {msg['subject']}\n\n{msg['body']}"
@@ -164,7 +185,10 @@ class Pipeline:
     def process(self, msg: dict[str, Any]) -> dict[str, Any]:
         record = self._base_record(msg)
         masked = self.masked_text(msg)
-        raw_intent = self.llm.classify(msg["id"], f"{CLASSIFY_SYSTEM}\n\n### INPUT\n{masked}")
+        classify_prompt = f"{CLASSIFY_SYSTEM}\n\n### INPUT\n{masked}"
+        raw_intent = self.llm.classify(msg["id"], classify_prompt)
+        calls = [(classify_prompt, str(raw_intent))]
+        record["metrics"] = costs.call_metrics(calls)
         record["ai_source"] = {"classify": source_of(raw_intent, self.llm.mode)}
         intent = _parse_intent(raw_intent)
         record["intent"] = intent or "other"
@@ -186,7 +210,10 @@ class Pipeline:
             return record
 
         tool_results = self.tool_calls(msg, masked)
-        raw = self.llm.draft(msg["id"], self.draft_prompt(masked, tool_results))
+        draft_prompt = self.draft_prompt(masked, tool_results)
+        raw = self.llm.draft(msg["id"], draft_prompt)
+        calls.append((draft_prompt, str(raw)))
+        record["metrics"] = costs.call_metrics(calls)
         record["ai_source"]["draft"] = source_of(raw, self.llm.mode)
         ground = grounding.check(raw, tool_results, self.policy)
         parsed = ground.draft

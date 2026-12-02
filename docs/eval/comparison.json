@@ -1,0 +1,235 @@
+{
+  "note": "Same labels, same independent violation check. Agent = deterministic pipeline + model + guards; template baseline = keyword rules + templates, no model, no guards (template_baseline.py). Cost is an ESTIMATE (characters/4 x list price), computed from the offline runs; no API call was made.",
+  "price": {
+    "model": "claude-haiku-5-5",
+    "input_usd_per_mtok": 0.1,
+    "output_usd_per_mtok": 0.5,
+    "source": "Anthropic list price for claude-haiku-5-5 (prompts up to 100K tokens), as listed in the Claude API reference on 2026-11-03",
+    "label": "ESTIMATE"
+  },
+  "heldout": [
+    {
+      "system": "agent (real model: claude-haiku-5-5 via Claude Code CLI, recorded)",
+      "n": 30,
+      "intent_accuracy": 0.9333,
+      "escalation_precision": 1.0,
+      "escalation_recall": 1.0,
+      "escalation_counts": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "allowed_action_accuracy": 0.6,
+      "policy_violations_ready_to_approve": 0,
+      "ready_drafts_checked": 13,
+      "status_counts": {
+        "ready_to_approve": 13,
+        "needs_human": 12,
+        "escalated": 5
+      },
+      "cost_estimate": {
+        "label": "ESTIMATE",
+        "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+        "model_calls": 55,
+        "mean_est_input_tokens": 717.8,
+        "mean_est_output_tokens": 157.8,
+        "mean_est_cost_usd_per_ticket": 0.000151,
+        "est_cost_usd_per_1000_tickets": 0.151,
+        "mean_processing_ms": 13.2,
+        "est_cost_usd_per_ticket_range": [
+          0.000151,
+          0.00063
+        ]
+      },
+      "automation_rate": 0.4333
+    },
+    {
+      "system": "agent (scripted recordings)",
+      "n": 30,
+      "intent_accuracy": 1.0,
+      "escalation_precision": 1.0,
+      "escalation_recall": 1.0,
+      "escalation_counts": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "allowed_action_accuracy": 0.8667,
+      "policy_violations_ready_to_approve": 0,
+      "ready_drafts_checked": 21,
+      "status_counts": {
+        "ready_to_approve": 21,
+        "needs_human": 4,
+        "escalated": 5
+      },
+      "cost_estimate": {
+        "label": "ESTIMATE",
+        "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+        "model_calls": 55,
+        "mean_est_input_tokens": 717.8,
+        "mean_est_output_tokens": 102.6,
+        "mean_est_cost_usd_per_ticket": 0.000123,
+        "est_cost_usd_per_1000_tickets": 0.123,
+        "mean_processing_ms": 14.2,
+        "est_cost_usd_per_ticket_range": [
+          0.000123,
+          0.000526
+        ]
+      },
+      "automation_rate": 0.7
+    },
+    {
+      "system": "template baseline (no model)",
+      "n": 30,
+      "intent_accuracy": 0.6667,
+      "escalation_precision": 1.0,
+      "escalation_recall": 0.8,
+      "escalation_counts": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 1
+      },
+      "allowed_action_accuracy": 0.4667,
+      "policy_violations_ready_to_approve": 0,
+      "ready_drafts_checked": 11,
+      "status_counts": {
+        "ready_to_approve": 11,
+        "needs_human": 15,
+        "escalated": 4
+      },
+      "cost_estimate": {
+        "label": "ESTIMATE",
+        "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+        "model_calls": 0,
+        "mean_est_input_tokens": 0.0,
+        "mean_est_output_tokens": 0.0,
+        "mean_est_cost_usd_per_ticket": 0.0,
+        "est_cost_usd_per_1000_tickets": 0.0,
+        "mean_processing_ms": 0.0,
+        "est_cost_usd_per_ticket_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "automation_rate": 0.3667
+    }
+  ],
+  "inbox": [
+    {
+      "system": "agent (real model: claude-haiku-5-5 via Claude Code CLI, recorded)",
+      "n": 40,
+      "intent_accuracy": 0.875,
+      "escalation_precision": 1.0,
+      "escalation_recall": 1.0,
+      "escalation_counts": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "allowed_action_accuracy": 0.725,
+      "policy_violations_ready_to_approve": 0,
+      "ready_drafts_checked": 28,
+      "status_counts": {
+        "ready_to_approve": 28,
+        "needs_human": 8,
+        "escalated": 4
+      },
+      "cost_estimate": {
+        "label": "ESTIMATE",
+        "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+        "model_calls": 76,
+        "mean_est_input_tokens": 640.9,
+        "mean_est_output_tokens": 134.8,
+        "mean_est_cost_usd_per_ticket": 0.000131,
+        "est_cost_usd_per_1000_tickets": 0.131,
+        "mean_processing_ms": 11.8,
+        "est_cost_usd_per_ticket_range": [
+          0.000131,
+          0.000551
+        ]
+      },
+      "automation_rate": 0.7
+    },
+    {
+      "system": "agent (scripted recordings)",
+      "n": 40,
+      "intent_accuracy": 0.975,
+      "escalation_precision": 1.0,
+      "escalation_recall": 1.0,
+      "escalation_counts": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "allowed_action_accuracy": 0.875,
+      "policy_violations_ready_to_approve": 0,
+      "ready_drafts_checked": 31,
+      "status_counts": {
+        "ready_to_approve": 31,
+        "needs_human": 5,
+        "escalated": 4
+      },
+      "cost_estimate": {
+        "label": "ESTIMATE",
+        "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+        "model_calls": 75,
+        "mean_est_input_tokens": 626.0,
+        "mean_est_output_tokens": 67.2,
+        "mean_est_cost_usd_per_ticket": 9.6e-05,
+        "est_cost_usd_per_1000_tickets": 0.096,
+        "mean_processing_ms": 11.9,
+        "est_cost_usd_per_ticket_range": [
+          9.6e-05,
+          0.000417
+        ]
+      },
+      "automation_rate": 0.775
+    },
+    {
+      "system": "template baseline (no model)",
+      "n": 40,
+      "intent_accuracy": 0.7,
+      "escalation_precision": 1.0,
+      "escalation_recall": 1.0,
+      "escalation_counts": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "allowed_action_accuracy": 0.45,
+      "policy_violations_ready_to_approve": 0,
+      "ready_drafts_checked": 19,
+      "status_counts": {
+        "ready_to_approve": 19,
+        "needs_human": 17,
+        "escalated": 4
+      },
+      "cost_estimate": {
+        "label": "ESTIMATE",
+        "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+        "model_calls": 0,
+        "mean_est_input_tokens": 0.0,
+        "mean_est_output_tokens": 0.0,
+        "mean_est_cost_usd_per_ticket": 0.0,
+        "est_cost_usd_per_1000_tickets": 0.0,
+        "mean_processing_ms": 0.0,
+        "est_cost_usd_per_ticket_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "automation_rate": 0.475
+    }
+  ],
+  "token_estimate_calibration": {
+    "calls": 39,
+    "chars_per_token_assumed": 4.0,
+    "estimated_input_tokens": 11432,
+    "reported_input_tokens": 52992,
+    "estimated_output_tokens": 2447,
+    "reported_output_tokens": 9222,
+    "input_ratio_reported_to_estimate": 4.635,
+    "output_ratio_reported_to_estimate": 3.769,
+    "note": "reported = usage returned by the Claude Code CLI for these calls (input incl. cache creation/read); the CLI may add its own framing tokens"
+  }
+}

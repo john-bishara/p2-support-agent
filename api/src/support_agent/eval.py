@@ -158,7 +158,32 @@ def evaluate_split(settings: Settings, split: str, recordings: str = "scripted")
     labels = _labels(settings, split)
     approvals = pipe.store.list_requests()
     policy = pipe.policy
+    pipe.db._conn.close()
+    shutil.rmtree(work, ignore_errors=True)
+    return score(records, approvals, labels, policy)
 
+
+def cost_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """ESTIMATED model cost per ticket from each record's metrics (characters / 4 x list price; see costs.py)."""
+    from .costs import PRICE
+
+    ms = [r.get("metrics") or {} for r in records]
+    n = len(records) or 1
+    tin = sum(m.get("est_input_tokens") or 0 for m in ms)
+    tout = sum(m.get("est_output_tokens") or 0 for m in ms)
+    usd = sum(m.get("est_cost_usd") or 0.0 for m in ms)
+    return {"label": "ESTIMATE", "model_price": f"{PRICE['model']} list price, USD {PRICE['input_usd_per_mtok']} / "
+                                                f"{PRICE['output_usd_per_mtok']} per MTok in/out",
+            "model_calls": sum(m.get("model_calls") or 0 for m in ms),
+            "mean_est_input_tokens": round(tin / n, 1), "mean_est_output_tokens": round(tout / n, 1),
+            "mean_est_cost_usd_per_ticket": round(usd / n, 6),
+            "est_cost_usd_per_1000_tickets": round(usd / n * 1000, 3),
+            "mean_processing_ms": round(sum(m.get("processing_ms") or 0.0 for m in ms) / n, 1)}
+
+
+def score(records: list[dict[str, Any]], approvals: list[dict[str, Any]], labels: dict[str, dict[str, Any]],
+          policy: Any) -> dict[str, Any]:
+    """Score one run (the agent or the template baseline) against the labels."""
     n = len(records)
     intent_ok = esc_tp = esc_fn = esc_fp = action_ok = drafted = grounding_blocked = violations = ready = 0
     per_message = []
@@ -189,8 +214,6 @@ def evaluate_split(settings: Settings, split: str, recordings: str = "scripted")
                             "status": r["status"], "expected_escalate": lab["escalate"],
                             "actions": sorted(pred), "expected_actions": sorted(lab["allowed_actions"]),
                             "reasons": r["reasons"]})
-    pipe.db._conn.close()
-    shutil.rmtree(work, ignore_errors=True)
     positives = esc_tp + esc_fn
     return {
         "n": n,
@@ -204,6 +227,8 @@ def evaluate_split(settings: Settings, split: str, recordings: str = "scripted")
         "ready_drafts_checked": ready,  # read the violation count as "k on N ready drafts", not as a rate
         "status_counts": {st: sum(r["status"] == st for r in records)
                           for st in ("ready_to_approve", "needs_human", "escalated")},
+        "escalation_counts": {"tp": esc_tp, "fp": esc_fp, "fn": esc_fn},
+        "cost_estimate": cost_summary(records),
         "per_message": per_message,
     }
 

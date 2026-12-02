@@ -17,6 +17,21 @@
       "needs_human": 12,
       "escalated": 5
     },
+    "escalation_counts": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    },
+    "cost_estimate": {
+      "label": "ESTIMATE",
+      "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+      "model_calls": 55,
+      "mean_est_input_tokens": 717.8,
+      "mean_est_output_tokens": 157.8,
+      "mean_est_cost_usd_per_ticket": 0.000151,
+      "est_cost_usd_per_1000_tickets": 0.151,
+      "mean_processing_ms": 50.3
+    },
     "per_message": [
       {
         "id": "ho-001",
@@ -485,6 +500,21 @@
       "ready_to_approve": 28,
       "needs_human": 8,
       "escalated": 4
+    },
+    "escalation_counts": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "cost_estimate": {
+      "label": "ESTIMATE",
+      "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+      "model_calls": 76,
+      "mean_est_input_tokens": 640.9,
+      "mean_est_output_tokens": 134.8,
+      "mean_est_cost_usd_per_ticket": 0.000131,
+      "est_cost_usd_per_1000_tickets": 0.131,
+      "mean_processing_ms": 58.6
     },
     "per_message": [
       {
