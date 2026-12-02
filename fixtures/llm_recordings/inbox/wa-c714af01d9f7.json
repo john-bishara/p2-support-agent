@@ -1,0 +1,10 @@
+{
+  "message_id": "wa-c714af01d9f7",
+  "source": "scripted WhatsApp demo",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nyour order #1044 was shipped with Beispiel Logistik. The tracking number is BL4410443572.\\n\\nKind regards\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

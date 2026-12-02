@@ -1,0 +1,39 @@
+{
+ "object": "whatsapp_business_account",
+ "entry": [
+  {
+   "id": "WABA-SIM-0001",
+   "changes": [
+    {
+     "field": "messages",
+     "value": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+       "display_phone_number": "SIMULATED",
+       "phone_number_id": "PNID-SIM-0001"
+      },
+      "contacts": [
+       {
+        "profile": {
+         "name": "Oliver"
+        },
+        "wa_id": "4930231250001"
+       }
+      ],
+      "messages": [
+       {
+        "from": "4930231250001",
+        "id": "wamid.SIM-0003",
+        "timestamp": "1764576000",
+        "type": "text",
+        "text": {
+         "body": "Hi, where is my order #1044? Please send me the tracking number."
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
+import hmac
 import json
 from collections.abc import Awaitable, Callable
 from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, Header, HTTPException, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field, model_validator
+from starlette.concurrency import run_in_threadpool
 
-from . import policy_guard
+from . import policy_guard, whatsapp
 from .approvals import ApprovalError
 from .config import Settings, load_settings
 from .mcp_actions import ActionTools
@@ -71,6 +73,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="Guarded Support & Order Agent", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.pipeline = pipeline
     allowed_hosts = set(settings.host_allowlist)
+    orders = json.loads((settings.fixtures_dir / "orders.json").read_text(encoding="utf-8"))
+    customers_by_phone = {whatsapp.digits(o["customer"].get("phone", "")): o["customer"] for o in orders
+                          if whatsapp.digits(o["customer"].get("phone", ""))}
 
     @app.middleware("http")
     async def security(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
@@ -177,6 +182,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                       "reply": render_customer_reply(reply, m["language"] or "en"), "label": m["draft"]["label"],
                       "approved_by_role": role, "sent": False,
                       "note": "Approved reply stored in the outbox. Nothing was sent."}
+            if m.get("channel") == "whatsapp":  # the Cloud API body an external sender may send (nothing sent)
+                record["whatsapp"] = whatsapp.outbound_payload(m, record["reply"])
             store.write_outbox(f"reply-{m['id']}", record)
             m["status"] = "approved"
             pipeline.db.save_message(_position(pipeline, m["id"]), m)
@@ -233,6 +240,55 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         check_role(x_demo_role)
         return {"events": pipeline.db.list_audit()}
 
+    # ---- WhatsApp Business Cloud API webhook (mocked channel; authenticated by signature, not by role) ----
+    @app.get("/api/channels/whatsapp/webhook")
+    def whatsapp_verify(request: Request) -> Response:
+        q = request.query_params
+        token = settings.whatsapp_verify_token
+        if (q.get("hub.mode") == "subscribe" and token
+                and hmac_equal(q.get("hub.verify_token", ""), token) and q.get("hub.challenge")):
+            return PlainTextResponse(q["hub.challenge"][:200])
+        return JSONResponse({"detail": "verification failed"}, status_code=403)
+
+    @app.post("/api/channels/whatsapp/webhook")
+    async def whatsapp_webhook(request: Request) -> JSONResponse:
+        if not settings.whatsapp_app_secret:
+            return JSONResponse({"detail": "WhatsApp channel not configured"}, status_code=503)
+        raw = await request.body()
+        if len(raw) > whatsapp.MAX_BODY_BYTES:
+            return JSONResponse({"detail": "payload too large"}, status_code=413)
+        if not whatsapp.verify_signature(raw, request.headers.get(whatsapp.SIGNATURE_HEADER),
+                                         settings.whatsapp_app_secret):
+            pipeline.db.audit("whatsapp_signature_rejected", {"bytes": len(raw)})
+            return JSONResponse({"detail": "invalid signature"}, status_code=401)
+        try:
+            payload = json.loads(raw)
+        except ValueError:
+            return JSONResponse({"detail": "invalid JSON"}, status_code=400)
+        inbound, statuses = whatsapp.parse_webhook(payload)
+        processed, duplicates = await run_in_threadpool(process_whatsapp, inbound)
+        pipeline.db.audit("whatsapp_webhook", {"messages": len(inbound), "processed": len(processed),
+                                               "duplicates": duplicates, "status_updates": statuses})
+        # Always 200 for a verified delivery, so Meta does not retry what was already handled.
+        return JSONResponse({"received": len(inbound), "processed": processed, "duplicates": duplicates,
+                             "status_updates_ignored": statuses})
+
+    def process_whatsapp(inbound: list[whatsapp.InboundMessage]) -> tuple[list[dict[str, Any]], int]:
+        """Synchronous part (runs in a worker thread: a live model call must not block the event loop)."""
+        processed: list[dict[str, Any]] = []
+        duplicates = 0
+        for msg in inbound:
+            internal = whatsapp.to_pipeline_message(msg, customers_by_phone)
+            if not pipeline.db.claim_channel_event("whatsapp", msg.wamid, internal["id"]):
+                duplicates += 1  # Meta retries deliveries: acknowledge, never process twice
+                continue
+            if msg.type != "text" or not msg.text.strip():
+                record = pipeline.hand_off(internal, f"unsupported WhatsApp message type ({msg.type[:30]})")
+            else:
+                record = pipeline.ingest([internal])[0]
+            processed.append({"message_id": record["id"], "status": record["status"]})
+        return processed, duplicates
+
     @app.get("/api/roi/defaults")
     def roi() -> dict[str, Any]:
         v = {k: float(x["value"]) for k, x in ROI_DEFAULTS.items()}
@@ -243,6 +299,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "note": "Avoided wrong-refund costs are not counted."}
 
     return app
+
+
+def hmac_equal(a: str, b: str) -> bool:
+    return hmac.compare_digest(a.encode("utf-8"), b.encode("utf-8"))
 
 
 def _position(pipeline: Pipeline, message_id: str) -> int:

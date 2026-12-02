@@ -1,0 +1,10 @@
+{
+  "message_id": "wa-d3b626810039",
+  "source": "scripted WhatsApp demo",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nIhre Bestellung #1043 wurde am 27.11.2026 mit Beispiel Logistik versendet. Die Sendungsnummer lautet BL4410430017, die voraussichtliche Zustellung ist am 03.12.2026.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "message_id": "wa-fe167b8074f9",
+  "source": "scripted WhatsApp demo",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}"
+  }
+}

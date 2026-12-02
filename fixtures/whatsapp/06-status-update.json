@@ -1,0 +1,28 @@
+{
+ "object": "whatsapp_business_account",
+ "entry": [
+  {
+   "id": "WABA-SIM-0001",
+   "changes": [
+    {
+     "field": "messages",
+     "value": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+       "display_phone_number": "SIMULATED",
+       "phone_number_id": "PNID-SIM-0001"
+      },
+      "statuses": [
+       {
+        "id": "wamid.SIM-OUT-0001",
+        "status": "delivered",
+        "timestamp": "1764576060",
+        "recipient_id": "4915118259517"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "object": "whatsapp_business_account",
+ "entry": [
+  {
+   "id": "WABA-SIM-0001",
+   "changes": [
+    {
+     "field": "messages",
+     "value": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+       "display_phone_number": "SIMULATED",
+       "phone_number_id": "PNID-SIM-0001"
+      },
+      "contacts": [
+       {
+        "profile": {
+         "name": "Lena H."
+        },
+        "wa_id": "4915118259517"
+       }
+      ],
+      "messages": [
+       {
+        "from": "4915118259517",
+        "id": "wamid.SIM-0001",
+        "timestamp": "1764576000",
+        "type": "text",
+        "text": {
+         "body": "Hallo, wo bleibt meine Bestellung #1043? Wir wollen am Wochenende los. Danke!"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

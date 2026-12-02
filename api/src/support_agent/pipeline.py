@@ -102,6 +102,16 @@ class Pipeline:
         self.db.audit("ingested", {"count": len(out), "mode": self.llm.mode})
         return out
 
+    def hand_off(self, msg: dict[str, Any], reason: str) -> dict[str, Any]:
+        """Store a message that cannot be processed (e.g. a WhatsApp image) as `needs_human`, without any model
+        call."""
+        record = self._base_record(msg)
+        record["reasons"] = [f"needs human: {reason}"]
+        with self.db.lock:
+            rows = self.db.query("SELECT COUNT(*) AS n FROM messages")
+            self.db.save_message(int(rows[0]["n"]), record)
+        return record
+
     def masked_text(self, msg: dict[str, Any]) -> str:
         text = f"Subject: {msg['subject']}\n\n{msg['body']}"
         return pii.mask(text, [msg.get("from_name", ""), *self.known_names])
@@ -136,7 +146,7 @@ class Pipeline:
             "language": msg.get("language"), "from_name": msg.get("from_name"), "from_email": msg.get("from_email"),
             "subject": msg["subject"], "body": msg["body"], "intent": "other", "status": "needs_human",
             "reasons": [], "escalation_reason": None, "draft": None, "approval_ids": [], "mode": self.llm.mode,
-            "ai_source": {},
+            "ai_source": {}, "channel_meta": msg.get("channel_meta"),
         }
 
     def _position_of(self, message_id: str, default: int) -> int:

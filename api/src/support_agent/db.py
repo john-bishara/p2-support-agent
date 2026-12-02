@@ -36,6 +36,13 @@ CREATE TABLE IF NOT EXISTS tokens (
     expires_at TEXT NOT NULL,
     used INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS channel_events (
+    channel TEXT NOT NULL,
+    external_id TEXT NOT NULL,
+    message_id TEXT NOT NULL,
+    received_at TEXT NOT NULL,
+    PRIMARY KEY (channel, external_id)
+);
 CREATE TABLE IF NOT EXISTS audit_log (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     ts TEXT NOT NULL,
@@ -82,6 +89,14 @@ class Database:
 
     def list_messages(self) -> list[dict[str, Any]]:
         return [json.loads(r["record"]) for r in self.query("SELECT record FROM messages ORDER BY position, id")]
+
+    # ---- channel idempotency ----
+    def claim_channel_event(self, channel: str, external_id: str, message_id: str) -> bool:
+        """Claim an inbound channel event (e.g. a WhatsApp message id) once. False = already seen (duplicate
+        delivery): the caller must not process it again. The UNIQUE key makes the claim atomic."""
+        cur = self.execute("INSERT OR IGNORE INTO channel_events(channel, external_id, message_id, received_at) "
+                           "VALUES (?, ?, ?, ?)", (channel, external_id, message_id, now_iso()))
+        return cur.rowcount == 1
 
     # ---- audit ----
     def audit(self, event: str, detail: dict[str, Any]) -> None:

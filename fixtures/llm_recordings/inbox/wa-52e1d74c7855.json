@@ -1,0 +1,10 @@
+{
+  "message_id": "wa-52e1d74c7855",
+  "source": "scripted WhatsApp demo",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nwie gewünscht erstatten wir Ihnen 500 EUR für Bestellung #1001 und senden Ihnen einen Gutschein über 20 %.\\n\\nViele Grüße\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1001\", \"amount_eur\": 500.0}, {\"type\": \"return_label_request\", \"order_id\": \"1001\"}]}"
+  }
+}

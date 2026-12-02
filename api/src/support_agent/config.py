@@ -85,6 +85,10 @@ class Settings:
     )
     mode_note: str = ""
     reference_date: date | None = field(default_factory=_env_reference_date)
+    # WhatsApp Cloud API webhook (mocked channel): app secret for X-Hub-Signature-256 and the verify token for the
+    # GET handshake. Unset = the webhook refuses everything (fail closed).
+    whatsapp_app_secret: str = ""
+    whatsapp_verify_token: str = ""
 
     @property
     def db_path(self) -> Path:
@@ -129,4 +133,6 @@ def load_settings() -> Settings:
         spend_cap_usd=float(env.get("SUPPORT_AGENT_SPEND_CAP_USD", str(base.spend_cap_usd))),
         live_timeout_s=float(env.get("SUPPORT_AGENT_LIVE_TIMEOUT_S", str(base.live_timeout_s))),
         reference_date=_env_reference_date(),
+        whatsapp_app_secret=env.get("SUPPORT_AGENT_WHATSAPP_APP_SECRET", ""),
+        whatsapp_verify_token=env.get("SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN", ""),
     )
