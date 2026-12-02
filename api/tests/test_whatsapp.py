@@ -201,3 +201,15 @@ def test_simulator_runs_offline() -> None:
     rows = mod.in_process()
     assert [r["http"] for r in rows] == [200] * 7 + [401]
     assert rows[-2]["duplicates"] == 1
+
+
+def test_monitoring_shows_whatsapp_channel_events(wa_client: Any, secret: str) -> None:
+    raw = fixture_payload("01-order-status")
+    post(wa_client, raw, secret)
+    post(wa_client, raw, secret)
+    post(wa_client, raw, "wrong")
+    data = wa_client.get("/api/monitoring", headers=AGENT).json()
+    ev = data["channel_events"]
+    assert ev["WhatsApp: messages processed"] == 1 and ev["WhatsApp: duplicate deliveries ignored"] == 1
+    assert ev["WhatsApp: deliveries refused (bad signature)"] == 1
+    assert [r["channel"] for r in data["runs"]] == ["whatsapp"]

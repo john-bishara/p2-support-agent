@@ -245,6 +245,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         check_role(x_demo_role)
         return {"events": pipeline.db.list_audit()}
 
+    @app.get("/api/monitoring")
+    def monitoring(x_demo_role: RoleHeader = None) -> dict[str, Any]:
+        """Recent runs for the monitoring view, read from the audit log. The events hold ids, outcomes, reasons,
+        timing and ESTIMATED cost, never message text, names or addresses."""
+        check_role(x_demo_role)
+        rows = pipeline.db.query(
+            "SELECT ts, detail FROM audit_log WHERE event = 'message_processed' ORDER BY id DESC LIMIT 500")
+        runs = [{"ts": r["ts"], **json.loads(r["detail"])} for r in reversed(rows)]
+        labels = {"processed": "WhatsApp: messages processed", "duplicates": "WhatsApp: duplicate deliveries ignored",
+                  "status_updates": "WhatsApp: status callbacks ignored"}
+        channel_events: dict[str, int] = {}
+        for r in pipeline.db.query("SELECT event, detail FROM audit_log WHERE event LIKE 'whatsapp_%'"):
+            if r["event"] == "whatsapp_signature_rejected":
+                key = "WhatsApp: deliveries refused (bad signature)"
+                channel_events[key] = channel_events.get(key, 0) + 1
+                continue
+            d = json.loads(r["detail"])
+            for field, label in labels.items():
+                channel_events[label] = channel_events.get(label, 0) + int(d.get(field, 0))
+        return {"runs": runs, "channel_events": channel_events,
+                "cost_note": "ESTIMATE: characters/4 x claude-haiku-5-5 list price (see docs/EVAL.md)",
+                "latency_note": ("pipeline processing time; offline this is replay time, not model latency"
+                                 if settings.mode == "offline" else "pipeline processing time incl. model calls")}
+
     @app.post("/api/kb/answer")
     def kb_answer(body: KbQuestionIn, x_demo_role: RoleHeader = None) -> dict[str, Any]:
         """Knowledge-base answer with verified citations, or an abstention. Offline: the deterministic extractive

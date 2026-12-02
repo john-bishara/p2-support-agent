@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, type Approval, type AuditEvent, type Message, type OutboxItem, type Role } from "@/lib/api";
 import { countBy, intentLabel, money, roleLabel, statusLabel, statusTone } from "@/lib/labels";
@@ -135,6 +136,7 @@ export default function ReviewBench() {
           <p className="text-sm text-moss">Beispiel Outdoor GmbH — AI drafts, checked against order data, approved by people.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          <Link href="/monitoring" className="text-sm font-bold text-glacier underline underline-offset-2">Monitoring</Link>
           <span
             data-testid="mode-badge"
             className={`rounded-md border-2 px-2.5 py-1 text-sm font-bold ${mode?.mode === "live" ? "border-amber text-amber" : "border-glacier text-glacier"}`}

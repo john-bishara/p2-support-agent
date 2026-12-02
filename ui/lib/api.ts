@@ -1,4 +1,5 @@
 // Thin client for the backend (through the UI's own /api proxy). Every POST is same-origin JSON with a role.
+import type { Run } from "./monitoring";
 
 export type Role = "agent" | "supervisor";
 
@@ -57,6 +58,13 @@ export type Approval = {
 export type OutboxItem = { file: string; kind: string; [k: string]: unknown };
 export type AuditEvent = { id: number; ts: string; event: string; detail: Record<string, unknown> };
 
+export type MonitoringData = {
+  runs: Run[];
+  channel_events: Record<string, number>;
+  cost_note: string;
+  latency_note: string;
+};
+
 export class ApiError extends Error {
   readonly status: number;
   constructor(status: number, message: string) {
@@ -86,6 +94,7 @@ export const api = {
   approvals: (role: Role) => call<{ approvals: Approval[] }>("approvals", role),
   outbox: (role: Role) => call<{ items: OutboxItem[] }>("outbox", role),
   audit: (role: Role) => call<{ events: AuditEvent[] }>("audit", role),
+  monitoring: (role: Role) => call<MonitoringData>("monitoring", role),
   approveDraft: (id: string, role: Role) => call<{ ok: boolean; nothing_sent: boolean }>(`drafts/${id}/approve`, role, {}),
   rejectDraft: (id: string, role: Role) => call<{ ok: boolean }>(`drafts/${id}/reject`, role, { reason: "rejected in review" }),
   approve: (id: number, role: Role) => call<{ ok: boolean }>(`approvals/${id}/approve`, role, {}),
