@@ -119,7 +119,7 @@ CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign
 - SUPPORT_AGENT_LIVE_MODEL (default claude-haiku-5-5), SUPPORT_AGENT_SPEND_CAP_USD=5
 - API_URL (ui -> api proxy target)
 - SUPPORT_AGENT_WHATSAPP_APP_SECRET (HMAC key for X-Hub-Signature-256; unset = webhook answers 503),
-  SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN (GET handshake). Not set in compose.yaml: the Docker demo has no WhatsApp channel.
+  SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN (GET handshake). compose.yaml passes both through; with no secret set the channel refuses every request.
 
 
 ## Model modes

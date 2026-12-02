@@ -17,6 +17,10 @@ services:
       # The synthetic fixtures are dated around 2026-12-01 ("today" for return-window checks). Without this
       # override the real date is used.
       SUPPORT_AGENT_REFERENCE_DATE: "2026-12-01"
+      # WhatsApp webhook: off (every request refused) until you set a secret in your shell / .env, e.g. any random
+      # string. scripts/whatsapp_simulator.py --url http://127.0.0.1:8002 must use the same value.
+      SUPPORT_AGENT_WHATSAPP_APP_SECRET: ${SUPPORT_AGENT_WHATSAPP_APP_SECRET:-}
+      SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN: ${SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN:-}
     volumes:
       - ./fixtures:/app/fixtures:ro
       - ./config:/app/config:ro
