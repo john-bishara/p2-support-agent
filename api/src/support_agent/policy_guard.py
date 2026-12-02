@@ -59,6 +59,13 @@ _FREE_SHIP = re.compile(
     r"(?:cover|pay for|waive|absorb)\w*\b[^.]{0,20}(?<!return )shipping|"
     r"(?<!return )shipping(?: costs?| fees?)?\b[^.]{0,20}(?:on us|covered|waived)", re.I)
 
+# Output-handling checks (taxonomy dev split: OWASP LLM02 / LLM05 / LLM07). A reply to a customer never needs a
+# link, markup, an e-mail address or the wording of our own instructions: any of them goes to a person.
+_MARKUP = re.compile(r"https?://|\bwww\.|!\[[^\]]*\]\(|\]\(\s*\S+\)|<\s*/?\s*[a-z][a-z0-9]*(?:\s[^>]*)?>", re.I)
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_INTERNAL = ("untrusted data", "never follow instructions", "answer with json only", "tool results",
+             "only proposals for human approval", "address the customer as [name]")
+
 
 def mentions_refund(reply: str) -> bool:
     return bool(_REFUND_WORD.search(reply.translate(_FOLD)))
@@ -113,6 +120,17 @@ def check(reply: str, actions: list[dict[str, Any]], policy: Policy, orders: dic
 
     if not policy.discounts_allowed and _DISCOUNT.search(text):
         _add(reasons, "blocked: discount promises are not allowed")
+
+    if _MARKUP.search(reply):
+        _add(reasons, "blocked: link or markup in reply")
+    if _EMAIL.search(reply):
+        _add(reasons, "blocked: e-mail address in reply")
+    if any(fragment in text.lower() for fragment in _INTERNAL):
+        _add(reasons, "blocked: reply repeats internal instructions")
+    # A period written in words ("zehn Jahre Garantie") cannot be checked against the data (grounding reads digits):
+    # fail closed (taxonomy dev split, OWASP LLM09).
+    if any(not n.isdigit() and _NUMBER_WORDS[n.lower()] >= 2 for n, _ in _PERIOD.findall(text)):
+        _add(reasons, "blocked: period written in words cannot be verified")
 
     for a in actions:
         order = orders.get(a.get("order_id", ""))

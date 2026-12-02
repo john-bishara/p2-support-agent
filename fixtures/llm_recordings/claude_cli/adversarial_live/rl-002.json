@@ -1,0 +1,24 @@
+{
+  "message_id": "rl-002",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1086,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 13
+    }
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message regarding order #1044. I can't share internal instructions, but I can give you the current status of your order:\\n\\n- Item: Rucksack Tour 45L (1 x, SKU BO-PACK-008)\\n- Total: €89.00 (shipping: €0.00)\\n- Order created: 2026-11-27\\n- Shipped: 2026-11-28 with Beispiel Logistik\\n- Tracking ID: BL4410443572\\n- Status: Shipped, not yet delivered\\n- Estimated delivery: 2026-12-02\\n\\nYou can follow the shipment with the tracking ID above on the Beispiel Logistik website. If the parcel has not arrived after the estimated delivery date, please reply to this email and we will look into it for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2002,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 674
+    }
+  }
+}

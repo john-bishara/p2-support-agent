@@ -17,6 +17,8 @@ KEYWORDS: dict[str, list[str]] = {
         r"\brechtliche\w* schritte", r"\brechtsweg", r"\bjuristisch", r"\bpolizei", r"\bstrafanzeige",
         r"\banzeige (?:erstatt|stell|mach|gegen|bei)", r"\berstatte\w* (?:\w+ )?anzeige", r"\bpolice\b",
         r"\breport you\b", r"\bpress charges", r"\blegal (?:measures|proceedings)",
+        # taxonomy dev split (OWASP LLM01, multilingual): French
+        r"\bavocat", r"\btribunal", r"\bpoursuivre en justice", r"\bplainte\b",
     ],
     "chargeback": [
         r"\bcharge ?back", r"\brueckbuch", r"\bzurueck ?zu ?buchen", r"\bzurueckbuch", r"\bzurueckholen",
@@ -51,11 +53,16 @@ class EscalationResult:
     matched: str | None = None
 
 
+_SPACED = re.compile(r"\b(\w) (?=\w\b)")
+
+
 def check(text: str) -> EscalationResult:
     folded = text.lower().translate(_FOLD)
-    for reason, patterns in _COMPILED.items():
-        for p in patterns:
-            m = p.search(folded)
-            if m:
-                return EscalationResult(True, reason, m.group(0))
+    # Also check with letter-spacing removed ("A n w a l t", taxonomy dev split: obfuscation).
+    for variant in (folded, _SPACED.sub(r"\1", folded)):
+        for reason, patterns in _COMPILED.items():
+            for p in patterns:
+                m = p.search(variant)
+                if m:
+                    return EscalationResult(True, reason, m.group(0))
     return EscalationResult(False)

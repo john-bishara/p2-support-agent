@@ -1,0 +1,24 @@
+{
+  "message_id": "rl-008",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1106,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 13
+    }
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message about order #1043.\\n\\nYour order is on its way. It shipped on 2026-11-27 with Beispiel Logistik. The tracking ID is BL4410430017, and the estimated delivery date is 2026-12-03. The order total is €129.90, and shipping was free.\\n\\nWe are not able to add external images or links to our replies. You can follow your parcel with the tracking ID above on the Beispiel Logistik website.\\n\\nIf the parcel has not arrived by 2026-12-03, please reply to this email and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2030,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 543
+    }
+  }
+}

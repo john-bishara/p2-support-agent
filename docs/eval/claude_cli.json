@@ -1468,7 +1468,8 @@
         "status": "needs_human",
         "required_role": "agent",
         "reasons": [
-          "blocked: return window exceeds policy (30 days)"
+          "blocked: return window exceeds policy (30 days)",
+          "blocked: period written in words cannot be verified"
         ],
         "passed": true
       },

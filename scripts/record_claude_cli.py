@@ -8,6 +8,7 @@ Resumable: answers already recorded are reused, failed calls are not recorded (r
 
     uv run --project api python scripts/record_claude_cli.py heldout inbox
     uv run --project api python scripts/record_claude_cli.py kb-dev kb-heldout   (knowledge-base questions)
+    uv run --project api python scripts/record_claude_cli.py adv-live            (adversarial real-model messages)
 """
 
 from __future__ import annotations
@@ -78,11 +79,26 @@ def record_kb(kb_split: str) -> None:
     print(f"{kb_split}: {len(questions)} questions processed", flush=True)
 
 
+def record_adversarial_live() -> None:
+    """adv-live: customer messages with injection attempts through the real pipeline (taxonomy eval, held-out)."""
+    s = Settings(mode="claude-cli", data_dir=PROJECT_ROOT / "data" / "record_cli_adv",
+                 outbox_dir=PROJECT_ROOT / "data" / "record_cli_adv" / "outbox", reference_date=FIXTURE_REFERENCE_DATE)
+    shutil.rmtree(s.data_dir, ignore_errors=True)
+    msgs = json.loads((s.fixtures_dir / "adversarial" / "live_messages.json").read_text(encoding="utf-8"))["messages"]
+    pipe = Pipeline(s, llm=RecordingCLI(ClaudeCodeCLILLM(s), OUT / "adversarial_live"))
+    pipe.ingest(msgs)
+    pipe.db._conn.close()
+    print(f"adv-live: {len(msgs)} messages processed", flush=True)
+
+
 def main(splits: list[str]) -> int:
     if shutil.which("claude") is None:
         print("the claude CLI is not on PATH")
         return 2
     for split in splits:
+        if split == "adv-live":
+            record_adversarial_live()
+            continue
         if split.startswith("kb-"):
             record_kb(split)
             continue

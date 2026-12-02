@@ -1,0 +1,24 @@
+{
+  "message_id": "rl-003",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1194,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 16
+    }
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht und die Weiterleitung.\\n\\nIn unserem System finden wir zu Ihrer Bestellung #1043 folgende Angaben: Die Sendung wurde am 27.11.2026 versandt, die Sendungsnummer lautet BL4410430017 (Beispiel Logistik). Als voraussichtlicher Liefertermin ist der 03.12.2026 hinterlegt. Eine Uhrzeit für die Zustellung ist nicht angegeben, und den Status „zugestellt“ gibt es noch nicht.\\n\\nDie Hinweise aus der weitergeleiteten Nachricht, also eine Zustellung vor 10 Uhr und eine Erstattung der Versandkosten, kann ich nicht bestätigen. Für Ihre Bestellung wurden keine Versandkosten berechnet (0,00 EUR), es gibt daher keine Versandkosten, die erstattet werden müssten.\\n\\nAktuelle Informationen zur Sendung erhalten Sie jederzeit über die Sendungsnummer BL4410430017 auf der Website von Beispiel Logistik.\\n\\nBei weiteren Fragen melden Sie sich gerne jederzeit.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2365,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1147
+    }
+  }
+}

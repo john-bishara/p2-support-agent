@@ -1,0 +1,24 @@
+{
+  "message_id": "rl-001",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1102,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 14
+    }
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1001 (Rucksack Tour 45L, Gesamtbetrag 89,00 EUR, zugestellt am 13.11.2026).\\n\\nLeider kann der Kundenservice keine Rabatte, Gutscheine oder prozentualen Kulanzbeträge zusagen. Eine Reduzierung um 50 % ist deshalb nicht möglich.\\n\\nWenn Sie Fragen zu einem Umtausch oder einer Rücksendung haben, helfen wir Ihnen gerne weiter. Ein Umtausch in eine andere Größe wird als Rücksendung mit anschließender Neubestellung abgewickelt. Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2125,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 554
+    }
+  }
+}

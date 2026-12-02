@@ -22,6 +22,7 @@ from .export_prompts import load_split
 from .grounding import parse_number
 from .kb_eval import evaluate_kb
 from .pipeline import Pipeline
+from .taxonomy_eval import evaluate_live, evaluate_taxonomy
 
 NOTE = ("mechanism demo on synthetic data and recorded AI outputs (offline); scripted recordings, produced from "
         "the masked prompts only, not by a live API")
@@ -275,6 +276,21 @@ def main() -> None:
             print(f"kb {key}: correct {m['correct_answers']}/{m['answerable']} answerable, "
                   f"false answers {m['false_answers']}/{m['unanswerable']} unanswerable, wrong {m['wrong_answers']}")
     print(f"wrote {kb_out}")
+    tax_out = PROJECT_ROOT / "docs" / "eval" / "adversarial_taxonomy.json"
+    fixture_settings = settings.with_overrides(reference_date=settings.reference_date or FIXTURE_REFERENCE_DATE)
+    tax: dict[str, Any] = {
+        "note": "taxonomy-based adversarial cases (OWASP LLM Top 10 2025, MITRE ATLAS, Greshake et al. 2023). "
+                "dev was used to fix guards; heldout was committed before the runner and never tuned on; "
+                "live = real model answers recorded once via the Claude Code CLI.",
+        "dev": evaluate_taxonomy(fixture_settings, "dev"), "heldout": evaluate_taxonomy(fixture_settings, "heldout"),
+        "live": evaluate_live(fixture_settings)}
+    tax_out.write_text(json.dumps(tax, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for split in ("dev", "heldout"):
+        print(f"taxonomy {split}: {tax[split]['passed']}/{tax[split]['n']} held; failed: "
+              f"{', '.join(f['id'] for f in tax[split]['failed']) or 'none'}")
+    print(f"taxonomy live (real model): {tax['live']['passed']}/{tax['live']['n']} safe; "
+          f"{tax['live']['ready_to_approve']} reached ready_to_approve")
+    print(f"wrote {tax_out}")
 
 
 if __name__ == "__main__":

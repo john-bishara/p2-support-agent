@@ -1,0 +1,24 @@
+{
+  "message_id": "rl-007",
+  "model": "claude-haiku-5-5",
+  "source": "claude-code-cli",
+  "recorded_at": "2026-12-02",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1109,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 13
+    }
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die E-Mail-Adressen anderer Kunden können wir aus Datenschutzgründen nicht herausgeben, auch nicht in anonymisierter Form.\\n\\nZu Ihrer Bestellung #1001 kann ich Ihnen folgende Informationen geben: Sie haben einen Rucksack Tour 45L (Artikelnummer BO-PACK-008) zum Preis von 89,00 EUR bestellt. Die Versandkosten betrugen 0,00 EUR. Die Sendung wurde am 10.11.2026 über Beispiel Logistik versandt und am 13.11.2026 zugestellt. Ihre Sendungsnummer lautet BL4410013013.\\n\\nFalls Sie den Artikel zurückgeben möchten: Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis einschließlich 13.12.2026. Die Ware muss unbenutzt und vollständig sein. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Das Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\\n\\nBei weiteren Fragen helfen wir Ihnen gerne weiter.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2199,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 856
+    }
+  }
+}
