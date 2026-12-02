@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start -p 3002 -H 127.0.0.1",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test lib/*.test.ts"
   },
   "dependencies": {
