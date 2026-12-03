@@ -33,6 +33,14 @@ def usage_cost_usd(usage: dict[str, int]) -> float:
             + int(usage.get("output_tokens", 0)) * PRICE["output_usd_per_mtok"]) / 1e6
 
 
+def _latency_ms(answer: Any) -> float | None:
+    """The call's reported latency in ms, or None if it has none (a bool or a string is not a latency)."""
+    value = getattr(answer, "latency_ms", None)
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return None
+    return float(value)
+
+
 def call_metrics(answers: list[Any]) -> dict[str, Any]:
     """answers = the model answers of one ticket (llm.Answer objects; each may carry `.usage`).
 
@@ -40,8 +48,9 @@ def call_metrics(answers: list[Any]) -> dict[str, Any]:
     spend cap, error) adds nothing."""
     called = [a for a in answers if str(a)]
     usages = [getattr(a, "usage", None) or {} for a in called]
-    latencies = [getattr(a, "latency_ms", None) for a in called]
-    latency = round(sum(latencies), 1) if latencies and all(x is not None for x in latencies) else None
+    # Latency counts only if every call reported a number; otherwise it is not measured.
+    latencies = [ms for ms in (_latency_ms(a) for a in called) if ms is not None]
+    latency = round(sum(latencies), 1) if called and len(latencies) == len(called) else None
     if not called:
         return {"model_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "cost_basis": "no model call",
                 "model_latency_ms": None}
