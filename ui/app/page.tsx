@@ -243,6 +243,7 @@ export default function ReviewBench() {
             onRejectDraft={(m) => run(() => api.rejectDraft(m.draft!.id), "Reply rejected.")}
             onApprove={approveRequest}
             onReject={rejectRequest}
+            onRetryWriteback={(m) => run(() => api.retryWriteback(m.draft!.id), "Tried the Intercom note again.")}
           />
         </main>
 

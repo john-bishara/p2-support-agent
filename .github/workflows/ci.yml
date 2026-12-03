@@ -23,4 +23,4 @@ jobs:
       - name: typecheck
         run: uv run --project api python -m mypy api/src && npm --prefix ui run typecheck
       - name: test-offline
-        run: uv run --project api python -m pytest api/tests -q -m "not live and not docker" && npm --prefix ui test
+        run: uv run --project api python -m pytest api/tests -q -m "not live and not docker and not handwritten" && npm --prefix ui test

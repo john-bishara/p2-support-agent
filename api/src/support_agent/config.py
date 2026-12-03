@@ -91,6 +91,11 @@ class Settings:
     # GET handshake. Unset = the webhook refuses everything (fail closed).
     whatsapp_app_secret: str = ""
     whatsapp_verify_token: str = ""
+    # Intercom (criterion D). Secrets only from the environment; empty = not configured.
+    intercom_access_token: str = ""
+    intercom_client_secret: str = ""
+    intercom_admin_id: str = ""
+    intercom_base_url: str = "https://api.intercom.io"
     # Login (auth.py). Hashes: "scrypt$salt$hash" from `python -m support_agent.auth hash`. A missing secret means a
     # random one per process (sessions end on restart). demo_logins=True enables the known local demo passwords.
     session_secret: str = ""
@@ -150,6 +155,10 @@ def load_settings() -> Settings:
         reference_date=_env_reference_date(),
         whatsapp_app_secret=env.get("SUPPORT_AGENT_WHATSAPP_APP_SECRET", ""),
         whatsapp_verify_token=env.get("SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN", ""),
+        intercom_access_token=env.get("INTERCOM_ACCESS_TOKEN", ""),
+        intercom_client_secret=env.get("INTERCOM_CLIENT_SECRET", ""),
+        intercom_admin_id=env.get("INTERCOM_ADMIN_ID", ""),
+        intercom_base_url=env.get("INTERCOM_BASE_URL", "https://api.intercom.io"),
         session_secret=env.get("SUPPORT_AGENT_SESSION_SECRET", ""),
         agent_password_hash=env.get("SUPPORT_AGENT_AGENT_PASSWORD_HASH", ""),
         supervisor_password_hash=env.get("SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH", ""),

@@ -116,6 +116,7 @@ GET /api/health · GET /api/mode · POST /api/messages/ingest · GET /api/messag
 POST /api/drafts/{id}/approve · POST /api/drafts/{id}/reject · GET /api/approvals · POST /api/approvals/{id}/approve
 POST /api/approvals/{id}/reject · GET /api/outbox · GET /api/outbox/replies/{id} · GET /api/audit · GET /api/roi/defaults
 POST /api/kb/answer · GET /api/monitoring · GET + POST /api/channels/whatsapp/webhook
+HEAD + POST /api/channels/intercom/webhook · POST /api/drafts/{id}/writeback
 State-changing POSTs (incl. ingest) and every read that returns customer data (GET messages, approvals, outbox,
 audit, monitoring) require a signed-in session (cookie `sa_session`); only health, mode, roi/defaults and the
 auth endpoints are open. The WhatsApp webhook is
@@ -124,6 +125,20 @@ Middleware: Host allowlist {127.0.0.1:8002, localhost:8002, api:8002}, X-Frame-O
 CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Login: POST /api/auth/login (scrypt password hash per user from the environment, 5 failed tries per 15 min),
 POST /api/auth/logout, GET /api/auth/me. The role is read only from the HMAC-signed, HttpOnly, SameSite=Strict
 cookie (8 h); a client header cannot set it.
+
+## Intercom (criterion D)
+- Inbound: Intercom posts `conversation.user.created` to `/api/channels/intercom/webhook`, signed with
+  `X-Hub-Signature: sha1=HMAC-SHA1(client secret, raw body)`. The receiver (`intercom_webhook.py`) verifies the
+  signature, stores the conversation once (`channel_events`), runs the pipeline and logs ids only. **It is a stub
+  for now**, left to be written by hand; its tests (`test_intercom_webhook.py`, marker `handwritten`) are excluded
+  from CI until it passes. Until then the endpoint answers 501.
+- Outbound: when a person approves the draft of an Intercom message, `intercom.py` posts it to
+  `POST /conversations/{id}/reply` as an internal **note** (`message_type: note`, `type: admin`). The customer never
+  sees it; a person still sends the reply in Intercom. 401/403 is not retried; 429, 5xx and timeouts are retried
+  with backoff (1 s, 2 s, 4 s, Retry-After up to 30 s), then the message shows "Intercom note not written: ..." with
+  a Try again button (`POST /api/drafts/{id}/writeback`). Every attempt is in the audit log.
+- Tested against `SimulatedIntercom` (an httpx mock transport, so the real client code runs). Never run against a
+  real workspace yet.
 
 ## Config flags
 - SUPPORT_AGENT_MODE=offline|live|claude-cli (default offline; live requires ANTHROPIC_API_KEY, claude-cli requires the

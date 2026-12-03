@@ -46,6 +46,8 @@ export type Message = {
   ai_source?: { classify?: string; draft?: string };
   flow?: Flow;
   // Agent flow only: the tools the model chose, in order.
+  // Intercom only: the write-back of the approved reply as an internal note.
+  writeback?: { status: "written" | "failed"; error?: string; detail?: string; attempts?: number };
   agent?: { tool_calls: { tool: string; args: Record<string, unknown> }[]; model_steps: number; max_tool_calls: number };
 };
 
@@ -106,6 +108,7 @@ export const api = {
   audit: () => call<{ events: AuditEvent[] }>("audit"),
   monitoring: () => call<MonitoringData>("monitoring"),
   approveDraft: (id: string) => call<{ ok: boolean; nothing_sent: boolean }>(`drafts/${id}/approve`, {}),
+  retryWriteback: (id: string) => call<{ writeback: Message["writeback"] }>(`drafts/${id}/writeback`, {}),
   rejectDraft: (id: string) => call<{ ok: boolean }>(`drafts/${id}/reject`, { reason: "rejected in review" }),
   approve: (id: number) => call<{ ok: boolean }>(`approvals/${id}/approve`, {}),
   reject: (id: number) => call<{ ok: boolean }>(`approvals/${id}/reject`, { reason: "rejected in review" }),

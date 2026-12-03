@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 
-from . import auth, knowledge, pii, policy_guard, whatsapp
+from . import auth, intercom, intercom_webhook, knowledge, pii, policy_guard, whatsapp
 from .approvals import ApprovalError
 from .config import Settings, load_settings
 from .mcp_actions import ActionTools
@@ -83,7 +83,14 @@ class LoginIn(BaseModel):
     password: str = Field(min_length=1, max_length=200)
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def build_intercom_client(settings: Settings) -> intercom.IntercomClient | None:
+    if not (settings.intercom_access_token and settings.intercom_admin_id):
+        return None
+    return intercom.IntercomClient(settings.intercom_access_token, settings.intercom_admin_id,
+                                   base_url=settings.intercom_base_url)
+
+
+def create_app(settings: Settings | None = None, intercom_client: intercom.IntercomClient | None = None) -> FastAPI:
     settings = settings or load_settings()
     pipeline = Pipeline(settings)
     store = pipeline.store
@@ -97,6 +104,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.state.session_secret = secret
     app.state.pipeline = pipeline
+    app.state.intercom = intercom_client or build_intercom_client(settings)
     allowed_hosts = set(settings.host_allowlist)
     orders = json.loads((settings.fixtures_dir / "orders.json").read_text(encoding="utf-8"))
     customers_by_phone = {whatsapp.digits(o["customer"].get("phone", "")): o["customer"] for o in orders
@@ -241,7 +249,50 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             m["status"] = "approved"
             pipeline.db.save_message(_position(pipeline, m["id"]), m)
             pipeline.db.audit("draft_approved", {"message_id": m["id"], "role": role})
-        return {"ok": True, "nothing_sent": True, "outbox_file": f"reply-{m['id']}.json", "record": record}
+        out: dict[str, Any] = {"ok": True, "nothing_sent": True, "outbox_file": f"reply-{m['id']}.json",
+                               "record": record}
+        if m.get("channel") == "intercom":  # after the lock: the API call may take seconds with retries
+            out["writeback"] = write_back(m["id"], record["reply"], role)
+        return out
+
+    def write_back(message_id: str, reply: str, role: str) -> dict[str, Any]:
+        """Write an approved reply to its Intercom conversation as an internal note. The result (written, or a
+        failed state with a message a person can act on) is stored on the message and audited."""
+        m = message_or_404(message_id)
+        conversation_id = str((m.get("channel_meta") or {}).get("conversation_id") or "")
+        client: intercom.IntercomClient | None = app.state.intercom
+        result: dict[str, Any]
+        if client is None:
+            result = {"status": "failed", "error": "not_configured", "detail": str(intercom.IntercomError(
+                "not_configured"))}
+        else:
+            try:
+                note = client.add_note(conversation_id, reply)
+                result = {"status": "written", "note_id": note.note_id, "attempts": note.attempts}
+            except intercom.IntercomError as e:
+                result = {"status": "failed", "error": e.kind, "detail": str(e), "http_status": e.status,
+                          "attempts": e.attempts}
+        with pipeline.db.lock:
+            current = message_or_404(message_id)
+            current["writeback"] = result
+            pipeline.db.save_message(_position(pipeline, message_id), current)
+            pipeline.db.audit(f"intercom_note_{result['status']}",
+                              {"message_id": message_id, "conversation_id": conversation_id, "role": role,
+                               **{k: v for k, v in result.items() if k != "detail"}})
+        return result
+
+    @app.post("/api/drafts/{draft_id}/writeback")
+    def retry_writeback(session: SessionRole, draft_id: str) -> dict[str, Any]:
+        """Try the Intercom note again after a failed write-back (only for an approved Intercom message)."""
+        role = check_role(session)
+        m = message_for_draft(draft_id)
+        if m.get("channel") != "intercom" or m["status"] != "approved":
+            raise HTTPException(409, "only an approved Intercom message can be written back")
+        if (m.get("writeback") or {}).get("status") == "written":
+            raise HTTPException(409, "the note was already written")
+        path = settings.outbox_dir / f"reply-{m['id']}.json"
+        reply = str(json.loads(path.read_text(encoding="utf-8"))["reply"])
+        return {"writeback": write_back(m["id"], reply, role)}
 
     @app.post("/api/drafts/{draft_id}/reject")
     def reject_draft(session: SessionRole, draft_id: str, body: RejectIn | None = None) -> dict[str, Any]:
@@ -380,6 +431,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 record = pipeline.ingest([internal])[0]
             processed.append({"message_id": record["id"], "status": record["status"]})
         return processed, duplicates
+
+    @app.head("/api/channels/intercom/webhook")
+    def intercom_head() -> Response:
+        return Response(status_code=200)  # Intercom checks the URL with a HEAD request when it is registered
+
+    @app.post("/api/channels/intercom/webhook")
+    async def intercom_webhook_endpoint(request: Request) -> JSONResponse:
+        if not settings.intercom_client_secret:
+            return JSONResponse({"detail": "Intercom channel not configured"}, status_code=503)
+        raw = await request.body()
+        if len(raw) > intercom_webhook.MAX_BODY_BYTES:
+            return JSONResponse({"detail": "payload too large"}, status_code=413)
+        try:
+            status, body = await run_in_threadpool(intercom_webhook.handle, raw,
+                                                   request.headers.get(intercom.SIGNATURE_HEADER), pipeline,
+                                                   settings.intercom_client_secret)
+        except NotImplementedError:
+            return JSONResponse({"detail": "Intercom webhook receiver not written yet"}, status_code=501)
+        return JSONResponse(body, status_code=status)
 
     @app.get("/api/roi/defaults")
     def roi() -> dict[str, Any]:

@@ -42,6 +42,7 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 | AI answers in the demo and the evals | Real `claude-haiku-5-5` answers, recorded once via the Claude Code CLI and replayed offline |
 | Anthropic API live mode | Code exists, but it has never been run against the API (mocked in tests) |
 | Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
+| Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
 | Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |
 | Sending replies / paying refunds | Never: approved items are written to `outbox/` only |

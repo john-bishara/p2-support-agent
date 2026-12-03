@@ -1,0 +1,26 @@
+{
+  "type": "notification_event",
+  "app_id": "sim-app",
+  "id": "notif_sim_0001",
+  "topic": "conversation.user.created",
+  "delivery_attempts": 1,
+  "first_sent_at": 1764583200,
+  "created_at": 1764583200,
+  "data": {
+    "type": "notification_event_data",
+    "item": {
+      "type": "conversation",
+      "id": "215471234567",
+      "created_at": 1764583200,
+      "state": "open",
+      "source": {
+        "type": "conversation",
+        "id": "403918330",
+        "delivered_as": "customer_initiated",
+        "subject": "",
+        "body": "<p>Hallo, wo ist meine Bestellung 1001? Ich warte seit einer Woche.</p><p>Danke, Anna</p>",
+        "author": {"type": "user", "id": "sim-contact-1", "name": "Anna Schneider", "email": "anna.schneider@example.org"}
+      }
+    }
+  }
+}

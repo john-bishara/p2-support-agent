@@ -46,7 +46,7 @@ function Ledger({ message }: { message: Message }) {
 }
 
 export function MessageDetail({
-  message, approvals, role, busy, onApproveDraft, onRejectDraft, onApprove, onReject,
+  message, approvals, role, busy, onApproveDraft, onRejectDraft, onApprove, onReject, onRetryWriteback,
 }: {
   message: Message | null;
   approvals: Approval[];
@@ -56,6 +56,7 @@ export function MessageDetail({
   onRejectDraft: (m: Message) => void;
   onApprove: (a: Approval) => void;
   onReject: (a: Approval) => void;
+  onRetryWriteback?: (m: Message) => void;
 }) {
   if (!message) {
     return (
@@ -168,6 +169,17 @@ export function MessageDetail({
             <p role="status" className="mt-4 rounded-md bg-glacier-soft px-3 py-2 text-sm font-bold text-glacier">
               Reply saved to the outbox. Nothing was sent.
             </p>
+          )}
+          {message.writeback?.status === "written" && (
+            <p role="status" className="mt-2 text-sm text-moss">Written to the Intercom conversation as an internal note.</p>
+          )}
+          {message.writeback?.status === "failed" && (
+            <div role="alert" className="mt-2 space-y-2 rounded-md bg-alert-soft px-3 py-2 text-sm text-alert">
+              <p className="font-bold">Intercom note not written: {message.writeback.detail}</p>
+              {onRetryWriteback && (
+                <Button kind="secondary" disabled={busy} onClick={() => onRetryWriteback(message)}>Try again</Button>
+              )}
+            </div>
           )}
         </div>
       )}

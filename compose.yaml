@@ -24,6 +24,11 @@ services:
       # Login. Local demo: known passwords agent-demo / supervisor-demo (shown on the login screen). Set it to 0 and
       # set the two hashes (python -m support_agent.auth hash) plus a session secret for anything beyond your laptop.
       SUPPORT_AGENT_DEMO_LOGINS: ${SUPPORT_AGENT_DEMO_LOGINS:-1}
+      # Intercom: off until set in your shell / .env (webhook answers 503, write-back shows "not configured").
+      INTERCOM_ACCESS_TOKEN: ${INTERCOM_ACCESS_TOKEN:-}
+      INTERCOM_CLIENT_SECRET: ${INTERCOM_CLIENT_SECRET:-}
+      INTERCOM_ADMIN_ID: ${INTERCOM_ADMIN_ID:-}
+      INTERCOM_BASE_URL: ${INTERCOM_BASE_URL:-https://api.intercom.io}
       SUPPORT_AGENT_SESSION_SECRET: ${SUPPORT_AGENT_SESSION_SECRET:-}
       SUPPORT_AGENT_AGENT_PASSWORD_HASH: ${SUPPORT_AGENT_AGENT_PASSWORD_HASH:-}
       SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH: ${SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH:-}
