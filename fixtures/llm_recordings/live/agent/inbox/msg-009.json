@@ -1,0 +1,102 @@
+{
+  "message_id": "msg-009",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 173,
+      "output_tokens": 214,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1415.7
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS9gUKEAgUGAI4AUIIdGhpbmtpbmcSDNSuQ0CwA+tTiq/jGBoMFAWVBcCTonJasUrsIjCc0/83rFYSiS9YzgUTd8o9alaEswgMhN347ayIpefaAqQ4SyCf9oK4Yzf/U2Nik9QqkwXhPMgBvRfZHCLjO/lKGhPTT31T3CphF8PPORVdFhVHsav02C+SlnLiWeftgQ9Ma6SGAQcdn2UF+kmGx6COK0FBh8XXdx+O0oS5Y/fGrRAZUo0uFyjRqOLO0a7zM6tOnvb3UbKS+4ZMuWL2JzcINEXi8Yc8gJ68nhH7zO41QylhMDfIlTk7hPUClHZPkHdXQzbRMbf8/am747gSEkPAMzsHCb8Y88Ze0wbWwjPmC3+ihD4jlUFCO2d7vO1Jn737m/isdk94CDqdM0kp8HzGrSO9sprf7gtWrsmmgOhhayaIEW1SC7cdCvktrvyrKlCgkOcD9zo/3uipfK7HeVTzFoCQjUcmQVNwkcXxMHoU6JX5L/JBWFGbpsqlt/Nf/7aSfCJWRKVXtQ4QKE5BdJkezskq7YlAVhRkPNXrF+NcCdrzPr/j0SFoX7GdyPG6HuReg3ccwJggE8NriddA9/uij+/GxKQgpxb5IPEysqsn8FPnzD6pwREei4FSjUvccEg2/Bsrj0MYutyatPTaZOObMpYq7OQI14Mhnlgoe/oW+jZFOy3v9iAPkLULM+yX/ckAZjJaP4kwtfneee7UkdP42IE1tIPiMmgNH5EwyLJZzm0Hnfv9hiYg/m3cSAKKtOeO24JKIOKWd6hPL5+uaDbNNjGIjXjeO6ztSkOCCQny/3nsXlyn4PUasZD8z70xMDNMhy+5abersI8DSOTN3oyiemMpQGQPv3hP/1WSMtLFzHtV9HWZ0LeNpIK4CIMur+k3uYP11EL/bXTJlHS//+jGCwTd2fiKXyqZRKFHZtuXxnwSVXITAFWwel9ZHHdwF2WdzHvrkLeHH14vS7GwfweIm2pmxX1IYu/XFCaTwKa6baOLDPOaBhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KLFC1RATMoyMVSBeVUJyLC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1047"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_017M6E2hVHe5sqqn7J2ksGBE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "falscher Artikel geliefert Rücksendung Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1296,
+        "output_tokens": 190,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1101.1
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MoGNyjkUuGDKyfE4hdxLYz",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1047"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2200,
+        "output_tokens": 409,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2591.5
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nes tut uns sehr leid, dass in Ihrem Paket zu Bestellung #1047 nicht der richtige Artikel lag. Vielen Dank, dass Sie uns Bescheid geben.\\n\\nBestellt war ein Bergstiefel Fels (SKU BO-BOOT-012, 149,00 €). Das Paket wurde laut Sendungsverfolgung (Beispiel Logistik, Sendungsnummer BL4410473611) am 26.11.2026 zugestellt.\\n\\nSo können wir den Fall schnell lösen:\\n\\n1. Bitte schicken Sie uns kurz eine Beschreibung oder ein Foto des erhaltenen Schuhs (Modell, Größe, Farbe), damit wir den Versand nachvollziehen können.\\n2. Wir senden Ihnen gern ein kostenloses Rücksendeetikett zu. Bitte senden Sie die Schuhe unbenutzt und vollständig zurück. Die Rückgabe ist innerhalb von 30 Tagen nach Zustellung möglich.\\n3. Sobald der Rückversand bei uns eingegangen und geprüft ist, erstatten wir den Kaufpreis von 149,00 € auf Ihr ursprüngliche Zahlungsmittel. Eine Erstattung erfolgt erst nach dieser Prüfung.\\n\\nSagen Sie uns bitte Bescheid, ob wir Ihnen das Rücksendeetikett zusenden sollen. Gern kümmern wir uns zusätzlich darum, dass Sie zeitnah den richtigen Bergstiefel Fels in der gewünschten Größe erhalten, falls Sie ihn noch benötigen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1047\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2855,
+        "output_tokens": 691,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3168.0
+    }
+  ]
+}

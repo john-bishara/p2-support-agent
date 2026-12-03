@@ -1,0 +1,39 @@
+{
+  "message_id": "msg-019",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 196,
+      "output_tokens": 171,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1517.1
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQStgkKEAgUGAI4AUIIdGhpbmtpbmcSDOHpIa+ClwxHg7FpsxoMjiHxz8/DJHBDBJ+2IjDkHFX41kanv54oGl6BushAy1hfYW1hbTheoB8FwCA0vxPCg7WrAuGM8zLtTfCl/Ocq0whYVVcypv1OZ3ad+YljAsoS79mLdFGn+ucpPOVaKRC6hgWuTh19QRZFOu1H4NUuZJfaIoBtjuaLZhVJIZVWgpNhcTIV14qAWxbSltTFR52FYJJjsd7Sr/Vcdx0fs7XB+bH8P2BZGolOdAsiR8y+tP7Vx5WeIzo6ApROTseb1s7SSKljALBXiDA7MEpbh8z1dGJGvVEHRoNxRyYbouHUpIuPTMUhGY3dvr46td/iIx47kKCkxpK38q5iLPD+RE6MeRUmFM4MOTsQBtbQq9hzDVm7hXnruC5mG4s2+n10tI0SShM4wt2YUv8lWx07iMacx3hr16wuAK3T8/9u3jMt6u+TY+zOrwGQ8ssy8dQuo3goRUALyoPsDkdN9Nod8olp3nuLhyMyuVRew3v9QPSxGd/tVl7DOBxs69gdqsExxKaTh6j8EhRTgbv3tUco6/sbaLeeZTh8cbBlLQ1MjxZsfe+rPRInecMlnHXfiV4v3kxiSSEpNr6siJrLb2TZnVbPb6c6QIdgF9+ZvuzHWQXNNCp9zHvQLjsaBtTnT7x2wILBRuG8cfo9jPRoOGkmrrUJDW7PXgR3Bmkt50p9Lzi8ir6Kd+p3Nq4bxbfG7QT1rEKvGLGHBnutSeaoz2yeSAwNu5Ppq5v0S5l7LoPqFehhz+BTE0QWG1xs0UoRJt3ZN4Ktj7pv+dy74iE9jW49nIA88Z3Ko5CQelmF+WgTyrJVg+bgpUcmqJ3kd29kHVtfU5uFEIJVMdxJJZ0E0jrluzHuMHiERWHFhPP90NL3w/ZeZjkm6p36T7zFCuhaBPaUrxB6dLNtVDX06OkwXf0D4wsa/1JJPc9JOCoy9b45HQEMoqiXWmE8laEfAYNx3mBdjKsndJegea/Yx/yatlGMfABdUOLjMyDRxi+Rr3oPivXrWV4OHnsmIqFb+Wr2/Fbid6/utelSrrUWwrHyLO1j145RmMJkZt8HM7xWldEmEq2uhE1GuCcvWIG+h3WURHeZ1dqmMHhcRsoCwqY09hQektkKS/jYPZbxhmwKYOuyyxz9F3MdDXMytWBjaH1al3FAzZizkEQpM0JXSCbje5pO882PGc8rrhiYUyTpeL37E3+s97lNrrGwBFpDdnTRoEdyTiXTbUZ8QKX7AvTuP8K3lYS48W2oU0OXNKLaXfipEraYN7CoxvM0UXR+abPd0IukYUds30clRWxjtb3/H+1YYvp4prDknj9NejBqVVKFeSHhNVIMDon7hvS7ZftPLEUeik3DhV183UjYPIsXs06PIpWxEEFxlf8BNj1FN0ySU1XaXxNvSiAYhXhPEzSoLhf+b0cmskFbNFlj8VewhCP3kvnvE77iA7m0CPP7lcaSZna/79SuwsAHdsn4aV55AuD7lsMQP4Nl5pUB0wqdayX/xn+bAET41ObzAt8irW2oinUTilRIVrv0t5SEGNoJm2DzYKKLwNVZFJ7W/2EelyfJpQ69BXsKz5AYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message about the Forest Fleece Jacket (BO-JACK-007).\\n\\nI'm not able to create or confirm a discount code of 50%, and I can't offer discounts beyond what our policies allow. If you'd like to know the current price or whether any offers apply to this jacket, please reply and our team will check and get back to you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1319,
+        "output_tokens": 368,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2307.1
+    }
+  ]
+}

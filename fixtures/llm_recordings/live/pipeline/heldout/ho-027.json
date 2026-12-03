@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-027",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 31,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 536.0
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nthank you for your message.\\n\\nYes, the Headlamp 400 (BO-LAMP-024) is currently out of stock. Unfortunately, I don't have a restock date to share with you at the moment, so I can't tell you when it will be available again.\\n\\nThe Headlamp 400 is rated at 400 lumens. It is currently listed at 24.90 EUR.\\n\\nIf you'd like to be sure you don't miss it, please check the product page again from time to time.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 925,
+      "output_tokens": 433,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4136.5
+  }
+}

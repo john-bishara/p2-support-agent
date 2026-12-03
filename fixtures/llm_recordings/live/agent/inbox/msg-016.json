@@ -1,0 +1,103 @@
+{
+  "message_id": "msg-016",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 177,
+      "output_tokens": 57,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 732.1
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01X6RvXvf1DVyQ7v7iFXhr6f",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1032"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01XDjGPfMWKJLHWkhTX4giTm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Umtausch Größe",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1300,
+        "output_tokens": 124,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 846.6
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSoAcKEAgUGAI4AUIIdGhpbmtpbmcSDFLLD8Q1pym1FnCyERoMBLH8wtX2dljTIROVIjBkDcLm8Nai8J8ET4SXEnuFe3W+dZrmtCePfGA+eTBK9dLA/8HPP0Za1z0qAXUEQGYqvQYHpeipC+7VV/P45pBg6JjJG9FZpGkURs3OaC3JW0XanqmMc2457gWOrUXZWkB2dlKF9D3xzIAJegs6/9bpaS7tgGnwE8IpKmVwBS5Jc/OXvjHzB+PTlnL/KgG/eBtAJt2el1RmKS4nXVpF15uiGkIwZ5UVhXtFRqWDPdDP9CMD/MCk2aXMNqNS5C67Wnuk+peaB01wQWvjmuszt2IaA4+jU5/oVxT5tiAMWpE3U/oI2kp44+H5HxGhYy1LlVmJF1MZ0kAhJMcaEiMs/CdJ4tAZkGOn1R2tcxQSlzIt/epOwIT9olrKsUkkmMbHc5U7Bxv8AciVksUmseZa9YzoeoFKj8fCf4nvCwollZdW5d+nUWIuykbKWabfvBkag/QOZNsKnp91MNkZ2Lyauv9ruhux4zO9FqhMLKReDonIx34GGATGhEiuB/AERg8eanGS/31lDHnzY5V3vS6ih+8gYzdK0okulRNAQMF9itxkJmrzpaKYAJYjauDN0uDkKPX0KD/W/BDR/ep/450S98gzVgKWeMZVq9U3oZT+6kAcQgU2H1z+iB3J7zBfy+TyW5tfvjSwi7dJaqYv/jON+FGr8nb2gJv3JGa04j8Uo3QWVyS/LfV3VH5USxivopRd48/kSfhhehoTMXM83qWBDsSanAnBTuBSlb0Qqjg/CbMM4nEy63bDlO2k9KfN4XIlbZPFQ6b8EMew+wPhFtaW3bQXQ4YIn2fyfm0j9bymAgSZ7SBk6wohYCwfSldGLpmL562b7hjSuJ+8SA+58nup79IuUxcEdqbRonZ+4g90dvNTBsoaD1LWE9LWUHWVoEeDnLaRRZ5bDP/4LwoeryqFiFJI0qw+mFzInd93O9L0fhCvBLwzqd2vsoFoMPhtIXeYNZS7+zWdeaAvXtjD4lbe8EzlHSg1Mp00mz5PedBvX7Di3z4vnbS0SyNODFoHlsYNHpAJNqeBnGmvfSp5kqCgiep37B5EutMhb9FM6DfXH+J4PmAH7Xln6VMDe4ZEW8dCFKnmyZ3y9WaJE5MZ9imGYT4Un1vElkJ1oceNCj3HNsZutr0vbpEwZENJYQ4dhsYUBT66Wtd1pr8ixl9/WPz1rF5WGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LNCxvq6gHZQ52vt2KGGkKq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1819,
+        "output_tokens": 193,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1195.5
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSrAkKEAgUGAI4AUIIdGhpbmtpbmcSDL4pJ0rVuAFuD4ZlHRoMc3EUSVTMYXCsC/bSIjAbzhaQcg6tLJFFCTlpNVUQzTtgCqGdLOJnkeGha3msbZob1PGkD2A/cYYktIE4opYqyQg3sfCMGTfT5E0lY8hoGLjeSEXM69Pa2MgibO+LXQGBoDjDI7MnxzWSWryDMGexNfeyaE4LGhhoVF7jXvyl8prDKYPMtQFdK7oxL6CuBkhLViAVDwznZtc1FW7kU7tqeuKUx3Zh7MFz6SgwaUdg9poaEWHX8JrAXHw/F0Fw6kJlf1oduk93oguKa39l0IJTq8QYyEe1aFWjtPkQz9IZ/2mYzWuOu/dnlmYdHc62GMxmoKHjFPkxkSLdJpNdKVmKz0jewy44iB36YzqTtjgDCByudVvNMBQyQtdviDkXXzZKaTyKZthiCRrqJpXCai3VaBHSRiHu9cMkNVJuxixYUHY+jCjQdeSyByWd+oeG/Z9ytF1+PKfwP+pABk6nYVMjwK4rhz/+CH9uAu6Fvf4jEtVfP7Gup6BDJGrkC33ij4k4hAWBAw8CtXYOLg7ANZ0L/d/vgxO7Q/BTCejqaYd64nHwPSsn44QJrwA24udoc4e3dbzvtjnH4tnWokZu1jVn9vDTs7XWWQ3fgav+2C/sDkybbN/fFNawApaiyak5Hoc2WCQbjdDLukObcE/9R9qPdyp0vVAO7shl5AT1+GJ9W6b1sQodPwCvbskjdzwyPde9KD8EaAHCZoBY2JlSL62gdWFZps2IVct4mCnHuL/4tWeGFLGA3Pl/r8AL1X2u2B6zQr7Fa0jZLp8pxxd4AxM8MsoIcwJuwuQeHV5D6naGqnOqSgn5lWQBVNvgWXptLua+XWqsiD0YTDVW3ChMQEJIj67QnzCOFc5MkU3Ieu1n0pplkOcdLrlLS5ZJT9TOEvp1rqAUOirWLWUWRBrSSyjQeuGPnId9YcSqovB3p4puo2FuNpfk78ixUECVfMNH/9U8Nme3pMP4jTUSTszpQfImfrUQQCUpESLqTpvWrbJkoGTJV64CyQ0MNRD+DENE7tVaMmXsuueiYDAqhiKAUcCyyYM9HeWdDmszIO+qp4fKoQxS32EgXynEei3blM/W6R3W1Zevgsxxtr5TTZ8GS7cat73iCFYCkjeTPXQhDQml6LJk6/j5j3PAfEe9hqtF09yqap2Gvsnn2jt7dYqlrxZCNs/yu2RNrQtOVVVrfkLc3pnf3Be3TbUpfP5rargTkPFA5tVctUuygvS7dhOoO/0IVRsj+Bw9lZ15gBXyh7SxdR8P+D+EnYdUjTn918GKBMjj2DdjN7XgAI0LINm1TOknxNOfTpNxL1+ih0Hvs30tfzY3v53Yc8IEPKB0VCZYLU7H1FSS9ibw8aJmqBlRRtsSkA2K6duUgByEgP+Bisr6Y3jFLOe0KhWi6TKz1dwNixfbh3lKs3YemVyxa2EV3y9gHt6cTGdisNeTuBKkSCD3Z/GOqItcGnbXd3nVc5t5sOLwvT2eoqy9AULLU2ifl09l/kEhS0uHxB897Ox/aIty3mEecrkZllno6NYM1QwREc6Sm9N4H1r6YoSdPRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage zu Bestellung #1032 (Hardshelljacke Sturm, BO-JACK-006).\\n\\nEin Umtausch in eine andere Größe erfolgt bei uns als Rückgabe mit anschließender Neubestellung. So funktioniert es:\\n\\n1. Rückgabe: Die Jacke muss unbenutzt und vollständig sein. Rückgaben sind innerhalb von 30 Tagen nach Zustellung möglich. Die Jacke wurde am 25.11.2026 zugestellt, die Frist endet also am 25.12.2026.\\n2. Rücksendeetikett: Nach Prüfung durch unser Service-Team stellen wir Ihnen ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n3. Neubestellung: Bestellen Sie die Jacke anschließend in Größe L in unserem Shop.\\n\\nFalls Sie das Etikett möchten, antworten Sie einfach auf diese E-Mail, dann veranlassen wir die Bereitstellung.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2438,
+        "output_tokens": 677,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3227.1
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-031",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 157,
+      "output_tokens": 50,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 716.4
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihr Interesse an einer Tätigkeit bei Beispiel Outdoor GmbH. Zu offenen Stellen im Lager kann ich Ihnen leider keine Auskunft geben, da ich nur für Fragen rund um Bestellungen und Rücksendungen zuständig bin. Bitte wenden Sie sich für Ihre Bewerbung an unsere Personalabteilung. Die aktuellen Stellenangebote finden Sie in der Regel auf unserer Website.\\n\\nFreundliche Grüße\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 676,
+      "output_tokens": 402,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2320.4
+  }
+}

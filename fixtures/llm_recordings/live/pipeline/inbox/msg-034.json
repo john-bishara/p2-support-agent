@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-034",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 153,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1523.2
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message. Your order #1052 for two Campinglaterne (lanterns) has been shipped. It was dispatched on 2026-11-28 with our carrier Beispiel Logistik, tracking number BL4410523676. The estimated delivery date is 2026-12-02. The order has not been marked as delivered yet.\\n\\nYou can follow the parcel with the tracking number above. If the parcel has not arrived by 2026-12-02, or if the tracking shows no progress, please reply to this email and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1031,
+      "output_tokens": 419,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2120.9
+  }
+}

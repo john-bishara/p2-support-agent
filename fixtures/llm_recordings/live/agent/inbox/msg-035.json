@@ -1,0 +1,108 @@
+{
+  "message_id": "msg-035",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 175,
+      "output_tokens": 108,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 922.8
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS3AYKEAgUGAI4AUIIdGhpbmtpbmcSDPeT3UhAin3eKxcYSRoMThR4kFQy7Nbfj8S1IjAqLrCDGPdu+4ZqFylHN0bb/pKJfhsjlMdP4uy2YEoAi8Hge/Oc1CKYvEdBFchMCdgq+QV/S8iK1WFI1PcRTkpsBnG+78AlBqM/2UW0Zs1BshhnI2xJN5e0WDgh8RtbnlhBKbBkFqxblGiFP7f/n/q45J0ySTvsri5dYQTtk4RVfxNEKM3Migk6QLYMCWELyjU4y+6D/b4RdYg5n6TEtiBtxIgLEsxl7IZKHuQo5gn+TEG4qksHTNoqEjVO6hgsdbD/6OFXTK3drMFm3DtYM5FYS6rrmHOIanEWZGt8Ayghg7kMH01Me9Ia5IovetFyFFFwODV9p+Vusby9WHY6y5H78d7siJFiXBx+qmcTTnn4b0KVBm8eWCz78nBiBdFAWqJkuW0R28NlIikWm7j5qsmKXQifkg2GMTm6kWYJKofyV0x936OWKXxLf09JflzoNK0Av4uxmqUcXQDFWxon2B2l/QSFdviOazp5OZheN4Zd9guphHXV1b9gqUvBkL50skq9tkhyzdPbqF+ivSr7dJjKnrTktiN4If2s6C2sxryYHgus8vVSFIOE6bYDh9/iL6qmceCX7NEncLy9PwkdNok8eafofS01slwPTv/+wDQYt5V0LW/R0fG1+ezaY9HOa8qxcl3DmG5SEGcjSsTUTMyGd1enIIgdq8R3bpl/kfdihGmyGXppFBfJN7G1FyVOagIr484akkdjRquUqUGTBwdBpaIRHYOviuThCoP5suc70GVX+7LSPFbZQ6ByfgBi+e8zmDJnyVjeMdTfiuURUqRhyOjmmfWp2VOf/1m9e/R9pyTXS6I7fBNzNTkyQxtaJwT2OTJA6hmDbLVvFRTXAxpeC7/2mdbtO3TBD5JIwMEqQfIdVUcfC9kpd+3l/WXtXQuzdEMz4mjX/Vs8P/9FeWNspJP9aoUDMW+5d9kPcTiE6eryMqG4e0PUNMiFyOxW/kmP/h2wrQcvllWwT5OWzc/4CNlLC+FpnGHrvMQp12AKGf0rxzWGL9aSTcq8UgtAnknecS46FMY8atLxFcGZN2YGnXhYwnBm+88ug9MYAMpCPlfq0uxv+rJTjfrHzRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015KgH5Erkm9EdH5v3byt55D",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1053"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01SHwTMQ4fZjV4X4Nq1rgy1a",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "defekt beschädigt bei Ankunft Reklamation Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1298,
+        "output_tokens": 236,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1279.4
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSkwoKEAgUGAI4AUIIdGhpbmtpbmcSDLy2TBwyFv9m2OPekRoM/0LhWexvtPeEastZIjDkD712dWeblLswQask7Hhz2L00TbfVsXj/BqjvLSzSV53NqMq214GYjf5YWTsr4CcqsAlFs4xCEEunGFSRMKanqoC1yrJyM21NJ1umcPNVSMsZViNfHiLCBuCMkjhsMcns77GWGwelZtcpcdFnb+rBY78Gp3ziC21oK8h76ykK1tAsc9Ew7vKE7SzOKKAg0pqCwr8JixDi2kSiE+hCGy0GZsOnMY7O8IdjFIeQqOg99hwhLAq/OoB2epcNrRF+2nikrMgqK9MhIeVQHB+fBaGXEuNIdvPuMZQaBPPCFxYAFFF4fb3jwLiNlpNBeMgnKRTNMAWD2nr3fv3DNLLj7CruztvoKylFQV0pA9pnjmBCuOAHsMDzmjBMBibQsMgFRUImuA0wOBE/OqNMesvHEablTpvP7p6AufXDqnkJPdN6uuoVw1zeEKb8WOsZSjoi+TETgqVso5yEDuh7UH+SJyTYQEceHxQF44jl0gCuUJUvVSHJ5/401tUXauf4Z0tkU5vgdwMInzpY2EexdJYLtBXh50vyZjhgzxVMMflepyRMA6FGzD5Hz22lR9Tt6qf3SFciDFsMloeQm9xivS0cajhB812JmC2XS0gLnVki2s/yNinsrYdKLZKcrLrocQ6j5WRpwKyvxbUWbdZs+8j6QwQdDPAdgSEnsJ3m/Vz2p8Ty5kcOR7fAYz5K1ENpVBI2rnGW42wv5TT8h1IAyBkrdDITfVS6aKXBg8iV53fllmg1lB1v3BLGFQAC7jtEXPbSUmuAscwsAmZyBHj6k3mh9TnGErChe1HKPGko4vk9uJThanDzvGZKu6z5ocMi3fPplhkxwnVJFVmGZVA8ZgJMobtRgNPzQYdLnBA74hD81KDfBJLub34deq2eWhs64YS6xFK8J6hBrS5zdUFolx66IjyUrClxf3H5tG2R8+bv0tTHsLJtkTOmu5ESepK9bCnAqG/Jo8jWs0tja+kzq+TZ0f/q7t/4k1i37nF6HsXsYBhaZw0ctQXY+MasPqr8KFVV21jVF5+jTCdU3larlZ59j0GtDJDXHvk9I4wSmYFq2ZWHsv8bgFBcxuXimq9K2teRto+KveCVfJYn4A5Q0a0HHR50O+9NJPT5eF5Tb+3dvJhMTfKzyOXt+r1JEGJZ9qGROTYQje/t4UKQQ7cLMu/Qrxc9+/6Q/DM3GPLePbxkGDZqNsGbQTSYQfqcLeUwwdriNuyg+NdbnoHHq+MvGmUVJ5mc+ZKKb3jeyyfZsfo7N25C0vxb412h91axVIZ6Jt7Y6s4pzY43C3aOvYnTpl8bdfRk2ZO0yV6PexaEv+dkwIqui1hIRRdotjBUw17aY8+z8lgEArFN1RiMW5Jl+7abMoj3Zq5Mlvr0ehHs7lKJyn/Fz/07+3xbVoByOcT4+WDQOuG0sds8c/QVieq1566H3EozV1Vbs3+8P3AqUo1eoCfy83H5sGmGP5lvFEJWCLihpMTM5sqfiM4i1DQ/V4VR9UhcHg01Z+mJKh57+qr2EAr3NT3sSJwE3/0b+T6tHGt1bcyDJ+KC5TNLisZgggdBpgoGRVuMVbGn0lX4vcKxDjcgQue8njmPILkzg+15ujYKg1tU2GerogEEW3VM/NgzFLNJd/pznipgW8HdXPXDWCDllS3xTtKsfrRcTgWO5/9M57Jz3ScYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01VjsH36AWuJsaGSejE57f5c",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Frist Rückgabe Erstattung Versandkosten",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2107,
+        "output_tokens": 300,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1772.1
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSigcKEAgUGAI4AUIIdGhpbmtpbmcSDPAx3wXYbVN73onUiBoMAqT64c/3RcQMypOqIjBoLoycOOLeCfEtfA1R8OQI00GMOOshnz0AmIl9TB6rXfLgkHomU/AMNj9OIPktZ6wqpwaU17LPJDNG3KI1oONoEiAKGcR2xuifXuRXD6rSNPgLEQnb9LwTkKeC8S5hQEk55WOz9L9uXGYkpL+aJEUHjuPcB+WK/91f/ph3qOp2aOTC3zyco6+s+CrR/ZJ+CMsbEHLzhkZHEiG7h0zZmTPRbjIJC2bRZgtpITBCyprNWlJkessCxkkBBR2t5Sn/3I3Q2OJxGXTy0IQcc7cfxCBeTK3/vMidNojUgODQPGEKZ/J73+qVuZdsLsa/3lYhacLmoLeqAYR3p+2yBOYRl4boqP9R053lxr8TR28ID2NuROeoOAeG5l67Pn/SwU6/BmN9X0tQc135hDrQsuXWcE2y3eRzGdg8m+CSmgDiwzk16XpqiIDE9HK5K+eLtzbtpD8cWIZcJsO6LxDeidiTg9ODPm3+PbutgK1o3s3Yxueo7G8figfIhqOq66F4aDv/Fnng+qmiqZQ0CRsKORL0Qs9pttajsvYfvSt1BLs8qmGESL9OC9LwE5PSxlhJKPj5eYAxSOpXwSKrfjCR30+F4CEQNClnCJQSRiobUU9CFfUIV5MAeQi/avr8A+o90NySa7YymPqtjZhU0Tc2M4f2+0GTjWB/8pO4GZcH+45yZfg9DkalXW3pO7QkHtVFlq8Gz6CuL/yY+eSQGblgIKw/muyIPG5J7cdOSQmu9mhH74JjxFi2YkaO1EftXZnS8HFaof2VaAYIqR6ITbBt4CdkUYJGWq5mrcWSUvOlvbyuUS3layPS2nby0XgggyIRG3I6c+Z1RcYvu27toYek5Z1lJHzlo5YM401wtZGY/+y5UF3MyrJ45X/stw+ayBidmgm+ZGU4X5pivc9BQy3yArTHlYSNWXV5aF2fv3xsZKhxbmN6Q8ChZgpzV261QLk5leieRc8sMyHda1Yf4ljtVRUFNLAI1Tx03Y2SitootIBmgc1GDBeGB0R6ObErXah3D9rJ95iW18aDgvvuW1pkYgv6nV1Sqdu+YdWg1I8O6LGIUWKrjbRVrD74wcVY9+Qx2UbcsW6o2hpCzsySqfSgqoqo74+vwenazx5EQSUrtMjBe1tEh84JT2VXjjd8y8cYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nes tut uns leid, dass die Trekkingstöcke aus Bestellung #1053 beschädigt bei Ihnen angekommen sind.\\n\\nSo geht es weiter: Unser Service-Team prüft Ihren Fall und stellt Ihnen danach ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Die Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\\n\\nBitte senden Sie uns zur Prüfung ein paar Fotos der Beschädigung zu, falls Sie diese noch nicht übermittelt haben.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1053\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2784,
+        "output_tokens": 405,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2075.8
+    }
+  ]
+}

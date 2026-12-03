@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-003",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 179,
+      "output_tokens": 71,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 683.9
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\ndanke für Ihre Nachricht. Ihre Bestellung #1050 (1x Wanderschuh Trail GTX) wurde am 28.11.2026 an Beispiel Logistik übergeben. Das voraussichtliche Lieferdatum ist der 03.12.2026. Ihre Sendungsnummer lautet BL4410503650, damit können Sie den aktuellen Stand direkt beim Versanddienstleister verfolgen.\\n\\nBei weiteren Fragen melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1133,
+      "output_tokens": 359,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1836.3
+  }
+}

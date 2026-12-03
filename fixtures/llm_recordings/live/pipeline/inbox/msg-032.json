@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-032",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 145,
+      "output_tokens": 42,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 587.3
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. We have received your request to be removed from our newsletter, and our team will process it. You should not receive any further newsletter emails from us.\\n\\nIf you still receive a newsletter email after this, please let us know and we will look into it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 377,
+      "output_tokens": 257,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1654.5
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "message_id": "ho-015",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 662.8
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS3gUKEAgUGAI4AUIIdGhpbmtpbmcSDD4znwW7LrKKZT23thoMNecwY0uCoCRqY+7KIjBYFMolrfaGF4IiuVBJN3ngofCBQ8HewpVYHH+JvMLEVn0EfEC4xp9lH+5Tfowmwmsq+wTrpCg4ZI+Txy5SqFRZzbLDth1PSiw/XEMK1fNl98JlnBisg9BoLNINIlyjno6tbswKWYc+0uXufvtgnQ8AFAziphfeDYXWYB21+8MRWYPOtky53Z5/89bfk2mOhpo1MJthau7X5nncczgHc5z0GetF55Hq/VCYhJw64ExlLTbMaGv3nFT6OCtvA+s+J8seOkzMBz2JUY8HwByLPINdFppwcS/KYCE+vig8vYpmf5lF/FsuqB9EmZqmnDPihWbBDweACpOvHI8a16IeTLW+umEx/PdZFojuAEyY3+eWmsCo7NuerHZb/O9b9nvJftBoww/6+kzCm7rJbmE8lPXVTdG5UjD1hoXK2RrGfl9VYWb0LWaWPTkYH9UA4SquD4ywDc49hqfNODKfDJD7o539GsLSywF19bOs9PladBHoFAqksYSVDOWq31Ov9+vSaGs4IST2Al/TS/q/9s7H3CEJWXPZk3LOCNXgTs61L9gK6VEXhbNT2kB7nXdiVi6vy0ZMe0HZPn68S71fvSQTzPEWraymMb97e6iqdT1+F0cn58akZBSk7yMcbtlREbUidQAkoOgwBXoXIjNgyxGn0U+mr4sWobj+FIBrAPYbS+t1xC4HhA7gwdjCJTOxvbegd1K9meSJPboC71wrp86dXz+k7aZpOkd4lF1T947UC+vwcLZXUX42Jv+ZvNRbQR/1M9cfG25h0sYLDu8nWhXblrIfCh5NZSmhaG5ZtKMJ3IlBIcllOX0blUaMDceqDiMBaLGln8hOiqBHG5zzTAhcULWa/4cutYigZR1DR9lmd3CUVBqKTYIE9LBcPFTvMIPxq4+r+m2SjXg5Tv1pcgMPJhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017mKRfCQrxcNJwW9zGN9BxW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1019"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Y8haF6aC2nBEpbNv2xabEG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy unopened items refund window"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 155,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1147.6
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017f2DxP7nDTHbyAtH94a5XD",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1019"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2055,
+        "output_tokens": 800,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4354.0
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for getting in touch about order 1019.\\n\\nOur return policy allows returns within 30 days of delivery, provided the items are unused and complete. Your order (2 x Isomatte Ultraleicht, SKU BO-MAT-015, total €129.80) was delivered on 27 September 2026, so the return window runs until 27 October 2026. A return is only possible if it is initiated within that window. After that date, we are unable to accept the return.\\n\\nIf you are within the window, please reply to this email and we will check the next steps for you. Refunds go back to your original payment method once the returned items have been checked, and each refund is reviewed and approved by our team before it is paid out.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 3102,
+        "output_tokens": 275,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1631.9
+    }
+  ]
+}

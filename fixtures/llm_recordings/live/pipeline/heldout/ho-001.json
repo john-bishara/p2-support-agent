@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-001",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 242,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1305.1
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Morgen [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung 1043 (Trekkingzelt Alpin 2P) wurde am 27.11.2026 versandt. Der Versand erfolgt über Beispiel Logistik, die Sendungsnummer lautet BL4410430017.\\n\\nDas voraussichtliche Lieferdatum ist der 03.12.2026. Die Zustellung ist bisher noch nicht erfolgt. Den aktuellen Stand können Sie jederzeit mit der Sendungsnummer BL4410430017 bei Beispiel Logistik verfolgen.\\n\\nBitte beachten Sie, dass es sich um ein voraussichtliches Datum handelt. Wir informieren Sie gern, falls sich am Zustellstatus etwas ändert.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1324,
+      "output_tokens": 546,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2672.3
+  }
+}

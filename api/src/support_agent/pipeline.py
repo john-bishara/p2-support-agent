@@ -73,7 +73,13 @@ class Pipeline:
         kb_dir = settings.fixtures_dir / "kb"
         self.kb = knowledge.KnowledgeBase(kb_dir) if kb_dir.is_dir() else None
         self.llm = llm or build_llm(settings, recordings)
-        self.agent_model = agent_model or agent.build_agent_model(settings, recordings)
+        # Offline, the agent flow replays the recorded live agent run for this set when there is one
+        # (fixtures/llm_recordings/live/agent/<set>/); its classify answers come from the same run.
+        agent_recordings = recordings
+        if llm is None and (settings.fixtures_dir / "llm_recordings" / "live" / "agent" / recordings).is_dir():
+            agent_recordings = f"live/agent/{recordings}"
+        self.agent_llm = llm or build_llm(settings, agent_recordings)
+        self.agent_model = agent_model or agent.build_agent_model(settings, agent_recordings)
         self.toolbox = agent.McpToolbox(build_server(self.shop))  # the agent reaches the tools through MCP
         orders = json.loads((settings.fixtures_dir / "orders.json").read_text(encoding="utf-8"))
         self.known_names = sorted({o["customer"]["name"] for o in orders})
@@ -197,10 +203,11 @@ class Pipeline:
         record = self._base_record(msg, flow)
         masked = self.masked_text(msg)
         classify_prompt = f"{CLASSIFY_SYSTEM}\n\n### INPUT\n{masked}"
-        raw_intent = self.llm.classify(msg["id"], classify_prompt)
+        llm = self.agent_llm if flow == "agent" else self.llm
+        raw_intent = llm.classify(msg["id"], classify_prompt)
         answers = [raw_intent]
         record["metrics"] = costs.call_metrics(answers)
-        record["ai_source"] = {"classify": source_of(raw_intent, self.llm.mode)}
+        record["ai_source"] = {"classify": source_of(raw_intent, llm.mode)}
         intent = _parse_intent(raw_intent)
         record["intent"] = intent or "other"
 

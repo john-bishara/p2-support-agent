@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-023",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 207,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2046.6
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order 1055 (Trekkingzelt Alpin 2P, EUR 129.90). The order has shipped with Beispiel Logistik (tracking ID BL4410553715) and has not been delivered yet. The estimated delivery date is 2026-12-02.\\n\\nUnfortunately, I can't refund you straight away. Our return window is 30 days from the delivery date, and the items must be unused and complete. Refunds are not paid out automatically. Once the return has been received and checked, a member of our team reviews and approves the refund, which then goes back to your original payment method.\\n\\nWhat you can do: once the parcel has been delivered, you can return the tent within 30 days of delivery, provided it is unused and complete. If you would like more details on the return process after delivery, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1138,
+      "output_tokens": 715,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3829.2
+  }
+}

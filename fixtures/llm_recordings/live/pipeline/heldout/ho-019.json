@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-019",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 228,
+      "output_tokens": 51,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 608.7
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for taking the time to tell us about the Forest Fleece Jacket from order 1048. I'm sorry the jacket started pilling under the arms after only two gentle washes, and I understand why you expected more for the price. We have passed your feedback to our product team so they can look at the quality of this item.\\n\\nIf you'd like to discuss what options may be available to you, just reply to this email and we will be happy to help.\\n\\nKind regards,\\nCustomer Support\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1202,
+      "output_tokens": 548,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3084.2
+  }
+}

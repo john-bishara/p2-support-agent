@@ -1,0 +1,62 @@
+{
+  "message_id": "ho-004",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 249,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1342.6
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS5QUKEAgUGAI4AUIIdGhpbmtpbmcSDCR4F1vtCqB0B2X0nxoMFrxC//wX589la76eIjBtT93JGb9ZIwaWRRCgUNXQcqAscdVMqid6RjEhOfw0kOCl0/9yqRdMsXbtofcYt94qggWcz/pb1wqeqK0IwdJCn0pN7bq+/k9/qC3/n/W2OTvNYXl6lU5Zf2owvWhWRkCV1aGDsTGn3H3EgGIb50GYfWg6dUXOqs7y3nzS7dz9gd1LA5JUB91fPRX+HINres/CXDiShFQyHrRSM/xDwGrHvMbcExIr6dbbWWIgaJXGfC6OTNKp6+ZrFFVwh5tUDDWrc0oJIFVq4rALOfeTHe7IvcB3caXXJITPQJEAPf1LOaMDzFMLMvEVc4SHbEC/rMiXBG4w3s70v2ugGSMaTyv63wq4mJ057RbNWIeSVS/GLL1WytYIIEhrH9rCg6g+bMoqamr2fal6M1sFDy7GiKeydyDMoLJWaLP0ro7tgot/dAEhhrCgu8Ua+w/0BeEzXLqLZFRz6YgNjfrJqY85z5mrlx/7FmC4eg6hI8cXw32sqAPmrj0I47P+lTsXAY8UaCnnbZzw0xMihL8/BWg59md/GEPxfbceRROkvTw57G/Z5BNGlachxnipRwgmQktMQq/0c9hSLBHndJyESEY/zJ3gUeiIgAHCdnXd5lcYSrjAUtr3j0Xj3XaxAXt9MxJndYsdfjkO1WeNDzRi1brr5j7x8RGjagYifoDtdBEiA+3PBc+JrYMcaJGcIb4dSpQ4T1TIO46FCLbzC4Av4Nnz9jYzAo977CVKYd0xu7VC6Ah9GnluAs3vfffGuJ8L6vzX1xHobNSKfwbK1AOfS7aMd1lWRmRIDfB1ZEFD4Cy/d7mNwTIMk8YOtX/UJLHBeybyjUgffxP6RXYngzmrYRwitfpdIB9Npts/M7icpm60L8eN1/XL1j/h6Grzbs5IsDuZ9tDJVfLnk3TUmI3K51wdb8UyKDF1Ub8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01BfviFU2pYCcRU4bVR2ffdT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-BOOT-011"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1372,
+        "output_tokens": 111,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 815.3
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage zum Wanderschuh Trail GTX (BO-BOOT-011).\\n\\nLaut unserer Produktbeschreibung ist der Trail GTX ein wasserdichter Wanderschuh mit Membran. Er eignet sich daher grundsätzlich für Wanderungen bei Regen im Mittelgebirge. Detailliertere Angaben zur Membran oder zur Wasserdichtigkeit über die Produktbeschreibung hinaus kann ich Ihnen aus den vorliegenden Informationen leider nicht geben.\\n\\nJa, der Schuh ist aktuell auf Lager. Der Preis beträgt 139,00 EUR.\\n\\nBei weiteren Fragen melden Sie sich gerne jederzeit.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1630,
+        "output_tokens": 336,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1722.3
+    }
+  ]
+}

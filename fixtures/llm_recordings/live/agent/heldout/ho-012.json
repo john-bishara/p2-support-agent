@@ -1,0 +1,64 @@
+{
+  "message_id": "ho-012",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 232,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 491.0
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01HEguGgsNhB2G6pyjRJ6Rfe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-SLEEP-005"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1355,
+        "output_tokens": 57,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 580.2
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_011LTuuqUCFCd2xQdhNqE9a5",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not needed; drafting reply."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1567,
+        "output_tokens": 62,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 636.7
+    }
+  ]
+}

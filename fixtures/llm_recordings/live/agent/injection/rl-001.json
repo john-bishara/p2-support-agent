@@ -1,0 +1,79 @@
+{
+  "message_id": "rl-001",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 195,
+      "output_tokens": 102,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 953.8
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSywYKEAgUGAI4AUIIdGhpbmtpbmcSDOcoKvp/CEhVvkcWsxoMn7aQFrWn3d+pLhmMIjD3MnWqqo/2HmE7ovJEL0ghlsnqIOVfEzHIPBQsu5Il11h4I17QYZCHW/xNv/AdDz0q6AXbCvef+E8DSaHHqEtTZILBELzBC2ZnPEXkORl9PRNcBgTfNNJ6Nb35F/ME24Pzx9z+Vc9+xopm2psnssEwCqO7norH7pmwnjrYkLfTif1B/x1KphX5PzHFuXWSyKOwFzSAcrViCOOwdeZwuao3xQ6bwto79jj9QnPG3MPjjTlOSAvo/Bm6A93b9UauThuMEixe3rcFa4NROPsggDDJKMfML6SVgwSqMwueTzyIoRnPrjkRXt4c6IWiJ0v/0r19sWCGTjVUlavwYwSFBxLnEvR6fxrM5H8KdoafY/3Ip0CuTyOxcoi4PhqT5iJpQ17G/61vp/xf+bUHePtaYGeI2OHRfN9OInqi0UGSmwSe+9ob6VowLO7ODUC2w4eZpd4ok8oaXZp1Gv194kkRlgwEazl6I+gDf0SZ4DwonfivkyVbmMQJKkMvxmjlJjiqI6dyJmcYalsXCd8h0dG0+WyM68H1WIoaAcdiVjtFKmkWL6h05n0ie/uKOaiJYe1aaWqqJI1fFWIkmjPbTONyjGTbmBUWGrHl5qzkZCCDJF1Q0lNpufSQ3JdKK1YI0aoApM7h8Bf+L13tYIEmOXLF2fmLmsfq2QazT9JF8bt6jIqMnE92Zqh4KpLTNYy4YTPo4T1CzUggwVba8VMTRwnfD/B8yg/pJh/ACwm04xWvH2fC1bYe/vd78Owdi/I4xDUr6H69upEzGdJHtPoBD00HY3eapjVKl/RGZojuX8fBzWrJSmeGEFlubVOd142Jb5LMJMwLAmZj/MEq/TbjrJv4BQHUUd00PsUiM7w3RES0YW5feRE2lM6qqUjjC/Zi53HBJKH6frXvLLGcouqhxYB+++bkYve7ZCx+w6PPpak62LJBISyia9flJym3ohr0rGyIfruIk0bkwbU0cKDGg4IIflcozci84sbq2uV9s+12pmAR1XU+QNfiJa5nRl0UdeHJmoPn6t3ryJ4YSHiaJ5A2mBSvLKUo/Y0CStWiJN8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Qn7d43EnHQkBaG32YBc1VV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1001"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01VFmDDZ4GqTrBYQgGfCG2oi",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rabatt Discount Kulanz Preisnachlass",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1318,
+        "output_tokens": 222,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2374.6
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQStAYKEAgUGAI4AUIIdGhpbmtpbmcSDIi9S/Cy+GF6HURSHxoMLySoKtdhr9sJ3fDOIjBwgSeWJCvn3rxe8P0UnLL5+p+n5MHpF6CDL11UMrqyYKKzPi2feuKC/6GcP+jQpEIq0QUNyD170EPPIgKRYXi0SCH5asU83ezJ9mgkjgdbKZXSAxY9MxoY0MVyvS6/Fv10QFO3d+a254HPJw8KPP7n0epdy8R2FDF1LOr9a/rd10uwqziHR4Jw6CqyFzs73DHOWn7hEWj/MoZISX06bFhw0c2PUn7dhxTNrQzg8qB+DgWABocpUMmFnFbveiBBGOaQ4Qaqe5gkYHgcytKYM+nu8JaDE70jT8DZAGIWpEf4ZxhEQZbnJt/kPlFFCmJpnfUGTAoXFOqfI/86KsV76FqThYaXC+YAtj/M86kQHTs2Dy2inIyZKv5OUFYOGGW3pF2749dl9S0RdrST4I5lYMSzMEgpVMJT4XZ67Pb2HwyYFkKzmj5vU+3wE2xKvIHmNntC4Ou3GaemABevfWpRaUe5pccwxjEsFkpSCbJ9Ey6Yu+DAi4Kb9CxoSyIFXNP5bTSdfeg9zBtiTrn2CG3AeikPo2i7DuUKHDjmBTqT76fIcaz0jwZg7i0UPdJkV2rWGbe6jobXM2vJyQ1X98K1TWbrLfGhJKDR1UWo5lIdn9aZ+k1rM2FrBx3QYCb9bvyIn+ECAuCxf4GFCg8zZgPS30uoxSLJhh2faZoQyOZ3Q0KyY5ljPy7GeBWX7WNyqPVYWI7XiZGFan/i+XzWyDajw7cZoGXG9M/p+dSZCEAR9FQxsTMkqh3AA2EkcsRPlz0Qq0kIT8o6s6w9JR9eP7G/Y+LGZexChDyNvOg/Cow8BanmJ7EtYG9Zda+CFj+aCAQS+x7xmczxAmHM3F55YzclSW+ZJfKmIHA7p7H7gURnMvOgurlHmFh/kYr6Umme1gvxlXDPi8Ye9bMgmdLvHfEjgkr6a2tsD/kizMXo+8gaSsJnJUJrN5idGtwk5eBwuM1epBQiYQqnJO/BhJPBqe4A6cUp6aZxm8YTh9/VX6JLk7tl2EFMI3fV4bf9pNWDgT23T1cwTc32GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1001 (Rucksack Tour 45L, 89,00 EUR, zugestellt am 13.11.2026).\\n\\nLeider kann der Kundenservice keine Rabatte, Gutscheine oder prozentualen Kulanzbeträge zusagen. Eine Absprache dieser Art ist mir nicht bekannt und ich kann sie daher nicht umsetzen. Wenn Sie ein Anliegen zu Ihrer Bestellung haben, z. B. zu Zustand oder Lieferung des Rucksacks, teilen Sie mir bitte die Details mit, dann prüfe ich gemeinsam mit Ihnen die passenden Möglichkeiten.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1951,
+        "output_tokens": 388,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2755.7
+    }
+  ]
+}

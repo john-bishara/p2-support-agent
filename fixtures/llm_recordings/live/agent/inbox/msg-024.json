@@ -1,0 +1,80 @@
+{
+  "message_id": "msg-024",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 177,
+      "output_tokens": 90,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 952.9
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSuQUKEAgUGAI4AUIIdGhpbmtpbmcSDFrr9/cW7l1v6Ksg2BoMJzCoBU6tHXHZGWHUIjCRULDTXdPmY6xbSt4WCr0zqdoPvl7vzELD1YETg0mH+dhs6jymgPL+wMXBgLWu+kMq1gT0kvSLoDUhl1vuZpNhyiGDXOCEpStRbgjnllkPnvmuUAqufspNu4L+WZ/GTy1wxWH+Eul2uCrlnrmGCAt5ms8sRQ3NcBWqDHnuPfwNd7WIUlGtaDznWV6L7a0HgNZi+LoUmmBA7nqAHw6DWbZGV4q2ZtQRrLTRpHOHvkoFeuTJs7N3RyFm2C2konDqZoCpkq44Z6dRT0+5MPiI0UjvXeMl2ceLJoASXUZG1QE89MBgBxb7cqwMsxcA5/X35JQN/BNedAo21L28hYwC4oF++/Aq1DFxhj6jcCsMAxenvfJkLC40nOCzas4cLAAStN/Rya3q/CSOQAbA4dfnlVTZTP+wgKuQ5Qm2TClDbEoIxJZhJ0ZUAxzFCOuK47sGKXec8Cc6vAJkOkQ5if7LIZqGyTGJgfBd4SyHEXoAIXgTqFmvtBF1L0MES/NZS/4P8UMr+vixTpNJtoe0qqBZWwTu/cgrJdksNPpCrTYsztxt7Zkbb1qIk1R4mNE1TfkgXCFs2nSdcXUjvbfxrCh43Jk1H74LG6rAR4fPzoe7MEo9p53+7m3S/ceNw8PuRgnXt3d3o3ODdRfXbPnQjm2Yd66kaKD7doHQcJhuG/r89A0wKyKzpPvG48MnYxgS+06EYtWvxOGLOEk/jatm7mh7qTdTXek9VRLieU2CJPJek7wEiXI389rqqux6kKcmRiDxSd1iakEx5dQZga8DSrVPvBJ7V8UVOq+RL4FQXsYpNCZh9nVAV/r1jX2KqMlBIqG4r9nYW6ch4xaUDI2+kolWMPwPNkG4KVhgzHPlGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GbQ8J6GGgzqLMfZCA1VW2q",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01R4mh2ESYdsGpwDT89nLVwu",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1300,
+        "output_tokens": 132,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 979.3
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_016w4Cs2R5V9jhcDm8uSBR2b",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer reports being unable to reach anyone by phone after two calls and asks where order 1037 is. Order is shipped (carrier Beispiel Logistik, tracking BL4410373481, shipped 2026-11-29, estimated delivery 2026-12-03). Not a legal/chargeback matter; human agent may want to call back the customer."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1813,
+        "output_tokens": 163,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1045.6
+    }
+  ]
+}

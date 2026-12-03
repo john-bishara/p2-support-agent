@@ -222,7 +222,7 @@ Measured failures of the new channels, the knowledge base and the adversarial ev
   `SUPPORT_AGENT_DEMO_LOGINS=1` (local demo only) the passwords are the known demo ones shown on the login screen.
   Only `/api/health`, `/api/mode`, `/api/roi/defaults` and the auth endpoints are open.
 - Shop and helpdesk APIs are stubbed. The data is synthetic and the AI outputs are recorded. Live mode (Anthropic
-  API) was not run in this build; real model answers come from one recorded Claude Code CLI run.
+  API) was run once (2026-12-03, `eval_modes --live`) and recorded; the demo and CI replay those recordings.
 - The tool servers are MCP-compatible and runnable over stdio, but the web pipeline calls the same tool functions
   directly, and the approval token is minted and consumed inside one approve call (a tool-boundary check, not a
   separate hand-off).

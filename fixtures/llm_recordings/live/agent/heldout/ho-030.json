@@ -1,0 +1,102 @@
+{
+  "message_id": "ho-030",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 191,
+      "output_tokens": 66,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 802.4
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2AUKEAgUGAI4AUIIdGhpbmtpbmcSDA8Vn3+4uH+fw4U8TRoMYKRKNstggepZK2ZSIjAVZCJoN6w+rxH7BX45pHNXuLsUyV7FcsQFmgynzVziYb1er2sEhPP3d/114SgXYrMq9QTpT91MMXfgpwq3y5NujlL17lXjaM6VZbDrtJe5vOk9dDAIzpY8PR9EoaJVSJkohd5METBL7MECUG8yZRY7yY/Lps8Nkxn31QMOAQloQDWZo0VyNRJ++UGerchCu1lSXaP61bcXfgzPRIL/w/bRWH/iMKB6MEfsQoKqmuVUS3xGGWZcL+NaDLAD2/3E5BBlD4GniBj3wC9c5PGN6ri1UApCWT044fH3+UV9u+E8hhWbNQqniBz6lmZAXC3MeieYh5/Dlyrg7iM2iXkeSTQWUiSZHTJy34cP6GYwZFwBFzFi/x8IYoNTMz+OQ2Rx4yBgRrrFnngSGR3f/Ohok9jicBWKnjW49k5JZVyHsG2g56cXpeawmN/BuH0/tazIdOBhWJ3SIcDdKbpiCUQ19zm/It4zbBDv0QSB/EZL2uCLM1eK8teL6sK3+EwJAqtXdCt5WnADsnsDBdAqh5vpNYt1jRLFO8ipgdwhblm0Y9VGtW1iwnHWmfv+FaVT5mTg/VqRuCEKcq+8Gf+xUfd1TWyxFG40DsC/pux6djqqeVevsOobt/+v5HSLbIH1VSfBPpl5Kr6+S1R6Gkeg6ZXne2BE4zOZUEcr3fmjGkOtT2E9J8pk7Z6K+ponnaS6xloyV9ADbH5bbYsGWrY7IY/LJP5c7uCn3/LP687E9K+NirD+GX0PMrRUXEn4u5SOeXxbLvH8f75gQ2KmPKxvu09w5v6EOkT6IwRyaeJGBcBwnVjLYwcYOwk0y0JBtDkFCUzll7s33Wl5NJv0/6rKvjvIGJpr4VvYnGUMoDZj7MYBSCKjctwAxsGlbgR9I9uY/KlTJHiCTuAGCmQiBxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01EYmoWiT4fxDYvf5KT7yCyz",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "physical store location opening hours"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 93,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 765.3
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQShQYKEAgUGAI4AUIIdGhpbmtpbmcSDHKjeVQAzi+Dh6KbXxoMW3+s51Eo4iLGfXfGIjCNtDuhdFDM3kEN4RWmy3kT3b10oJuaa+VheqI0hVCJzKMe6/XdJZlkP2il2t1qVNYqogWmErSHhqHvjBRmml9NQGft3Iytq1Y2X28N0CiWzmMEgjhOja6XMLzB1AR8HKclQuywHQSMc+PYpoG2IdpDJxkDH32i+zzDzi17WsyX0SIQOE6Nr2kqbd9Ote1vav7JTZM+K0H0Juew+Xo0DZN1A1VuF3Hae5+rWkTDbKlr0rq6BBAUHpRVtejjGMcLvKY3eTJK3R5UiSnUV5Ofd9AxHy9Hk+kCcy4c47bBleaRYZ2jn2jO66LJQArgNfiM3s9Sf9IWfVSGCyutBN6Y5E7zx96W2Coj+FxDL35Xqy96mguuW8Q427DzpFCGUSqh9iIA9SN7JdXXgBCs8FVd8LKZ6LqMp+7YXGBMjf700UWo5hhOjFlK06ezJC4ISmQrBZdemM6eETmV0MqNMsIMqHDd5AD1Hb/ceHmlb7z5Fhu3zyyLhZA31wUCsEyio5abp0wfkUyomqerX6sKij9QCC7y7qMdx5O/VzJzDZI3YzFaZRYsTBRDi+2ih4V43Zobo+SiqYQwTBAujG1+I3N88qfvy1I8qJSTENI1LcPy4vWgo4M2w0aOfXiF8MDP2E5Lip49fbNyD77fFsd5Svt0m8byA9eEkyQpCaXIWfZPRwlXIEcHZdI8ox2pvGKl6xZGYZzuxNhJlt/5pmdPWP51AmyYhIic0cWxV5WdI8So3PZozFqk/xQvGrzKS3C+9ngLM1NKDVORnj6ZffF6EYIf92+iqG6H9QRYL6CTqN7LxVrgw2nSnnSzFUnnQuhL5HT+mStql1zKruq2tVuuQQBN+EQQ1rNuYCoSfpOLGXDB/JdwgxREtBv6j1i8qYk1ZgIMmqDDQsXl02PklALVAkxcL5/pFTCEoGLleufaPlFfJgHAEAnDVjE5Huh5ykG3BSPm0DDFwqraDRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_014AqmQzyD6y1zoeABWCDKBt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "shop visit store address Öffnungszeiten"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1418,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 898.9
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSswcKEAgUGAI4AUIIdGhpbmtpbmcSDJlkTkNVcWlBi6hygBoMB0Mhxuu/7oz+W/BTIjCxNYkFiib0LmfSFuoiMUHHxiVbhouYgmpowhZ65r9LthXaKSKhpeld1V485JeDEWgq0AZ/q1MGlhfVQS4Z5+5lN+/7spT84ylZ7lxyNL8rFvXVMOKf7Yf0czBKvkF4H/SKQTJOpJ33tTieDuxfhSldRvvARghNKiojn6sAS0lxcnHcLwecWAQf0/bCvHOVLdUeWeAf8EivA1PUD9Xy4cIyHdjlLnsVNxsUynxvMNXVXjMSVA9oqxnjHOuAyCFdL2TV6bbRJ9SxRepPIPtbol+K4aP2DDY8+3TA5/b04hBLnDwSdKppHAD0Z6SxpqWfJOngHv5vv0YVdNKxgVp9bBhbYvibklbD6cCgPtYNuJGswoHf65pnhTqE3ab2PUV13m23JMDy3nVN90g0Wu2YCYkr5Vj96o7UfziAWhPCrkjprOmFEsw517y2gcQB5G0SDlm3ZJhBQlz3AClVssz4C0MUBmvKTGPlSBhXbdel+D3ibdfZJmSnqkbTX8qFDD1zfskxCqdyYRGqTHvWMle1ruGXFRHb6wydtgTAsBsLyfbaiW8ghKsjXVy1XxqF8OT4fnzF1hlYUOZxjNjD0GaAJCF0QtPj3Uq/5jzCWxHXXWQaR/EiMhyLdb+z16fY3o3aD865q17SLANtIuNzFwhgcXOPBFVkg9LnKePE3CxX6aSAZBIg+tr7khQM3A56wT4CT8x+g8E6oHc+7yLUw5+OJSoPhHSI1DW3EjREyVVSmfB2D/tsU08bYuXHNdfNXaxxPf8LWcF0f2BXkwURI16cppzHGH5lvqvAXnGnc9EZ7pS5v9LHFSbbZ9H6L/i3Ir1f4/q6i4GIyMAHAk3TEt9IUw8piGWpX622JCpCMJFaIzbxuZU4vF8UAszmat05TQi7ZmvARCXVeyM6HE7zi6cSZqed1JbW5MrqNM6z5J5WTsQ46hRZp+g2iBz96+uL/tW3nW6etvhz/tEoDwXLvPHuXoLntXKS7V+0LKQXwjty+gEgl5413iHeowgvsSdiXEZeCKxLjOKXLepDLKKKjveezXhghnupkQn4YGYyLDH1oCRLgtCzxmaYX8WUqJWH0gWYVpcEhstPaWic0Eh575/XHU6aIk5wK3O8WEg8LF6ijSdhhRlKzHlMj7cOIMnWICkSQIpUEglIscbDF+Md4ScYC+LYWRSTCGRX0gohVA+1C8cENTkP4hgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JjheyA2uQVpdCfoJWsxtqE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether Beispiel Outdoor GmbH has a physical store in Germany they can visit in January, and for opening hours. Policy searches returned no store, address, or opening-hours information, so this cannot be answered from the tools. Needs a human to confirm."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1595,
+        "output_tokens": 225,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1453.8
+    }
+  ]
+}

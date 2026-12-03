@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-009",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 173,
+      "output_tokens": 131,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 975.6
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nes tut uns leid, dass Sie in Bestellung #1047 die falschen Schuhe erhalten haben. Wir haben Ihre Bestellung geprüft: Bestellt war ein Bergstiefel Fels (Artikelnummer BO-BOOT-012, 149,00 EUR). Laut Sendungsverfolgung (Sendungsnummer BL4410473611, Beispiel Logistik) wurde das Paket am 26.11.2026 zugestellt.\\n\\nUm den Vorgang schnell zu bearbeiten, bitten wir Sie um Folgendes:\\n1. Welches Paar Schuhe Sie erhalten haben (Modell, Größe, Farbe).\\n2. Wenn möglich, ein Foto des Paares und des Etiketts oder Kartons.\\n\\nSobald Sie uns das mitgeteilt haben, senden wir Ihnen ein Rücksendeetikett zu. Die Rücksendung ist innerhalb von 30 Tagen nach Zustellung möglich, wenn die Ware unbenutzt und vollständig ist. Wenn Sie stattdessen den richtigen Bergstiefel Fels in der passenden Größe möchten, wickeln wir den Umtausch als Rücksendung und neue Bestellung ab. Bitte teilen Sie uns mit, welche Größe Sie benötigen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice von Beispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1047\"}]}",
+    "usage": {
+      "input_tokens": 1200,
+      "output_tokens": 1128,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 8284.4
+  }
+}

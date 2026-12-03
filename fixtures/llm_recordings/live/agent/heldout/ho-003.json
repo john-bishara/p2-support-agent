@@ -1,0 +1,115 @@
+{
+  "message_id": "ho-003",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 307,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 444.6
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0gUKEAgUGAI4AUIIdGhpbmtpbmcSDBeDdPTcd0+r5aHWkxoMwP/Ysyh+3HxFydggIjAz3MljnQeE5grj+6Rjs4rJO+c2eWopX7r+EjTY5/AjA6rjucoiukZN4JzKpPq+NEsq7wQ85UQ0j9chr4N8KJknGrpe3/JKB1zuAbVZr7PzzJPpGiHmcUN1P4EjoB0xEIS1OyUeKaK1GLOMsaOWzbu48RiZXqCd0Zoo2XfNRlUpBTBYJ+EgW846P357TETTFmaZdvoBFigsTYDFijpEK38UlAlLyEPV6JZM/K/pEPQiJSTJ3aQIYUmOSMpBYTFlmjfv3Tay9pYTsRCRTWVa3IgN0pLK2qK9Ggudmz25x6Qpt+RmCddB+biVG31/05hHgxKUiiY4biAt7Nk9m24R4AaQwoDkzUa0oGu4HLMqW2gs5NyDAAHhpTQqt9AEMUVueWkQtd5EPRguVtRIYduRcFglmZZfUZV3Mde+9c94DCnPZpatJmAAJLe65A5/T3O2gRa1JqiT8h3o37wwdB642wB+MNCIgG8c2/Qe3snZdd5AS6F012iX/NN8SD3kPPzdbs4guL2bLBQ5MHL3R9SNY/ShAQsCLhp9qnZO/rtjJnxDn+jba43kPA3xOE7MfBGHA6OF2R7EuH5rGko/BEl/evXjLPaEtNQFykEqyRlSDNH8mFbInn0riY84eVZ1bhD6K3El+rN8Ld8GeGk79dt2/5mQSTTCfu9/vUhnJY+j7LkGalAU38SL/LavqtJbQbvrgTVHEQyPT5AtjdRoxzDcVIS8DAs6I7TlDMi/KMv2SY10oymxH12dfYJ7N+3odWa9/rtGjYy3ujgd2VKq5dRIKZQBE4Td+gS7gaHLJBjYDlbVhyk20lyZ78A3GV7t6HadconcAfkgOyPTMvesFGlFWTgJkq5TPs2XtpSsGI+MSHVUAG/uVaopJ88mmdst8eFc9s7y0RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SFFne3ugEkbQKGDcm4GmZh",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1012"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_012QcEm3X2qewobhmUXqehn9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1430,
+        "output_tokens": 179,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 988.8
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1AYKEAgUGAI4AUIIdGhpbmtpbmcSDF6UHM4lbtwUgIjNjxoMI+4mJvSzEK+rhdIDIjDNM6xazSb/JZRGWXpExsAvQdHMJsYiDhCmxGu3p5k/ykGOCckcMfUzU5IRuGFGTvwq8QXd1AL692VKhIXJFEhpg/179oUHEPmYkefK4Q1B9dEaTSAfUjG2o0giys8APGNXQ6zzJvdivpvUytHzd3lihYwZaCM19lUhv2j5rtrgeaYCylP3P4rmtjo2douli0Bx23dJt+aPTUWNyGnvGCrnZh14u708qXFWQ1o/BX90oPwS93vz+wtNMEJyenn6EKnyajdxNUMJNUseMkX9lq1OO6g0s7jCUAcCrOUSkrF+LsgD45EfJCImVrnpuz5GSwzpT2rCsGlU8YzOqCfwjA4mvBwsMZw0AvYTMHLU0eq8j2iImmxiSBk2gBWw3HidezNGWt4OOkEFeWHMOj5DD/kbubBBdYCvBd3OmesjMi7GQGn/L/Zn1L82dCJcHVtjCE8amW07KR4x0ZN8sABZXxNb2ilQc8xS+5OFqkSdwjVCBY01dbgnnObVIlP4bLqiUVrFEpY0E9aNCNT1O8dx8Hzmf9vha47t1B7hzkSvTieuHteEaqU1pWIX1ana4J0E6U9fTfspaM17nmVZsGhFt8pYAJeud9csB7qAhe0spw/x7n+HDeA+1vc+pmHV5hZUUKg1vijORuIenWLX0Up0hiYLZL8swR+yC0cQH7frDdg6/VzfCPsmOK7wsCa6OlVLyL3RpKuUeLYYym0Xzh+I5LHlCf5EgI9oBxXQMqZOufFnXjiP82jt61BvH5sZoO+oy25jHVtCv7lyTzAXXM2hJh6QAcdt6uMwPtEcBkG/J2Vlv7V1QTCCyLijo0O5cikpw6KriWj3TlGhgAt6B6lJ5FjoHA5pOMpGKfcKp98V0ZAjtAkNM2fwtqy7B3+swt6QVO/IE+qCOQ/SkOTHBCMLe/iKHjMZJBRK0dfllqVEyh8G4gCMcdR1ihuazwuLV/xJ6UUkCz8csaDUDGKEvJf7TgbqF2VhVZAVuNWUrM5APzIoMGIxBcRI0f4zMWeRyxEBCEm3cYnAG9aV8Oj1HxU+difwd8hu8gWXiQd0p1zIJuQIMcDwT4oYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016MJvqHLKiqrMVzfePzPiG9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Erhalt Rücksendung Originalverpackung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2270,
+        "output_tokens": 168,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 967.9
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS3goKEAgUGAI4AUIIdGhpbmtpbmcSDNyeAx6ASQIgTfcLZRoMrOW2pZnGiXmRVCh5IjAh13SwMkApgQLYJ1gYaUhyJK2rn5KzM2IXBwtkqWzj4G4c3U3jZ75R1OAo0qwOsiIq+wknIhntpfn398UsxE7OSVBwIRGWDTv3cJKWdWzKdlaaoM9Hs3IcSL0vgiEU6NXa9c2ApK0T1TryTDkA44NMyPKnatP/Kcw5L8b7s+Um+uSNW+s6pagVs7JW2z5EuWnydtwZqmXw72br3XQHTtYw3bCv23jnPXCK6cAjVDsFnUwPPZgkePfJKMBxcsNKOdqKQJpdp27b03SaScQ4TRb6vC50k66jWENr3dC6kh95G2Et2PFSWcAWDxm040cHUyHXK+8UAfG5PjGXAdPHCXHGQdVvBxNLhwzfQTxPbekScaY8obDixn86jsfpKBslziMpZi2Sjz9DelziiEI/RqkRp7DaWlm1Pssd3yE0k/iwjR/mHevDNM45RkaBUpMjb1khN3Ods/F2iysUneGNcoL8pqLv5jnU48mCyu6WPvJMKbcHhvKf7CsgLLmxDlZOblpC/I1ooavWB9Dt/eCWl6MCzz9mAqyiLRrW7fwtisgqOxdGKhPthe5+uEv+0wGli3N1Tkd6c3EDGxeSvQgZrGMmQGPz/6SZLjNSzGGSVWCUZwqp9mh8Qkwdday+ry/fVh34otxDDMQIYSvJMfONvj/cFk7eTHdrqSZWsWkOmXBHKyCayWgoMyWus9xt9tul/DmU1d2FRu4KTmtA/L+hAnWwir2bu7A6oT2q+UjXFi8p81TinrDyfInhJapDKYDDvCC36Q4eMMSFsgNs7SM9YQtJQFBONFJo0+pGEmaPfcs0KQzWEKtJDhHuxhYx1fl7aL6ih1nj4unxOsvYVyP70wJ3PTmiLd5AwQO/I0kng8b8+ooS4s/m+mQdEnWNZLnFy5Fz/iv4/MbwdcQiPpVzpnTwvxB0iI2mPMaSRuqm8/41BE8mtxw2guaBIz/908ZD1P/nqFzeXmQnbdLvXT4Ys+L3BM+dvhPot/apAhQfLWlhpxOHLxPBlwxME5VQcAJVK9A33CdN4zgwbd3W9wvYVsEF6XVVOxcb7BicPLSwuuoCCYYAbinuewERxOtVC3bPm28zjlApZNmADtLoFss3zFzep+CXT3z2s38d1h30dnS4+OUZ5yp7Pz3XkpVjqID4Lu6RljWE0JJRR1Bc4jtbcl4BpwY7dbMSD9NW7JJz+EJORDIeARTh1ExTCk6eu515L4oa622F3wU+1S6zFDu2bJY8vMYHe6otHv5BLZXDmRjWI8BL788UEIDubV+LMVwjZLvRqonYTPbsweBMyTy1KeIz+PDB/r5FHS4n6tg3uKn9BVG1xwXBaxps4w2X+Y2PSE2v8PXRgyKInqMFqbxR8O2DhTYWvVTqkTv2zHgdovTyX+nKFaBhZSRgrop8TjToFqGfdsr2BpK5jgQMNXimho/fBrJpahnrGyHIadLhmTzU5joVTT5t7AUFiU3QUjgd0KqNdQpwNTSbBuw1kUcWAlM+bqi3gnRpEdx8i0MvqbsKAovvJPbUEv1eot+pDQWbE/3GJSj//GV7g6biXruPieoSqYK4n6Z/sfDU9RLJQOEbwW+eGrxoZV3UmKjklVL3jDhpJRVVYyzAj3E0FMMK/zG1cfOPvi9DvMxr3QInm3E/3tTsFqhxX0MnqKOryMV/MT0tareJJf8yJmtcZIOoWoZ7ZR5n5z0GX/4wfofH5B12V6wDiyitM34oUmaFPP7fE4lG+HK0yK3ePhyRKG2mfUmygEr6tlnN6FXRYSTvlZIYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018M1HWjJdgf6WJPkmEP7qyE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not escalated; draft prepared. Note for reviewer: order 1012 delivered 2026-11-22, 30-day return window applies (until 2026-12-22); please confirm today's date is within it. Refund to original payment method only after return inspection; shipping (4.90 EUR) refund policy not found in documents."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2863,
+        "output_tokens": 375,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2179.0
+    }
+  ]
+}

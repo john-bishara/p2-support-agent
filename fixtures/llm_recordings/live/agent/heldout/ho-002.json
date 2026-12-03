@@ -1,0 +1,68 @@
+{
+  "message_id": "ho-002",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 193,
+      "output_tokens": 63,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 662.9
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_013JBj2ak4ZfdCqnqDqW2NFj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_013s1hazmNpdzQ2NLrX2WBiV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1316,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 698.3
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch. Your order #1044 (Tour Backpack 45L) has been shipped with Beispiel Logistik.\\n\\nTracking number: BL4410443572\\nShipped on: 2026-11-28\\nEstimated delivery: 2026-12-02\\n\\nYou can use the tracking number with Beispiel Logistik to follow the parcel's progress. Please note that the estimated delivery date may change, so please check the tracking status closer to the day so you can plan for someone to be at home.\\n\\nIf you have any other questions, just let us know.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1799,
+        "output_tokens": 241,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1501.0
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "message_id": "ho-022",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 282,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 457.4
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzgYKEAgUGAI4AUIIdGhpbmtpbmcSDHHupVPQIxtQSJMtrBoMxLMySewMHOsgBOE6IjDzgh9pv5FowBRwcTW54Dlj/ZlU1bRhHuyqg86h+qHX2XvqMTSdgykgZdjzLs1EKksq6wX4BFGv3rJv+XhHTcU38vIp9CR2/sQMktU1/ovaOX7CGhsxS0N0QYxGfyX8JEaEJa1MyLkGsIVeJSXoHv6mut7dpP116Lkx3O05PO8/+2OoOSdsdo/tZP4zFM7ajhbNBvUnhORNKizal/T0uJDyWLrleZplgi4vCJG3lIZE62PXdrohs+HgoF22jiTCAlxLvYK1OKuv9rTOFGPaCsUG15EnYrIKfqxIPoSM9TcP2Tcc3cnzmc7G8+9d4y28bdq0Xb1JP7RpIycm8Vkpo9m+n7v9cuaXWhDGurpK4orpMPstoe/nGavPadCkK4bCLbksTrq6oLIUDVcpIdaWGHB0mJjhXAtdpvBo1V65yaFxFKi1Z2HnJuIj+Asisy11ZtgL/KHpWJAxXMMn2XZBUlXtBjX2NFyu8t2rKjtZDEOOAE3aJmuS3vpBgH5dnmEiOjHa2ovIKT1rj2QrU+PZgEEWbewKTUd2Q3V6+aUdTqT67oVE7dBd0oYF2p6XSviRUIu4snv3SKPxv+cH6U5ydB3pAxcG2SX5vw8WcMflNR0XB/BYdnTfdlKAC8PmrfhMEME0ui5clfXp9J9NvoL7EIKsrKAIOgmzkjmhC8siSeqoH5iDA/Th2oxQyKygsdLkJipFP5Rb6SG+66tQcX9OYg8bGlk8mijo8aKEeh4t4RRDQ7Qrsmo2gdYL8vaBBNannkOC46qZui8LieNbHrSIOL2KWAC+Qfzl4PZW2f9VUJys3I9+othdsxB9dXvHOxVFln4wAPxa2/AMD6bp5Ru2GbEGujoRvuDONZijPithZcvNyNvynth4bmQZYkI9pzEm7qN03wefaouBfEE3ydh48gbQpluB6WIqc0aoJEzQj8jsHR7cW6AdazlhzpHiND18GcGA0K5zLLAc0Fl/zl+rC3if6Tm6+j7dwGFq7LX0pdhG0guhj5O2xsiV4oDM8uEafB26fRMytXOOE3MVmnHGtXwiq+niwUfvMNV65XTey+YYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Q7NeyYWKT7XDxZPuvUYdik",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1032"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011c5AYc8HLdPn2hZsPYQA2X",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Erstattung Rücksendeetikett Widerruf Frist",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1405,
+        "output_tokens": 223,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1323.3
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnwcKEAgUGAI4AUIIdGhpbmtpbmcSDLmPhsxdYarDlpm3jxoMivhlQcB4HAls9uG9IjBHnMnPJPSGTAgBlLv5Jnw1K3L6uc9f3Rk3jgytN4B+norV0ssJBkT7brEaPWjWgaYqvAZ47autSxFwER1Z0Brps7v71ElbQAXSNhyAtTu4QVgWaobwQ4aJip40oMjOpG9Ffvqsju5NZ/vdNaKVZbFe/LFCyOaF8lTNWG9OxAGVKxEJ6y7oirGSO78QrgWnp5QQcu+/ZYR+PeyI6m3xnvNMWjV/aCfVbbveAj8ImY4wuFG/IsMfkno7bO4YGb64DsOEdADIouzmPg6QMvM6nnVPCVhpOTiNsh8xlcFeR76G/ETVp4ldfAnOexXLPV5xey+KxePvYfrC9EL23cBVLN5BwEtmjBnJyDM7zUvbjtX5UkVhpuPp7eFA6EOh1bzjCwEJCtrngn2wme4qCZJa1qWadjV5ElNCBjPqflT62UacEeUsDA3UOIZWC5UdObst+C4VHFkXLtOx9MxwHcxlXocjYSvFvQ1becUQXks4tsRV9fnXzGBDt0wltNqFRLFq5M47/jQYisnrgFS+4SKGmm5HBsJT8NN0/QAaCLi/jDFBIzf79E4QglmfhQ40+LBXEI/4I6iHVYdoUrsqhT26UboFKcsJrkBxHp6Q0u7mMVtsDEABAaQBmXLBwhNijFA/168tGh/awusxX3cTEkJgzxs9ZElRCrAPtdyUyPYaXz0qizabMuEewfFQJreJnhJ778wmNtiFb/hcdYBWTHRcNCMfhXt0u9DdsUX8lEIsaAgsvE8NsE/ds0zz47RBitCpEHGfatIlXAIxBXSq3hfaIKsvs0aj+IdpV7tx5//rlxltD3zp+r+WGeF9RX9S2TWdQejZpU24bEkbPYp5wbgrKVfGJFh54h6qPmS0tDukQ1Ub9DVcvdYCRW/cf3/BYs/28NcM9h75CCvEwv0FB9gozQDTWaiZrJWCk27ySfQXUgoioLLlSycUDqkW7Lm7JiwNFtbo5eMmAvkqjt/krBpcmrmjfm5o6flsRU2LCYzrHS+XzVAgcliv/1IETqpUmCElaQMhaa8AVkkLFO/kBYIcPfN3LyDvrRjVTFo2r2rM4NV4wez6puumKuS9t8v80SpEYHy1IX+aawVAirffppENqnsRvTh3OJT/ic/AYJ4bLH97UAqv0N5m7Z0a8Gk5rfUEtP/ZdkaLfX0nY7PqdxTTbqkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JferD8RNfGgDN9uAax4GBf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Lieferung Retoure",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2322,
+        "output_tokens": 182,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1218.8
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1woKEAgUGAI4AUIIdGhpbmtpbmcSDOHMae58d4/p+lTQWhoMPNbeU27XvLV95CRyIjC5UNgR9qiDaUuJZnRrPl0XVM5aJEyY/Ey7y1LTHGqzo3TdqiWd1HSRXCWqZBdfhPwq9AnT82UvDXVp9pUkq3J429FfnJE80NOdZt3//gplRsKvI0dmDLvisOoUPxSwhwFZPo3bNi1YawtoFUOAhXmgV22jMNik8XMF9chK7FqSLb8Knm+td61O3ZLSuDNWMk8K7LODlhdumXrwgOavtfOiwCrju9X9/7/gbqdwOaxiaoqOugW8wyGbJY8tbpC5vOyAUc2txz9zo5zJYMz+L2ZqbMFfaAi5YYrwtqXEgC06j5W2PtqDnF+QJhuaB5cEEUoE0i7OvsP87rbvjpRGKh/ZgLXs2uvCK49nxuvN5rQIcfuoxS3abPG1t2LW5xjglVZeQntr1qwxTJTpJby1FumD+6L59hmM5aeNcYWMlYukz4/9v1mFEEMecUjaoJgt11nR3lsMWBBwTo30M9FSgmJWG6BCx6XOsmVJUYUuKorI7wyg0vprF+kCL3nnGpvyGu7mTjuRGGsqB/V89OIPbAdcTdVu2ruKkU7ZmNgVlC2kQVNN/nxA+A+j949l8rvCOv1Yq/xvN8U09Oh43om6s+XmOR95+Vq4cUH4RtSrB3MEq+AMpZhA6t8olICR7B2YXRS0nlWC4AS+bnix8uP0vln54dkMbt5lwal5DdsAJFu3dl+kX1CiVXeY/brefxscXoCt7h+vEhC/K+6HV2bhO1JZrTlBm9fr+H8FS+HBZwmYr7Z+aJtwuYvNKLi8uhEkN6yf0MvNMHnXMiCVd9RIXavOrl5jDMSUMmZXmjOmlP4Yb5Hom7HxWBYKgbv3ZXnJNXrAepuwWX34uOw2kz1C4+EM3344fY3AS8nbD1aBqzrT3VV4s9C6lhfvsIeE2OKmYqEGLckycABDUhC9t6ubI9uev9PirTwRHNGNQPYF3EoTRF2lGMYQt8VUHvTo82Mc3dOzx9tZjIFMHHjukkyumIkJepOMBGfNIIQv5Jy70iKmPWxkU9cCY7I+f25ZaidIbQ6CpQDuIZpELvDt+0EUm/XPdlSVGkL2DaTab1Z4CqYWas/3sw0UYHD46+UY+h4GCOf7txit59YVggrKvNGXEXuzR8mcDEcAAU4GRRltqQUP/Un2TtFnADoV6klD8yRNB8Bz60SX6iiAulw6nuN+qXm5ZHvILK6Xfvnj7VzFjldqoCOKuVRtb1lZJz6qwGliVHWkBsS/W8IpIMKnhTAl9FHOSoogh4Qbh3QumsCMMPnnjEFntw82bqHhsoYKh/UtWjQWMkwzzw4oCzEQQnRMUJT9eIeEEi9nht1u0Hc1Q/siFYWYIV/a3cNRfHUCEtMgtgu2GJ04spgRKOoP6xDatZx2fekRpLXfe8v1yNYd/NPDDhqQ7zyor9zZieCWf70/pHi+RT9S8P2uzXDAZMZWJvkgQwjrMxLOyxTRVw5pllVch7d0sqFJ2XFVBbi0SXqhx3sZBovzmwKOZpnEUIUq1ZpZLxx9mhd8Jsg4SP6xpXK0IvhzcFNxvGRS9OZ+/CB9K/jZUqKnDFgiB/8qfNwaFG4nXAdxdRWUfBP2hTkzVIe8G42IMqf38RFkImnQyS59UJFwwvIo0VSa/JmuY9KELD8XtmQJfkHAvYEOGPZAJOXusL0nx0r/QWz7ZCoUDK4EuuUhyxCrnMfa5uGfLc/VorrMNGt4OdEPPD9N902VGHDr+7RYriQc2ydn6EM2tFKARnZDSkraS1QObS2A6gjURUa5wFRjnbfTiBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1032.\\n\\nSie möchten die Hardshelljacke Sturm (Artikel BO-JACK-006) nicht umtauschen, sondern den Kaufpreis erstattet bekommen. Das ist innerhalb unserer Rückgabefrist möglich: Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, und die Ware muss unbenutzt und vollständig sein. Die Jacke wurde am 25.11.2026 zugestellt, die Frist läuft damit bis zum 25.12.2026.\\n\\nDas Rücksendeetikett stellt unser Service-Team nach einer Prüfung bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Sobald wir Ihre Anfrage geprüft haben, erhalten Sie das Etikett von uns.\\n\\nDie Erstattung in Höhe von 119,00 € erfolgt auf Ihr ursprüngliches Zahlungsmittel, nachdem die zurückgesandte Jacke geprüft wurde. Bitte senden Sie die Jacke mit allen Etiketten und ungenutzt zurück.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}, {\"type\": \"refund_request\", \"order_id\": \"1032\", \"amount_eur\": 119.0}]}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2865,
+        "output_tokens": 787,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3525.7
+    }
+  ]
+}

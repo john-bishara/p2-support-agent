@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-006",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 167,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 491.2
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for contacting us about order #1038. I'm sorry the parcel isn't with you.\\n\\nOur records show the order (Kochset Duo, SKU BO-STOVE-019, total EUR 49.90) was shipped on 2026-11-25 with Beispiel Logistik under tracking number BL4410383494. The carrier has marked it as delivered on 2026-11-28.\\n\\nBefore we take the next step, could you please check the following?\\n- Neighbours, the building reception or a concierge, if you have one\\n- Any safe place you may have agreed for delivery\\n- Your mailbox or parcel lockers, if applicable\\n\\nIf the parcel still hasn't turned up, please reply to this email and let us know. We will then look into the delivery with the carrier and get back to you with an update. Please include any details you have, such as photos of the delivery notice or the time you expected the parcel.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1082,
+      "output_tokens": 679,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3720.4
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "message_id": "ho-001",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 242,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1001.4
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSmAUKEAgUGAI4AUIIdGhpbmtpbmcSDBOy8hT77O3bA4o47xoMRLhQjiZQFzuuMaQmIjC0bjhg3IdqTiK1usg8RCbeUtLvgF7XI5V3dF+PEU4e8pja7R98al6oWrmB8OO/194qtQSXWXfEsV1PEvU5TxLhL01jKDdQgeTKWNIIhH8GxmUklJiW1cLpQXNc4NRQ36fEX/bhmf4wmdUrwn9+tuOeQ7piJeX5/zlrMa9ThGZcLorf4HW1FDpAkIC9c2giUB4i63BkS+CRGgJqf/UyRokn7O/2CIuEoWfrE6ewsK0gxrh/DOg4C5JBgA7qaW46H0D7m8CzqhYNdEw9QkKTA+Lu06Kf8qnAUbjt7WuQXZ7Dosac4567ut2XBpXbIvalinzOzX0ni3Mky7OiFVuOlVWjvr2vLm9doLXE+jlqopcOVwHF1zNCIVpdbEhgUt7lk9p5vhaBs5k68IkEXevDXhMjZrXE2spCMIeWT+NxXnwl7ey/YGFx7Vxd2WI1emuvhqeSoYsjF5+fICa9RhFGJzUoel5xdLG9cq12qIZOjH8TPMu2EcCdjIY4rdAPXGBKttBH1Wd+J9U0mSkLzK/13wFB2cTO7AGi8Ju/q1reQNCBCmyTtUSbFCWZzDelFfrVaqRpZS7Y1u7/iCFKnPuEA2sfzU/hpnwkmYg8FBtCtBHb9bjJLpY929nP1Qd2ahHwOoInYijQPPCOvfWQNnBzKmhhdcZpadjjlp/HYoothRLj30SGDFiOjFhoYUQY2fwthQZNunW3PoNJQa7ZRkj5KhcQ4JvHNgRV2INf8yitpT6hZez4yfeZo94CBlYJZCz1qEaMDuFPEf+SAwce4dHKrZtHty5adysCt4ESla/uxDZDdFPqm+E5I/glGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019QXaXBPTqiTxPqwKSJzqgS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01LUqdN5cqhqfoST9XmnZxnb",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1365,
+        "output_tokens": 120,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 924.7
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01G6vUGc9cjrcQRm9MHMCDNt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not needed; drafting reply."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1873,
+        "output_tokens": 62,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 681.7
+    }
+  ]
+}

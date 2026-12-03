@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-005",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 183,
+      "output_tokens": 67,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 741.4
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung 1045 (Schlafsack Winter -15) wurde laut unserem Versanddienstleister Beispiel Logistik am 23.11.2026 zugestellt. Die Sendung wurde am 20.11.2026 versandt. Ihre Sendungsnummer lautet BL4410453585.\\n\\nFalls Sie das Paket nicht erhalten haben, melden Sie sich bitte bei uns, dann prüfen wir den Sachverhalt weiter.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1177,
+      "output_tokens": 447,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2268.3
+  }
+}

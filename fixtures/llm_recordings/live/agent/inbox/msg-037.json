@@ -1,0 +1,108 @@
+{
+  "message_id": "msg-037",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 198,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 471.1
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS5AYKEAgUGAI4AUIIdGhpbmtpbmcSDE+jpF7aRlz81ckWQBoMESG39P2E9L5bdFlSIjAII+b1tPTMhgPRnmwUdAe8I9BliNEdnGTlNXCBf2M+kEumFSDRIhx94ClMDqZ5BVYqgQbILGQloi6JPsp2ZqUYcMB1T+YukNSOqBA+AUo4EjFr0//0d3jfCbVtzvuNFA7DHGbuk9AJ3B46J3GsIiGt/Gj9qBh/n2ZYyfLxXQAPJ38RoQhCv34xrio8w3KP1U2AEI81n1owOj3M6Zp9Q4jwKV8sHQQ9/rRnae1Xa5layDVWvuq5p6us3NKa8CByw7/YBy//vGhJ9XU/Hy7yLEsRITX1RH5sQNNQWgWGkG+y0U2R1V1VT7urNsdvMjd6nCU0QXF8M+zp3aOTOsiqfPglrAE7/yQ5MJa2h0czEkuNJHCdUdTIFSxoZiTxsV68GZCUOPOqGnOb+AYP31z5wmo0tvaRcW44dTm1exrJMv1/k62BzPeVqLlDZQQI6A9F23hSho+VG3BBScXrKK+5ciIWftL2vRkplM/5w+lHIN6P3QEy1X5DQUzWIWtlm/cP1GRYvFbGPC6pxcZ6cUsQhhCrq5uPMSO15Pqac4FBEa284FgNt5Yt6lk9POZn5IjPYQaSrMDjKkko/ow+wrAssidUHvwpQwc75N8NPFZ9JQwXcYej9xqz1DWmQD/PQRHK3oiWUdH0xp1l8DU7NBTbWC6hIV4p5yK4UnZ1MIegtUt8xV1fOvk75Wlre9lTWMtjcVRjXNKf6i22k/vLpHdQ9pUwXrHB4dDMUJSt+6gDsEQevuYuRj6I7Z02jwWhdHoNb94jY+Dyzr6zeFUzDjxFKi0swfFmXjr9IaXlfcShB7sk/7CXF0PuFVTX/Rjk5vS5t8lrJsVHSis/yFA3WI7wsxIBsrI9xROTMW4jbNLhfL9iPhBJhFep3Yb1sAHoUqBrUJJpAn0tioDHkqoSPFmfWNrtwv7FXXKjCPBOkR59cpXDd36x/y86GzjNWf6AKJ1lsYDDry5UvMVPOIWCjx0KBUKzPP5pDZfd1//DB268XyWdNkVBfq8MbqOaAMQZ7MxT4pO6rzjDc5dCPFf6J2QMckW+MOmat1jZDG7KuAky4MHw+EUrNEWR+DfVd1oBSmBe9t0c+7YkGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Lxccw8Evkhi5bcSyPhe4CB",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1014"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01H15crLKiu4etkhQ6mHvQ4B",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Erstattung Frist Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1321,
+        "output_tokens": 228,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1539.0
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSsgkKEAgUGAI4AUIIdGhpbmtpbmcSDEijuBW2KK4rU4PuyhoMjWq49of5r5fjLca7IjAwnQChnK5Fy3gKwCRkLnI7uvqra2rrGINXfiKfzZ6XAuRAoGKCtsypzYODrMc0vRoqzwjt0kd7st0WO2aWLz5uuV+Vme4L/Ks9lk9VBsBIoCtXjwXR2BGD7q6+r1qsdSGQZHZiAgIonan8scVGtJ6xghHs6iAdJ2FUfgmIl09JvRWxjEb6Nr9y+CHgTnYzPynLo0lXrKvGd0F5Nro2CzC1pWumAp4/Kk+K6dIOL+aWnNZWzyl+u0A9DiEw1FuHlAhmLLqeT6kYqQ37yYwMDnlQbga/RNYYHJpICWx37BNyC/J79AVJha/QPk6NHJ1SwB4uPWnLYFpNmU+176ZeixTdDma4HnfOQsOGGkZBHq+06LILmJOqSTmuEOTIJXVi6+PuUtQjO7MuIfQb1HloSwwgOyZS+NYAM5SAbh2rnk24rQ3RruIrP1p6pab/m1jE4UDp8LO4L71X0Dtuji+yX6JqnE4ugZUWYhJRUr4kL+paOTx31uVsGRyBmn/16IAXQpkLil6CnW1AVAfRq95sfBVGxTrBYuwnLS8Cj27LJWP7hnksMWcyMaMh+piJOEwKDNQp9aSMNH4OTzhyhphU9VnsFhDf9ex1k1GGxsNKLL3IJBzPXv6CaDeXMRKsyqshWIH3pmTIMj1AkBlsvD+bUjBV/jiQ2pjPKIx5XUDaBETm4Qu4EqUu7faX069XBu6QBiQqNxbHlggnUhtK+rLT6JpvwyLM8EIyjtjtMKWwk+0lkttgc/ZaSWWiOBhGZY96cGbbxhsCUFRYmU4zruB0f0gitUiRvLDdlmRiiIWow7EHvTZAq2/SDf/NKPDPGWcJWsnBPYspJAB75nbJ22rfdWd+AqxjnfT2q8chsLq5gjg4sKfRQod+5oY41/ew7fd2WYCxs15XX1eIUQijvMA6BaF98BJebKviFbtINYZ6Y7uOf/AYavjJach0KX6fDHpYD8dRPYTeL5arg0BEP3v5Xlc0hxOvnh/3QyuziTFPTDHF6UXzxVu2Q0ZqwTpkXQY+EnrSHVc5iLlSFB+wiRPjXRkrszCBmtYvWy6fVHcSSu2nPeTP/FhUN6bCJfrfLZd/ITHgAqk9sNBx4CdbgLZQE3MPJxLmudRxMyXLDxTH4BFwgadUQIbtherS5iY2Otrg3FMgPYt3TQHl9tyzGnX1RO6n36RuhOqK/CZZlt88TsTOlDNUePv6ubQCTHEduNBASK3LZZMQ6HxLVFFGUsOUklKCandGGkWCXkks93nEP+qUTqWCmskEgvS1uIIIKiuqFZa6Mii99mjrXXKZFZpLKcbT7Jw4Rg9i5s3PxRlSKlZmKM8mSob37WDExMhoIppxXVaMnRcd4lsHAcJZ5YpP/rXkZO5g5kDtR7yngBvg4SSnbDlpvPUFRfUAtgZlZcVQbpeTo/2XsafsqWx6Ww2l5rSfIJZBFn5iCqZ6uw2p2IT1dfl9SF9FX8oCOikxgB7nP/5A+dFdiMuSFcSX8R9OEecNdFzrbp5CJrdATLnChzhwO/wXwrH64MzZoSzxnsBhRJX3LxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01N2RRCiretJLyoKs3FvgmaV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Lieferung Rücksendung Rücksendeetikett",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2206,
+        "output_tokens": 267,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1643.9
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Regenhülle Rucksack (SKU BO-ACC-027) aus Bestellung #1014.\\n\\nBitte beachten Sie: Erstattungen erfolgen immer auf das ursprüngliche Zahlungsmittel, nicht auf ein anderes Konto. Eine Überweisung auf eine Bankverbindung ist daher leider nicht möglich. Außerdem wird nichts automatisch ausgezahlt: Nach Eingang der Rücksendung prüft unser Service-Team die Ware, und die Erstattung wird danach von einem Mitarbeiter freigegeben.\\n\\nZur Rückgabe: Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Ihre Bestellung wurde am 21.11.2026 zugestellt. Die Ware muss unbenutzt und vollständig sein. Bitte legen Sie die Regenhülle, wenn möglich, im Originalzustand mit allen Teilen in das Paket.\\n\\nBitte senden Sie uns eine kurze Rückmeldung, sobald das Paket unterwegs ist, damit wir den Eingang der Sendung zuordnen können. Den Erstattungsbetrag bestätigen wir Ihnen nach der Prüfung.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2898,
+        "output_tokens": 1010,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4634.3
+    }
+  ]
+}

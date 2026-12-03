@@ -236,9 +236,18 @@ def test_api_ingest_takes_the_flow(client: Any) -> None:
     assert r.status_code == 200
     msgs = {m["id"]: m for m in r.json()["messages"]}
     assert {m["flow"] for m in msgs.values()} == {"agent"}
-    # Offline, agent mode replays only steps recorded in a live run; without them it fails closed, never invents.
+    # Offline, agent mode replays the steps recorded in the live run ...
     m = msgs["msg-001"]
-    assert m["status"] == "needs_human" and m["ai_source"]["draft"].startswith("none")
+    assert m["ai_source"]["draft"].startswith("recorded (anthropic-api") and m["agent"]["model_steps"] >= 1
+    # ... and a message that was never run live fails closed: nothing is invented.
+    new_msg = {"id": "web-901", "received_at": "2026-12-01T10:00:00Z", "channel": "webform", "language": "en",
+               "from_name": "Test Kunde", "from_email": "test.kunde@example.org", "subject": "Order status",
+               "body": "Where is my order 1001?"}
+    r2 = client.post("/api/messages/ingest", json={"source": "inline", "messages": [new_msg], "flow": "agent"},
+                     headers=AGENT)
+    unrecorded = next(x for x in r2.json()["messages"] if x["id"] == "web-901")
+    assert unrecorded["status"] == "needs_human" and unrecorded["draft"] is None
+    assert unrecorded["ai_source"]["classify"].startswith("none")
     bad = client.post("/api/messages/ingest", json={"source": "fixtures", "flow": "x"}, headers=AGENT)
     assert bad.status_code == 422
     assert client.get("/api/mode").json()["flow"] == "pipeline"

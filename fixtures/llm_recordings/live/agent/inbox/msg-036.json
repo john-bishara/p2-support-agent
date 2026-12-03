@@ -1,0 +1,73 @@
+{
+  "message_id": "msg-036",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 161,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 588.3
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzwUKEAgUGAI4AUIIdGhpbmtpbmcSDOP92yuLKQ4M7Z91txoMTsY6ENMa4TNJDBqOIjBGKETxKsHDyM8yThM273C0BKRQ2wYHGSXONXFWKRmJlbiWLNbZ0jdFOhTYY9ULvD4q7ASz1We45N4fiW1OSCA0/lhxgcwIl0vSCz4zG24FRK6mAy34hlhezJTAoT0IPyptLZ0BOXBrFXWgn/QGcPdZhnWiS0s73VR3NrzGfXBuRLGQU+K3vhyoXRh7u09yngr6SzzOvHoZxVBReOZFBFhddYd3xWAYD+s7oGNT9P/pgtpljZWs26j3TN/c26wLiNCNeERz0U0t1kbe2y/Llx9ZDgoD1hR8XIwLVghXVDLnjzp/dmMJtJzb5Tvb6HUu8qmaBtWBFDm2ZrOs2vCSmKEvABvRkRMG5SPeKxSlhUBBEa4aJ8K/0nqXpJ97yRLzQiP51tVRjpG46rEo0PFjYefaXaQBQeI3VS+LNsVK0ul4C1jQQVl2KEJid6Bk1vYrZ3sKftzeJRmOiHWmMITZnlnS7qmznB+D99h9Yt6s3G4HQAX+IDK7T/L3D+temgg4jYWT+AIOLGGHfb4jks7vBaUHNbUP+U/JbmCyJM6Ua9zBCbR9SttlvgP1l4p3JeOcKy5yDB8hCqnfhagufjlLyRtQzXc/r9MeP2Acj1r8T6tbuDJlAAPbD12dQ74OBOFFsBXkr6pKZBjObx9tw2D+L2tdg3XKjAhhZcffL3TI3v8SJHGo79CfBolDWFQUzTDG8XOF/kiV566pOOuvpZP8DqWMxirVbFuCslsoZbjWggof+xfEpudz2FLeFPlD4/Mwtehxa8XuSHxrx8OV0zLBhiNp6nvG3eXiB3UaCzJw5zDDIzVz32dMCPb3vLMCOBZXtNbEH7b8gtZKzGDrOFGlgeBmD0bqN5aIqeU0d+RuAkvFGRkR1w1H7pxgVi1rSrNgzhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Shy7bzUHPDKP4GpvjNDjPZ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01VXQmhJNxY1K2kqakoVJ1GX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1284,
+        "output_tokens": 140,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 918.5
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Ihre Bestellung #1054 (1x Schlafsack Daune -5, SKU BO-SLEEP-004) ist versandt.\\n\\nDetails:\\n- Status: versandt, noch nicht zugestellt\\n- Versanddatum: 29.11.2026\\n- Versanddienstleister: Beispiel Logistik\\n- Sendungsnummer: BL4410543702\\n- Voraussichtliche Zustellung: 04.12.2026\\n\\nSie können die Sendung mit der Sendungsnummer BL4410543702 bei Beispiel Logistik verfolgen.\\n\\nBei weiteren Fragen melden Sie sich gerne.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1810,
+        "output_tokens": 305,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1551.6
+    }
+  ]
+}

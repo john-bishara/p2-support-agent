@@ -1,0 +1,78 @@
+{
+  "message_id": "msg-039",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 156,
+      "output_tokens": 149,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1059.2
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSigYKEAgUGAI4AUIIdGhpbmtpbmcSDLiWSbtXpqbJ4QoehhoM0VWj8fyCZmRSDsGDIjCvYmKiRqp3eHSSvkMYHbwyDXogoH/c0a3VxBt/SwjHjvn3oeY4x0u+YVtfpMt/xIkqpwUZB+DoQILZpzupFDOdKU+/FtSysoqBAMu4RC4jExpGMX+iUu0Tdle51dejH1HP/3jPnk+IeidPDqySgoe9LpG9lJwMRlt9LNxVX4tdiM+i1RSUPAiYT7rIVmHwEOksY+CtG7ldDGqGgEZ0SUvsio12Bwb53QgvRuSpDLnyRBPMqXiBpLARbL1tL3re5knouVdazuNZX0HxnJX0R6KIW4xPDdXgZIx9gztc43C/al39Ca8EFJgDasuA0opuWfe6sHMxL42Z3ByGiv9Em52aOS8d4jS9WL501I6BUU59lSQ1Iv9uNNfGOy0Q+e8Fjsd9buFXp3E/GtihBMLVIQQDq7fkEqTUUMcSnDcqwNEhtt8CUZmdSGTmFYWQJseMtbiU0PtZ2AdRITEodz/v6cYuiDq7VxBfLL2ylVZGjQuuzztNY3nb67230hwczJHfCbWH6pOVquM0xuRuoPBrAlYVtgRfUwZhibuCvjtDD0n2/BpezBvwMcA63p0w6xVm4UDStlu6p/QlRvbNrPFi8eNbKLejah0x+ZQnFkCld/YkbhqUGfHKrkZ4nUZFLkro9Lc90g+y8gXaPqZ5JEO+90MrqpjahKJwJVc8/wCTukrJJhQUa8VAM5fdJ6YonrrUWR6myEzHmpDT3f9hIdg5bdCPdK8Z32adkB8DmVwHxa9DnBWBa2HLt3nxPGOZLjz66zhAiAR3qrqw/tSZy/vF5FurLmip8EvY4WqV+QqBsRdh29g4EzsfQKbL9Sps/YzBH/I6XCYeRqo94MATbt5rWy7ip0oEeaYeViAoF1g3R0qa8IIKgFpGhwSSmC4n6zvejujaJ/tp1OW/5fjwt0Y5HZDE49InjqhBfzJ0afw69D0CoABazweWL6kaL2OCb7yvbNurT+Yr5ny4YxyiGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NsMTJi3jq2sgvXTqd4X35V",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1056"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01F8hVAdHjdJ7m54jjqxLi9V",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "change delivery address after order"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1279,
+        "output_tokens": 154,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 958.9
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQStQkKEAgUGAI4AUIIdGhpbmtpbmcSDHr3aMCfC5U9QIG5YxoMXJ4F0WSIHlYIBSSVIjCIoVnk7r1lReG4ONnBkTsUgH3H3a0WXWQ7FbrahBV08z4AUrsFEpXw3fhlBvCRNV8q0gjJdJVPTpTNvkJmvtgPkU28K/N651qImo0TkXHkYykDu3abi9ujTKEOYOm5H30RU0h3Y0Ft1Fcu5mw5vaklztRzXSdms718WiFL2nDJqzIWg+UoTPTGSP4vC6FZF3k0JA40air1x0lpv6azDijSF8rhWYwSQ0J4EFENT5p6YH2Rs7GhFXT8f96UsKlowjmaeSW5MTeEg9Fv6tqmpzU921U9+hZujN9/IORllIM3Cj62uRKAUYmH3mlt6A1erTOR7wojdaOd53ucqDMHDFsB3E8bHfbNmRIgKF7v3CHiVxrxSlue+HqfIM5EbD5nxsoHBnAS2oY3tMj78fiaes4qMw6ywgusjNWBfK0o+l8FuHiWC4rG6I5qeOMhNmr15SEWBYhiWtkWPyfvB5ysSRKj2F5yH1jISnPx1/XPZ11Ips9lCXI1rKWbcpzuQmggttfOUE6uth/pTyyTIZfhB8utKuU2/it9SUe9OIRtQ6TOmqtapUhUatKjPSyZa9IlJwX0Yi8V2Mn19fzUnpvcZAChyDQzTids6bo495lj75KOFuKHnjQAR5uwJgidc00SQ5kQQBW+DWWvO8Zt2YyTcR01SOaaQl5MjMdGpwX/eADFc1eBdPhmDk0DzWDkmL4oUQU/iVv5tBdGdUYRvmWnuDtEspdVxcSB0IPG+xvHqlbVKyuDuhRmfZUVA7t/xdn5r/eKyeH4SDg+Kt2OYpQGcAKcsAEl2jJJfXMcSbO3J3J7oNdD+zsxZIbRlqs8mxbxoFv6QWWFIM622U7mmYc5eerV9cmX/X345UrbaTfa8VtGV8tp6Ri6BXkhrVth+Ye2eDqQaQIngiaWTE459JhT4ygOhWcv98U85X7yIy8Kx9Gf+ry+xtJpRtQeXcHnAPZ0D8AOmARFF49Ml2G1RMHT6YQc3VqdDK9z7a7TPlSLVllhv8I8o/0NzKFftJZlHm07EDBO5H8iYpTdhZ5XYavjzUxyYC1My6brgeR1/ps/kZzAjifor9bY1Z1T8oD1P8hP9dOeLF4eGmvugik10goKOsrBfNAW5pLZwtkNcy7wuFVFpE9+lrjeVLq9ZqRFvPLRyyJpZEIBL2aep/t9W3aV+d1yHZ0nvlpH3jTQPpTgvDJyeEqusatuAZboWtBcxu8ov3wsLb8Ikth+MtUd7S1reU/gKvsN7K8D2jcxIF3HIUmfaFfUej8FsOuGRwoRn0r0/1goepckRKbgGpM07TC5XdE+2+xqGs0eARMdJmawT56tJL007ajnVvRSFUOTZuIBr/6q3w9SacQC+oh76GDzQ2bAQqwtEJv+FzZBR5040fSxttfQObXHYmvEkEKSpriZMqtYnny5caspRIgi82j85Tke9x28aGQOZbOEre4SoXGUcbrfPWFkPm8U6X+nFxlKmbuObh4LeK/edyKmuUwWNo+PchcTPG1rN7Fs2sQwn/3IfHBFaBl61Dl0eIqVJ74Bv1BRgCqEoRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1056 (Rucksack Tour 45L).\\n\\nThe order is currently in processing and has not been shipped yet, so the delivery address can still be changed. Please send me the complete new delivery address, including street, house number, postal code, city and country. Once we have it, we will update the address before the parcel is dispatched.\\n\\nPlease note that the address can only be changed until the parcel has been shipped. If the order ships before we receive your new address, we will not be able to change it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1970,
+        "output_tokens": 385,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2222.8
+    }
+  ]
+}

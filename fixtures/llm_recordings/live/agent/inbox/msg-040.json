@@ -1,0 +1,91 @@
+{
+  "message_id": "msg-040",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 183,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 460.0
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01UTJrF2DoXp8abwB4VAGJgC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-LAMP-024"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1306,
+        "output_tokens": 56,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1435.4
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSiwcKEAgUGAI4AUIIdGhpbmtpbmcSDL9zmF4cBxMKrXpvNRoM4+pkt8XCtxD2YctVIjAHP4gK8cqXCMReDbg5ojitjurDFcNVkIOz5UUkFLNm2eHp3nWiehZXLlGjq/luGR4qqAa23ySiO8ICuF1Sff5MFc38uBgLiq/o2L8BmXQN3UM1mldMVMm/rbjZECRNh4u7VGUwCA2nwmumE9MF37nWvwi02Ew86JsXPIU4bHHqt9AQsDv3t1Nkjh6bJ98rUijZECxRcmZKIW5v+nvz/pmSy+KZCcOt429kja0+hDszkl+XGxHQtA3R5F7YXF0cgAFBTb7vrGRu695bbDYCap8L8w40ZVUbyColHepPzp0D1WQzmlvK2qHrDuwStCOlqfmO0QbZYkHvc2vfIF/WmnmpNoO4H1540I2WgTgRr2UCfIUDrcg91b1YGNcussg7DiI8EMKBpg1jkCpZ3Q7GVdlwe1oFeU9+1OyIE/tA+f7Yc9aTUziJhjMR87/YnnRDCYRtAewOfGR54Cpzqy2o9gIBS1KWM4b+U1XMIGOptfD2afAa0eH4jArRXMc+9nRqPy+iyJTCo9ulEv7BPSzAubskjdGL6wIFtnSXj75HoVt5JisMmob35c8w3pvt9Duvmk6iry6OVLLvs+Ykeew65Z7sIS3uOJzuYg/5XnHNkGDnNatA2hCvEsW4ta662eTdcVRlZCQ6pdSMVTglgLL682ancYlbXfTz81jmxwMzsn5BBLhqP0cL5SF6iqYLzUffIlX+pl/0z1IAlyV93tny/jnWIH6zU3lFhE4QFXFBhNaVeddpCaZVWMI1PgpBkEt+WCXpXu5+GDV7l2DKoawvJHo8Z6bGPESaZ1r8hXwOQYMWWiV2spCsK7Ua6oeSvcjuaUfiPFKIWfqv4V2Bke5GRE8esxl+QYqDVRcm/MlkkhPh1EPqxXRaftWZC2Gs6smPWbIACKngsYubtez+xpvWpJvX+Ucz68L3Kta8gvzgbKa1Vnateu0vffp259SVMo95tBw5Gvbk7LzNcLz8Ar7sktgS3ABr/3z7oRkw6RxqBPU8mWeyRqA6S/eft6Pe8NN70Al4UnsnMmFd23AEMIvvUF7fOz64h52Kt+vzjom61eOcwm55uxEDI9MTSKApp95Trfy379DSVTUywy6I+5c7X7/SPzgPGk54WtIT122fxkRuGbAMGChMhhqf6JJ5GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GPdc2uZLr6UMLpe6LcBgKc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Nachbestellung Wiederverfügbarkeit Benachrichtigung ausverkauft",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1491,
+        "output_tokens": 198,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1809.0
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS3AcKEAgUGAI4AUIIdGhpbmtpbmcSDEm3mISuoyjgykinSxoMpqthrLZjsnATNjXGIjBdeAWJipMvtTtpZT2lFOO210sXyq/D3EPjuNh484NM5zwBvwj7E/i4mUqCgNkRLHcq+QZYdWoloPDRfvQUhYhmrifYKc75eweJoMEMOmBRt2LTTj1xyAN/sytAdgBLf/b3Zu1dnfXw3LgdJ3JAw+AsEEyL3vPgG/3vh5GUOpBe+6BLa1NOIVWcHt1rVsUMv7QdkqKn2bvFF20cuh0WjovscDdrgzs6A4+bmJ6NdvEY96yFpdSjATMaYqUlPJwn6crPu8tBbGvTljuBKs/0t+Wmg68pD5C68Pmq84xrCIdFItDzKHf2B4tQYYhKc193H96Tjci4JoEHIbyb8rtRV1TLOkK8WmSTF8TNrO/kwulVtzNWQbJ9tQM2zEAw/iQ+pFXWTlmm6KzjzZeR0gIgahHF4AriWNXz3mpTeVtLTkuPXieISxPuPs6ueTs51l58wTa2W8TxiVY3rOKRbzxVKeSpnE7Jup3Ak1PqNXyaiD5fJh+zh+xLg/i/pclp+Acmmv4cdtmZe6PqFVYYHhBffSnVeRlIlabiyntMB1eJ9tJxWZIa+mD91qEeTkvtONDDjc4fMbppfieRBdIUiiqI/RIi8yNFl40MQGPIzJ00UdBw6sHAjKSN3ZoAPDmDiZwsukIClk52L8nu7ceZLHfJT8J5raJogWf5K8Cx+JU1J/47WQ9UWyA0HRMmQ1snXUDay2IgTpeSeZG+xDxL+NJ6/HWJIVjTjDBrhR89TAAVFe/N/zyX2yxkKeoEGqpDzoSLBpziMm3UOxMA+DgdBavTz3BEmBcjySInB2h2SHlwSn6zr3bdmox4KyzfkI2M34gwTEV/aTx3946lgYSVotBJRxAlyDfwX7wf5cOB+2Evy3gjH9453WjOHW7CAdLW4648iCNaMW2mQlt38JXolXDxH1OYYGiR952Jks3tB8egy9QRJK0DC0y8AlUHJwrY6908Zc+EO2emsftW8i8xJ7nWAYiOeeK+nPRk+pbjzDICyXOOVJYn+CJDpfjfH05Ba/pvdMNUHGgoPIJAahGd4u059lvqill81ywrT8WC9xZ7gFEeawLVybTNKDv7O1UtDRqj7QvRWN1MdL+tT8JHclRIocipLgrcLZAdqnux1YKt5t5jlrz96LzUYybTn/CJMrYA+/7IgwbLsF0JEz9odvplVrVTbI72CE23rCavAPb/AYemWmJpN9KZvmG62OpZaIhMHE4RnkJWjh0lqhZJ1v21TK1bvEmeBI8js3Z0d+rqGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Die Stirnlampe 400 (BO-LAMP-024) ist derzeit leider nicht auf Lager. In unserem System ist aktuell kein Termin für die Wiederverfügbarkeit hinterlegt, daher kann ich Ihnen leider kein konkretes Datum nennen. Bitte schauen Sie gerne regelmäßig in unserem Shop nach, dort sehen Sie den aktuellen Lagerstatus.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\",\n\"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1700,
+        "output_tokens": 339,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2684.6
+    }
+  ]
+}

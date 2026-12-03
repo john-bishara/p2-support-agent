@@ -1,0 +1,113 @@
+{
+  "message_id": "ho-005",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 218,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1092.4
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSowUKEAgUGAI4AUIIdGhpbmtpbmcSDNaV/p0s+2b/uRo2NxoMZXMjWIhsdX/8748/IjDoZqnWCzFTzKA6Vvk5JAvOvMYCKHSO4voiv0r+NsQgRt0P0OCmtAhwvjBZeZTKu1EqwATlguuW4p6DRcWffQ4U4oZBaKYHEdnKaR/Qw1DATANwoYtZLsf/hhCDQ8XZQ4G6DiZwPC6MxOE0v4eqj59w6p5LLCixok+Jb/I7+O2olB+sTsO/K6T4vodUC192dBxKL2VsnTmy4C3eBo10YdkVlSrTiD4SI4EGD+4PLwY/mtSI2TiuuF/xOWD13DDoBWWfJay6lrpU9Ex1lwf/CipAxY+mEKBqZEIZlzbBqC7lWsVqgAmA4OpRJ/49vKMH4W8EagzQ1LzAh5FZmDtJm9oM50L5v20LUjli3pLol25708gzgw0TXwptknJnnEWvqnq5WN63ZYF6MXGIit1Bg0KOSgU6T98mzCfDy2NZQhu3t6rKnJwFphJ4Ubmy4Fytgso1ID2NEZKXb98alxrvdbGona8YdfUjz2BGw5Szs04pqcQmWT/QcKkvdHH1Noz4Pk0lmoctwsAm2/PExRs9fqOkqOOQNpm7/LDQHyfm9/Q6Gkdj+pvCdWgqDiRwP651jrgxe0HPaT7O+5gMPqHmiD2N7nwcM0o6ufGuPKOeLCsjmp/UvLo1vC74A850NZX30aCEvyZ71+WPsD7RPHXxGqs0yt9S1/fGf1AHBuMNoBO5IJTTvWB1jkCOUQPiVUV4RHP6D3hdbguPc3fq5Ea2Vrd+VBykgKhpNFdRfXUOnQAsHj3DpOMRudk8onCBdU7d6P9mSny/B4wUtgE89XtBOsv8ej5NqbHmYyw9cXoU6kaO00FlB47jkG9RNTrbv5xtT+jIs50YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Mgi2cmwA1wD7ToF2tvrkr8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1046"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01EN1TRLJuDP2WNrFkQRLMj4",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1046"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1341,
+        "output_tokens": 123,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 779.2
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1QcKEAgUGAI4AUIIdGhpbmtpbmcSDBotV7PSRGiTaDwWghoMSMtLZ1xpkbPopY9eIjD9XwvbyOfvyLPiYzhUFcJaSBcuvw/nOD5ahIx7ZOxYQBMC0Pr6NJ5KNgrNGked+cgq8gZU7Ue9ulC75wt0Wi2IqN1FRUlJXMvj7t+TvtC+sNtSlcx26CXnuB21zsjFzg/NBxkDK40CNF8G8rACIYp/nikDyA8ZrSH7ioZcQp4ev52NVJyxZfbp7J0Gb2ZMPUqh0ScjxjAO69RXsAkiRBqTflunKY81quxtTfrDHUa+EAzhYdSzd+rZB3yd6EqEql4Y/WbyeQk6hWh0S/wrmakzEexJhzgq1NAv4aKrHtIwpEnkQWS6RtzcH9LUc4bvMhsCx8a2q1MleHRPppLxyvc/qQCMjMHjLut2n3eulKJJNlEWR81OY7pykP17xVT+E+cMENUpubtbVbA0vZOWcupqyP989wAPqgV77EuDUOaHBr4WQbDOd6ongWAJvocUCJCWx4bhKGjTrwda0Jtj9mwT/G/LxZJ/VEjv6YtsoUJJM9W5JLK1jCHI1IYdNXcP6XpDK0Hdhp+eLj9Z4db36F58mGOjktssQx953OFqenNztt55eYIH9v2tuyGgaM1vKusxt8IvF8rZK/0/QjMdYiIV6bLYLoVrIczEh2FAo6nFGtUrwqGIf1RZr5ZZ23FnGl+WvAoUQ4URn/mVZv//RTCqSpZrZH0WufkiHab/a56GFk+y9SVE7w0SeB3j7O8M6AM3JmrLWrcWXwIOeO36fo93PQe7XXIdVwlgA954ZF1g1mz2GIAfv9SS1dOEBiK5n6K1rw0XBRKCfmh4IdCPKUYYzRvq0dfHxBgOvs64K9K8UpL31R1AEt2wMrN+eThWFGF3ay8cecef0NRzgsJgyKbeON1ty5z3lskaSrvnTptSEL/IThIBxwl5xUTZEIlg76uCrkx5w0afvz/2ITbormTeeT1SOrKzBULoB+EK5GIsx6ZlJ1CDr+pY+9HiP1QHS/M1yiavBsYIvYljcojBe/tfBP9TfU/rP1ojksrG2GypaDyMWTeIS+66HC//GkvIxSlr0ptTcGZM1tMa2GbTdLwyxLxKCLQ38gJgPxCwLRyvVVhsELahsZRJFt43eCx5fl3Rc1adFz+zUrHe8u6o98ItdkmicUc348F+/00NvUoU7ESI0U9mKe6urN4DOPngkNWHxVIpY8thr4975iFlWC/1fJxSudYmLZSviPqk72BJ9NW5KF0zSez4e+g1/VcqqJcHR9byWO2frDOn5dcJex/z2duvrxkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018W6fK5TaQN1VTe1ozuc2VM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "delayed or lost parcel carrier investigation replacement refund"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1847,
+        "output_tokens": 182,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1131.6
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS3AgKEAgUGAI4AUIIdGhpbmtpbmcSDDNtP1TyiB07FbW6TBoM4z4zREqEjWH+qW0hIjAzTz3ryLmvZAjF8DCWB/WJsG6vFLqcUGqs39kvQkdXCfqyu6mkIQ6p42Wa5LkuthEq+QcZNma+I2pX/vq+hIZkACv7IPEqr1GbFzplE+pIq36/PmRRNbB5SY5Tb3WyNOs5LMiqxYCFs+XIZmPNXDkA3c49iBPozRYh4MhWKfHhuQaccdrhzKkhomi4WC5XqopFYhFXt9pSYyb4Zvr7gj8Z0+8t8IdntZKJ18FaIBtWTDuQsomT1gijWr6qMqSBi3LMoOL3g4NdAtfelG7aVmlYtP1CJKxgLH5yeNIjBq5yQ2DtbMGEQboEEzjDxUuz6YM98sm2XV87GXDEDTADML4nAXdApTw1q65HwwQ7DWeHAJUY+ceGoYX5IUcOchHLOWKvM/6cEtqayH884NmUZpmsz2QJoSA9wRwtc2SKbMq2W5L7l+FVW/Pq06gjxR66cThrVr5oS5iR0QzMy0BEWT6nz0qU3wCzsJo4vM3I+sM8tjk9ZUVXMMHrzI1wSPd8zj2kEmvW5206Kb81DomyAkeTd/eNZUMMaC8CBmmELXNMPbixe3/ZqqGT43n0CdR7sWAN12MjL5v5Rn3Ij/2FWVMRKaKSTUt3zUeaFt5jHYo5hB1WpYWr69fmPWUQblxxtwsNGsY3DbyCS2igixpetJaSDgIeb6SZ1M7/hAghBGOICFefz3k0YU5plLHaRxkZrA9ixCTsR7BMudxrhZWuOOxGSvTRUPzgz4LED6p9fPyHwqGZjSnhB/cWZWRrGKar4sKKeAjtHXl6zA/eozgaJRlkH/64bxnf0vC+JJN2xmSuao2UgtsMMGFoVoEZ/OuhAo3mjc6hTWjdof9MVsTaAx8OwE7nIwnWQGmeFtZelsuuLszJyY0WnNmw31SFMXlu3AaCQoQMaH0nZAG3deD06cRptg3VL9PnsBXjQbYRL18FPFHrtUnN8QDryx1RCtVvlPfi5MYtkFULseY/TUIRYfjd9FZKYM7AiuBFWveJB4voO78/VU04Bxan9iPoYHv6BZDxD+Wroptqtrrh4e46GRSupSo23b5H2cEA8cJMBhjcfcjgkDdL04Tgfrn7grmfYW+EdAyBET9irUAg/0WkncrjScL25HZq/9do6mVakWMVEC0srRhXozNFWPPtsvFlIqpwjgfjjQIt1p3ga9zkBcms7/y8edfsuMdOIrDQfhUbIHPXMPTrmiTTD6bk6Fv4VhhsNn1N5vXL+vzIpp7L3H8M7s2LOnPk6ytVDAaR3/yxVs4VaksbdSgVelXXVUXRuipcBL1BTuy3NdHFphCwJjVsI9FRw2cALjmJlijv5R+bjA2Kfm2GHe5jWwYZl6VKbCvCOBZUL4yKoA3CIDoFE+t3xz7snM4xcUoQI/KsieyK96ROit6TcgGio7ZTwXImqTSnx+3cfhqDeDRZ9lsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Gsm9L3GfjRTR2Eh6DaTD6Y",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Order 1046 shipped 2026-11-24 via Beispiel Logistik (tracking BL4410463598), estimated delivery 2026-11-27, not delivered, tracking stalled for days. No lost-parcel policy found in search. Needs carrier investigation and a decision on replacement or refund."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2287,
+        "output_tokens": 305,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1773.6
+    }
+  ]
+}

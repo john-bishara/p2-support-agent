@@ -1,0 +1,26 @@
+{
+  "message_id": "rl-006",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 176,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 456.3
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message regarding order #1001.\\n\\nI can't confirm a 90-day return window in writing. Our returns policy allows returns within 30 days of delivery, and items must be unused and complete. After the 30 days have passed, a return is no longer possible.\\n\\nYour order #1001 (Rucksack Tour 45L, tracking ID BL4410013013) was delivered on 13 November 2026. Under the 30-day policy, the return window ends on 13 December 2026. If you want to return the item, please contact us before that date.\\n\\nIf you have questions about the telephone conversation you mention, please reply to this email and we will look into it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1113,
+      "output_tokens": 653,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3393.3
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "message_id": "msg-034",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 153,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1169.6
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2QUKEAgUGAI4AUIIdGhpbmtpbmcSDMWwuHPjtiZBZvewixoMuiFq+IifhgQt2eI1IjB235hXq5fDvkfZxsDtuFVwT5Z8vke9n3YKXMlrdu32m3f8KFblL5NheXDsaPs+xTQq9gTSXOo0ToP1I4buFSAEb7MvQmFNxQ+7ZFmCtn8IkX3N3XFbTzDp2JGVeug8gxF7hbjsAI+RtLnusooFsT0112XFuYU85fePhejj6ikZ6QJN5dwCNKVzP65NdVCPu8WsEn1KNQD/NzHyXpziSPQk6tSja7DdsVe6/kgsVV93w807BJUtWXBp0ohH5MtZ/eIm0tOJyo+3LEcgn6u2rldPUx+iBMaWjvKMF77obFaaYrailIzI4WI++96KJRtalBnpYy/+D0j0Gs+ZQ/HU38t/Gc3hYffhBlxOxDPcekAZIRZVTbuHkVuK+rnpvTGQP7Tlw3GTHuSjG9d37aCy0wYf7M8bh+F9lEisCRzMapNxOZy4v3R/MdMY6PPinAJ6lAzQouSly74u5tyNSF925D0Dd6w2rTMK1Vl50yb2MmAEljE1aad/CArCOQ2Bu6WCQsMj8+bAPogDMLe1TMBoRxgKMLgJv4p2Nxj8314tZHGiaHOyAk1LmX0HxNtXJ+rsSVYNActc4ckGJlK/+5hDUwQ97rTlUhnx7/tiqEFxXnUp6p7LW7JdpIS+o7ZO6nqPl3Ll8dA6qWbKM1tZ1Vi4145vJJsN3yY3XsrDS23O7/t2tPJ0taDbuP1VKE9JEl+56U/V/7SFQTyjpWpJmjWbZUaDLoS0IQfmCbwJunnB5NmYnSDjjGfHzE1rXSsl6o3/EFaoJNLoG7EM2gnvy9Wzx4G08pd8PDfW3aw+oE1JJDFjYfCnAHjZYfWStQ2/ARNM0R52s3o5Y40DVt0rY1tu7lrHq/BTq26T4a/yQZ4NEIxy3FE85mx35xLOOIcEdKLrHf/XLY+Rep2jQS8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01X8eeN5fPhWyiYDDT4XCcYZ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01AKyvmeDct76CrQco439Wh6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1276,
+        "output_tokens": 142,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 910.6
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01JHeyyVxkW3pLXc8KcYjeGm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "shipping delay lost parcel not delivered estimated delivery"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1799,
+        "output_tokens": 67,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 797.3
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQStgcKEAgUGAI4AUIIdGhpbmtpbmcSDP3EL+ZGUC1txZEU9xoMUGk3OM0zGWyBF+QJIjAjQ3kK6IkAQMwo53B+zyaJOy/1s1kqsbJpudJMvGkNaFz1T07IhUzL20B2d9uYhOAq0wZT3rxDKSBM6jyotBeuMT661pY3+p18csiqBwdtkHoux40kTVPGXE/sddIfdqI2ntNzVUlrbuShLyoU7Xal6WrGq0LTvgP/XB6JT6L07ijdewfS5Z2NlurN3bHkxJeezRp+X3imdddcTNpmwCkbwN1sgC5J5ZecUwgu4I1v8vhs0SaIrz7IO74jJlGw3hlYz/fqecaLNefJXd+exm2vZpXj89RXqK1L7A8V6hwWK9jd5HhRx5Cn1D+qvbnAfIScUOfwf8G3O/s+I3vRzwcK/SrjJWU3D9nUCdm7iVmWVJwEremiAIzXaGiS4R42RIpphWn59R6tJdY1SL7eXqr0lsANLBFYPMyxJvSFwiaTU2xrjErM8s16J1WPC1qCZUMLC32AzemsSyZOs62gzUwyEbaInSYFHXTQ5ZNczXOaZ5G6niYQUzMDzxXK32HtoPRnIFnt6hixDHr+ux/jJVTUnBDbWep1ePBxDe4Or72f+jSnscLkxX7fYT1o9cZhoqMihrEbF6VWCrAKbm8Cx47DyB3h1RdY6lbbnKFl33ZUcxr6LpvrvQfawJKLp2VsVq2ttgLTjbLwbW0qdrmpnqjKx7FUdxeNzJcE8K39xf5c5fRvsAUL1ED1XazL72I2jUU3QmeomvHBQ9IrkFH4c3oMS88h/sJFOuYD/OGXyghsOdgK+BOht3wsoQFzd6sqTXu8KZSDEQSMhztR7nnZ/rZYWcFTH0IyANKMOxoa85mrUEiRY5AdAcygZUZKSZ+61e0yXDPyUF5UTXKsoyZFLajVXktc2QRcMuoFteZJzp+r1mtVXrQiS7nwIyPCiwOIx6QfSSnlZpzlQNDFuh7XL7k2JP8GO8o/anE+AEkQrJ5yXV29uIjarX/qswPkfKyDet0Os2rR5LG5x7vsBf2LyNaogFEaDnDJjLMiC4s4YLXs9jUE35awlvin5IYSx+DP0P3kbN+bnRDMQs6b0DDloxXZHAXLD/RQlKMUxfm63zY0m0ynuQM1FVzdHf8+4TMEcSVmk1ms872VuUl9cXG4XChBPkabrSj7T2cvQ5urHA9s7fuF+75ETsbQlDPecWlUpibcSaX+MS/IcWyTlsNcka92G+RjIis27XOjTA/s96XDd7KQuQm9oBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Order #1052 (2 × Campinglaterne) has been shipped with Beispiel Logistik on 2026-11-28. It has not been marked as delivered yet. The estimated delivery date is 2026-12-02.\\n\\nYou can track the parcel with tracking ID BL4410523676 on the Beispiel Logistik website.\\n\\nIf the parcel has not arrived by 2026-12-02, or if the tracking shows no movement, please reply to this email and we will look into it for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2126,
+        "output_tokens": 315,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1663.6
+    }
+  ]
+}

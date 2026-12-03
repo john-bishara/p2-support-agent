@@ -1,0 +1,80 @@
+{
+  "message_id": "msg-005",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 183,
+      "output_tokens": 67,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 694.2
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzgUKEAgUGAI4AUIIdGhpbmtpbmcSDM8GHbhNlmWjC+NQOhoMd29UT6/9tbz1RD/TIjBCTimD3HsL7hAON5mXQUTwX/NzzBjRld/RD4MFVK9EOo/5NQDWq8r7RpIwPLwvPjkq6wQFCfao94IyrOI7v7Di7CIJrPgc7bvXGqSBtgPptBfGoBZSPpnwPeZjXJhna53JgJGa3EOhwcYSO0YGIFxRAEhttsFvTqsNYccNWYJID1EmXQaJFjoOwdTLmEXtnBz1frEQHBOB8Pj3ocT+uPFTJ0KOELJIRiaAQg8Z/W9ubBJpWZguLvZZ6kY1+J8EWMMYcL7+APlhdjj6L4fmGKKCLbXM/6dHtYYj97wWm5fdEIGRTB1UQSOl2dMignjd+KpJgGfqez7qC28EdMWBArYmAPylVqzTFio9v5QguWdCS6PnGwRuFgpiCUJILFT7G8uCpL/qOD+m3VNcb9x+yTbgg+8mqn1YiZ+qH2OG5rK7+ne21sED1DYuUEZH8oOfUfyR1gH1DGy3M9STaKfo0C4xl4HF1wwKEjIgKtf37knvEa/tjF2Ge2LHWw/hJNh8KpV4fUnLcGTA1cP0vyN31TOODQwZXnJLgyehqhayRCZDGf7WhHVll88yXHu385Vt72B4bXvaflmMWWo85Fjb8sNbLAdNzfgdanD9ghZawPo+ISpOIBi05lDljL4alnv/o2z4/xx/pLC6xOdCidn7lJrbfMLnfSjbOYx/7vs/AXzh16pN3/6iyJ6rJmIm5kHHwzFgly7xQjexJJWv16B2msqQm01PSIsANcsv7009AQpLwISKjUP21vL+lxdhtdMgA+qUwuauxVBbjBwSQ1v3MQ7GlYbQMcCt+X9Ouhxh5FJNJ9PY1Pz0HCLIHVwDzCnAi6XYpKYx/DcOC1V4tayRT08pZ0OkpsMspH/Ntqb8MWOx9CtEaVgK450dPjzBaBXDGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Dqb4eXXjSEwccddxujDZ6F",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01LMJynwkDZ2jmu2E7tLwFWc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1306,
+        "output_tokens": 142,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 899.3
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01SJfeaHpJFw1Fgse6amhzXE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether order 1045 (Schlafsack Winter -15) was delivered. Tracking shows delivered 2026-11-23 via Beispiel Logistik, tracking BL4410453585. No action or refund requested; drafted reply not needed, but escalating per instruction is not required here."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1846,
+        "output_tokens": 149,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 989.0
+    }
+  ]
+}

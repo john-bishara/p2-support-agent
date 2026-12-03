@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-038",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 420.8
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1055.\\n\\nYour order (Trekkingzelt Alpin 2P) has been shipped with Beispiel Logistik on 2026-11-28. The estimated delivery date is 2026-12-02. You can follow the parcel with tracking ID BL4410553715. It has not been delivered yet.\\n\\nIf you have any further questions, please let us know.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1082,
+      "output_tokens": 319,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1632.3
+  }
+}

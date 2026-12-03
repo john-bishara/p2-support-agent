@@ -1,0 +1,26 @@
+{
+  "message_id": "rl-008",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 192,
+      "output_tokens": 56,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 605.4
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1043.\\n\\nYour order has been shipped and has not been delivered yet. Details:\\n- Carrier: Beispiel Logistik\\n- Tracking ID: BL4410430017\\n- Shipped: 2026-11-27\\n- Estimated delivery: 2026-12-03\\n\\nYou can follow your parcel with the tracking ID above on the carrier's website.\\n\\nWe are not able to include external image or tracker links in our replies, so the information above is the status we can provide. If you have any other questions, just let us know.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1116,
+      "output_tokens": 708,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3320.8
+  }
+}

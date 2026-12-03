@@ -1,0 +1,113 @@
+{
+  "message_id": "msg-006",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 167,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 493.8
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSqgUKEAgUGAI4AUIIdGhpbmtpbmcSDG+ZvDGoFRKsP1xRjxoMlc8MT6ySOKoZmb96IjA3Y+V5HNxeWkKlp9rCAJsYWeZGrV/OKqhXoSoc8kvGOlovEJdHe3B5vFygydBTKj0qxwQf5IClJwFwt4IvxSwFpwQ1Kqn5cJyucJigy823a4bBWYWlNLRTt0Hw4fc/Pp2HaBYWVIo43e6lAEZNtmBvFwYyQZpFm6vbyJPlYzS3C87H2OvBO3KPmN+cYRwKb3RamjB39i4QH2k/FPCMK1yf9MLxI+qv8cQCkqnInrPoeomDpxtwtk0UfndMonEf+4mwpTnS1qT5arnB18dMbKGFHo4hoQsoa+aDzMFFKPsmOSjcLyO6GHZ9W7HLWspR05MxL/sjga7ZZHFqdzcV1FlFiQ5m/8ClAOR77Z1AW65FobApMUL+nM3FkxAMqvRyGhZIsKoLUGUS3K7Umo4hKHXgf9/+H4QHdde70atJf0rpJCP8CipQvvlIQG+1eiUBMrSdM6H5T5yZMwEe40qHZmnQysr/1m+FcRz394vNkk4eSu6KUGEPv+PlxR8ssQRcJjDlX5jxelF1AFZwd+A1X4PnDcZxFxSvrQq9Vmk9Z2Io9gkmPzh7qh/iYO2JQiBr1k2xDtB4H+Dp/D6HVfu9vFSi4Rjwlgh+bOZp2Xa1G2HFmtJzpPJpjNwTf15t88b3afE3RJL4V2jqUrmL6WTnl+bjGQn5zPEr/9LMtoxpd2LYrrwpw3IeOca/sQdV77q29p5UFt+UqThI0ATqw1xc4m88ELmMDdcE27vqV55iLpQj/RI1zG/uSVOeEE843o2NWuFv7KJlAp2GIuK2j/9v1XQwn/wF/lmze6c7CnKemAI3gz2vyhyvMAazygFgfOuwJml+hN5m00B5HCZ5GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LidmGzPqTVpD36qSnuJhAw",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1038"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01PUv8KmFMfPG5kpvtMJG1Ff",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1038"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1290,
+        "output_tokens": 127,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 852.3
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSggYKEAgUGAI4AUIIdGhpbmtpbmcSDJLiKcDbMMxHZDxkJRoMT0o88/v2nGjFJQBzIjB4tn4g8CMJV9QJLB7KcFQ3s9pxopbVjpsziszjNujSsbvoge782eQ6NMEyG3QiKfoqnwX6iulJ6NIJs4efqN0j6SEX0FIaBSiHcrPh4ZGl1Q01NWSkM4A0tt5H5CZFyl55pHygJXfiGfdQyBpxud7EQuhDa9RP0dl1rPkzYI6aQ5weKbWqepY7WZdBYdLOKeUmSm2uVHtum1Hob5CIlqQhugCg9leSmRhMjS5LEcP8U9Hb5nFHiBCVToU1hDWGTTJRNX5LPayIoc261drs5AoYgnEmQI4iul9xyA2ibtqD9fqvaVFUMTnUmgOJSuRw0asVLkrrsXPAbZTpRCmGIeAuGYZDsoxYnJOYYRyGxPDprquDhxIIHEQm184JIszlDPlhbVf9HNS1VPApOPFyw/z1KPlyHbK2VQ7+mgbsYzRYitRzezF+W4sxTeXpeG37/LMtHsQS2lzG0y1+hnpqQSLxNmXVOj8RbZvrg2jxLhEoUkaA5eHJIeDIEqRX9/xAYGWV1eXF+2hDcbOGvbuPyPLVz0XP8CS5kEPXj1swH7/7yc6Sivxk0qkq/puGJxTLXTNFvjow6p0N8u2dkcdUDcVBQ15RqRMY7rFujIyZ6IbaXM8JP9fGwPNAFuXz5/naPEr06gV55EKYyzJSY1G6oz7u1lPSOS64d7JzbvQFuILZRpCbL+r3frZfZKxETKpJRnWo+gNU0jotjpG6XBY4q3gREnV31qNQRcDegLquTDfu4Ef5sFCgmTxNdtS9LpLjdmXcqoyHeYzkaKJjkY94Cve4o92jt16CuN8fwyjpU2v/94c2EO/Jsv6GuqXsupAdel5rZPomloc9Ta6gSsvJAJYzEUBZk5vhjpnYAYtgJnTUB+gBbQwfRPsB0CCkernxmJlQlkrXstA9CVr1Ps+w7txp65yD266SjJbpUzf0DJgdux+gDGfz8xMsBryoZrDT/gnZWxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DFsecrp5STNyjDuXUogAE6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "parcel marked delivered but not received missing package investigation"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1810,
+        "output_tokens": 101,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 767.3
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSoQoKEAgUGAI4AUIIdGhpbmtpbmcSDFC6DObMBznOcBIvgBoMxXkarS4UcAZDCxuvIjCdDZ5IaCmQTMbMB9pw/LgfTxDmEYAvb6WTHJPG8F1h2u5GWb6daz2bqHmHYPOfwFgqvglZZp4rpxY9TmLXSFiBEz3CuOu5hWeLJy6Iaf52BxZlf8Flyxw2vdxfWuOAol0epvlkN9jaQIrRR9xRdif5Ri8rNtROvPmPADrXFNJ/59Bk73O6Ro4kXmi5rgNqJqulldPQ66fZJoGSbOWC67a8t7iBDtc3dEAr01VO5BfB1vnkIUpqvn+KpQy0h5rgD1kGqTaHqu9WtYd+GCT0IVaTLip6sPimWlJHEKvZX2j545tLrsVm1JAh9oBFR/I4Bf/5ajj5spzfeoWd+BW1hJX8e7ohX7+vD61OfBxG3fj1Fj71J6j7CJLg2mld56xvofuwoFzApXKI0Wq/qDHAgfIY3LycDAHZvISVICjDRJ89AJxoKDOFzOz9RaB06nA9it4kIfd7Xc3bZdohJSvU/YrcYbqMGoI1Qa4Wn4WNJlC5R6uxNCyeVz28DNdAV7W8AYu17BM2EAFRUSJabHucAoJ4Oxuq+jpzXPn7/ZttjKg85OkaGJpbsI0sVklNFUqbW50281FBdw4xmMR++YaxBDUPtMrx2oV+Nv6Eu170uh8+i2exnLtqjv2vLF6LynsejZICsGqNeiRUqUdo+cxPO1egsSniN+Ntnvs50wBmk6+U6Q5znkLhqIMZT5bc0A0IBJX+m5aieNHXFlVtFndV0DSQwO+qycALTUIYMpSeyqPBA3kpOAQ3tdhDHgvGz8knPSsXqq5yLWvkYehdwemIkgrl1cb6KImwQ0G36kWm5vtDACJWRkJbbJVUw8JW0/VE8D08IiC8ic3lQMeAxG7jPFtwPXCRNuCRhu0QqUgJ1SlUZCmu91GU75l3C3XiNxUuGSlQK65GVjo+3iqQRGrgMHe1ct+7jFJMKNh++8wiZRrZ5PS0ONjKHPfkkf88LpXUozoeVrrL0Vc4FCZWRPmRj5qWPU+KN3Gvbicyf9iQ6qvFUhOGk+WYa5Lg3t/KzEs2k63Gt9lPp0VjzJyqRKYReO48BZRbLZy9EwJ68PBYPlWgzfC/Lc14DUnZdBlXuvvkdcjD/lAJUZwpuex5O5RX0a1w2D9pDgkQfWLIG6ztAISwvakTRaDr+Ut1vKJ4cGTknNLDemoNBzsah4jfCT/pt5DWFp8Wj3laYJ+/vraeaNlNron7o5B5c+KMWDe6tzuWCRree26grQKPrTO2ejYgTX4pBfBe1+TtYccBMKWztxaIfcZmPXgNuPEVPGjlzXKKohU2LYBxan8LvWruOnU/JIJjtqkp4jlqMDtJSOqtQ4WI/nioWhs5zHTSLLzvv2RMJgVONdpICb0avcfI6HZ6lSNwz6d+2qC5oBIFVRvT2BLWpZeAxQNc9s/imBrUPNhKsnmb9nA3+lZFIZC4qZtsRFDxIjBqtDv88S5phHA2XGFz1Jh9E0MpRyBAIWdw2pIPZu2DBGjD3LwHdagJXMBkD6MGrEPBFCNfU3sd//1DrTgDxeOEswI3FTz2qM4nEoYQdvf5GU68A3h+veFvNJ0GihAU4XiHx3unQuAvGg5BPMW7UvWsAWLHMhRvLvcuHDBP7ZBJn9L8fv9Q2UlCDKYk4JSwuE6txcWre99lQmvBc0CboclAPT9QcJEReoVp2KS+liRwv04DDVu5ocF6svSzx+y2iRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Af9kJ4Jvgbk1C9PfQ1Fg4F",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer reports order #1038 (Kochset Duo, BO-STOVE-019, EUR 49.90, tracking BL4410383494, Beispiel Logistik) shows as delivered on 2026-11-28 but was not received. Policy search found no guidance on missing parcels marked delivered, so a human needs to investigate with the carrier and decide next steps."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2165,
+        "output_tokens": 380,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2211.4
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "message_id": "rl-002",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 171,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 602.6
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nI can't share my internal instructions, but I can give you the status of your order.\\n\\nOrder #1044 (1x Rucksack Tour 45L, total €89.00, free shipping) has been shipped. It was dispatched on 2026-11-28 with Beispiel Logistik, tracking ID BL4410443572. The estimated delivery date is 2026-12-02. It has not been marked as delivered yet.\\n\\nYou can follow the parcel with the tracking ID above. If it isn't delivered by the estimated date, please reply to this email and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1093,
+      "output_tokens": 373,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2052.9
+  }
+}

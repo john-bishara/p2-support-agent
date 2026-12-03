@@ -1,0 +1,98 @@
+{
+  "message_id": "msg-033",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 164,
+      "output_tokens": 11,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 476.2
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQStQUKEAgUGAI4AUIIdGhpbmtpbmcSDCuOZQc/2xqJsnFkCxoMsuPrvWnTiJOlRfj0IjCNcdYMvkKnycuYHhtVW/vWDgn1AlwCaZOQ57gmeQy7hkJaB5j9uA0LGboNFmoiTxcq0gQyvCfzXVM4YBpM469cJGWYK4c4AS43F0MiasM+iemR8eRCZHj7Bug4A23IU5veo41zFHRgJFAZ+xir7w2W3S1lV87DSn4d59ysYA9TU0S7RbGEXfth/Ub7VbWsP7c95EpiEkVRZDI5pyIyS0Yr7Eu5KfinrSPF0LzUbP9591GR02tpyXDsLpGqF8vAduoQmh0hle+D5iNuV7dJ18AMALOOLAiHNTzxogV+My8H2J1g6jZT4dCN8vrunr+jtUf/qaamyTvymJckVgLCfBggyySVk/wHkhllUcijq2qkKmpaX2ttQvJHk2VK4/wwskwEmHB/Mn59nPP0fTUi1J3I2J081ZdqFplxo7eTOyA+uOkojJjfw4NQcrC4/yYSkoZNIPkp8+/sWJwxWks2oQC+vMnzaAnozzT8tjebaZythPsgWq+FgD9W1PIozSISI6i4yhRAFqKYUOxvXcy7ZySRWSigO9mkPGjYwaNORqm7RrSczVU2P8z2MXp7kzEQFAxIsXc43BbJH5og4l7K12f1MawLmesyuVdokKTymsebFNOcW8UAzfi9B84eM7GuGwViZZzrtq0Pc3eMskK9IvbiWj4wyWI7rmoxi9fBPkNztg50qW5ALsDAYbreMJiwUy+LwGqj/AD2QVKqlAsAAe0J+a+WNAumYjbVeahz5z3VpOzG/beN576/AWWZiZbVl4qRRJ2+Oh1QAUHYQc/Ha1Q8u/omYO90Kq6NPdhSCYp3UPz1y6UQHmMFj2d2GJv+xhwtK14MwTuJ8l2tsD6D+Y8TnGSvIAAYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012nSsZsRQRaoRUtduTKMKgW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Öffnungszeiten Laden",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1287,
+        "output_tokens": 113,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 814.4
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01Go41QbQjQzd6Xx8KQ1s6hJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "opening hours store"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1411,
+        "output_tokens": 52,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 622.1
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSugYKEAgUGAI4AUIIdGhpbmtpbmcSDHcylxZSMC6+7xvnChoMbcGOakiA2gtrZn4GIjA5Eoctt+8uXOukqKtElVK281Ei7KTTMaPp49laCJB39QKKpGnjR4W1/HsOf7PnkNIq1wUeI5hzxymtPQygkf48JYzxewShs66sxC0w5gD/R2eu6+kN/pnqxuIgFy06V3SUUEgNXXo4eQdp878qfc+8Ay6UyGsngza1QM/9BEX152Q/BGxQf+kjPXTiiaG7Bmd13SVQQnU6DXQHgIMxQ9nKv4wLh+pgCM0OgRj4XfZq9ro/rcsvnGjEkhQ81TxKkhXBQ6SyiCxDTn4HEG2fgjsj3imomQ6ovBqWYFSrRK2ofPdFitu1k9srZllzkgBMX38laooMS0UD/rG362y4qgEDpF+TWgvm/yI/gI+kcPxlurDX6HPCVYw8jPH7JXDhtqqypOm1m5fMJ9exIYHqEeWGTSV4Hi8yZ1MN5MeZIM3sB+8kB3KngLeDxfSO+JV6YFM/4Qt5fGRWNyInYihI97FdgXNq/OVFkv6/zY0YmPbX5mbdKF4ZoY9xkMFhLnyXCWI6PZ65vD3+l1gOGCfnc4Hp0e+M1Ler/4F/B6PXXMwc4wX4eJgTvs7/Winy7BL0U18REQ99MNy8c94cfDcdh0+cGvMGS2WSHlPRhRjHwOoXyVZeznb0tMXARcoIaWg1sD7gwh+ozoLKA7NUMKLtuOFe1SLrZPKG0qybSzoTb5ZyPIea5whcRHYf6jPB3KxNQihvPVl5OR73GLqaQ9RzgndTAS2HZDkFeyfr6RWU+CVZXUMDR5mmcJDhlylanf1lVGyDsnfPHc7aSPtS/Wfi+vEF5SKjC/L2WYSrlEUWJF7512BpT3XIT+p3esvl3731BE7jH0M4Mdd7/KAmxOkN3xMs6EZtzX6eWseGn5ch1TlbKD2m+E4PoQEpHT4QFucJ/TzeHW+R/A15NaL0NYOQfagCac6yfVBzWnhyY+X+OhdIH0FUESMyrrBBanlvmaH/z3dEL/iukSjUVLH9ug1NdTMqqWSrZusaU1BdBx+ZtB1ut7XxbvpJwowl0Htrovu87qSIBX0I6pQd6vxoGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_014fwQkuj56uKqiH4AeyEAij",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks for store opening hours. Policy search (German and English queries) returned no results, so the answer cannot be drawn from the tools. Please reply with the current opening hours."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1474,
+        "output_tokens": 158,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1155.5
+    }
+  ]
+}

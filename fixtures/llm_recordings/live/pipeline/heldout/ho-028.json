@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-028",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 301,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 442.0
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Rückmeldung zu Bestellung 1042. Es tut uns leid, dass der Benzinkocher Expedition nur mit einer englischen Anleitung geliefert wurde und länger zum Vorheizen braucht, als Sie erwartet hatten. Ihr Hinweis ist bei uns angekommen und wir geben ihn an das zuständige Team weiter.\\n\\nSchön zu hören, dass der Kocher funktioniert und Sie ihn behalten möchten. Falls Sie bei der Nutzung Fragen haben, helfen wir Ihnen gerne weiter.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1469,
+      "output_tokens": 488,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2551.9
+  }
+}

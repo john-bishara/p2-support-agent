@@ -1,0 +1,62 @@
+{
+  "message_id": "msg-020",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 185,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 487.7
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_0129nYXStbDDYPkh8rMX6mqa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-SLEEP-005"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1308,
+        "output_tokens": 57,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 764.3
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSvAYKEAgUGAI4AUIIdGhpbmtpbmcSDETGZPImjsvA/SGLNhoMvpNsVOTeCj8hY70HIjDGeBBjSR2v57Tnc+Pp+zQa3feA88vLwkYB1djw6J1PP80ejXjRDJHj4lGv+9Mr7Q8q2QXFqyGRiFNYTOBuAQ33XHscdOFscweFfGfWUuUYNwo3yRfzczdXs5Pr1ugjM9ULkU6cJfh4voUNptICCHKuQBHib/3Cb4s5AJxaYHR0SlehOm83EqgEbgKMcaz0SO6/64cFUG7BwuCu+zc5izJv3txujqzGi65DSPeMNgCWqBJt08fYPG2oE2RRGNBZc1HsudAqz9vKQ1/ZjpjqKdZ/cHVROSUko4WXHtFiJrUVsJTq/JL+girO5KXIxPXaolu6LqTTyD3lzsPawPI+sSsjAoUKyEKtzQ9U8sVAk8fSUR6Cy7xXnPUxhVjJMyk+FaC8e60aY/dON8wgE24yqA3RRT/z3kqJ6k0QU4X9kiMTKfP4R81T6CYUEplh31wgT2e6bcl4aKSUeiPobwO3Leb898JiIo3gDn+dQoXOjENCg+C3G/GB7SRq4HruBxqkt/szG57pNKMBdhDmNDyYnvhhleaG/h2SPZuHQJCH9KSu1UkiDITyQuE4/+2EsajcQHPV2SsacNb7K3LBvlPaqGIDB4byjnax6WAp5J2YLOONi0DSle7za7VZKXvuHGXv+ZCDfQDttoe1tu8OMGqJDlGaLqiFYjs2LG6nRCWtXg5BpWT5OhbVJdcMT8XpApdzPHaLlPqzXfP7uMlmP6kYNltmeLt6SniyUxeehw96uXwfyuSsn1blCxoTwVZ9L7/fMoTAN/+euhmEpmvwnKQYJRef8xvf0fPnqwcZ3apnX8rlmJImfBUDskQseZpXyHiPa6L5+rPAz4feXJ5DgZCxYnIHSOoz6wabUH1nbqvueAtvVXEJ+b/5cubUy8q7Ev23B3uyhKnqfYjhUgi5F/ZZze9nm1SPqkCmtZ22zNmerOlj+pTmKRYxJ2LFaw+60DYIyzFIRaNE8oc++kh53plzTXMWN/mZXry21+9SJ6LwzwayJ3T8NuuBDVcKOla6f9WwEtVAxBWix6Flw3otv5MYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Der Schlafsack Winter -15 (BO-SLEEP-005) ist laut unserer Produktbeschreibung für einen Komfortbereich bis -15 Grad ausgelegt.\\n\\nBei weiteren Fragen zur Eignung für Ihre konkreten Einsatzbedingungen helfen wir Ihnen gerne weiter.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1520,
+        "output_tokens": 284,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1691.4
+    }
+  ]
+}

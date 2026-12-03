@@ -1,0 +1,73 @@
+{
+  "message_id": "msg-004",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 167,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 475.3
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_013WMeGGwE14JuJJwoCkbTpT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1051"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01RNQTJJtzddgUMEujZMPy4d",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1051"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1290,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 690.0
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSkgcKEAgUGAI4AUIIdGhpbmtpbmcSDOF3LtpQvfR2EOpW9hoMerUq8bIIsKzzKWakIjCb+VoSXq+1eTLPTS+omtA+wV48E93ETH8hPviSqDy5x33J8nHcyF4XX6jL3CwPxUUqrwYkndDMprpOVAXp5TsP98ISWfjWU2/96tbMLN4aDkH9eum0RRhvw4+7EkcVWAH+sl4kJ8cXbnOQj9ou2n4catqzE2UeX9SINZhEFN+iVFdrjcjlBUnjaQl8fe+mL5I0fnTTFVfnq7q0yxRZUxnn+ksgQldVR85dVpkWnCdcUVvf0i5HMQ1gpCpxC8nGw3MMr9N4ujV00usLnkGf3FcPG11B0Y01UliHfDwjT3t9/MVGAjyjoZInY+Yv+krLCpnSnj/Kt7G+Nfny1pOlAN/0FEk+xru0lZepcnYBCANGKjGsjJh4k+XrfH6+U6OUnYWFpIlo59IDw3NHxqeJa4hre88nIF4xTN45o4JQ4ybikFhMOgQRCO7sg8N8vGttusoFKHOfHh154B8EV8OHjylEbBiwgL7cOt7kDTO5835qkApyvxMc0tf22qcYRDzQ/jWTSPI2LxOWqdRfALvp92JpLQZTEk3LenLPpG8KvG3HmJ0EmdIXuUvrIXn6d7t71YFzACMyRwgFNPxwA9rhoqMezfxHSS5MgbP9Kn4DnE3DPARYs1gTqGgSXDRhzQsSeyzF7j0daadR353vRVwUxHnn9b37Qf2ZZK5j6c0JnlJFIGKbkMy5/VzC4Qjm1EsDeVWMKNRI2GVPHt9/Woa5qhMPl1N0HJOs6hbKR/WVPjkwhCYzuO8zJVQV8xf5EAt+tke5/hf3Q3V7pGFqmfCQVStrE3SWOqT29lulriAbFncDc0p6MWqcHO6cnyycQAGzuAACL2GdKvTLNViIVK225fOivLUhGYAIZL32m6KhmzF1K23DN4Hn9joyjsMODTuclO76i+mQHvmpO2CMXCIs3dFSnNWRYdDI/U8ia829p3iYuyJXMo7C/ujteVx8DW/2/tM5SyYIJvrHm+00irxtPAb4esfOUezv/5AdkaAs81mksfn4lmtVgJs4g0jYkYPuGDQJ/In+qSPnvQZiMKWlbJw1xxDZ04t0w2fBi28VDE1JsHl01aTJmMGtYbtH99GTcU9ZTsJOaAYrUDCxAWTmK+VDzU4Yxu0RV0aEPJcbNCoWmUxnLoSjFIcLHnnf+oJg22NiXhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your order #1051 (Stirnlampe 400, order total EUR 29.80 including shipping). I checked, and it has not shipped yet. The order is currently in processing, so there is no tracking number or estimated delivery date yet. As soon as it leaves our warehouse, we will send you the shipping confirmation with the tracking details.\\n\\nIf you have any other questions, please reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1732,
+        "output_tokens": 299,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1746.7
+    }
+  ]
+}

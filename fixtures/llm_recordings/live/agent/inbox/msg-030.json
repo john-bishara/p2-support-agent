@@ -1,0 +1,67 @@
+{
+  "message_id": "msg-030",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 191,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 474.0
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjgYKEAgUGAI4AUIIdGhpbmtpbmcSDK77LEjhuEONYuJfVxoMtM2ynB0UVz+5/ix9IjBDUbtu2CCYLexCeW7TjdUMF9OPHfaMmXWtyjL3b6EMQqbKK8G/m9T35KhbCnP3AAgqqwWLSOFKHmuzWWF4VJxiIRvhgWfTo1vpyJfXPfWqSI5/x0Bj5u9le9CuM4kw1qSKaKkOjo38I4ULfW6q39LKotdc0BTt9PbbprjCqskH5r4rln3ahihZN4IvLiuhcD7lRHMsmOL5IEo4KXwLOoLnUDGzQusKQWRThIQ7aZAOM8H7mb2UwTs92M/GLKrA88rRBJ37P1V0mzW0TFd8nyBawJLgICDyWQEjKxxUI6Qo6sW7wqmWRwe9UFxvakkn9FFvCXhdNyVqVDVR8R6oM6ap0oJ8uXZxU1s7IXgc7popeaVBvYJwUA5h+LWuJFxhT9zt7Xe+wzGx4V87GsGkC72MZ5KwVEMWj9HdDgZwCb6Cc3H4BE25HCFSAxD8UP4Y/I2ZdTugVd/9HcCxBscFcSEjLUR4LKCpXVqS8s5xwR+A+70mOfsQKLKJ+vibFYVNw44F/ikeT/T6PXF0YZ8K2N1MHUE34N79c0igt8sBGzaHnqZwoYHVPMAXXdh38dDb2rZMzUcY/hmBDvGWLBs/Daqr5s+nRxdEIXQSh4mINEa4tPZHSQWGKJjrtoE3+CKDwSMBCw2X99mxpxSG+uKXbMrJURtoP3OJLasDig8k24irSFmN4YiaX6IItWH4QK3S9TT/9PXt8bx2m9pXKHJWFo22UCInu4KlmkQLn0+KIbkOZ5HfV4hh5v6FMsj1dDejrWRzOvbCJ9OkA0mfnbqVJ12FUy/DkTDs0qNkcEY826/9L3Gl3KyDR61ZJqL81Ktgq77QIpRqcy347KO4ZPvMBUC6w3KugrPqLhG9l3xe2MMlulqIP1RnwXU1PmBj0ZjG4Vy7OCkaHb/ziUpha8/rDI9jn780MGw9hTge21pplTj/PPzyo9P/JObic5QIRlYXvRZzAPyWF0VB7vS2kuBOwhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01My4Hm496fLjiPE3g1MdAKf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-TENT-002"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 120,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 894.2
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSrAsKEAgUGAI4AUIIdGhpbmtpbmcSDBR2JD7/tTlKn4FP0RoMuZBcm0aQzjRprY7SIjCWmKj0Dc9Lew5Z88ri8aj9QjtGlGMSCxRSes96kx/uVTpdu2+0IAoURoBb5wJB5h8qyQo/JZjO8IObJDIv3w5wZxM2sTqd0F36CPlnlYaimcz1IekDtjhJ7zkHjWhL5tVfpAECCGuXqxwXXYDiki6N3+l4j94+p/vez07ie3prEOMjiWv9ftrtFJK52LbzwM/vE1Mj3GaFMlEA7R+wCTZ42SVs3psoOCX5Qass3+Q6PlPsjoNq1UGJkMSzQdSs39VNNG7LKe6Uy/srNNg1087ThC9oAnXxYTIWvkAxKVeqWuAN075AJbiM5D1QWHcdzPY30iRqyAQOHcu/c9pfLcCBp2lchtP+FGywKxiTYooU7pZ9K+wPM133IQD78NQG9HTeQZinmjL8LExXyLT5wwqJiNYu23kisq4MUuOneBqyqP9y6TplTuty77Jv2+zNeCCeNe60xIecQYppnuXdS+2Hy7fGsBdVOMLB3rUf9A9dUF8K/SxfyxieuT2ZpuZIGA174fP2Nfxs4zgpnRSnKSu72dC3lQ2+6Ql5QY5TzUjyO0V5tgf0AxOp1L7L07UPwAPpq5rVyvjlcmVxmIIXNM60XCbEhHF0dHEC4TsORSTgXYdJvU1D8yA+/fZ5o8Sh3DckRhajP9VzBUi/0rhPG1YU29jh+cwNiqYXVe1cQ+9paqcyu3BmXw/rkhNqzPLCo73k/VkFt6raeox7exi37rxyQ0kfPVorKz3pWcZ/b6ug7mJzmwlRALC6NG69TYOojYpwkX6Hk3RSAJGPrTJMpTpMYQeygKZZaygC3KrXZco2/ZWkOEKzbYIPJuQR9bM3P2uZvCFvx+h4QpapKFOorvWMlFwpZDCnfbmhME0JgdxYyJbUmTP7+zGhH/i1F4yLcpf+jRpaSZlaPdSS85Lc9an2mbeuskyLeTMfR15zKvtaYAFd+67wGYTwq7Lmi0zSIjejLffaR6OEya1aiHAqJspLXrONANSKOGT8g3WkVjSjTskESZBq33eLHOmHLss7jNYmE7CwhNDw9cudm8nQqWKLTTaTT9Yt5foL30gezpI6Nb77EVu/vI0BzZhV/fqRUwI9UoguPqhxxwtP86CtGIfwZd7LHtw5zKtmd14m5wZZyBUYnh/VGAoxspLJrwmV5cr7EgivjlUDvt/SaKJF6B8n0GJb99BjgQ5b6i9xjik9PgrIn3swj0uehxI9jXY1nPEHGCFdXHiv3jHC0Km7GrclF8WeiPoJGBb6qvzlhrSf+t11PE89r/n1M6grB7NKXO+6tOMAkZTL3+Qf3AQ389cPndUiEYMUM3EqHnXKjweIG5THGuuqGMkYJzZYqJeY2uh96fFzgJDefm9zWxZ9SVkrkbpd7PKGvmwR30vfSxsW0Ds1lDgivKHb7aYzNHvqU57bLHQmvrFp+LWcdjKF4+lWYbawzPBqEy/RQ8YuDwF3AxiIXrgPh5L9Tv/g39O93k032i79GjzkpAib/hYCMi9WGDDuLQHiDvo4c2Ssslx03rw/nahepMjY9btneGtBzF4NPZX6W5G+3ItMczT4TK5UENTWyFf8SYCfQXeFDb4LxrP7wvWxaYj/cA8GR9OUvNpUY09SZSjSrIegJ7YYbzDO5/P7Xrk3fPNf+lpJc9TzA7j9MdiW8p1dAawA0MHuv4IhZOc+wHcLfo/GF22Hg00fiPf6axdvpcGzcpLEzRnaPZVaVdOQrkwowSzTNZTa/Mlm9ROoO4jm5rr1Cre/RJvBPUF/1s+t1r6nh0P0gUYE1YamMv+HDRT20r0Ylgjw/EU3/HGzgb+QTJU4gSIKU45pWaiTB/r1lujzte5AyTcEMnpJ+AFnecemQTPCZwKLSxNAjfNmznX16thsMTsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Dear [NAME],\\n\\nthank you for your inquiry about the Alpine Trekking Tent 2P (SKU BO-TENT-002).\\n\\nThe list price is EUR 129.90 per tent, so 40 tents would come to EUR 5,196.00 at list price.\\n\\nPlease note that we currently have 12 tents in stock. We can supply those 12 right away. For the remaining 28 tents, we will need to check restocking dates with our team before we can confirm delivery, so we will get back to you with a timeline. If you need all 40 by a specific date, please let us know and we will check what is possible.\\n\\nIf you would like us to proceed, please reply to this email with your delivery address and the quantity you want to order now.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\",\n\"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1593,
+        "output_tokens": 581,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3334.6
+    }
+  ]
+}

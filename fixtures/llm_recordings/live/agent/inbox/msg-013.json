@@ -1,0 +1,73 @@
+{
+  "message_id": "msg-013",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 154,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 572.4
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01Txttz3LVG5wwLoxzDKZz1Q",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1008"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01NLTDESWwPLoV1SnExm6V59",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy backpack return window"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1277,
+        "output_tokens": 102,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 764.4
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnQoKEAgUGAI4AUIIdGhpbmtpbmcSDP80l8ZAn97xZlchVhoM7LuLZ935VOcXnUg7IjDdvABEuF3/Orgrf57Q/WyzDNwzsbZnVzFDKzCEuOcJCORDlfxKOIxtr8iqe6YtwS4qugl1nQAgRQ6moEI8M2M3BC2Wcvatpy+oTxP1BRUhtZH2WJb/jeHqq1hc1WK1R8CE3xzt1oaznQmO4mnl9llC2zNJ6P5ar+LyQ8vWCwifVhWVkUYJ/sXL08bZoE9jGrzcWgMeBXUKyRGtrvXzkgOyfg5lRdjUl6D19eizwMODB3GTdvRwswk1W6zgc93sjgDxuzOCV6X8qWdvELrogLQqrdM20/qtOQg82WkezXmELREvzOtZg0ShYXF3T+dTki+pkFvlSOMf9T1aML5wAdkM7njXp/xKGdKlTwxWf0JybgcjAOfb3zgX1Y/kyNQIwZ4HWWjeeKRHX4U7np0C8MtusklKGD1xbyRzggrc7dKYY96AByW5dJdsvkF93A9oY2/4jHNqyk/QiTiHcY9gc5tNyaLcYH4Q7YPnHVY+HLCV2uVZBKgaj7jY+5+0rBOhHtbF+1Q+0KlABV+QY+JEHQthQQzp+l4X+fWU4b78ZT4P63eltlswH/QZvJYt8VJh5c3PbtcK6BOMtV0cYXytWHspT5ivgQYyqjB6+qwcU2MFhUqbVG1eAUyJgHU/if8zX4nESD7fzSinKLQmESX1AyVmafeg5aeQ/QxzHkLtrXo61gwAHCPBXL37a2BbMXu3cZMtOesrF0tLb8rP3dmIRY3N5lJFuporYTjDOyvHDZUwsAAV+llOVzUV2caGmz87BjSdGBbErWLjjOnQ2lv5Z/akLEqkQZ0BiieJh/J91V1uWfUr8ACZ/Xx4o/jh/UK7PP/9rlzmDbyASn4xJZIKkef4+2Xh75lNDiKNTAD8ELWrufK454PiGkMfE9xl+aLIA9AnV1NKXk5bMriy+DweV/4z4Ij1MGfj2InuxYoKjoMWgg8UF/GRCst7J8uaSzG6kKFGe3d6kZt94m3ZAff91l/z+3bQakRbp4C+wSyTJOH7UHWcbQchLhbVVYaSrormTqfGq14VrIYRjUwGEknta6CzspVBAfs2dWSlqPevHFqEoZYeunNCO92PcGVBbL77vIkTFIwqXtFHtaOwka3NfAGhj8qA52J7xA3oxLJE2BC8SztcovoLCUZ3wHtN1Y9Ik8fy3506GZOHsIgqI3im60Bf4Vg6al+FRuSjEG9Ar4aXDX/gydvHX58yXIDYAB3srIz8CfM0D8bWNiPD9wM1cN8yz84dbZD8tKc6wd3q/AZJ6Flp+4TtNie3snxvSzYs/5HlUr78Vwu4VEmPwfbh4/g72joHPx/V0Ro1hr+0RDboYHbyXONZv/iEub6DtyiimAesgvAqX3vd4EsjOQCz3Ps5+g3UusaTCsjYtwaTA/ISfyguILtuFOtCMxfO7uBbodZuvA13Gc/dIgEDFoMKRSU5jwzuuXu4B0zTOK4idbdn0MA/UfB5RuzKl5y4rsgvS1OoJMU2IenKrOjFU5tvkjEG7i6c61r9XO/Kgzq3yLrZ5B4LeSkxtKcR6rcDmaZv6JRx7UVCSF1S7MbiGZ0P8b3fDywk45FIdqNAn3SA8A4MQddO4PuBLiYqVxMhxfcACETgd8FXKb/SyUeaMod5rMPcOBF9dP2N1tGIZU9AchDXgwaBV7RQrfuaWNXAXtEzsHDJvw6ddBKMTcBLiIWMGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch about your return. I can confirm that order #1008 (Rucksack Tag 25L, SKU BO-PACK-009, 69.00 EUR) was delivered on 12 October 2026.\\n\\nOur return policy allows returns within 30 days of delivery, so the return window for this order runs until 11 November 2026. The item must be unused and complete. Our service team will review your return request, and once it is approved you will receive a return label. Returns within Germany are free of charge for you.\\n\\nIf you have any questions in the meantime, just reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1008\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1915,
+        "output_tokens": 479,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2712.3
+    }
+  ]
+}

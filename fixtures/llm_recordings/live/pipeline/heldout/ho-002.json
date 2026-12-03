@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-002",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 193,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 492.3
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Your order #1044 (Tour Backpack 45L) has been shipped with Beispiel Logistik.\\n\\nTracking number: BL4410443572\\nShipped on: 2026-11-28\\nEstimated delivery: 2026-12-02\\n\\nYou can follow the parcel with Beispiel Logistik using the tracking number above. The estimated delivery date is 2026-12-02, so you can plan for someone to be at home that day. If the delivery date changes, the tracking details will show the update.\\n\\nIf you have any other questions, just let us know.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1097,
+      "output_tokens": 494,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2375.7
+  }
+}

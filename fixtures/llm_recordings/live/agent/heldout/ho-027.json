@@ -1,0 +1,62 @@
+{
+  "message_id": "ho-027",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 447.1
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01PxreBBWpaCPq5UQqChLobU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-LAMP-024"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 56,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 626.4
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSiggKEAgUGAI4AUIIdGhpbmtpbmcSDMtR13oasEIJE7ksFBoM1OHhdk3V/26u9JLKIjC572hvWj2/+x37bFDfBOos0qJ6P2a7Cx2SynpfMD2nvyNMRCCSWYMjKLReBQln6Owqpwc865uaAbSEmYfb5MqGrSJJV6T/rBsEnpbwr650fCsP5ubvCTRRRsTWHGBFTuLMYUZ3uYAiaIZBGjTeF+hDHor5T8XSdSrIodU0hyH4hmwqbuIGPpXzfadzdOzUEIhqRXFNybYChgdyplJJAhsMYQCRywaUYpahbqRpIwGj5Mn5Zn4IxwDk8kt0F2ZG3kBuMmCdQejGGwGopLJb1BC51IZT4bdJINlngJZYFgX5LzYwEj1itEy+qoWoU3268zX87TCGuJkFfbuQBzU6H/++0B13yzXidACN+ZSJTUTOrmqbfHKn1nD68bJ6Q0zfNgk8i/QGN3DuYwJtwh8HaO65+983TQZyozVHFudvGu9kNMbLR71JHKwjmb1R96LO3Vo/Ynvnp0TUSJQ/BZhVZ+BI9yfypLxrhgzG0jqSPRZNGHaRBXDVtC1kF2URkiDZkJhRpb2P6tLxvNDO/GFsCUYY3JSaUTmed2g/7KpByCmwN7GWTr4XVdPFgaFU58Jz74zcT2wThXdEQbSv1E2w+kUSL6DkLDRuWqv96j8rgyX9jnTyrtsVAYpX6c0/2f5BnYd6ywvQBkIyV7Q6piW/YKTdYiYTj9BVUq6o3uVMYki6m5XCDH7W3SfIDkUEdaSRnxPgAy8TQqGnAQqYNdycyVUi2d0IwI8ZbGaG3JwMmiJBgW5VuKihVmSwCfwKROZ+RDDd+3tVlACSVgtU1Uhu9hIZVuoVFjNYyvVvrIwEdpLE87ZDCAHqOcyCHBK3kQ4LMyuNJVG2rQYqvCVp1UW6226K5D+iM4N2bV/0acFA4a8mX9Tl7xb8KfLgFj2SdjYX6TLyTbptvF35MGTEOKoSD3lve+caBqAQdKHpjnasrMkPRFLZPHPsg4xie7fk8LLX8HV4VRhLzSisNeVe3SJpj7Nxip6Z2mQbJeT6ASOd/3rc2kHt1bLW8yBEU2YUCbH3mMm9934TaI2ygDJVj9OXeo8t7qSRXBFht/oX0m4dYNXNkYEXBptrMIpCCF9IM3QmhGTDOyMlEWj6Kj3Sq9okdoE1NiNdz+p88NZaYV4rHDb9A/JJ6rCrY1NO+HJPwp9lOxyABC8BnFgiZ+wjdskYqgDmyNXwYiYZEK4GCrjQoz8PTPScM7ceYKuu51xcndBhlAGgsb5TZRuYINCavwpkadKrIg3y6IN6NIsfgE/R+bcBpBxCxAErvFzbzpncwSRqCZ7hT7ze8pSFS9gjHaYOLF4Xd8kEOwuuMS7bhxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. Yes, the Headlamp 400 (BO-LAMP-024) is currently out of stock, so it shows as unavailable on our site. Unfortunately, I don't have a restocking date for it at the moment.\\n\\nRegarding brightness, the Headlamp 400 is a 400-lumen headlamp.\\n\\nPlease let me know if you have any other questions.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1521,
+        "output_tokens": 324,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1918.1
+    }
+  ]
+}

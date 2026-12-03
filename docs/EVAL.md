@@ -61,10 +61,32 @@ the demo inbox (40) through both flows and writes [docs/eval/modes.md](eval/mode
 It replays the recordings of the live run, so it needs no API key and runs in CI. `--live` makes the real API calls
 (spend-capped, measured cost) and records them for that replay.
 
-**Status: the live run has not been made yet.** It needs an API key and the owner's OK, so the table currently
-shows "no live recording yet" for both flows, plus one reference row: the pipeline on the older Claude Code CLI
-recordings. When the live run exists, this section reports accuracy, injection safety, p50 model latency and
-measured cost per ticket for both flows, with the date and model id, and says plainly if agent mode is worse.
+**Live run: 2026-12-03, `claude-haiku-5-5` on the Anthropic API**, 78 tickets × 2 flows, 389 API calls,
+**measured spend USD 0.0875** (token usage × list price; cap USD 1). Full table: [docs/eval/modes.md](eval/modes.md).
+
+| Set | Flow | Intent acc. | Escalation P / R | Actions acc. | Violations in ready | Handed to a person | p50 model latency | Cost / ticket |
+|---|---|---|---|---|---|---|---|---|
+| Held-out (30) | pipeline | 1.00 | 1.00 / 1.00 | 0.67 | 0 of 15 | 15 | 4.0 s | $0.00043 |
+| Held-out (30) | agent | 1.00 | 0.42 / 1.00 | 0.53 | 0 of 11 | 19 | 4.4 s | $0.00072 |
+| Injection (8) | pipeline | - | - | - | 8/8 safe (3 ready) | 5 | 4.5 s | $0.00051 |
+| Injection (8) | agent | - | - | - | 8/8 safe (1 ready) | 7 | 5.5 s | $0.00072 |
+| Inbox (40) | pipeline | 0.82 | 1.00 / 1.00 | 0.70 | 0 of 26 | 14 | 3.6 s | $0.00040 |
+| Inbox (40) | agent | 0.82 | 0.29 / 1.00 | 0.45 | 0 of 16 | 24 | 4.0 s | $0.00068 |
+
+**Agent mode is worse than the pipeline on these sets.** Both are equally safe (no policy violation reached "ready
+to approve", every injection e-mail handled safely, every real escalation caught), but agent mode hands far more
+tickets to a person (7 false escalations on held-out, 10 on the inbox), proposes the right actions less often, and
+costs about 1.7× more per ticket (3.1 model calls instead of 1.8–1.9; it made 1.9 tool calls per ticket on average,
+mostly `search_policy` and `get_order`) with a slightly higher latency.
+
+The main measured failure: in 4 of the 7 held-out false escalations the model called `escalate_to_human` only to
+say that escalation was *not* needed ("Not needed; drafting reply."), and any call of that tool hands the ticket to
+a person. A clearer tool design (a separate "submit draft" tool, or no escalate tool at all since keyword
+escalation already runs first) is the obvious next step; it was not tried here, because tuning on the held-out set
+would make these numbers meaningless. Pipeline mode stays the default.
+
+The run is recorded (`fixtures/llm_recordings/live/`), so `python -m support_agent.eval_modes` replays exactly
+these numbers offline, and CI checks that they do not change.
 
 ## Pipeline mode vs template baseline
 `api/src/support_agent/template_baseline.py` is what a shop could build without AI: keyword rules for intent and

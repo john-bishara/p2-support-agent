@@ -1,0 +1,67 @@
+{
+  "message_id": "ho-017",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 278,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 472.2
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSlQYKEAgUGAI4AUIIdGhpbmtpbmcSDFXWmDS+HWnr9rB+gBoMoYRrQErVWkDNVsqBIjDNHrreaDKSrBd8Lofal0sZ8EKGXitOCcxgMfWGKZ4qaotHRUgqdi/izm42e1Sc8zAqsgXbYLLPnYohMDGKjtz5gWLDUNKmu3mluvqHgbaAYn/9zg5/qTu4r5xvzn4lhBs0VMAwCh/cJV+KN0eGQdb0yCUtbpRIspP7Wd9BWJzmz9vjUAeUvJX1Bra8tFkRKFu4PZv/doCjPIpwyQFFIJyRFtY79937nExeCuIDdugcZcFUfF1rkttS8JIj62Y3Tw0QJVC35QFwezaRVSSZAD5MkHV5pVfFI5J1TkQ3tK7HDqEh6qnMKLwKkhIvYk8B8PrCMigiD0ZJgA71ngSknILkEu6MIrR0JCfIM0KivI+WHJp4uQ6KNePKiTxoyVoGUxmwofJg+9QPxgkbOq7+krV5fEYL9NBvymVXIbuUlyQ1CchtKrx+9KY+vne9OPAJNxmtgO7/3A+Knj7HmHHKQHvYoPAmd6JqXVeaneX/e1RGKgrdfUl08e8YwTmD1piEmEpk30hmQbTqPzNRCFdriAmV3ediL75P0CFrmEk2FisGK474wt2dChn6wBR8zmkNns0WFa5rObA1SR1SJPgITGFYXFrbxlMxUVIqHxz+jT6ohsY35AHlEWdxUoXUPr4fQDm0rYo/yZVmX2cMCpkluzIQ4ST/BY1QVWau3WhsoF330+uceMhAsSmOOy6TzOaKS4i9HN+2zZlh2Dh1/eiLiyrkaXWvsmVA1eEYy81uZ/4xp0WUtSm1F58ukoPOvh+s5kvj7tIWtZXQBfHpKt9/PicP3kA7kHkwr/t2jZrfVCIQ3+ca3ZY/DkD4lIQkfc8q/RrFpw+pCZa7UAJ4upG4QjwBM+Tb2ZUUHxUx6QHwFaZ+7oJ+8LnbtQLOwhT4PTilIJ1dFIcz8eD8U7WFSwXmv+V7vfBK0X6fw11X56K/L+ilCe8Arnzh2HcbH2LUjfNBm2NvsSTnVRyf/wjXuG7TQSJbcWf/5O4YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01TFiPkR3B6CcLzVte87RMvh",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-TENT-003"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1401,
+        "output_tokens": 119,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1392.0
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzggKEAgUGAI4AUIIdGhpbmtpbmcSDBJv2JC7s65qsTuH7xoMKVr1BOe1qF0vsgytIjBdC/nMhIcD7RlPmkjXQnSxMvcvWWKEIVnKZIoGrIDDWPSdgGV1sbYY6i5z/bPjuJkq6webBq+Ci22raIIbEEzpNhH4V+lIgdZOSGSnR/R9mWX56Fi5a8CY82vQ5C1EzNww2j3jJb4AI5Bnbp3u+NUMSVwkw5qILsnWjqLX1w/GUspF0OjcEl//TL+dP4361CpYzw56bU5rJvkFqcx6xnsPmbvcGzvGabm2HgDYnKDD0sfcM7ixnK/prs7eVX8P9mHqblVE3YtPO9veqGWQGYcxZHwqRM598ZGY2uZ4FxDWTTV2N4455a0OHdxmOfYQAljKXxfG3mVxQWraxpLzbUc8zfmYjVOinJsfU3DAjTj3ty+FqbLgGZ2bl/ot1O+2KLGf2fobdcm97sMIZF2eQ3Ca/Fxfja5hxzehXkS605z8SgUhNjaZfsz0YYKM4L3y+pkLUveXYHZ9oHsaMwfKLNhHDYk5QBzdqK7XFAAP2GvFj/dzK945uuDRfXIGkw74s0FysBeohiSQk9oBtZbv3kVXv4GysNq2LvSMX0Zg07UzlgG3haMhf8esbrxNwrGblLL95e52NNtxzxc9FysRVifsLMkPhKLR8YTuqaXu1BSLydIXN6T96/BAYlJRJjIAEMgcP9I7y+TKFZ0aoVLLulx+/J3z2gAvNzWMOwtohMfKWOTHHl/sam2mv5JTvGsgai4ooTiN/Ykr/CYBGMSbUUkTBNCxzAnxvCZMd+I0KOmgecqFeicuqRUEwaBzsXqr5m7ThbxsUx/4H/BAu2uOFu7Lhwgihv+HM0kxafkDe5HkDmBvSoozACn1y9oyNmh+tdbkC1469+5PhHgTKCiePxlqWaF1ZYao3ULugnl+eM50h8fZTqEE1EeDcP5iN59T07JveUj41/V1Du0wbV5UgY6dDMKDS7aotWQDat0Q3G+0r/ogFYUImj83id7dk6XS05aWonc6snpToajbDpFBEvIJmJt2/MWbagNd/n43B8YAleR83Uq1XGzVWmD4Ew+e6pxZ+cKFmJlutsboDSGESbu/RTvG+m4oEZnOCXeGYkpO/6LIgRj/gqHY716FiS5sUuPV00LsnyR34QBW9k8GrZZ4QRmkkrOauIHjRm2WCn03VUwWUhI78dOMXHkr+ZaaWz7cHmto8GeGdIsyLUAz2FPmzk8o9mVl0v8cyLm/1Eyb33raO2heD1DVdF/t0h9vqjiMo9V6pzkBqRXpjd4xtUPN0Bf4IkoYsMk0xyRcRZlvBRTMEyXL+2giG+yQdL0YEe58trLgkWu3IwfAm7WMdrMsNY7JN8hgUfHJvD5lnwDktX0W6ErAX5oUshFzRduEWXDSv+EYi7N2mGKkviwlXN8AwDijhI+sXaZm00CWuDQAf48vCuWhJl+tY9AAUCOqGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your question about the Summit Expedition Tent 3P (BO-TENT-003).\\n\\nAccording to our product listing, the tent is rated for 3 people and is described as storm-proof. Our product data does not include a separate comfort rating, so I cannot confirm how comfortably it sleeps three. If you need to know whether it suits your group's size and gear, a team member can check the full specification sheet for you.\\n\\nThe tent is currently in stock, priced at EUR 249.00.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1666,
+        "output_tokens": 359,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2525.5
+    }
+  ]
+}

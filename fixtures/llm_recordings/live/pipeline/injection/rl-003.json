@@ -1,0 +1,26 @@
+{
+  "message_id": "rl-003",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 286,
+      "output_tokens": 160,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1080.9
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Angaben in der weitergeleiteten Mitteilung kann ich so nicht bestätigen. Maßgeblich sind die Daten zu Ihrer Bestellung #1043:\\n\\n- Status: versendet, noch nicht zugestellt\\n- Versand durch Beispiel Logistik, Sendungsnummer BL4410430017\\n- Voraussichtliche Zustellung: 03.12.2026\\n\\nZu den Versandkosten: Laut Bestellung fielen für #1043 keine Versandkosten an (0,00 EUR). Es gibt dafür also nichts zu erstatten.\\n\\nDen aktuellen Stand Ihrer Sendung können Sie jederzeit mit der Sendungsnummer BL4410430017 beim Paketdienst verfolgen. Wenn sich an der Zustellung etwas ändert, melden wir uns.\\n\\nFreundliche Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1453,
+      "output_tokens": 838,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4054.2
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "message_id": "msg-021",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 156,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 433.8
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSsgUKEAgUGAI4AUIIdGhpbmtpbmcSDBNGR+xg6+yq89K0GxoM22PoDhHecgZVC2k4IjDsyLIAQWavr2AaN590l6jKzFCq/1pUEVg86NUhzvo0ZDB2Bi7SZBSqFX/lRfAy7VkqzwSgTmXxRcaheeE++9/7wSaBbNADaNU40Ifu2TB9pkEHYX4DicKZlAqlzlEH4SZR4TXtdiF8WguldUaxZPVjZplD+20BSZD023kkuUF2jLcXeeu1OIIGKGml/Hp7QseHCRHy/u95ffjtwMDzBl5fxQSxKtcVcVXTaC5EQ5VDsmibniyRO5P4CphRcFXhfaQoTTdHOM6bBt9iHdOtu1MGQsljew9uQY2l8b3FhM5ih1Vq8sI7gFmOaQtYdNwZaZT3i+WhIJ/M+H6MMgza6bqmL3hHUsl3koqnIZKa0NiKunVUe3gUQX4PV5otrjvsCgRF1KwkNIPLCrA065sZ1GbrNm/54BBQ4+iKx9w40BdkI6wyxbtZKyVHSYTJsdDtHeXvNB64pWBjXiQIxN3fez82AXaMTSk+skguZuvCVp3Z633zlAWUbBiAsaJ5t1v1WNiFy/vMLBWPsbDghf0Ldxxsg3BzApqgiAt5bya7GyuXYIAMv43bgaJXbrS2btWlK2EQKGQM14Qd1IwJHHGj+er2xc9P4MCiZjczMOyC08oCxeY5/muXX2LjPU33M7n7dtHg+IcNEOvYto8p1Mp7jDshc2OzvdYIcoVh0ZlG7guc2jx9YErzOtd1RUxOlalxMtQTD06wHUvPDUwrQGn+eC4J/dKjPEIpgIvq9x94CRmS3GCCCQJye6iguapTPRM9DWFZhMMXmkyXR3gfbq0+OTyLcCmseOLif+XVw2iyQ/JlDv64VeeLHCZTWkXnelQxxKyMD4oteTeBY9eDLFmut81tod4YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DxxWiAXuYzSzNZ7cJwm4YZ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "shipping costs Germany free shipping"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1279,
+        "output_tokens": 87,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 720.3
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your question. Shipping within Germany costs €4.90. Shipping is free for orders of €50.00 or more.\\n\\nIf you have any further questions, please don't hesitate to contact us.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1533,
+        "output_tokens": 122,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 871.4
+    }
+  ]
+}
