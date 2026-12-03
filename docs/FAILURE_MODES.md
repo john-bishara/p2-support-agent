@@ -56,7 +56,7 @@ handler error (e.g. the database) is retried twice with backoff (2 s, 4 s), then
 person. Shop or model errors are not job errors: the pipeline turns them into a "needs human" ticket, so an outage is
 not retried automatically. Execution is
 at least once: if the process dies after the ticket was saved but before the job was marked done, the job runs
-again, but the handler sees the stored ticket and does not process it a second time (tests/test_jobs.py simulates
+again, but the handler sees the stored ticket and does not process it a second time (api/tests/test_jobs.py simulates
 both crashes). Limits: one API process only (the start-up recovery assumes no other worker is running), a `failed`
 job is visible in the database and the audit log but not yet in the UI, and the queue lives in the same SQLite file
 as everything else (no separate broker). A job that crashes the process on every attempt is marked `failed` after 3
@@ -102,7 +102,7 @@ only: it never becomes the reply.
 | WhatsApp: forged signature / no secret configured | 401 / 503, nothing processed |
 | WhatsApp: Meta re-delivers the same message | Acknowledged, stored once, processed once (message id is the job's unique key) |
 | WhatsApp: crash or handler error while processing a message | Stored job retried with backoff / picked up again after restart; ticket result produced once |
-| WooCommerce down, slow or rate limiting | Retried with backoff (1 s, 2 s, 4 s, Retry-After up to 30 s), then needs human ("processing error" / "tool error", never "not found"; tests/test_woo_outage.py) |
+| WooCommerce down, slow or rate limiting | Retried with backoff (1 s, 2 s, 4 s, Retry-After up to 30 s), then needs human ("processing error" / "tool error", never "not found"; api/tests/test_woo_outage.py) |
 | WooCommerce key wrong (401/403) | Not retried; needs human, the error names the settings to check |
 | WhatsApp: number not linked to a customer | No order data; needs a human |
 | WhatsApp: image, audio, location | Needs a human (text only) |

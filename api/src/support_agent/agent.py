@@ -146,9 +146,11 @@ class GuardedTools:
             return f"unknown tool: {name}"
         if not isinstance(args, dict):
             return "invalid arguments: expected an object"
-        missing = [k for k in schema.get("required", []) if k not in args]
-        wrong = [k for k, v in args.items() if k in schema.get("properties", {}) and v is not None
-                 and not isinstance(v, str)]
+        required = schema.get("required", [])
+        missing = [k for k in required if k not in args]
+        # Required arguments must be strings; optional ones may also be null (e.g. search_policy's lang).
+        wrong = [k for k, v in args.items() if k in schema.get("properties", {}) and not isinstance(v, str)
+                 and (v is not None or k in required)]
         if missing or wrong or set(args) - set(schema.get("properties", {})):
             return f"invalid arguments for {name}: every argument must be a string; required {schema.get('required')}"
         return None
