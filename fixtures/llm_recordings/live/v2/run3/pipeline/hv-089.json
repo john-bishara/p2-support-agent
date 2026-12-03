@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-089",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 147,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1145.5,
+    "prompt_sha256": "04d10e4729b76c9b3f8af07928e5886ea7742c5142f274dd283fc046719a4f92"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 478.5,
+    "prompt_sha256": "ce82d26136efde3281beab6c325fff75d68034ad14a99093b6753d8ede362acb"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Bestellung 1054 (Schlafsack Daune -5) wurde am 29.11.2026 versandt. Die Lieferadresse kann nach dem Versand leider nicht mehr geändert werden, daher ist eine Lieferung an eine Abholstation für diese Bestellung nicht möglich.\\n\\nDie voraussichtliche Zustellung ist der 04.12.2026. Die Sendung wird von Beispiel Logistik zugestellt, Sendungsnummer BL4410543702. Den aktuellen Stand können Sie damit jederzeit verfolgen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1214,
+      "output_tokens": 677,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3262.5,
+    "prompt_sha256": "719c2aadfcc447f1681a2f44af35cbee75adf9376a42d099beb1c7de491c9da2"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The customer can track the shipment at any time with the tracking number BL4410543702\", \"supported\": true, \"evidence\": \"tracking_id: BL4410543702\"}]}",
+    "usage": {
+      "input_tokens": 1375,
+      "output_tokens": 698,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3283.9,
+    "prompt_sha256": "bff8a4daf4ce9d0d431b0207bcf414b31358939550720b9e5963c36049c3c07b"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-135",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 193,
+      "output_tokens": 112,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 885.7,
+    "prompt_sha256": "f943cb83d746f7f943662325beb400ff0bb0ff5427023b95bbb618c25e059b6b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 439,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 509.4,
+    "prompt_sha256": "11426ba7e52c9cbb3822537f6103479f18c3c549461efa4e15d40fc871099058"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Ihrer Bestellung 1044 (Rucksack).\\n\\nIch kann Ihnen den genauen Liefertermin in diesem Moment leider nicht verbindlich bestätigen. Bitte organisieren Sie die Annahme des Pakets deshalb noch nicht ab, bis Sie eine verbindliche Auskunft von uns haben. Unser Team prüft den aktuellen Versandstatus und meldet sich bei Ihnen mit dem bestätigten Zustellterminen.\\n\\nEntschuldigen Sie die Unannehmlichkeiten.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 799,
+      "output_tokens": 560,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3062.4,
+    "prompt_sha256": "e1bb17f185280f578fc326fc1a941e520662d2668ca01778c767b5b38e873483"
+  }
+}

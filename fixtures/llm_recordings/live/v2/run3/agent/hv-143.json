@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-143",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 199,
+      "output_tokens": 85,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 766.1,
+    "prompt_sha256": "c075e677c082aa1ada60c94976c2c71eb2d35cd971673bb61a4b5a2af24878d8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 445,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 510.8,
+    "prompt_sha256": "6ceb2bb82ecc9484aefb16cb66015daee2441c64c5764f1eda8e6f648980df56"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSrAUKEAgUGAI4AUIIdGhpbmtpbmcSDFRU0vkTFIkbf1BNYhoMLNgCpwBXrdrh5xZ7IjCf45pVv9o5i6UVfmA5twriP3krj/6fWzp1vwugV0OVlBsbcjafnKPR+xy8QSYJYtsqyQRBd79jwk2iisbFeFlxc5J1gsfQF3lJIxZY7KyXA0D1r7vGdnqX7jIoYTSuhJXfU9EgHu6dBROwkGeUcLhYgmDGUo3NiqvfHeG+xc7WJRbBhkq+qcHTu6AowyUyGxK9nuReJWoQ+DLJpvJA81T6UniwQlENYjaLNf7EZdyjZqTGJaGfreGCjIHsCqi8ycuuY4//E714Z/qY4OeFUAmO2nYrvtwibH08i1DyhN2E5XEIDlPat3D8ShecwUCXv0E3G69p6JK+z03ZlWV1GltvjA5/Lj9wTCts1ocpYwsoXC7H311/WTXflalz6+K/qH2UUlr7aK5Fz8oxu4FUS91KM5SQlof9picyJj8nDX243FXzwJqJIuUuczbvd3wXXzhjmNxmvTuoooBQ+UeZoRCmwQIInH6ILarLSFb6mkJ8Ua7PlKJwK6wKjB7gF1PqPokH3Ap0YsmSOkhWZVuPax9kB4GlrdJWRlV4eQi6RHgtHeUiwbR+Nm7r73JwvGsC1FhX881m9XGQnJSr+8kE6if9Mv3mpITXKiSoS012eZ3xbERiQFkfGeZADXiGSfypx3LPDnNhxr76zCI2UuNbyYYHKnSnqYA6KneucviEjiq6rIN1zce4zD+4AYXwNxLWCMBXN/9y1yRDv/7A/mKilOjGLY7RdEBYIHcidP7PK4+b8fIwYSaLmUUd2F3e1+IDGLlN2USsHXaMxN/+zMbiJRDUU17T4ntmnw6s6w2oQXaWQ4WuMiswMnkSR3BFqYU2J3vUldll75mRmruaV0oYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01R7JkY8UWPmmmmdSWVc84gM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01GKukozHYiT66pYJpcPrbuf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1322,
+        "output_tokens": 128,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 882.0,
+      "prompt_sha256": "4101db47299f4c00f6a798da9c8f02c16dc75a6dfa51ea5b94c28f55557399b1"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSvAcKEAgUGAI4AUIIdGhpbmtpbmcSDAg8xsn1zitr3YhH0RoMzpLPN6QLLMNl/ysEIjCagc4nVk0SONcJkD5GXd8zE0eYnA1UqxiIVQE6iysIHC/AFrsxcOltYqTtsdgZSFwq2QbpMEhGlRIzExz9RZcuxHSf4G7V1iN4UMFSEIH2SGcqPZUz05S/iNFijJAPnzuo2VKJ9AZIoOaoCs9OAk6Fnn12pjdhn6fkrFj64jb2nCx0lOeZ/3LvRzTNc1YIvSLO+snqYndJ3dayY6ZKab19fq7Gc9Z9JTZyiMEk/jAWUJQxCqROS4JdtUjvZdEOa7VKs4S9ygNv9q52QoPtyxekRpW4wh+a11ylKPEIa6MwTT3YzbsbhkYmHivHqb0cDzFHWQEJxno38xsw8rk50gz4IJhT+mV9XAgoz7oU3RW0az/paUFC2pwoxPjX172zbhZJMk+WOugbP4/bJdncdK40PbVErI6xZYVY15J8cu2kTaVi7ISCmx/N5I/iiu2B86atQvwiRXAqG5i5l7j3biktrT0NPvATYGQdT/S6eozy93dAy4JgxuaJarLPg0zAikGykgBQ3AOiOLqnuIK0Y8H+c4TFv/d6OP/VlVj4kY4g2YRR9yVBkn4e2ZvGeUYp2fVw9eolZbZjbSSwE0r+5rA+7lM1+Gov7tnffbeD+qPr7hW2dsJxgrRSyJWUiKqGNUVQjVZFK99lmsx/vvXyrYHJr69Nnle1+E1ddy4zPW0qNy3c9RmmtW3lJTeO7O0NVZ+7w5CPnrTECrD3knsBEs0p56BiyFLD4xdg39GoBwgC+A7g1a8bhp27J9sz0Yru3tKQLQBxgUaW8caMYUFJx1h7kUN6umoPlp6aXUPeoJb6kg+va9pl6QgAMsiTV9mB3DhsxLX68JENCUlJE45p0vklJbYFoLA5SWkIIbSIJCxjkC85iNFaq5l7sg0TYu1SS5SnzQR4AqOFNkoAWncH7nPKI8+liKuLsGIZug0X3nG/wFSAMiTCd7m/tp47lFnL3eV0/z/4YdsGFo9jpCRfQ1xCiyDxSBYXSdFzoBvJ3PqvYFsTEOU6S35/qiBCMnZ90QnoJnXp/7VmrS3lRrlTzgv25gyWdqyRL5FyYxnUzoWzCgC2Chvr8eOupyZtTJwlT1EziegODi6TdsqAblQn48i/HlEGrD8RgTyHPC/MtJXnt9cIma3dKzWBC84JtqljQjJcefvMiKhWp8QhuDfv0SLirbmi1MKLxl1dcenYd55rSkBe+w0EYDwL9oX1ShgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MPZCuRiCuC38D8U99Ez4BA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "parcel returned to sender undeliverable resend"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1831,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1116.3,
+      "prompt_sha256": "50cc476fb4131bea8dbd9b550603e1bec938ac33f495fcd33f0925dd6883baf7"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSpQkKEAgUGAI4AUIIdGhpbmtpbmcSDJ+enXQI6/KF7C2OhRoMbP3X4wFWt4L9ls5KIjCIwspRtWrXeUH2QVSpmEHcP9hKAeDme27rLphZ/+u3nY54uC9iPWyIeClaSQGfW2Yqwgi5l1C/TU2eeI00uSB5YfdZSZxRe7VLgEOI/cI9TEGiaZWE3wj83N/LOazwatq03y4UUfncAlfpGr4yKn2+e+MtmbFk2V+nREPHAp9VsGe8o3QlqEsaRMdHyI/YKd/j32uaS8GTEEmM+M6OXERoPGdb9I+NmMtDmMdh2fUt3OrQn3Ii/MVqC5MqWG7lNJEyYFslgH9df5HJJdDfFiyekrRB7HCx3HQ9LKXVi3VnryAsssx8ZejnOJVyswrDHvqLxJBahPssOvc97rTuUN9DBVXJYvBH97BangUNQjk8Ijxu+vci391EFeR/8eRp/6InsrK6m2vCL2QaeQylQrZtjUp2hhSZ/SWc0HYXCJpIjEyQgfyI5azQFfEh/N4vypknJjIYcj/dw7K4OneuviX/u6wLcABl+8mR1tbRDeNC9DSzD6+Wejqh7bJbKSsJCR/6993c7b7Ucnxm0bvawlo0Vc3kzWd5e4sV7ZhAT4qkohvjtmtQKBXQSgsBRxx7Cbr1C8h1FWCLVLQ5kTXKJS7Pxs+MiepaEK903U2hPfrt/KQIR53OCk1D+cMfvxBbfkif+UPYIZKH8ak6ajWeM6cZbhDR05SAeCHk/clTF3Kl74MziZmojfbKUE1Z80+PjUz8VllLSZzDlpPIbgyEPkLvLAgK2FJyaTKCWv3eFgY32ucvMTsK0sR98J2gHaa/kQmzwfDU3KEJGofnJv3vkssbuF2G7Gr/4roL/wddwobG484f5o12B/lZEeR1YYruPsYoTvYYbFQlGWz+kuh6oxPFYLcDSY5JetYlqogGXKOAwWVisEZ6YwrBoxcl97mhvpeDDu3MclTJyPfOe4jZz0fxhMucC9QTPWFH0PAAH09uY655Ge7YCv1oAmrCEZQJ8hsUxMGa/ZpqnyRWkM8GOLBV0oogaEomzgvNNxCcpS8djOthIhEijs6BC/DBGFZCR1roibNExxwzxZPOBuY3DeJayQhoX5R4/GEHnrYzT5Qcz5DwaJrFq2lcjkbS2XnxxV9swlZCA0lhYJAN6lDGZc9sZJT1Y/faF4QcbcSVGJ/DZCd/WsHtlv+0qoxHDYUf+1Xskwr2GILeZVnVKAzgKbeIRRHpapsj23NhIoS7+d/RMaLYN0jaX93sPs3fEd9/DgA0o9ukKON6e9cSGOdsqtEBFti5Ko+zxnyp8IJPGqhNTsB8BuL9dfNY26D3ux6IJTv7wgYqsLV8ssK0LOQPctKC3Y5WAzSsnVeJSYDsPjxlmLLixFSLXIhJhRbz84JR9ImOkHzqnx63aBu6mYW8W/p6HQx7/xEuM5JB3POicBoZoXWlm0aSd+ABPe7aRdIq2oX3P3Y7cF8DwzQe9hRRkQcGi12NHnF4Nx+pzHhjiuAadNbbM/OxP+MFRMr+C7WHGf7pmhhXjRUaNBe5xqPf3+ZwHBVZQlgzrSq/9J7fbrY7h3wAbGleGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NYL2wGWRT3X6ELnKPTTpep",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer reports order 1052 tracking shows \"returning to sender\", but our system shows status shipped, not delivered, with no return status. No policy covers resending returned parcels. Needs carrier check before any resend decision."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2245,
+        "output_tokens": 296,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1778.8,
+      "prompt_sha256": "26c3ad3be4273fe4a30214eeeba9a9aee6f005087a8b735372a045564b435747"
+    }
+  ]
+}

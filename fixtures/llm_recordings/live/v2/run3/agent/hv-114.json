@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-114",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 202,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 476.3,
+    "prompt_sha256": "c5e74ac0cd729997fcaf4224534626b4436748eda854908a7b0f29141b98c8ef"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 448,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 445.3,
+    "prompt_sha256": "9f8ab71532f7bc791306b0ee54ddf37f4f0ec9f0d60c98948490f94bfa0f06a8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSogUKEAgUGAI4AUIIdGhpbmtpbmcSDBA4+BEDwaCfYp/0ThoMCQW/+SqvhDeIYq8IIjDPgyurlWED5pQMddGLwilEbRWj22S1N9fO//gsGpPXONtCmGEI+36pJt9+ii57jL0qvwR+bKZZatxJ+BHJEXIi4LHNUWbJZxokHfY7E0wNIBhPYUc0qID2i0zEwjw+3vVy91zzefmstNM/vXJz4Y2CuRUAYX/nyE87e37/np/QkFPY2mGuPhftpPpGpEVpBVg8ARG2e6ev+elvhPg12eoDd1S1WYltP8x/VJvM2fxXT/51zcpqdJQEyfvgep3BbKS/QbB2Ne+kLXN5UfseLmnfDKaT50+jI87X26s5KdajDllKiWuMjKm2y8wX0GbfP0eukiW3bpWGocMSP5knL0sJqnH2oRblyJgJ/Xp86Xdh2s8yamKI97kZKwfhtyKcfaLlnlrcFT13rSgIdErSW0QTgRkH5O2z4TMENOTfvfVaAGVnUmAAlsEvg4rc4XnjSMxL3FRhRTJiH9WvbqMSgkJgvzLHQjBnHvkrcbLIhE24N921tMyzpXmk/Y+BhWTqGZHfq2U71kdseyTYhcMuZ00D8C/3x4sYUbzAt8DMoKchwbejUShTufwrOhEhGPcHsA5EjWgJAlWypY8zCLoCldneqPNO44sAteTI6GY74h4HXl3kM5QrqBKyj1UzD7yffqVZq0pCA06uXhHx6fLI5VjDJSMCdmth4dGU8Syt5sBAzwvf08H8aZgOWzbi/hYjcHQO3XOSeXazR5+fDOELj2mqgt+Y0amkTqH5DOLhsPvFacG+G6duczG1Z5kMCfsU9vRoXy4JTWGyGdfGq7OYB1i6gddGkNRrqmaNqzKxAd5T80lODhOdR41+s8C3c5rWhmT1NRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SrJDw7HyyUgR7rLnbnbdsB",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1053"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_017HZiFBp8tEurrY4Gk84L3L",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1053"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1325,
+        "output_tokens": 125,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 998.2,
+      "prompt_sha256": "a058de78f105e80dffc0ff065e9fa7d61a9b09e7b56c47e027af1fad6e6dfec9"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. I can confirm that order #1053 (1 x Trekkingstöcke Alu, aluminium trekking poles) has been delivered. According to our records, it was shipped on 2026-11-25 with Beispiel Logistik (tracking ID BL4410533689) and delivered on 2026-11-28.\\n\\nIf the parcel is not where you expected it, or if you have any other questions about the delivery, please reply to this email and we will look into it further.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1847,
+        "output_tokens": 209,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1436.4,
+      "prompt_sha256": "2b5d795b283e5cd9a1cfe8909438272b38fb71907aa58674ca2145d13ffca146"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop will look into the delivery issue further if the parcel is not where the customer expected\", \"supported\": false, \"evidence\": \"\"}, {\"claims\": [], \"note\": \"placeholder removed\"}]}",
+    "usage": {
+      "input_tokens": 1007,
+      "output_tokens": 490,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2716.9,
+    "prompt_sha256": "315b3bc3cae91f95263ddc1cbc6448a61b82d9542c112c04ee75cbacfc200eb6"
+  }
+}

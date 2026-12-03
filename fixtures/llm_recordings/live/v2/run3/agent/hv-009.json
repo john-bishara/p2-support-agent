@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-009",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 419.3,
+    "prompt_sha256": "fd84e5f1aff48291afd81e83ef04ffbeac25badc655c4db4a0d96a7c7f418f05"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 441.3,
+    "prompt_sha256": "6b0aaf9427d202340e56cf2ab592cf3d64946909b389cf451902e77c734352ed"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQShAYKEAgUGAI4AUIIdGhpbmtpbmcSDDBSENy3LEXUYFtFfRoM1ojBVUJkx115MKVLIjBAP6kBWlpw/BA8gTimjdBl8d4gnMK2koi3P/9WFZfOrVafC6ujgYg1IvtbpO3nWHAqoQXQWY3UH5+9l+x7QuGv0okpsllBsMETOD+ob4lnEaSn/jAAKDWdNPHRoh6y/8HUD2VANdmQg6zDyXJrgpYSa45ZJ2KwGOG5Iwq2LxSqQfqaFrA8x4zX5whekldH0FeynVo91z38RcHZNuKf28L5dhhD/6K8aL1BuPeUy1i84YKyMJ6BJMo8g77EUhtEPj+EPnSKUTwo/J8ns8EMY/lH+IaE491UjhUVtl/M9ZZsxtjJxqv/f+EGc9R1/0AH8C2WDdFDBgmth2ymf2KZgdqMkhgAwobtBDW/voj8vxoW2F8/cdMYRO4otQinoVmytzh3UOxVd+yaVJwTAch07CCVsqAhFrr4kB25ZOoy6lEjvmdjYtNxTgGKvZ7FRB3lluT0Yz33WJM2dzkmbPvOl6ODrth6+5yw/Cx3UWnhDp6g9NL4v6atutZ0A5KpwFjvv4i6EmSIO1rSV5TYKxFGpIiCNDo7+ZGtoBO8xnKXt93V7XlYPNBEb1i1KvXfOJny4IxZNPcqFqTycDT9YKG64CnyNHFse4dyZhvtd63AWItu8imeJG8mCZg1py8UjPhT9flnAFztpz/LuGHjMGomDX18rH3WfIxFC+vEiUJlFo8KStb1smFcGXZfgxDu2hKdaKE/j0Opt501Al8ZU86fB7Va5jItRwoDdq4UA9aJ8qm39lo4VphzB8k+we8ySf6rHCD/VEcEDDgbcpbYecK8fsyMxlwXB3UPO+pTluL1uQDcHPRkg7N3A68PKX89K0Jku/QujlRq8IqEzQpWraSLfFcb+1028a4+mVXFOcnJXiVN92UbW2a6IB0S6oNh6l794+XxFcanALnqY6KO7vXyZGCFu0AoA+Hl0sZDtYn+wwvi1dXjvNbcBKFOWp624HZT9sITq0UOGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CvMj9zEmiXDUPH1GRoKCD7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1038"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01XciWBAzzVCbtHFfWfWR3Mi",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return unopened item refund window"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1313,
+        "output_tokens": 163,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1026.2,
+      "prompt_sha256": "d17caf38dae1ff513bf2c8ddfc650ce8a3fde39e7eb9044683ee998ea3b38926"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Order #1038 (Kochset Duo, SKU BO-STOVE-019) was delivered on 28 November 2026. Our return window is 30 days from delivery, so the return must be made by 28 December 2026. The item must be unused and complete, so an unopened, sealed set qualifies.\\n\\nIf you'd like to go ahead, reply to confirm and we will send you a return label. Once the returned set has been received and checked, the refund of €45.00 for the cook set will go back to your original payment method. Refunds are approved by our team after the return has been checked.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1038\"}, {\"type\": \"refund_request\", \"order_id\": \"1038\", \"amount_eur\": 45.0}]}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2046,
+        "output_tokens": 725,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3783.4,
+      "prompt_sha256": "c0de2d0e4738a5912c3ae84af74c9210ef4c44b73d2a58824dc51fa2ced74747"
+    }
+  ]
+}

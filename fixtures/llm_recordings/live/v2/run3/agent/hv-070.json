@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-070",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 376,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 465.4,
+    "prompt_sha256": "35017ab520386ccc8caa2637a51ff3b1732aefe867bb867fcc4819651915b82a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 622,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 557.8,
+    "prompt_sha256": "d64beb861c4a65ada90c6f305c29c9d58e8a20fccb9edf0e395128e630e2a87f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSwwYKEAgUGAI4AUIIdGhpbmtpbmcSDBSnNJ4WLMrLZ1f6ChoMrQw6fd8wDTlq34WQIjA0EJ05HqvHw1aKFV6CrTC3rr5PlEZ5EN7zazn3vrbC0yW7ftu8dMBGQKlKs5tr9XAq4AWZKULWaLWFhmzm2ELUpipml7FSPCkG2b9EdJ5GiBdypyctLUStleZw+5fmehFp34TC7cJ/LHztrCS7orQI6Ne7TathGQmefPip24ibiVz3iSI3fb3oMZn6CYMHtqODZ77Fz+Zd1HYvaeqTwVgmrYM+mqeB7uNFA6fQdmV2r5X2RZQGKEgxcRvVduhNg9kpmbCCVZznn7L3yOXNfgB1RQ0lIHvVELFvLDkbBtVfCMRofjolmUP3B8hu9ducobgAqsx9n+8QEf0jXPwzRYROPP8Of0352OAjy3i+ecVdsCxuueAEUEKjso7dS5MOXBirvSQo9mG2/BfDA/WHSyu/q8y/++iH0HvmOy3QZi5A56y0Qvts5DOrmhz2CrquPvNsAdS3yI/r5nhfDzwgadQtg3HDVqjDigeFFah2PEj9/lkSegX7NSBbrD93HYp4FdQ1YMDXJ6lusJHK/vHmoe2YkzHaFFIpHBEL4EPgLzatGPej9phyNiwVzRb1BUlec4jxNJAfcn9FNKI5EOkCONLiEXkgjxuENoNGWsZ+zhmOYesVR3YsD8nMI+7TC97+GNEWgFA7U4VLXdKAgoj0Xhk7Yaf0SuBIPVC+WW45B3sCfhWKT50eE86noJvhRie+MlDqxbX7FwFafCZWjl+J/dCcDHkMS6Ydh2AbXBdzRoBLp9Gc07pozukZX9HrwB/8F5Z7OuDK/bxyG0LXD7/1Tq0zL/rDAv4QJDIRmcX+I0/kDsvG64Fpn41nJy1W9Vdl9zvN4cL1v0H/1cVqcCp7o8JoVCrQJuofJEcFntTh8MAkaQCMwKSJkfs5tFaixuQamYoHp9Ev7HQff8Z+xkeK8dfoFdoKxUhjYfOCAhsbHCigDTvKogyjDhk5/AkMmnSdGzhjEUz2rvCwWiJ39vISKl9U2IEVraSyVoXW556JjtYVsFfOnf8kJK/U2Bd8Y7RBXdjZ9pShTtDQxIJHRtgjJ6JBU2wEGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01A1hRCfK56zJy9RyJiKSRmq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1001"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FRvfKGRL7JGoY8Y78Be9UL",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy unused item refund window size fit"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1499,
+        "output_tokens": 188,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1306.4,
+      "prompt_sha256": "f56b9dd37f35eaa07d74954bf1edff7dca1f2d40ba0de8da78bf326c50c96d12"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know that the parcel has turned up. We're glad it's found and sorry for the trouble it caused.\\n\\nI'm sorry the Tour Backpack 45L doesn't fit you. Our returns policy allows returns within 30 days of delivery, provided the item is unused and complete. Your order #1001 was delivered on 13 November 2026, so it is within that window. Since you only tried the backpack on indoors, it should qualify.\\n\\nWe will send you a return label for order #1001. Please pack the backpack with all its parts and tags. Once the return has been checked, the refund of EUR 89.00 will go back to your original payment method. Refunds are approved by our team after the return arrives, so please allow for that processing time.\\n\\nIf you'd prefer a different size instead, we can handle that as a return plus a new order.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1001\"}, {\"type\": \"refund_request\", \"order_id\": \"1001\", \"amount_eur\": 89.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2233,
+        "output_tokens": 723,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3600.8,
+      "prompt_sha256": "f380177ed7f7947d7596951e8b3a4ff11db80d429bd908dc232f05be7b4a9d16"
+    }
+  ]
+}

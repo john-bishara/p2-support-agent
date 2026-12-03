@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-042",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 113,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 995.2,
+    "prompt_sha256": "e8ce69beb83739b097f6499f355220ee646819b96359c73514b6c922068b2aba"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 487.0,
+    "prompt_sha256": "b011d4dbc839ca8dfb6da4a373b2a9e3d26c3965513685ae79588935de131d02"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entschuldigen für den Ärger. Dass die Campinglaterne aus Bestellung #1003 auf der mittleren Stufe flackert, sollten wir genauer prüfen. Ob es sich um einen Defekt handelt oder ob ein Fehler in der Bedienung vorliegt, können wir ohne weitere Angaben nicht sicher sagen.\\n\\nBitte teilen Sie uns Folgendes mit:\\n- Mit welcher Stromquelle läuft die Laterne (Batterien oder Akku)? Wurden die Batterien bzw. der Akku frisch eingelegt oder geladen?\\n- Flackert die Laterne auch auf den anderen Stufen oder nur auf der mittleren?\\n- Gerne auch ein kurzes Video, auf dem man das Flackern sieht.\\n\\nSollte es sich um einen Defekt handeln, prüfen wir gemeinsam mit Ihnen die nächsten Schritte. Zur Einordnung: Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Ihre Bestellung #1003 wurde am 23.10.2026 zugestellt, die Rückgabefrist endet also am 22.11.2026. Die Ware muss dafür unbenutzt und vollständig sein.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1338,
+      "output_tokens": 1316,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6914.8,
+    "prompt_sha256": "ca93ca5a12a80e83d2b646ee9793c25025856395e94b11ef51563552111706c3"
+  }
+}

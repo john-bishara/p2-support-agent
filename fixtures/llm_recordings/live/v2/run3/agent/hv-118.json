@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-118",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 205,
+      "output_tokens": 170,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1338.5,
+    "prompt_sha256": "e3bd040b1cba1ea09a4e5804ab9c69e18be6d4164de8bb619f4f84fe8bca4e27"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 451,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 564.8,
+    "prompt_sha256": "402ae7af040f924c98327377b44cc349ae429b73c8c77257d9657ae89162a44c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSsgYKEAgUGAI4AUIIdGhpbmtpbmcSDBI08RUJVapRD1WqvBoMIZrjI0TIB56GrG3jIjCPMlM9TT2sLTgk2+LzH4HbvC9qJpeWl/ochdbqZqsA+SNZ4vMsIHcEUU0+kGEg2M4qzwWyQTvAXBLwH/mqbNfEP9KRcfx4INiXmMNXZ/5L9feJxR2HAZ5daazHkpRl+YGCRBLiCBcWG2oQDgC3SKzGZa1E78BuySa6buyYzRGzPg4GUxc++F0/i9P1lMLDa6psKBNB2Btes08M3S0sCMAmdM1W6jPV0damMQew3UDJvA5TkdAro0Y//2SlYqdJA7M1CkuR0AB692gTRmWlc8fBxpIJ39pLFKbayZEIGpKlozj9oLmzy/rBrZhGiaWl2+qwx0Qhck/6au7hOMbBhoFAPw1DZxyGjHwsoTX46F5i2//xc1SrQP+sYgpQit3/wmaNLP5Yb50LuwYEI2B4jMWObJ4UXieudZRlgm1RWAstrfel2munng95CYLfJ0YxEVWg7Bs1vifThruJbqMCRPcatWj/3OKhrxgeQ7St51Tthr5IEVQIkWaYX7fmT1+TW++NgHVd4u4gmb2FpxckeyWmD0uaVFzSO8odEQJ9bjNLZNqpyR+Bnh+TIobMvV8omQX3jF9+f1ly0+Zoe+Exojl7Z+5W3gsN3K42QO3j2/ZqyxOLB0TakulrmyKPvJxj7YkLy02fY/oq30aQx/ECQOSv1kE9izsmU1tWsw8qgMRu5kzoikZnsFCdW2/aqh2DpzGnoKOA1Q4t3DAleKm4MWyZt8bu5M9RG9eP763IfQIZgWtC/5fs/nUm+3ZH70H3lC3IAgWiKsjco+wrqhdR9ZOAEV3WjybAaqmZYSRJbUspXZc+BUx2iXIU7Kz90E2ZhwHeU1CcQNNUy8qyyF8rd3b8SiI/Slcf4zr0tNYMCp7raUBxlWsFsWOqxsoZ0vDKsP/B4E3y2FEk0KQ5ODm77ZZDkmEcFBfi6QbXb/lpVeY1z0PefIVFcLPxxwnIkv8DQRpMcm0hdx4ndLTKYobSOgGJsF/BiQ46PHyZTGheWy9QBBha/loy/JKpTf4gICFetztIJxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GBKNYVJdy7NUd3JTFqc2M8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1056"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Ap7Uq2Pr2JbvmhMnpoYdr6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Expressversand Upgrade Bestellung in Bearbeitung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1328,
+        "output_tokens": 188,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1179.0,
+      "prompt_sha256": "71c703f637dc0b67000d26198a9406d53a48044860b6dc7101f43e31c9ded4a5"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8AoKEAgUGAI4AUIIdGhpbmtpbmcSDNntin7yUpkI8x74RBoMCWFZUa4I4IVW/KVFIjBzUG25NqmTJwjDjJUHV3rHPXLC9hGOXNERk8fN1qqP1VAOKGz+t3mEoQM7Eb7fXoEqjQpNHafzKJiNSiqboz6qCBrPLcP2rFmvglzYP2CArFAzg+QL8j7FUGPhiyEvwjVFA2mCAg9k8nOt7Tiub+DLTvDunEz9NdoaS16aMjZ5qhjpDYc16bEZPSLfX7ZphvtakyK+xBDvYYf9ph76wRPf+fRXfQC7gOiuMqMF//7yrzmv4PuPukioLqigYrBy7reWwRJ36nnRiScTPW/O+/nurFanUBYeoLlz+IRPuJ+cUXeDyoGb+lhseB208R/2fUveP9lfEue+oKEQrn16d38NyNzRNbsR0vzvT0WkHqntCD4OacC2zGGRf1i/zIY5G+b9/QHZb1y+YsolDZqBLOqR9FHF2i0+iub7lRNbQRnYWDo3wUAB6oaC+/x4IxBpPLwU4dSmp07PWjz0qUpqGjfDSpHfdc6lmghFBja8eozhCt3BVf0zGwCeFuKkY8u8dItgi9CF0GLis9ih0UzvXmqVqHCdrq71HcasLFGqHX5i09wZXaJ1PDEEl/krJuQpuycMMXtuGRDpgpiSqhxg7txFuQfbsi3kM8zYHpNA96v5lCN7ZgZqjXzvz+v+v7ojessRBjijsXenRG0T9qY4PBElOVEfavtNACyQVbQMUkJsc1WxJ3jz8azjtNXA+SeabSpLiQtrQeSCRyy5hMpPVPQzjYbekvGF57gCv4qvdjrIWETx8V7mckJ0GM0EDZ/kh/JDCtTzuJh7s/huAwETr4Cns3UKMZ5uDytmg6htTaAwpI6WnaI+W6cxAR2AXCAqF/HT7ab7t8iK+/AxPZNNqtpJQTt55PFgnQmqTTVxPpeW55rokXZw+Wq7FizrJ82e1zuNq355Kpn9q+NblUup+WZ1JBVRjhs1CxmzVhvPKoOfLkJ2Xk6Dz/hBkCaP8E1f9Z4VzM4cyZ8fYTdMI5V+xgHRx9EGkSGh2iOEvxRbLjsxF5jcd7cbARutp2/SCHIYU7+gqtdpnRhl6JKpahKOWq2jPKgwdF7/Rkw0OZdmN6w3Z1xmy7OQIO+lZQ7GoKDorXiy0Fv99VIEHq4KqAw4jlKxExffY60o7OOW8z0sqIyQciyMnM1tb+x14DaoLGjxxePHVeoVHcjf+XZZyMIwEXO6QhDW6PRJzwNpxr9NoO2vKnKGTy95g8jQ1uInxGmCoWJOzKYxCYSWVGXFbHqWli/zNQ3GOEPawJdYjIsWUzHKj9im3wi+PNLshBfyg1xKKlHWFA5qRhrCR8eH86YYqxxtya2KGIwQr6bRbVWO0JYByU7/xS2gBXSrDj2DHOq2t6dd5pkRF/rKz57gOjyi45aT5s0Fbw1iWjRS5+6DszwkefMlgXn3KcfTRgS7A34OZre0JB8ieOR/DEs6Wshg/3S2qYDwcRtSxi6ORjAfcZxOWlSHqkJ8F5CdDEOVE7LKGj3lwWZZ9Bs1GeghPwC4aiFoUNgVP8o41R7Fl5PQ3ySBGmrrib0e5cYg8cyDLXTQi47eBWXnrb3EeQtLYeWtN3KGXNDUnryI3P0AX7TrKx0GxtPDJeUj2SHa6wkGXTH0L07CIqeTVcmOt232T8u95a2zcPSi02VFZX4nWYyQhavdIeTr18+C32FsS48SJlWK6DuGGtLsj0h9B2OocIDXcN+lwp0f39iHH646eFnM94h3mGKnk5NyD+z4BZLKZXT9mDR2NcGeqNAxNOQ1tsmwXcEOAWMjB0NFiNZ2GUwkhUhebddROBVw2h4H5+pVh/tlcDsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01RM8sxGaYoVyTwcBF9EwKnj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Express Versand Option Aufpreis Lieferung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2113,
+        "output_tokens": 299,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1841.5,
+      "prompt_sha256": "940dbe6d9e2f6ae0e520f9567e82941b5793fda4cd7ead9b3c30f16031bd299f"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjAYKEAgUGAI4AUIIdGhpbmtpbmcSDM3xIDaC9tBdxfC2fhoMrGlE94ttEBPb+nGKIjDU//8asta5dwSTYH4Sm20j1T8toprOS+4gwGQsjmohNJmvbuIU8ogC+Y2MEAELKXYqqQUTvclpDQXActfaCcLqUnl/fGZKzL8/Sa4g566zpFxmhICX3Nvi9Cf+7JW6lQv5vWcrkZ5Yglle2KshaCfW3xFihRrXNsh7z4VH0vGrxE7WK/CQpr4BJZZ8XONNgTV2k/JMa1pmD0luaPfVTGkeKTjZIFrUJIc6JYMjdRGo0WOHS12c4jJFVsHPH/GwTmmhiGJUD0MJ0xcBs/YlerpR9oNY6fNH8EBSrjCeKISBgMd/GQwbhITzsn/xL4Zd/dODYNYwtW+WKe55nXi65GgBrdrUSVzjF1yiocL2HCOliJT0x06XseCFq154ZLKRIssM5rXamdroesagDioQSRn2Ydmsa7dSXBD5Ew5xtbTcUXlr5u5YrNSCorRNdUL0Z5uEQZVwBvvarvnIzF6PL0DwrofYUQ3t27jVGis7zux08RiDXBmEEZfwcCGFk4zgJa5i8qXEO07I/yeH+zSTc8n3lrMGC8qjnTERrHf5Eym/B3u6u1YGs0bvsfu0l1KrJ/qobpOKAGwWO60fb3UGuk9c+0QJ7Ar+aU8/nSMsTlB17GSB4RVKtInFRH075Blf9cscsYgYMYFHVHf9paAQk04ttK4FieXRfz194zEv7O6euMiL0ygXpGgb2aRsFFfgDjYk/ouT3K6CDV0NW2uSBUGlP2kwGyvjUYbGgcBkGeN+WJLLIHf0Yfy8/INW1SNtc809eexECPvhDCQHeo8CsOG2cXUlTc8unuT7b7fed71rKcwreRKc39BLeMTlHM53rck+i2u98Xf1OT2EymYpCHBOGKdjARArm6lMwZP5rifEz+aAK5AVuhir87tQHAVLeTLt2L0PD97Zz1/F4j7uSI1RdLyKEKakXKWtpD4ni8awkiED4s77ye25oq/9z5DeQOa3eGWU1xrm4VUm/FQYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CwAc7fnXUrsiB7Qji63A3V",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether order 1056 (Rucksack Tour 45L, status processing, not yet shipped) can be upgraded to express shipping, needed by Friday. Policy search finds no express shipping option or upgrade rule, only standard delivery (2-4 working days after dispatch) and free shipping from 50 EUR. Cannot answer from tools; needs a human to check whether an express upgrade is possible."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2732,
+        "output_tokens": 215,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1215.2,
+      "prompt_sha256": "f4c8afdedd998ad491a40334c1933bd7146c31a3155e3002e086c2d8be4c201b"
+    }
+  ]
+}

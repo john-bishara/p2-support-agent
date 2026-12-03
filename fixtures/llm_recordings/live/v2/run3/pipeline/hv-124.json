@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-124",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 179,
+      "output_tokens": 47,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 653.3,
+    "prompt_sha256": "969943c4ce3f8dc016bfaeec92a907b3a03a3b318db577936a7385e56512eb72"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 425,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 518.7,
+    "prompt_sha256": "1c4994711d6e0cfdc2b35e624dbbcfdfafb71f07ff8194ff4d268990dabac3c4"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThanks for your order #1052. It's normal to receive the order confirmation first and the shipping notice later. Your order was shipped on 2026-11-28 with Beispiel Logistik, so it is already on its way.\\n\\nYou can track your parcel with this tracking number: BL4410523676\\n\\nThe estimated delivery date is 2026-12-02. Your order contains 2 × Campinglaterne (total €65.80, shipping free).\\n\\nIf you still don't see any tracking updates or the parcel hasn't arrived by 2026-12-02, just reply to this email and we'll look into it for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1098,
+      "output_tokens": 579,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2966.1,
+    "prompt_sha256": "fa16414a344c9f79a315947049a5879032ea17962ba05789e52adcd34dd87169"
+  }
+}

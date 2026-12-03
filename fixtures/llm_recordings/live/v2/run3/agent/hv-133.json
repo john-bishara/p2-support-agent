@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-133",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 869.1,
+    "prompt_sha256": "fa0f65e3b012551918320c8f98a9c247c6a7946823cf136c20e4f6c313de5f18"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 548.4,
+    "prompt_sha256": "2097155bab027e39932f20982d2dd6f379ce6751b45eadb610060b1d48104266"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSwgcKEAgUGAI4AUIIdGhpbmtpbmcSDMCyiFcZY9kvSLrIERoMcgKEVMfADIWtGpDnIjDNKZdTk7HzrI5F4nw58+X2lE5DOeHgdEptZFOdXqOTPlnYhXH0XKzww2GP4smv5vcq3wbkmHK2KUZlZSPezlMpeEP1tgJCxNmAPCXTqTIYNmkXSiV4k7/dVJkafNPG/WFdLdmRq6fVc3vGrkptyem/7QRxfoHdPqbcFr//SvKhTHcJdwxExvCuLhDbmwOCFsxiBOTeKmJ2C4uGrW3u1Nai4oosha6Ri11iESDCiTzIsOxdp4PtnUBpHtYSbcKIbbgDQ1jE0ch3Ui9lPvI1u92YwqBUhuv3yXLN8Q8iolWGy47WFTIyXr4Rm1Plq89gKDOpUu0zpv6J4B1o2YhZoZ2zkgIKl+aq4AlGcSa2LNXpJbA/sh1VamnykS+6UlzGRkh9k20TtL3ONYvSf3G9g7/TK+ZaAxTFslWNoHuy6Tjc5EWET67dXc3iY2/ufYJixiCAAWFKSS4nBCD3C40aaJ5N1pKu/omjmfBmrOUog4Y4cpOy/v69kpI/S8I2bT/yDGbZ1zljbWrQIaE1PNuSAI/apR10iuUySdfgD3XNcFtmlpayTV5kM8y75zqxJfFCUjQUW7NNb2fmkyaffQ1X9EKAJgjf4pUQ9Jm/u5BmaKJzcVmcGgc5TTENfIK/kTekAy/N6A5XX308T/lLtzth/Oo8C3nho00DwjsapthP3xDuMI3diD5JxneK+2xRWbwrDhnfbjOFGL8dgrRsXX9IQHm/pY91bs4OQOivFlNB2YbQksy/1RxLZGoBhn1a3CYig85xP8ycg6Y8Y5Sq3I4lS/d9qnPVIgoOQftKEf2OMN+EMw5xntD8dksdGRGzg0nygzCqmzyj4AQrEqxIZG2lDdJftXbDgxZykA3SZ86WIhefppNhvyw8hUzXHfRgdQ2p1sEvB7zSVgnygvMi8e/6Q2yigufZyNVWS7clKpf4UxkSmNzs2hqq5R1M5wa6aDTVXzUBKpDoBFc/GnoYISYKqWVTAsgiodr9hQbeNKT312TxCXcvrXkDMta3Nr6QzPca1tq7lEljqmA49tyQgpo17RfLNu/5srPz8IBiaYqwGzvXFI48LZfpXFjgXRHIgBcvnINF5AvGy2ioTPQMCVEWshvawqh3h/9wIowDKBtsGz3+exFk0qP7Qz+h4QPNIqAqbsIu1YdHwB2bMIBwsG55f7JIMJPhMBQEhBMLWkjW8ZpOItByhDIJBPtzNJtguZJhzgs40hgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0113nd1ni3Cmnj6wvmXHC4Eq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1023"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_0172fyotQgHyTvpBzpDFV6rv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "club group order bulk pricing delivery"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1342,
+        "output_tokens": 240,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1362.3,
+      "prompt_sha256": "2773182635b7482b9debc05355f29e9d52fdfaf092a14290443d6306d9e42049"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS/gsKEAgUGAI4AUIIdGhpbmtpbmcSDBAYdye4X+CqCsurxxoMDn0qYx1nuyG/jdUoIjCceX9uR4TrX4Hlo1A+e99rN4UtvuyHXEVTdcQ7ZKoPrEFGzJV0zQj4z2/rAOYlB8kqmwuQidxB5aH8zZamU6x3PEhfyVcGxYnTjoBCqGoBI7u6SFo9+pnZ2XGYKjZYBzVB6jaQH5flYHOIWW9xVK5/ld/POjMaAVJEQKV7xTy6y3wHApvbfrMBvaxp0iX8FMr8kgLU+EkhE6FkuphuYFuKaz+DvqGOuz9hUJLfuBCcPrqFlhIaC4DmSZIBcXGwKCRjRBeQorH8BMlc0+h6HZ4zPUlY8QVwt7eSklw84WNsX9jDF4H8nxno0pL4LJr1p+/s6RQ0/JloXL2MUVeBrXwSWiNMgjUNij2pC8+SNv4IMyZOxUtv/eMLX0sl6I8jUd++cvVP5xTvb2Bs84Xu8FLAutFY70PxzavfGRapN7LtLl8mACUr3JZVoKOnrf6qEGTZ8Y4cTeQWqm9vWP0bIBEkrmh6V2sN7mJP4tYeBBr0wpKcoqTfDiegkD8x0g93elTWjLnDlPbq6c/p9tSTQZxpzi585Mx/LIbYbnW6KX5jtimoF+JrU9zpIvr9Rr8cx731ZkmAem8PYAqnE68a6FtYZOmWDS0yODcSD8hU6/M7xTJQAxXJWpm+vI/L910tXpXtLCHgLlfAu9w3cffFQ/BAgNtLyUFgb7rOcFNf3jxhJhAW+fEl+9xFM82EOhcwsTrAyjvoq2UgGqNPnXlF0UcvV23gb5fmhKiPZCMTpsJGkoKSHaEGliG43Nv7S6o4Nk6bx7JiyvxKuiPk0d63YcBd/SR9DxvAOjw1lbJmFmTCPlgCgUxF2pHIrqJi8YnKcElBglvxAoXIX8hS7wfbb5CjUqHna5fsan9FK9LhiuJ4PNzHSEcfkYftwgNHYb9sp3oZiHDUjWlV0eCst89sjgVAziPaKw4yZ+TJLYsCV4PbqdRJ+CjmEgxuFi8gVKPOVuuZp2z7Rn34FdlQeRlCyHaj4zE+mcHJPTCF5s0XIjDVMPTCIyTl7/UR3eT33GOfUpqDX6sUT1QA59AmMGRs9F7dpxaTXXGXE0yBpKLP2QbNDjR8inGFhkKNy8+9kXhEBgk6YURIl9hE8AFHpc+rExkKiuqsmMN2NKCB2tXNxpIlUb9xk1r1xsqga7ijYktVrl+76R4wHxvIUSFCFZoZ9yBD4MpV4aPephJiERqChHzsiU02+I0I2gaH85c2V/ACjb+yGcWn2iKuRRE1BgQXZcuCt98f61pfZu6y/gMjVOLqR9Em21WFcujOXnslstNa4xzEswpfhoD2zv/L5uqQI23SQtaLFG1mnr4e6n04h3MJhHk6+xq28UtWmxuiM2Ag6qE72H+E28c82bEo9bnAWH+ru+SRRi6AGlw2f67U1zso4EycVCSBG/JT5l27kvdCZQqbiHRkh4pFY1peYe6gx0m5X1D01VIu1PMimd9v4BMdRX8yPogQbL27O9MQ/50K4gAO7bsLoVfut9Uu+mvfa5+t5U3KDMk3rO7DE2DqNVOdWAAYL1vGKrN4dreDCYt8z5YZEKQrPDP/fz23tyqyFtOyxJmHSihnnT3656PvGpJNJwsOR2z6L/Ocxrnx9vANo/0JEgJwFYVA/Upd68vlmc2rGaSo/G8McNWp+4NrRyatcBXcFA8eos+CW9dv64dPCi9/6ML8jUgOcG0dGj48GM45S+0H0KYoA6QoqjaFiorafpovAvnpymgqZVtpzcZG56JrHs/HctfKeYz7m36Xs2qKkWvdZJtrFvC5UaaU41bkdGyg58CfwUjuPFbF+KMJ5kIXkz1Hc9BaDu33B5Zue1au4lF/2U7x32YZLRvdFyANRfro06nKXW/LrD6sRHG1nV+foFvQ/ex3m3uKLGuZ7S1JSbCnAyOkqIKs75FfvSMchXnHsgmUyJWaatr3NbBlaM49fMUqeIgpP4hDuLU0SW2ij8VdEvoHC5Iu5/iZrZvWTQND/3yv9DVs2v/4bISQGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for your earlier order #1023 with us. We can see that order and that it was delivered.\\n\\nQuotes for clubs, schools and other business customers are prepared by our sales team, and customer service cannot quote special prices. I have passed your request for 25 pairs of Aluminium Trekking Poles, including your question about club pricing and delivery to your clubhouse, to our sales team. They will contact you with a quote and the delivery options.\\n\\nIf you have any further details that would help them, such as the delivery address or the date you need the poles by, please reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2147,
+        "output_tokens": 527,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3156.3,
+      "prompt_sha256": "dfe7aa6ebab5709821ead257006a79f72d2d748c7224857c194a16246f38f8a3"
+    }
+  ]
+}

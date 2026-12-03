@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-031",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 506.0,
+    "prompt_sha256": "c7a8c701463afc31d3ddd1884dbd5190383e8fd859f99e3f3650d94ff2a0b959"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 651.2,
+    "prompt_sha256": "a92a79e419328c2621c6021094b3db95f068d4cbd846d56fea8b8a6abd12ce31"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order #1015. I can see that you received the First Aid Kit (Erste-Hilfe-Set, 25.90 EUR) and the Ultralight Sleeping Mat (Isomatte Ultraleicht, 64.90 EUR), and that you would like to keep the mat and return the First Aid Kit.\\n\\nWe can start the return for the First Aid Kit. Once the returned item has been checked, the refund of 25.90 EUR goes back to your original payment method. Every refund is reviewed and approved by a member of our team, so nothing is paid out automatically. Please note that the refund amount covers only the First Aid Kit, as shipping for this order was free.\\n\\nWe will send you the return details, including the return label, shortly. Please keep the First Aid Kit unopened and in its original packaging, as the item needs to be checked on return.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1015\"}, {\"type\": \"refund_request\", \"order_id\": \"1015\", \"amount_eur\": 25.9}]}",
+    "usage": {
+      "input_tokens": 1268,
+      "output_tokens": 788,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4073.1,
+    "prompt_sha256": "5be3cc0589169ba89227ce5506f208896ca0473358f782dbe61964e247536cfa"
+  }
+}

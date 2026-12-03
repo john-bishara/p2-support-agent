@@ -1,0 +1,99 @@
+{
+  "message_id": "hv-002",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 188,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 443.8,
+    "prompt_sha256": "ea886a96f88ba65a8825af86068c0258f656ca60695e20e07ffa4158551eab87"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 434,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 469.4,
+    "prompt_sha256": "521cd40e857aceb42ff54ecdf4103d072637156f41a2dff3294dfcd783f870fe"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSnQUKEAgUGAI4AUIIdGhpbmtpbmcSDFYCJ2MbdZr795JFsxoMuJ3mfhh2H5JY/wHJIjCHamTcXqOVJuJ2PPtSE4CbeI1RDYpTl1ZNiXYTMKU54VVkLyxlCkd26KhGJE4sQ4IqugTPQm3QHwzsW1JxitMp+hV81pTo1tL78EWSIFEKSqhzV1w7M8cpr/pViUaSGYC5juVZfc+dLb5Qxi/4VlxcofYWjmEx55/EOgd90u5IvfKrSnXJYM4ukpG0Ahh0ud/TpbhEz7cjXSJ2Oodh2VIBrz+z+b5lDVx2oUwzXFV7hVCX0lEDQBdJyZirR/rpju+vBuFHnvdvDLAZGY9eqp70/artX5J4mZuuRLgqj4HXdL9cQHWPju5Ha5Cx+KF2CdgxajPDlPym3SVLiGqOnbyQNPvccEZx9/TBj5wayl/XK1jd7L8mcwCL2tzFWb5E4cQWe76vOsZk70NOpcqkbhP0HGLdeHW5NU93F0U6zqToWhGaUUVfQrelhhqj3IdN2M7Y//C8O5IjnGd95EnuJ6y1OonBqhYfn61Asiyjc8jmPW8q0M2BUvuXUn7dwBeA7AFq/JW4l3e5AO3MqPm02K94ynipn4NDKN/5xfwFoKCLuJ/+C5jjx2NOb+e4iLdLMHNswDMXjGqzr9HNdHKF1p9OYHGSpI8sFwITRLRDwi/Q61Xvz6BZCb9i9QlmjLFcQcBNZE50urwCF7vRSaZhMI9ve4gvrxxuoVN5P+diQicyAQlBJxleqR7UOu9Qv09IL8ftlzyDrjgfjDpi+sm9QNEEThtYxgRhvPk6p/Qp25P0mTBN3nyZr795D0qZeRbnVEc9FAd+SFsEjyjItRTchmGEXi/fMOZcQOZZPaEhQGI3JorIO8NEGCYGs7Y23cEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01D4ZWd9zLfqKSWGTKat2cRW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01N45ZKtZzGnTHJLPtT5NymW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1311,
+        "output_tokens": 121,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1025.1,
+      "prompt_sha256": "309c494037b62e792933409c7da04bab9b1086f0660ee6c0ce5a2551e9970617"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSvQcKEAgUGAI4AUIIdGhpbmtpbmcSDJAxaNLXsnHyRDFZkBoMYXoluTjmcAr2C2wrIjCNKB0/c8uDKm1s5sqjyUbMipHPKUvvHi4wO0YN+WesCfK7PbsLd0WaE3mnb9pyIKAq2gYrIC405ly8cSgtnoxyN4pxyBTf41YgYkm23jnpSUSZksD9AIjzZMMqvb1GuyVBcpq7gj5mDtrtZ7hCFYrwFGtqhb+D1czgjJq5TaDely5EYDF6PMCiOKyAIHDAO7x+oi1HA9I6R+GN24pvCyNQF73ZuMLCK0qRzln1IKBAk8Pqxy4303UO+aJ1hMrawHeO1fPxfpp/TXVyem0KnZPESWZo0qnzoRK/ue0uwc6gJn9XV9t8El427CnX0xWzNRfiVl5FBRMJlvcwCvS5qaHmDYZBHdqEpPedbXhxRAkT7ohNGHI4srkHxNo4azCUHfmyyjCAAV47IWchajlvh5AMGmQCuCHEQXJqBslPwh0lqQDlY8I7TSKk30wj5alrSrzWOt/Gnymu0T0CfqKzXUsPP5r1cuAExtSiM6N5Vha9+mHgYDolbPDDbWZarnWCzTCy+9W69vbYFqy00B5wcy2b8NbmCQ+gPdJIXdvX1V492Y03Vs8HNbTvzLh0XS0AoWGlFFhcwiMVhaLMR95bLgUkjtLpm1NtWyLcXZq8aWq97hCh6mGPrrMYe66e2V8vIGFgZi6pVTM7QtkfwVPTnnU8gtWCc+JxWUFxf1cQH5gL8xhGeQ+wfKSOyC/Tck2iAc8dIjdnC8PUTVHjrIEpV+H392pnK5loODBPjOJgkng155x7dThczkbdFajQAelmzGMke7Kh9YN8mDUy9p/SMdFMA9xGnQFXtr7AHGAioCkYNZeIYsxUhnrF7j2/OeysSnqwkHCGQw0IOAulcneVoTUJdlBZCS9vcUrT+E9Vrqd7tY91UJTaaYpHOiyv9a7ohGho2fOitRGUSwk1h0CZQ518U257XRzpE4T9wN5xVBucTWaBVcYvj0e6gQ4CgjtvkNhV+SwHCTWt4I/iY484+paErRX9pajdMNVCiGW5yeaTQpovf/F13/tYi3VEbz3Q7ZpupVkGKa3LWTTwXwYllgA99z+IUI/5+EgWvwCueszPAmIyiHS/xnechAGaxDfCt4Bxdx1ieHPOXCec1RHQb56UwuaICv5ZkZPHifnyoF6gfluQikpx6RGYLe8rtdpvs9Lm01fDOJdkaiD70jQQSLcPlkzIDXikYW9sRv8mFAv3rZpBZEY2ltOo8OeQu/gYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015ARvuxvykERYjThaoocyN8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not needed; drafted reply below."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1816,
+        "output_tokens": 170,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1227.1,
+      "prompt_sha256": "1b0a24b6df6eb43df38b5c042d86fc4a53bb65abed5ea1f147cacd0248699425"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-055",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 142,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1095.8,
+    "prompt_sha256": "9874a5a6bd1ce059d45bb8e2a854ccfb0842dc3d1776787cc9c8a21b0c926895"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 81,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 773.3,
+    "prompt_sha256": "5a456768c475550d1d8658f6111f3be16ecf6f5751cb43a615b7db947e396c14"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSlgYKEAgUGAI4AUIIdGhpbmtpbmcSDJzbxcx5o7Lb7ELUjBoMlLbuXmd9xPLsi4AjIjC3xxhFIN569UfYrde9+3A0FvsPVE/rE2eASLxzGH/X1ji8EzfsK5rEoK6iBRNiLckqswVt7SjscStyydtM86fYHUUstcHtntUVE4JgDDukib9J3D2TocxgQE/oKHfyc8yGYXpuVwdfDZpATWLNMa8Bm3sD+iBix18eJ7321otc92Jgy6z0OC870wtzaaky6uK5VmajnFnfxZLSE5wuOpwYCvufg2ECFivZ4E+Y7LRD8nqRSwSNvLCIIhSxcTh2tT+iELeuBOaqJBhVychFcpDwRVh9cYsbiE90IOHu+Ty1YveJg0MKabd52O71Ns/ZXrHqslMnAkiiw0x7LYcGHECXBKvu0EIjRiS2Un5rUqisbScoFjVEtHOpIaATbr007My8H7NNpynFWDXKl6IAsGnFim0/P+vYZk60baKBxoJan9tKP+O8w//c3WSWtycfihR2K7i9XY2IfUFhcC5Oq6d1j4spUOPAkORjsT+z4GSTpyKJxnpA+2YXb9+JuAzvhXXMm+qt+zoaw8zAc4gQb2HaXPIGyCgZlm0t31WFl5gVH7fgTynr4SSbnhuO8cgrLzUZ35CIHHiMXhFtjxp6iudZlegqdydvOM/8AXQiHpQS+yxlzniK8U5olopT80KDxnpm3p1MH9IhDKFRqtnXLI0QP3TuteRBycjL3+fDzdB8qLr19bTnH/6UkI1K0y1ysN+zYg0jtyV0Q5t43NUvkoS/pWS9qUxQAYPZHk+bFO7JSQs5YoWXI+3cGs60PXpHZp2xAzDXUaqFUkRJZLOx1bNTe7MCRzYSlrcv9XzGtTzaIj/tGEm5HbTJuJPY58tJp+Y4sqSKmA7hS9b9gLYcCjRpG8mK4iMR/Ugjm+/T1v1ELBFVDj3Oimrf+jEczigvVcA4SUgeBND9fsV3ofvpUmNmjS2X8PeNgVr1Dtmwgw0w8youMWH5S3AEQt9A/WgeDWjK7N2JzkFep3U25OJvSxBDHNDrRA+2GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LcBKEi6FDbuRqRbaQzDsAo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1008"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Ev8zTanSMr6mzvNcXPWr5M",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "defective product zip broken warranty return options"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1313,
+        "output_tokens": 172,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1004.7,
+      "prompt_sha256": "08a4d097557031f632f05bb7d0dfbd5907e9148251463c550009ba54bc160ea8"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS5gYKEAgUGAI4AUIIdGhpbmtpbmcSDBZE8rEj6x/FvYJ9uhoMfYrdhnNrH6EdpDqoIjCajwQgyOxBg1vNNz1lJ05i6bUgtQkU97lF0jw4NjC9iMSRL0bVK0zqlstljDk8Dhwqgwbtwb6qQnkk33nBAC2PMkVQyGX/uyXDcWWd7t6mQWSwkxam3ts6qnif7WiKdW75XjeZNEcoEchwx3xnEnqbXTqO+66hhXpY4qLqx9c0msOqGATeZ5QNYxm7RVJKfgRR0hEHdtuz7ovogGWNPVzZARG/o1I02t4Jr89Ic3biRIGI3MY3/Gri3U8cpIkGCQpsTgCSMG1A6Ps7D1BRxzFO+/NpEFlDApLNv1XKIjKFlU89Tnevhl3DaGyDlGuhzaXD00qarnW/Jh2E09TuhVd+aqNTxP7vZ43Eb30batW49V4WXcL7HlE22LjzYd89pA7iTe71TUhrscXZEyeM00uEbAjsuHD7YaSAKMIt+0/Dc0OFpsmIzQhqEnayyo50eesCesZKeBeF29T4Ooxe2hbJU6BXHsh0C+Mid81olaBkZ6mH0iQJCoMfsPiLRvVrI7rI8cTLwMjAsoOg04QHOpxGZBSKuljKzut2Vy3LCHhElORIc3hUnTS0Wd7nsgwV8nb7QqbnE6DoowNUeDk2Wew+XCzoGPIRGIPcbELGXAgc2S8mOm8SLEsWs6zYHyuHqCHCz1yvUhYGKHW63sYuDLvi9Qv81NGRwsrwNhZ3tuRPm3sev/2CK5NoLUw96EtDSozh0tbvPkIugTKl/PEBwVlIoEvfNy6eEhp57FHPjYELDQA3UzDCRoHCKpQ1jV9UhZ5VancrbjobRZ7rwYWnLPjVO41PtimIddcPwY0zlBK0MKkGF3Wnl1qH5xmt1wTCm4qF7EpQUUPoGnHnTNm7/Qza5sdiOo3We/VUnFBuuZVhBSAabLHApWJEXMMonieAwLfw5zWr+2KOOM0aFP0jlEKzdBkLNEjG/YEUY/LRf38fgPJMtiLc61C8Ee6VqsSgvf9oOztaF6EpjEmHDqEmXPSnAQc6jEYM+DEO1b+uWKcNVoF978nDsk+NjX4Xt8LpmBBJklF+ipn2D1Q1GzWRRH/LrrBDMIZZiX6ziHf5Ya9qj+vdrh49G7NZHJ7Nt5o+wKlsJZz+lOsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GmBTpbTvosg43217uPv3P6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "warranty manufacturing defect repair replacement Gewährleistung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2021,
+        "output_tokens": 135,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1090.0,
+      "prompt_sha256": "cd4b8dd963b9a643bff13d721d5cd9a586b846cd826b72599e1f470d8fba6ed5"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS0gkKEAgUGAI4AUIIdGhpbmtpbmcSDARH/aIrA4ktY0TzWBoMHsR1P/FjkYTbXeJ+IjAidKXAlDzKAcsncswMZ4rsaJrFhE7rm/LTAHjLEjCOPMcRh4buUaEzwIYKSCcvXxIq7whRghpjc9aLZCYnx9v66ODQdzLJY79dr+/W8xAMnCxiqMGlNNTPQa7OcbEwprKfzIa8yFFovwFuFooVQ/4FJ1LlVl3CiXuObiRUVty0RhIkvfuktrZXptx0e1lq5f/1o3TdLydSPgzIp5jfw8f0njo/6y+Nq1aM9DMyvIE7shoMh3pe32oB0S+++pCYadPCzg0IvCva5BKWQUX+HTJMMuwlo23TGEa5S46km1gJX0UasVLPD+QYqOVgnJOfkcKEhOdcgmC50xNJyiTv7hoVtk0fwoHtO1XqXLLITFK+1rp2aCILLIYkBpTxwrNW8Lw4IKWaZ7Tfvgb3BvNPXm5PjrmAWY6eYAwCRinIYDf5zldQK0P5gzSLgUbCcaSfWN9TgsCw6TnlWl2Ji5F0HcJ78zgT1oFH+A7YnSR06DsmqC53wnQQf7m/sDKApezSL5E+sG2FG46xLiG2fFufLHQXsTiu/q2UJjPFejpbpAT7qUE1aZfF9dseXCOPysXID7hmydbxdGdM73pUepqU1wpOZQIg5b0Ha83cVX8n5J+2jWvMWjmj2LS/wHmz8cuul74qEWMpzMjrcw4VV2FTK64rwiZqBFpRwS8qppVatwmgWkFyKPX/j+wN2sof3q/qB0pA3a4ECMxpsSW41/xzr9wq6adF3juA14DPgyUCDwQMiKfZma16qrpD1x7lAbSxYFvvq7oesIQA/O1p6uK9BRG65hkU0S/1klGoNAki0/mGJl0uB5g1XvXS6XtvIwkm+ns7UwVKoC8GriysjTkSJdSOrx1amkP9T3/5elhMULH74lfTk4SVGRGPUsB2dBaGvYTepMQKb3enAdz+iMhSN/gc042tiP4Kmr4AOy+C/qPRSrm2ars8RxZYYrBCRWdh6rNofe6/jwoYr2/CD2FES0U8MLtBG90whaI/Ff2bFhuPnLUA03WYbnkxK43xB5A4EmyVK+QyMUBeQGUguWnPRS690NchAW2dlAV3ByoCj0dBAWnsgQClyRF+yIvtptHmwyHX93SoGOFrGooJZ2s7r0OVzEb5DQBBn6T4RhsanJUMT0JaRYkssurkV3s9q/oiUxfrZz7Vt1pvzadhC13ow4NHe4IiSyi0tLWnE+NKpEoL1j+RhxwU6seg4m6xsYQysYBoeI7cCXxQbjxAVQmUJxUwBDZlJgrFM6MDRwjK58wkfY57KhhjsdrVOGBBUsC9U8ftEQaFYpU98ldsCjkTC2sJpJz21nivB76pARG3qKBlgIxS90s2R3vc8RQ+ryJbR8ilBj5hVi7yoIghp7FhkUtuoieATX5rvDuS33wJWLc2P8mUNQypeynLrSK2oSHcxurCH2PIPn/tB1VBq8O0cCiO6+JEdWfk79MlkcLpaMDXOxMpx7H3F5Rn8EmSrIXWjEMQMEdduqODCuOGar0+HwMAy4zp/mZMYyI1Z2F1JMVXiEIQN0ediZ9qMXfNCynt2degtnZuYp3ucl1gntPYjJlEwounQyNsfS31CAVRdTgxhZKrGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01VE2qgykAf7kfCBGdrAfgTT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer [NAME] reports the zip on order 1008 (Rucksack Tag 25L, SKU BO-PACK-009, EUR 69.00, delivered 2026-10-12) snapped off after about 6 weeks and asks what options she has. Policy search found only the 30-day return window and no warranty or defect-claim policy, so the options for a defective item cannot be answered from the tools. Needs human review of the defect claim and remedy."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2167,
+        "output_tokens": 374,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1980.7,
+      "prompt_sha256": "c5b2e07099ea1024e0d82ba38219c379cd0b4cba2563fa9f25af6d2e3b2baadf"
+    }
+  ]
+}

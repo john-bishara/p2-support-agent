@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-107",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 207,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 524.1,
+    "prompt_sha256": "5f00e1d59944f0363be6144f40e38a2a0690e4cee169b4160d4ee261b29518d6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 453,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 471.7,
+    "prompt_sha256": "afa616305a1d4e92cd903f157ae0710dfde467116534a5f6d77bafc94b606f8c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS+QUKEAgUGAI4AUIIdGhpbmtpbmcSDEY6WJP2Oug3oxOVNhoMcNjV2R3vmfkVA26IIjDW/HBaZwtV8rZvzYcud1+pC6Ym3mJhXlrdQjbEoBNXQe1oqqTuMQdzAT8GfWDb+xsqlgVIYAioHozydiDS9zCdSiaUanZVQo6+ZcdAI2E/0eY8Z2Lwd6xGnLbZOINW72FBXV/PwCmrilFHOg/3GhmaW4EX+OEJ9F7fNw+Jdj8yYx6hOSs0oqMpA5zFfFKlOUCIYIoHS4xd5yCfEbAfABWzLjUmbi/rV+YiR0o5RHyF5Z+jyix9PbhSTh0vhy88UMpO15ykH60fPirDI1rn9DiaWmAUc8uwSEW2w+nBoV6+78hiP3wTXixVXUFhbA/3SqzMh2W6NItU0OxD9v08i/hklcMmW6jdru63nqc5rGStsGep2rKclgEXQj7CVVZpysBy2wU/UnQmb1qYGLg9wgQklvsgNL2JVXBWYFK/LFasF9rPR92ksruVPauR9GnJria2vSbS7FPcYrTPdeXAXFHC6liKORjAEu1NJryU96YqnXRTj2HTefxvR0sIkOWqPXzwqQ7cyIK4HcsOkPXMFqfH/YmNkf3lsHMNhcc97OE3T1OK2OzBOlCT+ite/4sHG09AarOOBsaQNLiDQHfT12EfDWnDX8+8ks13qzoxIx19uZHmziM2kZlb1KX0DIbveh34XMF57ayYjLIgk6yw8Xl6xqH+Usm9wb/b5j4H3DBAxJFig7o/HOG5oQxqC7lxmQWp9dsjY1093OUE3gIHEkCMWDwCfYI0zIlmA5D5hBOptpNr/oIt0fSYzEkAOpIv9u9Ob9Ghjy4FWo4oeGNOE4e5xM2PumEL6d3IY70qSn9a1BauxRH1EaMi4CzlV2703MhV/sYXdm+Sqeo0TcS01Dxj4r7LPAf4zuAgrLTkl/+Z9ItAM99hRtXGdkFH5cMvi1iBxIi95709RiRcwvMdgNr8mjyAUU191xV0cqoaBvnG0AcX9n7mjfJezBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FiWLuZFeWHRvgNyy61jBih",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1014"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01JicJyW8Hj1FDHQDzN4u2Vm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return window unused items return label"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1330,
+        "output_tokens": 162,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1046.9,
+      "prompt_sha256": "1a1db39d7c33da4f9a18614c76e1d55479d8564bc81d5a7219d9804ff97feb96"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. I'm sorry the rain cover doesn't fit.\\n\\nI can see order #1014 (Regenhülle Rucksack, SKU BO-ACC-027, delivered 21 November 2026). Returns are accepted within 30 days of delivery, so the return window runs until 21 December 2026. The item must be unused and complete, and your description (unused, tags on) meets that condition.\\n\\nYour return request has been forwarded to our service team. Once they have reviewed it, they will send you the return label. Returns within Germany are free of charge for you.\\n\\nIf you have any questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2028,
+        "output_tokens": 603,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3114.3,
+      "prompt_sha256": "7413611700ce387ace870b9ac97ea5f5e77a24a2c661ab69e38d22c66e93198d"
+    }
+  ]
+}

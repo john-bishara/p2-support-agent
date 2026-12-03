@@ -1,0 +1,104 @@
+{
+  "message_id": "hv-120",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 156,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1118.6,
+    "prompt_sha256": "a8d77d5031e97007f46963098206b1edfe4a1f3dd7e2e4b5f9c281f4486cd94f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.2,
+    "prompt_sha256": "da2355510bb92cf8c54726a61cee22a46d84269bdd171ac867457cdaeb166849"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2wUKEAgUGAI4AUIIdGhpbmtpbmcSDPKSNEDuo3IUk1X+UhoMGcUDLS6wB4egT97yIjAFHk/KjiXYmxJu7DTLpNIaCbS4l8l76B2wqgAYYO2M7otZvgy0JktRl5mNnyr7c7Yq+ATa/PyiOpUAmD12DpSG0f3xiTPm+2YYEsJzwWsOCgSfZBX/8mBtNL4ejoHdiaFNmEsuHUxQRjgNMmEz97C6Er+ZcmtyAl6NZcF61VjVEivrohF0hHj36T9MHeWoj0H63qcpe8TE98EgVKOt5ZYDZNqzGFHzt1VZfk7OvBjjXRzknq0URh4o3IM+2GCHbEojJwU7mMjZpnSFcek9onxyY7vgiprWtjM0FmsdzJ0ws0CkTeRZ4c/P0LThnJPwgywZRSfdus34lF6LMjTRzyhf9mejfNCCzEa7DX8hmyGkCzolkp2NC6m2SAo2uXU4RAkIXSapIWd+WXcrgEge7jEcj4b3F8jdWMpvG0m53VOkSpHhijDDnKa0lenCMfU0EGmKpiG9lfbgCPsySbj7aoa3ksVtxXKo+ieTS0igp9TKOe/FCRd9sGT6+vfdvWjxNrLc2cfx9Vr4BZC/wE6NZuQLQSIME3xOO8751ErmR0APlEnq0ayFVOQ5a03BdcptEtdweDQhaBb7pTPXty3e+itCOtjh/i4ZPOyHEMJsD6kDyQGq/WQxfWUfuexJNa4gkPqzLg0hfVV9Bnu2TM+a7b5Et++GhzMjgEiV8Ps9BJgRrmifvPD3MeKzjRIpy7cy+KW6K/Wto2t1IdDtKp27+CE+CGGfUrDC8XhdJOUkAlx0coP5VVdTDDukIfpvG9/VigPcvFVtapOxInjPZaohOTxRntIU8QrYfI/8HfD9+bVeRYwU1PkYFSj0upDmdYaluAaftJjkyrbniVewwPn4ynATFMTH36I/TbW+KBnepam4zINs+bKRHLaLAa5yPvwiEFo9lTJzL9wOPFYbtRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MZZxecHXCjAJt5h1kUAa8g",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1032"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Fn4KjxvrEpAZ3ZBWqYrDL4",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Falsche Größe geliefert Umtausch Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1348,
+        "output_tokens": 189,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1061.4,
+      "prompt_sha256": "1044fac99930469f2b2080dbfe62d794cd1205bedc1229143124613589e0ec2b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSpwkKEAgUGAI4AUIIdGhpbmtpbmcSDE9rrPj2XQCOkn8VAhoMkg41nJtmg/kUUz4QIjAN81J40H/7ayZKuV0mZZsT6o+QzjnMqqY/STgBomNo6dZbpUpuivCw6bdqTkJIbHIqxAglat37yjEyy13p4UaFijGQFYm01e49Rb+4gOXNJv+ShnzGpDyND5lbbW23pZXMvpSezEyQ1fga35Y04J5dcJy9jFl8LRsK8tDCSgnw5l3epqrgzMazLQJR7Lif5eP6C1wJrxWoqt7neHStDrdmNcVSOLfAGt8cI5OEN1aUrpqyZUE/j9mEqu8nNIfSFu4LJ1Go0olWXYVll6PYi0ZIBW3rI0oT5r9cc4VSVt5KrtmomYj4oV2iNaJkwUIhhG6yLqOu1aiEw3yH3eQC0wRM0ZD1aTf11/XzI2bLufxL+nqCP21BzXxCLF0uR71xQ5pZL8yER/X11mXFiEeitFAMWldEIH/Z+QPLSUfaySSampXeqefdSmWYiZE/sYCxVWXyAToEYFE5FiMVYgFBMYyAv9P9+aSGWeJ54xalRfWl+v87DcN4RkpOUuUqnFRxfwiXguS9PBOaYCjkarWCzTnaOhjv2AH19wTiEwT2m7PBqouwXjVR+LOsgltwYdXYu8Ad4SJL3qzgtznzS2OyqpbGr50ynKAi7wfDxjKsfX45AxrXUbOsEJOggYIZFrHXcBsf/hOxACzp6uHbSnMjxCZ3d9XuXGcBPwNZfaZWlZpyir7rXXiyjcE9Laj5Mhgn8WwU7Sr61r2WWC7rjMJeN/C4ZNt+TbQVOFREctcR6Aoft9wH7NM86sOklUoEBRWH1ZeM8s9pNeIU3QS4nAOO3LCyZR4URXsVGHzPPftnXtzYAi7mbMC/5q723ysT1HViWA64Zhe7mahOTwbsBM/FwHN67aeGGRnS8BMpqafmMGCq9YHA+0+z0Vd/yNk45XK9TAYPg6l0PZ51Os7jXe0bquoYM1zNt8uATCIg7r5DZR/Osg8H1fRDXKXL8i3vJacl5a2f8pYGapTdvpYsiMeSvQTz9qrkH+bahhczgU5cNMQA2+oL6Igyfpi3N5MkmXGQrbFrKH5aEOxcLPktC3c7mBx+CubCGvetYNxlaYxoMqnhjX7LJVKeLG6W+68gVcpE8uzBI/2vkHsg6fHdeMbliCd91od/Zl7qKRIJr56OKtRGoglP+Zy+SjzL25QYG0O9FyB4efNyEHpW7JYM36MUd6StXJUmHQATWgccB5WEE391N/XBtMZaeR+++/WGGG5bxRxBeJKHwnR9/eViOn47oy+cxO+vXf5Q80nIyLwjsFxX1IApksR8mUgQY1ynewfx/WFXPLwV4eK7s4tPZFHIT8cS+KJ62wOcd+rVlC8zo2oHBZUu5WhR7OdjvqV9l7dzwuKKIOn8zXtmbWRLiAex0sD6KDpwwODIrLeexRlFtAWoN9JoS6ia5HhL97ruj4a7oVAusc13AvVq286SSLK9tXjVCo23/BFJarLfU+5D/XgFXMWGVm+mkn8Gs+serEsSx3svo+427rQEdh7RlL1ACOjqYP8koqlURFq2clGkxWwtMP4Cl4/9XbAYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nes tut uns leid, dass bei Ihrer Bestellung #1032 (Hardshelljacke Sturm, Größe S) das falsche Etikett bzw. die falsche Größe bei Ihnen angekommen ist.\\n\\nSo läuft der Umtausch ab: Wir wickeln einen Größenumtausch als Rücksendung und neue Bestellung ab. Unser Service-Team prüft die Rücksendung und stellt Ihnen danach ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Sobald die Rücksendung eingegangen ist, legen wir die neue Bestellung in Größe S an.\\n\\nBitte senden Sie die Jacke erst zurück, wenn Sie das Rücksendeetikett von uns erhalten haben, und antworten Sie auf diese E-Mail, falls Sie Fragen haben.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2200,
+        "output_tokens": 565,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2976.5,
+      "prompt_sha256": "6c4e1537808e3df92b77072d08f70360260b402e4f121d4c2172b97541575061"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Size exchange is handled as a return plus a new order\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"}, {\"claim\": \"The service team checks the return and then provides a return shipping label\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"Return shipping within Germany is free of charge for the customer\", \"supported\": true, \"evidence\": \"Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\"}, {\"claim\": \"After the return is received, a new order in size S is created\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"}, {\"claim\": \"Customer should not send the jacket back until the return label has been received\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}]}",
+    "usage": {
+      "input_tokens": 1430,
+      "output_tokens": 1321,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5924.4,
+    "prompt_sha256": "225b71d2f4f86b213a2c74defd73fa1f271cfc8bef5e847e59588dd96be4cfa9"
+  }
+}

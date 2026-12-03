@@ -1,0 +1,114 @@
+{
+  "message_id": "hv-066",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 383,
+      "output_tokens": 93,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 791.0,
+    "prompt_sha256": "680b6a41dfb7aa137d01b82e62a56aa50019f3478f3ab3536469f585c16b9b70"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 629,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 576.5,
+    "prompt_sha256": "2ba12eb7c205d3d86339b002bec01d22762ea4566877aa47c897aa1ebfdac5f6"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSuAYKEAgUGAI4AUIIdGhpbmtpbmcSDPFQmzJZ8H+QKXqvVxoMc235dZlhKgnY73bkIjB+hgYDuNR7eH+Q/8px3ZYXke2NFg6aTvXUnKD0ZfFqYSjbSsVhuetLR8cJjRlH1Esq1QV/7jz1DMxgxb4fwj8TVSFN9U/KkgIlgZxpnX9mmJXBPYbwj2lTFZp1QUSMSjBRVv7DxxMFtK5FkN826evHrytaGhWJz2En5YiwfhdmAV7viaBgt+lXrq++PFvSlgCC2ZzA/8txdA0j4uYvCuTe8zMi+Say7Mt/JJl3H9RPomsmUOKoWUOyhfIz9uaLejEs+zwd59DIccMwVYUNEArVUw3+cTKQm4BEhFq1SfhasfZiH9vJ6nqzghaSWdtYAWEAu9oY+GeNH6D3eM3tt+l5oYeuljshM76ZCSGk1Te4RJcv4InS/jAiETXchPufUyJC27eFjsIx2dS+JZ8qlNAMN8HEHAMNV2+vIElUzH5oclMnwom8aRHWVDX5J6jH7e8Q/yk521fwqQg/XABJ5Kzvoa0NdBxvWFVMD7rWikCUVsAeDAgyYkOShYQo3lcy29YZENXiM2Ajhazk22ohpGeowOrYNwth/ykWLNiGfA11g9oaBwOL46QGe+M0hOvbRreYQ2T6b6AZ0kU0tX6yVFonXj5chWTDw3FhdVip05JNW6y3m9u4ZMLqM8LkCuD8rlH1OYGekEM+WiS1OgBum/+bItTMDKc9capVOeZC6jYGXB9usl7rkeHkfKBOwWq1sDA/KGCwC0mt5xMnnrkvElggdecasc84FUtXvV2x1mLrivsFDVTZZLxDhwwCnVgEc310KziZYzMxC27lZgRVEZSUe5Fei/gM+ZnGHZXkZcfNOgH/BVfAqEw6uXmIM5/oy8K58NDLas5vkBC3lyUyx3omsd1bMWpNAHXpd74YfyykyadJzcnFL2fHqDbIZFBhiBL8gMdp8eOc3XukweRFIk6XJnJYNygB+uNu3zF61yJiq4g03OOzeIAT65nOWj+gj753wwgow5+NFvui8oLCJCPa6vrQSphKIHnFMFFvqUDTpXeyoaNv6QQhethARhcDJNc0Sh893L3ucxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_011sB2PFbSaHmgTHSa4ixyyj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01QKPyPdpso1tHJVSQ8zNNHY",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01DJXbAkjJdhqjxk1RzQC5GG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Lieferadresse ändern nach Versand"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1506,
+        "output_tokens": 240,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1136.8,
+      "prompt_sha256": "a93f02856da44dd3d9af15be205bc6c81589217ea2ef12f87aa57e001ebd472c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwwgKEAgUGAI4AUIIdGhpbmtpbmcSDNGE9NmCvb/vH+vlYBoMj7Mt3zh77coMbRagIjDZor50qmhRs2VI1U1uQjTrzuDk46k4FZ+29UxpPxftCjejroCPZ4zIuZmJJPrAsI0q4AeCQ7zokW+WIqirIXzzPxNu/uqPjcBMavzj3tF6SGvyXLmtEK2XYu18hAqpu8btT6kpHCCDa3J5nN6FvG2g3tIcSyEZsbEZXhRCi0qzsLt/hcuqj0Iv9ysWwW6y09/j0HjppH8SprhvQ2pPn1/YBfJ9lZjZ3wsKmEwgbvvcFyJmlWHEZeGs6bKyu10aRh6eUY5cwECWdZZHW179sG8TmTKfzRD3CvXcR0D23YuuT+YNG0YDBxu5I4uCL1O53mDd9bHafEbxfc4RmsHGTaMyUDDAnXkBQCOaudG/7J+FLAIL7zC+MCsI4CzIeQIw2NMZmGS0CFQRF2zfNOSgYQhBaBjlotpZrc5rJ19/I8DgqzzVmttREMN7cFnYnXt3A8q1/Dwr3Gs4qHpaPjMXjCAT7P9mWkcUjd59G87jGD5WgcYt1eq5Olq/dYvPOPITC0F3oliEl87QfOUtkXZQe/K+2cr2Csy79KAGukn8pIu1YqUeF6e/Icp9yfVeWnAFbda94gGpcCnmq8SrUJvWa/QMMKCfuf71jM9LtDj+CqHA+ruDBiyS734+5V8p+2L+oierpGlpFDGfBgj97D2iNplk8VEIw7a2QL4Zq4mCnxdzJfn1DdKMB6EmFenhgd9QIATZ3KyuoMQiICPbMKC2lge28ZKLW7nKWcWkIfWTp4aG7ERok9EDJ9TRDjGd4RdAuKP5wv/JVxU4zRK+I5UpEDFvdA6KC9NEhLmBddcKgG5uWKOiABAbLS50Ki069TqADCm8zwql4DkdrwezDtOoWmk7oNxEc1PrZe42ZSLY8TnqcJtQdrPgnRmmMFRbqRnNhYqQ5sPqkSmFf118DNjdpzKBCGLzVnKfDOdGyZ8V7xGOpEbWjtBoMqTKANlkUP3n7iym86IU0k+xHXlUceEmRp0xoEorvSZESDegcB7GXZwVbSY2g41aIF2V3Pv1vm2h22+ulD8G3ICzs7c03cQUqEouoMgcXK5/5QjSqxE+tRSC+ECi/HjrNNycUdGK8XxsjA59BvxBTxsS+4bZRX+reVdyWkRYCZ+n5TGpSQtLUXL56gGjlN14085xcoShPgnXTk1DZEypZhH4U/JSEvd76uoiZTBqIGDBmw/5uhDhZpcii2EQKNQ+Mc/5LRB+SmqCS4jqcW4CV3atJvM6cW54b/RPmAhTM7Zi157PGeiTSyzPNDWC154w0835ddgiAe6oh5M2LiZlrAqf9JDDch8jTNVc+nE/oa0jpkmq5TYeVNQ/EG/NZ11TqMvr9tu6GsI5EgQXNGjhvaqCMnXqsXULJc4vT97zxqP/XToIWnkc/AcDzynW9BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Leider kann ich die Lieferadresse für Bestellung #1043 nicht mehr ändern. Die Bestellung wurde bereits am 27.11.2026 versendet, und laut unseren Versandbedingungen kann die Lieferadresse nach dem Versand nicht mehr geändert werden.\\n\\nIhr Trekkingzelt Alpin 2P ist mit Beispiel Logistik unterwegs (Sendungsnummer BL4410430017). Die voraussichtliche Zustellung ist weiterhin der 03.12.2026, an die ursprünglich angegebene Adresse.\\n\\nWir bedauern, dass das für Ihre Pläne ungünstig ist. Bei Fragen melden Sie sich gerne jederzeit.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2475,
+        "output_tokens": 474,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2473.0,
+      "prompt_sha256": "7f08b19ef226bd0a42c450efac43742003cd15d82617e1ac759986fc2b6b503b"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Estimated delivery of order #1043 is 03.12.2026\", \"supported\": true, \"evidence\": \"estimated_delivery: 2026-12-03\"}, {\"claim\": \"The parcel will be delivered to the originally given address\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 694,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3159.6,
+    "prompt_sha256": "ba43839099970f1a16f0b6967c30cc0ceb51eb59b0f4ab3e5478dcf3420f9943"
+  }
+}

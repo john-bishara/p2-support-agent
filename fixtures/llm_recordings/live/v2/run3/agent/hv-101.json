@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-101",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 478.3,
+    "prompt_sha256": "d9dc55c2e22c9be89f1c079f5b439e6836a0adcac3bf48aa14f518918ba003b0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 453.0,
+    "prompt_sha256": "ba08f9b35fbe8807cedb2a2c869ed4c6d37054d66c5dbf17f7d5fda1bb66f84e"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSgQYKEAgUGAI4AUIIdGhpbmtpbmcSDPbW2BAufVs5X477sxoMt36T/1kPO1Me25f9IjA05TYoInlAl3+Tz7EmD1HN9ec+BP9+pbN58C6F8A4UXFbonv1c8VRU0uvyaOrFH3UqngUc7c0bpJBrH4bYIAJ+fvjsSQGt8sY/GBnYDo0IiEloJubEA6Zeu9LTMLyGr11tOU7GGZCAutemc++ZvFprAt8QsOGeAeXUTMJl9lvsYucRXQuJ8UhPR3DAXQXKk1IfCN1ghwbJqr/SUr3vr7qkKDncCsPRsM/usN7lPINS7d9IEJzrkSW9eHwpt7KIeFHOkiYsnmHEh1z+156cg7HS4nWOQ5LmO/e3czYseNSQ/mZttdcQkLcNG9IW8CJH/QaLiY1JetpL6C6dEz+vLDiPNcN3VsFGRBacj5g2AVQCls/epDNzm1W7tHiUP4P/4X1eImeURfF3DhFaYz/3cAwuLih9a6nyFJZIAug6ulw0jELeRBxOfRloueZ1P3NW4uNFEqKhQy5ZXPguAEU+rLH++emyENie9Dc1Q0HScaZEzjRL69xb4hpYJLZe7fYOoTevNeA8/vNI2iWzla3ytH/aVCWZp2DpYsL4CWpPCPVHIkLbsqAm1M20TMwz+BeHOoy9/KwfVk8T3O8hqP2FyPwDPah3btGk1F6hEHhfRDo3484X5sSqpq9b/iTdMT7Ea7uxGBPNlXi7EdgdwQfrqdzf0lzWnuqtxbIoN7X9hAaQ20MqzlW/xk0+RIS18Vcd6qQlk1C9VuatHNy11ofcNnGIYyfE0PMsZ3R/54kbH/cNl+qDkneoBpWhpXPdsIxbeKIk3lDUz2YUtqG3ZoToPE/MFLyU+9pE+3/kiCIWlAXrtWM+CiTW8zGwzxh8GeXo0VbG5V41dsIJZ+Byf1dtBPuRyLulXKgmbNvjZinmRS4iq0dRy4Ienlnu3+Py6HhOxC+YOeIGoUzdGKQUSu10sB5hSIoLwARLrw0tIbnK2IX5FNJaQLuDU0Xys1xx38ocapw5GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_014urvJUTUxjHyptjJWzpGUn",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_012Xf1aTxc4nEzdZRe5dPRse",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Widerruf Frist Erstattung Rücksendeetikett",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1357,
+        "output_tokens": 205,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1176.0,
+      "prompt_sha256": "2002458f7baffc8e5c49d4806599164a0c4e8f13963560178450d031ae1e3226"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS7wYKEAgUGAI4AUIIdGhpbmtpbmcSDFiIyGt2OObBluJjExoMp91bB0RdCtC9XAlXIjAqS9bc7uVcbPYS1XwKlYkaO9AydBMBV53TcBClRu04fhu7UFGzSvQbmFhmwIuB1mkqjAZTg4ORYjJcRkS0Iqs6xq2sZnW3Ep4JVxwwgG/ytkYZpjP6t4+jzCUzEOLy7jq5r56omIGAhTSwaM3kkFLYb3eMBx5Oo+ptl/OvbBMGKESeS6JJHrxrBiHfaPzYKLu1hMv4Fb3abCCjYVltneGGEakgwn6B6oL5lSWoyt0AUMxduz2hTqbIwRbs5SJUGvWQe9ScVwR+zxE5wHSNWzTyyao+RHijYVXxUQf5DroQWSTeMnITs6m2Qkvq643TRWuM7En06uWQM/c5niO1aEhiSSaYAFWDN1+SJ1tjQJxBEOvHc3CdEnqiXqe5yZXutXIJI7DMi23omlEkiFbBG5/UBZV4f71EMpmB75HP4G2z7vtMcH2BPzqrYMlqK8oWHeoZaH0IUCjTQPSC/KqS3CH8LJimvdYHdV3jJ/tBTllgbLCQQVPUmr/iafDhi2RWt1VBruw+xv24Othv/S/8DNQgPK6/kHCeewDRaaYxtqc8iujcqSOd2p4YSu2SYFLORpNLNoach3WKsxk/NWUWbxswn2aedpmramE3We98VQxRVnTuL4qkdOQ+EBcmHCfSevbqrfcG4GZAIlSyjBvgKx9SciES2V4NLfkOKCzXJSv4gcZrzOEdpstcOWVnDx3ZsvzSa79X3fFb83pjtMjRbe3tNlOThD0GxoGCbhXPTPvJdk6fDV0S+HgCdyq3Do43882c9pCvqmZPm+uDcP+81mrjX2iCrw6onnhRtqnMdameaq7vS+bTwvzDgXITWH1V3XSuVh8AMCMvRq0jpqT4gUx6h7uZNuzZ/eX+zQsMt7D6FuS/KIUyM/jyoVnQu9JUvq2APg94aHjt36U/uzg6Vd1nkeIhX515i9NHQQ7Ac8pDWfn0/16R0R1wyR1E+8h9yE6yHLCoHyQCHKP45cJAgr5aSsPUkn0U5jUq3wk/+dHxg5kGvCAQW2Z0+gpYzFI9q99ZNspCvzs/61e7zedJWriSVhLQk3hPjt1h9HOOUJcScEcyyKnQYeMgyu3EoxV2UePjgF7r7Fq233S0kxO+Lo4YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01M8PrxV6sqoCx5Pmnp87FY1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Lieferung Widerrufsrecht Schlafsack",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2258,
+        "output_tokens": 170,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1111.7,
+      "prompt_sha256": "7edc5298ef68f8675f323adbe3e012468cde3dccdadcd35da10c61e7c638c18f"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Bestellung 1045 (Schlafsack Winter -15, Artikel BO-SLEEP-005).\\n\\nUnsere Rückgabefrist beträgt 30 Tage nach Zustellung. Die Lieferung wurde am 23.11.2026 zugestellt, die Frist endet also am 23.12.2026. Die Ware muss unbenutzt und vollständig sein. Ihre Angaben, dass der Schlafsack unbenutzt und noch originalverpackt im Kompressionssack ist, nehmen wir zur Kenntnis.\\n\\nDas Rücksendeetikett stellt unser Service-Team nach Prüfung Ihrer Anfrage bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei. Sobald das Etikett freigegeben ist, erhalten Sie es von uns.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung bei uns eingegangen und geprüft wurde. Eine Auszahlung auf ein anderes Konto ist nicht möglich. Bitte haben Sie Verständnis, dass die Erstattung erst nach dieser Prüfung von unserem Team freigegeben wird.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1045\"}, {\"type\": \"refund_request\", \"order_id\": \"1045\", \"amount_eur\": 99.0}]}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2789,
+        "output_tokens": 929,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4217.0,
+      "prompt_sha256": "8f966df96a126d1c9cd90b8d8fb5e82c99ca6948ddd84a5af3dea8b0ce15386a"
+    }
+  ]
+}

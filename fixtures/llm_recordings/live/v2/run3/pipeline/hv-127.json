@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-127",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 389,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.6,
+    "prompt_sha256": "21bcb3e9e8fde46b3e81ee561c7a2a7a7a8a1c52bd4db99d350f5d0e88c4c19a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 635,
+      "output_tokens": 40,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 607.3,
+    "prompt_sha256": "928a5e3720965f58234fd41bf5c5c18a1ff419269096aff1209af3ebb7b973e0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und schön, dass Sie das Rücksendeetikett erhalten haben.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, also in Ihrem Fall auf Ihre Karte. Sie wird erst ausgelöst, nachdem die Rücksendung bei uns eingegangen und geprüft wurde. Eine automatische Auszahlung findet nicht statt, jede Erstattung wird von einem Mitarbeiter freigegeben. Eine feste Bearbeitungsdauer kann ich Ihnen deshalb leider nicht nennen. Wie lange es bis zur Gutschrift auf Ihrer Karte dauert, hängt zusätzlich von Ihrer Bank ab.\\n\\nZu Ihrer Bestellung #1012: Die Trinkflasche Edelstahl 1L (30,00 EUR) wurde am 22.11.2026 zugestellt. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n\\nBitte bewahren Sie den Einlieferungsbeleg auf, bis die Erstattung auf Ihrem Konto sichtbar ist. Sollten Sie Rückfragen haben, melden Sie sich gerne jederzeit.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1673,
+      "output_tokens": 891,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4514.1,
+    "prompt_sha256": "e232eb4a3da3b1f031c7f5bc60d370e64a0c948c43cdb7132a728eb3640ed9e6"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Refund will be paid to the original payment method (the customer's card)\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"},\n  {\"claim\": \"Refund is triggered only after the return has arrived and been checked\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"},\n  {\"claim\": \"Every refund is approved by an employee; no automatic payout\", \"supported\": true, \"evidence\": \"Es wird nichts automatisch ausgezahlt. Jede Erstattung wird von einem Menschen freigegeben.\"},\n  {\"claim\": \"Return shipping within Germany is free of charge for the customer\", \"supported\": true, \"evidence\": \"Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\"},\n  {\"claim\": \"Customer should keep the shipping receipt (Einlieferungsbeleg) until the refund is visible on the account\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1697,
+      "output_tokens": 1206,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4651.0,
+    "prompt_sha256": "281614509a5bcaae1ffc8cf274f33c92872dd93ec15d7a021f73fd658cbd136a"
+  }
+}

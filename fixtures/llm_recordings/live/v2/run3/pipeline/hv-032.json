@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-032",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 244,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.7,
+    "prompt_sha256": "5bb0607f55ba83f7e8a0354fd1a4e2072215726ae333e73b279d3a70e8dc8768"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 490,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 536.2,
+    "prompt_sha256": "f69f30378018158de50c67dbc94896e940cf2818bdabb02e0f263646623b07a9"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie sich für den Benzinkocher Expedition (Bestellung #1042) entschieden haben.\\n\\nZu Ihren Fragen liegen mir derzeit keine verlässlichen Angaben vor. Ob der Kocher mit normalem Autobenzin betrieben werden darf, welche Brennstoffe er insgesamt verträgt und ob er leer im Fluggepäck mitgenommen werden kann, muss ich zuerst prüfen. Bitte nutzen Sie den Kocher bis dahin nicht mit einem Brennstoff, den Sie nicht eindeutig freigegeben finden. Zur Mitnahme im Flugzeug gelten außerdem die Regeln der jeweiligen Fluggesellschaft.\\n\\nUnser Team klärt diese Punkte für Sie und meldet sich so schnell wie möglich bei Ihnen mit einer verbindlichen Auskunft.\\n\\nViele Grüße\\nIhr Kundenservice von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1288,
+      "output_tokens": 845,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4532.6,
+    "prompt_sha256": "ac845ca88922fd78a202c01bd111e0799d69a82f3341cc8724f5b5283c7df36b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop will check first whether the stove can run on normal car petrol, which fuels it accepts, and whether it can be carried empty in hand luggage\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is instructed not to use the stove with any fuel they have not clearly seen approved\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Team will clarify the open questions for the customer\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Team will get back to the customer as soon as possible with a binding answer\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1493,
+      "output_tokens": 654,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2870.6,
+    "prompt_sha256": "defa5a2ed824623eb55ffd4db813614f3d2c0ec9a32c171ff50c0a99b6607932"
+  }
+}

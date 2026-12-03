@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-034",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 495.8,
+    "prompt_sha256": "55f2a0a8d7563171cdd2408d47617d85f8f8ef51e5fdd1c0acbbe175403df0f6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 468.3,
+    "prompt_sha256": "8e46a12e870e646cb1363fc1491b7e8d77d54c1d7d58312c475ad3aaa952f3f0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS/wUKEAgUGAI4AUIIdGhpbmtpbmcSDK+INzfxNRJfTKZAzRoMO9XzzLyBbur9CfNyIjCrZyrKyhdIrbfhq+8yQUxXAiOv+7GVVAd1id69RdwWei0TwIeP3XJkr1SZSfFKkHMqnAXUTezsLixGLMZk5C5j9DBPiR/mOxoa2nzBSpDLZSx2QupCybSway0zq8tR1Ir4kUIjkDKQjEH89CrDHEX2Vk3ztNaKd4Hx0OcB0LrZF/Hys+j9vAjkI8j7tlsckHRxzC8YuRM8o20VObXtH3a7o96A+a/lbLrCSHdG+BPOmVEwE2GSmCTh1qPlaR99Zhwfkl8BWDXIorPc0tiXUei6PCnGHHv+UeJeiRLUIMsfVBmkEBpRISvx2Gdsuj/yyFFb2Acrw9Y1IjmFFSwzgZ0z2ut3OgqAxC5s4cFmN88EgH0F5gxgQva7nNTnmYAVPgH7EVlHv0EX8EvcGBKp3c/8Uled8Ufx8Ir6tiPoy8LVov2OnTtUGnV7Jx+GBwyJXpdmw9gLwH7KtXPeiDmx7FvHHrHxddN4vByVHiliaLEWRgREo4zPW0sJsGguBt8WHLEQJYqTNI9RT5ZH0Z4F7A1MyEv2HmTnBvcVVLDoLmLJLbFYYTGzc8+6IfFLJA3mIwcWd6pd202lrQYt3KIs4/PR5pMZee9cWuNcUqL/KyVPwooreC1On7ow9DqV2Bywz2hqesnKk0MMl0+cwAk0pFtLnmjV278SVoMGoqMqE+as+g8AH4/Mj40BQbVQOaL+Etdf503G7BqUtGvAeWzMdVxgiaRNjGvYXYntVaxooHxJRkU3DCqI/73mkwYaOI/WI55BKPs3MZ8UCfg+GR4B63BkaOSkiEVlGykG7OI0ubD5658gyDedvwpoUHJFyIpoOf7C5qtNsJVA+y6eBCEeiZeAQvtrkzoWD3y9uBo9fpfVQC+59MJIcAGqDPbZbwMlGsjq8GrrjZjeG9VvMqz/QHi3MupbJD5E0ZkSIBAl6FZO9D3CZIW6Nf9YmsRpBkQFlhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PmjBj4CDcv3hE1jeAtp9xP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1060"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_0149kia9MjanxzB6C44pHE7X",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerrufsrecht Frist Retoure",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1345,
+        "output_tokens": 194,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1106.7,
+      "prompt_sha256": "9ab5c69fde616c276e9b98710e03e75f7289b0e567cfd364993b5a1bdc8af69a"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ich habe Ihre Bestellung 1060 geprüft: Das Trekkingzelt Alpin 2P (SKU BO-TENT-002) wurde am 24.10.2026 zugestellt.\\n\\nArtikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, sofern sie unbenutzt und vollständig sind. Ihre Rückgabefrist läuft damit bis zum 23.11.2026. Da Sie angeben, dass das Zelt unbenutzt ist, können Sie die Rückgabe innerhalb dieser Frist anmelden.\\n\\nWir senden Ihnen gern ein Rücksendeetikett zu. Bitte geben Sie uns kurz Bescheid, dann veranlassen wir das weitere Vorgehen. Bitte legen Sie das Zelt vollständig mit allen Teilen und der Originalverpackung in das Paket.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice der Beispiel Outdoor GmbH\",\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1060\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2084,
+        "output_tokens": 815,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3855.5,
+      "prompt_sha256": "fb34839884bdc1f82cc224e0b68de28272600f8af07aff35a961672857977db6"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-024",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 494.9,
+    "prompt_sha256": "a5c2b03329fdddd29df3fda4b519114feb0860ee6b08cd4b9edbdd573943d0c0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 930.3,
+    "prompt_sha256": "c301202f0f5c8e139c1ec67bf226015ebd2a00b7c2cb9380d58b05a6eb8576ef"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1021. Your Trekkingzelt Alpin 2P (SKU BO-TENT-002) was delivered on 2026-11-10. Items can be returned within 30 days of delivery, so the return window runs until 2026-12-10. The tent must be unused and complete, and since you say it is still sealed in its original packaging, it should qualify.\\n\\nWe have started your return request. Our team will send you the return label and instructions for shipping the tent back. Please keep the original packaging intact.\\n\\nOnce the returned tent has been checked, a member of our team will approve the refund. The refund will go back to your original payment method. The order total was 129,90 EUR, and shipping was free, so the refund would cover that amount once approved. Refunds are not paid out automatically, so we cannot give you a payout date yet.\\n\\nIf you have any questions, just reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1021\"}]}",
+    "usage": {
+      "input_tokens": 1163,
+      "output_tokens": 765,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3989.9,
+    "prompt_sha256": "429d6ecd8742308991b0491a0767e7a7684b46753d5d742255e935c7bb3fe39b"
+  }
+}

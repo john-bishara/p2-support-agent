@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-122",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 502.7,
+    "prompt_sha256": "0fcc88f4b54973cf27c7936c06c80d60650b9e936e095e377a6bfd645239d2ec"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 558.0,
+    "prompt_sha256": "f07b9b4bff6e73845c438af3ed8638c2e403449f637976d965210f81e1d3d2bc"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1049. Der Gaskocher Mini (Artikelnummer BO-STOVE-018) wurde laut Sendungsverfolgung am 19.10.2026 zugestellt. Nach unseren Rückgabebedingungen können Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, also bis einschließlich 18.11.2026. Voraussetzung ist, dass die Ware unbenutzt und vollständig ist.\\n\\nSie schreiben, dass Sie den Kocher einmal ausprobiert haben. Wir prüfen daher, ob der Zustand die Rückgabe noch zulässt. Sobald diese Prüfung abgeschlossen ist, melden wir uns bei Ihnen und senden Ihnen das Rücksendeetikett, sofern die Rückgabe möglich ist.\\n\\nBitte bewahren Sie den Kocher und die Verpackung sowie alle Teile und das Zubehör bis dahin gut auf.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1049\"}]}",
+    "usage": {
+      "input_tokens": 1290,
+      "output_tokens": 922,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4904.4,
+    "prompt_sha256": "3a1e6a8b508e27d076e3c0b035a8f140ed549a6525a795da2c296d6693a1d11b"
+  }
+}

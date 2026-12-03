@@ -1,0 +1,118 @@
+{
+  "message_id": "hv-170",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 220,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 456.3,
+    "prompt_sha256": "50d72f0fda3e506d5328bfcb013e1f055271ef9fab6f0e99189c29e167fe0ca7"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 466,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 464.2,
+    "prompt_sha256": "b168b9e7d1751b343fcaf40027ad8ce00d184acd6f00804b015fa1e5e4076834"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS+AcKEAgUGAI4AUIIdGhpbmtpbmcSDMRby110oDf6eX3cWhoMcTF/YOcilK3mncALIjAPgL5bLSx0Rq0fAyZZs4aOJRixTUkacrnlsYKVEZH1irGYGHhLXZb7bCLKYqzfK/gqlQcTemCJNBCmdxitQ2qWcjHwzOcly0GP9l7GQsDkUF2kbaK13bF5PMaybzMqTLpmArlk18MdQ9Iw+J/miJ7ShxGgcOl21L7fsUkevhxLW76AjVNrX1gbfm00ai4DjTATmbXZBe8Mj5tmF6RoQpTj6d/RS9b4teDWgFfo6h1Z1Ut4eQUeuA53OPqd2YM/2lxFNO/1AF8J2e7rwIlQqQ0FestYYL3B3HSFnyg4g/VycdgYIKvSnWgh/T/UJelqwpE4fkXGCmr5T7bF0imbU2fcAjx4XfOjnjtw69snqbnDOTOW5zljA8JOzNI9uek+qK5Fps2yX+wLwaHT6fXyqYRHBvFhL5AVklh9xn+ul80og7cbAzB5G9cPbE4iCPgYRlIHFyd3SQDkvgUFN4HLNoMGOXFb5PhY/keb45KginGL+IJZvhjjqPYA3s6SS2AtXRmywMx/ImtZrDFwRokSrJvhuXRsVUdmI085DIsryAbpAsDfKqrOtuwyRM+qhkocPL4kUhBqPOdx53P2yCEyQcbf/yK+kCb+zS0HtIUL5sXYHqf2KpZWi00mKn/0+tpIhMQ30TiscQK2oShDHGjiO6TKz1YGQK1m7pmjqaSd4wdkElioLiY8/wnNn5U3qu7FzkoyqiJ0eyRb4pyIwBuUDbAvVzJyEPoNwRBidjFukyop4wbkVAlwsJ+CuH2lvC3m/EYQt5mU2BdZaVqbgutL2AJc0hjiUWQb9JLfq6Wneld+/3nz/pMNp0X6XpsWPXV6boHRxSHYyhkq4YfwT/H9mmzokQQP2QRJKd5vK9JsdXOqZ6IqykViN4AzGibgE8MJ9kaESqezi7cHNmwqaO68kONGSPl808zQIFzSETufcKraL1RPEjm0UJohVVRZWzGPnLR5Boa0Z2YpVOC108edDu2o6IuQb3XjiLdpcjVreELFiQG8rMfVAgR8JWgaq1h+cEAbbNRieCBBHwTutQObg7pZCdkeXsYID3bGYViR7XDgYoAGkFqZNcBEYB790Uow0qDFL+8Bo/xQCfHmIYmd7CVvuF5WjVgG760jnKacuQlTlXOamFaYvQMiKAALRGBgxLDj8t3RZ3aQOe3ZgnQfgPN0E3M+Nwjq0jKEzDIGO0m67otFJs5JY8k7KWF9RoD06/Kz6a4Gp6kOo2P235YUE9fznY6af3soHOkUNdNrShbErzfOYmngnzARPcdx1x1t9/0EQfZDRObt4hgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01HEVixHHcVNNL1u1655hy48",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Isomatte Komfort Ultraleicht",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 233,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1366.2,
+      "prompt_sha256": "cf2bc670e2428b4df6c69067196703b4f4b3ff8084ae7efaeded67be6303e2a8"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8gUKEAgUGAI4AUIIdGhpbmtpbmcSDOGcQUKEuaE1shSkSRoMcfvBPzEH1lBl7fAyIjDY8QJjJgwtcVwbNI/n4MPKQWwcwFCoZ45vv9obLzoi5k6Gz6wI/3uJ2NMvoUGcJE4qjwWYQueiYpxkyhYvg3ClFEYt4Uk7ebzShFfyh6bGUtWp+hDqsD1Tk6bUuDbHj8jrfc9NXIXvMZlAZR424EmupwnQhE8iq6Icg9JPpFMxOMN2koAxR3uhPxsJBWu6FwzPfMSPju5SWSXtK/jEL6COjcXKmk8skiIaOpKm2wCzLUViUJvPF5RzP3s3vnuesp1oHICiAGLi8NG+EdS8YAwajamL/cjXLe4Pm1CXX+taePWEVA2y3t0NmEL9S1kKJNZneykwc1UsIgs2lmvWWcyzoBDSBa0yUI/fvS8RY8GjhsyBAXTigE46e+GkXmU+HVYsEKMl1VxLc24SCcLkskGaGrab6zIqP2lNLqomMLu4VlM39w2IKnJMAT3jWZpbzHW3iAamjxykDifOptGXb+njhmsaAWr8RNZeEHwK11JwtI0MJ6H+XXV+uZ7JUNbKMBmhG8wDqn7PCFiLur2Kp3YrBnvSW2rQv2Z8+WrxiYr9N5tBmA6+m0KlK5RdEJqeAS+1yTQvQQJQ5NVnnvwIeLrPQ23zhbuzakRzIIN094PBlUz8G9SwjK1BdDNa26euRHM4OsSTDL86IOvC4avQr1DYqDdE9XnPH06PGr+S6/dPKwfuAgVNZstpPKjfgaQycNHuwHtS8gk/pUjABsq8a+mMdXzCcS8UDaGMzRFX38dIrINHz4Yu8GoT+0LJqFREHcP8dAiea/3DAkPHTT7906K8CalR3bdoJYsMfdFehiSLHQ+O9cIp6nAjb7jPdI9BZi27toIFuDV2c685tVJKxUarFCuH8hXGxcD2ISG4YsRk+wQ753dl+eO7npZTwISqKwk+Z0fKif8KSqlmO/IFhaYE+qwAtGevNCIcFTmYqSrBZsy5GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017ALLVqRktYaBZX3V3uJ21C",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Isomatte"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1587,
+        "output_tokens": 83,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 666.4,
+      "prompt_sha256": "5d6a3a807ac358d001463abd76cb18b3518a40ecae1f08fcea6974b9bbf9eeeb"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnAoKEAgUGAI4AUIIdGhpbmtpbmcSDGt+VIZVyt5ZM4HXeRoMoZJmB3L7LlANASZ8IjCMrOhC0++L/U2enpgbhgKxc9DcNX++Rtm8u2KaUmkisNzplNIvCuWlSsIZMZiewA8quQmQaUSvwhXokP0K6UEhA9DTmQxEVaahcgGMTm1SGJUHan9sBYNT3erJK3avjxGgP1hc1VJR+PtJFr8oW8ltd5FdWV+anK012QrTjvvvEGOyzUtiEN6IlD1CThlTjLZzcLrg+ii4u+tC7huSc5fDQOAItqkJaQaPlMceL35aetfMg6toTqmXuhSBOzMVLRV5qVOQHluoPwJiVgUR8RaAmAGeFOyOeEzWzuxhFM5THiCKTR6Vx6Cm3LKHC0sTBJWsmbpI9I68CH4dI0IaPBWrfDFHn1fLF6lsVlQR+gux/MPaX/M3fTPLcRXvgSpY0AhDTTY6vb6Pe4ikGjcLkZ2Psi6RSvYoFyRXa/iD8RL/y74HFFDKxskK6FRvcc3BBfgCim8ih1NG7H56Vy1mQFhA8NT2xlZ4MxsOKGpqDMvLBTGEZxvmV5U4LqO9hCHkyfaA33Q3rlQ+yPaEdn3axvEbqHZzwFjiZbL9MjbGBWf9obrGSeYeW45rd9f42Jq5rHtPoA/jPuzjqPskUAiE8TARDdKM8vzebSlC3es30BqAs9LgK5g1V6jDmo3AZ3TiaGOLkRTfGSPujZUu+dL/p6Zxo9fKH4uy5Z98f+uPgDMh4ed18mIPO0+froahMGouKyz0tfttuODhZqwPvtfSC7kF/edNqwUv/5u0QkaPaNfBLNkReKTDjE5v90DmLcwElqxVl37dUbrUuebAty9TbElKpMBQRA8oAh3Iy4u1OD0V7/dwrRWXQrf+xc//QhVsz7OCMy6z6QI1EOvDxvygY1yMm/odXKceiyLw/lrsT5g2lkQjW+cZ4Ewgmz4H57opgeqHWvqri1SfpWi337+DeK6Plho23JxH0d9eTnQu9RwN3z3WhE7rk+BY9FHrkUksi/QfzyizMqOdy7ifdypPn9ZnlsNxwW86FuZKtu6zLDKed6FBH5enUp37Q1zcIM4m1bXj6EkdrHBVbkOpL906Rsc0D6NVYIldR1k5FTPdFEq/IdYgFSZzWxZRQJ5K5mpThtwOwiKHf2eJOUr/DxzQ1wRuYHgZ4UlvJq4JX4ZWNbkmwyK8JWZZ4zjFHEWUtU866gld+G8xfQ3dCDec8GrSKRSr+HcuPpbOOJWg/6M8iEA7M1djuBCoUPvibxP/CtWJBKZwJ3zSbCD6mh80GvdR5agECToj/SFeriK8c5Pf/XZCgChiiOrbKyuL2EVVPtDTd1QsfFtMy7Ni6X26f/WqoIsz4ydO9NeTnZnW4VS16YKDUHhKUZO/3Uhb2yq+NBPFa/5o+OBEurbLmvTztRB5kkcgyymMdtSZuEiBneGlgsmZs8ChFaOJnwt+escapFuTvLzvlmfxPPWEnTzEzpbeKPFphhhUDyGBJkfXFF7k+GvpXq69WAXU2Mtl8FA0Cvtuqj+Nml6qkW8HErVg92BLNasWOq7Qg0ysPKJdZ+npwE4J0zgKkD+gRsDJSKkXhpl/XKYDEaLTy4yawovXrMaMLeD+IalgtS9f7inV6Gcdsb0IwSRMasLuXcl22Z8l4+BssRgvAmj6ehKPEx/2PvHIfSjbUeXTQZQf0oGrJxZuNpTSQbbOmUGkLZJTo9YHra4qEepK5ZpAschYzixmhfoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01HZ3PDFy2yR3utkHnkAZo9U",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Product question (Isomatte Komfort vs. Ultraleicht: differences, warmth for side sleeper/autumn camping). No product data found via policy search for \"Isomatte Komfort Ultraleicht\" or \"Isomatte\"; no SKU provided. Needs human with product catalog access."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1681,
+        "output_tokens": 346,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2129.3,
+      "prompt_sha256": "05d974603745ff3fc56638da4c2ceeaba7cae83d35c50f51b174eab6706e208e"
+    }
+  ]
+}

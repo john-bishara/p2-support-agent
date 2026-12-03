@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-055",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 118,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 988.5,
+    "prompt_sha256": "9874a5a6bd1ce059d45bb8e2a854ccfb0842dc3d1776787cc9c8a21b0c926895"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 95,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 897.0,
+    "prompt_sha256": "5a456768c475550d1d8658f6111f3be16ecf6f5751cb43a615b7db947e396c14"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nI'm sorry to hear the zip on your Rucksack Tag 25L (order 1008) broke after about six weeks. That is not the experience we want you to have with one of our products.\\n\\nHere is what happens next: our service team will review your case. Once they have reviewed it, we can provide a return label, and returns within Germany are free of charge for you. I've asked them to look at your options, including what applies to a defect like this, and they will get back to you with the next steps.\\n\\nIf you can, please reply with a short description of the fault and, if possible, a photo of the zip. This will help the team assess it faster.\\n\\nThank you for your patience.\\n\\nKind regards,\\nCustomer Service, Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1008\"}]}",
+    "usage": {
+      "input_tokens": 1132,
+      "output_tokens": 611,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3442.6,
+    "prompt_sha256": "fd3001e636c93d413641668df68c7c7385c9dc1dc01a1a3bec67392aeeb83ae7"
+  }
+}

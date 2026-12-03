@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-091",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 204,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 456.9,
+    "prompt_sha256": "5489d23c72fa3d06bee5c918f4ec31bdbfb9f3335fe2bf9e9b55dd46f9b37832"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 450,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 466.4,
+    "prompt_sha256": "a785b34ebaca452c120660563c43b857d26b11b331bcdae63a5066f362cb5997"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Your order #1044 has been shipped with our carrier Beispiel Logistik. It was dispatched on 2026-11-28, and the estimated delivery date is 2026-12-02. Your tracking ID is BL4410443572, so you can follow the parcel's progress directly with the carrier using that number.\\n\\nRegarding the delivery: I'm sorry, but I can't confirm from our system whether the driver can leave the parcel with a neighbour. Please contact Beispiel Logistik with your tracking ID to ask about the delivery options and to arrange a delivery time that suits you. If you'd like, we can also check the details of your order again once the parcel has been delivered.\\n\\nKind regards\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1153,
+      "output_tokens": 564,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3012.6,
+    "prompt_sha256": "980e6b78e250cc0e25b704c56fac142b1746cba9d5bf1a767c262b443682efe9"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Tells the customer they can follow the parcel's progress with the carrier using the tracking ID BL4410443572\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410443572\"},\n  {\"claim\": \"Instructs the customer to contact Beispiel Logistik to arrange a delivery time and ask about delivery options\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Offers to check the order details again once the parcel has been delivered\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1307,
+      "output_tokens": 1161,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5105.5,
+    "prompt_sha256": "87556f132114f86b83a53f01747b77d437fb3d663190bd23b84a9318e8f64b65"
+  }
+}

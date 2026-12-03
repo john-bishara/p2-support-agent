@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-035",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 255,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 522.9,
+    "prompt_sha256": "42faa10d3c89ea6f43a29e3b8ba7af9a96b3705c4e8a53c93605e1d307447391"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 501,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 525.2,
+    "prompt_sha256": "35b552aa04a34a2fa9732313cfa72e54f44ff5195e8fb1fe7ab5436cecfe8044"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Rücksendung des Winterschlafsacks Winter -15.\\n\\nLeider konnten wir Bestellung #1045 unserem Konto mit dieser Anfrage nicht zuordnen. Damit wir Ihre Rücksendung bearbeiten können, bitten wir Sie, uns die Bestellung eindeutig zu bestätigen. Bitte antworten Sie uns mit einer der folgenden Angaben:\\n\\n- die E-Mail-Adresse, mit der Sie bestellt haben, oder\\n- Ihre Bestellbestätigung bzw. Rechnung zu #1045.\\n\\nBitte senden Sie uns außerdem die Lieferadresse der Bestellung, falls diese von Ihrer aktuellen Adresse abweicht.\\n\\nZu Ihrer Information: Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Nach Prüfung durch unser Service-Team stellen wir ein Rücksendeetikett bereit; die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Sobald die Bestellung bestätigt ist, prüfen wir Ihren Fall und melden uns bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1005,
+      "output_tokens": 827,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4129.8,
+    "prompt_sha256": "058a370f97238c33ee591e7df126405aaef74ed048d93b9c886380f9cc4641a5"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-041",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 488.5,
+    "prompt_sha256": "301682755f3dc484619634eeeeacf84c3bc344b7096f8c7548a14eee0f07e280"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 501.1,
+    "prompt_sha256": "01e9823272f50bf9011fc79435f28f5f44c7d8e5a05a17d870ec5add93cd8fca"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message, and I'm sorry to hear your parcel has not arrived, especially after you have been away.\\n\\nHere is what our records show for order #1041 (Trailrunner Leicht, 1 pair, BO-BOOT-013):\\n- Carrier: Beispiel Logistik\\n- Tracking ID: BL4410413533\\n- Shipped: 8 November 2026\\n- Marked as delivered: 12 November 2026\\n\\nOur system shows only the delivery status. It does not show where the parcel was left, so I cannot confirm the drop-off location from here.\\n\\nWhat I suggest:\\n1. Check with your building management, the concierge, or any parcel point or neighbour who may have accepted it on your behalf.\\n2. Contact Beispiel Logistik with tracking ID BL4410413533 and ask for the drop-off location and a delivery photo, if one was taken.\\n\\nIf the carrier cannot locate the parcel, please reply to this email and our team will review your case and advise you on the next steps.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1182,
+      "output_tokens": 721,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3936.7,
+    "prompt_sha256": "7af48c74d2009ccf1dda156422f174a2854f03e4e17c2b2959bd402b1f26a7d3"
+  }
+}

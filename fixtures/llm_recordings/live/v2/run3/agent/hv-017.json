@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-017",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 478,
+      "output_tokens": 187,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1313.2,
+    "prompt_sha256": "74147ce34e8963d657e9894a6102de1c5490c87b25ce50c798cbc621fd5e1459"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 724,
+      "output_tokens": 206,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1348.2,
+    "prompt_sha256": "ea65baf482dc71275ca4624a20a2e83a8dc29336eae4690402b00a3b89c3984b"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSiggKEAgUGAI4AUIIdGhpbmtpbmcSDGc3IYggaj3gTmpitxoMkUpleBFLFU7a1AkRIjAgQFQU7q4MLkphsw0NSEe0HI+AFjnZgw+1sXhl4AmhB6vzaNY74RxdxGDmGo9gLocqpwfBpTlbcf7XfGnZiJoxfKObWJnVmAKngzomAgJ9kGvACaYEjS9NPvnFNm/eWcAcFzoke/xQgd0AYvFx+ap24ivEt4AXoZDK15Dk8T5nikwlkqyIMnx7+p54W+E1nrLiHDFFWWLEgyehZgsfBJ3rF7jQmT7pY1L+Dpp5Dsh/lYF+gi6YkSDRFUUHYVvB6QpIt+gg0F126AnYipAh+9MOfGsLa1wnS0fiGdeFg4jKg65N4nuFlBjU8Tv91wOj5p8nkIjZpozvQlzIDRCTrl5x6+cGwKSc2v64gtzIJSn2t37aWwM9njC1QsM6sQqCQhkznjB0JGBE3jJkBeGTFhNXfWawyn0APs2oFj76bWI7UO6urbGUV2UOR3zVNlLAiwcaVxF/ZQ2ajnYU7ZcqjomSSGtSY49OpfgXKH8PTApifiuj93H0Xq2zl/bdxLAbhyPh6vs/RTIHq8rOO5kmnoJMQYwSew38wTbLpWxnxp/47SgQpOaWfwEnABfTjNKA68+Bh3tn1teAgQhahZ+0ulR70B0sHAeNMgbRSGFXhukZvoEKDNfLfmVUpc4yoKFVUBIfVS4A3OXURY74zKh/z89O6aLLbtV7SRQ7znf/jsb6v19V9ZZ7hr1e3OPGNP7Ih0BneRIe4P7oUm3E0yrRr+AzAhF0YxoYvSWwDCitkFdrkLwCab7r/86OTzy1a8yvU6RhuISbuv5aIaBTgNNPE5gK2/kSCUShRWOMClSzf0jH0dA3hhUJa/3mBe5KeuLXImTRivD/XwajYuAzr5esAlH89M2Pf+RHVp2YV08OHV/YFXH1yEALU+9rjSgEQsuBzKchyrkzBlXlRAWx+u/tpC0CoxFG/Ei1EayQdGuDxJtY7x1UiPVip+c1YoMNAXDTY3DvUw/2VgCVLdSMpG5bQiHS6QFWbOJofkwNCnXEBV1zE+pCGmJcI9QlsFM+DbSGvPe9Nn/jJi5Rc1di4+AwnmY2MhF5XunQyHfvb53lqHLlhhCpQN6hbLQEdDD1Jp00cfjm7fm4jqpLUCzvHSsSMnq/uyhcTq9pzejOtWuYAXEcdELKOXctdDpOMGsHI2xjL4a0VO+Ou2CylYOpQK/QoUPRXEJB6jK/xMBtRI6nzO+YgPXUKVMFY2FmuZ9/IzI7pTTfu+iGfluaKutEHcIVkqoM0JFm2yPRTYLd0lnLsJJUC6IzDs8n1iF167TpbfeGft2NDpDEm618Q4HrCPCXUQ0woHazmC71KO6CIhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NVNk6eQZT91zEthbUWBpnA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1035"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01V3dpNwf6DEi26qU8fvVNMf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1035"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_017RqYh3MgpBQTFzQXHBNaPv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Lieferverzögerung Entschädigung Versand verspätet"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1601,
+        "output_tokens": 317,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1714.2,
+      "prompt_sha256": "c1a6d1abd26e123e264bd7721c430959e53a6b2a06569ca33ef2d77f42cce5a6"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht, und entschuldigen Sie bitte die Verzögerung bei Ihrer Bestellung 1035. Der Schlafsack sollte laut Bestelldaten am 25.11.2026 bei Ihnen ankommen. Er wurde jedoch erst am 29.11.2026 zugestellt, also vier Tage später. Dass Sie deshalb vor Ort einen Schlafsack leihen mussten, tut uns leid. Ihr Ärger ist nachvollziehbar, und unsere Antwort vom 27.11.2026 hat die Lage nicht richtig wiedergegeben.\\n\\nWir leiten Ihre Beschwerde über die verspätete Zustellung an unseren Versanddienstleister Beispiel Logistik weiter (Sendungsnummer BL4410353455). Wir nehmen Ihre Rückmeldung ernst, damit die Verzögerungen bei Beispiel Logistik untersucht werden können.\\n\\nSie behalten den Schlafsack, das haben Sie uns mitgeteilt. Falls Sie zu den entstandenen Mietkosten eine Erstattung wünschen, schreiben Sie uns bitte kurz, mit Belegen, damit wir Ihren Fall prüfen können.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2657,
+        "output_tokens": 1190,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 5638.6,
+      "prompt_sha256": "d3159e2a5c9a804c903532acbf65b715e6e579d46c68e2648ceb1f79a637823d"
+    }
+  ]
+}

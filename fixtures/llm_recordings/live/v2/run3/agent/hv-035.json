@@ -1,0 +1,118 @@
+{
+  "message_id": "hv-035",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 255,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 654.2,
+    "prompt_sha256": "42faa10d3c89ea6f43a29e3b8ba7af9a96b3705c4e8a53c93605e1d307447391"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 501,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 478.6,
+    "prompt_sha256": "35b552aa04a34a2fa9732313cfa72e54f44ff5195e8fb1fe7ab5436cecfe8044"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzQUKEAgUGAI4AUIIdGhpbmtpbmcSDOznRjmAaOGif21MIxoMGxo5qqdUmlfu/jz5IjCVn9t89zq1H1mLavGfRXbPhUn4E2kgNgNWHdE/uugOs13Mxs14mnRkjotolg/Gnh4q6gQmAH4k9j7zpL7pb6cimUUPDmjyZ6wI1a/JDGJPsa2fVLDzxlFPbaoC03Z2UuyeojIq2lYFZ9VE7J9gZu4XTAnPr7MngibkmH+lzX7ief9f9cyZYu6iQOXbFRLBfz7uCvcoOOpGaICWBfBpVU7VVUlymHlyxgr9A1m1I8VDhPQEqR/fmSTPxxYhpnp5dQTlczsMnb04hkIVGXBBUWXlQXZwgjEtNoQHdQX4vK0b8Uv3cv3GK5GSTVPTtBUSlUqv7/ItWmfTWrsq0Dbs4eYmHmpdvbz3j4jqSDfNYPec8tWiBGPStnIw0nipiFQWbJACiWhfTlI+86gfnKM7nfTC10WfHS//XWibeRLuo8Sm4kmd+yS6+pMUZvB8nnRGJXRgmUhc9U6H69Xm2ivx1BagNfpU6lWzUpwdWS1pDL/OnCOvbXwfJ7gBQTmeW8AalD1iwjHRCAKNxhYDEE92wq56xCYdInyuiOKybDr5G3uIwMFu+mTdEACiNHc1EOhmI+/8s4qUVpthDwUQAp4oo4F4DBA8NOj084U6kfaqyYFt0VzX21bVfV6Oqq4TjfvKFKF0V9ADRCUCkwFFYRHuXImI/XPre8ILLmnv5wu6ixhR0OabjPLmy3ilwabsb8qM7c9bscnuac/nXwtcvJ7QcJlHO9GJjPq0tntGEK05P8NE5FXBogLHqPFw7kl0Z2zoPweYrAOJQEI2h2MvFWoTIkLv702sv4H8uUfWHmTWtrWJY+A5rdRmnSZHdTXVvUsHiY9e6pR1k5oQIi9NJ8sUHSJjoWJaTOtYxE1IwVWMLtO9jqJ9ByB5iTsgvmEWUUwYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01K3jxG31Fxw6v6e2cgHbn9J",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01KnnfR5nQM1yF7c2ySqhD2g",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Widerrufsrecht Frist Rücksendeetikett Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1378,
+        "output_tokens": 192,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1011.1,
+      "prompt_sha256": "8607462e01544a03c3ae07bb15a25b904f39d2826d7d381f9b8d6cafdaa47f9b"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LTDMHiKKTWmTrW2CQjNzXx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Widerruf 14 Tage Bestellung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2037,
+        "output_tokens": 371,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2476.4,
+      "prompt_sha256": "3fd4d288d2419e9c6204d04ba1242871a98cfce8d7daea5f38315b80da69eb46"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und Ihr Interesse an einer Rücksendung.\\n\\nLeider konnten wir die Bestellung #1045 unter der Adresse, von der Ihre Nachricht stammt, nicht finden. Damit wir Ihre Anfrage bearbeiten können, bitten wir Sie, uns zu antworten und dabei die E-Mail-Adresse zu verwenden, mit der Sie die Bestellung aufgegeben haben. Bitte nennen Sie uns außerdem das Bestelldatum, falls Sie es noch wissen.\\n\\nSobald wir die Bestellung zugeordnet haben, prüfen wir Ihre Rücksendung. Unsere Rückgabefrist beträgt 30 Tage nach Zustellung; die Ware muss unbenutzt und vollständig sein. Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt, und die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Die Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2656,
+        "output_tokens": 476,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2317.4,
+      "prompt_sha256": "d5362ecb85c338d08513c65146c1629f5e1fd97813e5f25d50e5cb611ba283f5"
+    }
+  ]
+}

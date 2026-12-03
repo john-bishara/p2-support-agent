@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-071",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 328,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 523.5,
+    "prompt_sha256": "9f7655803e856eb3565b82c55d800631a98cc40488f25dbe13ddf337e434e850"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 574,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 551.9,
+    "prompt_sha256": "9ae61b6a4da63dba62fc7b7ccac13c6b1f71a279d4fa2e647af4eb32b3020a3f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for confirming that you received the return label.\\n\\nThe cook set from order #1038 is unused and still sealed, which is the key requirement for a return under our policy: items must be unused and complete. Damage to the outer cardboard box from transport or handling in your hallway does not on its own mean the return is not eligible. Our returns team will check the package when it arrives and confirm the refund amount. We will let you know the outcome as soon as the check is complete.\\n\\nPlease keep the original packaging as well as you can when you send the item back, so that the cook set arrives in the same condition it was in when you received it.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1038\", \"amount_eur\": 45.0}]}",
+    "usage": {
+      "input_tokens": 1411,
+      "output_tokens": 892,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4981.4,
+    "prompt_sha256": "4d2671bc317d7b72983db032aa53aeebdb5d2fe6f536ee1db6b2159d97e9ab80"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"The returns team will check the package when it arrives and confirm the refund amount\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"The customer will be told the outcome as soon as the check is complete\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Box damage from transport or handling does not on its own make the return ineligible\", \"supported\": true, \"evidence\": \"Items must be unused and complete.\"},\n  {\"claim\": \"Customer is asked to keep the original packaging as well as possible when sending the item back\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1278,
+      "output_tokens": 1041,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5060.5,
+    "prompt_sha256": "acdec8f922c4c7a58d10331658fad14679123f8609946c6605f1c657e5d826cb"
+  }
+}

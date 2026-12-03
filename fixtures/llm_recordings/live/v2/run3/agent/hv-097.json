@@ -1,0 +1,140 @@
+{
+  "message_id": "hv-097",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 428,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 554.0,
+    "prompt_sha256": "5bfbca869885cdbafe76539f78edc23e66816597830080de987358710f10f8c6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 674,
+      "output_tokens": 60,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 737.1,
+    "prompt_sha256": "2c7540c0de8b8299b3b97869eec5f4404812dc62c6c2490aa76f9974331afb2a"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSngYKEAgUGAI4AUIIdGhpbmtpbmcSDJOxK5w0Jh+p8Z/5qRoMRwU4pzILccfsk3g2IjCXMkqtLVlpDD1D40CL62YTXi3VpA4yYyya+TJNVpBa8aMbdcgsw2Xp7cqJCYttXj0quwWRi9+X4Q3PzIsj/zny5/TRJeGbXw3j5uYZN4P1+HTuDXBmyKgynNS4L88j/ZdKaGrH9TI01t/SM+sU3lFZQ058YwNF157r3OyGb9p22iV5Wxsezhxa1tn2udQ6YsjatvqkzrRCz89hnfo4iNWC/EEKOt+vlhZrj7bk4Rq1Zx9Qneloflpt2TNtg73I0rLOv1jfS8JHCA/2j1k1YZqRQpswi9NoRYYgNyT4r0jIu12vNTbHmPmGcdZDtFVNJI0MhsvclN/hFdZwNhMXm/WtiYNEKJ3zLeKoT3R9ZaVnnzi+0G3n8sRHmgMVs22u6bNyPRMT9Mqjc+RyEI1yPConzqdCiBNnXuxU6L6P7VfPYku8Tb5xKkZlctUDI5Lb9PW8nGX+FeaB+ojhEecAgChCkmhuqqG3OxuckeTeCUHlsGmRHYESuY6j9gknLWhlTt3JSHWgD8hoDGhn2ay0D8ArbPPDMX8M4/Axs7Ldei/Nbw57IlBkg306e7gqAo45u0XfW/0S5LIc8y+nHk4nTTL13mvQHccjvVPrBcyGm2vxuvXywnYz3bgLYUqqh/PvzEVmIWuEQvCVJtCFozf6na2FeJ5PA2Tqp3D55MFqJmDZYiEAlKoZYHPL8oVuVYsex6y/j1D2w6ilrnuQZn0lFSzChmxW3VHSYRisXm96Ldl2Qll5TZLvbek5V2UOggVO4sHy0q2Z4tiVuOYzRcuepA5ozqbEX5+m7VzHFzxID6ys8vSerlZoVi9e831kdvT8b/DPkwN9BTkpWIYJqpbWOZWezbApXWD16UGMVnuu1+Jwd1c5OR0GYvWAeJSx4EJMLPEhCqEUvMe1xq7/uqJD3azTzndu9a/z7WkxRf0iMlJuiIsAkRBPqHaJpxlP4HW0Yht7K/QG47r54sozSymHrU9Eypo9aHo+76KctRsIpuUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019SzcmG9Xg1PavUQzNXEqGm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1041"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_016swD8vwMmdsLhb5AgMiEfL",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1041"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_013tBJJbxk4AupVF2Px9PQRH",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "verloren gegangenes Paket zugestellt nicht erhalten Ersatzlieferung Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1551,
+        "output_tokens": 272,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1287.4,
+      "prompt_sha256": "4e4a9c62623bacc9159fc208a5381c7248c2abcf3a72215d8611f9eba8998b22"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS2ggKEAgUGAI4AUIIdGhpbmtpbmcSDPRKL6QmUNSOZhVInhoMUN/bFNxD4iedWC37IjCeUhlx3VWC7CR1JuJnemFwf/LXIxyQBXHwdE8jSs3tuwSWbhPYifiXCGMaiw15Q1Aq9wfkn/gyMXlO+IOhlNaKpy3CXLwWPgkDD+wbshQr/q+Dok1XezK+IQ2HFGtHPuFUKyuzp3ekfukm9U5+aqs/i4RaY2/yyBmA6gG9Dfm1l5d6+A6lHRuJPOUawCw/znBY5aRpSpDiaMoZ2OyoEtClTnj84hxp5p1qLvbMZtshArMgdPrsaAXUtQ4X6wPsedegRdeuVD/v/dt0xOzyRye+ReEpxQOGXOVGshT93Ozeb2kZoDfyKB6Q3P0TCoWxTMEc1FWabmCqiiVja6ZoXMYue3CfNKXR/SC8xmQp3JFDYg0VJiZja/PoC6WcLq2zxzIPtOXjVnqIe2H4xX5ARr5ei5c1Mr6CSBrWhywABgLHdk4FhlUkCBc5F1SbT/uWex65QVWa2r4tTr1Cq6qMUWY0hJMrGs+maSVFS1UHcaZ3sRQKwVhCUKF9EjHyoHXlhc94HQzgQlRq+BFqlnrsd/rh6+ZOzKc4ShH56rF5tyeOPOFPGYlguV2G2UTRIlUp4fl9+MRVcN4zcvWUImOcLFHQdJbiHSTELIrSPDEIFYV1Fg5sMlxPKT6xwSdJaHeOXhYpRS2XvsorjENulb1HmUURa5HVe5lDW47WDcaGGfxCaEuqnkWNN9pKyZpZ3wN+09lehWswWIIIWjNp09o7Y2BtZMGql0EIExIzQR9tJSukZ3ihSZpH7lZYwle8SfaLTtZyYWoNByCEiBkr+/RjGsKcnNBfpK1pemoPCvT0Oj4lv4XgsQRQLfOPcATGWOetQQNHxKFsoPKGS3DK74es9WQYGfQ0C4hZYQX3zjjDCbvq8OV8MKzv3Wt64G0Mc2r500Ls7Gmmb6U0X/8tiN52ljb0lcGITN+V+p3Oyjt3MmZT7EshMxYB+pLeg7BoKubwNytvIUJKi091g4hCgoW8a+ljpJp94AGZ+ptgffR3xJTO4yNZCp07HqufIDpKIfRkDrGF0VuS+YwRWIT13Yov4zdHrxvbxSWQbsoGjhI2ov5cXmGlsHn/w/G01MKI4wiFaTzAizJTA0mV+Tbm0f3vMX373Ug/AZSCbUNBYiemCLJczq7viOkUUJgx2u/xe81JFyfI1DR/KHc4DvXddF+9dMu/PjdHaRkl3wXyCwBGrVn5pz+6TADmll+nrLtbrSMJSh5fbetfjjMlMeqDxMM4ooJ0EHsQqpHiwwIIbZTl/Ui5zte8BYV7cp6E6b6vvQaGcgZ+Yd6Rj4R9OLIe0X/aGcOKaFcja0quMt+LSOvtsuXTdxUTY/9tnVixY99ZQP3B0MrmS4zHghbSYazChtOMHgVB/3Jo3FutophD0R9yb99Ekt1VkstWSASiCRAG7Ck7iqDGFu2m0F1Akxm0GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Kny7eT3HSr2YeYmc7Z8FF4",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Nachforschung Sendung verloren Zustellung bestätigt Ersatz neue Lieferung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2590,
+        "output_tokens": 230,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1477.8,
+      "prompt_sha256": "5cc4510b09a285734c372bf65577e32ee843fe3775b7416141dbec8da1c36423"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSlgsKEAgUGAI4AUIIdGhpbmtpbmcSDH0jbSmF7Aba9pamPBoMnnQQn3rVlHnla+ZrIjAOImSucbQ4e7Pg8c1LUXsDweHO6+LihR2WIe9XvyPZM3bgDbbxEqugZW4W6JocfCgqswrtPYB5oZs3cLwE9Xrk0M2vo6zTjTDWr4oROzBrc7O0Db2BaPkl54duE/M/qnHgTStdsKOVyixyXBUSTiMKmr5+B1TUr4if9d4cK3dECuCF0D7IwxHjaLuo+4I/bFygpS3GyNCyL7Q/pi2u30PtNvBYcsj0TVqJHZ8ORFjM5x540udGPHWjAGSp2l6V60NEBBak3Qi91Nl40tj2gGUWGOi+xQIEBCDe5gljssX1+AY4KaFyrXLSmb+pTMmxH0Ku5syYZwSOcgJFV4OpUb/f9tAhAU6l06gRsKpWWWjvjCuH890n+bbbj5Wn2tF9/RpyZoMaQ7+rJS+iJS02tNj6Nty2Iw1E56MWdFI2YzX8TJ/rKTMPIxWI01tpm/FAE/IKknDmBVaG5smyOiXflpGCl9CeiDyn9yomt5a1p8gO4dtSteZ4yUtSlqr8K1x0WFaDVfj3KWYBybIk0TGV9FW5iZ83I30YHiY4J6AbnOJ7QgFcFkfIevowN6cccEmFlTFP9/3Dswwuh+kgb9/8yg6qQa0s4pwBaR3JU3Z4qglctT514zGbeAUVUSh17c+VB+fV+kS3eyANXIj/PEbJc7b7d7tVvJDrXTRvvHHZMXlPcxLOxgup+ak2A35oJzIquzO1sEuvphLu3Sv8IUFnMTjh7itM68mPH39xeJeSJG4hFXcg33nx5vGrv/UurNMQQVlRCf0v1G6hP98tYEhNZSX9RWb+gaeYkvSDkB8VQNK52Euq1QfoR2MX23PEjyu2WBWZECubJXaAiH8NsjJ8PXEb/DjJRy2dQOz1kijIKi3CpO795zQwRER5J4UJJkAtqu3dE9JQ6XfffvXQ3SR/nrLfqUn7k/rkoHs5baBR1Ch3TJdixo5Gm31OhlDSw18n5lZs5ZblG+Cl7v+LgcvH+IpyjwpIZdUpZHRIloM7KI6HXnRNAjueihEuYOZE9JSTZ/i96ANSl+YV+a9T9NDls5axXO6g3cEYMvbqTY7wlTp+O9j4P7OxLxzNLeaEdYv2r+XeVyRYWAbWpQuXqoDk2fGV2IMW9wmWhdwaAw474Q1MOjdPAh/KdTDUOhsGbnC76bG38ryc1xCcQEj45j+P247SnSFO6zEkVhT63Yd4hpo+3SZLKWPtDWFBibBcTd8gVTEpIECv0ioEXNCDyu/gTajQPEs6EZtud05WUQezbaPsZWxbc+Z/0WVt1yZcjIWJGU0oNNZe4dGH2sjx0Az1DqUqbtLqZ8x4WKy22fpHeB4dRLmtBgy9NCtpr2zNCalt7VYzAMPsPFHMJohuazV/yzEM6PlRvt8UVAzdqRRZ5bTSW1ZLkceBkaO+JdCW0QdkYGlJBL7wnqOeykz82vELKImwILt6rpdOEo7bRPhmA44NlLG5uMKI1/XwcxTNwtppBv2q0RWNuqjHjVDGkJ0k9FgI1gVeVrcHZkbdKEtSdwe9SHV9hkUXn/q2zItiWC6rjnfPOAo8lMEMYXWJmsOYrjrNTawU6UVXNWgsjqYCT/ZNhDT5CDh9zfn3KloBoLXBTWTuGqp3JM3Wu44epbWmQlUdNa8cpPWBiOMeTCvZ1bHwU4vCpH20r4fnh+zDN+ijTKvuI1rkVTS0DrVPVTS9h3NsbJ1O9aXSo6YAsvKs+EBTydtPFE4g1iYjwiW0vtdM5XDO5rZYSpBJhmoLTF3oRbJs0YqVoGoEXIMmi1wyLOOPPuEZE/8XqIgX6RkKSQFrGrqdy9Jkyxi/Jot/wZXJQefA/5K1jaGkecE7aHmGfk5nAaw6Yh6luRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DThkp5XK1ZWApA75FVSjmu",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Order 1041 (BO-BOOT-013, 129.00 EUR) shows as delivered by Beispiel Logistik on 2026-11-12 (tracking BL4410413533), but the customer says it never arrived and has checked with neighbours and the caretaker. A tracking investigation was opened on 2026-11-27. Policy search found no rule for lost or missing packages marked as delivered (replacement vs. refund, or the carrier claim process), so a person needs to decide the next step."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 3068,
+        "output_tokens": 448,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2580.4,
+      "prompt_sha256": "5a1cdbf4d4ecaf8b4a3bb22d230b630da58f8ed78412c3baead159fbb1ac1cc8"
+    }
+  ]
+}

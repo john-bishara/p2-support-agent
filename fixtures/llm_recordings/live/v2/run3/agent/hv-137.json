@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-137",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 198,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 474.9,
+    "prompt_sha256": "70a22e324dfee8c3dd45fe6c6330f50b5657f1f5c1dce289989ee761fc269516"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 444,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 425.6,
+    "prompt_sha256": "be20d9e4a871769ce37567915e618fda2231785075beacff534ec3a55fa27756"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS+QUKEAgUGAI4AUIIdGhpbmtpbmcSDDSY3Qk94H4hqWOitBoMC2JXzWzSSkdsmR70IjCYQIbEha+UyXnjEocp24UIiz1gnOk9bp3w32QGrJIsLSB8WkAhaVzJ1qMYZN+Q0dgqlgUA7x36CQ4xblzji9oqDVeWpOHogApkl3FGI+ySbEBeuG41GI/dzCMrTHkNvIpYarVHmwBUkCuLySepGEMBx1ezGp0lmQQJhckKBBwuS4rnGgejxRGb9XTKY1drYlwYDUVcEiT3ruDQpk/nBfMLh2yI+Vj0tI8A3bZ3qA8reenzcuFDfOhuHbqBdOsqY1Pf9LxGMwkpSUss8sSyaSe2tkKrom/+M9R1XTymnLyYnceH1SpT2Fq+wlRxE1AWlPAfI8r+GPKy3RokEqnE9i1oKtRi48Pgv2u++43Mh4AEa1BMtgdPfM4MGXRK9whAdY3av6vaQ4X/7o2nVIIhOD0JAQh3562w6T9vh1bnkrngobB0TPjEWSWPF/5CoXPxfjP7i2VChJ/FyW6smC64+yqmAoL36IyTH3e9ASYxkoL3zJN0ZFGrUhiDxSNhh45vzpxkRvucbwA8C/xAfJVUAkefW2yiL5pIMCc5fO2/oRpbdcF1kqilP5qAGVWmMtJKfGGJNAKYUwZrtF5EwFPSeUHSOcE3xGDvPFe50jCiLYowoiXONQZwV0ngtvoVN4btaxboC0CRx03K+oG7STsLXk6HNDyEFt4sraGV6Wbzy8vpv3ecpyGffa41FPlYesw3ybFiZF0VLwC0U4h4xtJh0YN+EQkEOMCm/dbG44gcT3z9xEX47m5wssoickYcfzX8uGyTvlOV1Jc302t7A71f0h7rb6AGA9XmV+HdllCFay0PNUeG/NjCBJFfHYCKb7MR2XXskFHTWbBcThdXK7V/r1/2U3a2Lk5GtYaT//xcsOeUq5/cE5r6sJm2KDvyaYFpeMILCavoG0Pu68R4hUPwgwHXR2/TULD0KBH6NB2wq17gwVIHs7S7r+ZA/BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01D1FxLBpZyXCBbVvCT8bziS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Cj2hvHrx6WE3SLMESRdhXh",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1321,
+        "output_tokens": 160,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 961.3,
+      "prompt_sha256": "bcd0e52b1055e55bc823cfff8e420e41649fae3398f1260e16be09461e262abd"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSvgoKEAgUGAI4AUIIdGhpbmtpbmcSDBCps3F6e++oV8BGOhoMPdigoclucnt2BPEzIjDQ4HixQmDr/PQ1qZuMuoZX5uqOrCZIskP1deDShHdGP64Y85KffEVSehb/KGqVpRoq2wlUkLPYE7xItxVyX9pZp9zJRRvEdN3ZrLma6Su8xCPP/3TnZTOpxJi7wx5/2B+yY/BNQ1ewgBwoVKUpRUV86yTy/fhZfvxXVr324C04BeQMpu1I+yHARELUJt6nstAd3JislSaocI0li+z0PcBGZjtxw0LkVrYcb27M+9nPqqn9diKKNgNAWrDpqBqdsUF9IierOJTSNC/Y870MSLTbZ5/fPxhlYU9oyyxzmZ6Wdp4PCx814xoCkqopCTe4J9moL2u6tbfox+lVEMZuP3q8bo9NeYTu2rU3ioNFky4AhsURAqIEaOA1bTrPtY8icOMU50Ck4AHoHL29MnLDK3rp1G4ViudAL5a2Haz9I5r7mX9UmQJteRmwlcxW+er7/41Y9/BF9cbhN7fYtQ/IRZcYTxtvSK7iV1jp67t4gG4DG7+UBA7eoY8eR2Q2RrqShDGy7g/vTVdobB63aWiUedTi0Dt4+43VZk2amasct0CZrebMiolI3qH+oYuEYftx1nf04xctkciaA6lNAWqk6RMXHr0tVRfAynK4IooxcI6E+TFVocfrZGCKSoKwcRiPZ4GJMwbdglKOr1GH2cPsyWHFpvT85q+Rm4WELw2619oqFahXLMXjpULpap0VgQYica7Ypbmxv2HOpggq2myVEqlLT8ZShBcywVWTnjsER7rwhuXkgmEONSOi/We/PDRFbgXoA1JBuOOdgQtEZhsR3na+fFf70Tvl44ux7j30sry8J080/D05GxAIbgeGPTAbGj1bcgMjHYuNtTXioj0k4lqHdf12Wqglxi/iLyLeaFjRamkDaCAcsjapVlyIu19vS1KjC6Cit7VszFYu7A5MRQoLt6aJgSX+5B8gdspHN2DkTdKbyBz/bKQj3U/grJ55bzBMcxpRFEsEllP3HrdGvDLaZdI26bQI7knbOHZjCNWP4y6/nZFNyH3nmarGGmaaccqSm35qWS3UF7lzlzPMcIT8msRtvyDPKliJLDzd/xRY3P2+WTMyaDAhAhEz56U2TJmzmNlor0zvCNdaSS1vXqinJCasH6b5bkh28IZ0endAtxcJ9fsHasUdGnsY5Y+1QawnO25BS2hZLzZ9APse5iwJ3DRoH/2LKMrHtW4w3t4Ohd5lMznSHub3N94Q632MDUI9jpCmjbvp8wkkrcQWtZ373xBvE8jr3dHlMnBBkMqM3Mq6r/9ercN/EymziEHrETRXKRlx3FdxlxJsc/yijUk8zyr7SeH0BT082O7WPReUr/cK5JRuscybpeZp55bpIXLZPKDJXQqfq65dsQJjA1Hqq0oMvt5g0jUeyyIHe5jZpolHR33x+ox7NqToWDgkaxvqZcaf/GXXk1t/2vP/uALguHVucKToBkI5EhlLO7NoE7HMzTCduuFPNT2JO2IqKOjHwZwzSv+fNxxrN5ShBYhDE7GwXPzBuT+Kj/zRdkAt7squ2O7B0stoScAR4Nk9DYEnfH148YO6EY+TI9Ts5RxO328NgVRy1My98L6t3pNKLP1R14+sqXpl2XbmQfcr2Qej6goU21W54XJo3sli0qeV6I1tu718PuefZxWdNKeWxhC9H4dMX+OeahNekY5ReFByqyFJK8tpuz3MvEFnNWf+avNU25u/rtPLdLS+4i4KjXTAaLxLXXc0d/pvt5DWGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for getting in touch about your son's order. I'm sorry for the delay in giving you an answer.\\n\\nWe could not find order 1050 in connection with the account or email address that contacted us, so I'm unable to share delivery details for it. For privacy reasons, we can only discuss an order with the customer who placed it or the account holder.\\n\\nThe quickest way forward:\\n- Your son can contact us directly from the email address he used to place the order, quoting order number 1050 if he has it.\\n- If he has the order confirmation email, he can forward it to us and we will check the delivery status for him.\\n\\nIf you can share the account email address or the order confirmation with us, we will also look into it further. Please let us know if there is anything else we can help with.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1567,
+        "output_tokens": 491,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2981.0,
+      "prompt_sha256": "187b4ef514f7bd29e470b87361eb2dffbfd0a8b7b5e2db5df105c816d5ec0de1"
+    }
+  ]
+}

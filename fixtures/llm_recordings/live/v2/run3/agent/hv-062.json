@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-062",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 191,
+      "output_tokens": 88,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 997.8,
+    "prompt_sha256": "a1bc783fd979b2bf8982b777d7df27c7753e11d2dfec62cd1f79b3a8f493f622"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 437,
+      "output_tokens": 67,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 875.0,
+    "prompt_sha256": "7ed12815ff557600de710f669c73dd58f50553f19f5c07825ebb6777054957cd"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01HCoqSkZoJHPmxMLpvC66hs",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1026"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01F6bFwnnNAG7JZ7vD89AZDH",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1026"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 772.8,
+      "prompt_sha256": "73f218eb35ffe5f8b299064e5b8febd375a902cdf0f5393326d4787cdadfe140"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxgkKEAgUGAI4AUIIdGhpbmtpbmcSDP9jgfbSVy6Axd99aRoM2Aq1Yw66g2cDQrYOIjDt3U0lo9eLgulb/dMBwcIs/wwK8dmgnFHfb3+XU4k5KSr9jKtWAhiWWudJBt9bCkAq4wjNTPffl+YTMb2icGsA9jK+97oV/FE+e8JtdFSjoD3Ny/usi9QvVEBTuhh7nF/oPNJqaa5OwkeTA6qpfqwR0XKWVrhg7RRr4aAktb0NnzPmKPWWyz2/xszmRhloIemK/lUCDDNVw1CiLx8u8en7Bmpc1712B+xT/LeFHYERvTbfcG2OaogXgoGTS4XjLzqAa6hwaLCcsI7ccP5YtgqWmuQ1DV8q6hPM7Xo70b8NdzUMkLcs9+JcyRyTDT0kQBdfz1iJZ2/P8Ru16d4TIYFvxQXbOj1wzA4DH9a+MoxSCPiw4zhoG6rWpS2SeR2wVZXD2U3pCh36SBvRmLSMAnOQHiRMTXeXkBb3dbhNaS2tRL9Mu+ogfqXOP8u1yqFTdoSnBiW+h6E6Gfe/C35+lD5yJzA6c+E9vqqxCoFe4jblT1wjLWgNUFa5XpAWsYLrqwFVWJ6nDQdXmhc0Luzj0ioKexQOXHX4U2OEeGv63ZMQezHlr+x4yqZ/COlE7han5XoCTsNUeJ7AONPIcLRpAsS01nD+PZzuH7bnhYgi2VG4TtrrEjNWrla22w4zZATjK/ECzQ6nZ7Dz/HAJ+D5TNju074k+eT+Ri5lX3XCIrV+1hhy3M6WdMEzboV6BCdQ9tPsAkR7sitonpgpE/pTT5hMq+tJPd5CV9ppp4F3kv1VdjjNqk9sTS0gVNI7RxnlOfvRmcMDpf0l31YH4krAwaa5Jw6/TkQ2IDQw6gaJ6m49IpzGC+eEFUhB7DJ3NzpulqfiR4CPIYFwNadg0fJnrU3Ite+mxoAiy6vYERMlYxE5ADl3k69aXPRxjU5HxDom6IFIh54K6vsL0eHCxUXjZIlfbcIiv3NazFfQcCi5Q3WEYYHlIedX7ITWUbx8dKi1Cl8J7/2b8XD0vfwSalv+6RLVOZohLOXZu3GlFkFZ8vxzxYSzX3yk82V+HAbZCbGWOcX9dWu0lON/BrcWjOuW8dv2DdK+6aHX9gPnxrfyPOMv1ihp4NGdfocCyzFd77bN4fjU7fNcO4g0WedPE6nE2eqsAETeg65guQlcTfEn6OtYdfOr/LFBpQjV4ZLJsZVWJFX2jO0Q1joKZ1qj3uT5aj0pWM3YqeOX88kaQ3YfGIuKahsU10knJmSCEONgXMbh7B8c+dYtU1AA4nHOIMeUrhP5PK5Ev/aYNdv1oKTpoR/MRtbWe3F6FW6boCxahzqXyaNX8Pgnq5r7xZiian4Xa3l38Emgpcx9cqHpHW7FLcQ3iLMWAxmTwUo948bNqJyQhQS1GZINFvuyrbs8IZ94rfpV2iynIvYZucMKyk2Va1K+yZXoT07JfEg5M5UQi6eONtTXuJGtACuDLvpu3Xav9mlJi4WuzykerSS/lUYsuD/lt79GpMRyivUCckey3EDZiIuwzSlrR19XJFicI6KWdBAim4CEmACUmfM8QoysWKcDKzDwAl0xPSXzpMWVIjlDvlhfyp+ZnHGlbt5Seto5S+Vc5GdI9K9BRGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FBTztKHzDjdaX8YYWtXuwJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "order cancelled customer did not cancel reorder"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1758,
+        "output_tokens": 257,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1748.4,
+      "prompt_sha256": "3307f058c79008b9cf3b738c46836e1d37906f6e8d7abe01bbc23707f1a8cb06"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSugYKEAgUGAI4AUIIdGhpbmtpbmcSDJ6tK2W8h0GTAhKDsRoMy2YE2rJuhNvkW8YlIjDycjkW+2P76dwAm49/P/b3G9ZspxgFJvjQsHgSUKY5EI6HpEHNsgf0hgzqu0kN50Eq1wWo2/J0iDBSNzo55w72M2ik6EAE3E2zOVTbnchDwiX65g4Eq2gHR/gNA3jFtlXCw+4Wb1jeWM2MXB9QXZYxQlaB/9qkXWHBGSMDKr6ZDhfodd6UdBA9yNDZ+rQuS0CNOek2wjw2w9Nj4QJU3JAdv1l2PT1VA6dyKpkptzWTBW0VGCezk90NXekkQvcQtgoaolXlz7CqhUffDIW23kEWHyoh8T/cdyYtLVuxhSWkBkxpR0WdqUbCHPJPVMJSkgQhd+FT7Eo0H1iqTxT11K7z8cbpmY10HuXowUFCGOjvQf3TWPdHXo1zCx1LFlZ7HqYix4jgODhTolw+KLpKcoyWz9q1SK3dWJ10qmrsAxV5b4F0qzpqgN23Ht4ZuNbmekit2kIl9/KBPHpHWke6TG33OCpUod6T8C8dhJIcFIwSJVaO2tiZIGIX16/2UxEDNvddFgqZEk97MctVeJ2Y57fRQRiiSmmBAaRrjgvGe5J8KAXy0gFKV8hJqp3+a5tJy4F77l21Vx0eEnqXIGUOWDXkyIDNsaH21MnXrV6t6Zk51nCz1jAsj0lpHAwLxvci8y3gxxIeqZfXmyPPApid4qna7IXlKmN8aaTRf+G1RRRFK5xi8g1nT1k2XPDHV+DrkPSSO49XDXM5+Bpe6zhk47nSL6xyVrvoZHbPalZeB4rzqmGeswe3yq9nPgm1fMfd5J0byjiduWOY6uL0S6uelBLT+gxyyIB2DVmyns1nzCkO1ISwll+GimBq45DT5nPo3Bnrjw63WWaeNcRLWGMN3M7UWs6JQUUsQloAvPbH3O7Tqe14blV8cObCWK07x1CDjO9dxLexh9NwPM3EeANuQZBCIPz522yme1oHwSiIA+NNj8slD0dfFx8RGwda8cMEuxoznCw/wIMqS0Vp1ImIED/V6Z+rRepDlkNSSoFKcFOnwI8vD/BzsgZGC6sNBckMiaQKoGYo6US7Ype+GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LrTafnJrGwMAdMgtXGjASW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer says order #1026 (Kochset Duo, SKU BO-STOVE-019, total 49.90 EUR) shows as cancelled, and they did not cancel it. Order status is cancelled with no shipment or tracking ID. The tools give no cancellation reason, and no policy covers reinstating a cancelled order. Customer asks what happened and whether they can still get the item. Needs human review of the cancellation cause and options."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2269,
+        "output_tokens": 238,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1513.9,
+      "prompt_sha256": "b929248e335644191653cb139f29d19524c7087bc749432c5660037994749756"
+    }
+  ]
+}

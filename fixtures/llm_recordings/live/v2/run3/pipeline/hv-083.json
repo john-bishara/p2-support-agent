@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-083",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 124,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1005.2,
+    "prompt_sha256": "91b4cb2f4a0dac04833f9120369ec9330bef72dd89fcf99b0b967e582527dfac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1133.4,
+    "prompt_sha256": "62a51d30b3caa135a9fa2eb839d7b852c0bf42c295811e98bc53395ae33362ff"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1052.\\n\\nOur system shows that you ordered 2 Campinglaternen (SKU BO-LAMP-028). The order has one tracking number, BL4410523676, from Beispiel Logistik. The order was shipped on 2026-11-28 and has an estimated delivery date of 2026-12-02. Our order data does not show how many parcels were packed, so I cannot confirm from here whether both lanterns are in this one parcel.\\n\\nWhat you can do:\\n- Check the parcel when it arrives on or around 2026-12-02. Make sure both lanterns are in it.\\n- Track the shipment at Beispiel Logistik with tracking number BL4410523676.\\n- If one lantern is missing after delivery, reply to this email with your order number #1052 and a short description of what arrived. We will then look into it for you.\\n\\nIf you have any other questions, just let us know.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1135,
+      "output_tokens": 721,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3443.5,
+    "prompt_sha256": "d9e50a3bafd5272788e4c3578b028e5e435f4b21b9aae34177902c000583f51c"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer should check the parcel when it arrives on or around 2026-12-02 and make sure both lanterns are in it\", \"supported\": true, \"evidence\": \"estimated_delivery: 2026-12-02\"}, {\"claim\": \"Customer should track the shipment at Beispiel Logistik with tracking number BL4410523676\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410523676\"}, {\"claim\": \"If a lantern is missing after delivery, customer should reply with order #1052 and a description, and the shop will look into it\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1365,
+      "output_tokens": 869,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3675.1,
+    "prompt_sha256": "b26834ab27aa59606f9b596384bd28a169c4a602c23c1232e7102a2a7096dcda"
+  }
+}

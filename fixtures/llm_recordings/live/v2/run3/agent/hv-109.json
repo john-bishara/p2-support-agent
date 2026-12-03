@@ -1,0 +1,63 @@
+{
+  "message_id": "hv-109",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 173,
+      "output_tokens": 70,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 856.5,
+    "prompt_sha256": "4563d6931c76b063bb9ba578d9eecc8acc481434b715e29fd673094b8bdc97f0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 419,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 492.0,
+    "prompt_sha256": "1d95c8b3816c7e062954c02503f3de1ff53ff92785a4584e1447850cd15f5612"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSlwYKEAgUGAI4AUIIdGhpbmtpbmcSDDpfJAYT3z9OwcsfABoMauiyeHrMrvAw/upbIjA5z1J2a1dhnf97zfBOhf17S3d3RGnliJ3/urVn6lmEwo9LNZ5TTe/mssfUKlQKrkEqtAV3HOjfGeCOTtih+0d134ob7zd4ggd6FgP8PrtIAwlOO/0viGnzGJ4C1sFiCsaRE+j0oRCccL524KcuLTuDO4vsCLPRTKXmUtz7pt3dwRc8uJ/TMEhnTqujqiCl28vgF1ku3n76fqOjzMmbm9q30OL3ViBYEyMprMPseCh6W+yR8QHf+bxgTgAB25BgrLn+sn2pnFz6ca80I9Q0xkjgdNj19OQzrSZixw6PGh+25nxcSnWx8Lsa/OVQ6YPyuqECYP9Uy82mV+PmDrf8SMkKQgGxh22UXbRv49Q4mNZD+qPNDoNqD4xASFM+kTSCtkXtzoo8AcQqTaciLuWZWZ0/hULHXLpLYZpQbLohR4E+SZ5MKVJVYWvmSYwWhywqZQCO/C51fX+imFIWgl99rST2ca2QgYsrc5ytXzRTBRIeDRvFwx3lMUQs3urPxd91C5PKaY6bGwNPU2H13Rlvq4sPnewFyFy72xzZIb4c++L6qYKeYBsI11ynd/ffc1x2hojjxdi7/1qmyc8qQAWyCrp93r1b9MjqtW+vzD2g3PoQXuZ7uhf1HiC8s++GhXac3xgkIWfGktXAYZWkutbR9m6HsK3UUd5fA3Saq5NjNheH7u6NNeYokespUt5HF42Mh7Q1BxFa/bQ0d+USbK5yr+v9eRyy9OIqLcOBiObhxlh4DeDrgffV13ABKu5D5OZs7HSewid2Fyf7Z/91ErdtWlyjlwe7HXuiUIl8yQlao24erBuVcWRnUonCncLUeTVnnKAa7C4EcKI2uyibB8lxi75DGzhid6k/bF8IO29ON9C/FUZQP7Ppi69LceM/Y2oCVl3JycfaJw7pVrUOiecYgw8szO1p7rMlnd8lM1pG54tS4gmeO+sdwOx+MCYN0QhCPmbCv8UC2lE7Qw7ccXbYSxBBlNDUvNwMSBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your kind message. We're glad the replacement process went smoothly in the end and that you're happy with the poles. If you need anything else, just let us know.\\n\\nBest regards,\\nYour Beispiel Outdoor GmbH Support Team\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1296,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1231.7,
+      "prompt_sha256": "24acfbc9bef38958f2b982f5a194dc5701097dd3d6b938dc3512865fb2685f0e"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": []}",
+    "usage": {
+      "input_tokens": 591,
+      "output_tokens": 419,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2564.5,
+    "prompt_sha256": "cc20f0235368a92d3bf9972714aa0304f97176e9f3ab6449663c466e0c968af5"
+  }
+}

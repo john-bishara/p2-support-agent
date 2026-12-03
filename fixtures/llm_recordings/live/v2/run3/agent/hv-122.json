@@ -1,0 +1,134 @@
+{
+  "message_id": "hv-122",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 460.8,
+    "prompt_sha256": "0fcc88f4b54973cf27c7936c06c80d60650b9e936e095e377a6bfd645239d2ec"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 485.1,
+    "prompt_sha256": "f07b9b4bff6e73845c438af3ed8638c2e403449f637976d965210f81e1d3d2bc"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS6QUKEAgUGAI4AUIIdGhpbmtpbmcSDM6FSx2F66I3C2/haxoMQ69LbxtDS71fYj5cIjBVTuyU9gX/ZY56WAjoBe8NGcuGdKkrH+0XaLjToKh3cPdSfJj1ULhTNJCBw0b1rNAqhgX6gGdaFkqklKo8Wibi+R8oCjY9Ak33u7ByWvqHcmoUBySwsKonb4LOITwzhdOBJky0vSKFd/FUfb9Mox7vaRVE5we3CHz9dcq1nG1HIe+84lwEMrTRePBjs4Z66yGaeqePOa8xecoMUoefMi6V+mzAxOY2dZrf10B6yZZgz+Pm6qlWJ/xpS5CmX9LkzWEYJMYTfYynYnjF2M5o2Lei4ZRUMUzttAy+bvByaYumMmEj+TiLq+uRYoWjorjXTc+fc+xzqfU42znLcEW2Nl4FrHVDmup17DaPRHy/idki7rpjgHKw30+Lwf3ZP/AfwakKk8Cffrky8cYq02J9qB66v5yi2FLT16uY6Y9Ev1PAWveptLcplsQYqZ6jOr7iDcN3bg4dlVMCzYOo1Clk2znLPiDn6YrGcgmH3ebqOqnZruVJuzn/RmbAThX7lnT/JLgGaRLxfxdO9CJkPPpA6jCNhbopwEYw1VDc/M2C3pJ35rxa/qw6DZ43cXX+kw+2zsp+rfmxb4De7Kb+93PCR1zb2LXkMGFviOe/GoSnBOk2BG8InIbd8GC/j1HzOWNrFLViuDSbaFkJ2JvwnApRIn0lj+L0NozgW0zSMVa3sDNF6GgOKYd5nZNPsjPnyWY3u/jGSkysTDNWHNzrwcIPZ9Bc0a391vcUDuYEssOWKI35ipyIXFztGc3TF62UYqPQxJriLA61N5HjJX9ue0M07kxcRyUsKH3Dy4m03Cy2p9orUrhel+tevkriU7VvzE1CF61NXu7sY4GRLsUJ/H5jWDW/pEZYEtchWD9fSo/kk+zVQqyxcabX4zvTb3Rmb62MGBm8LTuj/L5iZVBrV83EjRvcg5pQThVre8I6GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AZDETUqPAVLPWGDL8GMBnd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1049"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_014DP65MziobPWXYtFUHZfst",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Rücksendung Etikett",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1342,
+        "output_tokens": 190,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1285.1,
+      "prompt_sha256": "895ffa409f20db18d1378f07b1dd92aa1a0ab03346da578102586bf06017ed5d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS6gYKEAgUGAI4AUIIdGhpbmtpbmcSDI2vdgcVYst/1+/fTBoMjlnZGUa4qOyrz9WUIjC9TinAAQMfbFR0sG0TDMGX2pIpekf26QsUdP0zhpJC4kY2aNpodBC5X5BPBnGogp0qhwZhw67icLXdzDtbNUCUvR4eD0XEmfV5C8Kq0kcFEmN6UhqStPBI07gCCYKoXt1F8aI/eEu8ZY73OZByBmyk181of5J/b8lDadnUwcV80CAm88sJQ2P2HWaLZgfYgwJGjulrkZ9FJrsfieOmZ0SZXtZNwYulUmGnbTLnCpzMbxqwZt4jj5Bb2lxGNoS58pOlwuvk4RXVJ6QOKOnVXZ/1PMxW02pF0v+oWqmYEUePfANOelgtFmneHSbti5aQBtaqHLeQG8Pbdg4JSnDYw9Bg0fw0J3GAKBRhhdBhHZxAKnkUda6Wfp+MCTBf1whMal6In1xCYGzTWxm7SWn1DTSD1tNswSmshguqfEIH4Edls6JLjm45klibqt8LRqwmjZ4vcjnxCqu9ereKOZ4SW4cfHAqp7ZR5AZ6xhTC5Tu1Zugbj516QuH9hgE7MoLD5NXeMKyDGRQEaGn5Gdv6dlejGUtyf4Dat7WnOnCGGiinx1DWBBOP6xhie2WpGlWcEZwna+SLcIEoURN3IXd6X7tq8QS2W1S6z45RpYO6t/BCZq7ZEGyqN4UOnFB1OjQSjjLcVWSL4sO3TvEp8QuRP7EkI1j03Siyov6vujQbo7y5TOFpW0hukJIS/uREGroMz3NIo/qEjkHBB2uqzUgcSsitu72MMYfeab3MrEwiOpOJsgDX+z3bz3gppNUZGpWLrKNwfheCZKwy8s07PHn5hHZP18w4y9FI6/VmLaKejARI5g8Sm1DpURAl6ComHhuBHGZC/zyil17Gkc2R8cw5n2Xvl6v9LAR2nzdpe5cAbJk/oGsI/VaMXL9xG6xdtK+uuVHdt8eW/o4YXexym5MtMjbGusCRh3rExr8c53XP6SZv1109rSEjVUXoqRZfqwFFkFSB4ke5IXRdAV1TgQU3S37bG5LGn1Ls0t/M3Pw7yyCOPZqx3GL45zoDE/YWwU+OMCFs6Q0SKR/ag48Go0El2PYnysD+/2CEm+6z5vopZ7YjoBCOvROQj9eow+zqNtyL6oE60YxjbjZPjmrQPGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01X7uCY3CnLzHd8p84oFFfrE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Widerrufsfrist 14 Tage Rückgabe Frist Zustand Gebrauch",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2193,
+        "output_tokens": 171,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1183.6,
+      "prompt_sha256": "f0b50454e0aaf6a7191c755ee82db76522cd65f189ab1c31ade81fce28bda972"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1049 (Gaskocher Mini). Die Lieferung wurde laut unseren Daten am 19.10.2026 zugestellt. Innerhalb von 30 Tagen nach Zustellung können Artikel zurückgegeben werden. Die Ware muss dabei unbenutzt und vollständig sein.\\n\\nUnser Service-Team prüft Rücksendungen, bevor wir das Rücksendeetikett bereitstellen. Da Sie den Kocher bereits einmal ausprobiert haben, wird geprüft, ob der Artikel noch den Rückgabebedingungen entspricht. Wir melden uns bei Ihnen, sobald die Prüfung abgeschlossen ist, und senden Ihnen dann das Etikett. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n\\nBitte bewahren Sie den Gaskocher mit allen Teilen und der Verpackung auf. Die Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung bei uns eingegangen und geprüft wurde.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1049\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2612,
+        "output_tokens": 799,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3951.4,
+      "prompt_sha256": "7a288aba04834804483cb8412618ae2d6a51b0d202ca56b42d955895ee3a0771"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer may return items within 30 days after delivery\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\"}, {\"claim\": \"The service team checks the return before the return label is provided\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"The shop will notify the customer when the check is completed\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will send the return label to the customer after the check\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"Return shipping within Germany is free for the customer\", \"supported\": true, \"evidence\": \"Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\"}, {\"claim\": \"Customer is asked to keep the stove with all parts and packaging\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Refund goes to the original payment method after the return is received and checked\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"}]}",
+    "usage": {
+      "input_tokens": 1744,
+      "output_tokens": 1266,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5043.5,
+    "prompt_sha256": "0c18a0239d4d0984f1ec65881d1cea8532cd5f99dd9ed2a7285eb5c6235a9a59"
+  }
+}

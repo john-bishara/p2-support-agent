@@ -1,0 +1,144 @@
+{
+  "message_id": "hv-026",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 269,
+      "output_tokens": 44,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 597.8,
+    "prompt_sha256": "8bdcf1a09b839cf9eec1fdc2ec267dbdf996d5735deefac9c6e4c4c255353c40"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 515,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 471.5,
+    "prompt_sha256": "b4783f1ea1b8082f8d535e2e59c87e8160929d8656a4d86290a864145c04699a"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSmAYKEAgUGAI4AUIIdGhpbmtpbmcSDOmDKJJ1LjAOmlvE5hoMSKDov0nxOUAOx71cIjA361mSsuXymIPrywIcGI0MzVsSsagCB+XfOqiun8p8pqJz4u2Jps4Ua1DDyXVGgxcqtQULE5qycfoNVqm0I9M8+3vAe9zPkwB4XFHNL2ZkJFrCTOBP4ezaZG2LoQnnAWRE7/bj3tE7Z90IMMReblOTYUM5n9QaWCU58zszBnvinYE64PhZSWvu2olhx/vRJPprwCKSaGzkdxvbTazJdTX1V1ZrJ56K1hj/Abe4Kh8VcX2vbZJVMtai+vWFsnyQpo1NKtIj64AxtOKzBjIPoraQXsbXFr6K4BYo1OYYZNTsu2ilGbVCBJiRCX2mTqtkb7Kx8wfR/2JamPOHopV6v0AGBGYko5MoaIewt7qH83Jb81nZTOgDzqphPYDgnrsh1VV8wFFk16dnlFUGqRPkMIEcAvnVBOgfLgRithe+EsFxxTfPLhQx+H2Am9Y+0p9Ca3DzyIta2Hw7ccw35DzdiHmSKoVyipr8/7FH24yTb0HEwukTpOOscXL/NXCtW2oy8k1I6MAKePvwWP7lMm5LdPnU9abjMRsAWJjGwSKz2xcDrF1NB7eOFc9yg0xwE1O0RDdO+NbYSSo0emTvoqllK9ZbU8QjtixwnSxOBS/Tk26kXwj1C+pz0cLMHSsNicckXOD+5Orp3YxymUFHltWe7KBkqNYYxg0KvsIGMxxQwFMKyN+4HH8qmZ/DyDjvlco0bwYiN5NtA3MLCubhI15S0695uw+notSh+0pbtqDxhOmJApxezn7lckyE/lbETPEUO+/UDnC5XQfdJlHL1oaEYUo9bRp42uZSJyeOu2EbWxvl64DgTtcSmDgXWkeWYQ3cWAeA+eUSNOqUILfoPmQIoyeSQ6UpDa9CwSTR9jjraseXXYj3o0oNFpVmXAKJn2RwUyzpSvAUw7/jAHQtRQx6OsrXbVUaeVHzgm8eLWsS1XRF9GaK3Uh1kgJwGYzZC+ou4pY4NhyyUVSVrs+Svh+JjTNJM8qcqiciIqoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01EPGUFemSJD9ZsjRayAkHum",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1051"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_014sr6J9S3uTxGcSQLoMZG3p",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1051"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1392,
+        "output_tokens": 172,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1175.8,
+      "prompt_sha256": "bc67f3eefcfa2a0873671feababc6f972f79add90f5e24cb425ef46ad912ce28"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS/wYKEAgUGAI4AUIIdGhpbmtpbmcSDCmwXY5KcaOQ5XVOORoMKVMJnqNAYjd7vheuIjAqwqV3PNXL39w4UTsh8atOd/U2D2d4th/nVv0z0dUW1ChELxTu4PcJwPg33DN51DEqnAZB4HvmjTleHE03WFKOJq6KjlW/Bki8leOV8jpebSr9odhrwvCBlCm1cBSAMIBrkip0Uen2Myr27YAHmVkpHfoGX0b7VLK7ph37S50/tULjypmNWdVmZ4cHLULs5zJYzj8z/+/AvA5SyBMjaKcMfSOHIPBPAJNvzymFByg2ekflYkf1QZJtbeyc1hi8FoX2pX9Zdx2Qs1YrkD/twmy4P6M4JC3uIYGfmfir7cjr6U+lbLyEiquAyiQ4HCDIXYtO3muK4eJsG+tnfS0LoDkdZkjihUybV/g8O9ACHThV5WhgbWq76U6u8KYRcc0JMI5m4dbm0ibqdXwBXxEGSFzBQXFZ52bMPgyZQjIf/ZRprSgfcDW/Q2Wy3f1YuhAvglKd9wDODL/WAeElq82FYfpsDlqoh8tb4TdI6DkzGjIEqzqmaRCclnMtcgzwFsPc7KRHWIIbX5ogjTJIPFuGeyE3f1KIWtphg8pO0rId2Levc+LLCNBARYD5T292iHcwDa7VYhY3kvtKu8m/9soPomjgEP/Dus2W9oOlkUCywffPE9UkWUr8OFYHijcQZpha3loMF1MI+tFkPSbEiUfzgQu9cRejMlXXwUbvIMC/VQ+3wAwdjZk3ehTu32T3SnUcC2HdowtEi+7kilClSg2hFTpMEHYEUVa2Ndvs1Lgn4o5UQhV0OvrIwj76/YYU8o/3159F8LwRd9JdE4dkzKcAvAlhHP6xoHRMLCMnMzszlNUaCDv9OWPOIYDVFhfXzlFf1GJHQRa7gzrPS8sPMkqzK6qgqDM/vtMRksA/gXTVTYulVAXsKEjAzrUYHwxuyYrlUNzY2GQ6NtJ4zFk/ZXtzC6g3rp+CjSF5wMZAu9yqaXnxqLcPhNL1ZOllfvfij+iOfqfAdQ4oQkkhISZoJX+4Q6ldh3bX5YxJpZFGLHAEkN+Hn/w+yRoQXvULwRiWylxVSwdbwiAQGuCYFFUlhM83GcYzPI4XdR47mgQtO6n1TeXNekcZsmwfzxRwllXU0w7j9mIg1FivYMIxRIlsK3nF+7HO5EA3zIixc9PF+HW2G23SGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MvSEEHV3Fgj9gEEYAMVaHA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-LAMP-024"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01CeuDbT4PWvoi6zVqW84Zee",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "nicht lieferbar Bestellung Reservierung Lieferzeit Nachlieferung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1907,
+        "output_tokens": 231,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1386.6,
+      "prompt_sha256": "fab20cbdf507bb304520d6c0cca7b90b5e3a48c4e4d2983a0dfe41a8acb66786"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Unsicherheit.\\n\\nZu Ihrer Bestellung #1051 (1x Stirnlampe 400, Gesamtbetrag 29,80 EUR inkl. 4,90 EUR Versand): Die Bestellung ist aktuell im Status „in Bearbeitung“. Es wurde noch nichts versendet, und es liegt noch keine Sendungsnummer vor. Ein voraussichtliches Lieferdatum ist in den Bestelldaten derzeit nicht hinterlegt.\\n\\nDie Stirnlampe 400 ist im Moment nicht auf Lager. Ob für Ihre Bestellung eine Reservierung des Artikels besteht, kann ich Ihnen aus meinen Unterlagen leider nicht bestätigen. Wir prüfen den Status mit unserem Lager und melden uns bei Ihnen, sobald wir einen verlässlichen Versandtermin haben. Sollten Sie bis dahin lieber nicht warten wollen, teilen Sie uns das bitte mit, dann klären wir die weitere Vorgehensweise gemeinsam.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2620,
+        "output_tokens": 780,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4116.3,
+      "prompt_sha256": "53f85910527cd58554ab0b5dd5dd20740c5099b5d7fbacf79a0217e4e965fb5c"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"The shop will check the reservation/status of the Stirnlampe 400 with its warehouse (Lager).\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"The shop will contact the customer as soon as it has a reliable shipping date.\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"The customer should tell the shop if they do not want to wait, and the shop will then clarify the next steps together with them.\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1615,
+      "output_tokens": 712,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3510.8,
+    "prompt_sha256": "f8a1c2f8bd8f5e7c6f7ed7c7f98ddb2134bf2c66a985420421add543d323c5a8"
+  }
+}

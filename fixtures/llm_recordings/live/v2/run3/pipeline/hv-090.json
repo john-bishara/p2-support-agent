@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-090",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 298,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 876.9,
+    "prompt_sha256": "58e09486a4487422358cb8c7545cbd0cf8abc4ab7491d73f74bc08cf0e0dfd53"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 544,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 502.0,
+    "prompt_sha256": "83b41598097e9f7a04e950ce6b3ce6d08654fd4091ab9b123ce53b9889053d1f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message about order #1031 (Rock Mountain Boot, Bergstiefel Fels, EUR 149.00), which was delivered on 15 November 2026.\\n\\nWe have received your request for a return label and a refund to your card. Our service team reviews return requests before a return label is issued, so we have passed your request on to them. Once the return label is provided, please send the boots back with it.\\n\\nRefunds are returned to the original payment method after the returned item has been checked. Every refund is approved by a member of our team, so we cannot confirm the refund amount or timing yet. We will contact you once the review is complete.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1031\"}, {\"type\": \"refund_request\", \"order_id\": \"1031\", \"amount_eur\": 149.0}]}",
+    "usage": {
+      "input_tokens": 1323,
+      "output_tokens": 601,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2995.5,
+    "prompt_sha256": "fbbc2b98e458dd8c141f43073f0cf2193ee8c9de7a208190e0d31bc1d41d2bb3"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "message_id": "hv-053",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 208,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 455.7,
+    "prompt_sha256": "4b8e8e90d1bef4ed7e802fae545a5f6f278dc36198719254c7bc67caddc517b1"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 454,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 660.9,
+    "prompt_sha256": "88cdef32f1ce09d227bf70f92b8edf5d2c42db59db355e8ed272e5efc082fc26"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSqAcKEAgUGAI4AUIIdGhpbmtpbmcSDM//GekVr+W/RUKZ4xoMG0zUShE1gxxj5tb5IjDCTCgdc4uCiALIgEK/DDimngKirEzaU26WjxSuNE+kJs9jVypWXtTea7SakqyctJAqxQY5/+EJ83K+ULEZu8yPsZp+joUSwpvQNFhqxBXgE/+wu37DpxR6Nks91gi4wQvCrIA67HPcuBgU6f00vXG+BuiUS00ZD+ZLLyM6c0nAugButyIdUIBAABM0oX4LqvcBiApN7YPMNhiQYqNKixgr0dr0chGL/uhHc8Amjjh27Dxb6f6DCmPcVcljHPOeFClBcGf7swOJ2qLnFDLaiCIduH8r8ysik4tqEbaieiU9SeXuL5wXwJ4owqnrDsNPdSucLu2AA+NqGqtRURqWxb3soFvuDvhfsvkPK+wVtBBbJMjY6aq6X7kSLI2Xj0m15xtKBaCrr/JhajhL9vyFrL5SolFwQody+iaYVPnMLf/0LZYmhXI/oY0UD2ik4S2YlN1BhwrQPwESeqpr85cmFdtQEpeZpPC0n4jNyP9H2niVeC26Gf1RbFiGrZiTDSv3Xs+hMqiUESpE+3ZGwALflalPX+5uLnBaWdZBiWn0prWpoaxc+DYL3uUE/WBW+qox9gWU3/aDQwzNy0RYwQNYj9uBhkrS/FKxz3bZkKVbf5nssZDTwkrm9ZX962tMFXL3jUg22OZwXcTXqcFj52+W81j/H464aL//kP8jENBkkV+7o6a8FPOzM8r9dDIXoHClY+omeztadeQVAOuTg2mZ1P+VCvJYhJ/3HaIXYJcpnOby8HgXcSDm5NtteGHPKMtFSKmX9gbPtrjTjP4amfe4JP9qk68ms1JpKzlOrM7Bha79wCY3pyXekN1i7qBes6Skx5QZYy5YUXKAj0GSIQ4813bwan1I1ZYOy8cmUMLbLxaUQODib/6yhS4nwg8UUbJOW1S3T5NI8GUx5JIo9nWJOcCCoYEMi1r14RWoYaLlfNOnqoGkTYo3deO26KNMIIo++l9pAjmCHZi7jK8ddJefzfMl7f74b26yv1ddV+qaswOKCMVpKga8paglEKRYSWmmJTeWdt2CSJWmxTW4pTBx4EynoTCC6snmlRl7qbgXyY2M7xk5paeZ2YILz7+GXaSoSf4HpT8xizc31yyKHjSrWzp2Yz73wDPpFHuS3rgftdzUqnZsjFrXRpz/nMTAuqerDLsOZcsc8ZShdqypldUXu2W1SIi6Bkg1qZgYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SUuJeVXE22YtZdtXzQRRh9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1049"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1331,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1115.0,
+      "prompt_sha256": "7e193ca1fed9b3909aae6778b38412ee770acf11faedf4b08c81f03df4010fc6"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01KRn2UqVegZ6ZPx5y3S7jeW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-STOVE-018"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1732,
+        "output_tokens": 56,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 633.0,
+      "prompt_sha256": "6fedaf33e2491e8ae0d43a7eea2b837c628cab93a2820283bb5a447b51294781"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxwYKEAgUGAI4AUIIdGhpbmtpbmcSDAnp0Gb/tZkwfCzvqhoMhv/sVlgYpeNESNluIjBIAaF0f282DVkdZpeQc+9ODlpSZwAZHGFrQsdssumz2kwCmZci0oqTFtGxvGna8Bsq5AUHqw+ABeq6UfW+MLEOLmw5Cw7DmhCMBUArFdSjR60/U6IwXqFtMbWpRLiWHyvAnfvNLrlLDkaJOqqRWsWMiIA7Ix3ZaKyvPZ0wiec4EqRdsFpqQ4vVrVjQOTUHtPLfsMrENeOnzhXdnnpzqQ0oWXmE2Wg/eJ/L3VPcTg+MkiPogTLodR0TTFDUykuSQnhTv3V3mmnQAMVyBTjScUbzhXJRciEixROEKmxj71kiHKf5V7BCROstjf4aN28CymYTnA1I1K2ixV+Vd1zRsDxytKP394V0g6+Z7NZhJNrJl6hOWpWI70JI88hjR44wx6Iaj5VK8jlkBV1QWWSH78Ho5OWlVARV63GJVkgNXCSePhU6UpXsK8fBQwKO47p2lVvkTVZh+5kqVheh9Z7k0O2iwq5rdaIZ7V4YT4tQf0ydI867UV40waZC3ZuXkcxNmXvFP/lH4FpXofQzPLApwwk+p3ynKMSMu86hqPXjPGmjzYGD3xv3j+rW+ScFCCO4FksgScs0G3bmxb1PjN1tJJGPozkjNGi3UmW5se64betLJX8bDfIe30HYV4sAfOqq4AFU6b6OFlN70GZD5aPpe3S163NnuNdzdnhH/MqBSJqWTQi7cfGBxFOq1xL2Ve67dyfIPelByeGFgRAsyPuR0aLratdBihgXg3twjzDcLGg4K+TyrqnK2bsnnV7Og0K+HS9sq0KBVgmY4jGircJ2VNynQZkdovZQlVGcmMp3/9xeed0LchQanDcQUf3GBvpa5NXadHG6IYSiIeCuLIjBOSxOAjHGDu1GghAObjRu0wLXzyz+0YzaLkuWIMWScgwGXWIsxqiJDOUHBHd7YlNScu36AzSAH3lnONMT/2vkK+326qX+0NVUIQf+rVd4mb0dq1x+JLXLn5XEEysdPEXdFvbhZ4EET/3s21ae9BW2YT+z/RWrkF/c13+J7yqFDFFGCwUA/lcZDBOpR71YLkI6OT38pO7XiyvOxBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JZpJN2HgwJe6sXFuQyUTpd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Gaskartusche Schraubkartusche Stechkartusche Gaskocher Mini",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1912,
+        "output_tokens": 149,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 981.7,
+      "prompt_sha256": "e175937bc40c3b172e3122ea24a6754b9ce54fd497ca5300740196025533c4a1"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQShQoKEAgUGAI4AUIIdGhpbmtpbmcSDImv/YvOpw/8yfztUxoM+Ly6kMsit59gXcesIjCPGP9iQHOJdQmoxa+JL9hjj7ZLW0Gvn/KvdBwZqmsnkZeYiETW6rBrFVJ2sAre9VgqogkkxFKqCTa4C45tc7GCsJU2vFEAreT5mIuF1ZUK2Gy3Jpk7PL68aM4lZuLYwIvagoOe3rPV+/wUB2yF7sAxVwPP0yQdZqvzNrwdnU/qygcelnOT+Ws/bzUfZTZRLXJuJ7wfP6tw0KbSpWtBkM3Abe1IqfiQ3oEY46ojFeV1zzvCmkBV29CDezL0LxN2Bc71WGAJhPwnSnMG0rUeDx8LSS8wLlbqOJgSWvk/qXF9YhohCZ3PlXzcar4untbPxEwWn1VgphpKr6nyhUMixEjkMY5XOPfPLWGx4CGi6pBv/bpr8tELnii/3Id589J+UgI06v2E12zQi2pMXB58FCTWpUWVF3OByrfyJzH80nT9AodM1rXJLMxZWHZWKYJUV2+NHulI163/ZE/9d/+SEdfhNJz7sPW6mP46k/pTcldnV1861szb43RCYa6+7RlVmvx8YhVKpyPzpTaJMQo+OWbyT6UrC3daWI9LFCOwapnfTnS/qwEsE8bxWPecornSfKvbyH20tsxZuPvXXK377YOGFjPFxh170rryNODDf6NuCGxnSpMVDBzg8lHx/vQk+XgTV3bAT5sCc20FqzWEaMA3EZReeiphlVivp7imhRKHPAbTvoeqvQgtWO7SQ9n3IdNwZO6PMvpwvD8Ul5M3z44qFwGRsWsTYn0LH00YJvBWpuOzA1GQUfatKVT1OC1283YFjN4xnwDlbVWy4l6k2pkbkcZRJidbQ9HusXGmQCoTTsgtHYB7KPQKz3/6Zmys8W6rq5l2dAogEAWySP2WOzY2ZYky3ByWxSzLHSH5Cen6AveQMnGPmWcpZ2MFRaBwqqRRs6dua3ecl0KNA4JdHn7qmQFcQAlYBJUUmlTbDyP7v5V88wUmVVQWslWQLgrChyR/864oLaENKaduOEKEU+pA0fPnsYS57YpGPU124VZDLx1rGGrZk8Nz332CcfHRyLTcHZ7fNeOoaWYRz6VbyjVK3vubVu5XSpzortGQduDlqzGMzPi6cZlCIwXXZEE36FRZnrmPCTSouoItQp1Azl/T+SzbB/GR9zfQR61pSObeZM3klyxvEDXXgVTFNibcYSvOrmips8puvIw7lRYI5G/NSPbbiFcHhZyN5ElKYajy9CqCDuy1ADsbWJsQvKy7mpTyKNnftjvdc1LL2sVrTocwtXy9wIE1F6PXVsoLTQxv3myrKVDNBBFvKk8xrLaOU+iGiiSkRWkpu8wk5WWy9ck5qsHwMPiD530wKOe8pe7vsu7nXJtb0TQWPkKO2qS2I8RPEygCXGpWBV3F0oj2n4IXDbwW/owYupw4AmrNDHKj6ZjQdQQ2o0S0ulmfzYD+SmFZb8lStDj6nalW5+zOCOjs/3RFQfHVxhmBP6aCudYTrWUqLve/1T4niTy1SAfojDXP7JfpXLxZY1TagduNn2K0QqomIeQZ0FsX8OWa924rlaQ+LeaZBjXRXXdwkvUFU12J2w6mROHXiXzkAm2SO/aUWivNaTuAenp4raa1y4OX8gK+ICmsCbKhH+h2vaOrN4tlEWh4EJLdZbciM6tk4mU/974CPEqHkUCd9pve0A6KIeMOfi4cGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FHygZ7x223Vd1k1x5N4Kdj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks which gas cartridges (screw-type or piercing-type) fit Gaskocher Mini (SKU BO-STOVE-018, order 1049). Product data and policy search contain no cartridge compatibility information, so this cannot be answered from the tools."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2072,
+        "output_tokens": 326,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1871.9,
+      "prompt_sha256": "3bc000e2bcf63e4204ec482247b3633ab55d940e672ad62fe8c26effa2d36549"
+    }
+  ]
+}

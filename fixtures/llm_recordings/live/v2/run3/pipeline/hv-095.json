@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-095",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 193,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 478.7,
+    "prompt_sha256": "1b8b6623d1f643b6726eb980ee31a8f47a5c6a758361cc861c500b026399e8e5"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 439,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 502.2,
+    "prompt_sha256": "891ca9ec9357fe55b7e98af93af70b8864c38e1177ef4c2c0612497390b75acd"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about your Forest Fleece Jacket from order #1027.\\n\\nUnfortunately, I don't have verified care instructions for this jacket, so I can't confirm whether washing at 30 °C or tumble drying is suitable. I'd rather not give you advice that could damage it.\\n\\nThe care label sewn into the jacket is the most reliable source. It states the maximum wash temperature and whether tumble drying is allowed. If the label is missing or unclear, reply to this email and our team will look up the care details for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1151,
+      "output_tokens": 732,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3820.1,
+    "prompt_sha256": "d4a31e6980d52f08b81beb43a0e51ae1cf5db6a3167c892207f58db840992b1b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Our team will look up the care details for the jacket if the care label is missing or unclear\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should reply to this email to request care details if the label is missing or unclear\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1271,
+      "output_tokens": 553,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2871.8,
+    "prompt_sha256": "18070b8a36c9810db124820312aac47a6ce0d9f45a96cd9d7d490e724c7dd949"
+  }
+}

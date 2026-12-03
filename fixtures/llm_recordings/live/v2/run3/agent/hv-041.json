@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-041",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 617.7,
+    "prompt_sha256": "301682755f3dc484619634eeeeacf84c3bc344b7096f8c7548a14eee0f07e280"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 487.7,
+    "prompt_sha256": "01e9823272f50bf9011fc79435f28f5f44c7d8e5a05a17d870ec5add93cd8fca"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01AAKWNHezmKyCSETFY31YB7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1041"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_016yFqNYJwSw4ZSSq1G9KyWW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1041"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1345,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 703.8,
+      "prompt_sha256": "aea67d05ee236f39f3c5a4d9e6bbc2cd02b47f8a8e29aca169a6b7a5713cbe05"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSpAgKEAgUGAI4AUIIdGhpbmtpbmcSDC911uGzjHHsypEwfhoMx63SlJmtjzqEed8yIjAMem/azvyJP9k22kaPH5DUD8T2NqE9iWsG0bTUerPEv1NsyQmLYWt8OuZ0hzrjS/cqwQdO31MaeNf4HBxfnplqIVZ7szDJYuJE6wAUCBp3W2C4n28uIpLJg5CYenayFkRClt4Air7i42zbVB/+dBvPUN73YjDQ5jgIsNbAjdIYSoTr91RzJ5Ha5XZTkKuSJJzpFu9SIdPHE155IW+Y5PfVoo1no+nPOtCKfUOpWqNoeAERxKLnwQeHda4KCDAS1Cf9Cwt9Y/WnNiCSaDn5apth+/VXv91DqpBO6l113oLNFqeXT6ldGJ3aaqF9ttzEaGdRNu5eqOTBpIwOw1ndOCoCoQwhmzJg84yl+TPY0P3GbVILzBUHEiNj1Fh6p7kNI/D/A/Wakwfoq2X29JVEUBh6Myi+6NoKf65IPtGKULnKttHVFJH7hGeeLh/gQ2ElPEJUkUUWjWXIntp0mli+dVKSk5GXt72yhMMUg28nRZ3nF7/b1wzpn28Hqgukeuiogy/nj1fHEqwJDlEO1b5hZYwxujyhJhTahFlPb0KOmNOMT5VgTFp06EIo+vxm/ImTuJCTkQr+XERklyiejCj2zFp3Ulue14ESKcDmmmfY+xcKUYykfLidlWPKpT11J+Si8dteEubNupGAUvxth7gBj46TZkDJ0HbsjcUY9aE4ztanUg9o/IlNG9PBEgLrusWT4Cdqb+VXs0fhN7qZ1pTq7M/1dGjqf3BBASdKHTJaFHiuzcKypEkLHm0O9K1n+GSx3XVZyYOj26w4kZgvMHiz0vVqM63yxIiy7rTayUrZcHSZK+6ne+8RVCUV1nbXabSym9Pn7eW/dMNSOoZDw+kC1Q61pchBbhXtpPasvBVt833fsf5vfO7NIcGWrW0nr3uHJVU87fwLlXFMPLsFoBnKbsaDKIkwCO7CK6A2u5km5G2m3YhXvj6s4mm5SdHUAuKhjOs9VySlmdixfs3qkz9bvNj9f91eO5B/KUMIfCR3b0e7GjBkSe4G2s4d28hZAmsxIFweSNLtQI7nWU0/NY6qt9U3pPOpWdIe3cXGxEFDzKOYmVealaR3aUPkMpVnkcC0unTzso5WRGS+yJcrcMs7k0y4FuB8q8v7qWyDijMkGOPKHCVWye10jnJlYXAyzbKSZELbK+hBzXeqoy8VWyE9bJjDSQKhu3wSsXboPOtXJAjcDR+7LHbnIVXYwBD/NrH0GTLrzTvZcorwxM7gMdoRxgeEwtlZta+wq5+9JQ6ffQTqY+7eK6Wux85JsFkMLfUQkkAJyTQt2ERVgsrvQtNeLhOS7s7xsYfe2x1oWVRRqPotq77elDYHnQUWRORqqUbWMeYUX/+vGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PVpcvQDHvsAZAK4xzFwngC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "delivered but not received parcel missing investigation",
+            "lang": "en"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1840,
+        "output_tokens": 230,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1537.1,
+      "prompt_sha256": "dffd0148043b9e07c6ca6556583c0f54628802488478729c69b89e5979a39104"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzQoKEAgUGAI4AUIIdGhpbmtpbmcSDPSQgQPYtCIaK+o8RhoMOUsKHhT0hZ//RQy9IjDxlhyo8jgHpZzFYypDtnKGytGn5Aq9auKpN4ZVSp5PNtAiPj23xVYSg1tQLp5kZj4q6gl8QvrR9lsTFd8BesS/+Y7cZNO8VLO5+ZOXePBcOY3q3/rHj7JmGjdAm95WpCDGMH/ZRtoTnxadtcoBPABbOfUlT3HEOf9WCppRs66p9iHD5UY1tIIlH9PeTbrFK8UarMlUd0/zQwamOdfx9+YdyFg8uYeYJuxyz8x4oBVad/f/iavTcH90rHPMdqpaxBcrPnKKr8IlnUl7izDCSUQPq5mAw4CMKiLPRP4DwypxooRxJzVi885MgctJvqVIR+TIOiClya+eRWliraWKDcLO8nmw//gjjtWFOQ/kH9sZvDGvTvCGgyJww/KPLj6nFyWNKmpn1kSIownc+AMZqYp2c1vY6cqeidtPe5X+m+CYkJUYEpASeL3sKkg4nUL/pNVS8AYjMW2K+2W88PDNM0m0nMidtbAQSw8jU8DWh88bUP//gjU1EqxQe35NeYsYz51sHrypAgxn5Jt5h8eCVriyw+OHVvidv5u5AxwAhun/gHsvaIND7EvYzh8OZySGbwyfrFtBRQZHUD5Ry+F3jqsbFoxi6lDsP64i5DpVi+5POQKc9RBDfVjgBzP3cdyiZFFYgh3waxy1Ut+gj2TwDyDF5V4b+/tHS24o3LH3i4OJD7uvFZkIo9e06rEVpkJ3EGvKkjGqSGgfftUpTJ6oatQzXPbV+s8FoZHufJRJiSbJQUck4xVhyfQUh5cWhyhCRkOyz+hJfF4/shoxOdAWBx41G+HOkJQzxvtAJ1NaS1ePgNf1a4RqPblPOCgr8+2wrLgJ2+dEnV9MOxJjwcgSaznUCoAszba93Zg+xIwIrbf08AGJ4d8RF1Htb8WR0sL73wbelEnA3chJ0h46isKqo6sHEP51ufvRS0fNNZlRBdIwA2eYxEMfl5sioMI4KKxbdq0yi7kkjeOrX9N2RhubnuidSBU5ejHduNWLCZcGukr5piTn2CV82TYW2Na9Jxqp5rWvRQP8n1mx/pBHIB+Ghme1dSHSwyfuBM1rEVtNZ8I79anrO8A5qpH/gsls0AH8/zJ4XK/vbW1Xmj9cpUZkJEw787ONFHKjZj3ojg+7KfQDw0kuQAomOwAeMQ/v2eJOCACRbdA7WDp/2fdsvBvj/QtJ2xfkbRYGHJs5Tf047TkG/3tPiOaGTF+NLvg6O4shJXZ6Td3IKk8uM3NQa4KAeEmWyTaVdOhiZS3LkXeEKn6nRqJHU9+WJ9iHP4UmfVZ8VYYyESNYepa+lIJuu8+qKiW+vNvVQ0s/0dklqXFfj1F3Oh7wnGL9TdzM/CWhpthFaiwjutv3XjWIHsS8krkIqO02u6Ly+XvhuxcUvgmOPzLNclmJ4svPS3Pa9xCAAockI/6/9rhqnmzSk9TpXdLIKRLbzqslSTcbZrrVXMN9u1Rh/l1c1rqIlaKFstc+sxWXy4ArfNlykqmlMldXs90Fzgul4UnQCSkfnsxZBPJ83L0wWv8wK30zROvVCW2IbObWKdd8+/1oS1NSmxDbvqdN8/L82MteObFGDhsga6JoLZJ11fgeRWXOB9nYzKVakRP4tz1SZGaf28Wa6sWKQniwDWdyWByTpIiNwyqxpAS7KKc42H7DKHREw9MuxVQEBwjMf51Rg3C9CjtWZTOesSHf4qW41U3WmIvb9WSEi2t+Lnx6TvJn7Pi5ZJ/rl44he7T/0hbIOmwAI647bjlDSNS7GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for getting in touch, and I'm sorry you came back to this situation.\\n\\nI've checked order #1041. Our records show it was shipped with Beispiel Logistik on 8 November 2026 (tracking ID BL4410413533) and marked as delivered on 12 November 2026. Our system does not include a drop-off location or any proof-of-delivery details, so I can't see where the parcel was left.\\n\\nTo help us trace it, could you please:\\n1. Check any other safe place you may use, such as a porch, garden shed, back entrance, or a parcel point near you.\\n2. Let us know whether the item in the order is the one you were expecting. Our order lists \\\"Trailrunner Leicht\\\" (SKU BO-BOOT-013), and your message mentions the \\\"Light Trail Runner\\\", so please confirm that this is the right order.\\n\\nI will raise this with the carrier and ask them to look into the delivery. Once I have their answer, I will contact you again with the next steps. If the parcel cannot be located, we will go through our options with you then.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2325,
+        "output_tokens": 645,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3631.4,
+      "prompt_sha256": "afc5f3ce21ebf656d7a7a87a9209d31c59c1e0c72e3b3d9457e4357fc0bae6f0"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop will raise the missing parcel with the carrier and ask them to investigate the delivery\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will contact the customer again with next steps once the carrier answers\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"If the parcel cannot be located, shop will go through its options with the customer\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is asked to check other safe places such as a porch, garden shed, back entrance, or nearby parcel point\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is asked to confirm that the ordered item (Trailrunner Leicht) is the one they were expecting\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1407,
+      "output_tokens": 801,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3538.2,
+    "prompt_sha256": "2ebaa21396f729fa73e69d0529662a6382252212f8eecc8cc52eca75a1bdef23"
+  }
+}

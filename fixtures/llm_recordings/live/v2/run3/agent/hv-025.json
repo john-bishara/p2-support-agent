@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-025",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 391,
+      "output_tokens": 43,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 607.1,
+    "prompt_sha256": "85e1184df3b801c16397e8adbd8bd55eb0209b23308a8fc04214ead0fab21fd4"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 637,
+      "output_tokens": 239,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1438.0,
+    "prompt_sha256": "d29cb2ca8f3e58fe59a9076a499a7ba546e0fd0074d4600d03e85f11dc14c904"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS5gUKEAgUGAI4AUIIdGhpbmtpbmcSDEhYm5mHGFpBrm6ZZxoMSxt0RR8mA2GuD0VwIjA+G1txPY/h4kn7ofwzyYmpGsgAflOYYZHbxn2Ybnmq+1iqzqzRZq63n8I91FIzaSUqgwU5bb4ZaQjJ4H3uELVXkQ/nTRnPEopSXwkHboHB9hZwZ3TMY9diopkwfZAWoLIAyDrcH9/LCVPhCKWOrm8IJrL4QbxM7z/4ND6UPNxTqbuUZ1AMCzWY7TTtZmfmnapmfwOTEaXg9HpZLo4rhimfZ22damPnmaS9V7PLtwMQMyliykkMHPQpV1n0XBfLaoFiba1+PRwH1/5aUp8it/MQWmEWfgR7JtmEXyfMntgNcC1MzofPa8AXX/EbzOKPkZev+4sELsCyLxLCj7B7mlGhAH2IpPgOqmDEj3nBN3lv9JQ1RQEPSSmchHNwX/27pkNS47XzTho5wiELsxigUqT3nOGBgcCm2SuS4eDeHBn2JF1eUM/GfiJxYXjbRC0M+HOklcrT8o/VTAhEzrW5c6E2To7oxLZX5vDiWBI5VouE467jMvwBFW9mA8lhtQcJ1VKlAVWy49xmzXekKfYitL7P4ztR2pS2/rgopqKYLYrmXpLBIGjzPCLSeMjsP5Vdi63kuMFipPFnRR7xlWxbzKeVlEvHeqsgTRoBxlJjDWqxsNAiFtCRibHVKZIvtowSASXW/3Um4w18+sRwi5HkI6ZDyESdeDusS8gGQyBC7IBwslEQKwZpI4pATIF4GdOFe7dtkIiqjcf7fwE2AZkMaVTkR8e7daYvQquw3c0CDa1iFO8NhfFqQXPCx976uYG6vFUKE+/gZQI+QPhnRKd9iVJzceA6CTD14dx2fk28f1zcrF4/fBIly+51HnnyvUttXNbnJGSPQFCtU8Oqvbeanu5xv7Z665rQQDFlnIvuIscgdExADl5tuqk2DSuaY37zMPB901yB4USk7insVHHOdNlO8NLqvefIGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01N8oiUCqcP7HNP6CLrLe2Tt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1048"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01EWagDGX8pSPVxqRVZqPWgL",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return label exchange unworn tags refund policy"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1514,
+        "output_tokens": 158,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1013.8,
+      "prompt_sha256": "91b97ed665bdf2a84f507eeb66e913125d082a8ea1e02d1febd8aa4e9a2fbfad"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nI'm sorry that you've had to wait three days and that our earlier reply didn't explain the next steps. I understand the frustration.\\n\\nYour request for order #1048 (Forest Fleece Jacket, size exchange to L) has been passed to our service team for approval of the return label. Our policy is that an exchange is handled as a return plus a new order, and a return label is issued after the team has reviewed the request. Returns within Germany are free of charge for you.\\n\\nOnce the return has been checked, the refund goes back to your original payment method. Nothing is paid out automatically, so the refund is issued after the jacket arrives and is inspected. Since the jacket is unworn with tags, that check should be straightforward.\\n\\nYou're welcome to reorder size L now. Once your return is processed, we'll make sure the refund reaches you.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1048\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2202,
+        "output_tokens": 590,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3262.4,
+      "prompt_sha256": "edb02404d2b83c567c787e41e2e7037b63500c818f0b565b14a142a8837083c8"
+    }
+  ]
+}

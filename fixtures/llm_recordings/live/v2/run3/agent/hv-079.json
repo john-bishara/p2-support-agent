@@ -1,0 +1,94 @@
+{
+  "message_id": "hv-079",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 211,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 485.6,
+    "prompt_sha256": "5abb4861c8e2a4a217a8a66e3d7ae8873c39fa032c23a3a744c481c9b3c6d458"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 457,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 527.4,
+    "prompt_sha256": "ca621d482a07d612e7b9efa2a65952777cd99bd293be3f10f8b7b81399037219"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSmAUKEAgUGAI4AUIIdGhpbmtpbmcSDIfGWWtSFj3lqXFAzhoMb9oG4AmqbKc1SNiIIjCAefHLi2hc7f1RI5rwkIbE7LZVuI0Tpr8bF3cFkkCmrg8mNuV4h3ijsr9vJUiHLnwqtQROg5xdRaz/b734SKtm2zxSIXyCiZi27quKgBr1c6XSqGLsclBArnJT0h+mEfGhnihrrbxLgmSEckwf0IvsP6fo8mK/B9QvQ4A9d4LEfWpygRGX1pzVXAKajUOSCg2+HpiwKxgTtsFSW1VqOumuBr8hj7DSzrMm66iF+83PCbGTBqrPCvSMcpMyfnCm9kml4Ajzkbv+cfBiXAxeNQVcHQv7VVLaBMwcaandG8/66hDsAAyhUoQ8hj2IhmOofcXMGPXuA8UgoYYFJLMyTfgHubjW25fWAzN7spvVS+SvTqSnaNf/+ilY95jQyergKXwCventRrdkURgKBQwovzA2Vg0cCZ2CQY814KENL+WfiB4WyHOZJRLY4pt0B//qP9rzmGkz006UVlvUXIQCkDQNqgx2XvML6hAKI3xEO8CnyRCdOVb8H0BBfnbuQY7SVbXsl+8eluzPq5j2E0uPiOZwZj+59moh/GAdLp4uUy3Psd6tuHKSXV2q44Lnh6K6S7UM/k2fKuvAGsoA1gBw+kTsWz4mLFyzwGR8W6sAs/XzCJWgyIUmHqFfFPrY+ZmIPh+BwIdAchuIXA54S7xBw085a+tuTnC/diLLUSA3s42H6T9teLabAWW0flkPJpkQTbWLnBv538yiKJyM2p11I+XkZP4EbW+w7jLNrnIqBj+VQdq61PWSxj7B0SB93alGDdf8VQEgoc4Kex60IYDiA5xBuNKhLfEJUZ19bEx4k+wT1HDhWwtvstJzGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PMJPzT2Mf3FThdkHrzJTRU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_014JDw6WV4nD4TjmG5E5Pw1e",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1334,
+        "output_tokens": 120,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 978.7,
+      "prompt_sha256": "72e7cd3e5a96cda55efa80fa862146591e7854fefb1a35439da28e698626806a"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01FPa2ProP1vn6TLeNsoyo7H",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks for exact arrival of order 1050 (shipped 2026-11-28, estimated delivery 2026-12-03, tracking shows no detail). Customer needs boots for the weekend; a human should check the carrier status. No draft sent."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1841,
+        "output_tokens": 132,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1100.8,
+      "prompt_sha256": "d4dca44659d3ba7f8b2742bba07326e5aa772bb818c860f429301ddd784e5bf4"
+    }
+  ]
+}

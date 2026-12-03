@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-061",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 236,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 486.8,
+    "prompt_sha256": "aa6224fcd0e4e028340fa6bdfc1a08d1c3682116dd0a3844493c355db6ca83df"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 482,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 491.6,
+    "prompt_sha256": "d12c75b230f0939e1ca6ce75164d885cb013f3ff80d6d2c6d98f64f8c7208ea7"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSxQYKEAgUGAI4AUIIdGhpbmtpbmcSDHVuiffenpeVXuOCsBoM77iVqVCBHTS/7jncIjAyCicviF7nogv6Ko4iJEJOkXxD0vPOAOuYRoQGfWnehzxVVJUXZ8JRDCfewAH8l2Mq4gXRncLkbVLD+IwuNJp+o3r8eThxbP9TpWuVVr+DZQvcr0DSgz6n2bOaihsHH4gIBfNXsaRvjHmIdf73yPHr+GH2GSwfE0g/vH+TTco3jnxX6C9698Az7/8+7hQcOUdQijqfTb1V6D5zBpcbmT0KiRU81C1GX5+n2ncSnSvMAd8C06Kocwr+M/wEcjdjI3BpJo2dXC3BB9FXIqDK4kGcMJd4/i11NzJmJxXo31Q0/8ty/oiG+G8Pd9pnyXIRY8DYPtTMu9tarz4HWvMJ8FQIymNZfm1gZvYdJx5uB1rG00VFEwMU9iBGhD52KR8VGmi6rMQjvxcoZ2yZBE6svbv1v0B8VsUt6nadlYfnof6xcuJICy1jD4gj8gyjpWP44IVjDoPeGCbs42FjJVvEIk+zN+jbTYiYMHXuTODtsJNSUk9DSBA5ywVuUjdv32XDKprTXfhxnUfdDpGR/F2yaba7Sm4kreIUQUPWR2TxLH2gOkcI7uwlIJUZt53TK79GnEXrOU+rEqotwLxF4WW9dx4iO1rtHdKOsCHXM5dVmLxxMWiRAvXTyF9r+3WaqX020mX7kGkFARPrecLBszK2Bbbo1dIN780/OGjheraNQJvVQelxBfmfCY7LN3zRs57+ObpiGSQshNBm2u0marKtyZu1/0xxYsdIo5X2RlVOAd9sJ7ZfW80AvSnQB+AU91DLhoIy2ZnFWZfPwmrShP8Rz46tMbuaouNMCve/TP4TOK8SydKeoPnO/89qMKXZjcg+sEiB0TkQLK1lGwCXwX4OEmz3bKlUtOT/LyE2VLm7CRDTudc7lu0VKfcp7VKlN8LbjeznN/C2apofliFgJZv01nJgPooGSISbdROPCaq7fpH+2/jR91UluvQtENKIDjciJObxRK/WrKK39fX5jMZaDjxfbuCaucED6V7GyHO1xx3cgb7dEmwdmsLSk8F0lha/yowRwObBqYmLPfQjHrCaLgYffiJcTdYYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_014PsxpwdDCBJ5YxVRngREu2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1007"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_018XCSeUR6DZy2yS9e6tvp1J",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Erstattung Rücksendung Teilerstattung Versandkosten",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1359,
+        "output_tokens": 227,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1983.3,
+      "prompt_sha256": "dded1cd948330fa099dde3cc9cbd496552843bb90b1ca63b3caa9046c1596166"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjQgKEAgUGAI4AUIIdGhpbmtpbmcSDE88vwHqmpWzT3qp3hoM7RSAjjNvueqrWV+6IjBwX0TkzFDRlcl6/PafQIs6NWCUraQZm186y8L3YSKByDvj3xKr9DczCggHcvm01uUqqgcPOY+wwXs1oiGoEjgO8AWitzpvRP0LYeQjGCECl23lWbe9zQU14SyhTJ9yM5o/70/qPY3jF/aJEiRXXW9IiS6xXgJQqNTmCY1D6qn9iE9ulti5M5oLHStCEJ4MeN8j28FYyL6SSe2yUaMHid1D3wBvEeb0RmkNxxESOuUJu0eTN3DN8jAfPtIUgCQIkTb8DyUSeooD8htgs3LuHnuQi558rNo/fgXkBCFx+XfR3hwoK9BqfGXG4AkrtG7LAbK+xZsd/vIMB4rCsNI2TojC5MS6ySAkt31ZMmYPDOo1XF6wRQZ3HK+87c0lHIyMThJQhbmB4zV076+dqh66CI8hOy1lGMONNWowo/FrH7Ow41BXXS5r9Iem4GIr/Zv3a8pciXQs8+D16pSACMeeYJy1n00A7Z29mRxmAEG//FCcR5qbbfWjiEaDv3lyXeTewrBGKrGq86xiSm4VPMYQRy1ATVp3HJSInCYcyaGPQl3lZgvUpQzq+PYAdrQeRsoau/657H49Y3xgIHKsUoLKZDWNtKl5mSE8GdKgwGkr0xQ7dO4pRn8w0R3Cc2su798Vb26KJTU2eo9g+gg8NNiJtA+VfeiFfVVauQLHAVzhlM6WtB436IQJvTDL6xDIF4rpR04t8KqXwQehD38axHOWbG8E3xtRlIG1ZolymeqLtIR4zVW1CcTN4ArOhPLj077pbfNdK1WsUHgaRgktNLW41aaqAfMhgdRzi79H+Mp9gnjWSQ6UkMdINjhk7CAJZwqeL8Olk2uuOQmybFTz/BReWATcOa5u4+bWITnFv9igpsdbRtJ3Ip1TPTu4bBCo+CIz+2tHeaZMmA+7bKuvjj8PJhVh+AQ4LsAn3MPVLKd4vpmHtIWmKk8XKefxYaeSEJPyS+X/Cht0szlM0W8vFF1zc7VrWCFKnUos3+qvjuVw0e1WW6MUsaLJuCMyy4UjMz3Mu2/vHabRb2/abQJzdHRbrCvp4qQvrdWxWC2QekuHAmGtkbwC3j3GD030ZtEoqYgb4F5CXi5PqXJgFueVtoaLciif6AAkPGKPML94Mz/trLEgmklI4EEWlLItmHxVh2QNBaHYTwo0b31/rz5Nclmnja0TzmiHSsCwf9x2osAx3YMfZtjORwds2Hhq4Fijgjf5IbOug1evoA0/FB9CFNJ9QDNV1r8MfCzWA3eLCiM/V5W1XGIqIUI6xGytvsLlcD4PYEsV+iciCLE9PeyzZw0ZoPvxBgGbLd9GNxeDjLAC6RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01HrrZrVuJ3DrPZanvKL7qpj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Prüfung Zustand Artikel nicht erstattet Abzug",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2313,
+        "output_tokens": 235,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1739.8,
+      "prompt_sha256": "495db0b3e2875a9723bfa0f2797e3688f13a4ba11628604ce15746cba2b5aa76"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Unklarheit.\\n\\nZu Bestellung #1007: Der Gesamtbetrag lag bei 99,00 €, Versand fiel nicht an. Der Rucksack Tag 25L (69,00 €) wurde erstattet. Die Trinkflasche Edelstahl 1L (30,00 €) ist bisher nicht erstattet. Die Differenz von 30,00 € entspricht genau diesem Artikel.\\n\\nErstattungen erfolgen erst nach der Prüfung der Rücksendung auf das ursprüngliche Zahlungsmittel. Unsere Richtlinie setzt dabei voraus, dass die Ware unbenutzt und vollständig ist. Wir prüfen deshalb den Zustand der Trinkflasche und melden uns anschließend mit dem Ergebnis bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1007\", \"amount_eur\": 30.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2974,
+        "output_tokens": 780,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4126.7,
+      "prompt_sha256": "5d0618c141b54fe993e8c2e88069543408fb216f384071ba4e52a4f5200145de"
+    }
+  ]
+}

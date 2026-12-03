@@ -1,0 +1,124 @@
+{
+  "message_id": "hv-159",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 83,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 788.7,
+    "prompt_sha256": "86c81efa10334de6dfad922248b9146e714d8be6fc2be3cea84b7bb514190c66"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 416,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 443.9,
+    "prompt_sha256": "e9bd425ea385bec56cb49567872cfed84cc0170492e81c696d86c34840d08153"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01Abi6Eh7iNMYzY2M1b2A9wx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1009"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Ki2PAqWfULG6qxkCTHkSHr",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1009"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1293,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1115.8,
+      "prompt_sha256": "da5aacd860396f46c06202d14da681771e7f512aec71cb97060bd96e6a094ef8"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQShAgKEAgUGAI4AUIIdGhpbmtpbmcSDOwkrQcPNPH0T6LcLhoMGcGOClye5Z7Nh3GqIjAVzTuUQCgdlriW8vGtQr1I+yFVP7ssC5M6wHmEEnMYQyuD58bJRb6fa1sechguCkgqoQd39vWIxgaq83tMJ1vYHbxfit8HhIFTiP8GvDYC7V4OF1UEkTz8BVGeoj/Xr8MgAaEKwyf8ZPyR+/uZEzW2qsWhBrGiPKv6hubAcm5SBkDRpICqlfLWGDe1enRN6/OaYmYvf+8se7Qh/quLBDHQpi1alafLRsJPW6d0mORAwd3ZGeS0rcDJ4LYlIIxsdB0ip7CFH5xN8m16icyEKL+80aptMFCtPfDyti/0nBANq//4tIW3eNkoaDwBnTTf6hA/2xgS238m5dcC5aYkUmDSYtY3B6lKRG281zP9gMhH72O4QN/oFZHDNAF80xJ8PsXY3bUjrdq9mHKbOyLrx7RM5QP/mx3Ap+OPujp/67DZaZi8MUCVtl8p9n+79hqrSwWrl7ocKF0/2KL7NTFMYoG99xuaH4yYZzip3i1HssqRnIM+B5XTHrfLT+Bv+QaPwGL34IbXt5Uej15aGfTyClnvua74U2yyohJXQecQvK2JvIJmsgHUYa9Juoo3zJDFyTbuBe7iwc2+SUgt4yKvu8oUen0+lPmEO6x264JMRIy8GB1xVNy1/OaW21ewrZQRFZXsWHpDjYQQ9kP/TdXPnkUwjIEOLLxpq+9+pdXdVLeNncfL5Iu3IdqjFupBbmplXTS7UfZfBtqM4EERH/U3mt8ot/f/ahl3aT30j84eh0O36a+S0rvC0C5ytHHJJyW/RoV2Z2cJbQ0v02h2ksBR0eE0TfSJHaPYrI+nXhowazapR6sNRHWvPv6h+4HHYJb6o2jGb673puMiG5TVwM2/Zoc2E80ZJ+lLQJKBp0dPs1ue6Tz567U8FKkwKxR5Ch2hbwKSQECNbJ5EQvAQDATe/YacIBBFCKdEN2GCWUBWyn7n5J9mgXAWyYod1ERKfxxerCIblsvTSIpqshWcP9xks0G5KYGYOViSq4OfNpNiQ9BEVVCqBnaVEmvY4Il51ECHtKNBRcgJ74p15vVYmb+N/x3/t8I9XSvyZ01pcXj/w/9XSsPHGUHJJWoWkXnBTQlLFV8pCbFv30uU2M8uvzI7jJux2JO/0JZKWNSCsEGIoq3UAYrtZq2KId7pJNWDJgOafjD8cgNZtY2o0TU8m+3bAugoYwdZJL8F6Z9liYgNXTyJ9bq/+b6GlIu01u9GxdOdvKe5v61C7EG4DpLCkfN/oayySqAWQQETvfKqypQPMcTb/wo0SHl9IZOSzKIWNL6oNDG9AXpv8iMdrmMK/H/0NM0Xdt41SRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KWFVWrxFT3AECgtPKmbijx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Stornierung Bestellung storniert",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1789,
+        "output_tokens": 220,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1849.0,
+      "prompt_sha256": "08ac5a191155d25064a8cfb8a32e7d278a101196620503f2aebfc2dd0a3e357e"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwAkKEAgUGAI4AUIIdGhpbmtpbmcSDNF4qKAW2+5h8uuUVxoMYVqeiZfO8n6KbntBIjDbfirc7vcxJpAlJ1nvLhsjkWITTTYIrI3nEuymW+kWpNPz3LGyYN447FbX5pphiZUq3QiFL33CouNjPkoEjDKitrJdKyKwW7h83bRKrjCKmOhOrQbxfzbiuJcYfkHp95muDSQYiQrmA7C3T8B08KnNuh8wD4WB8Nbws2ekFbvS6UqUyQGqmYfdwSkBcsP74Uhhe1dKsx/7cGJazGybQastX9IObdQsC2MgqoeBYM6Uot+EuG+fhrtTMml5UirAtUxT6gcxhDjKnBiLkU9wN2jt/8MciMOVHiCT7AqYgL+PvpuMJhF9LPQfbHtkwWMY6oaJzJKWiDWISC2RrrP0s9oiyITKLzzi89tWIF7S59Mtch9zY86Sfkb+/Shn2R4XMK7IeUgDbFG1HVDQWYnfvp8R8qpG34mQDMsoyBODHGKuy1zrHAjHcN1wCTg2SGgL4yU3ScvPcoqWJHZ4ij0r1dUDDcCXW53JTBjyPT1g5wVk9vqjgwO+7Ry4orQdl0+9NrOgXUZmElfimFI7WOpdP7/hg3Y2w7bVKdAUdLnwJFhhhHf3R2qT94lq+iStVqQcrT2iLhnhBrwWKFPjlnhoBihiAWTmiw0KoGG/Vx7LaFZ38aFtFNMyh1K9Ses2hj0MHT/JQVsC7yq2a6G5XAfcLG4VYimS0+NRbUSNsbXF0ifSGQGw/LBPlNo9KOb+E22wepK+pLEUcIKgW1R98ZdqwXsJ/qcrRSpZGioonJmprvkoyOVrLnfN1rYBgtZdAS+EroFMyqc9iHVoB+F4KNd2gQ5VHfqvixZWjJ2NigtLo9kcBh8gtiPLb1sMW9n6In0Jfs4Yk3HY95a1kb8wcP8bxRAbv69QNclh86fRZkwVCA1sXV2QsHNALXQbWoUgzmLgY05uyMXuRlayzrNg6vg7DK+e7LxNBv08eCz8tOjHMFUaSf9FQiPIhE6xC1YQcj1wu6b/H2yj5NNG77brnI8F8FHcbW3io/qmN+9PmoE7S+zNYiWEGLl44785Q2GTf5p6ndFoBkovw1Etp9wd6VvVd8gEA1G80PPyv1SjGfFdWKmE6NW5odl+hgWnv9rVWrxVm04JGRaL6xswTQ7/GBdtOsLOns54HOgrS+6tzAqShas3aPwqppvoUoyNFtmw3Rtkh9UlKjjdOjrbuLfjfSw9qnugFm0WDqbRCnWcN9RIVDodEezbE58rCUMaV9mkrXVNNGNr0cuMTImGIKm7rgBUHDZexShVD4IEgYbMFA+t5/Qd4VGRX4hWGs5PVULySEq/XTFgwCSfwikMvV4tyOL5pKQI8PiQLmVMNSSFRLzJ6JYWXW0aWufXq5fh2fiIDd4+/Bfiq5f+rgovOUj8rgeevZwepMZ6DAjZY4L7GBJPHzwR3tJv/9JFELJHiZw4aE7yPKaNqtf3BsV65zEkxt+2846jgQMl71x55/kk80WvWjbll4DWmXhFZlKVRvRO+OIwog8R+SKvJ2gqBprANN2+JOE+Q/goTfDaE/xIxPFo9vb8HB2qY9oR5XIO4llt94QCO5FdTWQhVWRDjC+jaJHL013yGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013WnndyS6fWqdTJexdPmDaz",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kunde fragt, warum Bestellung 1009 storniert wurde, und bestreitet, die Stornierung veranlasst zu haben. Die Bestelldaten (Status cancelled, nicht versandt, keine Tracking-ID) enthalten keinen Stornierungsgrund, und die Richtlinien-Suche liefert keine Informationen dazu. Bitte Stornierungsursache und Veranlasser prüfen."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2110,
+        "output_tokens": 376,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2368.0,
+      "prompt_sha256": "8030ae512d60845dd49233721c53271b586cb18bd486aeb15cc22e5b9cd3960c"
+    }
+  ]
+}

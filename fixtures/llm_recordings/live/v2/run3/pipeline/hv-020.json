@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-020",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 263,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 494.1,
+    "prompt_sha256": "499b673a3ac34bea784e9b60fad6d18c88747df3643007fbe8f8b2fe22fb0913"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 509,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 515.8,
+    "prompt_sha256": "1bdd6ad9ea2259f5e5e0fce907a8c3ef9258ae1ac7be7c3adc7fbe13f8c6eeb3"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dass Sie sich bei uns melden. Es tut uns leid, dass der Rucksack Kids 15L für Ihre Tochter zu klein ist.\\n\\nZu Ihrer Bestellung #1036: Der Rucksack Kids 15L (Artikelnummer BO-PACK-010) wurde am 19.11.2026 zugestellt. Der Kaufpreis beträgt 54,90 EUR, Versand fiel nicht an.\\n\\nNach unserer Rückgabebedingung können Sie Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis einschließlich 19.12.2026. Die Ware muss unbenutzt und vollständig sein. Da Sie den Rucksack zur Anprobe im Flur verwendet haben, prüft unser Service-Team kurz den Zustand, wenn er bei uns eintrifft.\\n\\nDie Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Das Rücksendeetikett stellen wir nach Prüfung durch unser Service-Team bereit. Sobald Ihre Anfrage geprüft ist, melden wir uns bei Ihnen. Nach Eingang und Prüfung der Rücksendung erstatten wir den Betrag von 54,90 EUR.\\n\\nFalls Ihre Tochter lieber eine andere Größe möchte, können wir den Artikel auch umtauschen. Dafür wickeln wir eine Rückgabe und eine neue Bestellung ab.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1036\"}, {\"type\": \"refund_request\", \"order_id\": \"1036\", \"amount_eur\": 54.9}]}",
+    "usage": {
+      "input_tokens": 1380,
+      "output_tokens": 1052,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5111.4,
+    "prompt_sha256": "b94498e4c340df4ebdc91b2cb4a87fb1e4e63eda9181232bcc7baa4cc45b421a"
+  }
+}

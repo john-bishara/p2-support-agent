@@ -1,0 +1,87 @@
+{
+  "message_id": "hv-104",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 70,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 759.6,
+    "prompt_sha256": "881c75436f95adfd65dab8fb19294706a8cef8a38ed5c4468964e7b0af76a962"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 572.4,
+    "prompt_sha256": "ef151ddcea12be68ee427db322d6362026f222c0915f4fbc5fb0a0d91a1ba9b8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01WP85ZAFdq8G7rPVumV8gTC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 52,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 583.3,
+      "prompt_sha256": "66af8af029cee10dfc4ee77e49aa9fb46c0397ac9b37ab777210bc9825744e51"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjQYKEAgUGAI4AUIIdGhpbmtpbmcSDAXXBFDM9Vc8wvcTYRoMC0GrF/qbGHXsw6ygIjA96k1JzaJC2UffFL4fNdV+PY/Gfc88rrta2apOyYgphA7a3yqiIjIIZXp+xWIJqLQqqgXtPZerJtivcr7SS1NMbY4AzXSEcyAqgt7RgQwRSYP5mUcbHppUowOLRQK7Y4SktfbgZ5SOy+cky5TWroGuqutgh/TbU/ff0DehDFjcHro/dxmN1PckhlIme2NybhtxB20xfnjpqIhtPy4+iCsoRPLmrKFdtPvaCiy465ixDI9F80XJEDayB0ytnkmCQ/DcRg0bhAM2Nc8FgkzK4UiAZHqPJ6D36EdOVb5MC2opwnQyfPuI4ExQQomUz2Rr4QnlanMHxGsiV2EEOxAncSI9Lw8yRxC3Ehv2Bni+rqzk4nqN+3xPGUqxVefmLeRud0HSKfc991shI+4twr63qY+ppZwlSxGTpXwXp2036abZR1N0DLhOev8BFArfuk5Nid5YghqzPVK9f9J0yeSg18hT1ITsobUupYHvSI8RVmFIHWBrgfxInZX/VF1zJXeNYaQLGzdzpkbdo2lyCaX1Iu+0DkmbE9tP4F6l6/fWbMilIrrY8L/FijgRsLDPvZEIFNI0Nx+OU4twfFzbv9WeXxV6jdJRvdleiK5jV+UWkijQV47tOSbRaOQjZzs15Z80BoGayT3xnOe/zghVkrYqXhoU2O4ynKeoldK0IhIad60VvcO3rt7yxCQHKUzm+nT1n46JYrOEEi/6DRJIRHQRLVs3iGwkGeeNaQzFoAygj2RNWk/Zyla1AAgyyjZrS3oGdXygjJ2NN5/tzD1/iJ/vHAidiBuRxTPI5pk3l60J7y1Jv1NaV2bpj1Qbg/byIVUt+QM6to2ALp+PlumZvzVcf9D1ZVmeTgNPrHu6z3jLLMtfnjhs1YOiuX5YWcSqKAGMjCuNiJD3Mozyz/2N6HfUc75AhhiUfHx7kKABEwY78AwTOuhqz0o2VMGs/c9ic76lFku8csPCk42reQyGV3bEGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1037 wurde am 29.11.2026 versendet. Die Sendungsnummer lautet BL4410373481 (Versanddienstleister: Beispiel Logistik). Die voraussichtliche Lieferung ist für den 03.12.2026 angegeben.\\n\\nSie können den Status mit dieser Sendungsnummer direkt beim Versanddienstleister verfolgen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1474,
+        "output_tokens": 289,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1569.6,
+      "prompt_sha256": "aebcf6821f588886cd0e7a6114249a87fbda44ce4109d1c748b668b9f81601c1"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Customer can track the shipment status using the tracking number directly with the carrier (Beispiel Logistik)\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410373481\"}]}\n```",
+    "usage": {
+      "input_tokens": 795,
+      "output_tokens": 423,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1954.9,
+    "prompt_sha256": "7f2473bc3ebff329a01a62fac846650679dec1c397a269abbbab936cfb4f7860"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-057",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 273,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 538.3,
+    "prompt_sha256": "80cc266ae6b6f8b4868f7f8a1ceda5d52d0d66aa5add71c17b29573fee5c693e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 519,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 521.1,
+    "prompt_sha256": "886a723b952dbe3baf8bb8f498c19eec421674b2ce622ba640db24e1dbcb26ca"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir bestätigen, dass die Rücksendung zu Bestellung #1028 bei uns eingegangen ist. Die Sendung (Trackingnummer BL4410283364, Beispiel Logistik) wurde am 18.11.2026 zugestellt.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, und zwar erst nachdem unser Service-Team die Rücksendung geprüft hat. Es wird nichts automatisch ausgezahlt; jede Erstattung wird von einem Mitarbeiter freigegeben. Den Erstattungsbetrag für die Isomatte Ultraleicht (SKU BO-MAT-015) beläuft sich auf 64,90 EUR. Eine Überweisung auf ein anderes Konto als das ursprüngliche Zahlungsmittel ist nicht möglich. Bitte haben Sie daher Verständnis, dass wir keinen festen Auszahlungstermin nennen können, bevor die Prüfung abgeschlossen ist.\\n\\nWenn Sie Fragen zur Zahlungsmethode der ursprünglichen Bestellung haben, melden Sie sich gerne bei uns.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1028\", \"amount_eur\": 64.9}]}",
+    "usage": {
+      "input_tokens": 1448,
+      "output_tokens": 1066,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4868.7,
+    "prompt_sha256": "9e7971951d41b322dca95ac30e2f69e35e1bb9210235345082cd7b3ef4a624a7"
+  }
+}

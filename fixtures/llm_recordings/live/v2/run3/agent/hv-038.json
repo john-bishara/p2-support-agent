@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-038",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 147,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 506.3,
+    "prompt_sha256": "b7b624623de2cd477f7e65f463376baf48b48317d80999e07f3a3aab68ce9d3c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 393,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.4,
+    "prompt_sha256": "af06ffd92d08f5d807717ea94d7e066eba9437bbf9c1e0a262cb5ede007ad9a9"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQShwYKEAgUGAI4AUIIdGhpbmtpbmcSDEnf3FzOxjb9KE1/WRoMUv/AHaqfLYU3dg6uIjAfo1/EJpuU82JVEYCK/4cyGhlBN2FXbjmlfxLuMawswU/oyyHVcD0NTtUejXap6L8qpAW+qs3PLNZZATUkdGfHqjOl5E3adz3DhxlGylWv531t+LiktP5oq5yD2z7XS27XrBI6jf9z1TWZcLJlFKK0OoV5Pa+ZNpr6jErWvXaFqQSAD7n0iypnyE8Hx+AAjNe+7LXWDc4wIZrJsoV5831EjUdWMk1Q1TB1Ulk4/Vb2TVuLm5Rbsnqv70eDBebPm8QLyOreuIQkPtEIDG/k24ALdwP+HimlKcotudcVe+hIufYroaDkERZrhZhiHI3u7pV+7zKq96Hg1Q3J9vVblgisdAe5xYvEl0l3sDw5sfU2UDZo6/VpL77tAUz58bE/ncDxwVnF4oG2TX7zQQGP33ta9sSaF252Hm4eSnbJhrpma/m60y8VaexdAeU4Cy5mZo+tk9Ww+wguXJgLeETpYp4gIUKhM31FC76MbgHmm69k5rp0MBDfc6U9ianY/EM5rGcw9VyYcEmlboXc/PQtClF8Em45WeBerWllVLoterh7egNWRNroSNdI5nQpP4+y0XxmvsT2nXNcT17xg4SJ+4o3+RCRQOu6mgKqMAbriYjucc+4HimkLHV5WfnzhkVqTI7qT6JrBd1PQOKQbgVC7PCIqStkucmy2lLlkfUUME0lk/8/kuj5QaEHkUK0Z5YWp6r/sWOrsLMdhv+XKGf/bHilaFzNaiQrqOPM6XgdVp+dfm6PtI/18H4ZMqvWarI7zR3MvGmpfxV5dbkOYuBnie5MZ0EQ5Ey6Y53OWzsL5/Tq4dnPj3rpE/4YxBBRgP1XTVf1yw722S4o4L5+OBypfkoI7MOzydlwRx0as5a9t4dcEWMn2IJWCkhhhK54pxGiWFM6KxFGcN/21C6WKc750OaQPoocekkm3AA+9f0A1bFJbHZfMSAr0I/9/fxItIS8pzsgPlLTZHLkGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MuoLgrXtyrQV1hzBRnLYpC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01WGb3WZiXjEiEyv1gEGcCgi",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1270,
+        "output_tokens": 158,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 971.9,
+      "prompt_sha256": "466b8958c33a366cdb362524879cbce737760b8a24ee3abb056a76b1a180aaee"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\ndanke für Ihre Nachricht. Ja, Ihre Bestellung 1037 (Kompass Klassik) ist bereits unterwegs. Sie wurde am 29.11.2026 an Beispiel Logistik übergeben. Die Sendungsnummer lautet BL4410373481. Der voraussichtliche Liefertermin ist der 03.12.2026.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1809,
+        "output_tokens": 194,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1212.0,
+      "prompt_sha256": "a710232f6bd55ec74431ae44a8696a9c0516814c59d7ca3b2b4d3554d1282869"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": []}",
+    "usage": {
+      "input_tokens": 979,
+      "output_tokens": 173,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1937.5,
+    "prompt_sha256": "b83979ff96aef4d9842aab5ab7608150b44f635264e47e97bace55be4b0a6587"
+  }
+}

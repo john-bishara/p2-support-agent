@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-016",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 317,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 955.8,
+    "prompt_sha256": "5e1e754de8b45704ef3e1354118f83282cb9d869b7dec66f6e35432f58026c4f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 563,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 528.5,
+    "prompt_sha256": "31edb451f84b49ce9aec8d1515d2afb33e4418d866b8367d915a2614bdd4c23c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Anfrage für die Jugendfreizeit im Frühjahr.\\n\\nAngebote für Geschäftskunden, Vereine und Schulen erstellt unser Vertriebsteam. Der Kundenservice kann keine Sonderpreise oder Vereinskonditionen nennen. Wir leiten Ihre Anfrage für 12 Schlafsäcke Daune -5 und 6 Kochsets Duo deshalb an unser Vertriebsteam weiter, damit Sie ein passendes Angebot erhalten.\\n\\nZu Ihrer früheren Bestellung #1004 kann ich Ihnen mitteilen: Die Bestellung wurde am 2026-10-06 versandt und am 2026-10-09 zugestellt. Der Gesamtbetrag lag bei 169,00 EUR (2 x Kochset Duo à 45,00 EUR, 1 x Schlafsack Daune -5 à 79,00 EUR, Versand 0,00 EUR).\\n\\nFür Rückfragen stehen wir Ihnen gerne zur Verfügung.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1533,
+      "output_tokens": 915,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4354.3,
+    "prompt_sha256": "d1444c8f4a74822f61a725a8cbd71f2a80b5377433ec49cecc67a1d6e3e9d25b"
+  }
+}

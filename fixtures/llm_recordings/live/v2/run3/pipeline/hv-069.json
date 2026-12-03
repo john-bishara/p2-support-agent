@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-069",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 258,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.6,
+    "prompt_sha256": "a74d1226ab0a950934083f79b511149bef105da2ca958d2ac4db36a1b44284d0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 504,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 482.2,
+    "prompt_sha256": "985687295baf230ff04150fd0c837674d6736866522738e8888e25702264a8c2"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Anfrage zu 80 Thermobechern mit Ihrem Logo für Ihre Kundengeschenke.\\n\\nFür individuelle Bedruckungen mit Logo kann ich Ihnen aus den mir vorliegenden Informationen leider keinen verbindlichen Preis nennen. Ich leite Ihre Anfrage an unser Team weiter, das Ihnen ein persönliches Angebot erstellt. Ob der Liefertermin bis zum 15.01. realistisch ist, kann ich aktuell ebenfalls noch nicht bestätigen. Unsere Standardlieferzeit beträgt 2–4 Werktage nach Versand, die Produktions- und Versandzeit für individuell bedruckte Ware prüft das Team jedoch separat.\\n\\nDamit wir Ihr Angebot möglichst schnell erstellen können, bitten wir Sie um folgende Angaben:\\n\\n1. Ihr Logo als Vektordatei (z. B. AI, EPS oder SVG) oder hochauflösendes PNG/PDF\\n2. Gewünschtes Becher-Modell, Farbe und Volumen, falls Sie eine Präferenz haben\\n3. Bestätigung der Stückzahl (80 Stück) und gewünschte Bedruckung (z. B. Farbanzahl, eine oder mehrere Seiten)\\n4. Lieferadresse und gewünschtes Lieferdatum\\n\\nSobald wir diese Informationen haben, melden wir uns mit einem Angebot und einer Auskunft zum Liefertermin bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 968,
+      "output_tokens": 910,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4822.3,
+    "prompt_sha256": "571600f5263225c89a1c531f894f16cf1268d38e69897fed98d458a595bc969f"
+  }
+}

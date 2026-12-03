@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-108",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 471.2,
+    "prompt_sha256": "b26fcd60ef2f07c6c96a792d4cedb535452096b2e0e57cf897f9f686046c7866"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 505.0,
+    "prompt_sha256": "3b280e48b8b34b06c361339f49e838f7da21c932e86ca5d163d8dc656e3a4142"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSrwkKEAgUGAI4AUIIdGhpbmtpbmcSDE0QUO4pS51iA2QwFRoMvPzRuBDN61CuhHnIIjAiSCxzPILADYxC0ZW26ckHwe7+zXaxfkrmoTvCjp9epYjXoKu3nSz0X/hB0/uX43UqzAgX5vye5VPm1P3j3RKdlE80ZUUpkKYaQ37cyySkuVij3peF/YP8wOiaJOltFJ8NraDYU7VKRT9zksipNIqtEd5hWcyLZq0i/oFUFEKSqvuz+dP5CELd6CEBxB+Dr9ViuCDoQrPdKsyRiN5oi39Az80MTXloH303rX6HzAYxRozTWOqZVSkFSkLjGAhNm3soBM8PXCknv5jYqnzDzRV1Q30jRdreQp0fHAeFt1lD1bYjI3w8n3A7P2L0nB9vD9D3LrIt1eiKY8KPOzrQB+LZ/3U02l3gicK9cCPVVghqqRLtTQowbJhYCTRmcLsHMZDgZ/vHSi26Yy6aej/zkfGNZfILjE+n9bklaTJrxTc4pFvAGf+TlRi5v5B35pWIORtf2gl1zqmRI9CZW7eBNLHmpIV3KMj+eSxNDPURqgQRxcKPRxQHn5eOUuZLmwYpnvXLhQVu5qCaoBQaV/EXUs5XrAUgzOiZuDjPI04Hi6qe6L/dPpIKabc7v0ZTnMS9gg8+HSBlpSSzz6VAlOu1ydpiDIj3J/WsYf5/M2FgpxVf2tvqJOqHbT0BROOhuZjjZkRASzFta3i0xjKfkIflxSAZ8fn8mkcNq5AA/t4+zZxTtQiB9ERCvNp/C/rWrn4xmn/u+nbkcZRnezs9WQFvpTYMB9wMuowMyQwVzkhrqNtfjZHaLSeVEVoKVRXHjLjHnUBPstS1+pjyTES/dj9upcgKdT0fnSR9jFJ38mmUJEAZ/Q5ip83t2YhSaVrxUfQ/y7/LSibJ8zJ3DqmBGAGKBiSu94Yvf3I1+l57VQoNjHAi+wW+diK3//cu5Gj6Wfpwmy2qxTkiSANRsShF4kW5epVJixbRiLkOj1bT/3MMzKQV5F3WegUeWW3DjJD76CEpHpDYiEeT24n1fDxnDMys+WQG3tR4yevw/YwUA6Tif0iuAGQkeMzCMZHY2B7HQzcy6F+HQBA45DIYIFvXdypSdjRawu/4uJeJNt373mhSnsaqi/ga1qQ9zGF0t1Yh2UsV9Ed5Ig1xe3RMWJNiLOj6qo5lAVFje+xCPUaK7/RCjxSBEwL/2u4OllKPMLX0ZXyne5CBNt6CBHRX+5UCjrpoicAvbQ6QGIjROIbqsMw6c17q+Xl1+zBfIXwUIB2BRfWCJdJV+AvhTlB9uFOO/8YjV+vJEZj16gxOEKVrWcTb0xJIu0ih3oP2vIKWkVgUbMV2w9eLNq4qB00jQwRZ5IBJbaJZv3d66g//BjH1665k9XRWbiqXQf4cb7VBXKZ9iuR7N1CAN0aeR681v6NXf0BFiDM3Zoa8AzeSFmUwsGEGJfv2qYoZmTFPp7+JudIKilmau/9KtBUpNSLX8ZEfUQBTNT22x6sf/fPS6d7/T6fNwkSkcB6sIMJAJAV84FVK/tkVNNqAIiw3CPIVbrCuSLTFcyNa5lXYjRLY538mYfs3MiXnxJ7kL6ZZdC+cjNlD1e+vERgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01TFjcMvLwpmKgrQ94eK7VmF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Angebot Großbestellung Verein Rechnung Lieferzeit",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Xm9rhM6HCUWzqfHz2bVBVy",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "bulk order quote invoice organization delivery time"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1379,
+        "output_tokens": 385,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2186.7,
+      "prompt_sha256": "0666546328e809e14cc7caf0beeab70b46465c1bfb76605ec2074dd0ba7d2696"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxAoKEAgUGAI4AUIIdGhpbmtpbmcSDHZTaHstgZHDqY5nIBoMB/Nqt9lHvhPXnkWlIjBR8UVLfZKLC2TRQlKwqohdk8Req5EfwoFqTgrB8F0VkDxEFTgIlsuu7AM2p8yhs7Iq4QkVf9qdKFDAvPSQDgfPKb/mMwbf5X60CGAGNiQcfZT+/yKuCV9Y0e97ROlgMs/tvlfJkbp27woAPGQ63ie4O0Ls6kh4y9uQ0/ezhIH046mX26nPU73ZZvqzbNtxEO0lb/tpmI4zmtzgarjSTB9pqdlw9JfdbV6DqVjZ1nnjFKJFObsCT5D4+MUvzGflOUL8j+RF5O0BYDEiGB5Pz8hK91+eBnBrO/5OasKemRFDXafO3r7J5gNJs//NznXCWC+He+SOu2QEHPuYQxynXCApMADBvUGd56iGamG+C9vbsJZ7wrTXVf77JDPq09NsE0NdT/4eP0UZZUYl0q73hoMiK0qU59LOVVxMJDMRN4JQFLU1OAGsSqp01FxaMDLplzt4KlcHmAC9S7VESOi7M/W4CZf2DzkKbPzg9nvkgiqjZVFlEAz8ZyzSXJFcHcbV/s+LiE+LTGykyrT0Z/Ke92BTyxI2x6Sx1EZMW4oaPt0adlxdBXyPZ3Ym5tqVsuuGMdQbiWphRMGJds0wRkeIxyEyolFRmKHELfb5Rf4WDIl2GybE+7CNLC5mvXvEB0q1w8K4a0+JvivgAP+tt7XPr3cWlw8j3lXEihw6V03hjsDD7qRIKJkXNprFl+LHi013CAtlHxfboipwgc7F8E+CGXOxjGMkJ3zOrTdIEufFbCDnpszvHhUfu/t12nlAFzolcU3ig0Ol9cCEHDpmVve868CkR6qagK2H1HBmVWvyCk0Zt8K1MCfNjvCmIdxR/F7TmpKq95Wz1ERZsbSRlDG2C+5lJrNDpDBUQz6Y9KXTBIA9OgOqCs8zMhSiy9TvkF2DZU0rhj3AjFL+12m42NRS5/sY12bQZTz/Z/EbgIba6C328Qu0lVBijTXCHq0nj+guXrUCj7Gh9Dkyk71ZefAB1D0LAiVZoubBzF0z1WTD2293K2T7VsEC9eHMALAX0ja7DMbSnImVVzxs6uRIC/7YX5mM8xzKZo+tSXpmngna9fnThseGE1cIvbS+rtMB3JNvz6uUZV8WqZ/gZxdptXrXRYtVKCVgUHCIK4MaTdo2k8Ni3UCWqijtd6XWgF3PEO0Yajg6DMQGRyGNylVnnJNOb/qS/ecBLtcWXRq6nWvp7nxQg1va/onTFd3G6XAyNIQn9XAmy29aCK0Y3vlUuL1iDYtzsSxgXyyKHzwF4RQ59clkM44PXVtkAZEIFEUp/YrPLvRt199SU/8H3y5A3vwaKL1KU6F5WKdWmSIdHlz5MAcxQAkFmqi286GT12tTNBpcIe/rHkZmH34oq1XXVh3fka3M7b3BSIZplfUPD1wdDwDefHwpqd8e9Dn3FbERrzfukhQ5MEJe4sXC7eXBB9bJGv0ZQ0PbOAvNwIecFv09fs+JbsiUyA1zksNHt1cDQvowWNQeFLujlPpVT8FYBixX/hIbijVk1Hic0cOx06cIddQQSuQlkoLzVvyS29rjMRB42V8CokhJPQm1L3LyPOTKrlnHM/vuNn4koXgJI/l82/v2mmR/yE8vAsevw9VnCjhGLhoAXVFYVk8E0Y95xiXDP/jT/IeZJuWchiV4wvDTuXyjjzFfInysdpFC93/Cf7pbIkMX19arw2RhcLGCCIhNQyULgVCY/XVAQgyMDCoEg4W4XrPyUF6STvv/yo28xa/h5z+wYtXwGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Anfrage zu 20 Isomatten Komfort für die Kletterfahrt Ihres Vereins.\\n\\nAngebote für Vereine, Schulen und Geschäftskunden erstellt unser Vertriebsteam. Ich leite Ihre Anfrage dorthin weiter, damit Sie ein Angebot mit Rechnungsstellung an den Verein und einer Aussage zur Lieferung bis Mitte Januar erhalten. Sonderpreise kann der Kundenservice nicht direkt zusagen, daher bitte ich um etwas Geduld, bis das Vertriebsteam sich meldet.\\n\\nFalls Sie vorab Angaben für das Angebot bereitstellen können, helfen diese dem Vertriebsteam: den vollständigen Namen und die Anschrift des Vereins für die Rechnung, die gewünschte Lieferadresse sowie eine Kontaktmöglichkeit für Rückfragen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2344,
+        "output_tokens": 650,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3166.7,
+      "prompt_sha256": "b923d139b3ec83c5b7e156d1e974ede16221b7459037631113bb595237974863"
+    }
+  ]
+}

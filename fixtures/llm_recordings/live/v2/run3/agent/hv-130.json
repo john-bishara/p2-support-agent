@@ -1,0 +1,87 @@
+{
+  "message_id": "hv-130",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 106,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 834.3,
+    "prompt_sha256": "5b0cedb1a3e8eb400ee17a6181057e638998fb6ad7fc921b5b024d6bce1d800c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 479.2,
+    "prompt_sha256": "42fbda1303373c3619cb276dec0d3b5cad3a0482f493ed9ef23f94d0998df47c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0gUKEAgUGAI4AUIIdGhpbmtpbmcSDNzRR5AWUQd8FLeapRoMWRgUYqZOfU7y99mCIjBXtpVxEO0sHcAlBAMHR+3EYFZ7bSryCsjj5zdEAV+BO41uPce2l9UPhErbuQGrFr4q7wSJVdPkou6wBGyvTxJ0Ei93uKW1WV8hKQUxna/tBPDzR4jtxA5nOZ8Gp5vFbC9Ga8sIk22QgaT0gEh8C4xsGUSbpo8xgc8l0xepH7ViLraA67PgdKdulI1pnLXb5OjoR7nRgC3+HcbCekifxUee/f8nuI1vcGfoGFH4g38AWc9na/wibZbNDRkPnofG4X/6QuuRIXi8YS8L9nAU9UfWp/r5NQt3Pb2OpIwwX0mZgjOTmGzr0sEozohV2bD6aDJD9quFN6oLWIG2OcWRl585seHlLka1iJz3rXZRy2yU01yPaNEwRyshVLS5zHf+MAZD76ii1C+rLYwsFy5Wn1jgJhNSDJ3O3k3Oqii4UoF4Vx5tGDaAS7reeJzM7Mr6NBC7nQTBJ9s6C7b5tMCQReLBjgHT3ArEFmjHt7m5kUdPtkYRA2j8J4VlwUXNTJC+wZjQIXvMpnlX6/RoK5/+7dA+8weGFgnSCB2iQNhzL/2JQ/4+2Sx3YwToRkqDak4tLobTfsIuJtqqOXj03Nf+q8li/fbzguGPV/fW7lB3MYIwkPceqLapzWTenjvmAdXkAa7vv8P/C4CXh6f8t9HMK93S078h5Y/F1TwV6zDE1RpD9ToEifg4N3I4HYHUW8EQJvR74tY/YTHvt7sv1C4YKlFO4J+m+iTL5tPrjv7BUVIb6ktNjdTgtJUQpF//URSMuTbCoe/+WOqqz6gp955NSjBFobVM2tMSqQFMPpZdAv+XSYoufHIc6mP+FK+A/gu7TI0oZ6hoPAzTe7BImiM996XBbAJtQkiOzlTpqWgO8ZC85r5NdIKufdOkvJDZufzJUZsKFBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01WWG7VtzLAmDRsysGJ7CRZe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1039"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_018ZDVK5LU58Hc6hgFcsey8e",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1039"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1337,
+        "output_tokens": 140,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 990.6,
+      "prompt_sha256": "fa17dab6be8f78193201330028fc35f583561c06153cd6858f844681bb3caba7"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nja, bei Bestellung 1039 handelt es sich um die Trekkingstöcke Carbon (Artikel BO-POLE-016, 1 Stück, 59,90 EUR). Die Bestellung wurde am 24.11.2026 an Beispiel Logistik übergeben und laut Sendungsverfolgung am 27.11.2026 zugestellt. Die Sendungsnummer lautet BL4410393507.\\n\\nDass Ihre Nachbarin das Paket angenommen hat, passt zu dieser Zustellung. Falls Sie das Paket bei ihr nicht finden, melden Sie sich gerne bei uns, dann prüfen wir den Vorgang weiter.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1875,
+        "output_tokens": 299,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1609.8,
+      "prompt_sha256": "df7d52bc530040e602924043fd6ed6a8160a8b19d0f666cdd577c2ae7d195add"
+    }
+  ]
+}

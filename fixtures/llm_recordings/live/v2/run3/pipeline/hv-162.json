@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-162",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 304,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1004.0,
+    "prompt_sha256": "0abd6acf128246154270a1a05d9f30c5d21166036b2434685ac69c3e1739392b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 550,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 598.2,
+    "prompt_sha256": "1fabaf05cdce018fa6edbd452d9a46995f26c3c7667997e30b94ba8e5e41a050"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Unfortunately, I do not have information about the time of day the driver will arrive. Our system only shows the estimated delivery date for order 1052, which is 2 December 2026. The parcel was shipped on 28 November 2026 with Beispiel Logistik, tracking ID BL4410523676.\\n\\nFor a delivery time window, please check the tracking ID BL4410523676 on the Beispiel Logistik tracking page, or contact the carrier directly. We are also happy to look into it further if you need more help.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1330,
+      "output_tokens": 494,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2576.4,
+    "prompt_sha256": "f59b5229084813a68abd78845b1c5f2d68780a6f8f41a98c733bc300606ae81b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop offers to look into the issue further if the customer needs more help\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to check tracking ID BL4410523676 on the Beispiel Logistik tracking page\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410523676\"}, {\"claim\": \"Instructs the customer to contact the carrier directly for a delivery time window\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\"}]}",
+    "usage": {
+      "input_tokens": 1228,
+      "output_tokens": 822,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3810.9,
+    "prompt_sha256": "516ca5d9494bcad5d789e5315dba872af4052742a0aeccddbd69f99d0624a337"
+  }
+}

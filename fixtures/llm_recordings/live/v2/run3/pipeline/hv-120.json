@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-120",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 170,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1145.6,
+    "prompt_sha256": "a8d77d5031e97007f46963098206b1edfe4a1f3dd7e2e4b5f9c281f4486cd94f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 464.6,
+    "prompt_sha256": "da2355510bb92cf8c54726a61cee22a46d84269bdd171ac867457cdaeb166849"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nes tut uns leid, dass Sie in Größe L statt S erhalten haben. Vielen Dank, dass Sie uns Bescheid geben.\\n\\nWir wickeln einen Größentausch als Rückgabe und anschließende neue Bestellung ab. Das bedeutet: Wir senden Ihnen ein Rücksendeetikett für Bestellung #1032 (Hardshelljacke Sturm, Sendungsnummer BL4410323416 von Beispiel Logistik). Bitte schicken Sie die Jacke in Größe L an uns zurück. Sobald die Rücksendung bei uns eingegangen ist, bestellen wir die Jacke in Größe S für Sie. Die neue Lieferung können wir erst nach dem Eingang der Rücksendung veranlassen.\\n\\nBitte geben Sie uns kurz Bescheid, falls Sie das Rücksendeetikett nicht erhalten oder Fragen dazu haben.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
+    "usage": {
+      "input_tokens": 1233,
+      "output_tokens": 832,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4361.1,
+    "prompt_sha256": "4874a6b0766af65fe894102d61b3beea5c55f690723c042788e30babe7405420"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Shop will send a return shipping label (Rücksendeetikett) for order #1032\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Customer should return the jacket in size L to the shop (size exchange as return)\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"},\n  {\"claim\": \"Shop will order the jacket in size S for the customer once the return is received\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"},\n  {\"claim\": \"Shop will only arrange the new delivery after the return has been received\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"},\n  {\"claim\": \"Customer should notify the shop if the return label is not received or if they have questions\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1470,
+      "output_tokens": 949,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4395.5,
+    "prompt_sha256": "f563186273d45adad8c8618a9762aa9ed2f6ab30c388a972b9e0935748c1381b"
+  }
+}

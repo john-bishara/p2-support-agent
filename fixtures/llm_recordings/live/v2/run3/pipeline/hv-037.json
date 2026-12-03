@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-037",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 307,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 547.4,
+    "prompt_sha256": "5618d1349ec868c42128e42d34c2d84a6c16b73cff8f6b5050d667671d1555c1"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 553,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 515.8,
+    "prompt_sha256": "6516d6416b2a92f2800e043237bb11e79b980800c7eeafcd7d6e76f3eb1657f4"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie mit den Bergstiefeln Fels (Bestellung #1023) gute Erfahrungen gemacht haben.\\n\\nStaffelpreise und Angebote für Vereine, Schulen und andere Geschäftskunden erstellt unser Vertriebsteam. Der Kundenservice kann keine Sonderpreise nennen. Wir leiten Ihre Anfrage deshalb an das Vertriebsteam weiter, damit Sie ein individuelles Angebot inklusive Lieferzeit für die 15 Paar in den gewünschten Größen erhalten. Bitte teilen Sie uns dazu gern die gewünschten Größen und die Liefer­adresse mit, falls diese noch nicht hinterlegt ist.\\n\\nDie Standardlieferzeit beträgt 2–4 Werktage nach Versand mit Beispiel Logistik. Eine verbindliche Lieferzeit für Ihre Gesamtbestellung nennt Ihnen das Vertriebsteam im Angebot.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1479,
+      "output_tokens": 647,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3026.6,
+    "prompt_sha256": "a13c8c32bfa10bc6b07091aa2c13f8670e7ad4af2d547e696058e3b9079e1a36"
+  }
+}

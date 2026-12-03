@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-013",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 240,
+      "output_tokens": 83,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1035.0,
+    "prompt_sha256": "bf09aabea0414b1e9bbc4ee2a1997f0a1a2d1685e7823854ddb0a45269a92462"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 486,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 497.3,
+    "prompt_sha256": "4c4e5a387e8517237c2af88cae16622b75fe566f29f87d780c39fdbab9be7f6f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nI'm sorry to hear the Family Tent Wide 4P (order #1020) arrived with a kinked pole. I understand how frustrating that is, especially when you wanted to use it last weekend.\\n\\nThank you for attaching the photos. I have passed your request for a replacement pole, along with the photos, to our service team. They will review the damage and let you know which options are available. Once they have reviewed the request, a return label can be provided if a return is the right solution. Returns within Germany are free of charge for you. Please note that returns are possible within 30 days of delivery, and the item must be unused and complete.\\n\\nFor your reference, your order was delivered on 18 November 2026 with tracking ID BL4410203260 (Beispiel Logistik).\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1020\"}]}",
+    "usage": {
+      "input_tokens": 1234,
+      "output_tokens": 888,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4745.0,
+    "prompt_sha256": "2cc80039312181f97ac46b9a1a44140150d261a548c3cab5350f2f8fc10047ce"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The request for a replacement pole and the photos have been passed on to the service team\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The service team will review the damage and inform the customer which options are available\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"A return label can be provided once the request has been reviewed, if a return is the right solution\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"Returns are possible within 30 days of delivery, and the item must be unused and complete\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}]}",
+    "usage": {
+      "input_tokens": 1329,
+      "output_tokens": 880,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4162.2,
+    "prompt_sha256": "38bac20ea0b40a19acc19a73175c09fce07e51bb6e262488caf847c1291c0222"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-013",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 240,
+      "output_tokens": 96,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1027.8,
+    "prompt_sha256": "bf09aabea0414b1e9bbc4ee2a1997f0a1a2d1685e7823854ddb0a45269a92462"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 486,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 519.8,
+    "prompt_sha256": "4c4e5a387e8517237c2af88cae16622b75fe566f29f87d780c39fdbab9be7f6f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSiAcKEAgUGAI4AUIIdGhpbmtpbmcSDJg/VsmXS5wetwWSVxoM24CfTR265s3hao47IjAG2YkG0O5PRrprUhsVFWZ9goHCrAwYLOCltlpBJFvZd4eSN671IG+PklXWxtUcg4YqpQYjW1XBY+2/n6/0cfUlW9YeGgVg4Exm4w+Z4XIZ+bLFSMc/hNbnH89O99AYveVE0cR3F6HMNM88Nbz+hXtVwqKuI6Eb8OY8wMFAL7jwqdQrXXXUp2G+abuznGCDLpS9ZonzXgtTaVBondcI77MxeVYA1E9Hl0rSVRtyb8QjarVuqh57Ww/SFmaInApCzgbsdKFp2O7z0Ph7QhMztvllq1fduAL356QAb4/zDIUn9vduq2S6+ICsBvGtPle3D9AQVoqH8CgH/rx13qXphlu6TrWQwE3T1Hjj+yfr2tfg6iQWmsMpDyXytL77Nlf93CsUgLFnHLt0+kVnpON9PVH2aol8Sv2dc9aua9jJSSmbj9g2Qq/wvjmDAiuDstLQWqaKmT5ihYrypFO08cSvd4euya8cZnZJAUDEsl0M+rEohJxlwp2EpEAyTD/NgdN/gH3FmFDdF3vbWMdMbOH6M7zosSUYAgqCoqOC0qZVqH5a8i6NAXv7t9ZKg7Y2C5mZelja0lDtZZEqeLf2b5jvo9A78SOFZxu8ne30AH3AAgrhpHYdNS127QsMPiH3naFOzJEC+yFi0n22Rmqw5YgS0JXzS8ADR0JEAQU/xz8GDXgHxhoT0MwQ4p2iNEpD3X+hijZL4MzuO2lCzuIC+FHPNSeOncoo8btskst+yAi8WGIJde9UPcJYIMcVtbxm0oRbz3B560WsA8mQAo1i+zoUp909gvoYdZcdLy3md3opl2Wfoqpv20HuQgmhL00JrBHMhvmDJJ4zhxUxASc9LbVxtz+t1/YQRZg2ruvYmdlASfU9a0bop3b8h3mrKpeRfKPTE3OtkXnn1YFYvfgI8LSq39n6NcRs104GMIZNIxLQ92E0ca4hqQTtT3YaBz0LROKGnhaHFTmA0EVF5KUOGFBfOzW/WQFD2KAj29/fnA8OGVoGsHTvAQJJF7NFoEacI4n5GG3OIc8p6VbTq2CYBBNDO8j9PSkQ2a3uVsCw+Wlvu+ffPekbTtVw+fvA++TQt1NfSlPW+MxJczCXPP3i5/2/8+h9VYYO1rVOTdmytgWIMG8QRWNX6cRf9XzPGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017jHYWHbd1vUbz3N8axJdCj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1020"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Bo8XnfXquF4nL5zoqc2GDn",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "defective product replacement part damaged on arrival warranty"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1363,
+        "output_tokens": 213,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1325.7,
+      "prompt_sha256": "31aad2b688636aaae2e053ddef03c731cb56c253a314aa1d70b0a8b5bf9245c5"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS6AYKEAgUGAI4AUIIdGhpbmtpbmcSDHqBNLFopGGCM0mSmBoMAbDAeG/SMQQqSL5fIjBcEMGI/XiDVvkuYxwLmJU02ISaKgntUO2Or2DRcaLxtcJ9yGFoEuyt4a9GXZZmLNsqhQa28JySi+5ZWvyi1Har6chp1/+GkJutO0T8ImT4LsYPpJGkwFHOucr7Qx9VnLmc1QdmO/OwW0d0gBSjbpV3pdWv4MY1tsxpwc+mrnKfWYdTHnrgDDAXNUKCT18yIQJe0rVaMWRIfxBWxISM7QdPiXZ5w6RGNg3KUaGKaigIcQpgQyUuTxPw6gOVGoKKuc++DSV5DlPpLC7vUm0N6BXE88ZZRwbS8cUuinBy49HHTilhraBdvOI2g5v6mi/FVbQo2ByfKnnBx7XDl/lj+pntOdpWkbadrCxjlmjd6D07QEwj/IlaJpO5gagMlaSVp7Gtg01WJn+/3Wkh3EGH3ZZEsZcEWf/VTWGaptPUycD30NCxLhMbTkdVwy9Pwo4hasylkf2C5Y8h4frdk8EukNlw8DtfkaddcOQcKrWozAxilrNC8nGrUoHDdP8ahrGtqTNyP4AcM/A/eJOGEPLvreU9+/xj+IizKG1pXmObnfu3fjd1tPOBpMXkgyPhasjmIjSfi8Lwbwi7bLeTCApNrVTF96jVz8snTgDZR6FQ+wdHygbWVXhKBiKNsFo0A8lvS3a3/r2I5Ab1oUwLsBPAj7PktVNScxnnxBE3GsHV6ZGR83Kad7t6TGPrYNvTOKstSuRR7pAFzoknfjKeUrqMilnARzH2h044S0azyWeozMmf54BIYNApbVfFVI+0oa9briTi9Sq/XDXjz9O6GvXUw3XM31b8QnnkB+zlEGqv7HIDYVjpST3GPIeZOg+eOCuwO9Rvr0JKfyHUi7qOKIeR/E5jJ5fmptO0zcAw1gh50vUQEjNGrjxlh7jafFpPzwTix0dru0XzBu5+cw97Do1EmXjQhC2tIJw9rilmB7q8+0aFgiEwB4N9VG3U+zgSj0ngA+rpm+MRSLzhwXPVam4dfCe1AwVOVdFDj9d5PG9pPkDHla99eiRQOfmnBob6TnVPHTJ83wlRcmQRCnWM0hCUeCYuwFcVJ0XfUY/lm6Q81YM5GJ2a5WH1v4dCzJvHQn1OIKj4CiZcaGPmohgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CXugpgpZyqUW5ee7un2QxZ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "replacement parts spare pole tent complaint"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1881,
+        "output_tokens": 131,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 978.2,
+      "prompt_sha256": "c3e84d47928e302a78b561d9d04fec7c13c4e3897acb49b9ca1f87907841884d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS3QgKEAgUGAI4AUIIdGhpbmtpbmcSDHzLj7wq7M8YD5xPnRoM+0Z1qwNgQ57MMhlmIjDjas82XyObt3WQfcXCi6k95fp7Vp38D1xkB61/Ct9bx98JAsYuHLHYeiKqh8KUA7Qq+gdFqwcq3DkCLuv/iT2zZRYnSRDZJijcs0vgGXmwFwGRQeV6BOMqjoWQxQJ/xbVhseQYnf22R/a1n27tXjUWtwCb81HUvh+JX4mv8SUEz6YR8OebNI3GdL34nUSqwjxx8JJ9I4OOKWAKMGgyNKXkWaXn3UXXwqleryQU1XWxpcfn9KU91u58YwAeBGx/JK0siu5Xd61CB3jMb4KWQgm0Xv7Agpq7hJ5o6UJtZnWZYT11eSJz+P6CjUsNmJk8DvXs3Sx6TWv2R/jWIJFmCeo64K+mZNf+h/LD8KbmejB1dfHg6WmxoXlSoEElx80f/T/gLZuWOLAy2QXaKyR2ZAakFqGEXG8vna5rEFG8tLJ9L2oV3ruWDujcMJzUPe5aKw1qjtpYVZ7vOktmQjYQyDrv5czgFk3Nvoo697cmlvb4O7HmX6h8PyoQlMA3nVKoUXJOlXQzaydipnHhH2WkVu2Xa3pzY+fGxVhof5VPkPzCNnE+hSz4qfo+9LsH5NoX4veDjGEg9c2KMN3XnV67Y8RmA/XTPn+DjO9h6qZYXU4F5IjKieiimljhOGxroAFRLHji+4ddUrKlJG4IDCu5nshzTmvD2Wcy7NHmYeZ7jHmwDm28/60UPZJO8mGDxu8kefFiGMA0IxBP4XXWiD++ZHVGF3ZI4Mb6HyPFkOTvGdz2vfv6gU1zKe49rSwi2h8m9OIIAcAWIU5NQzGSA2v7bLsx/oCbXtxpBfrFVROVTKP8wu98I8cfl1ztq/BA4wZ55RF8WpjPonf8DOcoDaODxECUy/MP4RnQdM5b4uHzIJGak3Ug29MMhYFstBfg1t+KVqyXSq6ovhy0U9DaEtE+P+Htm8NL0rtm8IdOR0tl9Yz5nUfVJBq2v8ZaCvgv8WyxNRrAU3ZS7LEaO41QF1ocjOSI+bwsKFw6qUUzTntmKj0Wp7Zz2MzT78wAvpcwGr4+JVDtv2xo/STo5p5ZDlqupmC5baJVZYiXgocHPfpy3fOCH6e0Hd1tNvwWEJLcq8dwfHDofWs1In6S7Bzb4ZVPahsZ/RxeZwpC1f8NqtISyrwKdZLqFAYorW0fJNxyNcs6p2VSo4uk9WYuUfizqw50OgwohHhWLYyssgpmkSyM+y53SSG4tPDxeHg+meaibAwgjrADar7i0YI8lOAMT56zYgp1SKW9W+7CbxRFY331ZgBMrmU85HKlNwC4UcgKpAmZDFAY6vHyrVHzsM39c0ik/Kk9z4vFKgu6KnBXHYLWmetfL/DeuG6OA3OhgxgaGe7UZktK9MzqbinK8Au3pTt0VVm4lESqyDzdjXpzt2xfPbNPABtLV54qo2YEKZYyUIlDnDhpaVhB6jUe7nNgJWD5GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01493qJHdFbHNov1u5aSjRJe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer reports a bent/kinked pole on Family Tent Wide 4P (order 1020, SKU BO-TENT-001, delivered 2026-11-18, 199.00 EUR) and asks for a replacement pole. Photos attached. Policy searches for defective parts/replacement returned no results, so I cannot confirm the replacement or return terms. Needs human review of the photos and a decision on the replacement."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2023,
+        "output_tokens": 329,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1916.0,
+      "prompt_sha256": "d42bde9f7615b9df72e5383048bfe5a42504446e40391a32ec4b19dffe1af88b"
+    }
+  ]
+}

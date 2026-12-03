@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-167",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 466.5,
+    "prompt_sha256": "65bc60d279f8f2deb55e179f11313fa658974d2fa489f1dfa28747e0e53907d8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 514.6,
+    "prompt_sha256": "45f0bca70cfb7f2164310e73b96789b4b5a0aa3647c6ca6f4b7f22d49b3ba43c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. We have received your request to return order #1015 (Isomatte Ultraleicht and Erste-Hilfe-Set). The order was delivered on 2026-11-21.\\n\\nReturns are possible within 30 days of delivery, so the return window for this order runs until 2026-12-21. The items must be unused and complete, which matches what you describe.\\n\\nA return label is provided once our service team has reviewed your request. We have forwarded your request for that review, and you will receive the label once it is approved.\\n\\nThe refund goes back to your original payment method after the returned items have been checked. Refunds are approved individually by our team.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1015\"}]}",
+    "usage": {
+      "input_tokens": 1174,
+      "output_tokens": 771,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4050.5,
+    "prompt_sha256": "4a3a5c267adb4fd0c526d5a7a4f8924be098c041b237d6d67ed30e721c3aedee"
+  }
+}
