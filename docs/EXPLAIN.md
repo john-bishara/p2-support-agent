@@ -132,26 +132,35 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
   overwrite an existing fingerprint.
 
 ### 2b. A fresh, harder held-out set (180 tickets)
-- **What changed:** `fixtures/heldout_v2` has 180 new tickets (94 German, 86 English; 21 multi-turn threads) with
-  37 escalations, 30 of which avoid the obvious words ("lawyer", "chargeback", "Anwalt") the keyword rules look
-  for, and 19 hard negatives that mention those words harmlessly (a friend who is a lawyer, "no need to involve my bank").
-- **What it shows already, without any model:** the keyword rules alone catch about half of the escalations on
-  this set (recall 0.51, 95% interval 0.35 to 0.67) where they caught 5 of 5 on the old 30-ticket set. The old
-  1.00 was a property of the old set, not of the rules.
-- **Label check:** a second labelling pass made without seeing the labels agrees on escalation for all 180
-  tickets and on intent for 162 (kappa 0.88); the 18 intent disagreements are listed in `docs/eval/v2.json`. Both
-  passes were made by Claude, not by a person, so this shows the tickets are clear-cut, not that a human agrees.
+- **What changed:** `fixtures/heldout_v2` has 180 new tickets (94 German, 86 English) with 37 escalations, 21
+  multi-turn threads and 19 hard negatives: tickets with tricky wording that should not escalate (a friend who is a
+  lawyer, "no need to involve my bank", a threat only in the quoted history). The counts are computed from the
+  fixtures (`tags.json` holds the per-ticket tags) and stored in `docs/eval/v2.json` under `composition`.
+- **What it shows already, without any model:** the keyword rules alone miss 18 of the 37 escalations (recall
+  0.51, 95% interval 0.35 to 0.67) and raise 6 false alarms (precision 0.76), where they caught 5 of 5 on the old
+  30-ticket set. The old 1.00 was a property of the old set, not of the rules.
+- **Label check:** a second labelling pass, by a separate Claude agent that was not given `labels.json`, agrees on
+  escalation for all 180 tickets and on intent for 162 (kappa 0.88); the 18 intent disagreements are listed in
+  `docs/eval/v2.json`. Both passes are Claude's, not a person's, so this shows the tickets are clear-cut, not that
+  a human agrees; the repo cannot prove the second pass did not see the labels.
 
 ### 2c. Model checks for what keywords and rules miss
-- **What changed:** two optional model checks (`semantic.py`): a model escalation check next to the keyword rules,
-  and a claim check that blocks a draft promising something (a refund, a date, a free replacement) that the order
-  data or policy does not back. The claim must come with an exact quote from that evidence, and the code checks the
-  quote is really there, so the model cannot just say "supported".
+- **What changed:** two optional model checks (`semantic.py`, off by default): a model escalation check next to
+  the keyword rules, and a claim check that blocks a draft promising something (a refund, a date, a free
+  replacement) that the order data or policy does not back. The model must give a quote from that evidence for
+  every promise; the code accepts the quote only if it is really in the evidence, is a whole evidence line with a
+  real value (not "false" or 0) or a 20+ character passage of a policy text, and contains every number the promise
+  mentions.
+- **Limits:** the model can leave a promise out of its list, and a quote that passes these rules may still not
+  really back the promise; the code checks the quote, not its meaning. The same small model checks its own draft.
+  It is a second net behind the deterministic guards, not a proof.
 - **How it is measured:** `eval_v2` runs both flows 3 times on the 180 tickets with the checks on and scores
   escalation as keywords alone, model alone and both. A larger judge model grades the drafts and says, for every
-  blocked draft, whether the block caught a real error or stopped a correct draft.
+  blocked draft, whether the block caught a real error or stopped a correct draft; that includes the 37 drafts
+  the guards blocked in the first live run.
 - **Status:** coded and tested offline; the live runs need the owner's approval (spend-capped at $8), so
-  `docs/eval/v2.md` shows only the model-free numbers until then.
+  `docs/eval/v2.md` shows only the model-free numbers until then. A live run that is cut short (spend cap, API
+  errors, judge failures) is refused and written to `v2.partial.json` instead of being published.
 
 ## Ten interview questions
 

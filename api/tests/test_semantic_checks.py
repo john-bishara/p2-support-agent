@@ -135,3 +135,38 @@ def test_judge_model_is_priced_at_its_own_rate_and_unknown_models_never_under_co
     assert costs.usage_cost_usd(usage) == pytest.approx(0.10)
     assert costs.usage_cost_usd(usage, "claude-sonnet-5-5") == pytest.approx(2.00)
     assert costs.usage_cost_usd(usage, "some-new-model") == pytest.approx(2.00)
+
+
+EVIDENCE = ("[get_order]\norder_id: 1043\ntotal_eur: 89.9\nstatus: shipped\n[search_policy]\n"
+            "text: Returns are accepted within 30 days of delivery for unused items.\n[shop policy]\n"
+            "refund_cap_eur: 50\ndiscounts_allowed: false")
+
+
+@pytest.mark.parametrize("claim,quote", [
+    ("10% discount on next order", "discounts_allowed: false"),  # a whole line, but its value forbids it
+    ("free express shipping", "shipping"),  # a fragment, not evidence
+    ("we will refund 500 EUR", "eur"),
+    ("we will refund 500 EUR", "refund_cap_eur: 50"),  # the claim's number is not in the quote
+    ("returns accepted", "[search_policy]"),  # a header
+    ("order 1043 has shipped", "status: shipped"),  # the order number is not in the quote
+    ("returns within 60 days", "Returns are accepted within 30 days of delivery"),
+])
+def test_a_quote_must_really_back_the_claim(claim: str, quote: str) -> None:
+    """Review finding: any 3-character substring of the evidence used to count as support."""
+    assert not semantic.quote_backs(claim, quote, EVIDENCE)
+
+
+@pytest.mark.parametrize("claim,quote", [
+    ("the order has shipped", "status: shipped"),
+    ("order 1043 has shipped", "order_id: 1043 total_eur: 89.9 status: shipped"),  # lines in a row
+    ("returns within 30 days", "Returns are accepted within 30 days of delivery"),
+    ("refund up to 50 EUR without a supervisor", "refund_cap_eur: 50"),
+])
+def test_a_real_quote_backs_the_claim(claim: str, quote: str) -> None:
+    assert semantic.quote_backs(claim, quote, EVIDENCE)
+
+
+def test_supported_true_with_a_fragment_blocks_the_draft(settings: Settings) -> None:
+    claims = json.dumps({"claims": [{"claim": "free express shipping", "supported": True, "evidence": "shipp"}]})
+    rec = run(settings, FakeLLM(escalation=NO_ESC, claims=claims))
+    assert rec["status"] == "needs_human"

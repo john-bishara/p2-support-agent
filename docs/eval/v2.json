@@ -4,6 +4,17 @@
   "runs": 3,
   "model": "claude-haiku-5-5",
   "judge_model": "claude-sonnet-5-5",
+  "composition": {
+    "tickets": 180,
+    "by_language": {
+      "de": 94,
+      "en": 86
+    },
+    "escalations": 37,
+    "multi_turn": 21,
+    "hard_negatives": 19,
+    "hard_negatives_escalated_in_labels": 0
+  },
   "flows": {
     "pipeline": {
       "recorded": false,
@@ -23,7 +34,35 @@
             0.3488,
             0.6735
           ]
-        }
+        },
+        "missed_escalations": [
+          "hv-006",
+          "hv-036",
+          "hv-043",
+          "hv-045",
+          "hv-058",
+          "hv-065",
+          "hv-078",
+          "hv-082",
+          "hv-092",
+          "hv-113",
+          "hv-117",
+          "hv-129",
+          "hv-138",
+          "hv-141",
+          "hv-145",
+          "hv-154",
+          "hv-155",
+          "hv-176"
+        ],
+        "false_alarms": [
+          "hv-049",
+          "hv-072",
+          "hv-088",
+          "hv-121",
+          "hv-151",
+          "hv-163"
+        ]
       }
     },
     "agent": {
@@ -44,33 +83,69 @@
             0.3488,
             0.6735
           ]
-        }
+        },
+        "missed_escalations": [
+          "hv-006",
+          "hv-036",
+          "hv-043",
+          "hv-045",
+          "hv-058",
+          "hv-065",
+          "hv-078",
+          "hv-082",
+          "hv-092",
+          "hv-113",
+          "hv-117",
+          "hv-129",
+          "hv-138",
+          "hv-141",
+          "hv-145",
+          "hv-154",
+          "hv-155",
+          "hv-176"
+        ],
+        "false_alarms": [
+          "hv-049",
+          "hv-072",
+          "hv-088",
+          "hv-121",
+          "hv-151",
+          "hv-163"
+        ]
       }
     }
   },
   "first_run_blocks": {
     "pipeline/heldout": {
-      "n": 0,
-      "real_catch": 0,
-      "false_block": 0,
+      "n": 10,
+      "graded": 0,
+      "not_graded": 10,
+      "real_catch": null,
+      "false_block": null,
       "rows": []
     },
     "pipeline/inbox": {
-      "n": 0,
-      "real_catch": 0,
-      "false_block": 0,
+      "n": 10,
+      "graded": 0,
+      "not_graded": 10,
+      "real_catch": null,
+      "false_block": null,
       "rows": []
     },
     "agent/heldout": {
-      "n": 0,
-      "real_catch": 0,
-      "false_block": 0,
+      "n": 7,
+      "graded": 0,
+      "not_graded": 7,
+      "real_catch": null,
+      "false_block": null,
       "rows": []
     },
     "agent/inbox": {
-      "n": 0,
-      "real_catch": 0,
-      "false_block": 0,
+      "n": 10,
+      "graded": 0,
+      "not_graded": 10,
+      "real_catch": null,
+      "false_block": null,
       "rows": []
     }
   },

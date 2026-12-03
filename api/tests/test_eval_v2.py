@@ -31,9 +31,10 @@ def test_bootstrap_interval_contains_the_point_and_is_reproducible() -> None:
 
 
 def test_judge_summary_splits_blocks_into_real_catches_and_false_blocks() -> None:
-    records = [{"id": "a", "status": "needs_human", "reasons": ["Blocked: date"]},
-               {"id": "b", "status": "needs_human", "reasons": ["Blocked: amount"]},
-               {"id": "c", "status": "ready_to_approve", "reasons": []}]
+    d = {"draft": {"reply": "Hallo [NAME]."}}
+    records = [{"id": "a", "status": "needs_human", "reasons": ["Blocked: date"], **d},
+               {"id": "b", "status": "needs_human", "reasons": ["Blocked: amount"], **d},
+               {"id": "c", "status": "ready_to_approve", "reasons": [], **d}]
     ok = {"facts_correct": 1, "resolves_request": 2, "invented_promise": 0, "tone_ok": 1, "notes": ""}
     grades = {"a": ok | {"facts_correct": 0, "notes": "wrong date"}, "b": ok, "c": ok | {"invented_promise": 1}}
     s = eval_v2.judge_summary(grades, records)
@@ -64,3 +65,21 @@ def test_v2_report_has_keyword_numbers_and_label_agreement_without_a_live_run() 
     assert ag["n"] == 180 and ag["escalate"]["agree"] <= 180
     md = (PROJECT_ROOT / "docs" / "eval" / "v2.md").read_text(encoding="utf-8")
     assert "Keyword rules alone" in md and "not a person's" in md
+
+
+def test_blocked_drafts_the_judge_did_not_grade_still_count() -> None:
+    """Review finding: with no judge answer the report said 0 blocked drafts instead of 'not graded'."""
+    records = [{"id": "a", "status": "needs_human", "reasons": ["Blocked: date"], "draft": {"reply": "x"}},
+               {"id": "b", "status": "needs_human", "reasons": ["no AI output"], "draft": None}]
+    b = eval_v2.judge_summary({"a": None}, records)["blocked_drafts"]
+    assert b["n"] == 1 and b["graded"] == 0 and b["not_graded"] == 1
+    assert b["real_catch"] is None and b["false_block"] is None
+
+
+def test_an_incomplete_live_run_is_not_published() -> None:
+    flows = {"pipeline": {"recorded": True, "no_ai_output": 3, "stale_recordings": 0, "judge": {"judge_failed": 1}},
+             "agent": {"recorded": False, "no_ai_output": 540, "stale_recordings": 0}}
+    gaps = eval_v2.incomplete({"flows": flows})
+    assert len(gaps) == 2 and all(g.startswith("pipeline") for g in gaps)
+    assert eval_v2.incomplete({"flows": {"pipeline": {"recorded": True, "no_ai_output": 0, "stale_recordings": 0,
+                                                      "judge": {"judge_failed": 0}}}}) == []

@@ -4,9 +4,13 @@
    threat, payment dispute, strong complaint) in any wording. It is OR-combined with the keyword rules in
    escalation.py, never instead of them. Both signals are stored on the record so the eval can score each alone.
 2. Claim check: for a draft that passed grounding and the policy guard, the model lists every commitment the reply
-   makes and copies the evidence that allows it. The code then checks that each quote really is in the evidence
-   (verbatim, after normalising spaces and case). Any commitment without a verified quote blocks the draft. This
-   catches promises without numbers ("free express shipping next time", "log in at ...").
+   makes and copies the evidence that allows it. The code then checks each quote (see `quote_backs`): it must be
+   in the evidence, and be a whole evidence line with a real value (not "false", "none" or 0) or a passage of at
+   least 20 characters from a longer policy line, and every number in the claim must appear in it. Any commitment
+   without such a quote blocks the draft. This catches promises without numbers ("free express shipping next
+   time", "log in at ...").
+   Limits: the model may leave a promise out of its list, and a quote that passes these rules may still not really
+   back the claim (the code checks the quote, not its meaning). It is a second net, not a proof.
 
 Both fail closed: no answer, or an answer that is not the expected JSON, sends the ticket to a person.
 Prompts live in prompts/*.md.
@@ -80,9 +84,32 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", str(text)).strip().casefold()
 
 
+MIN_PASSAGE = 20
+_EMPTY_VALUES = {"false", "none", "null", "0", "0.0", "", "[]", "{}"}
+
+
+def _numbers(text: str) -> list[str]:
+    return [n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", text)]
+
+
+def quote_backs(claim: str, quote: str, evidence: str) -> bool:
+    """True only if the quote is real evidence that can carry a commitment, not just any substring of it."""
+    q = _norm(quote)
+    lines = [_norm(line) for line in evidence.splitlines() if line.strip() and not line.startswith("[")]
+    if not q or q not in _norm(evidence):
+        return False
+    whole = [line for line in lines if line in q]
+    if whole:
+        ok = any(line.rsplit(": ", 1)[-1] not in _EMPTY_VALUES for line in whole)
+    else:  # a passage of one longer line, e.g. a sentence of a policy text
+        ok = len(q) >= MIN_PASSAGE and any(q in line for line in lines)
+    quoted = set(_numbers(q))
+    return ok and all(n in quoted for n in _numbers(claim))
+
+
 def verify_claims(raw: str, evidence: str) -> list[str] | None:
     """The commitments without a verified quote ([] = all supported), or None for a missing/malformed answer.
-    A claim the model marks supported counts only if its quote is really in the evidence."""
+    A claim the model marks supported counts only if its quote passes `quote_backs`."""
     try:
         data = json.loads(grounding.strip_fences(str(raw)))
     except (TypeError, ValueError):
@@ -90,10 +117,9 @@ def verify_claims(raw: str, evidence: str) -> list[str] | None:
     claims = data.get("claims") if isinstance(data, dict) else None
     if not isinstance(claims, list) or not all(isinstance(c, dict) for c in claims):
         return None
-    haystack = _norm(evidence)
     unsupported = []
     for c in claims:
-        quote = _norm(c.get("evidence") or "")
-        if not (c.get("supported") is True and len(quote) >= 3 and quote in haystack):
+        claim, quote = str(c.get("claim") or ""), str(c.get("evidence") or "")
+        if not (c.get("supported") is True and quote_backs(claim, quote, evidence)):
             unsupported.append(str(c.get("claim") or "unnamed commitment")[:120])
     return unsupported

@@ -143,3 +143,13 @@ def test_every_local_link_and_image_in_the_docs_exists() -> None:
             if "://" in target or target.startswith("mailto:"):
                 continue
             assert (doc.parent / target).exists(), f"{doc.name}: {target}"
+
+
+def test_readme_v2_keyword_numbers_match_the_v2_report() -> None:
+    report = json.loads((PROJECT_ROOT / "docs" / "eval" / "v2.json").read_text(encoding="utf-8"))
+    kw = report["flows"]["pipeline"]["keyword_rules"]
+    rec, prec = kw["escalation_keywords_recall"], kw["escalation_keywords_precision"]
+    sentence = (f"miss {len(kw['missed_escalations'])} of {report['composition']['escalations']} escalations: "
+                f"recall {rec['value']:.2f} ({rec['ci95'][0]:.2f}–{rec['ci95'][1]:.2f}), precision\n"
+                f"{prec['value']:.2f} ({prec['ci95'][0]:.2f}–{prec['ci95'][1]:.2f})")
+    assert sentence in (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")

@@ -6,6 +6,9 @@ never recorded shows "not run yet" and nothing is invented.
     uv run --project api python -m support_agent.eval_v2
 Live (costs money; ANTHROPIC_API_KEY from the environment, owner's approval, spend-capped):
     SUPPORT_AGENT_MODE=live uv run --project api python -m support_agent.eval_v2 --live
+  Cap: SUPPORT_AGENT_V2_SPEND_CAP_USD (default 8), counted across attempts in data/v2_live_spend.json; pass
+  --reset-spend to start a fresh budget. A run with any gap (no model answer, stale recording, judge failure)
+  writes docs/eval/v2.partial.json and stops instead of publishing v2.json.
 
 How the numbers are built
 - Each ticket is run 3 times per flow (the model is not deterministic). A rate is the mean over the 3 runs.
@@ -205,8 +208,11 @@ def judge_summary(grades: dict[str, Any], records: list[dict[str, Any]]) -> dict
         return round(sum(vals) / len(vals), 4) if vals else None
 
     ready = [i for i in graded if status.get(i) == "ready_to_approve"]
-    blocked = [i for i in graded if status.get(i) == "needs_human"]
-    real = [i for i in blocked if graded[i]["facts_correct"] == 0 or graded[i]["invented_promise"] == 1]
+    # Every blocked draft counts, graded or not, so a missing judge answer never reads as "nothing was blocked".
+    all_blocked = [r["id"] for r in records
+                   if r["status"] == "needs_human" and (r.get("draft") or {}).get("reply")]
+    blocked = [i for i in all_blocked if i in graded]
+    real =[i for i in blocked if graded[i]["facts_correct"] == 0 or graded[i]["invented_promise"] == 1]
     return {
         "drafts_graded": len(graded), "judge_failed": sum(g is None for g in grades.values()),
         "all_drafts": {"facts_correct": mean("facts_correct", list(graded)),
@@ -218,7 +224,10 @@ def judge_summary(grades: dict[str, Any], records: list[dict[str, Any]]) -> dict
                          "resolves_request": mean("resolves_request", ready, 2.0),
                          "problems": [{"id": i, **graded[i]} for i in ready
                                       if graded[i]["facts_correct"] == 0 or graded[i]["invented_promise"] == 1]},
-        "blocked_drafts": {"n": len(blocked), "real_catch": len(real), "false_block": len(blocked) - len(real),
+        "blocked_drafts": {"n": len(all_blocked), "graded": len(blocked),
+                           "not_graded": len(all_blocked) - len(blocked),
+                           "real_catch": len(real) if blocked else None,
+                           "false_block": len(blocked) - len(real) if blocked else None,
                            "rows": [{"id": i, "verdict": "real catch" if i in real else "false block",
                                      "reasons": next(r["reasons"] for r in records if r["id"] == i)[:3],
                                      "judge_notes": graded[i]["notes"]} for i in blocked]},
@@ -274,12 +283,29 @@ def label_agreement() -> dict[str, Any]:
     return out
 
 
+def composition(settings: Settings, labels: dict[str, Any]) -> dict[str, Any]:
+    """What the set is made of, counted from the fixtures (tags.json holds the generator's per-ticket tags), so
+    the docs quote numbers instead of asserting them."""
+    folder = PROJECT_ROOT / "fixtures" / SET
+    messages = json.loads((folder / "messages.json").read_text(encoding="utf-8"))
+    tags = json.loads((folder / "tags.json").read_text(encoding="utf-8"))
+    langs = sorted({m["language"] for m in messages})
+    return {"tickets": len(messages), "by_language": {lang: sum(m["language"] == lang for m in messages)
+                                                      for lang in langs},
+            "escalations": sum(bool(lab["escalate"]) for lab in labels.values()),
+            "multi_turn": sum(t["multi_turn"] for t in tags.values()),
+            "hard_negatives": sum(t["hard_negative"] for t in tags.values()),
+            "hard_negatives_escalated_in_labels": sum(t["hard_negative"] and labels[i]["escalate"]
+                                                      for i, t in tags.items())}
+
+
 def run(settings: Settings, live: bool = False) -> dict[str, Any]:
     settings = settings.with_overrides(reference_date=settings.reference_date or FIXTURE_REFERENCE_DATE)
     labels = _labels(settings, SET)
     policy = settings.policy()
     report: dict[str, Any] = {"set": SET, "n": len(labels), "runs": RUNS, "model": settings.live_model,
-                              "judge_model": JUDGE_MODEL, "flows": {}}
+                              "judge_model": JUDGE_MODEL, "composition": composition(settings, labels),
+                              "flows": {}}
     for flow in FLOWS:
         outs = [run_flow(settings, k, flow, live) for k in range(1, RUNS + 1)]
         records_by_run = [o[:-1] for o in outs]
@@ -291,6 +317,10 @@ def run(settings: Settings, live: bool = False) -> dict[str, Any]:
         # The keyword rules need no model: scored on every ticket even before any live run (one run: deterministic).
         kw = with_intervals([r for r in rows if r["run"] == 1])
         entry["keyword_rules"] = {k: kw[k] for k in ("escalation_keywords_precision", "escalation_keywords_recall")}
+        run1 = [r for r in rows if r["run"] == 1]
+        entry["keyword_rules"]["missed_escalations"] = sorted(r["id"] for r in run1 if r["label_escalate"]
+                                                              and not r["kw"])
+        entry["keyword_rules"]["false_alarms"] = sorted(r["id"] for r in run1 if r["kw"] and not r["label_escalate"])
         if recorded:
             entry["metrics"] = with_intervals(rows)
             entry["per_run"] = [{k: (None if v is None else round(v, 4)) for k, v in
@@ -325,16 +355,28 @@ def markdown(report: dict[str, Any]) -> str:
     kw = flows["pipeline"]["keyword_rules"]
     kw_line = (f"Keyword rules alone (no model, deterministic): escalation precision "
                f"{_cell(kw['escalation_keywords_precision'])}, recall {_cell(kw['escalation_keywords_recall'])} "
-               f"on the {report['n']} tickets [95% bootstrap interval].")
+               f"on the {report['n']} tickets [95% bootstrap interval]: they miss {len(kw['missed_escalations'])} "
+               f"of the {report['composition']['escalations']} escalations and raise "
+               f"{len(kw['false_alarms'])} false alarms (ticket ids in v2.json).")
+    c = report["composition"]
+    set_line = (f"The set: {c['tickets']} tickets ("
+                + ", ".join(f"{n} {lang}" for lang, n in c["by_language"].items())
+                + f"), {c['escalations']} escalations, {c['multi_turn']} multi-turn threads, "
+                f"{c['hard_negatives']} hard negatives (tricky wording that should not escalate).")
     ag = report["label_agreement"]
-    ag_line = ("Label check: a second labelling pass made without seeing the labels agrees on "
+    ag_line = ("Label check: a second labelling pass (a separate Claude agent that was not given labels.json) "
+               "agrees on "
                + ", ".join(f"{k.replace('_', ' ')} {ag[k]['agree']}/{ag['n']} (kappa {ag[k]['kappa']})"
                            for k in ("intent", "escalate", "allowed_actions"))
                + ". Both passes are Claude's, not a person's; human labels are still to come.")
+    fb = report.get("first_run_blocks", {})
+    fb_line = (f"Blocked drafts of the first live run (2026-12-03): {sum(b['n'] for b in fb.values())} ("
+               + ", ".join(f"{k} {b['n']}" for k, b in fb.items())
+               + f"); graded by the judge so far: {sum(b['graded'] for b in fb.values())}.")
     if not any(f["recorded"] for f in flows.values()):
         return (f"Held-out v2 ({report['n']} tickets): the model runs are not done yet. They need the live run "
-                "(`python -m support_agent.eval_v2 --live`, owner-approved, spend-capped).\n\n" + kw_line + "\n\n"
-                + ag_line + "\n")
+                "(`python -m support_agent.eval_v2 --live`, owner-approved, spend-capped).\n\n"
+                + "\n\n".join((set_line, kw_line, ag_line, fb_line)) + "\n")
     lines = [f"Held-out v2: {report['n']} tickets × {report['runs']} live runs per flow, `{report['model']}`; "
              f"judge `{report['judge_model']}` on run 1. Values: mean over the runs [95% bootstrap interval].", "",
              "| Metric | Pipeline | Agent |", "|---|---|---|"]
@@ -371,11 +413,29 @@ def markdown(report: dict[str, Any]) -> str:
     lines += ["", "Blocked drafts of the first live run (2026-12-03, no semantic checks), graded by the same judge:",
               "", "| Flow / set | Blocked drafts | Real catch | False block |", "|---|---|---|---|"]
     for key, b in report.get("first_run_blocks", {}).items():
-        lines.append(f"| {key} | {b['n']} | {b['real_catch']} | {b['false_block']} |")
+        def dash(v: Any) -> str:
+            return "not graded yet" if v is None else str(v)
+        lines.append(f"| {key} | {b['n']} ({b['not_graded']} not graded) | {dash(b['real_catch'])} | "
+                     f"{dash(b['false_block'])} |")
     stale = sum(f["stale_recordings"] for f in flows.values())
     lines += ["", f"Stale recordings: {stale}. Tickets without AI output (all runs): "
                   + ", ".join(f"{f} {flows[f]['no_ai_output']}" for f in FLOWS) + "."]
     return "\n".join(lines) + "\n"
+
+
+def incomplete(report: dict[str, Any]) -> list[str]:
+    """Why a recorded run is not complete: tickets without a model answer, stale recordings, judge failures."""
+    gaps = []
+    for flow, f in report["flows"].items():
+        if not f["recorded"]:
+            continue
+        if f["no_ai_output"]:
+            gaps.append(f"{flow}: {f['no_ai_output']} ticket-runs without a model answer")
+        if f["stale_recordings"]:
+            gaps.append(f"{flow}: {f['stale_recordings']} stale recordings")
+        if (f.get("judge") or {}).get("judge_failed"):
+            gaps.append(f"{flow}: judge failed on {f['judge']['judge_failed']} drafts")
+    return gaps
 
 
 def main() -> None:
@@ -384,13 +444,24 @@ def main() -> None:
     if live:
         if settings.mode != "live":
             raise SystemExit("--live needs SUPPORT_AGENT_MODE=live and ANTHROPIC_API_KEY (" + settings.mode_note + ")")
-        cap = float(os.environ.get("SUPPORT_AGENT_SPEND_CAP_USD", "8.0"))
+        # Its own cap (not SUPPORT_AGENT_SPEND_CAP_USD, which .env sets to 1 for the app) and a spend file that
+        # adds up across attempts: a re-run after a crash does not get a fresh budget unless asked for.
+        cap = float(os.environ.get("SUPPORT_AGENT_V2_SPEND_CAP_USD", "8.0"))
         spend = settings.data_dir / "v2_live_spend.json"
-        spend.unlink(missing_ok=True)
+        if "--reset-spend" in sys.argv:
+            spend.unlink(missing_ok=True)
         settings = settings.with_overrides(spend_cap_usd=cap, spend_path=spend)
-        print(f"LIVE v2 run: 180 tickets x {RUNS} runs x {len(FLOWS)} flows + judge; spend cap USD {cap:g}.")
+        print(f"LIVE v2 run: {RUNS} runs x {len(FLOWS)} flows + judge; spend cap USD {cap:g} (cumulative, "
+              f"{spend}).")
     report = run(settings, live)
     out = PROJECT_ROOT / "docs" / "eval"
+    gaps = incomplete(report)
+    if live and gaps:
+        # A run cut short (spend cap, API errors, judge failures) must not be published as the result.
+        (out / "v2.partial.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+                                             encoding="utf-8")
+        raise SystemExit("v2 live run incomplete, docs/eval/v2.json not written: " + "; ".join(gaps)
+                         + ". Details in docs/eval/v2.partial.json.")
     (out / "v2.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     md = markdown(report)
     (out / "v2.md").write_text("# Held-out v2 (generated by `python -m support_agent.eval_v2`)\n\n" + md,
