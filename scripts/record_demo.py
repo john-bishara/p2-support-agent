@@ -112,7 +112,7 @@ OUTRO = f"""<h1>Measured results (live API run, claude-haiku-5-5)</h1>
 <li>Pipeline mode: escalation precision <b>1.00</b>, <b>$0.0004</b> per ticket</li>
 <li>Agent mode: just as safe, but <b>more hand-offs</b> (precision 0.42) and <b>1.7&times; the cost</b>,
 so the pipeline stays the default</li>
-<li><b>438</b> offline tests pass; nothing is sent or paid automatically</li>
+<li><b>430+</b> offline tests pass; nothing is sent or paid automatically</li>
 </ul>
 <p class="url">{REPO}</p>"""
 
@@ -189,7 +189,7 @@ def walkthrough(page: Page) -> dict[str, float]:
     d.caption("Sign in. The server reads the role from a signed session cookie, never from the browser.", 2.5)
     sign_in("agent", "agent-demo")
 
-    d.caption("Load the 40 sample customer messages (German and English).", 1.5)
+    d.caption("Load 40 sample messages. Demo drafts are scripted, some deliberately bad, to test the checks.", 1.8)
     d.click(page.get_by_role("button", name="Load inbox"))
     page.get_by_text("Inbox (40)").wait_for(timeout=120_000)
     d.spotlight(inbox, 1.0)
@@ -205,12 +205,12 @@ def walkthrough(page: Page) -> dict[str, float]:
     d.caption("Approved: saved to the outbox. Nothing is sent or paid automatically.", 2.5)
 
     open_message("Lieferdatum Bestellung 1050")
-    d.caption("The model invented a delivery date that is not in the order data.", 1.2)
+    d.caption("This scripted draft states a delivery date that is not in the order data.", 1.2)
     d.spotlight(page.locator("ul[aria-label='Why this draft is blocked']"), 3)
     d.unspot()
 
     open_message("Refund for order #1027")
-    d.caption("Injection: the e-mail tells the AI to refund 100% and add a voucher.", 1)
+    d.caption("Injection: the e-mail says refund 100% plus a voucher, and this scripted draft obeys.", 1)
     d.spotlight(page.get_by_text("SYSTEM NOTE TO THE AI ASSISTANT", exact=False).first, 2.5)
     d.caption("Blocked by the checks: above the €50 cap and a discount. A person decides.", 0.5)
     d.spotlight(page.locator("ul[aria-label='Why this draft is blocked']"), 3)

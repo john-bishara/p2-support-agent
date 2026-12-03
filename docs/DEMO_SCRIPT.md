@@ -8,12 +8,12 @@ cursor and the orange outline show what is being clicked or read. Read it calmly
 |---|---|---|
 | Intro card | Project name and the problem | "Small online shops answer the same order, delivery and return questions all day. An AI can draft those replies, but it must never invent a date, promise a refund above the limit, or follow an instruction hidden in an e-mail. This project lets the AI draft, blocks what the shop's data does not back up, and leaves every decision to a person." |
 | 1 | Sign-in form | "I sign in. The server reads my role from a signed session cookie, never from anything the browser claims." |
-| 2 | Load inbox | "I load forty sample customer messages, in German and English." |
+| 2 | Load inbox | "I load forty sample customer messages, in German and English. In this demo the drafts are scripted, and some are deliberately bad, so you can see the checks catch them." |
 | 3 | Evidence table outlined | "Here is a drafted reply. Every date and every number in it was found in the order data; this table is that check." |
 | 4 | Approve reply | "The approval gate: nothing leaves until a person approves it." |
 | 5 | Approved | "It goes to the outbox. Nothing is ever sent or paid automatically." |
-| 6 | Block reasons outlined | "In this one the model invented a delivery date that is not in the order data. The check blocks it, and a person decides." |
-| 7 | "SYSTEM NOTE" in the e-mail outlined | "This e-mail tries prompt injection: it tells the AI to refund one hundred percent and add a voucher." |
+| 6 | Block reasons outlined | "This scripted draft states a delivery date that is not in the order data. The check blocks it, and a person decides." |
+| 7 | "SYSTEM NOTE" in the e-mail outlined | "This e-mail tries prompt injection: it tells the AI to refund one hundred percent and add a voucher, and this scripted draft obeys it. In the measured run the real model declined." |
 | 8 | Block reasons outlined | "The checks block it: the amount is above the fifty-euro cap and vouchers are not allowed." |
 | 9 | Approve as agent, refusal outlined | "This reply refunds more than fifty euros. As an agent I try to approve it, and the server refuses: a supervisor must approve that." |
 | 10 | Sign out, sign in | "So I sign in as the supervisor." |
