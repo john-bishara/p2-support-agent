@@ -243,3 +243,51 @@ def test_retry_without_the_outbox_file_is_a_clear_409(ic_settings: Settings) -> 
     (ic_settings.outbox_dir / f"reply-{m['id']}.json").unlink()
     r = client.post(f"/api/drafts/draft-{m['id']}/writeback", headers=AGENT)
     assert r.status_code == 409 and "outbox" in r.json()["detail"]
+
+
+@pytest.mark.parametrize("error", [httpx.ReadError, httpx.WriteError, httpx.WriteTimeout, httpx.RemoteProtocolError])
+def test_errors_after_sending_are_not_retried(error: type[httpx.TransportError]) -> None:
+    """Once the request may have reached Intercom, a retry could post the note twice: report "unknown" instead."""
+    calls: list[int] = []
+
+    def fail(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        raise error("connection dropped", request=request)
+
+    ic = intercom.IntercomClient("t", "1", transport=httpx.MockTransport(fail), sleep=lambda _: None)
+    with pytest.raises(intercom.IntercomError) as e:
+        ic.add_note("42", "hi")
+    assert e.value.kind == "unknown" and len(calls) == 1
+
+
+def test_connect_error_is_retried_because_nothing_was_sent() -> None:
+    calls: list[int] = []
+
+    def flaky(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        if len(calls) == 1:
+            raise httpx.ConnectError("refused", request=request)
+        return httpx.Response(200, json={})
+
+    ic = intercom.IntercomClient("t", "1", transport=httpx.MockTransport(flaky), sleep=lambda _: None)
+    assert ic.add_note("42", "hi").attempts == 2
+
+
+def test_writeback_left_pending_by_a_restart_becomes_a_visible_failure(ic_settings: Settings) -> None:
+    """A note call cut off by a restart must not stay "pending" (which refuses every retry) for ever."""
+    from support_agent.app import _position
+
+    sim = intercom.SimulatedIntercom()
+    client = app_client(ic_settings, sim, [])
+    m = ready_intercom_message(client)
+    client.post(f"/api/drafts/draft-{m['id']}/approve", headers=AGENT)
+    pipeline = client.app.state.pipeline
+    stored = pipeline.db.get_message(m["id"])
+    stored["writeback"] = {"status": "pending"}  # what a crash in the middle of add_note leaves behind
+    pipeline.db.save_message(_position(pipeline, m["id"]), stored)
+
+    restarted = app_client(ic_settings, sim, [])
+    wb = restarted.get(f"/api/messages/{m['id']}", headers=AGENT).json()["writeback"]
+    assert wb["status"] == "failed" and wb["error"] == "unknown" and "check the conversation" in wb["detail"]
+    retry = restarted.post(f"/api/drafts/draft-{m['id']}/writeback", headers=AGENT)
+    assert retry.status_code == 200 and retry.json()["writeback"]["status"] == "written"

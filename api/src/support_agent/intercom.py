@@ -9,10 +9,11 @@ A note is visible to the team only, never to the customer: a person still sends 
 
 Errors:
 - 401 / 403: the token is wrong or lacks permission. Not retried (retrying cannot fix it); shown as "auth".
-- 429, 5xx, connect timeouts, connection errors: retried with exponential backoff (1 s, 2 s, ...; a 429's
+- 429, 5xx, and failures to connect (nothing was sent): retried with exponential backoff (1 s, 2 s, ...; a 429's
   Retry-After is respected up to 30 s), then shown as "rate_limited" / "server" / "timeout".
-- A read timeout (the request was sent, no answer came) is NOT retried: Intercom may have written the note already
-  and its reply endpoint has no idempotency key, so a retry could post it twice. Shown as "unknown".
+- Any other transport error (read/write error or timeout, dropped connection: the request may have been sent) is
+  NOT retried: Intercom may have written the note already and its reply endpoint has no idempotency key, so a retry
+  could post it twice. Shown as "unknown".
 - Other 4xx (404 unknown conversation, 422 too long, ...): not retried; shown as "rejected".
 Every error carries a short message a person can act on. Secrets come only from the environment.
 """
@@ -100,12 +101,12 @@ class IntercomClient:
             wait = 2.0 ** (attempt - 1)  # 1, 2, 4 s
             try:
                 res = self._http.post(path, json=body)
-            except httpx.ReadTimeout as e:
-                raise IntercomError("unknown", None, attempt) from e
-            except httpx.TimeoutException:
+            except (httpx.ConnectTimeout, httpx.PoolTimeout):  # never connected: nothing was sent
                 last_kind, last_status = "timeout", None
-            except httpx.TransportError:
+            except httpx.ConnectError:
                 last_kind, last_status = "server", None
+            except httpx.TransportError as e:  # read/write error or timeout: the note may already exist
+                raise IntercomError("unknown", None, attempt) from e
             else:
                 if res.status_code < 300:
                     return NoteResult(note_id=_note_id(res), attempts=attempt)

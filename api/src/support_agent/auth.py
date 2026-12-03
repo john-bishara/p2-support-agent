@@ -61,7 +61,7 @@ def _sign(payload: str, secret: str) -> str:
 
 
 def make_session(user: str, secret: str, now: float | None = None, ttl: int = SESSION_SECONDS) -> str:
-    payload = _b64(json.dumps({"u": user, "exp": int((now or time.time()) + ttl)}).encode("utf-8"))
+    payload = _b64(json.dumps({"u": user, "exp": int((time.time() if now is None else now) + ttl)}).encode("utf-8"))
     return f"{payload}.{_sign(payload, secret)}"
 
 
@@ -78,7 +78,7 @@ def read_session(cookie: str | None, secret: str, now: float | None = None) -> s
         return None
     if not isinstance(data, dict) or data.get("u") not in USERS or not isinstance(data.get("exp"), int):
         return None
-    if data["exp"] < (now or time.time()):
+    if data["exp"] < (time.time() if now is None else now):
         return None
     return str(data["u"])
 
@@ -98,7 +98,7 @@ class LoginThrottle:
 
     def try_attempt(self, user: str, now: float | None = None) -> bool:
         """Record one attempt; False (and nothing recorded) if the user already used up the window's attempts."""
-        t = now or time.time()
+        t = time.time() if now is None else now
         with self._lock:
             recent = [x for x in self._attempts.get(user, []) if t - x < self.window]
             if len(recent) >= self.limit:

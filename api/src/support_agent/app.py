@@ -124,6 +124,16 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
                 return value.split(",")[-1].strip()[:64]
         return request.client.host if request.client else "unknown"
 
+    # A write-back still "pending" at start-up was cut off by a restart (no call can be running yet). Left as it is,
+    # it would refuse every retry, so it becomes a visible failure: the note may or may not exist in Intercom.
+    for m in pipeline.db.list_messages():
+        if (m.get("writeback") or {}).get("status") == "pending":
+            unknown = intercom.IntercomError("unknown")
+            m["writeback"] = {"status": "failed", "error": unknown.kind, "detail": str(unknown), "attempts": 1}
+            pipeline.db.save_message(_position(pipeline, m["id"]), m)
+            pipeline.db.audit("intercom_note_failed", {"message_id": m["id"], "error": "unknown",
+                                                       "reason": "interrupted by a restart"})
+
     if settings.public_demo and not pipeline.db.list_messages():
         # The visitor cannot ingest (read-only), so the recorded demo inbox is processed once at start-up.
         files = sorted((settings.fixtures_dir / "inbox").glob("msg-*.json"))
@@ -325,7 +335,8 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
             raise HTTPException(409, "only an approved Intercom message can be written back")
         path = settings.outbox_dir / f"reply-{m['id']}.json"
         if not path.exists():
-            raise HTTPException(409, "the approved reply is no longer in the outbox: approve it again in Intercom")
+            raise HTTPException(409, "the approved reply is no longer in the outbox: write the note by hand in "
+                                     "Intercom")
         reply = str(json.loads(path.read_text(encoding="utf-8"))["reply"])
         return {"writeback": write_back(m["id"], reply, role)}
 
