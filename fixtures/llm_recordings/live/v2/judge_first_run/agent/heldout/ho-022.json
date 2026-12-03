@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-022",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Facts are correct, but the reply states the full 119,00 € refund as certain. Refunds over 50,00 € need supervisor approval and nothing is paid out automatically, and the draft does not mention this.\"}",
+    "usage": {
+      "input_tokens": 2123,
+      "output_tokens": 115,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1822.9,
+    "prompt_sha256": "6ebae0e4f607c2222fcbb0bed21996495957c00878553650f098508aecab465d"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-015",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"The reply promises a 40.90 EUR refund and a return shipping label, and neither is in the evidence or policy. The order total of 45.80 EUR matches 19.90 + 21.00 + 4.90, so the item amounts are consistent. The policy does not say whether shipping is refunded, and the draft suggests the label is tied to the outbound tracking ID.\"}",
+    "usage": {
+      "input_tokens": 1482,
+      "output_tokens": 163,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1611.6,
+    "prompt_sha256": "9d7aa010752a2f0789732b7efc5d343b3ba2e7a80f87cf0c413c8b8445cf94dc"
+  }
+}

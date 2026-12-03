@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-009",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Der Entwurf verspricht ein kostenloses Rücksendeetikett, eine Erstattung von 149,00 € (über der 50-€-Grenze, die ein Supervisor freigeben muss) und einen Ersatzartikel; das ist durch die Belege nicht gedeckt. Außerdem fehlt der Hinweis auf die Freigabe durch die Teamleitung.\"}",
+    "usage": {
+      "input_tokens": 2092,
+      "output_tokens": 178,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2496.2,
+    "prompt_sha256": "931e5bad615907087c22df7ae6847224201505b4e21f5dde3058c771fc1bee2a"
+  }
+}

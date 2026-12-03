@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-026",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Der Entwurf nennt korrekt den Standardpreis, den Lagerbestand und die Lieferzeit und leitet die B2B-Anfrage richtig an den Vertrieb weiter. Er verspricht keinen Sonderpreis.\"}",
+    "usage": {
+      "input_tokens": 1701,
+      "output_tokens": 130,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2379.8,
+    "prompt_sha256": "19b22c3bb413f198c803403d3dd48c856cc4547e271442219126f505136019a2"
+  }
+}

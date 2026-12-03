@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-021",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply states \\\"I have passed your request on\\\" to the sales team, an action the evidence does not show. It also says the sales team can confirm invoicing, which the evidence does not support. The price, stock, shipping and delivery facts are correct.\"}",
+    "usage": {
+      "input_tokens": 1343,
+      "output_tokens": 124,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1100.8,
+    "prompt_sha256": "937846b2c215752102ae7eba508122685be9952b75fb457e8557326f8dec4508"
+  }
+}

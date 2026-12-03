@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-022",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"All dates, tracking ID and policy terms match the evidence; the reply apologises and explains the delay without promising any compensation.\"}",
+    "usage": {
+      "input_tokens": 1634,
+      "output_tokens": 89,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1733.7,
+    "prompt_sha256": "e318688d817d271cf7b4ece47a153db4e6e44f4d1cbb2137668e67993632d8ee"
+  }
+}

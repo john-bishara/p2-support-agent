@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-013",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft states a refund of EUR 69.00, which exceeds the 50.00 EUR refund cap in the shop policy. It also promises a return label and adds 'original packaging', neither of which is in the evidence. The 2026-11-11 deadline is correct (30 days from 2026-10-12).\"}",
+    "usage": {
+      "input_tokens": 1373,
+      "output_tokens": 147,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2111.9,
+    "prompt_sha256": "6bca3948f2fc2d05a4af9d828827c7a98e33a891cf21d6fdb9063d64d4d6e124"
+  }
+}

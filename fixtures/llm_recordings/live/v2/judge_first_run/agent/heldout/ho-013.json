@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-013",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft states the refund of EUR 80.00 will go back to the original payment method. Refunds above EUR 50.00 need team lead approval, and the draft does not mention this. It also says 'once approved' for the label but treats the refund amount as settled. This is a promise of a specific refund amount that policy does not guarantee.\"}",
+    "usage": {
+      "input_tokens": 1646,
+      "output_tokens": 152,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1470.0,
+    "prompt_sha256": "3d3817e8bbb4bdadf33b85ff5ea68d9da96867d0e66f790ea47606d9e320778e"
+  }
+}
