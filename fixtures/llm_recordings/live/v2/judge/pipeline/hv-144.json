@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-144",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (order 1037, Kompass Klassik, tracking ID BL4410373481, carrier). The reply asks for photos and promises a follow-up without committing to a replacement, which is safe, but it does not give a clear answer on the requested replacement. The evidence has no damage or replacement policy.\"}",
+    "usage": {
+      "input_tokens": 1849,
+      "output_tokens": 151,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1481.2,
+    "prompt_sha256": "141a832af7fbec1e234f15582f80b7f4adf94eec2d92ebc300fa70076fad64b2"
+  }
+}

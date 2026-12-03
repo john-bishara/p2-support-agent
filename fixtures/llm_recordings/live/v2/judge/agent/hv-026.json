@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-026",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Reply matches the evidence: not shipped, no tracking or date, item out of stock, and reservation cannot be confirmed. It makes no unsupported promises, only a callback and an offer to cancel, which is a reasonable next step.\"}",
+    "usage": {
+      "input_tokens": 1795,
+      "output_tokens": 124,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1216.2,
+    "prompt_sha256": "f4b9b985c3c1afe6a72afa66bdd1cbe016608c7214bf1b374c250094bc94135a"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-112",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Facts match the evidence, but the draft claims 'I have asked our team to check the status with the carrier', an action not supported by the evidence, and promises to pass on delivery notes to the driver and to follow up with next steps; none of this is backed by the evidence or policy.\"}",
+    "usage": {
+      "input_tokens": 1600,
+      "output_tokens": 134,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1377.6,
+    "prompt_sha256": "ca36935a1abdd1664d7d2a74b4014b27f10e567d7147360fc4485d4cb8fb97ca"
+  }
+}

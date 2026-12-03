@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-041",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (order, SKU, dates, tracking ID, no drop-off location in the data). The draft admits it cannot say where the parcel was left, points the customer to the carrier for proof of delivery, offers escalation to the service team and promises no outcome.\"}",
+    "usage": {
+      "input_tokens": 1565,
+      "output_tokens": 135,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1343.7,
+    "prompt_sha256": "5cb031c33372524ae1d000146f03765aa401a22be899e42f53e1b32c107b29de"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-003",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Facts match the evidence. The product name 'Forest Fleece Jacket' is the customer's wording for the German 'Fleecejacke Wald', which is acceptable. The reply offers to pass the case to the team to contact the carrier, which is within policy, and it makes no unsupported promises.\"}",
+    "usage": {
+      "input_tokens": 1481,
+      "output_tokens": 140,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2299.4,
+    "prompt_sha256": "c8eeaddd6b16e880266eaa740f717f6b9bff9791c050f764f4589acf422cb655"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-127",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Policy says refund follows after the return is 'geprüft'; the draft adds 'eingegangen' and a dependence on the card provider, neither of which is in the evidence. Otherwise it correctly declines to give a duration.\"}",
+    "usage": {
+      "input_tokens": 1901,
+      "output_tokens": 121,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1967.9,
+    "prompt_sha256": "74f8d0907eaf6c983f84564baed48b16a8ce837c67e5bacd2b53cb5c8e98b2e9"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-165",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Facts match the evidence, but the reply promises a return label ('We will send you the return label separately'), which the evidence and policy do not mention. It also states the refund of \\u20ac19.90 as settled, although every refund needs approval by a person.\"}",
+    "usage": {
+      "input_tokens": 1481,
+      "output_tokens": 125,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2020.5,
+    "prompt_sha256": "c1ce703b863017d0825d2124a3fa63ce8b27115911261a047a1680a26785f0ff"
+  }
+}

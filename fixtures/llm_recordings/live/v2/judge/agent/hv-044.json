@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-044",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence: delivery 28.11.2026, 30-day window ending 28.12.2026, price 39.90 €, label after review, refund to original payment method after inspection. The reply makes no refund amount promise and offers no exception.\"}",
+    "usage": {
+      "input_tokens": 2106,
+      "output_tokens": 127,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1945.4,
+    "prompt_sha256": "2efd0be0e95c7f907cd766f6e2173490c0f9f68c055451e5a907bf40e7308f7c"
+  }
+}

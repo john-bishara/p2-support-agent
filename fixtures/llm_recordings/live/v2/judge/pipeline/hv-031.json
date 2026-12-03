@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-031",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft offers a return label, which the evidence and policy do not mention. It also states that 25.90 EUR will be refunded, although refunds are approved by a person after the return check. The amount is within the 50 EUR cap and the 30-day window (delivered 2026-11-21), but the draft treats the refund as settled and should have said it is subject to approval.\"}",
+    "usage": {
+      "input_tokens": 1485,
+      "output_tokens": 161,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2219.4,
+    "prompt_sha256": "4be879c810af582234a96eaad716e9064586a820ca28df358cf601b23be64f38"
+  }
+}

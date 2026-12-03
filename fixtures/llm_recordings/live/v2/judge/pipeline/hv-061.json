@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-061",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"The reply says the return parcel BL4410073091 was delivered on 05.11.2026, but the evidence shows that is the outbound shipment's delivery date, not a return delivery date. It also claims a refund review was started, which the evidence does not support. The refund_cap_eur of 50 is not mentioned, though it may explain the partial refund.\"}",
+    "usage": {
+      "input_tokens": 1953,
+      "output_tokens": 155,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1532.2,
+    "prompt_sha256": "a7038e2ac76efdc895cbb796c99b54d4f3188c4b7a8256cc2bd2583ef9ac88dc"
+  }
+}

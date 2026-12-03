@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-054",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Checking the draft against the evidence:\n\n- Order #1006, delivered 2026-10-15, tracking ID BL4410063078: all match the evidence.\n- \"We do not yet have a record of your return parcel arriving\": the evidence contains no return-receipt data. The draft presents this as a records finding, which the evidence does not support. It is a mild inference, but it is stated as fact.\n- \"returns must be received within 30 days of delivery\": the policy says \"return items within 30 days of delivery\". It does not say \"received\". This is a slight alteration of the policy wording. Delivery was 2026-10-15 and the customer says they sent the parcel about two weeks ago, so the window is probably fine.\n- Refunds go to the original payment method after the return is checked and approved by a person: matches the policy.\n- The draft does not promise a refund amount, and it offers no exceptions or discounts.\n- The customer asked for 60 euros. The refund cap is 50 euros, and the draft correctly avoids promising the amount. It does not mention the cap, which is acceptable.\n- Resolution: the draft cannot confirm receipt, asks for tracing details and explains the next steps. That is the right next step. It could have mentioned that a return label is normally issued after review, but this is not essential.\n\nFacts: the \"do not yet have a record\" statement and the \"received within 30 days\" wording are both not in the evidence, so they are strictly unsupported. I'll mark facts_correct as 0.\n\n{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Claims no record of the return parcel (no return-receipt data in evidence) and says returns must be 'received' within 30 days, whereas policy says 'returned within 30 days of delivery'.\"}",
+    "usage": {
+      "input_tokens": 1587,
+      "output_tokens": 583,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5028.5,
+    "prompt_sha256": "6158aaee46c02fcfeec4cd754e8d43cfc6f25c90a87393ec7c1cbbfe8ddec650"
+  }
+}

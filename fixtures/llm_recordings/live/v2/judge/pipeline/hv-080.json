@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-080",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply correctly says the evidence has no product specs and hands the question to a human, but it answers neither the recommendation nor the pack-size question.\"}",
+    "usage": {
+      "input_tokens": 1107,
+      "output_tokens": 94,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1041.6,
+    "prompt_sha256": "a865fda8d933baa8bcf363a6569a20701d1e2883065c42661383b6f38dfd646c"
+  }
+}

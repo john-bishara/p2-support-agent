@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-054",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (order, tracking, policy). The reply honestly says receipt can't be confirmed, asks for proof of postage, and promises no refund amount or date. Offering a label review fits the policy.\"}",
+    "usage": {
+      "input_tokens": 1883,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1350.5,
+    "prompt_sha256": "60bbeb8296054fad99a9135de6bb64793c95adb461d4e9d1383131125d81ab7f"
+  }
+}

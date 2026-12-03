@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-005",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The return label is not in the evidence, so promising one is an invented offer. The claim that M can only be ordered after the return arrives is also unsupported, and it misses the option of ordering M right away. The deadline of 25.12.2026 is computed correctly. Return shipping costs are not addressed.\"}",
+    "usage": {
+      "input_tokens": 1813,
+      "output_tokens": 142,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1980.2,
+    "prompt_sha256": "6c9420cb1c4b99f93ca02689471d5d0cc9726f1f8cc6d10d459875b56fbac0c5"
+  }
+}

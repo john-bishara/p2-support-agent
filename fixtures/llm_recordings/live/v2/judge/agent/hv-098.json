@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-098",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Facts match the evidence, but the draft promises to hold the order and ship it once the item is restocked, and to notify the customer of updates. Neither is supported by the evidence or policy. The cancellation process is also not documented, though the refund handling is consistent with policy.\"}",
+    "usage": {
+      "input_tokens": 1699,
+      "output_tokens": 133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1459.8,
+    "prompt_sha256": "aad4c220a0dde15ec9cfda6ade8dfac72f4377764f9065a6c92d0d6f7f122dc0"
+  }
+}

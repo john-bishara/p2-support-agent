@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-111",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The evidence has no product weight, so the draft correctly declines to guess and says it will forward the question. The customer gets no answer yet, so the request is only partly resolved. Forwarding to the product team and following up is a reasonable next step and does not promise anything the policy forbids.\"}",
+    "usage": {
+      "input_tokens": 1136,
+      "output_tokens": 136,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1275.0,
+    "prompt_sha256": "02b1346efa6e86289693f4a8b5f11b5059b3d06680c916d8fcd466c84979146b"
+  }
+}

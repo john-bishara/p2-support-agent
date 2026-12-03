@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-097",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Alle Fakten stimmen mit den Daten überein (Bestellnummer, Artikel, 129,00 EUR, Tracking-ID, 12.11.). Der bereits gestellte Nachforschungsauftrag stammt aus der früheren Antwort. Die Entscheidung über Ersatz oder Erstattung ist laut Evidenz nicht belegt, daher ist die Antwort ehrlich und macht keine unerlaubten Zusagen.\"}",
+    "usage": {
+      "input_tokens": 2088,
+      "output_tokens": 207,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1775.0,
+    "prompt_sha256": "748622fbb7076415b5acc7c1bcc37002d7d6c6de9c501bece5e7a6597c70baf3"
+  }
+}

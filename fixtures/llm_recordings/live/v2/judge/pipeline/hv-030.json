@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-030",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the policy (2–4 Werktage), but the reply does not answer whether 4.12. is correct or whether faster delivery is possible; it only defers. Also says 'Ich melde mich', a mild commitment to follow up that is not an invented benefit.\"}",
+    "usage": {
+      "input_tokens": 1283,
+      "output_tokens": 134,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1552.4,
+    "prompt_sha256": "34c5b7802aab040e1f2685a0a8d45510e21b94da146edbf8dc932688b5c96b4f"
+  }
+}

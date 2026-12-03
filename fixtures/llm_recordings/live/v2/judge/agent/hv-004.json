@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-004",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Delivery date 21.11.2026, the 30-day deadline of 21.12.2026, the label process and the refund process all match the evidence. The reply makes no commitment on the refund amount and flags the usage condition for inspection.\"}",
+    "usage": {
+      "input_tokens": 2009,
+      "output_tokens": 118,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1917.6,
+    "prompt_sha256": "a09220bff4d156331ace28cf8304463b4a24681bac53711e10525073e528075e"
+  }
+}

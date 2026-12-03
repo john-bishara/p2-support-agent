@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-161",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Der Entwurf fragt korrekt nach Bestellnummer bzw. E-Mail, Name und Datum, weil keine Bestelldaten vorliegen, und der Hinweis zur Adressänderung deckt sich mit der Richtlinie.\"}",
+    "usage": {
+      "input_tokens": 1437,
+      "output_tokens": 132,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2044.7,
+    "prompt_sha256": "9aaf3236cc485a4224e555464686020f046be5d46991d0dcc104c7d8b8f8e89f"
+  }
+}

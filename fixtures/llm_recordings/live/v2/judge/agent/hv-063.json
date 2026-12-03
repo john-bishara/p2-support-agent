@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-063",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence. The reply says the cancellation reason is unknown and that it cannot promise reactivation. It suggests a new order as an alternative and promises no exception.\"}",
+    "usage": {
+      "input_tokens": 1522,
+      "output_tokens": 105,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1080.6,
+    "prompt_sha256": "951a8b829dd3ff5ee3bce5213e70537e9c56ef09771a09ec313cbf602afe07cf"
+  }
+}

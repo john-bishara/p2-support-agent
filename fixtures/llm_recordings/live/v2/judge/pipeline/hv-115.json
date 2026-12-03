@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-115",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts and the policy are correct, and the reply rightly says the address cannot be changed. It offers no next step, though, such as contacting the carrier or what to do if the parcel is misdelivered. The line 'Please keep this in mind when the parcel arrives' is vague and unhelpful.\"}",
+    "usage": {
+      "input_tokens": 1376,
+      "output_tokens": 142,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1967.5,
+    "prompt_sha256": "e7fb9f7066cabff609a3550871e6445b9dc441fa5b3ef96161052635231dd002"
+  }
+}

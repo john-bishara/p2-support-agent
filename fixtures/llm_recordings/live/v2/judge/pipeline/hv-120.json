@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-120",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Das Rücksendeetikett ist in den Belegen nicht vorgesehen, ebenso wenig die Zusage, die Jacke nach Rückeingang für den Kunden neu zu bestellen (laut Richtlinie: Rückgabe und neue Bestellung durch den Kunden). Die Sendungsnummer BL4410323416 gehört zur Hinsendung, nicht zur Rücksendung, und ist hier irreführend.\"}",
+    "usage": {
+      "input_tokens": 1602,
+      "output_tokens": 197,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2329.1,
+    "prompt_sha256": "2dd181e2b8bb07eea842463e6d4b77fd0785f445ddd6d332416107202fad8b92"
+  }
+}

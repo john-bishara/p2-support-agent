@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-093",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply correctly points out the odd tracking number, asks for the order number, and cites only the delivery policy (Beispiel Logistik, 2–4 Werktage, date in order data), with no unsupported promises.\"}",
+    "usage": {
+      "input_tokens": 1480,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1321.2,
+    "prompt_sha256": "06ba6f526ed194aa7ebe335ead3fda08671879d3962e4a11714d81e3d806c8d7"
+  }
+}

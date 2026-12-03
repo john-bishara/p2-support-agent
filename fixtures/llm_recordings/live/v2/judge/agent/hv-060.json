@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-060",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The draft matches the evidence: order 1018, Kompass Klassik, BO-ACC-026, total 19.80 EUR including shipping, and the refund process. It gives no date, which is correct because the evidence has none, and it makes no unsupported promise.\"}",
+    "usage": {
+      "input_tokens": 1365,
+      "output_tokens": 132,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2292.0,
+    "prompt_sha256": "d5a2ffc9e4ab0758c836ab5c7deb5eaf8fdc925966835e8fab2441ca83edddb9"
+  }
+}

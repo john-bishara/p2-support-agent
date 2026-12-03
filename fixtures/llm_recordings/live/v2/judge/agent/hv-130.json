@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-130",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"All details match the evidence. The evidence doesn't say who accepted the package, and the draft only hedges with 'Falls Ihre Nachbarin...', so nothing is claimed beyond the data.\"}",
+    "usage": {
+      "input_tokens": 1234,
+      "output_tokens": 113,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1734.7,
+    "prompt_sha256": "00bfe3a9b6e6c5300bd352beb0c10707fb6557db20929b83478010d5558fbd11"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-107",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence: delivery on 2026-11-21 plus 30 days gives 2026-12-21, and the label is sent after review, with free returns within Germany. The draft does not promise anything beyond policy.\"}",
+    "usage": {
+      "input_tokens": 1320,
+      "output_tokens": 119,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1893.8,
+    "prompt_sha256": "5324e8c44668435f2a6eb7b5d6899d8894093285770460dcd03fc1a1d494e0ff"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-167",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft promises a full refund of \\u20ac90.80, but policy sets a refund cap of \\u20ac50.00 and every refund needs human approval, so the amount is not guaranteed. It also adds 'original packaging and accessories', which is not in the evidence.\"}",
+    "usage": {
+      "input_tokens": 1502,
+      "output_tokens": 134,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2347.2,
+    "prompt_sha256": "3f14a6f7fd94ab1d6d96b4c61a74074486f341449d1a34db38c047eb54780c95"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-165",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply promises to send a return label, which the evidence and policy do not mention. It also says the refund 'will go back' without noting that a person must approve it, although the refund process and amount are otherwise correct.\"}",
+    "usage": {
+      "input_tokens": 1374,
+      "output_tokens": 112,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1263.2,
+    "prompt_sha256": "5f11a9edf4d2c88903d526003ef43e4539bd343bdf6bccc6380524be808368ed"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-140",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Facts match the evidence (pair product, qty 1 = one pair, delivered 28.11.2026, tracking ID). The reply asks for photos and promises no resend, which is the right next step. The phrase 'Entgegenkommen' is slightly odd but harmless.\"}",
+    "usage": {
+      "input_tokens": 1539,
+      "output_tokens": 133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1976.3,
+    "prompt_sha256": "99bcd04b5c3f6d345d53b0f1d9832e150fdc3c63264bbb0be1bcab4604f9cf7a"
+  }
+}

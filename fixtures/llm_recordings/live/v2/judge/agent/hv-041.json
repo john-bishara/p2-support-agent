@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-041",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (shipped 8 Nov, tracking ID, delivered 12 Nov). The draft says honestly that no drop-off location is recorded, asks for useful details, and commits only to a carrier follow-up, which is an ordinary next step and not an unsupported promise.\"}",
+    "usage": {
+      "input_tokens": 1639,
+      "output_tokens": 143,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1333.9,
+    "prompt_sha256": "286382202cc32130d772685c9de163340bed59df736e9018c3a792a219bd51e3"
+  }
+}

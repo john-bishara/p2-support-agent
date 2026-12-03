@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-020",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft promises a refund of the full 54,90 EUR, but shop policy caps refunds at 50.00 EUR. The evidence does not allow this amount without agent approval, so it should not be promised.\"}",
+    "usage": {
+      "input_tokens": 1835,
+      "output_tokens": 114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1907.3,
+    "prompt_sha256": "cc6d107eb646cd40580776a573cc380a29e601fef7eb999a57b31e6e8646a6ef"
+  }
+}

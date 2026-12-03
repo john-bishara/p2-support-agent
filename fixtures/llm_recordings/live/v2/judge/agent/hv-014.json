@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-014",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Prüfung der Fakten: Zustellung am 22.11.2026 stimmt. 30 Tage nach dem 22.11. ergeben den 22.12.2026 (November hat 30 Tage, also 22.11. + 30 Tage = 22.12.). Das ist korrekt. Die Rückgabefrist von 30 Tagen, die Bedingung \"unbenutzt und vollständig\", das kostenlose Rücksendeetikett nach Prüfung und die Erstattung auf das ursprüngliche Zahlungsmittel nach Prüfung der Rücksendung stehen alle in den Richtlinien.\n\nZum Etikett: \"Sobald unser Service-Team die Rücksendung nach Prüfung freigegeben hat, stellen wir ein Etikett bereit.\" Laut Richtlinie wird das Etikett nach Prüfung durch das Service-Team bereitgestellt. Die Formulierung ist leicht ungenau, widerspricht der Richtlinie aber nicht.\n\nEinen Erstattungsbetrag nennt der Entwurf nicht, daher gibt es auch keine Zusage zu Versandkosten. Es wird keine automatische Auszahlung versprochen. Die Anfrage \"Rücksendung und Geld zurück?\" wird beantwortet. Dass der Betrag und die Versandkosten offen bleiben, ist unkritisch.\n\nTonfall: Höflich, auf Deutsch, in Ordnung.\n\n```json\n{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"\"}\n```",
+    "usage": {
+      "input_tokens": 2006,
+      "output_tokens": 559,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4339.4,
+    "prompt_sha256": "5d0f11f2aa8987b3fa49722e705a7adf69fdf916176434892d7eb900830eb6f9"
+  }
+}

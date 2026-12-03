@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-020",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft promises a full refund of 54,90 € without mentioning that it exceeds the 50 € cap and needs supervisor approval. It also adds an unsupported claim that the refund may be reduced for signs of use, and it ignores the customer's statement that the bag was tried on once.\"}",
+    "usage": {
+      "input_tokens": 2586,
+      "output_tokens": 140,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2154.4,
+    "prompt_sha256": "9abb240e4548c2e53b476f065d069e88ec98c4df22c1cd75b37d54f670dd67eb"
+  }
+}

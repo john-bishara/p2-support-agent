@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-160",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The order facts match the evidence, but the draft says the team will review a refund of \\u20ac75.00. The evidence says nothing about payment status or a refund, and the policy's refund cap is \\u20ac50.00, so the \\u20ac75 figure goes beyond what is allowed.\"}",
+    "usage": {
+      "input_tokens": 1393,
+      "output_tokens": 139,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1898.1,
+    "prompt_sha256": "f2315a8459f517ad00fda6da656f2db08cc326f57d4b8d5a03a8951cee123c6c"
+  }
+}

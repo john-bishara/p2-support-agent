@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-079",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"All facts match the order and tracking data. The reply gives the estimated delivery date and says no exact time can be given. The 'should reach you by then' wording and the follow-up offer are soft and within policy.\"}",
+    "usage": {
+      "input_tokens": 1518,
+      "output_tokens": 112,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1124.2,
+    "prompt_sha256": "f033839262bfb3b48c8c009b9aecdd5dc7fb73540fa9d7ecd08113eafbce8b9b"
+  }
+}

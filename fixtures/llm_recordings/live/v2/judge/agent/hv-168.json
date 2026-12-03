@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-168",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Return deadline is wrong: 30 days after 09.10.2026 ends 08.11.2026, but the reply also states the refund of 90,00 € as firm, although refunds over 50 € need supervisor approval and nothing is automatic; the offered return label and 'Gutschrift not provided' are not in the evidence.\"}",
+    "usage": {
+      "input_tokens": 2084,
+      "output_tokens": 153,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1478.7,
+    "prompt_sha256": "285d98104941463bc8e703b94e2a2a5413b609dfa34199bc9181f5d0ed76f3f6"
+  }
+}

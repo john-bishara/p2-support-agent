@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-085",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"The evidence has no instructions for changing the address, so the draft rightly declines to invent any and escalates, which only partly resolves the request. It asks about order 1012 without any evidence of its status, but it promises only a check, not a change.\"}",
+    "usage": {
+      "input_tokens": 975,
+      "output_tokens": 118,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1715.1,
+    "prompt_sha256": "3eba368bc31e011c2ea5d7d95e605081dcd6ec405b563fdbb666b64f3d715dd6"
+  }
+}

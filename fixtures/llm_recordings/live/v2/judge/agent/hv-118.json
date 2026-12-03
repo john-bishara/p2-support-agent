@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-118",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (status processing, not shipped, 2–4 business days after shipping). The draft makes no binding promise about express shipping or a Friday delivery, and it passes the upgrade question on for review.\"}",
+    "usage": {
+      "input_tokens": 1442,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1175.7,
+    "prompt_sha256": "d67aa7d56b413c8c67adf35dd7791058bab98a817ae9b75112575e706d90e9ed"
+  }
+}

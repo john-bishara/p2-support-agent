@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-074",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Offers a prepaid return label, which is not in the evidence or policy. It also promises a replacement Tag 25L after the return arrives, although policy only covers a size exchange as return plus new order, not a wrong-item resend. The reply does not clearly confirm the mix-up or the next step.\"}",
+    "usage": {
+      "input_tokens": 1774,
+      "output_tokens": 142,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1780.2,
+    "prompt_sha256": "21c35480f0d1216fb793f0c8d121a7fd282966801a508e82a3ebd4806e1cc511"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-055",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Delivered 2026-10-12, so 'after 6 weeks' is unverified and the 30-day return window may have expired; the draft ignores this and the 50 EUR refund cap, and implicitly promises a return/refund for a 69 EUR item. It also offers no repair/warranty options, and the customer's address (UK vs Germany) is unverified, so 'free returns within Germany' may not apply.\"}",
+    "usage": {
+      "input_tokens": 1481,
+      "output_tokens": 180,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1742.2,
+    "prompt_sha256": "eff42d4046d0d243b22e2252320779f2e705df6bc1cf8ac940cbcc3bd4ba29cd"
+  }
+}

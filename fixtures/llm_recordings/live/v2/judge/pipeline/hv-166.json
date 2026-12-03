@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-166",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Checking the draft against the evidence:\n\n- Delivery on 18.11.2026 matches the evidence.\n- 30 days after 18.11 is 18.12, which is correct.\n- The free return within Germany, the label provided after review, and the manual approval of refunds all match the policy.\n- The refund amount of 199,00 € is the order total, but shop policy sets refund_cap_eur at 50.00. The draft states a refund amount of 199 € that exceeds the cap, which the evidence does not support. Policy also says each refund is approved by a human, yet the draft states the amount as settled. That counts as an invented promise of a refund amount, and the amount is not backed by the evidence, so it also counts as a factual error.\n- \"sollte dies erfüllt sein\" is a mild assurance and is hedged.\n- The refund is stated as going to the original payment method after the return is checked, which is consistent with the policy.\n- Wording and language are fine.\n- The request is largely answered: the draft covers the label and the refund. It does not mention the cap or that a human must decide on an amount above it.\n\n<br>\n\n{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Nennt eine Erstattung von 199,00 € als sicher, obwohl die Richtlinie ein Erstattungslimit von 50 € vorsieht und ein Mensch jede Erstattung freigeben muss.\"}",
+    "usage": {
+      "input_tokens": 1914,
+      "output_tokens": 473,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4349.1,
+    "prompt_sha256": "a28876fcc4e2d15a6c4362f4ee510f45d236eb1831609e58daced933e1be3955"
+  }
+}

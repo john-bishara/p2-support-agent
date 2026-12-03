@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-021",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The draft honestly says the evidence has no rain cover data and hands the question to a colleague, so it cannot answer fit or stock. The remark that the product page 'usually lists' size and stock is not in the evidence, but it is minor.\"}",
+    "usage": {
+      "input_tokens": 1405,
+      "output_tokens": 123,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1893.8,
+    "prompt_sha256": "e6fbb4dd579897d588830121cf6319402c434edb5c19ccafd76b469ac9403b99"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-091",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Status facts match the evidence, but the reply promises to check with the carrier and to pass on the customer's away date. Neither is supported by the evidence or policy. It also does not say plainly that neighbour delivery is unknown, and it never notes that 2026-12-02 is a Wednesday, not a Tuesday.\"}",
+    "usage": {
+      "input_tokens": 1447,
+      "output_tokens": 146,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2072.4,
+    "prompt_sha256": "f253fd723bda113ecb35f41c5c192adf8f4623960e1d0c150c1f663f646d8580"
+  }
+}

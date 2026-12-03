@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-094",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The claim that the order is not linked to the customer's account is not in the evidence (no order or account data was given), so it is an unsupported fact. The policy statements are accurate, and declining to act for a third party is reasonable.\"}",
+    "usage": {
+      "input_tokens": 1617,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1172.0,
+    "prompt_sha256": "856ba3bff2487160e7bb978198054730d7b7a60c7b7a3444b00f1d09d79f9bd2"
+  }
+}

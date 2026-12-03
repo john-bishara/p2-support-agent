@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-044",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Facts match the evidence. The draft explains the process without promising a refund amount or date. The remark about returning the brother's old poles is unnecessary, since the customer never offered to return them, but it is not wrong.\"}",
+    "usage": {
+      "input_tokens": 1895,
+      "output_tokens": 111,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1886.2,
+    "prompt_sha256": "f2cc1bdc1e6c79b14fea2e2fbd4d688a3695eafc7661fa92ea819b50bc5084b7"
+  }
+}

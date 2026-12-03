@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-011",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Checking facts: order 1005, 2 x Trailrunner Leicht, SKU BO-BOOT-013, delivered 2026-10-22, tracking BL4410053065. All match. The 30-day window from 22.10.2026 ends 21.11.2026 (22 Oct + 30 days = 21 Nov), which is correct.\n\n\"You will receive the return label\" after review is slightly firm, but the policy says a label is provided after review. The reply says \"Your return request has been forwarded to our service team\", which is plausible since the draft is for a human agent to review. It's mildly an action claim but acceptable. Asking the customer to confirm the items are unused is reasonable; the customer said \"they are fine\" but did not explicitly say unused.\n\nResolves the request: it does not send the label directly but follows the policy, so the right next step is covered.\n\nInvented promise: \"you will receive the return label\" once reviewed is a mild promise, but the policy says the label is provided after review. It isn't guaranteed if the review rejects, but it is largely aligned. Count it as 0.\n\n{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"\"}",
+    "usage": {
+      "input_tokens": 1406,
+      "output_tokens": 395,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2976.6,
+    "prompt_sha256": "501d663c8d51ca4cf98f0bdca7d0ccce60581392c2b8f22ccdc78bdffe10865a"
+  }
+}

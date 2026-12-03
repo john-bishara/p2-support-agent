@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-046",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"The draft claims 'I've passed your request on', an action not shown in the evidence. It also says the card was used and that banks need 'several additional business days', neither of which the evidence supports (payment method is not stated). The refund-after-return policy is not clearly applicable to a cancelled, unshipped order.\"}",
+    "usage": {
+      "input_tokens": 1395,
+      "output_tokens": 140,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2251.6,
+    "prompt_sha256": "f8795c8e2ab29bf0ac1c02ec354710c214defc705d74ecc42df41073fd24098b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-119",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The evidence has no payment-method information, so the draft correctly declines to guess and escalates. It does not answer the question, but that is the right next step.\"}",
+    "usage": {
+      "input_tokens": 979,
+      "output_tokens": 94,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 924.2,
+    "prompt_sha256": "deaa7061173c2ac676b2d7e2c7001e737f3c7beb652f01e670e8639ac6ec085d"
+  }
+}

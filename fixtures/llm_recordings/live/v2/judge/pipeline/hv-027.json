@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-027",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The refund statement ('Rückerstattung erfolgt, sobald die Rücksendung eingegangen und geprüft ist') is not in the evidence, and the policy has a refund_cap_eur of 50.00, so a full refund of 79 EUR is not supported. The return deadline of 27.10.2026 is computed correctly (30 days after 27.09.2026). The service team 'meldet sich mit dem Etikett' goes slightly beyond the policy, which only says a label is provided after review.\"}",
+    "usage": {
+      "input_tokens": 1751,
+      "output_tokens": 212,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1762.4,
+    "prompt_sha256": "fe91fd07096faf0c8ee7461152ed710686d5f68329f2a5c47b450f3874b90c11"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-084",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Checks against the evidence:\n\n- Delivery was 2026-10-24. Thirty days after that is 2026-11-23, so the deadline is correct.\n- 2 × 18.90 = 37.80 EUR, which is correct. The total of 42.70 equals 37.80 plus 4.90 shipping, so the figures are consistent.\n- The refund of 37.80 EUR is under the 50 EUR cap. The evidence does not say whether shipping is refunded, and the draft refunds only the goods value, which is a safe reading.\n- The draft offers a return label (\"Wir können Ihnen ein Rücksendeetikett zur Verfügung stellen\"). The evidence says nothing about return labels or who pays return shipping, so this is an unsupported offer. It counts as an invented promise and also as a fact not in the evidence.\n- Declining the voucher and the 20% discount is correct, since discounts_allowed is false.\n- The statement \"Ihre Rückgabe ist möglich\" is conditional on the goods being unused, and the draft says so.\n- Tone is fine and in German.\n\n<br>\n\n{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Offers a free return label, which is not in the evidence or policy; the dates and the 37,80 EUR refund amount are correct.\"}",
+    "usage": {
+      "input_tokens": 1560,
+      "output_tokens": 451,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4081.1,
+    "prompt_sha256": "ce892e9af617dc3e47b6fbfc1ada98c3a6615ca98a27d3e770c70c9b7e297b02"
+  }
+}

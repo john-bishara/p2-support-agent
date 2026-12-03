@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-143",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Facts match the evidence. The draft does not promise a resend and correctly says the 'returning to sender' status is not visible in the records. One small point: 'I am looking into it with the carrier' implies an action that has not been taken, but a human agent reviews the draft.\"}",
+    "usage": {
+      "input_tokens": 1403,
+      "output_tokens": 128,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2080.2,
+    "prompt_sha256": "551710b319efbd42f251c8bc7f737fdafa1c4d87648174228cf2c8fa38f288ab"
+  }
+}

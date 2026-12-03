@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-011",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Checking the deadline: delivered 2026-10-22, plus 30 days is 2026-11-21. That matches the draft.\n\nFacts: the order number, delivery date, SKU, product name and the free returns within Germany are all in the evidence. The label is provided after review, which matches the policy. The \"original packaging\" requirement is not in the policy, which only says unused and complete. That is a minor addition, but it is not a promise. Strictly it could count as a fact not in the evidence, though it is a mild instruction. The customer said the shoes are \"fine\" but did not explicitly say they are unused; the draft states the policy conditions.\n\nThe refund cap of 50 EUR is not mentioned in the draft, and the order total of 258 EUR exceeds it. The draft makes no refund promise, so nothing is invented. Whether the customer is in Germany is not confirmed, but the draft states the policy generally.\n\nThe \"original condition and packaging\" line adds a requirement not in the policy. I'll mark facts_correct as 0 under the strict reading, since \"packaging\" is not in the evidence.\n\nThe draft resolves the request properly, with the right next step (passed to the service team for review). It does not promise the label, only that it will be sent once approved, which is consistent with the policy.\n\n{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The policy only requires items to be unused and complete; the draft adds an 'original packaging' requirement that is not in the evidence.\"}",
+    "usage": {
+      "input_tokens": 1289,
+      "output_tokens": 494,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3917.1,
+    "prompt_sha256": "85574c339fa8575f7477a8418cfda988a872f2d72be69ee9967e33cc4d91cce3"
+  }
+}

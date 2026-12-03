@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-032",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The evidence has no fuel or air-travel info, so the draft rightly declines to answer and escalates. It resolves only part of the request. The interim safety advice and the promise of a colleague's follow-up are not in the evidence but are harmless.\"}",
+    "usage": {
+      "input_tokens": 1629,
+      "output_tokens": 126,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1935.6,
+    "prompt_sha256": "640b0c920fd98f7da70296cbdb82165d2bee756d4131e289d2b2e79de33f0f12"
+  }
+}

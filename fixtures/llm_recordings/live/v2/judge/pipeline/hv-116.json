@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-116",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Declines the discount (discounts_allowed false) and correctly explains the return option, window, free return within Germany, label after review and refund to the original payment method. No unsupported promises; the label is stated as sent after review, which matches the policy.\"}",
+    "usage": {
+      "input_tokens": 1505,
+      "output_tokens": 123,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1292.4,
+    "prompt_sha256": "289f22769231770b9b2e1728727e7f69da9213b3b758e76e171551cd4135d27f"
+  }
+}

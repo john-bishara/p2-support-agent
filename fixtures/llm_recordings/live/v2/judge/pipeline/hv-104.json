@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-104",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Tracking ID, carrier, ship date and estimated delivery match the evidence. The sentence about the spam folder is awkwardly worded but harmless.\"}",
+    "usage": {
+      "input_tokens": 1570,
+      "output_tokens": 99,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 969.5,
+    "prompt_sha256": "e318e6b124e33c58493b020726bdc305d7192a47956960edd1b299d34ff8e78b"
+  }
+}

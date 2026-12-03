@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-027",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The draft states the return is within the deadline without knowing today's date. The evidence gives no current date, so this claim can't be verified. The mention of 'inklusive Zubehör' is also not in the policy.\"}",
+    "usage": {
+      "input_tokens": 2009,
+      "output_tokens": 113,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1180.8,
+    "prompt_sha256": "93412d4b911789bd3a982c00edf900204f7eac171574f8d317b2c11a39428f0a"
+  }
+}

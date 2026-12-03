@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-118",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Das Schreiben entspricht den Belegen: Status, fehlende Sendungsnummer und Standardlieferzeit stimmen. Es sagt keinen Express-Upgrade und keinen Liefertermin zu und leitet die Anfrage sinnvoll weiter.\"}",
+    "usage": {
+      "input_tokens": 1697,
+      "output_tokens": 144,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1847.3,
+    "prompt_sha256": "561aa9b70ee4455eaac95bacf1f8dd312c4073d7d1a0e887303922f07dafeaa9"
+  }
+}

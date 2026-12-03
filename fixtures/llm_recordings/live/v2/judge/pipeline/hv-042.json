@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-042",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match (delivery 23.10.2026, 30-day window). The reply asks sensible diagnostic questions but offers no troubleshooting tip. It also mentions the return option even though the lantern has been used, and the phrase 'Entgegenkommen' is slightly odd. No invented promises.\"}",
+    "usage": {
+      "input_tokens": 1897,
+      "output_tokens": 146,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1431.9,
+    "prompt_sha256": "5e63a0d23c4167ff69c45c5a5373e8a668b8252f22ff029513a7176de474c12e"
+  }
+}
