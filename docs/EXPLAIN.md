@@ -102,7 +102,7 @@ described in five lines, followed by what changed after the December 2026 review
 2. Escalation is scored three ways: keyword rules alone, model check alone, and both together.
 3. A larger judge model grades the drafts of run 1 (facts, resolved, invented promise, tone) and sorts blocks into real catches and false blocks.
 4. 95% intervals by bootstrap over tickets; label agreement against a second labelling pass.
-5. Offline it replays the recordings; until the live run is made it reports only the model-free numbers.
+5. Offline it replays the recordings; a set never recorded reports only the model-free numbers.
 
 **backtest.py**
 1. Reads a helpdesk ticket export (CSV); Gorgias/Zendesk-style header names are mapped to its columns.
@@ -167,9 +167,17 @@ described in five lines, followed by what changed after the December 2026 review
   escalation as keywords alone, model alone and both. A larger judge model grades the drafts and says, for every
   blocked draft, whether the block caught a real error or stopped a correct draft; that includes the 37 drafts
   the guards blocked in the first live run.
-- **Status:** coded and tested offline; the live runs need the owner's approval (spend-capped at $8), so
-  `docs/eval/v2.md` shows only the model-free numbers until then. A live run that is cut short (spend cap, API
-  errors, judge failures) is refused and written to `v2.partial.json` instead of being published.
+- **Status:** measured live on 2026-12-03 (owner-approved; 3 runs per flow plus the judge, $2.02 in total) and
+  replayed offline from the recordings in CI. Pipeline mode: escalation recall 0.51 → 1.00 and precision
+  0.76 → 0.85 with the model check added to the keyword rules; intent accuracy 0.89. Only 0.02 of tickets are
+  ready to approve: in run 1 the judge rates 49 of the claim check's 68 blocks and 28 of the default guards' 63
+  blocks as correct drafts that were stopped. So the checks stay off by default. The labels are Claude's, so
+  the model check's perfect recall may partly be shared judgement.
+- **First attempt and its fix:** the first replay of the live run was refused as incomplete because 16 judge
+  answers gave their reasoning before the JSON grade. `parse_judge` now reads the last JSON object of the answer
+  (tested); nothing was re-run or re-paid, and the recorded answers are unchanged.
+- A live run that is cut short (spend cap, API errors, judge failures) is refused and written to
+  `v2.partial.json` instead of being published.
 
 ### 4. Backtest and buyer packaging
 - **What changed:** a backtest mode (`backtest.py`). A shop exports its helpdesk tickets as a CSV, and the backtest

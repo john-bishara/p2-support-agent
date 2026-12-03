@@ -78,17 +78,19 @@ def test_every_live_heldout_recording_matches_todays_prompts(settings: Settings,
 
 
 def test_every_recorded_live_call_carries_a_hash(settings: Settings) -> None:
-    calls = 0
-    for path in (settings.fixtures_dir / "llm_recordings" / LIVE_DIR).rglob("*.json"):
+    """Every recorded live call (classify, draft, agent turns, escalation and claim checks, judge) has a hash. The
+    first live run (everything outside live/v2) has exactly 389 calls, the held-out v2 run (live/v2) 4238."""
+    live = settings.fixtures_dir / "llm_recordings" / LIVE_DIR
+    calls = {"first run": 0, "v2": 0}
+    for path in live.rglob("*.json"):
         data = json.loads(path.read_text(encoding="utf-8"))
-        for kind in ("classify", "draft"):
-            if isinstance(data.get(kind), dict):
-                calls += 1
-                assert "prompt_sha256" in data[kind], (path, kind)
-        for turn, step in enumerate(data.get("agent_steps") or []):
-            calls += 1
-            assert "prompt_sha256" in step, (path, turn)
-    assert calls == 389
+        run = "v2" if "v2" in path.relative_to(live).parts else "first run"
+        kinds = [(kind, v) for kind, v in data.items() if isinstance(v, dict) and ("raw" in v or "usage" in v)]
+        kinds += [(f"agent turn {turn}", step) for turn, step in enumerate(data.get("agent_steps") or [])]
+        for kind, call in kinds:
+            calls[run] += 1
+            assert "prompt_sha256" in call, (path, kind)
+    assert calls == {"first run": 389, "v2": 4238}
 
 
 def test_a_live_recording_without_a_hash_is_not_replayed(tmp_path: Path) -> None:

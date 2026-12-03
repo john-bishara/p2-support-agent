@@ -42,10 +42,48 @@ def test_judge_summary_splits_blocks_into_real_catches_and_false_blocks() -> Non
     assert s["ready_drafts"]["invented_promise"] == 1.0 and s["ready_drafts"]["problems"][0]["id"] == "c"
 
 
+def test_judge_summary_splits_blocks_by_what_blocked_them() -> None:
+    """Review finding: the claim check was blamed for every block; it runs only when no default guard fired."""
+    d = {"draft": {"reply": "Hallo [NAME]."}, "status": "needs_human"}
+    records = [{"id": "a", "reasons": ["Blocked: promise not backed"], "claim_check": {"unsupported": ["x"]}, **d},
+               {"id": "b", "reasons": ["Blocked: no valid answer"], "claim_check": {"unsupported": None}, **d},
+               {"id": "c", "reasons": ["Blocked: date not in order data"], **d}]
+    ok = {"facts_correct": 1, "resolves_request": 2, "invented_promise": 0, "tone_ok": 1, "notes": ""}
+    s = eval_v2.judge_summary({"a": ok, "b": ok | {"invented_promise": 1}, "c": ok}, records)["blocked_drafts"]
+    assert s["by_claim_check"] == {"n": 2, "graded": 2, "real_catch": 1, "false_block": 1}
+    assert s["by_default_guards"] == {"n": 1, "graded": 1, "real_catch": 0, "false_block": 1}
+    assert eval_v2.claim_blocked(records[1]) and not eval_v2.claim_blocked(records[2])
+    assert not eval_v2.claim_blocked({"claim_check": {"unsupported": []}})
+
+
 def test_parse_judge_rejects_out_of_range_grades() -> None:
     assert eval_v2.parse_judge('{"facts_correct": 1, "resolves_request": 3, "invented_promise": 0, "tone_ok": 1}') \
         is None
     assert eval_v2.parse_judge('{"facts_correct": 1, "resolves_request": 2, "invented_promise": 0, "tone_ok": 1}')
+
+
+GRADE = '{"facts_correct": 0, "resolves_request": 1, "invented_promise": 1, "tone_ok": 1, "notes": "cap {50}"}'
+
+
+def test_parse_judge_reads_the_grade_after_the_judges_reasoning() -> None:
+    """Live run 2026-12-03: 16 of 261 judge answers reasoned first ("Checking the facts: ...") and ended with the
+    JSON grade, plain or in a ```json fence. The grade is the last JSON object of the answer."""
+    for raw in (f"Facts: total {{129.90}} vs cap 50.\n\n{GRADE}", f"Checks:\n- ok\n\n```json\n{GRADE}\n```",
+                f"<br>\n\n{GRADE}"):
+        assert eval_v2.parse_judge(raw) == {"facts_correct": 0, "resolves_request": 1, "invented_promise": 1,
+                                            "tone_ok": 1, "notes": "cap {50}"}
+
+
+def test_parse_judge_still_rejects_an_answer_without_a_valid_grade() -> None:
+    assert eval_v2.parse_judge("The draft looks fine.") is None
+    assert eval_v2.parse_judge('Grade: {"facts_correct": 1} and more text') is None
+    assert eval_v2.parse_judge(GRADE.replace('"tone_ok": 1', '"tone_ok": 5')) is None
+
+
+def test_parse_judge_takes_the_final_grade_and_never_one_followed_by_more_text() -> None:
+    first = GRADE.replace('"facts_correct": 0', '"facts_correct": 1')
+    assert eval_v2.parse_judge(f"Draft grade: {first}\nOn reflection:\n{GRADE}")["facts_correct"] == 0
+    assert eval_v2.parse_judge(f"{GRADE}\n\nThat is my grade.") is None
 
 
 def test_kappa_is_one_for_identical_labels_and_corrects_for_chance() -> None:
