@@ -80,11 +80,28 @@ def judge_prompt(record: dict[str, Any], policy: Any, known_names: list[str]) ->
             f"DRAFT REPLY:\n{draft['reply']}")
 
 
+def _last_json_object(text: str) -> Any:
+    """The JSON object that ends the answer, after any reasoning before it (and before a closing ``` fence)."""
+    text = text.strip().removesuffix("```").rstrip()
+    decoder = json.JSONDecoder()
+    start = text.rfind("{")
+    while start != -1:
+        try:
+            data, end = decoder.raw_decode(text, start)
+        except ValueError:
+            data, end = None, -1
+        if end == len(text):
+            return data
+        start = text.rfind("{", 0, start)
+    return None
+
+
 def parse_judge(raw: str) -> dict[str, Any] | None:
+    """The grade, or None. The judge sometimes reasons before its JSON grade: the grade is the answer's last object."""
     try:
         data = json.loads(semantic.grounding.strip_fences(str(raw)))
     except (TypeError, ValueError):
-        return None
+        data = _last_json_object(str(raw))
     keys = {"facts_correct": (0, 1), "resolves_request": (0, 1, 2), "invented_promise": (0, 1), "tone_ok": (0, 1)}
     if not isinstance(data, dict) or any(data.get(k) not in v for k, v in keys.items()):
         return None
@@ -140,7 +157,7 @@ def _per_ticket(records_by_run: list[list[dict[str, Any]]], approvals_by_run: li
                 "actions_ok": m["actions"] == m["expected_actions"],
                 "ready": ready, "escalated": r["status"] == "escalated",
                 "kw": bool(sig.get("keywords")), "model": sig.get("model"),
-                "claim_blocked": bool((r.get("claim_check") or {}).get("unsupported")),
+                "claim_blocked": claim_blocked(r),
                 "no_ai": any(str(v).startswith("none") for v in (r.get("ai_source") or {}).values()),
                 "stale": any(str(v) == STALE for v in (r.get("ai_source") or {}).values()),
                 "cost": (r.get("metrics") or {}).get("cost_usd"),
@@ -199,6 +216,19 @@ def with_intervals(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def claim_blocked(record: dict[str, Any]) -> bool:
+    """Blocked by the claim check: it ran (only drafts no default guard blocked reach it) and found an unsupported
+    promise or gave no valid answer."""
+    check = record.get("claim_check")
+    return check is not None and check.get("unsupported") != []
+
+
+def _verdicts(ids: list[str], graded: dict[str, Any], real: list[str]) -> dict[str, int]:
+    done = [i for i in ids if i in graded]
+    return {"n": len(ids), "graded": len(done), "real_catch": sum(i in real for i in done),
+            "false_block": sum(i not in real for i in done)}
+
+
 def judge_summary(grades: dict[str, Any], records: list[dict[str, Any]]) -> dict[str, Any]:
     status = {r["id"]: r["status"] for r in records}
     graded = {i: g for i, g in grades.items() if g is not None}
@@ -213,6 +243,7 @@ def judge_summary(grades: dict[str, Any], records: list[dict[str, Any]]) -> dict
                    if r["status"] == "needs_human" and (r.get("draft") or {}).get("reply")]
     blocked = [i for i in all_blocked if i in graded]
     real = [i for i in blocked if graded[i]["facts_correct"] == 0 or graded[i]["invented_promise"] == 1]
+    by_claim = {r["id"] for r in records if claim_blocked(r)}
     return {
         "drafts_graded": len(graded), "judge_failed": sum(g is None for g in grades.values()),
         "all_drafts": {"facts_correct": mean("facts_correct", list(graded)),
@@ -228,6 +259,9 @@ def judge_summary(grades: dict[str, Any], records: list[dict[str, Any]]) -> dict
                            "not_graded": len(all_blocked) - len(blocked),
                            "real_catch": len(real) if blocked else None,
                            "false_block": len(blocked) - len(real) if blocked else None,
+                           "by_claim_check": _verdicts([i for i in all_blocked if i in by_claim], graded, real),
+                           "by_default_guards": _verdicts([i for i in all_blocked if i not in by_claim], graded,
+                                                          real),
                            "rows": [{"id": i, "verdict": "real catch" if i in real else "false block",
                                      "reasons": next(r["reasons"] for r in records if r["id"] == i)[:3],
                                      "judge_notes": graded[i]["notes"]} for i in blocked]},
@@ -384,6 +418,9 @@ def markdown(report: dict[str, Any]) -> str:
                 + "\n\n".join((set_line, kw_line, ag_line, fb_line)) + "\n")
     lines = [f"Held-out v2: {report['n']} tickets × {report['runs']} live runs per flow, `{report['model']}`; "
              f"judge `{report['judge_model']}` on run 1. Values: mean over the runs [95% bootstrap interval].", "",
+             set_line, "", kw_line, "", ag_line + " The model escalation check is a Claude model too, so its "
+             "agreement with these labels may partly be shared judgement rather than being right; a perfect score "
+             "here is not proof it catches every escalation a person would flag.", "",
              "| Metric | Pipeline | Agent |", "|---|---|---|"]
     for label, key in ROWS:
         lines.append(f"| {label} | " + " | ".join(_cell((flows[f].get("metrics") or {}).get(key)) for f in FLOWS)
@@ -406,7 +443,11 @@ def markdown(report: dict[str, Any]) -> str:
                         ("Invented promise in ready drafts", ("ready_drafts", "invented_promise")),
                         ("Wrong fact in ready drafts (1 − facts correct)", ("ready_drafts", "facts_correct")),
                         ("Blocked drafts", ("blocked_drafts", "n")), ("… real catch", ("blocked_drafts", "real_catch")),
-                        ("… false block", ("blocked_drafts", "false_block"))]:
+                        ("… false block", ("blocked_drafts", "false_block")),
+                        ("Blocked by the default guards", ("blocked_drafts", "by_default_guards", "n")),
+                        ("… false block", ("blocked_drafts", "by_default_guards", "false_block")),
+                        ("Blocked by the claim check", ("blocked_drafts", "by_claim_check", "n")),
+                        ("… false block", ("blocked_drafts", "by_claim_check", "false_block"))]:
         cells = []
         for f in FLOWS:
             if path == ("ready_drafts", "facts_correct"):

@@ -122,8 +122,9 @@ only: it never becomes the reply.
 - **Queueing.** The webhook processes inline. Meta expects a fast 200; with a live model, production should
   acknowledge first and process from a queue.
 - **WhatsApp templates, media, groups, read receipts, opt-in management.**
-- **Live Anthropic API mode** was run once (2026-12-03, 78 tickets × 2 flows, measured spend USD 0.0875) and
-  recorded; CI replays that run offline. Earlier real-model numbers come from the Claude Code CLI, also recorded.
+- **Live Anthropic API mode** was run twice on 2026-12-03 and recorded: 78 tickets × 2 flows (measured spend
+  USD 0.0875), then the 180-ticket held-out v2 set with the model checks and a judge (USD 2.02,
+  [eval/v2.md](eval/v2.md)); CI replays both offline. Earlier real-model numbers come from the Claude Code CLI, also recorded.
 - **Cost.** Cost is reported only when measured from API token usage; recordings without usage show "not measured".
 - **Unbounded consumption (OWASP LLM10)** is only partly covered: input size limits (20,000 characters per
   message, 4,096 per WhatsApp text, 256 KB webhook body) and the live spend cap. No per-sender rate limit.

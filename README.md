@@ -80,10 +80,10 @@ replies in it are invented and marked so).
 | Part | Status |
 |---|---|
 | Masking, grounding check, policy guard, escalation, role-gated approvals | Real code, tested (420+ offline tests) |
-| AI answers in the evals | Real `claude-haiku-5-5` answers, recorded via the Claude Code CLI and in the live API run, replayed offline |
+| AI answers in the evals | Real `claude-haiku-5-5` answers, recorded via the Claude Code CLI and in the two live API runs, replayed offline |
 | Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see [docs/EVAL.md](docs/EVAL.md)) |
-| Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
-| Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the agent-mode demo replays that run |
+| Anthropic API live mode | Real: two measured runs on 2026-12-03, recorded and replayed offline: 78 tickets × 2 flows (USD 0.0875), and the 180-ticket held-out v2 set × 2 flows × 3 runs with the model checks and a judge (USD 2.02) |
+| Agent mode (model chooses the tools, max 4 calls) | Real: measured in the first live run (worse than the pipeline, see Results) and on the 180-ticket set; the agent-mode demo replays the first run |
 | Shop data (orders, products, policies) | Synthetic fixtures by default. WooCommerce: real read-only REST client, tested against a local WooCommerce in Docker seeded with the same orders (recorded answers replayed in CI); never run against a real shop. Policies always come from the fixture documents (WooCommerce has none) |
 | Backtest of a ticket export | Real code, tested offline on the sample (which replays the recorded live run); never run in live mode or on a real shop's export yet |
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
@@ -158,6 +158,27 @@ escalate tool to say escalation is *not* needed), picks the right actions less o
 Pipeline mode stays the default. The earlier Claude Code CLI recordings of the same model (intent 0.93, 0 of 13
 violations, cost not measured) and the inbox set are in [docs/EVAL.md](docs/EVAL.md).
 
+**Harder held-out set (180 tickets, live API, 3 runs per flow, 2026-12-03, after the first run;
+total cost $2.02 including the judge)**, pipeline mode with the optional model checks on (mean over runs, 95%
+bootstrap interval; [docs/eval/v2.md](docs/eval/v2.md)):
+
+| Held-out v2 (n=180, 37 escalations) | Keyword rules alone (no model) | Model escalation check alone | Both (default when the checks are on) |
+|---|---|---|---|
+| Escalation recall | 0.51 (0.35–0.67) | 1.00 (1.00–1.00)³ | 1.00 (1.00–1.00)³ |
+| Escalation precision | 0.76 (0.58–0.92) | 0.97 (0.91–1.00) | 0.85 (0.73–0.94) |
+
+Intent accuracy 0.89 (0.85–0.93); cost $0.0007 per ticket. **On this harder set only 0.02 of tickets end up
+ready to approve.** A judge model (`claude-sonnet-5-5`) graded every blocked draft of run 1: the claim check
+blocked 68 drafts, and the judge rates 49 of them as correct drafts that were stopped; the default guards (on in
+every mode) blocked 63, of which it rates 28 as correct. "Right actions" falls to 0.23 for the same reason (a
+blocked draft proposes no reply). So the model checks stay off by default: the escalation check is worth having,
+the claim check over-blocks, and one switch (`SUPPORT_AGENT_SEMANTIC_CHECKS`) still turns on both; a separate
+switch for each is still to be built.
+
+³ The 180 tickets and their labels were written by Claude, and the model check is a Claude model too, so a perfect
+recall may partly be shared judgement. It is not proof that it catches every escalation a person would flag;
+human labels are still to come.
+
 | Other checks (held-out unless noted) | Result |
 |---|---|
 | Knowledge-base questions: correct with verified quote / false answers to unanswerable | 17/21 · **0/9** |
@@ -171,17 +192,22 @@ usage. Method: [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md]
 - Synthetic data. The WooCommerce client was tested only against a local Docker store seeded with the synthetic
   orders; tracking and the shop's order number sit in order meta there, so a real shop's tracking plugin needs its
   own mapping. The masking name list and the WhatsApp phone directory still read the fixture orders, also with
-  the WooCommerce backend. The live API was run once (2026-12-03); the agent-mode demo replays that run, the pipeline demo uses scripted drafts.
+  the WooCommerce backend. The demo replays the first live API run (2026-12-03) in agent mode and scripted drafts in
+  pipeline mode.
 - WhatsApp is a mocked Cloud API channel: nothing is sent, no templates or media.
 - Login is two fixed users with hashed passwords; a team needs SSO/RBAC.
 - Intercom write-back is tested against a simulator only; the webhook receiver is still to be written by hand.
   Intercom passes on the e-mail a visitor typed, and order ownership is matched on that e-mail: turn on Intercom
   identity verification before real use.
-- Agent mode is measured to be worse than the pipeline on these sets (more hand-offs, higher cost).
+- Agent mode is measured to be worse than the pipeline on the 30- and 40-ticket sets (more hand-offs, higher
+  cost); on the 180-ticket set it is about even except for cost ($0.0009 vs $0.0007 per ticket).
 - Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings slip through
   (the keyword rules miss about half the escalations on the 180-ticket set).
-- Optional model checks (a model escalation check and a claim check, `SUPPORT_AGENT_SEMANTIC_CHECKS=1`) are built
-  and tested offline but off by default; their live results are not measured yet.
+- Optional model checks (a model escalation check and a claim check, one switch: `SUPPORT_AGENT_SEMANTIC_CHECKS=1`)
+  are built and off by default. Measured live on 180 tickets: the escalation check lifts recall from 0.51 to 1.00
+  (on labels Claude wrote), but the claim check blocks many correct drafts (49 of its 68 blocks in run 1).
+- On the harder 180-ticket set the default guards also block correct drafts (28 of their 63 blocks in run 1, by
+  the judge's grading). It was run live once (2026-12-03); its labels are Claude's, not a person's.
 - Failing closed has a cost: replies with computed deadlines or quantities quoted from the customer go to a human.
 - Any amount above €50 in a reply needs a supervisor, including plain product prices.
 - Docker demo state lives in memory and resets on every fresh start.

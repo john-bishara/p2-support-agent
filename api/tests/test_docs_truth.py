@@ -173,3 +173,52 @@ def test_readme_v2_keyword_numbers_match_the_v2_report() -> None:
                 f"recall {rec['value']:.2f} ({rec['ci95'][0]:.2f}–{rec['ci95'][1]:.2f}), precision\n"
                 f"{prec['value']:.2f} ({prec['ci95'][0]:.2f}–{prec['ci95'][1]:.2f})")
     assert sentence in (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def _v2_recorded_cost_usd() -> float:
+    from support_agent import costs
+    total = 0.0
+    for path in (PROJECT_ROOT / "fixtures" / "llm_recordings" / "live" / "v2").rglob("*.json"):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        calls = [v for v in data.values() if isinstance(v, dict) and "usage" in v]
+        calls += [s for s in data.get("agent_steps") or [] if s.get("usage")]
+        total += sum(costs.usage_cost_usd(c["usage"], data.get("model")) for c in calls)
+    return total
+
+
+def test_readme_v2_live_numbers_match_the_v2_report_and_the_recordings() -> None:
+    """The held-out v2 results table, the judge's block verdicts and the total cost come from v2.json and the
+    committed recordings (measured token usage x list price), not from memory."""
+    report = json.loads((PROJECT_ROOT / "docs" / "eval" / "v2.json").read_text(encoding="utf-8"))
+    flow = report["flows"]["pipeline"]
+    m, blocked = flow["metrics"], flow["judge"]["blocked_drafts"]
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+
+    def cell(key: str) -> str:
+        v = m[key]
+        return f"{v['value']:.2f} ({v['ci95'][0]:.2f}–{v['ci95'][1]:.2f})"
+    for kind in ("recall", "precision"):
+        row = (f"| Escalation {kind} | {cell(f'escalation_keywords_{kind}')} | {cell(f'escalation_model_{kind}')}"
+               + ("³" if kind == "recall" else "") + f" | {cell(f'escalation_both_{kind}')}")
+        assert row in readme, row
+    assert f"Intent accuracy {cell('intent_accuracy')}" in readme
+    assert f"only {m['ready_rate']['value']:.2f} of tickets end up\nready to approve" in readme
+    claim, guards = blocked["by_claim_check"], blocked["by_default_guards"]
+    assert (f"claim check\nblocked {claim['n']} drafts, and the judge rates {claim['false_block']} of them as correct"
+            in readme)
+    assert f"blocked {guards['n']}, of which it rates {guards['false_block']} as correct" in readme
+    assert f"({claim['false_block']} of its {claim['n']} blocks in run 1)" in readme
+    assert f"({guards['false_block']} of their {guards['n']} blocks in run 1" in readme
+    agent = report["flows"]["agent"]["metrics"]
+    assert f"cost ${m['cost_usd_per_ticket']['value']:.4f} per ticket" in readme
+    assert (f"(${agent['cost_usd_per_ticket']['value']:.4f} vs ${m['cost_usd_per_ticket']['value']:.4f} per ticket)"
+            in readme)
+    for doc in ("EVAL.md", "EXPLAIN.md"):
+        text = " ".join((PROJECT_ROOT / "docs" / doc).read_text(encoding="utf-8").split())
+        assert (f"{claim['false_block']} of the claim check's {claim['n']} blocks and {guards['false_block']} of the "
+                f"default guards' {guards['n']}") in text, doc
+    assert f"falls to {m['actions_accuracy']['value']:.2f}" in readme
+    assert f"total cost ${_v2_recorded_cost_usd():.2f} including the judge" in readme
+    dates = {json.loads(p.read_text(encoding="utf-8")).get("recorded_at", "")[:10]
+             for p in (PROJECT_ROOT / "fixtures" / "llm_recordings" / "live" / "v2").rglob("*.json")}
+    assert len(dates) == 1 and f"3 runs per flow, {dates.pop()}" in readme
