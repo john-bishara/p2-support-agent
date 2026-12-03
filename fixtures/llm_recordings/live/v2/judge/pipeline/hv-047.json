@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-047",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply claims 'we have not yet released the refund', but the evidence contains no refund or payment status, so this is an unsupported fact. It also doesn't clearly say a human must review/approve the refund; it only promises a follow-up.\"}",
+    "usage": {
+      "input_tokens": 1815,
+      "output_tokens": 123,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1918.1,
+    "prompt_sha256": "2510226e8430f4ba02d7e94fc9bfb2f083b3d665160680eba64e21a86b0e6c6c"
+  }
+}

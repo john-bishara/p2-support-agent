@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-102",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (order, tracking ID, delivery date, 30-day window). The reply only partly answers whether a report is needed: it honestly defers that to a colleague and gives practical advice, but the evidence has no policy on transport damage. The instruction to contact the shop before returning and the claim that a colleague will follow up are not in the evidence, though they are not harmful promises.\"}",
+    "usage": {
+      "input_tokens": 1853,
+      "output_tokens": 172,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2364.6,
+    "prompt_sha256": "cc694896d7fd3eec1f12953a38461807e214b909e84dca23d1ed13fe0d691521"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-098",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (processing, no tracking, 1 x Stirnlampe 400, \\u20ac29.80 incl. \\u20ac4.90 shipping). The reply honestly says stock cannot be confirmed and hands off to a team member, so it doesn't fully answer whether the order will ship or should be cancelled, but it makes no unsupported promises.\"}",
+    "usage": {
+      "input_tokens": 1418,
+      "output_tokens": 168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1462.6,
+    "prompt_sha256": "1bd3a59d4f1e65d30544a49fb921c1f81111cfcadc99beb3f911c67162e6f328"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-081",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The draft correctly admits the evidence has no product data and avoids guessing on a safety question. It does not answer the questions, though, and the follow-up request for article number and size is only partly useful.\"}",
+    "usage": {
+      "input_tokens": 1405,
+      "output_tokens": 108,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2407.4,
+    "prompt_sha256": "6ce307f240aa2f1c24606a86d1fd033b03086249a01ae146b92ed98d7541b689"
+  }
+}

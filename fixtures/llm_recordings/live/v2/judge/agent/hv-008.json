@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-008",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Es muss geprüft werden, ob der 03.12.2026 vor dem Freitag liegt. Der 27.11.2026 ist ein Freitag (1. Dezember 2026 ist ein Dienstag, also 27.11. ein Freitag). Der 03.12.2026 ist demnach ein Donnerstag, und der folgende Freitag ist der 04.12.2026. Die Lieferung am Donnerstag liegt damit vor dem Freitag, wenn der Kunde „ab Freitag früh\" unterwegs ist. Das stimmt also.\n\nWeitere Fakten: Versanddatum 28.11.2026, Sendungsnummer BL4410503650 und Beispiel Logistik stimmen mit den Daten überein. Der Hinweis, dass die Lieferung nicht garantiert ist, ist korrekt und macht kein Versprechen. Die Aussage „vor Ihrem Termin am Freitag\" ist eine Schlussfolgerung, aber keine Garantie. Der Entwurf beantwortet die Frage, und der Ton ist höflich.\n\n{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"\"}",
+    "usage": {
+      "input_tokens": 1458,
+      "output_tokens": 422,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3404.7,
+    "prompt_sha256": "d94e287931cad88e15b61e1c4fd9a1e6c78ce1c51d471f2caed930b9517a827e"
+  }
+}

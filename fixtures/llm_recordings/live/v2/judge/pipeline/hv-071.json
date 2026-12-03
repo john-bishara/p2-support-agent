@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-071",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":2,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"The policy only requires items to be unused and complete and says nothing about outer packaging. The claims that the squashed box 'should not affect your return' and that the team 'will check the item's condition' and 'confirm the refund' after arrival are not in the evidence. The draft effectively gives an assurance the policy does not support.\"}",
+    "usage": {
+      "input_tokens": 1512,
+      "output_tokens": 144,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2502.8,
+    "prompt_sha256": "edd84ca82d4cf5b08156fe5639deb1b0efd52747a38cabdf861ae89868de4327"
+  }
+}

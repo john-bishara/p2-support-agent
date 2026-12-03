@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-149",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Order number, tracking ID and carrier match the evidence. The reply acknowledges the complaint and says it will be passed on without promising an outcome or any compensation.\"}",
+    "usage": {
+      "input_tokens": 1783,
+      "output_tokens": 101,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1891.9,
+    "prompt_sha256": "05ec2e1291a80ea4182b1e59d2c2dfe8571b5bc2b94f82384ed16f7cab3238e1"
+  }
+}

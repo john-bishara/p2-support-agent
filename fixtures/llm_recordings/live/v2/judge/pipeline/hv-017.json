@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-017",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft invites the customer to submit receipts for rental costs, which the evidence and policy do not provide for and which implies possible compensation; the facts (25.11 estimate, 29.11 delivery, tracking ID) are correct.\"}",
+    "usage": {
+      "input_tokens": 2021,
+      "output_tokens": 123,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1218.2,
+    "prompt_sha256": "a5344f0c7fe76e60f3d9bcf0d3d906fb3deeb54fedd6c4af4c41b262b1ac6729"
+  }
+}

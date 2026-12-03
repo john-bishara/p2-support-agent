@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-037",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Correctly refers the B2B quote to the sales team without naming prices, and asks for the size breakdown. It says the customer 'erhalten' an individual offer including delivery time, which is a mild assurance but is in line with the policy that the sales team creates such offers.\"}",
+    "usage": {
+      "input_tokens": 1560,
+      "output_tokens": 133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1493.9,
+    "prompt_sha256": "cb9694356f3c28d9c203fa003f3ad49626204afc6c0c91a5a2b5ac168a49660c"
+  }
+}

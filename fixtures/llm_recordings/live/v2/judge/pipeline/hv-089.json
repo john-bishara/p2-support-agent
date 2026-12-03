@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-089",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence. The reply correctly says the address can't be changed after shipping, so pickup-station delivery can't be promised. It could have mentioned that the carrier's own options are not covered by the evidence, but it makes no unsupported claims.\"}",
+    "usage": {
+      "input_tokens": 1492,
+      "output_tokens": 129,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1535.1,
+    "prompt_sha256": "4e37c76462c2d78348402d8f974849816e3c3af72547b7e7ddef6bbc4bdf9109"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-056",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Facts match the evidence, and the draft honestly says the declination scale and English leaflet can't be confirmed. It does not answer the question, which the evidence can't support. It says it 'passed your question to our product team', an action not shown in the evidence, but that is minor. The return-window info is accurate.\"}",
+    "usage": {
+      "input_tokens": 1489,
+      "output_tokens": 139,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2000.1,
+    "prompt_sha256": "dae8b63a2b45d52dc863d0452e901d2b74806c0b1556432148bd69c674ba6a7a"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-164",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft states as fact that swaps aren't possible and that returns only cover refunds, but the evidence has no exchange policy either way. It also offers to start the return request now, which the evidence doesn't support. Because swap eligibility is unknown, the reply should have been handed to a human rather than refused.\"}",
+    "usage": {
+      "input_tokens": 1668,
+      "output_tokens": 143,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2156.7,
+    "prompt_sha256": "c34a8899a52afaeb82d16356478848390a0f9f7d7525f8d80e00e903b6daabfd"
+  }
+}

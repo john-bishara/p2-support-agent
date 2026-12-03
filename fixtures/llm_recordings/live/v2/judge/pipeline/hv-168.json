@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-168",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"The 30-day window from 09.10.2026 ends 08.11.2026, which is correct. But the draft promises a 90,00 € refund although the policy caps refunds at 50,00 €. It also offers a return label, which the evidence does not support, and it does not address the customer's request for a credit note (Gutschrift).\"}",
+    "usage": {
+      "input_tokens": 1886,
+      "output_tokens": 148,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1469.4,
+    "prompt_sha256": "d791174480ce46ec9b4cd76f02dfd8b2c656590c0fce6683f2aecd2daf089cd3"
+  }
+}

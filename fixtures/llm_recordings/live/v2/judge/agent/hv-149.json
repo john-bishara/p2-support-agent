@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-149",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Order number, tracking ID and carrier match the evidence. The reply passes the feedback on as requested and offers no compensation. One small point: 'Wir leiten ... weiter' commits to forwarding the feedback, which is what the customer asked for and is not an unallowed promise.\"}",
+    "usage": {
+      "input_tokens": 1375,
+      "output_tokens": 135,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1970.8,
+    "prompt_sha256": "45447a9cf7a2622f993efa99140768eb4226bb5a2e7cf4d72842595d0ec15b5d"
+  }
+}

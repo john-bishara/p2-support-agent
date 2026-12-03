@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-064",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"The reply is accurate and declines the waiver in line with policy (discounts_allowed false). It points to the free-shipping threshold of €50. It does not say why order 1016 was cancelled, but the evidence has no reason, so it doesn't invent one.\"}",
+    "usage": {
+      "input_tokens": 1360,
+      "output_tokens": 126,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2129.3,
+    "prompt_sha256": "a2ad8638d0f281fc137df8e0c6cc79698b54bf72df26ead69037163ad5908353"
+  }
+}

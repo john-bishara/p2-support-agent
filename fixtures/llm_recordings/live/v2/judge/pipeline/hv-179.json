@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-179",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply claims the request was forwarded to the sales team and promises a quote with delivery to Austria and a VAT-ID invoice. The evidence only says the sales team prepares quotes, so the forwarding, the contact and the invoice are unsupported commitments.\"}",
+    "usage": {
+      "input_tokens": 1132,
+      "output_tokens": 133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1638.7,
+    "prompt_sha256": "f4522cc83aed8a43d6152baacbf82453216617e9662dd972a5f25c2080a7782a"
+  }
+}

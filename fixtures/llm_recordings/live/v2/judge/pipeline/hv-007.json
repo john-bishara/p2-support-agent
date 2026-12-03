@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-007",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply correctly admits the evidence has no product specs and gives sensible general comparison criteria, but it cannot answer the suitability or weight question. The claim that it was passed to the product team is an implied process action not shown in the evidence, though it is minor.\"}",
+    "usage": {
+      "input_tokens": 1181,
+      "output_tokens": 129,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1274.8,
+    "prompt_sha256": "f39f6dc467d4e6b221c57e5782171a3760daf1fa23847ec78743b132fb02f3ce"
+  }
+}

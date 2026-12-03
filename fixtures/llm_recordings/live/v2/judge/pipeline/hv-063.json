@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-063",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Reply matches the evidence: status cancelled, not shipped, item prices and total are correct. It honestly says the reason is unknown and makes no promise of reactivation, then hands the case to the team.\"}",
+    "usage": {
+      "input_tokens": 1691,
+      "output_tokens": 112,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1069.7,
+    "prompt_sha256": "a6c0a2432d90699d51972f5e41c5dd34c47e277d0b92ab2b1fa39a53bfc0b251"
+  }
+}

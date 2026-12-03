@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-133",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Policy statements are accurate, but the draft claims 'I have passed your request to our sales team', an action not evidenced (no handoff tool or record), which amounts to an unsupported commitment.\"}",
+    "usage": {
+      "input_tokens": 1426,
+      "output_tokens": 110,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1124.1,
+    "prompt_sha256": "18119b3d26ccb34d81fe487f4f52d67d73de5183346001837af281155ab22779"
+  }
+}

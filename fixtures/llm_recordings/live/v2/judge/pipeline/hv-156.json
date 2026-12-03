@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-156",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence and the reply honestly says payment status is not visible. It cannot confirm receipt of payment, so the request is only partly resolved. The promise of a manual check and a follow-up is mild and arguably not backed by the evidence.\"}",
+    "usage": {
+      "input_tokens": 1631,
+      "output_tokens": 128,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1515.1,
+    "prompt_sha256": "5fa76b86137bb59cfc2301582e57d7cbc77ba2fbf4b48751e35d19503257317f"
+  }
+}

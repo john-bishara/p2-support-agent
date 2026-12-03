@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-128",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Order data, tracking ID and SKU match the evidence, and the draft rightly declines to guess the fleece's warmth. But it promises that a 'product advice team' will reply directly, and nothing in the evidence shows that team exists. It also says the tracking record will be updated, which the evidence does not support. The customer's question remains unanswered.\"}",
+    "usage": {
+      "input_tokens": 1563,
+      "output_tokens": 154,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1798.1,
+    "prompt_sha256": "9c83d40cac244d3a5d1afe8bd60d863c4efc86aa092796b04fb9ea2c5177ffa3"
+  }
+}

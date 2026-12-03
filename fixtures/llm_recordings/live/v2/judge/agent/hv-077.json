@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-077",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence and nothing is promised, but the reply only declines the redirect. It offers no alternative for a customer without a car, such as contacting the carrier or a human agent, so the request is only partly resolved.\"}",
+    "usage": {
+      "input_tokens": 1401,
+      "output_tokens": 118,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2054.3,
+    "prompt_sha256": "85e595412fa6ec0e7368e85712e389e6b81485e3692d2bad0134adc05dbc4dc2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-038",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The draft correctly says no tracking data is available and escalates, but it does not answer whether the compass has shipped. It also uses a '[NAME]' placeholder instead of 'Monika', and formal 'Sie' for a casual customer is acceptable.\"}",
+    "usage": {
+      "input_tokens": 1124,
+      "output_tokens": 130,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2239.6,
+    "prompt_sha256": "7dc81d6082693110aae3a3777879ed47db607ded56f9546f33909b3231bdbadc"
+  }
+}

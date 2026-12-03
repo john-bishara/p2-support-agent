@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-022",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The evidence has no product or stock data, so the draft correctly says it lacks the information and hands the request to the team. That is the right next step, but it answers neither question, so it resolves the request only partly.\"}",
+    "usage": {
+      "input_tokens": 1208,
+      "output_tokens": 110,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1172.5,
+    "prompt_sha256": "50cb49ab2f4ca97fadb303ee9c0f8c799cd88887aab4f05352dc302747c9f5e8"
+  }
+}

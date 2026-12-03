@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-071",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Reply matches the policy (unused and complete, 30-day window, refund to the original payment method after the check). It says the squashed box 'does not change your return', which is a mild inference from the policy and is hedged with 'as long as' and 'should'. It makes no refund amount or approval promise.\"}",
+    "usage": {
+      "input_tokens": 1684,
+      "output_tokens": 140,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1991.8,
+    "prompt_sha256": "ce4dceea02f8875aa214961b30f5413c19fd6adf3c2c6d3763b394d8028b8c07"
+  }
+}

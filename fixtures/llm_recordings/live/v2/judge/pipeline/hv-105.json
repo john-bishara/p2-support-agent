@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-105",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the order and tracking data, and the reply honestly says the scan history isn't visible. It escalates to the service team and promises no exception or date beyond the estimate.\"}",
+    "usage": {
+      "input_tokens": 1457,
+      "output_tokens": 103,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1182.3,
+    "prompt_sha256": "13aa6c299b27f297306f5dc256dc02942f3c5b47cff4df237df632bc003168d1"
+  }
+}

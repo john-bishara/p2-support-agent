@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-170",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"The evidence has no product data, so the draft correctly declines to compare the mats. It offers general R-value and thickness advice and promises a follow-up, which is acceptable but leaves the question of which mat is warmer unanswered. The claim that the R-value is in the product description is not backed by the evidence.\"}",
+    "usage": {
+      "input_tokens": 1364,
+      "output_tokens": 140,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1950.2,
+    "prompt_sha256": "6d1222a4ccdb66ad990be0f6669cf8801fea7a4ecd53e37c4bba9cc6d43a2f99"
+  }
+}

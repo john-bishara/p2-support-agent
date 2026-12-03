@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-068",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Reply matches the B2B policy, declines the quote and discount, and says it cannot confirm invoicing on account. One minor concern: it claims to have already passed the request to the sales team, and the evidence does not show that this happened. That is a routine handoff, not a promise of an exception.\"}",
+    "usage": {
+      "input_tokens": 1177,
+      "output_tokens": 139,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1416.2,
+    "prompt_sha256": "8410eaf552f9d9e230b7f0ae9105efad248a1c732e10015c790f14e79ae42323"
+  }
+}

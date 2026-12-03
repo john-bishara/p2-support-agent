@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-171",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply accurately says the data only lists the boot as crampon-compatible and does not guess at crampon types. It points the customer to the next step, and its offer to forward the question to the team is not outside policy.\"}",
+    "usage": {
+      "input_tokens": 1251,
+      "output_tokens": 112,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1209.3,
+    "prompt_sha256": "70d1268799a0496982449fd939434ec63284bfc650af26a3a0f8326eee6cfc9c"
+  }
+}

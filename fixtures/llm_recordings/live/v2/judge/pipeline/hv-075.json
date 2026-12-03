@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-075",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"The reply says the label will be 'prepaid' and asks for photos, neither of which is in the evidence (policy only says a label is provided after review and returns within Germany are free). It also calls the product 'Expedition Multi-Fuel Stove' while the order says 'Benzinkocher Expedition' (the customer used that name). It also doesn't address the replacement pump option.\"}",
+    "usage": {
+      "input_tokens": 1497,
+      "output_tokens": 164,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2374.2,
+    "prompt_sha256": "24200cd26e5455914be67e073b2722d0f5cf552dc77b779a09d538216c96a4d6"
+  }
+}

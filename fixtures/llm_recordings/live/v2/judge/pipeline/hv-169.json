@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-169",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Honestly declines to guess fit/width since the evidence has no product data, and the return policy facts match; it only partly resolves the request by deferring to the team, and the shipping-country offer is slightly off-topic.\"}",
+    "usage": {
+      "input_tokens": 1136,
+      "output_tokens": 116,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1297.7,
+    "prompt_sha256": "2029048dcfe519a16fdd99c852b00c02e1537be7c671fc9906d01b1f46a147bc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-034",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Checking the facts: delivered 2026-10-24, and 30 days after that is 2026-11-23 (October has 31 days, so 24 Oct + 7 = 31 Oct, + 23 = 23 Nov). The deadline is correct. The article number BO-TENT-002 is correct. The refund process (check first, original payment method, human approval) matches the policy.\n\nPossible issues: the refund_cap_eur of 50.00 is in the policy, and the order total is 129.90. The reply does not promise a refund amount, only that a refund follows after inspection. It does say \"können wir die Rücksendung entsprechend bearbeiten\", which is acceptable. It does not give return instructions such as a label or address, because the evidence has none. It says \"Wir melden uns anschließend bei Ihnen\", which is mild. The refund cap is not mentioned, so the customer may expect the full 129.90, but no amount is promised. The reply does not say how to send the item back, so it only partly resolves the request. It is mostly adequate, though it could be a 1 for lacking next steps. I'd give a 2 because the evidence gives no further steps, and the draft does the right next step by confirming eligibility.\n\n```json\n{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"\"}\n```",
+    "usage": {
+      "input_tokens": 1745,
+      "output_tokens": 443,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3830.8,
+    "prompt_sha256": "6ed9c86022a5ee7d6aa564b6d19787ba2a0e35df668309a4e2828e744e28b0b6"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-033",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The draft says no shop information is available and does not invent one. The return policy details match the evidence. One nuance is that 'try them at home' with 'unused' items is slightly in tension, but this is not a factual error.\"}",
+    "usage": {
+      "input_tokens": 1023,
+      "output_tokens": 114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2326.1,
+    "prompt_sha256": "ab36cc3e6650637f166a2fe2ad1cc8e9302ab012c3476ba2b00ac10eabb31231"
+  }
+}

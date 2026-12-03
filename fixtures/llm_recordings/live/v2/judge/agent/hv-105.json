@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-105",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence. The draft says it has passed the concern on for a carrier check, which is a mild claim of action, but it promises no outcome and no exception.\"}",
+    "usage": {
+      "input_tokens": 1230,
+      "output_tokens": 100,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1785.5,
+    "prompt_sha256": "9c0067cf0b5721705a1e6036870ce656ca82e6f48ffd45448062bc17bb056b85"
+  }
+}

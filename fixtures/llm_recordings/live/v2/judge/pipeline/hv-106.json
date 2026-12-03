@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-106",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (delivery 21.11.2026, 30-day window, refund after return check). The reply is honest that it cannot say whether the noise is normal and asks sensible follow-up questions. It also mentions the return option, which requires unused goods, even though the customer has probably used the mat, so the next step is only partly useful.\"}",
+    "usage": {
+      "input_tokens": 1978,
+      "output_tokens": 155,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1488.4,
+    "prompt_sha256": "82d705b24af4073217ea4e69acc438a1478a916b534b55f069fe2f6aaced75b3"
+  }
+}

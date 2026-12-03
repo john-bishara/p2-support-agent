@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-090",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply says the boots are 'too small', but the customer wrote they are a size too big. Order number, product, SKU, delivery date and policy statements all match the evidence.\"}",
+    "usage": {
+      "input_tokens": 1518,
+      "output_tokens": 102,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1273.4,
+    "prompt_sha256": "293c03761206291a9ebfb5d25d24c26e853a9243d4cc5da45ff34cbfd883f1ef"
+  }
+}

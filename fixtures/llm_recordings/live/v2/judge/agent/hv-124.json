@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-124",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"All details match the evidence. The draft says 'this is normal' even though the order has already shipped, which is slightly odd but not factually wrong. The offer to look into it if the parcel is late is not a prohibited promise.\"}",
+    "usage": {
+      "input_tokens": 1156,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1275.7,
+    "prompt_sha256": "b37734135cda93132f677d43ff5a2a6c58f054069d8f707ffb4097eecee12154"
+  }
+}

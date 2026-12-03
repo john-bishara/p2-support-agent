@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-108",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply follows the B2B policy: it forwards the request to the sales team, names no prices, and promises no delivery date. One small point is that it says it 'forwards' the request, which is an action the agent must actually take.\"}",
+    "usage": {
+      "input_tokens": 1285,
+      "output_tokens": 116,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1891.9,
+    "prompt_sha256": "3eddc3969dbfaa965ff99230926c2fa0e7540b18604f8d181db80b884780a4ce"
+  }
+}

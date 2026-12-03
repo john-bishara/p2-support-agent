@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-124",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Order details (shipped 2026-11-28, Beispiel Logistik, BL4410523676, ETA 2026-12-02) match the evidence. The statement that a separate shipping email may be absent is general reassurance and not contradicted by the evidence.\"}",
+    "usage": {
+      "input_tokens": 1383,
+      "output_tokens": 131,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1714.2,
+    "prompt_sha256": "599167d48ab351dd9346711b0d3327d7eff87f9cdf8573bde3989c153b099d5f"
+  }
+}

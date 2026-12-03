@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-115",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Accurate: the order, tracking ID, estimated delivery and the no-address-change-after-shipping policy all match the evidence. Suggesting the customer contact the carrier is not a promise, and the reply makes no guarantee about the outcome.\"}",
+    "usage": {
+      "input_tokens": 1456,
+      "output_tokens": 124,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2070.2,
+    "prompt_sha256": "7c7675f4df91bf8a08a51a23f6b55e729434e0ae00891c0ffe2fda7403cdb6d7"
+  }
+}

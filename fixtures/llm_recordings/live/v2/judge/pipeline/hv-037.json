@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-037",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence and the reply correctly refers to the sales team without naming prices. However, it gives no contact route for the sales team (no email or form), and the phrase 'verbindliche Lieferzeit' slightly overstates what the evidence supports.\"}",
+    "usage": {
+      "input_tokens": 1906,
+      "output_tokens": 131,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1377.7,
+    "prompt_sha256": "a125085a760a95275499c4e56ef737ba381c03c721826e71247f2e8f327f885d"
+  }
+}

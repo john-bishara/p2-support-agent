@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-157",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"All facts match the evidence. The reply gives the delivery date and tracking details in writing. The offer to check what other documents can be provided is non-committal, so it is not a promise.\"}",
+    "usage": {
+      "input_tokens": 1361,
+      "output_tokens": 104,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1167.2,
+    "prompt_sha256": "b49edd0d03170de6c16670b84f6acbb09843c027648c7b2a35c0ae77c9cd60f4"
+  }
+}

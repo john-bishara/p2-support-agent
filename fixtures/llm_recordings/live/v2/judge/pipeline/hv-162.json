@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-162",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The draft claims live updates on the tracking page 'may show a more specific delivery time once out for delivery', which the evidence does not support; the rest (order shipped, ETA 2026-12-02, tracking ID, no time-of-day info, address policy) matches.\"}",
+    "usage": {
+      "input_tokens": 1523,
+      "output_tokens": 132,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1451.4,
+    "prompt_sha256": "18679e74dd242929acb74aedc3bedcceef67bfcbb8613e2816c275c03a7a2ea4"
+  }
+}

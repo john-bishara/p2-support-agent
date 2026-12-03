@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-108",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Facts match the evidence, but the reply promises that the sales team will contact the customer with an offer and will give a binding delivery date. The evidence only says the sales team creates offers; it does not guarantee a response or a delivery date.\"}",
+    "usage": {
+      "input_tokens": 1507,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2233.3,
+    "prompt_sha256": "486b494c4fb0facd293696b606acde50b41b3d14ff2b521ce9982e24813d5f65"
+  }
+}

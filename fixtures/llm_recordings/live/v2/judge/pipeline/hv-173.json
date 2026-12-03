@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-173",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The evidence has no IPX or restock data. The draft says so honestly and hands the question to a colleague without inventing any facts or dates.\"}",
+    "usage": {
+      "input_tokens": 996,
+      "output_tokens": 92,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 943.8,
+    "prompt_sha256": "798ff1fafc364d99b11e4fd415c1d5b89c138b545d084f85d1d6615c8444c369"
+  }
+}

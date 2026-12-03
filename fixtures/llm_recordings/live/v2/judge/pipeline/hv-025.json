@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-025",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft promises priority processing and that the customer will get the label as soon as it is approved, which the evidence does not support. It also states a refund of EUR 80.00 although the refund cap is 50.00 and no refund amount is in the policy. It does not issue the label or give a clear next step.\"}",
+    "usage": {
+      "input_tokens": 1627,
+      "output_tokens": 139,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1788.2,
+    "prompt_sha256": "26f4a6754cc07d38c8901d83a6a096532882e28791dfc3ba1693cc0fe8493091"
+  }
+}

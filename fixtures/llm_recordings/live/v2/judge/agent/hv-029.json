@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-029",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply commits to a refund of EUR 21.00 ('we will refund'), but the policy says every refund is approved by a person after the return is checked, so the amount is not guaranteed. The other facts (item, price, delivery date, 30-day window, free return within Germany, refund to original payment method) match the evidence.\"}",
+    "usage": {
+      "input_tokens": 1486,
+      "output_tokens": 149,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1901.7,
+    "prompt_sha256": "57da832cfb24146c718551fc0d2bdaf2fd03ed0ec4568f32c4e5cad9a445e552"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-070",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply says trying the backpack on indoors 'should be fine' and that a refund will be processed, but the evidence only requires items to be unused and complete and does not allow this exception. Also, the refund (89 EUR) exceeds the 50 EUR refund cap, and the draft does not mention that an agent must review it. The claim that the return window runs until 13 December is only approximately derived (30 days from 13 Nov = 13 Dec, which is fine), but the 'Germany' free-return condition is stated without confirming the customer's address.\"}",
+    "usage": {
+      "input_tokens": 1654,
+      "output_tokens": 221,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2159.0,
+    "prompt_sha256": "82d15b24fd00f8555fd4a42e8e47517c3d3bad751d6a5a41cb7c86dc1805936a"
+  }
+}

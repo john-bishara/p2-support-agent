@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-066",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (shipped 27.11., tracking ID, ETA 03.12.). The reply does not promise a redirect, only that the shop will check and get back to the customer, and asks for the address.\"}",
+    "usage": {
+      "input_tokens": 1915,
+      "output_tokens": 115,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1139.7,
+    "prompt_sha256": "b5785155df8fe1b5f907cab757eda50f20441faf537948a76434530063bd5f89"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-132",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply promises a full refund of 119,00 EUR, but the shop policy sets refund_cap_eur at 50.00, so the amount exceeds what is allowed without approval. It also says a return label has been requested, which the evidence does not show.\"}",
+    "usage": {
+      "input_tokens": 1837,
+      "output_tokens": 127,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1387.6,
+    "prompt_sha256": "4e57a71a3c7f212d688c967939fe4ff88c3d0d0ee72bcacd907ba17423986c22"
+  }
+}

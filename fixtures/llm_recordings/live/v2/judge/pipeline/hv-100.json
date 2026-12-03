@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-100",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Facts match the evidence (shipped 28.11., ETA 02.12., tracking ID). The reply does not directly say whether the parcel arrives today and does not mention that the customer's 'in Zustellung' status is not in our data (system shows 'shipped'), but it honestly says delivery is unconfirmed and gives the ETA.\"}",
+    "usage": {
+      "input_tokens": 1676,
+      "output_tokens": 154,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2192.2,
+    "prompt_sha256": "7d66c26963e890419e810630bcb7968b7426101686997282dc2b176d1538cb45"
+  }
+}

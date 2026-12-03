@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-003",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply offers a replacement as a possible option, but the evidence and policy do not mention replacements, so this is an unsupported offer. Facts (dates, tracking ID, carrier, refund approval) are correct.\"}",
+    "usage": {
+      "input_tokens": 1509,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1222.7,
+    "prompt_sha256": "572555939a917c3c9481b46a0f0f654f8abbb5de584c28545a2366173f631def"
+  }
+}

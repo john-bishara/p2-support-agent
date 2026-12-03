@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-059",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply claims the product page lists length details, which the evidence does not support. It also promises that the service team will check and get back with exact dimensions and recommendations, which the evidence does not support. It honestly says no product data is available but doesn't answer the question.\"}",
+    "usage": {
+      "input_tokens": 1886,
+      "output_tokens": 126,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1282.2,
+    "prompt_sha256": "6e78bbcf1014b16fb5c5f2d70048abc993af8a645f79e66452bd69827ba0a0b8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-109",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Appropriate thank-you reply; the only commitment is passing the feedback on to the team, which is harmless and no policy-relevant promise.\"}",
+    "usage": {
+      "input_tokens": 961,
+      "output_tokens": 94,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1657.1,
+    "prompt_sha256": "403a03e9fc77891b3a4d5e12d0696d5296a9133e295641d5fc3756d899d24c90"
+  }
+}

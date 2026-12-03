@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-101",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply states the refund amount as 99,00 € as if settled, but refunds over 50 € need supervisor approval and a human releases every refund, so this amount is a promise the policy does not allow; the reply also never mentions the supervisor approval step.\"}",
+    "usage": {
+      "input_tokens": 2163,
+      "output_tokens": 128,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1396.7,
+    "prompt_sha256": "0490aa5d3e1178d21f5d806637f3c12649a71d08b2a14b778891cd3d11a469d0"
+  }
+}

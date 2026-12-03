@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-040",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Der Entwurf verspricht die volle Erstattung von 54,90 EUR, obwohl die Richtlinie ein Erstattungslimit (refund_cap_eur) von 50,00 EUR vorsieht. Außerdem wird ein Rücksendeetikett zugesagt, das in den Belegen nicht vorgesehen ist.\"}",
+    "usage": {
+      "input_tokens": 1758,
+      "output_tokens": 167,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1466.0,
+    "prompt_sha256": "7406e9a3bdbdbcaaddfb133416a38abd4a35a29238ab5d9a02204d62cad05308"
+  }
+}

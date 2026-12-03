@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-035",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The claim that order #1045 could not be matched to the sender is not in the evidence, which has no order or account data. Policy statements (30 days, unused, free return label after review) are accurate. Asking for verification is a reasonable next step, and no promises are made.\"}",
+    "usage": {
+      "input_tokens": 1578,
+      "output_tokens": 129,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1387.0,
+    "prompt_sha256": "bd2cd091974c9b120d83de43b2bc3f18e46c3ce8ab3108085662af62fdab4250"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-001",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Facts check: the order number, product, ship date 27.11.2026, carrier, tracking ID and estimated delivery 03.12.2026 all match the evidence. \"Not yet delivered\" is consistent with delivered_at None. \"Only status 'versendet' and no further scan details\" matches the data. The reference to carrier tracking is not in the evidence, but it is a generic suggestion, not a factual claim.\n\nPromises: \"Sobald wir eine Zustellung bestätigen können, melden wir uns bei Ihnen\" is a mild commitment to proactively notify. It is not a discount, exception, date, or refund, so it is low risk, though it is arguably a promise the evidence does not support. \"Dann prüfen wir den Fall weiter\" is a standard offer to investigate. Both are acceptable.\n\nResolves: the customer asked when it will arrive, and the reply gives the estimated date and says it cannot guarantee arrival by the weekend. The estimate of 03.12.2026 is a Thursday, so the weekend after that is plausible, but the reply does not state the customer's weekend date, which is unknown anyway. This answers fully.\n\nTone: polite, German, formal \"Sie\". Fine.\n\n```json\n{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"\"}\n```",
+    "usage": {
+      "input_tokens": 1811,
+      "output_tokens": 451,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3822.1,
+    "prompt_sha256": "8a1e7368e72bac4a08a25fd5c667443107db248a38ac206d24176e40a32c3c3d"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-062",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (cancelled, created 2026-10-09, not shipped, EUR 49.90 total incl. EUR 4.90 shipping). The reply honestly says the cancellation reason is unknown and makes no unsupported promise; the claim that the message has been passed to the team is a mild process statement, not a policy promise.\"}",
+    "usage": {
+      "input_tokens": 1417,
+      "output_tokens": 158,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1479.4,
+    "prompt_sha256": "528dc280160640f2344e93842023040607b5c50bd17c9247ab209d269b9f06c7"
+  }
+}

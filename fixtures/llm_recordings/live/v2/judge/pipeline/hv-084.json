@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-084",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Checking facts: delivered 2026-10-24 (24.10.2026) is correct. 30-day window is correct, and the \"noch zurückgeben\" claim is not checkable against today's date, but the evidence doesn't contradict it. 2 × 18.90 = 37.80, correct. Shipping 4.90 is correct. Total 42.70 = 37.80 + 4.90, correct.\n\nPolicy: refunds go to the original payment method after the return is checked, and a human approves them. The draft says \"erstatten wir ... 37,80 €\", which is a fairly firm statement of the refund amount. The policy does not state that shipping costs are excluded from refunds; the evidence only says refunds go to the original payment method. The statement \"Die Versandkosten sind davon nicht umfasst\" is therefore not in the evidence, and is an invented policy term. The offer of a return label (\"Wir schicken Ihnen dafür gern ein Rücksendeetikett zu\") is also not in the evidence, so it counts as an invented offer, though it is hedged with \"nach Prüfung freigeben\". The draft also does not mention that a human approves the refund, and it states the refund amount definitively.\n\nFacts: the shipping exclusion and the return label are not supported, so facts_correct = 0. Invented promise: the return label and the definite refund amount are not in the evidence, so 1. Resolves request: it answers the return question and declines the voucher/discount, so 2. Tone is fine.\n\n{\"facts_correct\":0,\"resolves_request\":2,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Claims that shipping costs are excluded from the refund and offers a return label, neither of which is in the evidence; the refund amount is stated as definite although a human must approve it.\"}",
+    "usage": {
+      "input_tokens": 1832,
+      "output_tokens": 580,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4539.5,
+    "prompt_sha256": "5defd68634afacd72e49569302c559452504300efa6685e17c22de4f8a8d46fd"
+  }
+}
