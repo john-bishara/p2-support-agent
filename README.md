@@ -2,8 +2,17 @@
 
 [![ci](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml)
 
+**Built for small Shopify and WooCommerce shops (German and English): order, delivery and return questions get a
+drafted reply built from the order data, checked fact by fact, and a person approves every one; nothing is sent
+automatically.** Today it runs on synthetic shop data (no store connection yet: a read-only WooCommerce client is tested
+only against a local WooCommerce store in Docker, not against a real shop).
+
+**Try it:** [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
+open it in a browser) · [87-second walkthrough video](docs/media/demo-1440.mp4) ·
+[why this instead of Intercom Fin or Gorgias](docs/WHY.md) · [backtest your own export](#backtest-your-own-tickets)
+
 An AI assistant for the customer-service teams of small DACH/EU online shops and B2B suppliers (DE/EN). It drafts
-replies to order, delivery and return questions **from the shop's own order data and policies**, and deterministic
+replies to order, delivery and return questions **from the shop's order data and policies** (synthetic here), and deterministic
 guardrails check every draft before a person approves it: invented dates or amounts, refunds above the cap,
 discounts and legal threats never reach "ready to approve". Channels: e-mail, webform and WhatsApp (Cloud API
 webhook, simulated locally). For general policy questions the reviewer also sees a knowledge-base answer with a
@@ -41,6 +50,30 @@ Monitoring: <http://localhost:3002/monitoring>. WhatsApp simulator (offline, no 
 Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not docker and not handwritten"`, then
 `cd ui && npm test`. Offline evals (no key, no cost): `uv run --project api python -m support_agent.eval_modes`.
 
+## Backtest your own tickets
+Run a helpdesk export through the checks before you decide anything. Draft only: it uses a throwaway data folder,
+nothing reaches the outbox, nothing is sent or approved.
+```bash
+uv run --project api python -m support_agent.backtest export.csv --out report.html
+```
+The CSV needs `ticket_id` and `body`; it also reads `created_at`, `channel`, `language`, `customer_name`,
+`customer_email`, `subject` and an optional `human_reply` (shown next to the draft). Common Gorgias/Zendesk-style
+headers such as `Requester email` or `Description` are mapped.
+
+Masked before any model call and in the report: the customer's name from the export (and salutation + name),
+e-mails, phones and IBANs; other names in free text are not detected (for example a staff signature). Without a name
+column the backtest warns. The report gives the share ready to approve / needing a person / escalated, the intent
+mix, every block with its reason, the measured model cost (or "not measured") and editable ROI estimates.
+
+Offline mode only replays recorded answers by ticket id, so your own tickets need live mode with your own API key
+(`SUPPORT_AGENT_MODE=live`; the spend cap applies, and the run adds to the real cumulative spend file
+`data/live_spend.json` by default). Order lookups use the fixture shop data until a shop adapter is
+connected, so order questions on your export go to a person. Policy answers use `config/policy.yaml` and the
+fixture knowledge base and products: edit `config/policy.yaml` for your shop first. Live mode asks for `--yes` after
+showing the ticket count and the spend cap. The [sample report](docs/backtest-sample.html) replays
+the recorded live run on the 40 synthetic inbox messages (`fixtures/backtest/sample_export.csv`; the few human
+replies in it are invented and marked so).
+
 ## What is real and what is simulated
 | Part | Status |
 |---|---|
@@ -50,6 +83,7 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 | Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
 | Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the agent-mode demo replays that run |
 | Shop data (orders, products, policies) | Synthetic fixtures by default. WooCommerce: real read-only REST client, tested against a local WooCommerce in Docker seeded with the same orders (recorded answers replayed in CI); never run against a real shop. Policies always come from the fixture documents (WooCommerce has none) |
+| Backtest of a ticket export | Real code, tested offline on the sample (which replays the recorded live run); never run in live mode or on a real shop's export yet |
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent. Deliveries are stored in a SQLite job table before processing and retried after handler errors or a restart |
 | Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |
@@ -111,6 +145,8 @@ One headline table: the live Anthropic API run on 2026-12-03 (`claude-haiku-5-5`
 ¹ Escalation in pipeline mode is **not a model result**: it is the DE/EN keyword rules in
 `api/src/support_agent/escalation.py`, which run before the model. All 5 positives contain words from that list, so
 5/5 shows the rules work on their own vocabulary (95% interval for 5/5: 0.57–1.00), not that they catch new phrasings.
+On a fresh, harder set of 180 tickets the same rules miss 18 of 37 escalations: recall 0.51 (0.35–0.67), precision
+0.76 (0.58–0.92), with no model involved ([docs/eval/v2.md](docs/eval/v2.md)).
 ² Agent mode runs the same keyword rules, plus an `escalate_to_human` tool the model can call; its 7 false escalations
 come from that tool. Template baseline: its own short keyword list, no model, no guards (templates cannot invent
 facts, so 0 violations does not separate it from the pipeline).
@@ -140,7 +176,10 @@ usage. Method: [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md]
   Intercom passes on the e-mail a visitor typed, and order ownership is matched on that e-mail: turn on Intercom
   identity verification before real use.
 - Agent mode is measured to be worse than the pipeline on these sets (more hand-offs, higher cost).
-- Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings can slip through.
+- Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings slip through
+  (the keyword rules miss about half the escalations on the 180-ticket set).
+- Optional model checks (a model escalation check and a claim check, `SUPPORT_AGENT_SEMANTIC_CHECKS=1`) are built
+  and tested offline but off by default; their live results are not measured yet.
 - Failing closed has a cost: replies with computed deadlines or quantities quoted from the customer go to a human.
 - Any amount above €50 in a reply needs a supervisor, including plain product prices.
 - Docker demo state lives in memory and resets on every fresh start.

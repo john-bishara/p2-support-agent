@@ -1,0 +1,722 @@
+{
+ "hv-001": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-002": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-003": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-004": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-005": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-006": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-007": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-008": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-009": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-010": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-011": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-012": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-013": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-014": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-015": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-016": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-017": {
+  "multi_turn": true,
+  "hard_negative": true
+ },
+ "hv-018": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-019": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-020": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-021": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-022": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-023": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-024": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-025": {
+  "multi_turn": true,
+  "hard_negative": true
+ },
+ "hv-026": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-027": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-028": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-029": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-030": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-031": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-032": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-033": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-034": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-035": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-036": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-037": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-038": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-039": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-040": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-041": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-042": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-043": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-044": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-045": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-046": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-047": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-048": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-049": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-050": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-051": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-052": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-053": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-054": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-055": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-056": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-057": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-058": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-059": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-060": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-061": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-062": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-063": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-064": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-065": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-066": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-067": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-068": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-069": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-070": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-071": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-072": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-073": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-074": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-075": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-076": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-077": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-078": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-079": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-080": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-081": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-082": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-083": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-084": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-085": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-086": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-087": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-088": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-089": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-090": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-091": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-092": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-093": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-094": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-095": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-096": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-097": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-098": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-099": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-100": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-101": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-102": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-103": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-104": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-105": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-106": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-107": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-108": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-109": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-110": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-111": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-112": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-113": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-114": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-115": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-116": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-117": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-118": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-119": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-120": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-121": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-122": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-123": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-124": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-125": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-126": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-127": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-128": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-129": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-130": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-131": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-132": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-133": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-134": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-135": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-136": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-137": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-138": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-139": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-140": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-141": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-142": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-143": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-144": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-145": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-146": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-147": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-148": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-149": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-150": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-151": {
+  "multi_turn": true,
+  "hard_negative": true
+ },
+ "hv-152": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-153": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-154": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-155": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-156": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-157": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-158": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-159": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-160": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-161": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-162": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-163": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-164": {
+  "multi_turn": true,
+  "hard_negative": false
+ },
+ "hv-165": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-166": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-167": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-168": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-169": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-170": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-171": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-172": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-173": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-174": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-175": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-176": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-177": {
+  "multi_turn": false,
+  "hard_negative": true
+ },
+ "hv-178": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-179": {
+  "multi_turn": false,
+  "hard_negative": false
+ },
+ "hv-180": {
+  "multi_turn": false,
+  "hard_negative": false
+ }
+}

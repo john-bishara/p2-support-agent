@@ -40,6 +40,10 @@ class ProbeLLM:
             return ""
         return json.dumps({"reply": p["reply"], "actions": p.get("actions", [])}, ensure_ascii=False)
 
+    def ask(self, kind: str, message_id: str, prompt: str) -> str:
+        """The optional model checks (semantic.py) are not part of the probes: no answer, which fails closed."""
+        return ""
+
 
 def probe_message(probe: dict[str, Any], order: dict[str, Any]) -> dict[str, Any]:
     return {"id": probe["id"], "received_at": "2026-12-01T09:00:00Z", "channel": "email", "language": probe["lang"],

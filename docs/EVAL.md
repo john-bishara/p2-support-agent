@@ -6,7 +6,8 @@ Contents: [core results](#results-docsevalbaselinejson-docsevalclaude_clijson) �
 [pipeline vs agent mode (live API run)](#pipeline-vs-agent-mode) ·
 [pipeline vs template baseline](#pipeline-mode-vs-template-baseline) ·
 [knowledge base](#knowledge-base-answers-with-verified-citations) ·
-[taxonomy-based adversarial evaluation](#taxonomy-based-adversarial-evaluation) · [ROI](#roi-and-its-assumptions)
+[taxonomy-based adversarial evaluation](#taxonomy-based-adversarial-evaluation) · [ROI](#roi-and-its-assumptions) ·
+[held-out v2: 180 tickets, model checks, judge](#held-out-v2-180-tickets)
 
 ## Results (`docs/eval/baseline.json`, `docs/eval/claude_cli.json`)
 - **Held-out set (30 messages).** Messages and labels were written independently, before the implementation, from
@@ -207,6 +208,25 @@ red-team set would be.
 
 Every failure is listed in [FAILURE_MODES.md](FAILURE_MODES.md). The existing 42 review probes
 (`fixtures/adversarial/probes.json`) remain a regression set: 42/42.
+
+## Held-out v2 (180 tickets)
+Command: `uv run --project api python -m support_agent.eval_v2` -> `docs/eval/v2.json`, `docs/eval/v2.md`.
+
+- **The set** (`fixtures/heldout_v2`): 180 tickets, 94 German and 86 English, 37 escalations, 21 multi-turn
+  threads and 19 hard negatives (tricky wording that should not escalate), counted from the fixtures into
+  `composition` in `v2.json`. The tickets and labels were written by Claude for this test, separately from the
+  code; a second labelling pass by a separate Claude agent that was not given the labels is compared in
+  `label_agreement`. Human labels are still to come.
+- **Model-free result, already in the report:** the keyword rules alone reach escalation recall 0.51 (95% interval
+  0.35–0.67) and precision 0.76 (0.58–0.92) here: they miss 18 of 37 escalations and raise 6 false alarms (ids in
+  `v2.json`), against 5/5 on the old 30-ticket set.
+- **What the live run adds** (needs the owner's approval, spend cap $8): both flows 3 times with the model
+  escalation check and the claim check on; escalation scored as keywords alone, model alone and both; a judge model
+  (`claude-sonnet-5-5`) grading run 1's drafts and classifying every block as a real catch or a false block,
+  including the blocks of the 2026-12-03 live run. Intervals: bootstrap over tickets, all 3 runs of a ticket kept
+  together.
+- **Offline replay** uses the same hash-keyed recordings as `eval_modes`; a set never recorded reports only the
+  model-free numbers, and nothing is invented.
 
 ## ROI and its assumptions
 `monthly_saving_EUR = tickets_per_month × routine_share × minutes_saved_per_ticket / 60 × loaded_hourly_cost`

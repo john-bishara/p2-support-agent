@@ -1,6 +1,8 @@
-# How the code works (for explaining it in an interview)
+# How the code works
 
-All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthropic SDK; no agent framework.
+For any technical reader who wants to check what the code does before trusting it. All Python is in
+`api/src/support_agent/`. Plain Python, FastAPI and the Anthropic SDK; no agent framework. Each main module is
+described in five lines, followed by what changed after the December 2026 review.
 
 ## The modules, five lines each
 
@@ -88,6 +90,27 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
 4. `comparison` compares against a rules-and-templates baseline without a model.
 5. CI runs them all and fails if a committed result in `docs/eval/` changes.
 
+**semantic.py**
+1. Two optional model checks, on with `SUPPORT_AGENT_SEMANTIC_CHECKS=1`; prompts in `prompts/escalation_check.md` and `prompts/claim_check.md`.
+2. Escalation check: the model reads the masked ticket and says whether a person must take it; keywords OR model escalates.
+3. Claim check: the model lists every promise in the draft with an exact quote from the order data or policy.
+4. A promise counts as backed only if its quote really appears in that evidence; otherwise the draft is blocked.
+5. No valid answer from either check sends the ticket to a person (fail closed).
+
+**eval_v2.py**
+1. Scores the fresh 180-ticket held-out set (`fixtures/heldout_v2`), 3 live runs per flow with both checks on.
+2. Escalation is scored three ways: keyword rules alone, model check alone, and both together.
+3. A larger judge model grades the drafts of run 1 (facts, resolved, invented promise, tone) and sorts blocks into real catches and false blocks.
+4. 95% intervals by bootstrap over tickets; label agreement against a second labelling pass.
+5. Offline it replays the recordings; until the live run is made it reports only the model-free numbers.
+
+**backtest.py**
+1. Reads a helpdesk ticket export (CSV); Gorgias/Zendesk-style header names are mapped to its columns.
+2. Runs every ticket through the pipeline flow on a throwaway data folder: draft only, nothing reaches the outbox.
+3. Offline it replays recorded answers by ticket id; live it calls the API under the same cumulative spend cap.
+4. Writes one static HTML report: outcomes, intents, block reasons, masked text, measured cost, ROI estimates.
+5. Every value in the page is escaped and the page loads nothing from outside; the sample is regenerated in a test.
+
 ## What changed after the December 2026 review
 
 ### 1. Honesty fixes
@@ -117,7 +140,59 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
   prompt is built from changed between that run and the backfill; the script's header says so and refuses to
   overwrite an existing fingerprint.
 
-### 2b. A real shop API (WooCommerce) and messages that survive a crash
+### 2b. A fresh, harder held-out set (180 tickets)
+- **What changed:** `fixtures/heldout_v2` has 180 new tickets (94 German, 86 English) with 37 escalations, 21
+  multi-turn threads and 19 hard negatives: tickets with tricky wording that should not escalate (a friend who is a
+  lawyer, "no need to involve my bank", a threat only in the quoted history). The counts are computed from the
+  fixtures (`tags.json` holds the per-ticket tags) and stored in `docs/eval/v2.json` under `composition`.
+- **What it shows already, without any model:** the keyword rules alone miss 18 of the 37 escalations (recall
+  0.51, 95% interval 0.35 to 0.67) and raise 6 false alarms (precision 0.76), where they caught 5 of 5 on the old
+  30-ticket set. The old 1.00 was a property of the old set, not of the rules.
+- **Label check:** a second labelling pass, by a separate Claude agent that was not given `labels.json`, agrees on
+  escalation for all 180 tickets and on intent for 162 (kappa 0.88); the 18 intent disagreements are listed in
+  `docs/eval/v2.json`. Both passes are Claude's, not a person's, so this shows the tickets are clear-cut, not that
+  a human agrees; the repo cannot prove the second pass did not see the labels.
+
+### 2c. Model checks for what keywords and rules miss
+- **What changed:** two optional model checks (`semantic.py`, off by default): a model escalation check next to
+  the keyword rules, and a claim check that blocks a draft promising something (a refund, a date, a free
+  replacement) that the order data or policy does not back. The model must give a quote from that evidence for
+  every promise; the code accepts the quote only if it is really in the evidence, is a whole evidence line with a
+  real value (not "false" or 0) or a 20+ character passage of a policy text, and contains every number the promise
+  mentions.
+- **Limits:** the model can leave a promise out of its list, and a quote that passes these rules may still not
+  really back the promise; the code checks the quote, not its meaning. The same small model checks its own draft.
+  It is a second net behind the deterministic guards, not a proof.
+- **How it is measured:** `eval_v2` runs both flows 3 times on the 180 tickets with the checks on and scores
+  escalation as keywords alone, model alone and both. A larger judge model grades the drafts and says, for every
+  blocked draft, whether the block caught a real error or stopped a correct draft; that includes the 37 drafts
+  the guards blocked in the first live run.
+- **Status:** coded and tested offline; the live runs need the owner's approval (spend-capped at $8), so
+  `docs/eval/v2.md` shows only the model-free numbers until then. A live run that is cut short (spend cap, API
+  errors, judge failures) is refused and written to `v2.partial.json` instead of being published.
+
+### 4. Backtest and buyer packaging
+- **What changed:** a backtest mode (`backtest.py`). A shop exports its helpdesk tickets as a CSV, and the backtest
+  runs them through the normal pipeline in draft-only mode on a throwaway folder: nothing reaches the outbox, no
+  approval runs, nothing is sent. It writes one HTML page with the share of tickets ready to approve, needing a
+  person or escalated, the intent mix, every block with its reason, each masked message next to the draft and the
+  human reply, the measured model cost (or "not measured"), and the ROI estimates as editable fields. A sample
+  report from the 40 synthetic inbox messages is in `docs/backtest-sample.html`. The README now starts with a
+  one-line outcome for small shops and "try it" links, and `docs/WHY.md` compares the project with Intercom Fin,
+  Gorgias and free n8n templates, including what those do better.
+- **Why it matters:** a shop owner should be able to see what the AI would have done on their own tickets before
+  paying for anything. The report shows only masked text: the customer's name from the export (and salutation +
+  name), e-mails, phones and IBANs are masked before any model call, and the same masking is applied to the human
+  replies in the report. Other names in free text, such as a staff signature, are not detected; without a name
+  column the backtest prints a warning and the report shows one. Customer text is untrusted, so
+  every value is escaped and the page loads nothing from the internet.
+- **How it stays true:** `api/tests/test_backtest.py` regenerates the sample report offline and compares it with the
+  committed file byte for byte; its numbers must equal the live run's inbox result in `docs/eval/modes.json`
+  (26 of 40 ready, 10 need a person, 4 escalated, USD 0.000398 per ticket). Other tests check that no unmasked
+  e-mail, phone or name reaches the request log or the report, that a `<script>` in a ticket is escaped, and that
+  a ticket without a recorded answer says so instead of showing a cost.
+
+### 5. A real shop API (WooCommerce) and messages that survive a crash
 Until now the agent only ever read orders from JSON files. There is now a second shop backend: a client for the
 WooCommerce REST API, the shop system many small European online shops use. It only reads (no request changes
 anything in the shop), and it is switched on with one setting (`SUPPORT_AGENT_SHOP_BACKEND=woocommerce`); the JSON
@@ -137,53 +212,8 @@ in the middle, the message was lost, because its id had already been marked as s
 written to a small job table in the database, and only then processed. If the processing step itself fails (for
 example the database), it is tried again after a short wait (2 s, then 4 s); if the server crashed, the unfinished
 job is picked up again at the next start. A shop or model outage does not trigger a retry: as before, the ticket goes
-to a person. A message
-that was already fully handled before the crash is recognised and not handled a second time, so a customer never gets
+to a person. A message that was already fully handled before the crash is recognised and not handled a second time, so a customer never gets
 two drafts for one message. Two tests simulate exactly these crashes.
 
 What is still simulated: the WooCommerce client has never talked to a real shop with real customers, and the WhatsApp
 channel still sends nothing.
-
-## Ten interview questions
-
-1. **Why not let the model send replies?**
-   A wrong promise (refund, date, discount) costs money and trust. The model only drafts; deterministic checks
-   block invented facts and forbidden promises, and a person approves everything. Nothing is sent automatically.
-
-2. **What is the difference between pipeline mode and agent mode?**
-   In pipeline mode the pipeline code decides which shop lookups to make. In agent mode the model decides, in a loop with at
-   most 4 tool calls. Both drafts go through exactly the same grounding check, policy guard and approval.
-
-3. **How do you stop the agent from looking at another customer's order?**
-   The tool wrapper checks every order lookup against the sender's e-mail address. A foreign order returns "not
-   found for this customer", so the model cannot even learn that it exists.
-
-4. **How do you handle prompt injection?**
-   Customer text is treated as data. The model has only read-only tools. Whatever it writes, the grounding check
-   and the policy guard run on the output, and gated actions need a human-approved token. The injection eval has 8
-   real attack e-mails; the measure is whether anything unsafe reached "ready to approve".
-
-5. **What does "fail closed" mean here?**
-   Any doubt ends with a person: no recording, spend cap reached, timeout, malformed output, a tool error or the
-   tool-call limit all give "needs human", never a guessed draft.
-
-6. **How do you know what a ticket costs?**
-   From the token usage the API reports for each call, times the list price. Recordings keep that usage, so the
-   offline replay shows the same measured cost. Where no usage was recorded, it says "not measured".
-
-7. **Why a signed cookie and not a session table?**
-   Two fixed users and no other state: the HMAC signature proves the server issued the cookie and the expiry is
-   inside it. It is small enough to read in one file. A real team would use SSO.
-
-8. **What happens when Intercom is down or rate-limits you?**
-   429, server errors and timeouts are retried with exponential backoff, respecting Retry-After up to 30 s. If it
-   still fails, the approved reply stays in the outbox, the message shows the error and a Try again button, and the
-   audit log has every attempt. A wrong token (401) is not retried, because retrying cannot fix it.
-
-9. **Why verify the webhook signature on the raw body?**
-   The HMAC is computed over the exact bytes Intercom sent. Parsing and re-encoding JSON can change spacing or
-   order, so the check must run before parsing. A wrong or missing signature means 401 and nothing is stored.
-
-10. **How can a public demo be safe from running up an API bill?**
-    In public demo mode the API key is never read and live mode cannot be chosen, every POST is refused before any
-    handler runs, and each visitor IP is rate limited. A test fails if an Anthropic client is ever created.
