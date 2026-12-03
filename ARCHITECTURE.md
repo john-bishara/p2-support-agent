@@ -117,10 +117,13 @@ POST /api/drafts/{id}/approve · POST /api/drafts/{id}/reject · GET /api/approv
 POST /api/approvals/{id}/reject · GET /api/outbox · GET /api/outbox/replies/{id} · GET /api/audit · GET /api/roi/defaults
 POST /api/kb/answer · GET /api/monitoring · GET + POST /api/channels/whatsapp/webhook
 State-changing POSTs (incl. ingest) and every read that returns customer data (GET messages, approvals, outbox,
-audit, monitoring) require X-Demo-Role; only health, mode and roi/defaults are open. The WhatsApp webhook is
+audit, monitoring) require a signed-in session (cookie `sa_session`); only health, mode, roi/defaults and the
+auth endpoints are open. The WhatsApp webhook is
 authenticated by its HMAC signature (POST) or verify token (GET handshake), not by role.
 Middleware: Host allowlist {127.0.0.1:8002, localhost:8002, api:8002}, X-Frame-Options DENY,
-CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Role header X-Demo-Role ∈ {agent, supervisor} (self-asserted, demo only).
+CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Login: POST /api/auth/login (scrypt password hash per user from the environment, 5 failed tries per 15 min),
+POST /api/auth/logout, GET /api/auth/me. The role is read only from the HMAC-signed, HttpOnly, SameSite=Strict
+cookie (8 h); a client header cannot set it.
 
 ## Config flags
 - SUPPORT_AGENT_MODE=offline|live|claude-cli (default offline; live requires ANTHROPIC_API_KEY, claude-cli requires the
@@ -193,10 +196,10 @@ processing time (offline = replay time, labelled) and measured cost per ticket (
 ## Known limitations (full list)
 Measured failures of the new channels, the knowledge base and the adversarial evaluation are in
 [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
-- The roles (`X-Demo-Role: agent | supervisor`) are **self-asserted, demo only**: any caller can claim
-  "supervisor". Every state change and every read that returns customer data (messages, approvals, outbox, audit)
-  requires the header, but the header is not authentication. Production needs SSO/RBAC. Only `/api/health`,
-  `/api/mode` and `/api/roi/defaults` are open.
+- Login is two fixed users (`agent`, `supervisor`) with password hashes from the environment and a signed session
+  cookie. There is no user database, no SSO and no password reset; a team would need SSO/RBAC. With
+  `SUPPORT_AGENT_DEMO_LOGINS=1` (local demo only) the passwords are the known demo ones shown on the login screen.
+  Only `/api/health`, `/api/mode`, `/api/roi/defaults` and the auth endpoints are open.
 - Shop and helpdesk APIs are stubbed. The data is synthetic and the AI outputs are recorded. Live mode (Anthropic
   API) was not run in this build; real model answers come from one recorded Claude Code CLI run.
 - The tool servers are MCP-compatible and runnable over stdio, but the web pipeline calls the same tool functions

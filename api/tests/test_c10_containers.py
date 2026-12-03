@@ -74,15 +74,29 @@ def test_demo_local_health() -> None:
 
 # ---------- docker (test-docker) ----------
 
+_COOKIES: dict[str, str] = {}
+
+
+def _cookie(role: str) -> str:
+    """Log in with the local demo password (compose sets SUPPORT_AGENT_DEMO_LOGINS=1) and keep the cookie."""
+    if role not in _COOKIES:
+        body = json.dumps({"username": role, "password": f"{role}-demo"}).encode()
+        req = urllib.request.Request("http://127.0.0.1:8002/api/auth/login", data=body, method="POST",
+                                     headers={"content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            _COOKIES[role] = r.headers["set-cookie"].split(";")[0]
+    return _COOKIES[role]
+
+
 def _get(url: str, role: str | None = None) -> tuple[int, str]:
-    req = urllib.request.Request(url, headers={"X-Demo-Role": role} if role else {})
+    req = urllib.request.Request(url, headers={"Cookie": _cookie(role)} if role else {})
     with urllib.request.urlopen(req, timeout=5) as r:
         return r.status, r.read().decode("utf-8")
 
 
 def _post(url: str, role: str, body: dict[str, Any]) -> tuple[int, str]:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                 headers={"X-Demo-Role": role, "content-type": "application/json"})
+                                 headers={"Cookie": _cookie(role), "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return r.status, r.read().decode("utf-8")
 
@@ -105,6 +119,7 @@ def test_docker_fresh_up_starts_clean() -> None:
         assert _post(f"{api}/approvals/{req['id']}/approve", "supervisor", {})[0] == 200
         subprocess.run(["docker", "compose", "down"], cwd=PROJECT_ROOT, capture_output=True, timeout=300)
         _compose_up()
+        _COOKIES.clear()  # a fresh container has a fresh session secret
         assert json.loads(_get(f"{api}/messages", "agent")[1])["messages"] == []
         assert json.loads(_get(f"{api}/approvals", "agent")[1])["approvals"] == []
         assert json.loads(_get(f"{api}/outbox", "agent")[1])["items"] == []

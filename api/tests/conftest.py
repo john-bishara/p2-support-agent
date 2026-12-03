@@ -11,7 +11,10 @@ import pytest
 # starts), so the suite does not depend on the real date (review finding 11).
 os.environ["SUPPORT_AGENT_REFERENCE_DATE"] = "2026-12-01"
 
+from support_agent.auth import COOKIE_NAME, make_session
 from support_agent.config import PROJECT_ROOT, Settings
+
+TEST_SECRET = "test-session-secret"  # pragma: allowlist secret - fixed test value, not a real secret
 
 FIXTURES = PROJECT_ROOT / "fixtures"
 
@@ -27,7 +30,8 @@ def load_orders() -> dict[str, dict[str, Any]]:
 
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
-    return Settings(data_dir=tmp_path / "data", outbox_dir=tmp_path / "outbox",
+    return Settings(data_dir=tmp_path / "data", outbox_dir=tmp_path / "outbox", session_secret=TEST_SECRET,
+                    demo_logins=True,
                     host_allowlist=("127.0.0.1:8002", "localhost:8002", "api:8002", "testserver"))
 
 
@@ -47,5 +51,10 @@ def ingested(client: Any) -> dict[str, dict[str, Any]]:
     return {m["id"]: m for m in r.json()["messages"]}
 
 
-AGENT = {"X-Demo-Role": "agent"}
-SUPERVISOR = {"X-Demo-Role": "supervisor"}
+def session_headers(user: str) -> dict[str, str]:
+    """A signed session cookie for `user`, as the login endpoint would set it (long expiry for the tests)."""
+    return {"Cookie": f"{COOKIE_NAME}={make_session(user, TEST_SECRET, ttl=10**8)}"}
+
+
+AGENT = session_headers("agent")
+SUPERVISOR = session_headers("supervisor")

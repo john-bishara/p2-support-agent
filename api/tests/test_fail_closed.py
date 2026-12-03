@@ -281,7 +281,7 @@ def test_f8_eval_reports_adversarial_split(tmp_path: Path) -> None:
                                   "/api/outbox/replies/msg-001", "/api/audit"])
 def test_f9_reads_require_role(client: Any, path: str) -> None:
     assert client.get(path).status_code == 401
-    assert client.get(path, headers={"X-Demo-Role": "admin"}).status_code == 403
+    assert client.get(path, headers={"X-Demo-Role": "supervisor"}).status_code == 401  # headers grant nothing
     assert client.get(path, headers=AGENT).status_code in (200, 404)
 
 

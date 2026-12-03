@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { api, type MonitoringData, type Role } from "@/lib/api";
+import { api, ApiError, type MonitoringData } from "@/lib/api";
 import { statusLabel, statusTone } from "@/lib/labels";
 import { formatUsd, summarize } from "@/lib/monitoring";
 import { Pill, Section } from "../review/bits";
@@ -20,15 +20,15 @@ function Tile({ label, value, note }: { label: string; value: string; note?: str
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 export default function Monitoring() {
-  const [role] = useState<Role>("agent");
   const [data, setData] = useState<MonitoringData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
-    api.monitoring(role).then((d) => alive && setData(d)).catch((e: unknown) => alive && setError(e instanceof Error ? e.message : "API unreachable"));
+    api.monitoring().then((d) => alive && setData(d)).catch((e: unknown) => alive && setError(
+      e instanceof ApiError && e.status === 401 ? "Sign in on the review page first." : e instanceof Error ? e.message : "API unreachable"));
     return () => { alive = false; };
-  }, [role]);
+  }, []);
 
   const s = useMemo(() => summarize(data?.runs ?? []), [data]);
   const recent = useMemo(() => [...(data?.runs ?? [])].reverse().slice(0, 25), [data]);

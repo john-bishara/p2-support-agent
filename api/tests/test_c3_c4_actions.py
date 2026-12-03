@@ -113,8 +113,9 @@ def test_above_cap_needs_supervisor(client: Any, ingested: Any, settings: Settin
 def test_missing_or_unknown_role_rejected(client: Any, ingested: Any) -> None:
     a = _approval_for(client, "msg-010", "refund_request")
     assert client.post(f"/api/approvals/{a['id']}/approve").status_code in (401, 403)
+    # The old self-asserted header grants nothing any more: only a signed session cookie counts.
     assert client.post(f"/api/approvals/{a['id']}/approve",
-                       headers={"X-Demo-Role": "admin"}).status_code in (401, 403)
+                       headers={"X-Demo-Role": "supervisor"}).status_code == 401
 
 
 def test_double_approval_rejected(client: Any, ingested: Any) -> None:

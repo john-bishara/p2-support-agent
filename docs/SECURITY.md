@@ -2,12 +2,17 @@
 
 ## Threat model (demo)
 - The app is local-only: ports are published on 127.0.0.1, and the API and UI proxy enforce Host allowlists.
-- The role comes from the self-asserted `X-Demo-Role` header. This is **demo only**; production needs SSO/RBAC.
+- The role comes from a signed session cookie set at login (`auth.py`): scrypt password hashes from the
+  environment, HMAC-SHA256 signature, HttpOnly, SameSite=Strict, 8-hour expiry, 5 failed logins per user per
+  15 minutes. Tests prove an agent session cannot approve a supervisor item and that a forged or expired cookie or a
+  role header grants nothing. Two fixed users only; a team would need SSO/RBAC.
+- `SUPPORT_AGENT_DEMO_LOGINS=1` enables known demo passwords for the local demo. Never set it on a public host.
 - Approval tokens are minted only server-side inside `approve()`, after the role check. They are random, stored
   hashed, single-use, expire after 15 minutes, and are bound to the kind, the SHA-256 of the canonical payload and
   the role. They are never returned to a client.
-- Model output and customer text are untrusted data. The deterministic orchestrator chooses every tool lookup, and
-  gated tools are never exposed to the model.
+- Model output and customer text are untrusted data. In pipeline mode the deterministic orchestrator chooses every
+  tool lookup; in agent mode the model chooses among the read-only shop tools only (max 4 calls), and an order is
+  returned only if it belongs to the sender. Gated tools are never exposed to the model.
 - Nothing is sent or paid. The only effect is files in `outbox/`, written after human approval.
 
 ## Findings and fixes

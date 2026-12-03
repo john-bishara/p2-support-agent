@@ -242,3 +242,22 @@ def test_api_ingest_takes_the_flow(client: Any) -> None:
     bad = client.post("/api/messages/ingest", json={"source": "fixtures", "flow": "x"}, headers=AGENT)
     assert bad.status_code == 422
     assert client.get("/api/mode").json()["flow"] == "pipeline"
+
+
+def test_escalation_wins_even_at_the_tool_call_limit(settings: Settings) -> None:
+    steps = [[tool_use("search_policy", {"query": f"q{i}"}, f"t{i}")] for i in range(4)]
+    steps.append([tool_use("escalate_to_human", {"reason": "Kundin droht mit Anwalt"}, "t9")])
+    rec, _ = run(settings, steps)
+    assert rec["status"] == "escalated"
+    assert rec["reasons"] == ["escalated to human by the agent"]  # the model's words stay off the audit log
+    assert rec["agent"]["escalate_reason"] == "Kundin droht mit Anwalt"
+
+
+def test_a_failing_tool_ends_the_ticket_but_keeps_the_cost(settings: Settings, monkeypatch: pytest.MonkeyPatch) -> None:
+    def boom(self: Any, name: str, args: Any) -> Any:
+        raise RuntimeError("tool down")
+
+    monkeypatch.setattr(agent.GuardedTools, "run", boom)
+    rec, _ = run(settings, [[tool_use("get_tracking", {"order_id": "1043"})], [text(GOOD_REPLY)]])
+    assert rec["status"] == "needs_human" and rec["reasons"] == ["needs human: tool error (RuntimeError)"]
+    assert rec["metrics"]["model_calls"] == 2  # classify + the step that asked for the tool

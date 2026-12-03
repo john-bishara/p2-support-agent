@@ -62,6 +62,7 @@ def main() -> int:
     # The demo runs on the synthetic fixtures, which are dated around 2026-12-01.
     env = dict(os.environ, API_URL="http://127.0.0.1:8002", NEXT_TELEMETRY_DISABLED="1")
     env.setdefault("SUPPORT_AGENT_REFERENCE_DATE", "2026-12-01")
+    env.setdefault("SUPPORT_AGENT_DEMO_LOGINS", "1")  # local demo: known passwords, shown on the login screen
     out = subprocess.DEVNULL if smoke else None
     api = subprocess.Popen(  # noqa: S603 - fixed argv
         [sys.executable, "-m", "uvicorn", "support_agent.app:create_app", "--factory",

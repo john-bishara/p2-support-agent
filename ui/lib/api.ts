@@ -77,12 +77,13 @@ export class ApiError extends Error {
   }
 }
 
-// Reads send the role too: the API returns customer data only to a (self-asserted, demo) role.
-async function call<T>(path: string, role: Role | null, body?: unknown): Promise<T> {
-  const init: RequestInit = { cache: "no-store", headers: role ? { "X-Demo-Role": role } : {} };
+// The session is an HttpOnly cookie set by /api/auth/login; the browser sends it with every same-origin request.
+// The UI never sees or stores a role it could change: the API reads the role from the signed cookie.
+async function call<T>(path: string, body?: unknown): Promise<T> {
+  const init: RequestInit = { cache: "no-store", credentials: "same-origin" };
   if (body !== undefined) {
     init.method = "POST";
-    init.headers = { "content-type": "application/json", ...(role ? { "X-Demo-Role": role } : {}) };
+    init.headers = { "content-type": "application/json" };
     init.body = JSON.stringify(body);
   }
   const res = await fetch(`/api/${path}`, init);
@@ -91,16 +92,21 @@ async function call<T>(path: string, role: Role | null, body?: unknown): Promise
   return data as T;
 }
 
+export type Session = { user: Role; role: Role };
+
 export const api = {
-  mode: () => call<{ mode: string; label: string; note: string; flow: Flow }>("mode", null),
-  messages: (role: Role) => call<{ messages: Message[] }>("messages", role),
-  ingest: (role: Role, flow: Flow) => call<{ count: number; messages: Message[] }>("messages/ingest", role, { source: "fixtures", flow }),
-  approvals: (role: Role) => call<{ approvals: Approval[] }>("approvals", role),
-  outbox: (role: Role) => call<{ items: OutboxItem[] }>("outbox", role),
-  audit: (role: Role) => call<{ events: AuditEvent[] }>("audit", role),
-  monitoring: (role: Role) => call<MonitoringData>("monitoring", role),
-  approveDraft: (id: string, role: Role) => call<{ ok: boolean; nothing_sent: boolean }>(`drafts/${id}/approve`, role, {}),
-  rejectDraft: (id: string, role: Role) => call<{ ok: boolean }>(`drafts/${id}/reject`, role, { reason: "rejected in review" }),
-  approve: (id: number, role: Role) => call<{ ok: boolean }>(`approvals/${id}/approve`, role, {}),
-  reject: (id: number, role: Role) => call<{ ok: boolean }>(`approvals/${id}/reject`, role, { reason: "rejected in review" }),
+  mode: () => call<{ mode: string; label: string; note: string; flow: Flow; demo_logins: boolean }>("mode"),
+  me: () => call<Session>("auth/me"),
+  login: (username: Role, password: string) => call<Session>("auth/login", { username, password }),
+  logout: () => call<{ ok: boolean }>("auth/logout", {}),
+  messages: () => call<{ messages: Message[] }>("messages"),
+  ingest: (flow: Flow) => call<{ count: number; messages: Message[] }>("messages/ingest", { source: "fixtures", flow }),
+  approvals: () => call<{ approvals: Approval[] }>("approvals"),
+  outbox: () => call<{ items: OutboxItem[] }>("outbox"),
+  audit: () => call<{ events: AuditEvent[] }>("audit"),
+  monitoring: () => call<MonitoringData>("monitoring"),
+  approveDraft: (id: string) => call<{ ok: boolean; nothing_sent: boolean }>(`drafts/${id}/approve`, {}),
+  rejectDraft: (id: string) => call<{ ok: boolean }>(`drafts/${id}/reject`, { reason: "rejected in review" }),
+  approve: (id: number) => call<{ ok: boolean }>(`approvals/${id}/approve`, {}),
+  reject: (id: number) => call<{ ok: boolean }>(`approvals/${id}/reject`, { reason: "rejected in review" }),
 };

@@ -7,7 +7,7 @@ replays the answers recorded during the live run (fixtures/llm_recordings/live/<
 run live shows "no AI output" for every ticket: nothing is invented. One extra reference row replays the older Claude
 Code CLI recordings through the pipeline.
 
-Live (calls the Anthropic API, costs money, needs ANTHROPIC_API_KEY and John's OK):
+Live (calls the Anthropic API, costs money, needs ANTHROPIC_API_KEY and the owner's approval):
     uv run --project api python -m support_agent.eval_modes --live
 runs every set in both flows, records every answer (with its token usage and latency) for the offline replay, and
 stops making calls once SUPPORT_AGENT_SPEND_CAP_USD (default 1.00 here) is reached.
@@ -53,9 +53,11 @@ def run_set(settings: Settings, flow: str, name: str, recordings: str, live: boo
     work = Path(tempfile.mkdtemp(prefix=f"modes-{flow}-{name}-"))
     s = settings.with_overrides(data_dir=work / "data", outbox_dir=work / "outbox",
                                 mode="live" if live else "offline")
-    llm = agent_model = None
+    llm: AnthropicLLM | None = None
+    agent_model: LiveAgentModel | None = None
     if live:
         record_dir = settings.fixtures_dir / "llm_recordings" / recordings
+        shutil.rmtree(record_dir, ignore_errors=True)  # a live run replaces the old recording, never mixes with it
         llm = AnthropicLLM(s, record_dir=record_dir)
         agent_model = LiveAgentModel(s, record_dir=record_dir)
     pipe = Pipeline(s, recordings=recordings, llm=llm, agent_model=agent_model)

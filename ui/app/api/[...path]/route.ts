@@ -31,16 +31,19 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const joined = path.join("/");
   if (!SAFE_PATH.test(joined) || joined.includes("..")) return refuse("invalid path", 400);
   const headers = new Headers({ "content-type": "application/json" });
-  const role = req.headers.get("x-demo-role");
-  if (role) headers.set("X-Demo-Role", role);
+  const cookie = req.headers.get("cookie");
+  if (cookie) headers.set("cookie", cookie); // the signed session cookie; the API checks it
   const init: RequestInit = { method: req.method, headers, cache: "no-store", redirect: "manual" };
   if (req.method === "POST") init.body = await req.text();
   try {
     const upstream = await fetch(`${apiBase()}/api/${joined}`, init);
-    return new NextResponse(await upstream.text(), {
+    const out = new NextResponse(await upstream.text(), {
       status: upstream.status,
       headers: { "content-type": upstream.headers.get("content-type") ?? "application/json" },
     });
+    const setCookie = upstream.headers.get("set-cookie"); // login / logout
+    if (setCookie) out.headers.set("set-cookie", setCookie);
+    return out;
   } catch {
     return refuse("API unreachable", 502);
   }

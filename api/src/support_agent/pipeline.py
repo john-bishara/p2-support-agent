@@ -240,8 +240,10 @@ class Pipeline:
         record["agent"] = {"tool_calls": [{"tool": t["tool"], "args": t["args"]} for t in result.tool_results],
                            "model_steps": len(result.steps), "max_tool_calls": agent.MAX_TOOL_CALLS}
         if result.escalate_reason is not None:
+            # The model's own words stay on the record only; the audit log gets the fixed reason (no message text).
+            record["agent"]["escalate_reason"] = result.escalate_reason
             record.update(status="escalated", escalation_reason="agent_requested",
-                          reasons=[f"escalated to human by the agent: {result.escalate_reason}"])
+                          reasons=["escalated to human by the agent"])
             return record
         if result.stopped:
             record["reasons"] = [result.stopped]

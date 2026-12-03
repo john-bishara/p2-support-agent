@@ -9,6 +9,7 @@ Every answer carries its source (`source_of(answer)`), so the UI shows per answe
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -122,26 +123,34 @@ def save_recording(record_dir: Path, message_id: str, kind: str, payload: dict[s
 
 
 class SpendMeter:
-    """Running total of live spend in data/live_spend.json, priced from the API's reported usage."""
+    """Running total of live spend in a JSON file, priced from the API's reported usage. The pipeline's calls and the
+    agent's calls share the file; one lock for the whole process keeps their updates from overwriting each other."""
+
+    _lock = threading.Lock()  # class-level: shared by every meter in this process
 
     def __init__(self, path: Path, cap_usd: float) -> None:
         self.path = path
         self.cap = cap_usd
-        self._lock = threading.Lock()
 
     def spent(self) -> float:
         if not self.path.exists():
             return 0.0
-        return float(json.loads(self.path.read_text(encoding="utf-8")).get("usd", 0.0))
+        try:
+            return float(json.loads(self.path.read_text(encoding="utf-8")).get("usd", 0.0))
+        except (ValueError, AttributeError):
+            return float("inf")  # unreadable spend file: fail closed (no further calls)
 
     def over_cap(self) -> bool:
-        return self.spent() >= self.cap
+        with self._lock:
+            return self.spent() >= self.cap
 
     def add(self, usage: dict[str, int]) -> None:
         with self._lock:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             total = self.spent() + costs.usage_cost_usd(usage)
-            self.path.write_text(json.dumps({"usd": round(total, 6)}), encoding="utf-8")
+            tmp = self.path.with_suffix(".tmp")
+            tmp.write_text(json.dumps({"usd": round(total, 6)}), encoding="utf-8")
+            os.replace(tmp, self.path)  # atomic: a reader never sees a half-written file
 
 
 def usage_dict(usage: Any) -> dict[str, int]:

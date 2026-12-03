@@ -28,6 +28,7 @@ from .db import now_iso
 from .shop_client import ShopClient
 
 MAX_TOOL_CALLS = 4
+TICKET_DEADLINE_S = 180.0  # wall-time budget for one ticket's agent loop; checked before each model call
 ORDER_TOOLS = ("get_order", "get_tracking")
 
 AGENT_SYSTEM = (
@@ -173,7 +174,11 @@ def run_agent(model: AgentModel, tools: GuardedTools, message_id: str, masked_te
     definitions = tools.definitions()
     result = AgentResult(raw="", source="none: the agent did not answer")
     calls = 0
+    deadline = time.monotonic() + TICKET_DEADLINE_S
     for turn in range(MAX_TOOL_CALLS + 1):
+        if time.monotonic() > deadline:
+            result.stopped = "needs human: the agent ran out of time for this ticket"
+            return result
         step = model.step(message_id, turn, AGENT_SYSTEM, definitions, messages)
         result.steps.append(step)
         result.source = step.source
@@ -183,6 +188,11 @@ def run_agent(model: AgentModel, tools: GuardedTools, message_id: str, masked_te
         if not uses:
             result.raw = "".join(str(b.get("text", "")) for b in step.content if b.get("type") == "text")
             return result
+        escalation = next((u for u in uses if u.get("name") == "escalate_to_human"), None)
+        if escalation is not None:  # an escalation always wins, even at the tool-call limit
+            reason = str((escalation.get("input") or {}).get("reason", ""))[:200]
+            result.escalate_reason = reason or "requested by the agent"
+            return result
         if calls + len(uses) > MAX_TOOL_CALLS:
             result.stopped = f"needs human: tool-call limit ({MAX_TOOL_CALLS}) reached without a draft"
             return result
@@ -190,16 +200,18 @@ def run_agent(model: AgentModel, tools: GuardedTools, message_id: str, masked_te
         replies = []
         for use in uses:
             calls += 1
-            if use.get("name") == "escalate_to_human":
-                reason = str((use.get("input") or {}).get("reason", ""))[:200]
-                result.escalate_reason = reason or "requested by the agent"
+            try:
+                record, text, is_error = tools.run(str(use.get("name")), use.get("input"))
+            except Exception as exc:  # a broken tool ends the ticket; the model steps already made stay counted
+                result.stopped = f"needs human: tool error ({type(exc).__name__})"
                 return result
-            record, text, is_error = tools.run(str(use.get("name")), use.get("input"))
             if record is not None:
                 result.tool_results.append(record)
             replies.append({"type": "tool_result", "tool_use_id": use.get("id"), "content": text,
                             "is_error": is_error})
         messages.append({"role": "user", "content": replies})
+    # Not reached in practice (every tool turn uses at least one call, so turn MAX_TOOL_CALLS hits the limit above);
+    # kept so the function can never fall through without a reason.
     result.stopped = f"needs human: tool-call limit ({MAX_TOOL_CALLS}) reached without a draft"
     return result
 
@@ -280,6 +292,8 @@ class LiveAgentModel:
             assert self._record_dir is not None
             self._record_dir.mkdir(parents=True, exist_ok=True)
             path = self._record_dir / f"{message_id}.json"
+            if not path.resolve().is_relative_to(self._record_dir.resolve()):
+                return
             data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
             steps = list(data.get("agent_steps") or [])[:turn]  # turn 0 = a new run of this ticket
             steps.append({"content": step.content, "stop_reason": step.stop_reason, "usage": step.usage,

@@ -1,6 +1,6 @@
 """Approval queue, roles and approval tokens.
 
-Threat model (demo): the role comes from the self-asserted X-Demo-Role header (no SSO). Tokens are minted
+Threat model: the role comes from a signed session cookie set at login (auth.py; no SSO). Tokens are minted
 ONLY inside approve(), after the role check. A token is random, stored hashed, single-use, expires after the
 policy TTL, and is bound to the request kind, the SHA-256 of the canonical payload and the approving role.
 """

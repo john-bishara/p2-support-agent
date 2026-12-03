@@ -43,7 +43,7 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 | Anthropic API live mode | Code exists, but it has never been run against the API (mocked in tests) |
 | Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
-| Roles | Self-asserted `X-Demo-Role` header (demo only) |
+| Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |
 | Sending replies / paying refunds | Never: approved items are written to `outbox/` only |
 
 ## How it works

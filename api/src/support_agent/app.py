@@ -4,15 +4,16 @@ from __future__ import annotations
 
 import hmac
 import json
+import secrets
 from collections.abc import Awaitable, Callable
 from typing import Annotated, Any, Literal
 
-from fastapi import FastAPI, Header, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 
-from . import knowledge, pii, policy_guard, whatsapp
+from . import auth, knowledge, pii, policy_guard, whatsapp
 from .approvals import ApprovalError
 from .config import Settings, load_settings
 from .mcp_actions import ActionTools
@@ -69,7 +70,17 @@ class RejectIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
 
-RoleHeader = Annotated[str | None, Header(alias="X-Demo-Role")]
+def session_role(request: Request) -> str | None:
+    """The logged-in user (= role) from the signed session cookie, or None. Never from a request header."""
+    return auth.read_session(request.cookies.get(auth.COOKIE_NAME), request.app.state.session_secret)
+
+
+SessionRole = Annotated[str | None, Depends(session_role)]
+
+
+class LoginIn(BaseModel):
+    username: Literal["agent", "supervisor"]
+    password: str = Field(min_length=1, max_length=200)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -78,6 +89,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     store = pipeline.store
     actions = ActionTools(store)
     app = FastAPI(title="Guarded Support & Order Agent", docs_url=None, redoc_url=None, openapi_url=None)
+    secret = settings.session_secret or secrets.token_hex(32)  # random: sessions end when the process restarts
+    password_hashes = {"agent": settings.agent_password_hash, "supervisor": settings.supervisor_password_hash}
+    if settings.demo_logins:  # local demo only: known passwords for users without a configured hash
+        password_hashes = {u: h or auth.hash_password(auth.DEMO_PASSWORDS[u]) for u, h in password_hashes.items()}
+    throttle = auth.LoginThrottle()
+
+    app.state.session_secret = secret
     app.state.pipeline = pipeline
     allowed_hosts = set(settings.host_allowlist)
     orders = json.loads((settings.fixtures_dir / "orders.json").read_text(encoding="utf-8"))
@@ -118,16 +136,45 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    @app.post("/api/auth/login")
+    def login(body: LoginIn) -> JSONResponse:
+        if throttle.blocked(body.username):
+            pipeline.db.audit("login_throttled", {"user": body.username})
+            raise HTTPException(429, "too many failed logins: try again in 15 minutes")
+        stored = password_hashes.get(body.username, "")
+        if not stored or not auth.verify_password(body.password, stored):
+            throttle.failed(body.username)
+            pipeline.db.audit("login_failed", {"user": body.username})
+            raise HTTPException(401, "wrong user name or password")
+        pipeline.db.audit("login", {"user": body.username})
+        response = JSONResponse({"user": body.username, "role": body.username})
+        response.set_cookie(auth.COOKIE_NAME, auth.make_session(body.username, secret), max_age=auth.SESSION_SECONDS,
+                            httponly=True, samesite="strict", secure=settings.cookie_secure, path="/")
+        return response
+
+    @app.post("/api/auth/logout")
+    def logout() -> JSONResponse:
+        response = JSONResponse({"ok": True})
+        response.delete_cookie(auth.COOKIE_NAME, path="/", httponly=True, samesite="strict",
+                               secure=settings.cookie_secure)
+        return response
+
+    @app.get("/api/auth/me")
+    def me(session: SessionRole) -> dict[str, str]:
+        role = check_role(session)
+        return {"user": role, "role": role}
+
     @app.get("/api/mode")
-    def mode() -> dict[str, str]:
+    def mode() -> dict[str, Any]:
         label = {"live": "LIVE (Anthropic API)",
                  "claude-cli": "LIVE (Claude Code CLI, developer's own subscription: local testing only)"}.get(
             settings.mode, "OFFLINE (recorded AI)")
-        return {"mode": settings.mode, "label": label, "note": settings.mode_note, "flow": settings.flow}
+        return {"mode": settings.mode, "label": label, "note": settings.mode_note, "flow": settings.flow,
+                "demo_logins": settings.demo_logins}
 
     @app.post("/api/messages/ingest")
-    def ingest(body: IngestIn, x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        check_role(x_demo_role)  # ingest is a state change: require a role (security audit finding)
+    def ingest(session: SessionRole, body: IngestIn) -> dict[str, Any]:
+        check_role(session)  # ingest is a state change: require a role (security audit finding)
         if body.source == "inline":
             if not body.messages:
                 raise HTTPException(422, "messages required for inline ingest")
@@ -138,16 +185,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         records = pipeline.ingest(msgs, flow=body.flow)
         return {"count": len(records), "messages": records}
 
-    # Reads return unmasked customer data (names, emails, order details): they need a role too (review
-    # finding 9). The role is self-asserted (demo); see README → Limitations.
+    # Reads return unmasked customer data (names, emails, order details): they need a logged-in user too.
     @app.get("/api/messages")
-    def list_messages(x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        check_role(x_demo_role)
+    def list_messages(session: SessionRole) -> dict[str, Any]:
+        check_role(session)
         return {"messages": pipeline.db.list_messages()}
 
     @app.get("/api/messages/{message_id}")
-    def get_message(message_id: str, x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        check_role(x_demo_role)
+    def get_message(session: SessionRole, message_id: str) -> dict[str, Any]:
+        check_role(session)
         return message_or_404(message_id)
 
     def message_for_draft(draft_id: str) -> dict[str, Any]:
@@ -159,8 +205,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return m
 
     @app.post("/api/drafts/{draft_id}/approve")
-    def approve_draft(draft_id: str, x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        role = check_role(x_demo_role)
+    def approve_draft(session: SessionRole, draft_id: str) -> dict[str, Any]:
+        role = check_role(session)
         with pipeline.db.lock:  # check-then-act under one lock (review finding: approval race)
             m = message_for_draft(draft_id)
             if m["status"] != "ready_to_approve":
@@ -198,8 +244,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"ok": True, "nothing_sent": True, "outbox_file": f"reply-{m['id']}.json", "record": record}
 
     @app.post("/api/drafts/{draft_id}/reject")
-    def reject_draft(draft_id: str, body: RejectIn | None = None, x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        role = check_role(x_demo_role)
+    def reject_draft(session: SessionRole, draft_id: str, body: RejectIn | None = None) -> dict[str, Any]:
+        role = check_role(session)
         with pipeline.db.lock:  # same lock as approve: no approve/reject race (final review)
             m = message_for_draft(draft_id)
             if m["status"] in ("approved", "rejected"):
@@ -211,21 +257,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"ok": True}
 
     @app.get("/api/approvals")
-    def list_approvals(x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        check_role(x_demo_role)
+    def list_approvals(session: SessionRole) -> dict[str, Any]:
+        check_role(session)
         return {"approvals": store.list_requests()}
 
     @app.post("/api/approvals/{approval_id}/approve")
-    def approve(approval_id: int, x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        return store.approve(approval_id, x_demo_role, actions.execute)
+    def approve(session: SessionRole, approval_id: int) -> dict[str, Any]:
+        return store.approve(approval_id, session, actions.execute)
 
     @app.post("/api/approvals/{approval_id}/reject")
-    def reject(approval_id: int, body: RejectIn | None = None, x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        return store.reject(approval_id, x_demo_role, body.reason if body else "")
+    def reject(session: SessionRole, approval_id: int, body: RejectIn | None = None) -> dict[str, Any]:
+        return store.reject(approval_id, session, body.reason if body else "")
 
     @app.get("/api/outbox")
-    def outbox(x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        check_role(x_demo_role)
+    def outbox(session: SessionRole) -> dict[str, Any]:
+        check_role(session)
         items = []
         if settings.outbox_dir.exists():
             for p in sorted(settings.outbox_dir.glob("*.json")):
@@ -233,9 +279,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"items": items}
 
     @app.get("/api/outbox/replies/{message_id}")
-    def outbox_reply(message_id: str, x_demo_role: RoleHeader = None) -> dict[str, Any]:
+    def outbox_reply(session: SessionRole, message_id: str) -> dict[str, Any]:
         """The human-approved reply record (what an external sender such as n8n may send, and nothing else)."""
-        check_role(x_demo_role)
+        check_role(session)
         m = message_or_404(message_id)
         path = settings.outbox_dir / f"reply-{m['id']}.json"
         if m["status"] != "approved" or not path.exists():
@@ -243,15 +289,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return dict(json.loads(path.read_text(encoding="utf-8")))
 
     @app.get("/api/audit")
-    def audit(x_demo_role: RoleHeader = None) -> dict[str, Any]:
-        check_role(x_demo_role)
+    def audit(session: SessionRole) -> dict[str, Any]:
+        check_role(session)
         return {"events": pipeline.db.list_audit()}
 
     @app.get("/api/monitoring")
-    def monitoring(x_demo_role: RoleHeader = None) -> dict[str, Any]:
+    def monitoring(session: SessionRole) -> dict[str, Any]:
         """Recent runs for the monitoring view, read from the audit log. The events hold ids, outcomes, reasons,
         timing and the measured model cost, never message text, names or addresses."""
-        check_role(x_demo_role)
+        check_role(session)
         rows = pipeline.db.query(
             "SELECT ts, detail FROM audit_log WHERE event = 'message_processed' ORDER BY id DESC LIMIT 500")
         runs = [{"ts": r["ts"], **json.loads(r["detail"])} for r in reversed(rows)]
@@ -273,10 +319,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                                  if settings.mode == "offline" else "pipeline processing time incl. model calls")}
 
     @app.post("/api/kb/answer")
-    def kb_answer(body: KbQuestionIn, x_demo_role: RoleHeader = None) -> dict[str, Any]:
+    def kb_answer(session: SessionRole, body: KbQuestionIn) -> dict[str, Any]:
         """Knowledge-base answer with verified citations, or an abstention. Offline: the deterministic extractive
         answerer; live / claude-cli: the model (masked question) behind the same verifier."""
-        check_role(x_demo_role)
+        check_role(session)
         if pipeline.kb is None:
             raise HTTPException(503, "no knowledge base configured")
         question = pii.mask(body.question, pipeline.known_names)

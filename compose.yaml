@@ -21,6 +21,12 @@ services:
       # string. scripts/whatsapp_simulator.py --url http://127.0.0.1:8002 must use the same value.
       SUPPORT_AGENT_WHATSAPP_APP_SECRET: ${SUPPORT_AGENT_WHATSAPP_APP_SECRET:-}
       SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN: ${SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN:-}
+      # Login. Local demo: known passwords agent-demo / supervisor-demo (shown on the login screen). Set it to 0 and
+      # set the two hashes (python -m support_agent.auth hash) plus a session secret for anything beyond your laptop.
+      SUPPORT_AGENT_DEMO_LOGINS: ${SUPPORT_AGENT_DEMO_LOGINS:-1}
+      SUPPORT_AGENT_SESSION_SECRET: ${SUPPORT_AGENT_SESSION_SECRET:-}
+      SUPPORT_AGENT_AGENT_PASSWORD_HASH: ${SUPPORT_AGENT_AGENT_PASSWORD_HASH:-}
+      SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH: ${SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH:-}
     volumes:
       - ./fixtures:/app/fixtures:ro
       - ./config:/app/config:ro

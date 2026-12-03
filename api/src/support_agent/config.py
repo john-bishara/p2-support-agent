@@ -91,6 +91,13 @@ class Settings:
     # GET handshake. Unset = the webhook refuses everything (fail closed).
     whatsapp_app_secret: str = ""
     whatsapp_verify_token: str = ""
+    # Login (auth.py). Hashes: "scrypt$salt$hash" from `python -m support_agent.auth hash`. A missing secret means a
+    # random one per process (sessions end on restart). demo_logins=True enables the known local demo passwords.
+    session_secret: str = ""
+    agent_password_hash: str = ""
+    supervisor_password_hash: str = ""
+    demo_logins: bool = False
+    cookie_secure: bool = False  # set True behind HTTPS
 
     @property
     def spend_file(self) -> Path:
@@ -143,4 +150,9 @@ def load_settings() -> Settings:
         reference_date=_env_reference_date(),
         whatsapp_app_secret=env.get("SUPPORT_AGENT_WHATSAPP_APP_SECRET", ""),
         whatsapp_verify_token=env.get("SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN", ""),
+        session_secret=env.get("SUPPORT_AGENT_SESSION_SECRET", ""),
+        agent_password_hash=env.get("SUPPORT_AGENT_AGENT_PASSWORD_HASH", ""),
+        supervisor_password_hash=env.get("SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH", ""),
+        demo_logins=env.get("SUPPORT_AGENT_DEMO_LOGINS", "") == "1",
+        cookie_secure=env.get("SUPPORT_AGENT_COOKIE_SECURE", "") == "1",
     )
