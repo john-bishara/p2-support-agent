@@ -277,7 +277,8 @@ Measured failures of the new channels, the knowledge base and the adversarial ev
   Only `/api/health`, `/api/mode`, `/api/roi/defaults` and the auth endpoints are open.
 - Helpdesk APIs are not called. The shop is the synthetic fixtures by default; the WooCommerce client is real but was
   tested only against a local Docker store seeded with the synthetic data. The AI outputs are recorded. Live mode (Anthropic
-  API) was run once (2026-12-03, `eval_modes --live`) and recorded; the demo and CI replay those recordings.
+  API) was run twice on 2026-12-03 (the 78-ticket run via `eval_modes --live`, then the 180-ticket held-out v2 run via
+  `eval_v2 --live`) and recorded; the demo and CI replay those recordings.
 - The tool servers are MCP-compatible and runnable over stdio, but the web pipeline calls the same tool functions
   directly, and the approval token is minted and consumed inside one approve call (a tool-boundary check, not a
   separate hand-off).
