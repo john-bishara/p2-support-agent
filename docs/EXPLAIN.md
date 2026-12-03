@@ -131,3 +131,32 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
 10. **How can a public demo be safe from running up an API bill?**
     In public demo mode the API key is never read and live mode cannot be chosen, every POST is refused before any
     handler runs, and each visitor IP is rate limited. A test fails if an Anthropic client is ever created.
+
+## What changed after the December 2026 review
+
+### A real shop API (WooCommerce) and messages that survive a crash
+Until now the agent only ever read orders from JSON files. There is now a second shop backend: a client for the
+WooCommerce REST API, the shop system many small European online shops use. It only reads (no request changes
+anything in the shop), and it is switched on with one setting (`SUPPORT_AGENT_SHOP_BACKEND=woocommerce`); the JSON
+files stay the default.
+
+To test it without any account, `scripts/seed_woocommerce.py` starts a throwaway WooCommerce shop in Docker on the
+developer's own machine and fills it with the same 60 orders and 30 products as the JSON files. WooCommerce has no
+fields for tracking numbers or for "shipped / delivered / returned", so those values are stored as extra order data
+(meta), the way shipment-tracking plugins do it. A test then asks both backends for every order and product and
+checks the answers are character-for-character the same. That matters because the recorded model answers are tied to
+the exact prompt: if WooCommerce returned "89" where the files say "89.0", every recording would stop matching. The
+held-out tickets are replayed through both backends and the prompts, drafts and statuses come out identical. CI has
+no Docker, so it replays answers recorded once from the real local shop.
+
+The second change is about WhatsApp. Before, a message was processed directly when it arrived; if the server crashed
+in the middle, the message was lost, because its id had already been marked as seen. Now every message is first
+written to a small job table in the database, and only then processed. If the processing step itself fails (for
+example the database), it is tried again after a short wait (2 s, then 4 s); if the server crashed, the unfinished
+job is picked up again at the next start. A shop or model outage does not trigger a retry: as before, the ticket goes
+to a person. A message
+that was already fully handled before the crash is recognised and not handled a second time, so a customer never gets
+two drafts for one message. Two tests simulate exactly these crashes.
+
+What is still simulated: the WooCommerce client has never talked to a real shop with real customers, and the WhatsApp
+channel still sends nothing.

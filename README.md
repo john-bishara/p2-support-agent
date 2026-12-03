@@ -51,9 +51,9 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 | Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see Results) |
 | Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
 | Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the agent-mode demo replays that run |
-| Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
+| Shop data (orders, products, policies) | Synthetic fixtures by default. WooCommerce: real read-only REST client, tested against a local WooCommerce in Docker seeded with the same orders (recorded answers replayed in CI); never run against a real shop. Policies always come from the fixture documents (WooCommerce has none) |
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
-| WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
+| WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent. Deliveries are stored in a SQLite job table before processing and retried after errors or a restart |
 | Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |
 | Hosted public demo | Ready to deploy (read-only, scripted demo drafts, rate limited; `compose.public.yaml`), not deployed yet |
 | Sending replies / paying refunds | Never: approved items are written to `outbox/` only |
@@ -135,7 +135,10 @@ reported when it is measured from the API's token usage. Method and inbox result
 [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 
 ## Limitations
-- Synthetic data and a stubbed shop API. The live API was run once (2026-12-03); the agent-mode demo replays that run, the pipeline demo uses scripted drafts.
+- Synthetic data. The WooCommerce client was tested only against a local Docker store seeded with the synthetic
+  orders; tracking and the shop's order number sit in order meta there, so a real shop's tracking plugin needs its
+  own mapping. The masking name list and the WhatsApp phone directory still read the fixture orders, also with
+  the WooCommerce backend. The live API was run once (2026-12-03); the agent-mode demo replays that run, the pipeline demo uses scripted drafts.
 - WhatsApp is a mocked Cloud API channel: nothing is sent, no templates or media.
 - Login is two fixed users with hashed passwords; a team needs SSO/RBAC.
 - Intercom write-back is tested against a simulator only; the webhook receiver is still to be written by hand.

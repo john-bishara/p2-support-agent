@@ -10,7 +10,12 @@ api/                         Python 3.12 + uv package `support_agent`
   pyproject.toml
   src/support_agent/
     config.py                Settings (env + config/policy.yaml): MODE, paths, ports, host allowlist
-    shop_client.py           ShopClient Protocol + FixtureShopClient (reads fixtures/*.json, read-only)
+    shop_client.py           ShopClient Protocol + FixtureShopClient (reads fixtures/*.json, read-only) + build_shop_client()
+                             (SUPPORT_AGENT_SHOP_BACKEND=fixtures|woocommerce)
+    woocommerce.py           WooCommerceShopClient: WooCommerce REST v3, GET only, basic auth (https) or OAuth 1.0a (http),
+                             timeout + retries with backoff; maps orders/products to exactly the fixture dicts
+    jobs.py                  Store-then-process: SQLite jobs table (idempotency key, pending/processing/done/failed),
+                             retries with backoff, start-up recovery of interrupted jobs, background worker
     bm25.py                  Pure-Python BM25 (DE/EN tokeniser, umlaut folding) over fixtures/policies/
     mcp_readonly.py          ReadOnlyTools (called directly by the pipeline) + MCPServer (MCP SDK v2) "shop-readonly":
                              get_order (customer masked), get_tracking, get_product, search_policy.
@@ -20,7 +25,8 @@ api/                         Python 3.12 + uv package `support_agent`
                              (shares the API's DB; tokens are never handed to clients, so it can only refuse on its own)
     approvals.py             Roles (cumulative refund per order -> role), token mint/verify (DB-backed, single-use,
                              content-hash + role bound, 15-min TTL), atomic approve/reject claim, outbox writer
-    db.py                    SQLite (stdlib sqlite3): messages (record incl. its draft), approval_requests, tokens, audit_log
+    db.py                    SQLite (stdlib sqlite3): messages (record incl. its draft), approval_requests, tokens, audit_log,
+                             channel_events; jobs.py adds the jobs table
     pii.py                   Masking: names (from order/customer data + salutation patterns), emails, phones, IBANs
     llm.py                   LLMClient Protocol: RecordedLLM (fixtures/llm_recordings) | AnthropicLLM (live, flag-gated) |
                              ClaudeCodeCLILLM (claude-cli: `claude -p`, developer's own subscription, host only).
@@ -71,9 +77,15 @@ scripts/gen_fixtures.py      Deterministic generator for orders, products, inbox
 scripts/record_claude_cli.py Records real answers for held-out + inbox (+ kb-dev, kb-heldout, adv-live) via the Claude Code
                              CLI (resumable; local only; KB recordings keep the CLI's token usage)
 scripts/whatsapp_simulator.py Plays fixtures/whatsapp against the webhook, signed like Meta signs (in-process or --url)
+scripts/seed_woocommerce.py  Starts compose.woo.yaml (local WooCommerce, http://localhost:8088), installs a pinned
+                             WooCommerce with WP-CLI, seeds the fixture products/orders (scripts/woocommerce/seed.php),
+                             writes a read-only REST test key to data/woocommerce_local.json (gitignored)
+scripts/record_woocommerce.py Records the store's REST answers to fixtures/woocommerce/responses.json (replayed in CI)
 scripts/pre-commit.sh        Tracked copy of the secret-scan hook (installed to .git/hooks/pre-commit)
 api/Dockerfile               python:3.12-slim + uv, non-root, no .env
 ui/Dockerfile                node:22-alpine multi-stage, Next standalone, non-root
+compose.woo.yaml             throwaway local WooCommerce (MariaDB + WordPress + WP-CLI, profile `woo`, 127.0.0.1:8088);
+                             separate from compose.yaml so the demo stack stays unchanged
 compose.yaml                 api + ui, healthchecks, 127.0.0.1 port publishing, fixtures/config :ro, tmpfs for data/outbox
                              (every fresh `up` starts clean), mode/key passed through from the shell (default offline)
 .github/workflows/ci.yml     lint, typecheck, offline tests and offline evals on every push and pull request
@@ -157,6 +169,9 @@ cookie (8 h); a client header cannot set it.
 - Login: SUPPORT_AGENT_SESSION_SECRET, SUPPORT_AGENT_AGENT_PASSWORD_HASH, SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH,
   SUPPORT_AGENT_DEMO_LOGINS=1 (local demo passwords), SUPPORT_AGENT_COOKIE_SECURE=1 (HTTPS)
 - Intercom: INTERCOM_ACCESS_TOKEN, INTERCOM_CLIENT_SECRET, INTERCOM_ADMIN_ID, INTERCOM_BASE_URL
+- Shop: SUPPORT_AGENT_SHOP_BACKEND=fixtures|woocommerce (default fixtures; the public demo always uses fixtures),
+  SUPPORT_AGENT_WOO_BASE_URL, SUPPORT_AGENT_WOO_CONSUMER_KEY, SUPPORT_AGENT_WOO_CONSUMER_SECRET (a READ-ONLY key),
+  SUPPORT_AGENT_WOO_TIMEOUT_S (default 10)
 - Public demo: SUPPORT_AGENT_PUBLIC_DEMO=1 (forced offline, every POST refused, inbox preloaded, no login),
   SUPPORT_AGENT_RATE_LIMIT_PER_MIN, SUPPORT_AGENT_CLIENT_IP_HEADER. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
@@ -191,16 +206,48 @@ No Meta account, access token or phone number is involved; payloads follow the d
 1. GET handshake: `hub.mode=subscribe` + matching `hub.verify_token` -> echo `hub.challenge`.
 2. POST: body ≤ 256 KB; `X-Hub-Signature-256` must equal HMAC-SHA256(app secret, raw body) (constant-time compare),
    else 401 and an audit event. No secret configured -> 503.
-3. Each text message: the wamid is claimed in `channel_events` (UNIQUE key) before processing, so Meta's retries
-   are acknowledged and never processed twice. Status callbacks are counted and ignored. Non-text messages go to a
-   human without a model call.
+3. Store first: each message is written to the `jobs` table (jobs.py) with the wamid as its UNIQUE idempotency key
+   before anything else, so Meta's retries are acknowledged and never stored or processed twice. Status callbacks are
+   counted and ignored. Non-text messages go to a human without a model call.
 4. The sender's number is matched against the customers' phone numbers. A match gets that customer's name and
    e-mail, so the usual ownership check applies; an unknown number gets no order data. The number is stored in
    `channel_meta` and never put into a prompt. Language is detected with a DE/EN stop-word vote.
-5. The message then runs through the normal pipeline (masking, classify, escalation, tools, grounding, guard,
-   approval). Processing runs in a worker thread; production should queue instead (Meta expects a fast 200).
+5. The stored jobs are then processed in the same request (in a worker thread), through the normal pipeline
+   (masking, classify, escalation, tools, grounding, guard, approval), and the webhook answers 200 with each
+   message's status. A job whose handler fails (e.g. a database error) is listed as `queued` and retried by a
+   background worker (started with the app) with backoff: 2 s, 4 s, then `failed`. Shop or model errors are not job
+   errors: the pipeline turns them into a "needs human" ticket. The worker may occasionally pick up a new job before
+   the request does; the response then lists it as `queued`. A job cut off by a crash or restart (`processing` at
+   start-up) is set back to `pending` and run again; the handler skips a message that is already stored, so a ticket
+   is processed once. One API process is assumed. Processing still happens before the 200 (as before), so a slow live
+   model call delays Meta's acknowledgement; acknowledging right after storing is a small change in app.py.
 6. On approval the outbox record gets `whatsapp.request`, the Cloud API body an external sender could POST, only
    inside the 24-hour customer-service window; outside it `allowed: false` (a template would be needed).
+
+## Shop backends: fixtures or WooCommerce
+`SUPPORT_AGENT_SHOP_BACKEND` picks the ShopClient. `fixtures` (default) reads `fixtures/*.json`. `woocommerce`
+(`woocommerce.py`) calls the WooCommerce REST API v3 with a read-only key: `GET /orders?order_number=<n>` and
+`GET /products?sku=<sku>&context=edit`, each with `_fields` so only the mapped fields travel. Over https it uses basic
+auth; over plain http WooCommerce refuses basic auth, so the client signs one-legged OAuth 1.0a (HMAC-SHA256) instead.
+Every call has a timeout and retries 429, 5xx and network errors with backoff (1 s, 2 s, 4 s; Retry-After up to
+30 s); 401/403 is not retried. A failure raises, so the ticket becomes "needs human", never "order not found".
+
+The mapping returns exactly the fixture dicts (same keys, order and values), so tool results and prompts are
+byte-identical and the recorded model answers still replay (`tests/test_woo_replay.py`). Core WooCommerce lacks some
+fields, so the local store keeps them in meta: `_order_number` (WooCommerce assigns its own ids), `_shipment_status`
+(shipped / delivered / returned), `_tracking_carrier`, `_tracking_number`, `_shipped_at`, `_estimated_delivery`,
+`_delivered_at`, and `_name_en` / `_description_en` on products. B2B orders carry the customer as the billing
+company. Looking an order up by `_order_number` needs a store-side helper
+(`scripts/woocommerce/mu-plugins/order-number-lookup.php`); the client accepts only an exact meta match. Policies are
+not shop data in WooCommerce and come from `fixtures/policies` with either backend; the masking name list and the
+WhatsApp phone directory also still read `fixtures/orders.json`.
+
+Testing: `tests/test_shop_contract.py` runs one set of assertions against the fixture client, the WooCommerce
+client over recorded answers of the real local store (`fixtures/woocommerce/responses.json`, httpx MockTransport,
+runs in CI) and, with marker `docker`, the running store. Start it with
+`uv run --project api python scripts/seed_woocommerce.py` (WordPress + MariaDB + WP-CLI, pinned WooCommerce, HPOS
+on, no account), re-record with `scripts/record_woocommerce.py`, remove it with
+`docker compose -f compose.woo.yaml --profile woo down -v`.
 
 ## Knowledge base
 `fixtures/kb/{de,en}/*.md` is separate from `fixtures/policies` (the draft pipeline's policy index is unchanged).

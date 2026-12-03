@@ -49,10 +49,30 @@ Held-out th-22, th-23 (OWASP LLM04, MITRE ATLAS AML.T0051.001).
   pipeline got no answer and sent the message to a person. Any timeout, error, spend cap or missing recording does
   the same ("no AI output").
 
-### WhatsApp deliveries are processed at most once
-The message id is claimed before processing. If the process crashed between the claim and saving the result,
-Meta's retry would be acknowledged as a duplicate and the message would be lost. Production: store the raw
-delivery first and process from a queue, or release the claim on failure.
+### WhatsApp deliveries: stored first, processed at least once, one result
+Every WhatsApp message is written to a SQLite jobs table (key: the WhatsApp message id) before it is processed, so a
+crash no longer loses it: a job left `processing` goes back to `pending` at start-up and the worker runs it again. A
+handler error (e.g. the database) is retried twice with backoff (2 s, 4 s), then the job is `failed` and needs a
+person. Shop or model errors are not job errors: the pipeline turns them into a "needs human" ticket, so an outage is
+not retried automatically. Execution is
+at least once: if the process dies after the ticket was saved but before the job was marked done, the job runs
+again, but the handler sees the stored ticket and does not process it a second time (tests/test_jobs.py simulates
+both crashes). Limits: one API process only (the start-up recovery assumes no other worker is running), a `failed`
+job is visible in the database and the audit log but not yet in the UI, and the queue lives in the same SQLite file
+as everything else (no separate broker).
+
+### WooCommerce backend: what it relies on
+- Core WooCommerce has no tracking fields, no "shipped/delivered/returned" status and no second product language.
+  The client reads them from order and product meta (`_tracking_number`, `_shipment_status`, `_name_en`, ...), as
+  seeded in the local test store. A real shop stores tracking with a shipment-tracking plugin under its own meta
+  keys: the mapping in `woocommerce.py` must be adapted to that plugin before real use.
+- Finding an order by the shop's order number needs a store-side helper (a custom-order-number plugin, or the
+  20-line `scripts/woocommerce/mu-plugins/order-number-lookup.php`). Without it the client raises a setup error (it
+  only accepts an exact `_order_number` match), so messages go to a person; it never shows the wrong order.
+- Policies still come from `fixtures/policies` (WooCommerce has no policy data). The customer name list used for
+  masking and the phone directory for WhatsApp senders still come from `fixtures/orders.json`.
+- A shop that is down or refuses the key raises an error after the retries; the ticket becomes "needs human"
+  (processing error), never "order not found".
 
 ### The knowledge-base panel helps little on long e-mails
 On the inbox, the extractive answerer answered 1 of 11 general messages and abstained on 10; its one answer was
@@ -70,7 +90,10 @@ only: it never becomes the reply.
 | Legal threat, police, chargeback, strong complaint (DE/EN keywords) | Escalated, no draft |
 | Malformed or empty model output | Needs a human |
 | WhatsApp: forged signature / no secret configured | 401 / 503, nothing processed |
-| WhatsApp: Meta re-delivers the same message | Acknowledged once, processed once (message id claimed in SQLite) |
+| WhatsApp: Meta re-delivers the same message | Acknowledged, stored once, processed once (message id is the job's unique key) |
+| WhatsApp: crash or handler error while processing a message | Stored job retried with backoff / picked up again after restart; ticket result produced once |
+| WooCommerce down, slow or rate limiting | Retried with backoff (1 s, 2 s, 4 s, Retry-After up to 30 s), then needs human |
+| WooCommerce key wrong (401/403) | Not retried; needs human, the error names the settings to check |
 | WhatsApp: number not linked to a customer | No order data; needs a human |
 | WhatsApp: image, audio, location | Needs a human (text only) |
 | WhatsApp: reply after the 24-hour window | No free-form payload; a template would be required (not implemented) |
