@@ -66,6 +66,10 @@ class Database:
         with self.lock:
             self._conn.executescript(SCHEMA)
 
+    def close(self) -> None:
+        with self.lock:
+            self._conn.close()
+
     def execute(self, sql: str, params: tuple[Any, ...] = ()) -> sqlite3.Cursor:
         with self.lock:
             return self._conn.execute(sql, params)

@@ -62,7 +62,7 @@ code; the repo ships the code, tests with simulators, and a TODO.
   API key is read, no model call possible), read-only (every state change refused), per-IP rate limit (429).
   docs/DEPLOY.md with one deploy command.
 - [ ] **G (now)** CI runs the tests and the offline evals; README shows the badge.
-- [ ] **H (now)** docs/EXPLAIN.md: per main module, 5 lines on what it does and 10 interview Q&As.
+- [ ] **H (now)** docs/EXPLAIN.md: per main module, 5 lines on what it does; docs/INTERVIEW.md: 10 interview Q&As (kept out of the README's links).
 - [ ] **Safety (now)** No path sends a message or writes to Intercom without a logged-in human approval.
 - [ ] **Errors (now)** Live model errors / spend cap / timeouts fail closed to "needs human"; Intercom errors are
   retried then shown.

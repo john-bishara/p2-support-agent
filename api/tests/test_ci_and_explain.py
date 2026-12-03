@@ -1,5 +1,6 @@
 """Criteria G and H: CI runs the tests and the offline evals (and the README shows its badge); docs/EXPLAIN.md
-explains every main module and answers ten interview questions."""
+explains every main module and docs/INTERVIEW.md answers ten interview questions (kept out of the buyer's path:
+nothing the README links to points at it)."""
 
 from __future__ import annotations
 
@@ -9,6 +10,9 @@ from support_agent.config import PROJECT_ROOT
 
 CI = (PROJECT_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
 EXPLAIN = (PROJECT_ROOT / "docs" / "EXPLAIN.md").read_text(encoding="utf-8")
+INTERVIEW = (PROJECT_ROOT / "docs" / "INTERVIEW.md").read_text(encoding="utf-8")
+README = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+QA_HEADING = "## Ten interview questions"
 
 
 def test_ci_runs_lint_types_and_the_offline_tests() -> None:
@@ -39,8 +43,9 @@ def test_readme_shows_the_ci_badge() -> None:
 def test_explain_covers_every_main_module_in_five_lines() -> None:
     modules = ["pipeline.py", "agent.py", "llm.py", "costs.py", "grounding.py", "policy_guard.py", "escalation.py",
                "pii.py", "approvals.py", "mcp_actions.py", "auth.py", "intercom.py", "intercom_webhook.py", "app.py",
-               "eval.py", "eval_modes.py", "comparison.py", "semantic.py", "eval_v2.py"]
-    sections = re.split(r"\n(?=\*\*[a-z0-9_]+\.py\*\*)", EXPLAIN.split("## Ten interview questions")[0])
+               "eval.py", "eval_modes.py", "comparison.py", "semantic.py", "eval_v2.py", "backtest.py"]
+    walkthrough = EXPLAIN.partition(QA_HEADING)[0]  # the Q&A heading, if it ever comes back, ends the walkthrough
+    sections = re.split(r"\n(?=\*\*[a-z0-9_]+\.py\*\*)", walkthrough)
     for module in modules:
         section = next((s for s in sections if f"**{module}**" in s.splitlines()[0]), None)
         assert section is not None, f"{module} not explained"
@@ -50,8 +55,19 @@ def test_explain_covers_every_main_module_in_five_lines() -> None:
         assert (PROJECT_ROOT / "api" / "src" / "support_agent" / module).exists(), module
 
 
-def test_explain_has_ten_questions_with_answers() -> None:
-    qa = EXPLAIN.split("## Ten interview questions")[1]
+def test_interview_doc_has_ten_questions_with_answers() -> None:
+    qa = INTERVIEW.split(QA_HEADING)[1]
     questions = re.findall(r"^(\d+)\. \*\*(.+?)\*\*\n((?:   .+\n?)+)", qa, flags=re.M)
     assert [int(n) for n, _, _ in questions] == list(range(1, 11))
     assert all(q.endswith("?") and len(answer.split()) >= 20 for _, q, answer in questions)
+
+
+def test_the_interview_questions_are_out_of_the_buyers_path() -> None:
+    """The README never mentions or links the interview Q&A, and no local doc the README links to points at it."""
+    assert "interview" not in README.lower() and "INTERVIEW.md" not in README
+    assert QA_HEADING not in EXPLAIN
+    linked = {target for target in re.findall(r"\]\(([^)#\s]+)", README) if "://" not in target}
+    for target in linked:
+        path = PROJECT_ROOT / target
+        if path.suffix in (".md", ".html") and path.is_file():
+            assert "INTERVIEW.md" not in path.read_text(encoding="utf-8"), target
