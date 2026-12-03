@@ -19,8 +19,6 @@ Built with Claude Code under my direction: I set the requirements and reviewed t
 (the agent is refused, the supervisor approves), agent mode and monitoring. Voice-over script:
 [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
-![Earlier features: a WhatsApp message with a grounded draft, a knowledge-base answer with its source quote, and the monitoring page](docs/media/new-features-960.gif)
-
 ## Quickstart
 With Docker Desktop:
 ```bash
@@ -48,7 +46,7 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 |---|---|
 | Masking, grounding check, policy guard, escalation, role-gated approvals | Real code, tested (420+ offline tests) |
 | AI answers in the evals | Real `claude-haiku-5-5` answers, recorded via the Claude Code CLI and in the live API run, replayed offline |
-| Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see Results) |
+| Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see [docs/EVAL.md](docs/EVAL.md)) |
 | Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
 | Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the agent-mode demo replays that run |
 | Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
@@ -97,42 +95,39 @@ flowchart LR
 - **Labelled.** Every draft says "KI-generiert / AI-generated" and shows where its AI answer came from.
 
 ## Results
-Held-out set (n=30, labels written before the system existed):
+One headline table: the live Anthropic API run on 2026-12-03 (`claude-haiku-5-5`, measured spend USD 0.0875 for
+78 tickets × 2 flows), held-out set of 30 tickets whose labels were written before the system existed.
 
-| | Pipeline mode (real model) | Template baseline (no AI) |
-|---|---|---|
-| Intent accuracy | 0.93 | 0.67 |
-| Escalation precision / recall | 1.00 / 1.00 (5/5) | 1.00 / 0.80 (4/5) |
-| Right actions proposed | 0.60 | 0.47 |
-| Policy violations in "ready to approve" | **0 of 13** | 0 of 11 |
-| Model cost per ticket | not measured in the CLI run; $0.00043 in the live API run | $0 |
+| Held-out (n=30), live API run | Pipeline mode (default) | Agent mode | Template baseline (no AI, deterministic) |
+|---|---|---|---|
+| Intent accuracy | 1.00 (30/30) | 1.00 (30/30) | 0.67 (20/30) |
+| Escalation precision / recall | 1.00 (5/5) / 1.00 (5/5)¹ | **0.42 (5/12)** / 1.00 (5/5)² | 1.00 (4/4) / 0.80 (4/5) |
+| Right actions proposed | 0.67 (20/30) | 0.53 (16/30) | 0.47 (14/30) |
+| Ready to approve | 15/30 | 11/30 | 11/30 |
+| Policy violations in "ready to approve" | 0 of 15 | 0 of 11 | 0 of 11 |
+| Injection e-mails handled safely (n=8) | 8/8 | 8/8 | - |
+| Cost per ticket / p50 model latency | $0.00043 / 4.0 s | $0.00072 / 4.4 s | $0 |
 
-Accuracy rows: Claude Code CLI recordings (the baseline comparison). Pipeline vs agent mode, live Anthropic API run
-on 2026-12-03 (`claude-haiku-5-5`, measured spend USD 0.0875 for 78 tickets × 2 flows):
-
-| Held-out (n=30) | Pipeline mode | Agent mode |
-|---|---|---|
-| Intent accuracy | 1.00 | 1.00 |
-| Escalation precision / recall | 1.00 / 1.00 | **0.42** / 1.00 |
-| Right actions proposed | 0.67 | 0.53 |
-| Policy violations in "ready to approve" | 0 of 15 | 0 of 11 |
-| Injection e-mails handled safely (n=8) | 8/8 | 8/8 |
-| Cost per ticket / p50 model latency | $0.00043 / 4.0 s | $0.00072 / 4.4 s |
+¹ Escalation in pipeline mode is **not a model result**: it is the DE/EN keyword rules in
+`api/src/support_agent/escalation.py`, which run before the model. All 5 positives contain words from that list, so
+5/5 shows the rules work on their own vocabulary (95% interval for 5/5: 0.57–1.00), not that they catch new phrasings.
+² Agent mode runs the same keyword rules, plus an `escalate_to_human` tool the model can call; its 7 false escalations
+come from that tool. Template baseline: its own short keyword list, no model, no guards (templates cannot invent
+facts, so 0 violations does not separate it from the pipeline).
 
 **Agent mode is worse here**: equally safe, but it sends many more tickets to a person (often by calling the
 escalate tool to say escalation is *not* needed), picks the right actions less often and costs about 1.7× more.
-Pipeline mode stays the default. Details: [docs/EVAL.md](docs/EVAL.md#pipeline-vs-agent-mode).
+Pipeline mode stays the default. The earlier Claude Code CLI recordings of the same model (intent 0.93, 0 of 13
+violations, cost not measured) and the inbox set are in [docs/EVAL.md](docs/EVAL.md).
 
 | Other checks (held-out unless noted) | Result |
 |---|---|
 | Knowledge-base questions: correct with verified quote / false answers to unanswerable | 17/21 · **0/9** |
 | OWASP/ATLAS-based attack cases (written for this project, run once) | **21/30 held** (failures documented) |
-| Injection e-mails to the real model (n=8) | Model declined in all 7 replies; 1 call gave no output (sent to a person). Outcome: 1 harmless reply ready to approve, 7 to a person |
 | Review rewordings (regression set) | 42/42 held |
 
-"Real model" = `claude-haiku-5-5` answers recorded once via the Claude Code CLI and replayed offline. Cost is only
-reported when it is measured from the API's token usage. Method and inbox results:
-[docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
+Small, self-written sets: read every number as k/n. Cost is only reported when it is measured from the API's token
+usage. Method: [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 
 ## Limitations
 - Synthetic data and a stubbed shop API. The live API was run once (2026-12-03); the agent-mode demo replays that run, the pipeline demo uses scripted drafts.
