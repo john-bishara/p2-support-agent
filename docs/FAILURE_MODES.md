@@ -59,7 +59,9 @@ at least once: if the process dies after the ticket was saved but before the job
 again, but the handler sees the stored ticket and does not process it a second time (tests/test_jobs.py simulates
 both crashes). Limits: one API process only (the start-up recovery assumes no other worker is running), a `failed`
 job is visible in the database and the audit log but not yet in the UI, and the queue lives in the same SQLite file
-as everything else (no separate broker).
+as everything else (no separate broker). A job that crashes the process on every attempt is marked `failed` after 3
+attempts instead of looping; a job whose status write was lost is taken again after a 10-minute lease (so a handler
+that legitimately runs longer than 10 minutes would be started twice; model calls time out after 60 s).
 
 ### WooCommerce backend: what it relies on
 - Core WooCommerce has no tracking fields, no "shipped/delivered/returned" status and no second product language.
@@ -73,6 +75,14 @@ as everything else (no separate broker).
   masking and the phone directory for WhatsApp senders still come from `fixtures/orders.json`.
 - A shop that is down or refuses the key raises an error after the retries; the ticket becomes "needs human"
   (processing error), never "order not found".
+- https behind a TLS-terminating proxy: if WordPress does not know the request arrived over https (no
+  `X-Forwarded-Proto` handling, so `is_ssl()` is false), WooCommerce expects OAuth and refuses the client's basic
+  auth with 401. The client reports an auth error; the fix is in the store (trust the proxy's header in
+  `wp-config.php`), not in the client.
+- Plain http is refused for any host other than this machine unless SUPPORT_AGENT_WOO_ALLOW_INSECURE_HTTP=1: OAuth
+  1.0a protects the key, but not the order data in the answer.
+- Assumptions: the shop's order number is in order meta `_order_number`; http means OAuth 1.0a signing, https means
+  basic auth; the key is read-only.
 
 ### The knowledge-base panel helps little on long e-mails
 On the inbox, the extractive answerer answered 1 of 11 general messages and abstained on 10; its one answer was

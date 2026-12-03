@@ -171,7 +171,8 @@ cookie (8 h); a client header cannot set it.
 - Intercom: INTERCOM_ACCESS_TOKEN, INTERCOM_CLIENT_SECRET, INTERCOM_ADMIN_ID, INTERCOM_BASE_URL
 - Shop: SUPPORT_AGENT_SHOP_BACKEND=fixtures|woocommerce (default fixtures; the public demo always uses fixtures),
   SUPPORT_AGENT_WOO_BASE_URL, SUPPORT_AGENT_WOO_CONSUMER_KEY, SUPPORT_AGENT_WOO_CONSUMER_SECRET (a READ-ONLY key),
-  SUPPORT_AGENT_WOO_TIMEOUT_S (default 10)
+  SUPPORT_AGENT_WOO_TIMEOUT_S (default 10), SUPPORT_AGENT_WOO_ALLOW_INSECURE_HTTP=1 (plain http to a non-loopback
+  host; off by default)
 - Public demo: SUPPORT_AGENT_PUBLIC_DEMO=1 (forced offline, every POST refused, inbox preloaded, no login),
   SUPPORT_AGENT_RATE_LIMIT_PER_MIN, SUPPORT_AGENT_CLIENT_IP_HEADER. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
@@ -219,7 +220,10 @@ No Meta account, access token or phone number is involved; payloads follow the d
    errors: the pipeline turns them into a "needs human" ticket. The worker may occasionally pick up a new job before
    the request does; the response then lists it as `queued`. A job cut off by a crash or restart (`processing` at
    start-up) is set back to `pending` and run again; the handler skips a message that is already stored, so a ticket
-   is processed once. One API process is assumed. Processing still happens before the 200 (as before), so a slow live
+   is processed once. While the app runs, a lease takes back a job left `processing` for over 10 minutes; a job
+   that has used up its 3 attempts (e.g. it crashed the process each time) becomes `failed` with an audit event.
+   A done job keeps only its key and result (the stored message is cleared). Assumptions: one API process; jobs run
+   at least once, so the handler must stay idempotent. Processing still happens before the 200 (as before), so a slow live
    model call delays Meta's acknowledgement; acknowledging right after storing is a small change in app.py.
 6. On approval the outbox record gets `whatsapp.request`, the Cloud API body an external sender could POST, only
    inside the 24-hour customer-service window; outside it `allowed: false` (a template would be needed).
@@ -227,8 +231,11 @@ No Meta account, access token or phone number is involved; payloads follow the d
 ## Shop backends: fixtures or WooCommerce
 `SUPPORT_AGENT_SHOP_BACKEND` picks the ShopClient. `fixtures` (default) reads `fixtures/*.json`. `woocommerce`
 (`woocommerce.py`) calls the WooCommerce REST API v3 with a read-only key: `GET /orders?order_number=<n>` and
-`GET /products?sku=<sku>&context=edit`, each with `_fields` so only the mapped fields travel. Over https it uses basic
+`GET /products?sku=<sku>&context=edit`, each with `_fields` naming the top-level fields the mapping reads (nested
+objects such as `billing` and `line_items` still come back whole, including fields it ignores). Over https it uses basic
 auth; over plain http WooCommerce refuses basic auth, so the client signs one-legged OAuth 1.0a (HMAC-SHA256) instead.
+Plain http is accepted only for localhost / 127.0.0.0/8 / ::1 (the Docker test store), or with
+`SUPPORT_AGENT_WOO_ALLOW_INSECURE_HTTP=1`; any other http URL is a configuration error.
 Every call has a timeout and retries 429, 5xx and network errors with backoff (1 s, 2 s, 4 s; Retry-After up to
 30 s); 401/403 is not retried. A failure raises, so the ticket becomes "needs human", never "order not found".
 
@@ -268,7 +275,8 @@ Measured failures of the new channels, the knowledge base and the adversarial ev
   cookie. There is no user database, no SSO and no password reset; a team would need SSO/RBAC. With
   `SUPPORT_AGENT_DEMO_LOGINS=1` (local demo only) the passwords are the known demo ones shown on the login screen.
   Only `/api/health`, `/api/mode`, `/api/roi/defaults` and the auth endpoints are open.
-- Shop and helpdesk APIs are stubbed. The data is synthetic and the AI outputs are recorded. Live mode (Anthropic
+- Helpdesk APIs are not called. The shop is the synthetic fixtures by default; the WooCommerce client is real but was
+  tested only against a local Docker store seeded with the synthetic data. The AI outputs are recorded. Live mode (Anthropic
   API) was run once (2026-12-03, `eval_modes --live`) and recorded; the demo and CI replay those recordings.
 - The tool servers are MCP-compatible and runnable over stdio, but the web pipeline calls the same tool functions
   directly, and the approval token is minted and consumed inside one approve call (a tool-boundary check, not a
