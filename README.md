@@ -8,6 +8,8 @@ webhook, simulated locally). For general policy questions the reviewer also sees
 verified source quote, or "I don't know" (it supports the reviewer; it is not sent as the reply). Nothing is sent or paid automatically. Synthetic demo shop "Beispiel Outdoor GmbH"; AI answers
 are replayed from recordings, so the demo runs offline without an API key.
 
+Built with Claude Code under my direction: I set the requirements and reviewed the spec, tests and results.
+
 ![Demo: load the inbox, approve a grounded reply, see a blocked invented date, an agent refused on an €80 refund and a supervisor approving it](docs/media/demo-960.gif)
 
 ![New: a WhatsApp message with a grounded draft, a knowledge-base answer with its source quote, and the monitoring page](docs/media/new-features-960.gif)
@@ -23,20 +25,32 @@ Open <http://localhost:3002> and click **Load inbox** (every fresh `up` starts w
 
 Without Docker (Python 3.12 via uv, Node 22):
 ```bash
-uv sync --project api && npm --prefix ui install
+uv sync --project api
+cd ui && npm install && cd ..
 uv run --project api python scripts/demo_local.py
 ```
 
 Monitoring: <http://localhost:3002/monitoring>. WhatsApp simulator (offline, no Meta account):
 `uv run --project api python scripts/whatsapp_simulator.py`
 
-Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not docker" && npm --prefix ui test`
+Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not docker"`, then `cd ui && npm test`
+
+## What is real and what is simulated
+| Part | Status |
+|---|---|
+| Masking, grounding check, policy guard, escalation, role-gated approvals | Real code, tested (360+ offline tests) |
+| AI answers in the demo and the evals | Real `claude-haiku-5-5` answers, recorded once via the Claude Code CLI and replayed offline |
+| Anthropic API live mode | Code exists, but it has never been run against the API (mocked in tests) |
+| Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
+| WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
+| Roles | Self-asserted `X-Demo-Role` header (demo only) |
+| Sending replies / paying refunds | Never: approved items are written to `outbox/` only |
 
 ## How it works
 ```mermaid
 flowchart LR
   subgraph Inbound
-    M[Customer message<br/>email / webform / n8n webhook /<br/>WhatsApp webhook: signature + dedupe]
+    M[Customer message<br/>email / webform /<br/>WhatsApp webhook: signature + dedupe]
   end
   M --> ING[POST /api/messages/ingest]
   ING --> MASK[PII masking<br/>names, emails, phones, IBANs]
@@ -55,7 +69,6 @@ flowchart LR
   Q -- agent ≤ €50 / supervisor > €50 --> TOK[Single-use token<br/>content-hash + role bound]
   TOK --> ACT[shop-actions tools<br/>create_refund_request<br/>create_return_label_request]
   ACT --> OUT
-  OUT -. n8n: Wait for approval, then send only the approved record .-> SEND[Email send]
 ```
 
 - **Masking first.** Names, emails, phones and IBANs are masked before any model call.
@@ -103,17 +116,6 @@ estimate (characters/4 × list price), no API call was made. Method, inbox resul
 
 **More detail:** [architecture, modes and full limitations](ARCHITECTURE.md) · [evaluation](docs/EVAL.md) ·
 [failure modes](docs/FAILURE_MODES.md) · [security](docs/SECURITY.md) · [compliance](docs/COMPLIANCE.md)
-
-## Work with me
-**Sicherer KI-Kundenservice-Assistent: Pilot** (safe AI customer-service assistant)
-- **Scope:** connect the agent read-only to one shop's order data and your policies; configure refund caps and
-  escalation rules; run it on your machine.
-- **Deliverables:** the running tool, a German/English SOP for reviewers, a baseline evaluation on 30 of your
-  anonymised tickets, and a 60-minute handover.
-- **Timeline:** 5 working days. **Price:** €450 fixed (≈ $500, estimate).
-- **Optional retainer:** €250/month for policy updates, evaluation reruns and new intents.
-
-Contact: [LinkedIn](https://www.linkedin.com/in/john-bishara-00243a284/)
 
 ## License
 MIT. See [LICENSE](LICENSE).

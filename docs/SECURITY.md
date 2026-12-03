@@ -49,7 +49,7 @@ Each fix has regression tests (`api/tests/test_fail_closed.py`, `test_review_fix
 ### Integrations, UI and deployment
 | Sev | Finding | Fix |
 |---|---|---|
-| high | n8n send used the resume body; webhooks unauthenticated | Header auth; after the Wait node the workflow fetches the human-approved record from the API and sends only that |
+| high | n8n send used the resume body; webhooks unauthenticated | Fixed at the time; the n8n export was later removed because it was never run in n8n |
 | medium | UI proxy: CSRF (text/plain form → JSON) and DNS rebinding | Proxy Host allowlist, same-origin JSON-only POSTs, API refuses a foreign `Origin` |
 | medium | Live mode silently replayed recordings after the spend cap; no timeout | 93b3f76: fails closed, per-answer source, timeout and retries |
 | low | The Docker demo started with state left over from an earlier run | 44a04ac: tmpfs for runtime state |

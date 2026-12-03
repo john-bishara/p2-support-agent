@@ -66,7 +66,6 @@ fixtures/                    orders.json (60), products.json (30), policies/{de,
                              live_messages.json (OWASP/ATLAS cases), kb/{de,en}/*.md + kb_eval/{dev,heldout}.json,
                              whatsapp/*.json (Cloud API webhook payloads), llm_recordings/claude_cli/{kb,adversarial_live}
 docs/eval/                   baseline.json, claude_cli.json (eval outputs), heldout_prompt_bundle.json (the masked prompts used to record the held-out answers)
-integrations/n8n/support_agent.workflow.json
 scripts/demo_local.py        No-Docker fallback launcher (api via uvicorn + ui via next dev); --smoke mode for the health test
 scripts/gen_fixtures.py      Deterministic generator for orders, products, inbox, inbox recordings, inbox labels
 scripts/record_claude_cli.py Records real answers for held-out + inbox (+ kb-dev, kb-heldout, adv-live) via the Claude Code
@@ -77,7 +76,7 @@ api/Dockerfile               python:3.12-slim + uv, non-root, no .env
 ui/Dockerfile                node:22-alpine multi-stage, Next standalone, non-root
 compose.yaml                 api + ui, healthchecks, 127.0.0.1 port publishing, fixtures/config :ro, tmpfs for data/outbox
                              (every fresh `up` starts clean), mode/key passed through from the shell (default offline)
-.github/workflows/ci.yml     lint, typecheck, test-offline (written, not run)
+.github/workflows/ci.yml     lint, typecheck, offline tests and offline evals on every push and pull request
 outbox/, data/               runtime state (gitignored)
 
 ## Data flow
@@ -94,7 +93,7 @@ outbox/, data/               runtime state (gitignored)
    i. For a GROUNDED draft, the orchestrator validates the model's proposed actions (order delivered and inside the return window; refunds only for return_refund) and creates approval requests: refund_request(amount = min(requested, order total)) with required_role = agent if the order's cumulative non-rejected refunds <= cap else supervisor; return_label_request (agent). This also happens when the guard blocked the reply text (see Design decisions).
    j. A passing draft becomes `ready_to_approve`, labelled "KI-generiert / AI-generated".
 3. Human approval: POST /api/approvals/{id}/approve (role header) checks role >= required_role, mints a single-use token bound to sha256(payload)+role, then calls the shop-actions tool with it. The tool verifies the token (exists, unused, unexpired, hash match, role) and writes outbox/<id>.json. No payment and no send ever happen. Every step goes to audit_log. Calls without a valid token are rejected and logged.
-4. Draft approval (reply): POST /api/drafts/{id}/approve (supervisor if the reply states any amount above the cap or proposes an above-cap refund, recomputed from the stored reply; 409 while a refund request of the message is pending, or if it was rejected) writes the unmasked reply + AI-disclosure sentence to outbox/reply-<id>.json with "nothing was sent". GET /api/outbox/replies/{id} returns only such approved records (the n8n send path). Re-ingest never resets a decided message.
+4. Draft approval (reply): POST /api/drafts/{id}/approve (supervisor if the reply states any amount above the cap or proposes an above-cap refund, recomputed from the stored reply; 409 while a refund request of the message is pending, or if it was rejected) writes the unmasked reply + AI-disclosure sentence to outbox/reply-<id>.json with "nothing was sent". GET /api/outbox/replies/{id} returns only such approved records (what an external sender may send). Re-ingest never resets a decided message.
 
 ## API (FastAPI, port 8002)
 GET /api/health · GET /api/mode · POST /api/messages/ingest · GET /api/messages · GET /api/messages/{id}
@@ -175,12 +174,6 @@ reason, mode, processing ms, estimated tokens and cost: no message text or conta
 counters. The UI page `/monitoring` (ui/lib/monitoring.ts) shows outcome rates, top hand-off reasons, p50/p95
 processing time (offline = replay time, labelled) and estimated cost per ticket.
 
-## n8n integration
-`integrations/n8n/support_agent.workflow.json`: an authenticated webhook triggers an HTTP call to the ingest API. A
-**Wait** node then waits for approval in the agent UI. After that, the workflow fetches the approved reply record
-from the API and sends only that record. A test checks that no send node can be reached without passing the Wait node.
-**Structure-tested, not import-tested in n8n.**
-
 ## Known limitations (full list)
 Measured failures of the new channels, the knowledge base and the adversarial evaluation are in
 [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
@@ -219,12 +212,12 @@ Measured failures of the new channels, the knowledge base and the adversarial ev
 api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internally (HOSTNAME=0.0.0.0 for Next).
 
 ## Commands (single lines, Git Bash, run from project root)
-- install:      uv sync --project api && npm --prefix ui install
-- test-offline: uv run --project api python -m pytest api/tests -q -m "not live and not docker" && npm --prefix ui test
+- install:      uv sync --project api && cd ui && npm install && cd ..
+- test-offline: uv run --project api python -m pytest api/tests -q -m "not live and not docker" && cd ui && npm test && cd ..
 - test-live:    uv run --project api python -m pytest api/tests -q -m live
 - test-docker:  uv run --project api python -m pytest api/tests -q -m docker
-- lint:         uv run --project api python -m ruff check api && npm --prefix ui run lint
-- typecheck:    uv run --project api python -m mypy api/src && npm --prefix ui run typecheck
+- lint:         uv run --project api python -m ruff check api && cd ui && npm run lint && cd ..
+- typecheck:    uv run --project api python -m mypy api/src && cd ui && npm run typecheck && cd ..
 - eval:         uv run --project api python -m support_agent.eval
 - eval-cli:     uv run --project api python -m support_agent.eval --recordings claude-cli
 - compare:      uv run --project api python -m support_agent.comparison
@@ -233,7 +226,7 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - demo:         docker compose up --build
 - demo-local:   uv run --project api python scripts/demo_local.py
 - secret-scan:  uv run --project api python -m detect_secrets.pre_commit_hook --baseline .secrets.baseline $(git ls-files)
-(ui `test` = `node --test lib/*.test.ts`; ui e2e (optional) = `npx playwright test`)
+(ui `test` = `node --test lib/*.test.ts`; there are no browser end-to-end tests)
 
 ## Design decisions
 - Tool calls are chosen by the orchestrator from the masked message text, never by the model. search_policy is
