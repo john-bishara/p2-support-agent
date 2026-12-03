@@ -117,6 +117,8 @@ export function MessageDetail({
         </div>
       )}
 
+      <FlowNote message={message} />
+
       {message.status === "escalated" && (
         <div role="status" className="rounded-xl border-2 border-alert bg-alert-soft p-4">
           <p className="font-bold text-alert">Escalated to a human — no draft was written.</p>
@@ -215,5 +217,19 @@ export function ApprovalRow({
         </div>
       )}
     </li>
+  );
+}
+
+// Which flow produced this record, and (agent flow) which tools the model chose.
+function FlowNote({ message }: { message: Message }) {
+  if (message.flow !== "agent") {
+    return <p className="text-xs text-moss">Flow: pipeline (tools chosen by fixed rules)</p>;
+  }
+  const calls = message.agent?.tool_calls ?? [];
+  return (
+    <p className="text-xs text-moss" data-testid="agent-tools">
+      Flow: agent. Tools the model chose ({calls.length} of max {message.agent?.max_tool_calls ?? 4}):{" "}
+      {calls.length ? calls.map((c) => `${c.tool}(${Object.values(c.args).map(String).join(", ")})`).join(" → ") : "none"}
+    </p>
   );
 }

@@ -92,7 +92,9 @@ class RecordedLLM:
             return Answer("", "none: no recorded AI output for this message (offline mode replays recordings "
                               "of the fixture messages only)")
         origin = ", ".join(str(rec[k]) for k in ("source", "model") if rec.get(k))
-        usage = rec[kind].get("usage")  # present when the recording was made from a live API call
+        # Usage counts as measured API usage only if the recording came from the Anthropic API (the Claude Code CLI
+        # reports its own usage, which includes the CLI's framing and is not what the API would bill).
+        usage = rec[kind].get("usage") if rec.get("source") == "anthropic-api" else None
         latency = rec[kind].get("latency_ms")
         return Answer(str(rec[kind].get("raw", "")), f"recorded ({origin})" if origin else "recorded",
                       usage if isinstance(usage, dict) else None,
@@ -160,7 +162,7 @@ class AnthropicLLM:
         # reads ANTHROPIC_API_KEY from the environment; bounded wait and SDK-level retries on transient errors
         self._client = anthropic.Anthropic(timeout=settings.live_timeout_s, max_retries=2)
         self._model = settings.live_model
-        self._meter = SpendMeter(settings.data_dir / "live_spend.json", settings.spend_cap_usd)
+        self._meter = SpendMeter(settings.spend_file, settings.spend_cap_usd)
         self._logger = _Logger(settings.llm_log_path)
         self._record_dir = record_dir
 

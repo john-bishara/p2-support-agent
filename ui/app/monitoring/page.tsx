@@ -38,7 +38,7 @@ export default function Monitoring() {
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-4">
         <div>
           <h1 className="text-2xl font-bold">Monitoring</h1>
-          <p className="text-sm text-moss">Recent runs from the audit log: outcomes, hand-offs, processing time and model cost measured from the API's token usage.</p>
+          <p className="text-sm text-moss">Recent runs from the audit log: outcomes, hand-offs, processing time and model cost measured from the API&apos;s token usage.</p>
         </div>
         <Link href="/" className="text-sm font-bold text-glacier underline underline-offset-2">Back to review</Link>
       </header>

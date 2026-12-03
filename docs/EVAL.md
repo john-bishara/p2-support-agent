@@ -55,6 +55,17 @@ results.
 
 Held-out action mismatches are cases where the guard blocked a reply a human might still send.
 
+## Pipeline vs agent mode
+`uv run --project api python -m support_agent.eval_modes` runs the held-out set (30), the injection e-mails (8) and
+the demo inbox (40) through both flows and writes [docs/eval/modes.md](eval/modes.md) and `docs/eval/modes.json`.
+It replays the recordings of the live run, so it needs no API key and runs in CI. `--live` makes the real API calls
+(spend-capped, measured cost) and records them for that replay.
+
+**Status: the live run has not been made yet.** It needs an API key and the owner's OK, so the table currently
+shows "no live recording yet" for both flows, plus one reference row: the pipeline on the older Claude Code CLI
+recordings. When the live run exists, this section reports accuracy, injection safety, p50 model latency and
+measured cost per ticket for both flows, with the date and model id, and says plainly if agent mode is worse.
+
 ## Agent vs template baseline
 `api/src/support_agent/template_baseline.py` is what a shop could build without AI: keyword rules for intent and
 escalation (its own short list, not the agent's), templates filled from the order data, return label + refund

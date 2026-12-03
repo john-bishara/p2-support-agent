@@ -48,6 +48,8 @@ class MessageIn(BaseModel):
 
 class IngestIn(BaseModel):
     source: Literal["fixtures", "inline"] = "fixtures"
+    # pipeline = fixed tool calls (default, the baseline); agent = the model chooses tools (bounded loop)
+    flow: Literal["pipeline", "agent"] | None = None
     messages: list[MessageIn] | None = Field(default=None, max_length=500)
 
     @model_validator(mode="after")
@@ -121,7 +123,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         label = {"live": "LIVE (Anthropic API)",
                  "claude-cli": "LIVE (Claude Code CLI, developer's own subscription: local testing only)"}.get(
             settings.mode, "OFFLINE (recorded AI)")
-        return {"mode": settings.mode, "label": label, "note": settings.mode_note}
+        return {"mode": settings.mode, "label": label, "note": settings.mode_note, "flow": settings.flow}
 
     @app.post("/api/messages/ingest")
     def ingest(body: IngestIn, x_demo_role: RoleHeader = None) -> dict[str, Any]:
@@ -133,7 +135,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         else:
             files = sorted((settings.fixtures_dir / "inbox").glob("msg-*.json"))
             msgs = [MessageIn.model_validate_json(p.read_text(encoding="utf-8")).model_dump() for p in files]
-        records = pipeline.ingest(msgs)
+        records = pipeline.ingest(msgs, flow=body.flow)
         return {"count": len(records), "messages": records}
 
     # Reads return unmasked customer data (names, emails, order details): they need a role too (review

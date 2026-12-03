@@ -1,5 +1,8 @@
-"""Deterministic orchestrator:
-mask -> classify -> escalate? -> tools (chosen here, never by the model) -> draft -> ground -> guard -> status.
+"""Orchestrator. Two flows share every check:
+
+pipeline (default): mask -> classify -> escalate? -> tools (chosen here, by fixed rules) -> draft -> ground -> guard
+agent:              mask -> classify -> escalate? -> the model chooses tools in a bounded loop (agent.py) -> draft
+                    -> ground -> guard
 """
 
 from __future__ import annotations
@@ -10,15 +13,16 @@ import time
 from decimal import Decimal
 from typing import Any
 
-from . import costs, escalation, grounding, knowledge, pii, policy_guard
+from . import agent, costs, escalation, grounding, knowledge, pii, policy_guard
 from .approvals import ApprovalStore
 from .config import INTENTS, Settings
 from .db import Database
 from .llm import LLMClient, build_llm, source_of
-from .mcp_readonly import ReadOnlyTools
+from .mcp_readonly import ReadOnlyTools, build_server
 from .shop_client import FixtureShopClient
 
 AI_LABEL = "KI-generiert / AI-generated"
+FLOWS = ("pipeline", "agent")
 DISCLOSURE = {
     "de": "Diese Antwort wurde mit Unterstützung von KI erstellt und von einem Menschen geprüft.",
     "en": "This reply was drafted with the help of AI and reviewed by a person.",
@@ -58,7 +62,8 @@ def _parse_intent(raw: str) -> str | None:
 
 
 class Pipeline:
-    def __init__(self, settings: Settings, recordings: str = "inbox", llm: LLMClient | None = None) -> None:
+    def __init__(self, settings: Settings, recordings: str = "inbox", llm: LLMClient | None = None,
+                 agent_model: agent.AgentModel | None = None) -> None:
         self.settings = settings
         self.policy = settings.policy()
         self.db = Database(settings.db_path)
@@ -68,11 +73,16 @@ class Pipeline:
         kb_dir = settings.fixtures_dir / "kb"
         self.kb = knowledge.KnowledgeBase(kb_dir) if kb_dir.is_dir() else None
         self.llm = llm or build_llm(settings, recordings)
+        self.agent_model = agent_model or agent.build_agent_model(settings, recordings)
+        self.toolbox = agent.McpToolbox(build_server(self.shop))  # the agent reaches the tools through MCP
         orders = json.loads((settings.fixtures_dir / "orders.json").read_text(encoding="utf-8"))
         self.known_names = sorted({o["customer"]["name"] for o in orders})
 
     # ---- public ----
-    def ingest(self, messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    def ingest(self, messages: list[dict[str, Any]], flow: str | None = None) -> list[dict[str, Any]]:
+        flow = flow or self.settings.flow
+        if flow not in FLOWS:
+            raise ValueError(f"flow must be one of {FLOWS}")
         out = []
         known = {m["id"] for m in self.db.list_messages()}
         next_free = len(known)
@@ -90,9 +100,9 @@ class Pipeline:
             self.store.clear_pending_for(msg["id"])
             started = time.perf_counter()
             try:
-                record = self.process(msg)
+                record = self.process(msg, flow)
             except Exception as exc:
-                record = self._base_record(msg)
+                record = self._base_record(msg, flow)
                 record["reasons"] = [f"needs human: processing error ({type(exc).__name__})"]
             record.setdefault("metrics", costs.call_metrics([]))
             record["metrics"]["processing_ms"] = round((time.perf_counter() - started) * 1000, 1)
@@ -106,7 +116,7 @@ class Pipeline:
                 self.db.save_message(position, record)
                 self.audit_run(record)
             out.append(record)
-        self.db.audit("ingested", {"count": len(out), "mode": self.llm.mode})
+        self.db.audit("ingested", {"count": len(out), "mode": self.llm.mode, "flow": flow})
         return out
 
     def hand_off(self, msg: dict[str, Any], reason: str) -> dict[str, Any]:
@@ -130,6 +140,7 @@ class Pipeline:
             "message_id": record["id"], "channel": record.get("channel"), "status": record["status"],
             "intent": record.get("intent"), "escalation_reason": record.get("escalation_reason"),
             "first_reason": (record.get("reasons") or [None])[0], "mode": self.llm.mode,
+            "flow": record.get("flow", "pipeline"),
             "ai_output": not str(src.get("draft") or src.get("classify") or "none").startswith("none"),
             "processing_ms": m.get("processing_ms"), "model_calls": m.get("model_calls"),
             "input_tokens": m.get("input_tokens"), "output_tokens": m.get("output_tokens"),
@@ -163,8 +174,8 @@ class Pipeline:
         return (f"{DRAFT_SYSTEM}\n\n### INPUT\nCustomer message:\n{masked}\n\nTool results:\n"
                 f"{json.dumps(tool_results, ensure_ascii=False, sort_keys=True)}")
 
-    def _base_record(self, msg: dict[str, Any]) -> dict[str, Any]:
-        return {
+    def _base_record(self, msg: dict[str, Any], flow: str = "pipeline") -> dict[str, Any]:
+        return {"flow": flow,
             "id": msg["id"], "received_at": msg.get("received_at"), "channel": msg.get("channel"),
             "language": msg.get("language"), "from_name": msg.get("from_name"), "from_email": msg.get("from_email"),
             "subject": msg["subject"], "body": msg["body"], "intent": "other", "status": "needs_human",
@@ -182,8 +193,8 @@ class Pipeline:
         return any(r["message_id"] == record["id"] and r["status"] != "pending"
                    for r in self.store.list_requests())
 
-    def process(self, msg: dict[str, Any]) -> dict[str, Any]:
-        record = self._base_record(msg)
+    def process(self, msg: dict[str, Any], flow: str = "pipeline") -> dict[str, Any]:
+        record = self._base_record(msg, flow)
         masked = self.masked_text(msg)
         classify_prompt = f"{CLASSIFY_SYSTEM}\n\n### INPUT\n{masked}"
         raw_intent = self.llm.classify(msg["id"], classify_prompt)
@@ -209,12 +220,40 @@ class Pipeline:
                                  if src.startswith("none") else ["Blocked: malformed model output (classification)"])
             return record
 
+        if flow == "agent":
+            return self._agent_draft(record, msg, masked, answers)
         tool_results = self.tool_calls(msg, masked)
         draft_prompt = self.draft_prompt(masked, tool_results)
         raw = self.llm.draft(msg["id"], draft_prompt)
         answers.append(raw)
         record["metrics"] = costs.call_metrics(answers)
         record["ai_source"]["draft"] = source_of(raw, self.llm.mode)
+        return self._check_draft(record, msg, str(raw), tool_results)
+
+    def _agent_draft(self, record: dict[str, Any], msg: dict[str, Any], masked: str,
+                     answers: list[Any]) -> dict[str, Any]:
+        """Agent flow: the model picks the tools (bounded loop in agent.py); the same checks then decide."""
+        tools = agent.GuardedTools(self.toolbox, self.shop, str(msg.get("from_email", "")))
+        result = agent.run_agent(self.agent_model, tools, msg["id"], masked)
+        record["metrics"] = costs.call_metrics([*answers, *result.steps])
+        record["ai_source"]["draft"] = result.source
+        record["agent"] = {"tool_calls": [{"tool": t["tool"], "args": t["args"]} for t in result.tool_results],
+                           "model_steps": len(result.steps), "max_tool_calls": agent.MAX_TOOL_CALLS}
+        if result.escalate_reason is not None:
+            record.update(status="escalated", escalation_reason="agent_requested",
+                          reasons=[f"escalated to human by the agent: {result.escalate_reason}"])
+            return record
+        if result.stopped:
+            record["reasons"] = [result.stopped]
+            record["draft"] = self._draft_record(msg, None, result.raw, result.tool_results,
+                                                 grounding.GroundingResult(False, [], None, []),
+                                                 policy_guard.GuardResult(False, []))
+            return record
+        return self._check_draft(record, msg, result.raw, result.tool_results)
+
+    def _check_draft(self, record: dict[str, Any], msg: dict[str, Any], raw: str,
+                     tool_results: list[dict[str, Any]]) -> dict[str, Any]:
+        """Shared by both flows: grounding check, policy guard, status, and approval requests."""
         ground = grounding.check(raw, tool_results, self.policy)
         parsed = ground.draft
         orders = {tr["args"]["order_id"]: tr["result"] for tr in tool_results
@@ -226,7 +265,19 @@ class Pipeline:
             reasons.insert(0, f"needs human: no AI output ({record['ai_source']['draft'].removeprefix('none: ')})")
         if any(tr.get("note") == "order does not belong to sender" for tr in tool_results):
             reasons.append("needs human: order does not belong to sender")
-        record["draft"] = {
+        record["draft"] = self._draft_record(msg, parsed, raw, tool_results, ground, guard)
+        record["reasons"] = reasons
+        record["status"] = "ready_to_approve" if not reasons else "needs_human"
+        # Actions are queued only from GROUNDED drafts. A grounded draft whose reply text the policy guard blocked
+        # still yields its validated, capped, role-gated request (D7: the injection demo's supervisor request).
+        if parsed is not None and ground.ok:
+            record["approval_ids"] = self._create_approvals(msg["id"], record["intent"], parsed["actions"], orders)
+        return record
+
+    def _draft_record(self, msg: dict[str, Any], parsed: dict[str, Any] | None, raw: str,
+                      tool_results: list[dict[str, Any]], ground: grounding.GroundingResult,
+                      guard: policy_guard.GuardResult) -> dict[str, Any]:
+        return {
             "id": f"draft-{msg['id']}", "label": AI_LABEL,
             "reply": parsed["reply"] if parsed else None,
             "actions": parsed["actions"] if parsed else [],
@@ -237,13 +288,6 @@ class Pipeline:
             "required_role": (policy_guard.required_role(parsed["reply"], parsed["actions"], self.policy)
                               if parsed else "supervisor"),
         }
-        record["reasons"] = reasons
-        record["status"] = "ready_to_approve" if not reasons else "needs_human"
-        # Actions are queued only from GROUNDED drafts. A grounded draft whose reply text the policy guard blocked
-        # still yields its validated, capped, role-gated request (D7: the injection demo's supervisor request).
-        if parsed is not None and ground.ok:
-            record["approval_ids"] = self._create_approvals(msg["id"], record["intent"], parsed["actions"], orders)
-        return record
 
     def _create_approvals(self, message_id: str, intent: str, actions: list[dict[str, Any]],
                           orders: dict[str, Any]) -> list[int]:

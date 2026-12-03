@@ -79,6 +79,22 @@ compose.yaml                 api + ui, healthchecks, 127.0.0.1 port publishing, 
 .github/workflows/ci.yml     lint, typecheck, offline tests and offline evals on every push and pull request
 outbox/, data/               runtime state (gitignored)
 
+## Two flows: pipeline (default) and agent
+Both flows mask the message, classify it, run the deterministic escalation check, and end in the SAME grounding
+check, policy guard and approval code (`Pipeline._check_draft`). Only the middle differs:
+- **pipeline** (default, the baseline): the orchestrator picks the tools by fixed rules (step 2d below) and makes one
+  draft call.
+- **agent** (`agent.py`): a plain Messages-API tool loop. The model sees the tools of the `shop-readonly` MCP server
+  (listed and called through an in-memory MCP client session) plus a local `escalate_to_human` tool, and decides
+  which to call. At most `MAX_TOOL_CALLS = 4` tool calls per ticket; a request for a 5th ends the ticket as
+  "needs human". Order tools (`get_order`, `get_tracking`) only answer for the sender's own orders (checked against the
+  shop data, outside the model) and return the customer block masked. Unknown tools or wrong arguments return an
+  error result. The model's escalation can add an escalation but never remove the keyword escalation, which runs
+  first. The tools the model chose are stored on the record (`agent.tool_calls`) and shown in the UI.
+- Choose per ingest (`{"flow": "agent"}`, or the Pipeline/Agent toggle in the UI) or by default
+  (`SUPPORT_AGENT_FLOW`). Offline, agent mode replays steps recorded in a live run
+  (`fixtures/llm_recordings/live/agent/<set>/`); without a recording it fails closed ("no AI output").
+
 ## Data flow
 1. POST /api/messages/ingest loads fixtures/inbox (or a supplied list of validated messages) into SQLite.
 2. For each message, pipeline.py:
@@ -218,6 +234,8 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - test-docker:  uv run --project api python -m pytest api/tests -q -m docker
 - lint:         uv run --project api python -m ruff check api && cd ui && npm run lint && cd ..
 - typecheck:    uv run --project api python -m mypy api/src && cd ui && npm run typecheck && cd ..
+- eval-modes:   uv run --project api python -m support_agent.eval_modes          (pipeline vs agent, offline replay)
+- eval-live:    uv run --project api python -m support_agent.eval_modes --live   (CALLS THE API: costs money, needs a key)
 - eval:         uv run --project api python -m support_agent.eval
 - eval-cli:     uv run --project api python -m support_agent.eval --recordings claude-cli
 - compare:      uv run --project api python -m support_agent.comparison

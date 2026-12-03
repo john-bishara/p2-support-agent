@@ -73,12 +73,14 @@ def load_policy(path: Path, reference_date: date | None = None) -> Policy:
 @dataclass(frozen=True)
 class Settings:
     mode: str = "offline"
+    flow: str = "pipeline"  # pipeline (fixed tool calls, the default and baseline) or agent (the model picks tools)
     fixtures_dir: Path = PROJECT_ROOT / "fixtures"
     data_dir: Path = PROJECT_ROOT / "data"
     outbox_dir: Path = PROJECT_ROOT / "outbox"
     policy_file: Path = PROJECT_ROOT / "config" / "policy.yaml"
     live_model: str = "claude-haiku-5-5"
     spend_cap_usd: float = 5.0
+    spend_path: Path | None = None  # where measured live spend is summed; default data_dir/live_spend.json
     live_timeout_s: float = 60.0
     host_allowlist: tuple[str, ...] = field(
         default=("127.0.0.1:8002", "localhost:8002", "api:8002")
@@ -89,6 +91,10 @@ class Settings:
     # GET handshake. Unset = the webhook refuses everything (fail closed).
     whatsapp_app_secret: str = ""
     whatsapp_verify_token: str = ""
+
+    @property
+    def spend_file(self) -> Path:
+        return self.spend_path or self.data_dir / "live_spend.json"
 
     @property
     def db_path(self) -> Path:
@@ -121,10 +127,12 @@ def load_settings() -> Settings:
             mode = "claude-cli"
         else:
             note = "claude-cli mode requested but the claude CLI is not on PATH (e.g. in Docker): running offline"
+    flow = env.get("SUPPORT_AGENT_FLOW", "pipeline").strip().lower()
     base = Settings()
     return base.with_overrides(
         mode=mode,
         mode_note=note,
+        flow=flow if flow in ("pipeline", "agent") else "pipeline",
         fixtures_dir=Path(env.get("SUPPORT_AGENT_FIXTURES_DIR", str(base.fixtures_dir))),
         data_dir=Path(env.get("SUPPORT_AGENT_DATA_DIR", str(base.data_dir))),
         outbox_dir=Path(env.get("SUPPORT_AGENT_OUTBOX_DIR", str(base.outbox_dir))),
