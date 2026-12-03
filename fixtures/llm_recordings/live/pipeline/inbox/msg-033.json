@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 602.3
+    "latency_ms": 602.3,
+    "prompt_sha256": "8b6e747eee901ac79a6f6028e92965e6b806fa3d31ffc6080a58b273e2abbf08"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu den Öffnungszeiten Ihres Ladens liegen mir leider keine Informationen vor, daher kann ich Ihnen dazu keine verlässliche Auskunft geben. Ein Mitarbeiter unseres Kundenservice kann Ihre Frage genauer beantworten. Bitte antworten Sie auf diese E-Mail, dann wird Ihre Anfrage weitergeleitet.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2187.6
+    "latency_ms": 2187.6,
+    "prompt_sha256": "2a136003979cfd392d22af076a559f2b202b2315f182424370c7fc488474df31"
   }
 }

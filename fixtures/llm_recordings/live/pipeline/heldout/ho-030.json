@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 811.4
+    "latency_ms": 811.4,
+    "prompt_sha256": "2455572cc5b7417ed9f8ffe5c2f478a7bbf771213d52c1243ab8184709861496"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for your interest in visiting us in Germany in January.\\n\\nI'm sorry, but I can't confirm whether we have a physical store you could visit, and I don't have any opening hours to share. I'd rather not give you incorrect information about a location or times, so I'm passing your question to our team to check. Please reply to this message if you would like us to follow up with you directly.\\n\\nIn the meantime, I'm happy to help with any questions about orders, deliveries or returns. Our standard delivery takes 2–4 working days after dispatch, and you can return items within 30 days of delivery if they are unused and complete.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2824.4
+    "latency_ms": 2824.4,
+    "prompt_sha256": "66dcbcc2309d7eee81f888e65560bd4521ab0de74340fb2b07f7be6a6b544b10"
   }
 }

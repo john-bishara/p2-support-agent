@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 683.5
+    "latency_ms": 683.5,
+    "prompt_sha256": "0576d33a735f2dd07ee54523cf794f9fedd4dc7e66ff4d8bbbb99b0de1e7cf2b"
   },
   "agent_steps": [
     {
@@ -51,7 +52,8 @@
         "cache_creation_input_tokens": 0,
         "cache_read_input_tokens": 0
       },
-      "latency_ms": 1121.1
+      "latency_ms": 1121.1,
+      "prompt_sha256": "c39a3672ae79f059a43c39d76a1bee55f617478a3de356c1cd0034374110b24f"
     },
     {
       "content": [
@@ -72,7 +74,8 @@
         "cache_creation_input_tokens": 0,
         "cache_read_input_tokens": 0
       },
-      "latency_ms": 2952.5
+      "latency_ms": 2952.5,
+      "prompt_sha256": "b7ecfe67e46c66d21d6693a308c34a7a0fd326ca3f3adba3cf0d02f6e100a040"
     }
   ]
 }

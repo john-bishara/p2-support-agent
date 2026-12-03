@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 428.1
+    "latency_ms": 428.1,
+    "prompt_sha256": "5e1b34c03a044705c66957ac53ec47d0200bf23c7086c999b54baacf08a7b71d"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nder Schlafsack Winter -15 (BO-SLEEP-005) ist für einen Komfortbereich bis -15 Grad ausgelegt.\\n\\nWeitere Angaben zur Komforttemperatur oder zur Grenztemperatur liegen mir derzeit nicht vor. Falls Sie dazu mehr wissen möchten, melden Sie sich gerne erneut.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2165.7
+    "latency_ms": 2165.7,
+    "prompt_sha256": "25b4a9676b677322dff68a115682040f59d33fcc66adb70bb248796e025d64b0"
   }
 }

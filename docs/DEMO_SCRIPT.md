@@ -21,7 +21,7 @@ cursor and the orange outline show what is being clicked or read. Read it calmly
 | 12 | Flow toggle to Agent | "In agent mode the model chooses the shop lookups itself, at most four tool calls, and the same checks run afterwards." |
 | 13 | Agent tool note outlined | "This replays the recorded live API run: for this order question the model chose to look up the order, then the tracking. The same checks run on its draft." |
 | 14 | Monitoring page | "Monitoring shows the outcome and timing of every run. Cost appears only when it is measured from real API usage." |
-| Outro card | Measured results and repo link | "In a measured live run, neither mode let a policy violation reach 'ready to approve', and all eight injection e-mails were handled safely. Pipeline mode costs about four hundredths of a cent per ticket. Agent mode was just as safe but handed more tickets to a person and cost 1.7 times as much, so the pipeline stays the default. I built this with Claude Code under my direction: I set the requirements and reviewed the spec, the tests and the results. The code is on GitHub." |
+| Outro card | Measured results and repo link | "In a measured live run, neither mode let a policy violation reach 'ready to approve', and all eight injection e-mails were handled safely. Pipeline mode costs about four hundredths of a cent per ticket. Agent mode was just as safe but handed more tickets to a person and cost 1.7 times as much, so the pipeline stays the default. Built with Claude Code under my direction: I set the requirements and reviewed the spec, the tests and the results. The code is on GitHub." |
 
 ## Recording it again
 

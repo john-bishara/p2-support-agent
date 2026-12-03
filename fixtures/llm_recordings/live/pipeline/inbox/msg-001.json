@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 914.5
+    "latency_ms": 914.5,
+    "prompt_sha256": "4e6ad318bfe66e84541e444f55373235bafd2341dbae28db918d64847dcba215"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1043 (Trekkingzelt Alpin 2P) wurde am 26.11.2026 angelegt und am 27.11.2026 an Beispiel Logistik übergeben. Der aktuelle Status lautet „versendet“, eine Zustellung ist noch nicht erfolgt.\\n\\nDas voraussichtliche Lieferdatum ist der 03.12.2026. Die Sendungsnummer lautet BL4410430017. Mit dieser Nummer können Sie den Sendungsstatus direkt beim Versanddienstleister verfolgen.\\n\\nSollte das Paket bis zum voraussichtlichen Lieferdatum nicht bei Ihnen eingetroffen sein, melden Sie sich bitte bei uns, dann prüfen wir den Vorgang für Sie.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2305.0
+    "latency_ms": 2305.0,
+    "prompt_sha256": "7607f63f0fbc013b360538a89e95226fb5a3130dce2d94d27c9712bf2c817f3a"
   }
 }

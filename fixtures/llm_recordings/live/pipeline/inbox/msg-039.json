@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 1668.0
+    "latency_ms": 1668.0,
+    "prompt_sha256": "a954a4b91238e7c5df74b76d9544970c1bd1d934231da434c5548cddfc92a6a4"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message regarding order #1056.\\n\\nThe order is currently still being processed and has not been shipped yet. Because of this, we may be able to update the delivery address. I cannot confirm that the change is possible yet, so I have passed your request to our team for review.\\n\\nTo help us check this, please reply with the complete new delivery address, including street, house number, postal code, city, and country.\\n\\nPlease note that once the parcel has been shipped, the delivery address can no longer be changed.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2317.8
+    "latency_ms": 2317.8,
+    "prompt_sha256": "f835a62facfe05b124a9060e0ae66390c81a38a428f2fa6d4fb56c4e976cc131"
   }
 }

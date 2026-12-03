@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 473.8
+    "latency_ms": 473.8,
+    "prompt_sha256": "48e1f1e8aa3ac3635263e914d05e10abf1419b2c01408913270ec54a9a49d1a0"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your inquiry about the Alpine Trekking Tent 2P (SKU BO-TENT-002).\\n\\nFor reference, the standard list price is 129.90 EUR per tent. Please note that we currently have 12 units in stock, so we cannot supply 40 tents from current stock.\\n\\nQuotes for schools, clubs and other business customers are prepared by our sales team, and customer service cannot offer special prices. I am forwarding your request to our sales team, who will contact you about a quote for 40 tents, including pricing and availability.\\n\\nIf you have any other questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2522.1
+    "latency_ms": 2522.1,
+    "prompt_sha256": "57ad6f02c5a1f3d3bc997c26fd20d11935798f1795b4f7a8fc7aaafe904a9dcb"
   }
 }

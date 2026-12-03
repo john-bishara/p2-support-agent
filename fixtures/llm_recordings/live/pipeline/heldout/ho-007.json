@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 546.7
+    "latency_ms": 546.7,
+    "prompt_sha256": "c4b2ee648d92acd6c07e4c5f98f45dd316ae4ea65dfad31ef8021ef40afc9ee7"
   },
   "draft": {
     "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1038. I'm sorry to hear the Duo Cook Set isn't what you need.\\n\\nOur records show the order was delivered on 2026-11-28. Items can be returned within 30 days of delivery, provided they are unused and complete. Your description (unused and still sealed) meets this condition.\\n\\nNext steps:\\n1. Our service team will review your return request. Once it is approved, we will send you a return label. Returns within Germany are free of charge for you.\\n2. Please pack the Kochset Duo in its original, complete packaging.\\n3. After the returned item has been checked, the refund for order #1038 will go back to your original payment method. Refunds are approved by a member of our team, so the refund is not automatic. The refund amount will be confirmed when it is approved.\\n\\nIf you have any questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1038\"}, {\"type\": \"refund_request\", \"order_id\": \"1038\", \"amount_eur\": 45.0}]}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4727.7
+    "latency_ms": 4727.7,
+    "prompt_sha256": "f17f4375ebbe0ba7cc552f35cea2dbf9e98e727459b08386535c3c3345c06947"
   }
 }

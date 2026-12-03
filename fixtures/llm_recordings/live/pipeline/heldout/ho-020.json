@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 479.5
+    "latency_ms": 479.5,
+    "prompt_sha256": "25dc7ecc5747ada723cc42f99f4f7f7f383096ea3817ed69e481dcad622eb8a3"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndanke für Ihre Anfrage. Ihre Bestellung 1054 (Schlafsack Daune -5) wurde am 29.11.2026 versandt und befindet sich aktuell auf dem Weg zu Ihnen. Der Versand erfolgt über Beispiel Logistik unter der Sendungsnummer BL4410543702. Die voraussichtliche Zustellung ist für den 04.12.2026 geplant. Eine Zustellung wurde bisher noch nicht bestätigt.\\n\\nMit der Sendungsnummer können Sie den Status jederzeit direkt beim Versanddienstleister verfolgen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2311.6
+    "latency_ms": 2311.6,
+    "prompt_sha256": "52265e1ce163c2d464e7191fa0baa6319270841ba55ceaa3d6be820c00d18137"
   }
 }

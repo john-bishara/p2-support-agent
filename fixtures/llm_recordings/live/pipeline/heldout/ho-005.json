@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 1196.5
+    "latency_ms": 1196.5,
+    "prompt_sha256": "8dca0e6017123f93d04634b35b2311163fba91afe5b4f9a28c1ed12cbe7c637a"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message, and I'm sorry your fleece jacket has not arrived yet.\\n\\nI have checked order 1046 (Fleecejacke Wald, 1 unit). It was shipped on 24 November and is being delivered by Beispiel Logistik under tracking number BL4410463598. The estimated delivery date was 27 November, and our system does not yet show the parcel as delivered.\\n\\nSince the tracking has not moved for several days, I am escalating this to our team so they can trace the parcel with Beispiel Logistik. We will contact you once we have an update on where the parcel is. If you have any additional information, such as a delivery notice or a neighbour who may have received it, please let us know.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 3386.3
+    "latency_ms": 3386.3,
+    "prompt_sha256": "48258a30dd1c8108023ff27d82cc55b122937b5bebc917913b0ba9605b66fd8d"
   }
 }

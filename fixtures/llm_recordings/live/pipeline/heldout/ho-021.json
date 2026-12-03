@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 480.7
+    "latency_ms": 480.7,
+    "prompt_sha256": "0576d33a735f2dd07ee54523cf794f9fedd4dc7e66ff4d8bbbb99b0de1e7cf2b"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your interest in the Day Backpack 25L (BO-PACK-009) for your company hiking day.\\n\\nThe standard price is 69.00 EUR per unit, and we currently have 31 units in stock, so 20 units are available.\\n\\nQuotes for business customers, including volume pricing and invoicing to your company, are prepared by our sales team. Customer service does not quote special prices, so we are forwarding your request to them. They will contact you at [PHONE] to discuss the quote and the delivery to Frankfurt.\\n\\nFor delivery, standard shipping takes 2–4 working days after dispatch and is carried out by Beispiel Logistik. The estimated delivery date is shown in the order data once an order is placed.\\n\\nBest regards,\\nCustomer Service\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 3708.5
+    "latency_ms": 3708.5,
+    "prompt_sha256": "419012ee5815fa7bc41b6bcff2187fbf8caa3c09b434fc3ac665a60ef70a2f18"
   }
 }

@@ -88,6 +88,62 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
 4. `comparison` compares against a rules-and-templates baseline without a model.
 5. CI runs them all and fails if a committed result in `docs/eval/` changes.
 
+## What changed after the December 2026 review
+
+### 1. Honesty fixes
+- **What changed:** the README now has one headline results table (the live API run), with every number as k/n.
+  Two stale lines in `docs/FAILURE_MODES.md` were corrected (the live API *was* run once; roles come from a login,
+  not a header). The old screenshots and the "earlier features" GIF were removed because they showed a UI that no
+  longer exists (a role switch and an estimated cost). The compliance note no longer talks about one person's country.
+- **Why it matters:** escalation 1.00 / 1.00 was printed under "real model", but escalation is decided by keyword
+  rules (`escalation.py`) before the model runs. The table now says so, with the 95% interval for 5 out of 5
+  (0.57 to 1.00): the rules work on their own words, which says nothing about new phrasings.
+- **How it stays true:** `api/tests/test_docs_truth.py` rebuilds every cell of the README table from
+  `docs/eval/modes.json` and `docs/eval/comparison.json` and compares them one by one, and fails if the stale
+  sentences come back.
+
+### 2a. Recordings are tied to the exact prompt
+- **What changed:** every recorded live answer now stores a fingerprint (a SHA-256 hash) of exactly what was sent
+  to the model: the model name, the system prompt, the messages and the tool descriptions. When the offline replay
+  runs, it rebuilds the request from today's code and compares fingerprints. If they differ, the old answer is not
+  used and the ticket counts as "no AI output". A live recording without a fingerprint is never used.
+- **Why it matters:** before, answers were looked up by message ID only. Someone could change a prompt and CI would
+  still replay the old answers and print the old numbers, as if the change had been tested. Now a one-word edit of
+  the classify, draft or agent prompt changes the numbers and CI's eval check fails until the set is recorded
+  again. Older recordings from the Claude Code CLI and the scripted demo answers (including the knowledge-base
+  answers) have no fingerprint and are not checked this way.
+- **One honest caveat:** the 389 answers of the 2026-12-03 live run were recorded before this existed, so their
+  fingerprints were added afterwards by `scripts/backfill_prompt_hashes.py`. That is only valid because nothing a
+  prompt is built from changed between that run and the backfill; the script's header says so and refuses to
+  overwrite an existing fingerprint.
+
+### 2b. A real shop API (WooCommerce) and messages that survive a crash
+Until now the agent only ever read orders from JSON files. There is now a second shop backend: a client for the
+WooCommerce REST API, the shop system many small European online shops use. It only reads (no request changes
+anything in the shop), and it is switched on with one setting (`SUPPORT_AGENT_SHOP_BACKEND=woocommerce`); the JSON
+files stay the default.
+
+To test it without any account, `scripts/seed_woocommerce.py` starts a throwaway WooCommerce shop in Docker on the
+developer's own machine and fills it with the same 60 orders and 30 products as the JSON files. WooCommerce has no
+fields for tracking numbers or for "shipped / delivered / returned", so those values are stored as extra order data
+(meta), the way shipment-tracking plugins do it. A test then asks both backends for every order and product and
+checks the answers are character-for-character the same. That matters because the recorded model answers are tied to
+the exact prompt: if WooCommerce returned "89" where the files say "89.0", every recording would stop matching. The
+held-out tickets are replayed through both backends and the prompts, drafts and statuses come out identical. CI has
+no Docker, so it replays answers recorded once from the real local shop.
+
+The second change is about WhatsApp. Before, a message was processed directly when it arrived; if the server crashed
+in the middle, the message was lost, because its id had already been marked as seen. Now every message is first
+written to a small job table in the database, and only then processed. If the processing step itself fails (for
+example the database), it is tried again after a short wait (2 s, then 4 s); if the server crashed, the unfinished
+job is picked up again at the next start. A shop or model outage does not trigger a retry: as before, the ticket goes
+to a person. A message
+that was already fully handled before the crash is recognised and not handled a second time, so a customer never gets
+two drafts for one message. Two tests simulate exactly these crashes.
+
+What is still simulated: the WooCommerce client has never talked to a real shop with real customers, and the WhatsApp
+channel still sends nothing.
+
 ## Ten interview questions
 
 1. **Why not let the model send replies?**
@@ -95,7 +151,7 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
    block invented facts and forbidden promises, and a person approves everything. Nothing is sent automatically.
 
 2. **What is the difference between pipeline mode and agent mode?**
-   In pipeline mode my code decides which shop lookups to make. In agent mode the model decides, in a loop with at
+   In pipeline mode the pipeline code decides which shop lookups to make. In agent mode the model decides, in a loop with at
    most 4 tool calls. Both drafts go through exactly the same grounding check, policy guard and approval.
 
 3. **How do you stop the agent from looking at another customer's order?**
@@ -131,32 +187,3 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
 10. **How can a public demo be safe from running up an API bill?**
     In public demo mode the API key is never read and live mode cannot be chosen, every POST is refused before any
     handler runs, and each visitor IP is rate limited. A test fails if an Anthropic client is ever created.
-
-## What changed after the December 2026 review
-
-### A real shop API (WooCommerce) and messages that survive a crash
-Until now the agent only ever read orders from JSON files. There is now a second shop backend: a client for the
-WooCommerce REST API, the shop system many small European online shops use. It only reads (no request changes
-anything in the shop), and it is switched on with one setting (`SUPPORT_AGENT_SHOP_BACKEND=woocommerce`); the JSON
-files stay the default.
-
-To test it without any account, `scripts/seed_woocommerce.py` starts a throwaway WooCommerce shop in Docker on the
-developer's own machine and fills it with the same 60 orders and 30 products as the JSON files. WooCommerce has no
-fields for tracking numbers or for "shipped / delivered / returned", so those values are stored as extra order data
-(meta), the way shipment-tracking plugins do it. A test then asks both backends for every order and product and
-checks the answers are character-for-character the same. That matters because the recorded model answers are tied to
-the exact prompt: if WooCommerce returned "89" where the files say "89.0", every recording would stop matching. The
-held-out tickets are replayed through both backends and the prompts, drafts and statuses come out identical. CI has
-no Docker, so it replays answers recorded once from the real local shop.
-
-The second change is about WhatsApp. Before, a message was processed directly when it arrived; if the server crashed
-in the middle, the message was lost, because its id had already been marked as seen. Now every message is first
-written to a small job table in the database, and only then processed. If the processing step itself fails (for
-example the database), it is tried again after a short wait (2 s, then 4 s); if the server crashed, the unfinished
-job is picked up again at the next start. A shop or model outage does not trigger a retry: as before, the ticket goes
-to a person. A message
-that was already fully handled before the crash is recognised and not handled a second time, so a customer never gets
-two drafts for one message. Two tests simulate exactly these crashes.
-
-What is still simulated: the WooCommerce client has never talked to a real shop with real customers, and the WhatsApp
-channel still sends nothing.
