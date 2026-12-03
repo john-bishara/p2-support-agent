@@ -217,3 +217,132 @@ def test_background_worker_processes_pending_jobs(tmp_path: Path) -> None:
     finally:
         worker.stop()
     assert queue.get(job.id).result == {"double": 4}
+
+
+# ---- review fixes: poison jobs, stuck jobs, a worker that never dies ----
+def raises(exc: Exception) -> Any:
+    def handler(_: dict[str, Any]) -> dict[str, Any]:
+        raise exc
+
+    return handler
+
+
+def test_a_job_that_keeps_crashing_the_process_is_failed_not_retried_forever(tmp_path: Path) -> None:
+    db = Database(tmp_path / "q.sqlite3")
+    queue = JobQueue(db, max_attempts=3)
+    job, _ = queue.enqueue("test", "poison", {"x": 1})
+    for _ in range(3):  # claimed, then the process dies (no fail/complete), then a restart recovers it
+        assert queue.claim() is not None
+        queue.recover_interrupted()
+    final = queue.get(job.id)
+    assert final.status == "failed" and final.attempts == 3
+    assert queue.claim() is None
+    events = [e for e in db.list_audit() if e["event"] == "job_failed"]
+    assert events and events[-1]["detail"]["job_id"] == job.id
+    assert events[-1]["detail"]["error"] == "interrupted too often"
+
+
+def test_a_lease_reclaims_a_job_stuck_in_processing(tmp_path: Path) -> None:
+    clock = Clock()
+    queue = JobQueue(Database(tmp_path / "q.sqlite3"), clock=clock)
+    job, _ = queue.enqueue("test", "m1", {})
+    assert queue.claim() is not None  # then its status write is lost: it stays `processing`
+    clock.now += timedelta(minutes=9)
+    assert queue.claim() is None  # still leased
+    clock.now += timedelta(minutes=2)
+    again = queue.claim()
+    assert again is not None and again.id == job.id and again.attempts == 2
+
+
+def test_a_stuck_job_over_max_attempts_is_failed_by_the_lease(tmp_path: Path) -> None:
+    clock = Clock()
+    queue = JobQueue(Database(tmp_path / "q.sqlite3"), max_attempts=1, clock=clock)
+    job, _ = queue.enqueue("test", "m1", {})
+    assert queue.claim() is not None
+    clock.now += timedelta(minutes=11)
+    assert queue.claim() is None and queue.get(job.id).status == "failed"
+
+
+def test_when_recording_the_result_raises_the_job_is_released_not_stuck(tmp_path: Path,
+                                                                       monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = Clock()
+    queue = JobQueue(Database(tmp_path / "q.sqlite3"), clock=clock)
+    job, _ = queue.enqueue("test", "m1", {})
+
+    def db_error(*_: Any, **__: Any) -> str:
+        raise OSError("database is locked")
+
+    monkeypatch.setattr(queue, "fail", db_error)
+    claimed = queue.claim()
+    assert claimed is not None
+    assert queue.run(claimed, raises(RuntimeError("handler broke"))).status == "pending"  # not stuck
+    monkeypatch.setattr(queue, "complete", db_error)
+    clock.now += timedelta(seconds=1)
+    claimed = queue.claim()
+    assert claimed is not None and queue.run(claimed, lambda _: {"ok": True}).status == "pending"
+    assert queue.get(job.id).attempts == 2
+
+
+def test_done_jobs_keep_key_and_result_but_not_the_message(tmp_path: Path) -> None:
+    queue = JobQueue(Database(tmp_path / "q.sqlite3"))
+    job, _ = queue.enqueue("whatsapp", "wamid.X", {"message": {"body": "Hallo, meine Nummer ist 0151 ..."}})
+    assert queue.drain(lambda _: {"message_id": "wa-1", "status": "needs_human"}) == 1
+    done = queue.get(job.id)
+    assert done.payload == {} and done.key == "whatsapp:wamid.X"
+    assert done.result == {"message_id": "wa-1", "status": "needs_human"}
+    raw = queue.db.query("SELECT payload FROM jobs WHERE id = ?", (job.id,))[0]["payload"]
+    assert "Hallo" not in raw
+
+
+def test_audit_records_only_the_exception_type(tmp_path: Path) -> None:
+    db = Database(tmp_path / "q.sqlite3")
+    queue = JobQueue(db)
+    queue.enqueue("test", "m1", {})
+    queue.drain(raises(ValueError("customer anna@example.org not found")))
+    details = [e["detail"] for e in db.list_audit() if e["event"].startswith("job_")]
+    assert "anna@example.org" not in json.dumps(details)
+    assert any(d.get("error") == "ValueError" for d in details)
+
+
+def test_worker_loop_survives_a_failing_audit_and_stops_only_on_stop(tmp_path: Path) -> None:
+    queue = JobQueue(Database(tmp_path / "q.sqlite3"))
+    calls = {"drain": 0}
+
+    def broken_drain(_: Any) -> int:
+        calls["drain"] += 1
+        raise RuntimeError("disk gone")
+
+    def broken_audit(*_: Any) -> None:
+        raise OSError("audit table gone too")
+
+    queue.drain = broken_drain  # type: ignore[method-assign]
+    queue.db.audit = broken_audit  # type: ignore[method-assign]
+    worker = Worker(queue, lambda p: p, interval_s=0.01)
+    worker.start()
+    try:
+        for _ in range(300):
+            if calls["drain"] >= 3:
+                break
+            time.sleep(0.01)
+        assert calls["drain"] >= 3 and worker._thread is not None and worker._thread.is_alive()
+    finally:
+        worker.stop()
+    assert worker._thread is not None and not worker._thread.is_alive()
+
+
+def test_app_lifespan_worker_processes_a_stored_job(wa_settings: Settings) -> None:
+    from fastapi.testclient import TestClient
+
+    from support_agent.app import create_app
+
+    inbound, _ = whatsapp.parse_webhook(json.loads(payload("01-order-status")))
+    message = whatsapp.to_pipeline_message(inbound[0], {})
+    with TestClient(create_app(wa_settings)) as client:  # runs the lifespan: the background worker starts
+        jobs = client.app.state.jobs
+        job, _ = jobs.enqueue("whatsapp", inbound[0].wamid, {"type": "image", "message": message})
+        for _ in range(100):
+            if jobs.get(job.id).status == "done":
+                break
+            time.sleep(0.1)
+        assert jobs.get(job.id).status == "done"
+        assert client.app.state.pipeline.db.get_message(message["id"])["status"] == "needs_human"

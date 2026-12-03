@@ -6,7 +6,10 @@
    runs the handler and marks it `done`. A handler error puts the job back to `pending` with exponential backoff
    (base_delay_s, 2x, 4x ...) until max_attempts, then `failed` (a person must look at it).
 3. RECOVER: a job still `processing` at start-up was cut off by a crash or restart. It goes back to `pending` and is
-   picked up again. This assumes ONE API process (as the Intercom write-back recovery in app.py does).
+   picked up again. This assumes ONE API process (as the Intercom write-back recovery in app.py does). While the
+   process runs, a lease does the same: a job `processing` for more than LEASE_S (10 min) is claimed again. A job
+   that has used up max_attempts (e.g. it crashed the process each time) becomes `failed` instead.
+4. Once `done`, the stored message is dropped from the job (payload '{}'); the key and the result stay.
 
 This is at-least-once execution: a crash after the handler finished but before `done` was written runs the handler
 again. The handler must therefore be idempotent; the WhatsApp handler (app.py) skips a message that is already
@@ -18,6 +21,7 @@ Statuses: pending -> processing -> done | pending (retry) | failed.
 from __future__ import annotations
 
 import json
+import logging
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -45,6 +49,8 @@ CREATE INDEX IF NOT EXISTS jobs_ready ON jobs(status, next_attempt_at);
 
 STATUSES = ("pending", "processing", "done", "failed")
 Handler = Callable[[dict[str, Any]], dict[str, Any]]
+log = logging.getLogger(__name__)
+LEASE_S = 600.0  # a `processing` job untouched this long is taken again (its status write was lost)
 
 
 @dataclass(frozen=True)
@@ -70,11 +76,12 @@ def _iso(ts: datetime) -> str:
 
 
 class JobQueue:
-    def __init__(self, db: Database, max_attempts: int = 3, base_delay_s: float = 2.0,
+    def __init__(self, db: Database, max_attempts: int = 3, base_delay_s: float = 2.0, lease_s: float = LEASE_S,
                  clock: Callable[[], datetime] = lambda: datetime.now(UTC)) -> None:
         self.db = db
         self.max_attempts = max_attempts
         self.base_delay_s = base_delay_s
+        self.lease_s = lease_s
         self._clock = clock
         with db.lock:
             db._conn.executescript(SCHEMA)
@@ -107,44 +114,72 @@ class JobQueue:
 
     # ---- process ----
     def claim(self, job_id: int | None = None) -> Job | None:
-        """Atomically move one ready job (or the given one, if still pending) to `processing`."""
-        now = _iso(self._clock())
+        """Atomically move one ready job (or the given one) to `processing`. Ready = `pending` and due, or
+        `processing` for longer than the lease (its status write was lost). A job that has used up max_attempts is
+        marked `failed` instead of being run again."""
+        now = self._clock()
+        now_s, stale_s = _iso(now), _iso(now - timedelta(seconds=self.lease_s))
+        ready = ("((status = 'pending' AND next_attempt_at <= ?) OR (status = 'processing' AND updated_at <= ?))")
         with self.db.lock:
-            if job_id is None:
-                rows = self.db.query("SELECT id FROM jobs WHERE status = 'pending' AND next_attempt_at <= ? "
-                                     "ORDER BY next_attempt_at, id LIMIT 1", (now,))
+            while True:
+                if job_id is None:
+                    rows = self.db.query(f"SELECT id, attempts, idempotency_key FROM jobs WHERE {ready} "  # noqa: S608
+                                         "ORDER BY next_attempt_at, id LIMIT 1", (now_s, stale_s))
+                else:
+                    rows = self.db.query(f"SELECT id, attempts, idempotency_key FROM jobs WHERE id = ? "  # noqa: S608
+                                         f"AND {ready}", (job_id, now_s, stale_s))
                 if not rows:
                     return None
-                job_id = int(rows[0]["id"])
-            cur = self.db.execute("UPDATE jobs SET status = 'processing', attempts = attempts + 1, updated_at = ? "
-                                  "WHERE id = ? AND status = 'pending' AND next_attempt_at <= ?",
-                                  (now, job_id, now))
-            return self.get(job_id) if cur.rowcount == 1 else None
+                row = rows[0]
+                if int(row["attempts"]) >= self.max_attempts:  # e.g. it crashed the process every time
+                    self._give_up(int(row["id"]), str(row["idempotency_key"]), int(row["attempts"]),
+                                  "interrupted too often")
+                    if job_id is not None:
+                        return None
+                    continue
+                cur = self.db.execute(f"UPDATE jobs SET status = 'processing', attempts = attempts + 1, "  # noqa: S608
+                                      f"updated_at = ? WHERE id = ? AND {ready}", (now_s, row["id"], now_s, stale_s))
+                return self.get(int(row["id"])) if cur.rowcount == 1 else None
 
     def complete(self, job: Job, result: dict[str, Any]) -> None:
-        self.db.execute("UPDATE jobs SET status = 'done', result = ?, last_error = NULL, updated_at = ? WHERE id = ?",
+        """Done: keep the key and the result, drop the stored message (it lives on in the message record)."""
+        self.db.execute("UPDATE jobs SET status = 'done', payload = '{}', result = ?, last_error = NULL, "
+                        "updated_at = ? WHERE id = ?",
                         (json.dumps(result, ensure_ascii=False), _iso(self._clock()), job.id))
         self.db.audit("job_done", {"job_id": job.id, "key": job.key, "attempts": job.attempts, **result})
 
-    def fail(self, job: Job, error: str) -> str:
-        """Record a handler error: retry later with exponential backoff, or give up after max_attempts."""
+    def fail(self, job: Job, error_type: str, detail: str = "") -> str:
+        """Record a handler error: retry later with exponential backoff, or give up after max_attempts. The audit log
+        gets the exception type only (a message can carry customer data); the job row keeps the detail."""
         now = self._clock()
         if job.attempts >= self.max_attempts:
             status, next_at = "failed", now
         else:
             status, next_at = "pending", now + timedelta(seconds=self.base_delay_s * 2 ** (job.attempts - 1))
+        error = f"{error_type}: {detail}" if detail else error_type
         self.db.execute("UPDATE jobs SET status = ?, last_error = ?, next_attempt_at = ?, updated_at = ? "
                         "WHERE id = ?", (status, error[:500], _iso(next_at), _iso(now), job.id))
         self.db.audit("job_failed" if status == "failed" else "job_retry_scheduled",
-                      {"job_id": job.id, "key": job.key, "attempts": job.attempts, "error": error[:200]})
+                      {"job_id": job.id, "key": job.key, "attempts": job.attempts, "error": error_type})
         return status
 
+    def _give_up(self, job_id: int, key: str, attempts: int, reason: str) -> None:
+        now = _iso(self._clock())
+        self.db.execute("UPDATE jobs SET status = 'failed', last_error = ?, updated_at = ? WHERE id = ?",
+                        (reason, now, job_id))
+        self.db.audit("job_failed", {"job_id": job_id, "key": key, "attempts": attempts, "error": reason})
+
     def recover_interrupted(self) -> int:
-        """Start-up only (one API process): a job left `processing` was cut off; make it pending again now."""
+        """Start-up only (one API process): a job left `processing` was cut off. It becomes pending again, or
+        `failed` once it has used up max_attempts (a message that crashes the process must not loop forever)."""
         now = _iso(self._clock())
         with self.db.lock:
-            rows = self.db.query("SELECT id, idempotency_key FROM jobs WHERE status = 'processing'")
+            rows = self.db.query("SELECT id, idempotency_key, attempts FROM jobs WHERE status = 'processing'")
             for r in rows:
+                if int(r["attempts"]) >= self.max_attempts:
+                    self._give_up(int(r["id"]), str(r["idempotency_key"]), int(r["attempts"]),
+                                  "interrupted too often")
+                    continue
                 self.db.execute("UPDATE jobs SET status = 'pending', next_attempt_at = ?, updated_at = ?, "
                                 "last_error = 'interrupted by a restart' WHERE id = ?", (now, now, r["id"]))
                 self.db.audit("job_recovered", {"job_id": r["id"], "key": r["idempotency_key"]})
@@ -152,16 +187,32 @@ class JobQueue:
 
     def run(self, job: Job, handler: Handler) -> Job:
         """Run the handler for a claimed job. Exceptions become a retry or a failure; a BaseException (process
-        killed, interpreter exit) is not caught, so the job stays `processing` and is recovered on restart."""
+        killed, interpreter exit) is not caught, so the job stays `processing` and is recovered on restart or by the
+        lease. If recording the outcome itself fails (e.g. a database error), the job is released for a retry; if
+        even that fails, the lease reclaims it."""
         try:
             result = handler(job.payload)
         except Exception as exc:
-            self.fail(job, f"{type(exc).__name__}: {exc}")
+            error_type, detail = type(exc).__name__, str(exc)
+            self._record(job, lambda: self.fail(job, error_type, detail))
         else:
-            self.complete(job, result)
+            self._record(job, lambda: self.complete(job, result))
         after = self.get(job.id)
         assert after is not None
         return after
+
+    def _record(self, job: Job, write: Callable[[], object]) -> None:
+        try:
+            write()
+        except Exception as exc:
+            log.warning("job %s: recording the outcome failed (%s); releasing it", job.id, type(exc).__name__)
+            try:
+                now = _iso(self._clock())
+                self.db.execute("UPDATE jobs SET status = 'pending', next_attempt_at = ?, updated_at = ?, "
+                                "last_error = ? WHERE id = ? AND status = 'processing'",
+                                (now, now, f"outcome not recorded ({type(exc).__name__})", job.id))
+            except Exception:
+                log.exception("job %s: release failed too; the lease will reclaim it", job.id)
 
     def drain(self, handler: Handler) -> int:
         """Process every job that is ready now. Returns how many were run."""
@@ -195,6 +246,9 @@ class Worker:
         while not self._stop.is_set():
             try:
                 self.queue.drain(self.handler)
-            except Exception as exc:  # never let the loop die; the job itself stays visible in the table
-                self.queue.db.audit("job_worker_error", {"error": f"{type(exc).__name__}"})
+            except Exception as exc:  # never let the loop die: it ends only through stop()
+                try:
+                    self.queue.db.audit("job_worker_error", {"error": type(exc).__name__})
+                except Exception:
+                    log.exception("jobs worker: %s, and the audit log could not be written", type(exc).__name__)
             self._stop.wait(self.interval_s)
