@@ -18,6 +18,7 @@ from .approvals import ApprovalError
 from .config import Settings, load_settings
 from .mcp_actions import ActionTools
 from .pipeline import Pipeline, render_customer_reply
+from .ratelimit import RateLimiter
 
 ALLOWED_ORIGINS = {"http://localhost:3002", "http://127.0.0.1:3002"}
 EMAIL_PATTERN = r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+$"
@@ -71,7 +72,10 @@ class RejectIn(BaseModel):
 
 
 def session_role(request: Request) -> str | None:
-    """The logged-in user (= role) from the signed session cookie, or None. Never from a request header."""
+    """The logged-in user (= role) from the signed session cookie, or None. Never from a request header.
+    Public read-only demo: every visitor reads as `agent` (no login), and every change is refused by the middleware."""
+    if request.app.state.public_demo:
+        return "agent"
     return auth.read_session(request.cookies.get(auth.COOKIE_NAME), request.app.state.session_secret)
 
 
@@ -103,6 +107,7 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
     throttle = auth.LoginThrottle()
 
     app.state.session_secret = secret
+    app.state.public_demo = settings.public_demo
     app.state.pipeline = pipeline
     app.state.intercom = intercom_client or build_intercom_client(settings)
     allowed_hosts = set(settings.host_allowlist)
@@ -110,10 +115,29 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
     customers_by_phone = {whatsapp.digits(o["customer"].get("phone", "")): o["customer"] for o in orders
                           if whatsapp.digits(o["customer"].get("phone", ""))}
 
+    limiter = RateLimiter(settings.rate_limit_per_min) if settings.rate_limit_per_min > 0 else None
+
+    def client_ip(request: Request) -> str:
+        if settings.client_ip_header:  # set by the demo's own reverse proxy (DEPLOY.md); the last hop is ours
+            value = request.headers.get(settings.client_ip_header, "")
+            if value:
+                return value.split(",")[-1].strip()[:64]
+        return request.client.host if request.client else "unknown"
+
+    if settings.public_demo and not pipeline.db.list_messages():
+        # The visitor cannot ingest (read-only), so the recorded demo inbox is processed once at start-up.
+        files = sorted((settings.fixtures_dir / "inbox").glob("msg-*.json"))
+        pipeline.ingest([MessageIn.model_validate_json(p.read_text(encoding="utf-8")).model_dump() for p in files])
+
     @app.middleware("http")
     async def security(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         if request.headers.get("host", "") not in allowed_hosts:
             return JSONResponse({"detail": "invalid host header"}, status_code=400)
+        if settings.public_demo and request.method not in ("GET", "HEAD", "OPTIONS"):
+            return JSONResponse({"detail": "read-only public demo: nothing can be changed here"}, status_code=403)
+        if limiter and request.url.path != "/api/health" and not limiter.allow(client_ip(request)):
+            return JSONResponse({"detail": "too many requests: try again in a minute"}, status_code=429,
+                                headers={"Retry-After": "60"})
         origin = request.headers.get("origin")
         if request.method not in ("GET", "HEAD", "OPTIONS") and origin is not None and origin not in ALLOWED_ORIGINS:
             return JSONResponse({"detail": "cross-origin request refused"}, status_code=403)
@@ -168,9 +192,9 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
         return response
 
     @app.get("/api/auth/me")
-    def me(session: SessionRole) -> dict[str, str]:
+    def me(session: SessionRole) -> dict[str, Any]:
         role = check_role(session)
-        return {"user": role, "role": role}
+        return {"user": role, "role": role, "read_only": settings.public_demo}
 
     @app.get("/api/mode")
     def mode() -> dict[str, Any]:
@@ -178,7 +202,7 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
                  "claude-cli": "LIVE (Claude Code CLI, developer's own subscription: local testing only)"}.get(
             settings.mode, "OFFLINE (recorded AI)")
         return {"mode": settings.mode, "label": label, "note": settings.mode_note, "flow": settings.flow,
-                "demo_logins": settings.demo_logins}
+                "demo_logins": settings.demo_logins, "public_demo": settings.public_demo}
 
     @app.post("/api/messages/ingest")
     def ingest(session: SessionRole, body: IngestIn) -> dict[str, Any]:

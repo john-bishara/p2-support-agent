@@ -96,6 +96,10 @@ class Settings:
     intercom_client_secret: str = ""
     intercom_admin_id: str = ""
     intercom_base_url: str = "https://api.intercom.io"
+    # Public read-only demo (criterion F): forced offline, every change refused, per-IP rate limit. See DEPLOY.md.
+    public_demo: bool = False
+    rate_limit_per_min: int = 0  # 0 = off; requests per client IP per minute
+    client_ip_header: str = ""  # e.g. "X-Forwarded-For" behind the demo's reverse proxy; empty = the socket peer
     # Login (auth.py). Hashes: "scrypt$salt$hash" from `python -m support_agent.auth hash`. A missing secret means a
     # random one per process (sessions end on restart). demo_logins=True enables the known local demo passwords.
     session_secret: str = ""
@@ -129,6 +133,10 @@ def load_settings() -> Settings:
     env = os.environ
     requested = env.get("SUPPORT_AGENT_MODE", "offline").strip().lower()
     mode, note = "offline", ""
+    public_demo = env.get("SUPPORT_AGENT_PUBLIC_DEMO", "") == "1"
+    if public_demo:
+        # Never a paid call: the API key is not even looked at, and no live mode can be chosen.
+        requested, note = "offline", "public read-only demo: recorded AI answers only"
     if requested == "live":
         if env.get("ANTHROPIC_API_KEY"):
             mode = "live"
@@ -141,7 +149,7 @@ def load_settings() -> Settings:
             note = "claude-cli mode requested but the claude CLI is not on PATH (e.g. in Docker): running offline"
     flow = env.get("SUPPORT_AGENT_FLOW", "pipeline").strip().lower()
     base = Settings()
-    return base.with_overrides(
+    settings = base.with_overrides(
         mode=mode,
         mode_note=note,
         flow=flow if flow in ("pipeline", "agent") else "pipeline",
@@ -165,3 +173,10 @@ def load_settings() -> Settings:
         demo_logins=env.get("SUPPORT_AGENT_DEMO_LOGINS", "") == "1",
         cookie_secure=env.get("SUPPORT_AGENT_COOKIE_SECURE", "") == "1",
     )
+    if public_demo:  # no channel secrets, no demo passwords, no write-back on a public host
+        settings = settings.with_overrides(
+            public_demo=True, demo_logins=False, whatsapp_app_secret="", whatsapp_verify_token="",
+            intercom_access_token="", intercom_client_secret="", intercom_admin_id="",
+            rate_limit_per_min=int(env.get("SUPPORT_AGENT_RATE_LIMIT_PER_MIN", "60")),
+            client_ip_header=env.get("SUPPORT_AGENT_CLIENT_IP_HEADER", ""))
+    return settings

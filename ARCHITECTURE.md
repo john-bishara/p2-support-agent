@@ -153,6 +153,12 @@ cookie (8 h); a client header cannot set it.
 - API_URL (ui -> api proxy target)
 - SUPPORT_AGENT_WHATSAPP_APP_SECRET (HMAC key for X-Hub-Signature-256; unset = webhook answers 503),
   SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN (GET handshake). compose.yaml passes both through; with no secret set the channel refuses every request.
+- SUPPORT_AGENT_FLOW=pipeline|agent (default for ingest without a flow)
+- Login: SUPPORT_AGENT_SESSION_SECRET, SUPPORT_AGENT_AGENT_PASSWORD_HASH, SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH,
+  SUPPORT_AGENT_DEMO_LOGINS=1 (local demo passwords), SUPPORT_AGENT_COOKIE_SECURE=1 (HTTPS)
+- Intercom: INTERCOM_ACCESS_TOKEN, INTERCOM_CLIENT_SECRET, INTERCOM_ADMIN_ID, INTERCOM_BASE_URL
+- Public demo: SUPPORT_AGENT_PUBLIC_DEMO=1 (forced offline, every POST refused, inbox preloaded, no login),
+  SUPPORT_AGENT_RATE_LIMIT_PER_MIN, SUPPORT_AGENT_CLIENT_IP_HEADER. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 
 ## Model modes

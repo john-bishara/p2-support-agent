@@ -9,8 +9,11 @@ function apiBase(): string {
 }
 
 // DNS-rebinding and CSRF defence: only our own hostnames, and state-changing requests only same-origin JSON.
-const ALLOWED_HOSTS = new Set(["localhost:3002", "127.0.0.1:3002", "ui:3002"]);
-const ALLOWED_ORIGINS = new Set(["http://localhost:3002", "http://127.0.0.1:3002"]);
+// PUBLIC_HOST (the public demo's domain, see docs/DEPLOY.md) is added when set.
+const PUBLIC_HOST = process.env.PUBLIC_HOST ?? "";
+const ALLOWED_HOSTS = new Set(["localhost:3002", "127.0.0.1:3002", "ui:3002", ...(PUBLIC_HOST ? [PUBLIC_HOST] : [])]);
+const ALLOWED_ORIGINS = new Set(["http://localhost:3002", "http://127.0.0.1:3002",
+  ...(PUBLIC_HOST ? [`https://${PUBLIC_HOST}`] : [])]);
 
 function refuse(detail: string, status: number): NextResponse {
   return NextResponse.json({ detail }, { status });
@@ -33,8 +36,14 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   const headers = new Headers({ "content-type": "application/json" });
   const cookie = req.headers.get("cookie");
   if (cookie) headers.set("cookie", cookie); // the signed session cookie; the API checks it
+  const forwarded = req.headers.get("x-forwarded-for"); // set by the demo's reverse proxy; used for the rate limit
+  if (forwarded) headers.set("x-forwarded-for", forwarded);
+  for (const name of ["x-hub-signature", "x-hub-signature-256"]) { // Intercom / WhatsApp webhook signatures
+    const value = req.headers.get(name);
+    if (value) headers.set(name, value);
+  }
   const init: RequestInit = { method: req.method, headers, cache: "no-store", redirect: "manual" };
-  if (req.method === "POST") init.body = await req.text();
+  if (req.method === "POST") init.body = await req.arrayBuffer(); // raw bytes: webhook signatures cover them
   try {
     const upstream = await fetch(`${apiBase()}/api/${joined}`, init);
     const out = new NextResponse(await upstream.text(), {
@@ -49,4 +58,4 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
   }
 }
 
-export { proxy as GET, proxy as POST };
+export { proxy as GET, proxy as HEAD, proxy as POST };

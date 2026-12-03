@@ -45,6 +45,7 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
 | Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |
+| Hosted public demo | Ready to deploy (read-only, recorded answers, rate limited; `compose.public.yaml`), not deployed yet |
 | Sending replies / paying refunds | Never: approved items are written to `outbox/` only |
 
 ## How it works

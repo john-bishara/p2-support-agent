@@ -74,6 +74,7 @@ export default function ReviewBench() {
   const [session, setSession] = useState<Session | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
   const role: Role = session?.role ?? "agent";
+  const readOnly = Boolean(session?.read_only); // public demo: look around, change nothing
   const [flow, setFlow] = useState<Flow>("pipeline");
   const [{ messages, approvals, outbox, audit }, setBench] = useState<BenchData>({
     messages: [], approvals: [], outbox: [], audit: [],
@@ -162,13 +163,13 @@ export default function ReviewBench() {
           >
             {mode?.label ?? "…"}
           </span>
-          {session && (
+          {session && !readOnly && (
             <span className="flex items-center gap-2 text-sm" data-testid="signed-in">
               Signed in as <strong>{roleLabel(session.role)}</strong>
               <button type="button" onClick={signOut} className="font-bold text-glacier underline underline-offset-2">Sign out</button>
             </span>
           )}
-          {session && (<>
+          {session && !readOnly && (<>
           <fieldset className="flex rounded-lg border border-line bg-panel p-0.5" data-testid="flow-toggle">
             <legend className="sr-only">Flow</legend>
             {FLOWS.map((f) => (
@@ -185,6 +186,13 @@ export default function ReviewBench() {
           </>)}
         </div>
       </header>
+
+      {readOnly && (
+        <p role="status" data-testid="public-demo" className="mt-4 rounded-md bg-glacier-soft px-3 py-2 text-sm text-glacier">
+          <strong>Read-only public demo.</strong> The 40 sample messages were checked with recorded AI answers. You can open
+          every draft and its evidence; approving, rejecting and loading are turned off here.
+        </p>
+      )}
 
       {authChecked && !session && <LoginPanel demo={Boolean(mode?.demo_logins)} onSignIn={signIn} />}
 
@@ -238,7 +246,7 @@ export default function ReviewBench() {
             message={selected}
             approvals={approvals}
             role={role}
-            busy={busy}
+            busy={busy || readOnly}
             onApproveDraft={(m) => run(() => api.approveDraft(m.draft!.id), "Reply saved to the outbox. Nothing was sent.")}
             onRejectDraft={(m) => run(() => api.rejectDraft(m.draft!.id), "Reply rejected.")}
             onApprove={approveRequest}
@@ -252,7 +260,7 @@ export default function ReviewBench() {
             {pending.length === 0 ? <p className="text-sm text-moss">Nothing is waiting for approval.</p> : (
               <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
                 {pending.map((a) => (
-                  <ApprovalRow key={a.id} a={a} role={role} busy={busy} compact
+                  <ApprovalRow key={a.id} a={a} role={role} busy={busy || readOnly} compact
                     onApprove={approveRequest} onReject={rejectRequest} />
                 ))}
               </ul>

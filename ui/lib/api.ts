@@ -94,7 +94,7 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
   return data as T;
 }
 
-export type Session = { user: Role; role: Role };
+export type Session = { user: Role; role: Role; read_only?: boolean };
 
 export const api = {
   mode: () => call<{ mode: string; label: string; note: string; flow: Flow; demo_logins: boolean }>("mode"),
