@@ -1,10 +1,12 @@
 """ONE-OFF (run once on 2026-12-03): add `prompt_sha256` to the live-run recordings made before request hashing
 existed (fixtures/llm_recordings/live/).
 
-Why this is safe for those recordings only: the live run was recorded and committed in c4fd23a, and
-`git diff c4fd23a -- api/src config fixtures/orders.json fixtures/products.json fixtures/policies fixtures/kb`
-shows no change to anything a prompt is built from (system prompts, tool descriptions, masking, fixtures). So the
-requests rebuilt today are the requests sent then, and their hash can be written next to the answer.
+Why this is acceptable for those recordings only: the live run was recorded and committed in c4fd23a. Since then
+`git diff c4fd23a -- config fixtures` shows no change, and in api/src only app.py, auth.py, costs.py, intercom.py,
+a demo note in config.py and the hashing code in llm.py/agent.py changed: nothing a prompt is built from (system
+prompts, tool descriptions, masking, grounding, the policy search). So the requests rebuilt today should be the
+requests sent then. This is the builder's statement, checked by reading the diff; the script cannot prove that the
+run itself used exactly c4fd23a's code. It stamps with the default model (claude-haiku-5-5), the model of the run.
 
 Do NOT run this after a prompt change: that would stamp old answers as fresh. New recordings get their hash when
 they are recorded (AnthropicLLM / LiveAgentModel); this script refuses to overwrite an existing hash.
@@ -57,7 +59,8 @@ class StampingAgentModel(agent.RecordedAgentModel):
 
 
 def main() -> None:
-    settings = load_settings().with_overrides(reference_date=FIXTURE_REFERENCE_DATE, mode="offline")
+    settings = load_settings().with_overrides(reference_date=FIXTURE_REFERENCE_DATE, mode="offline",
+                                              live_model="claude-haiku-5-5")
     root = settings.fixtures_dir / "llm_recordings"
     for name in SETS:
         for flow in FLOWS:

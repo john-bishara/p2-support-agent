@@ -8,7 +8,8 @@ Every answer carries its source (`source_of(answer)`), so the UI shows per answe
 downstream.
 
 Stale recordings: a live recording stores `prompt_sha256`, the hash of what was sent (model, system prompt, messages,
-tool definitions; `request_key`). On replay the same hash is computed from today's prompt. If they differ (someone
+tool definitions; `request_key`; max_tokens is left out). A live recording without a hash is never replayed.
+On replay the same hash is computed from today's prompt. If they differ (someone
 edited a prompt, a tool description, the model or the data the prompt is built from), the recording is not used:
 the answer is empty ("stale recording: re-record"), so the eval numbers change and CI's eval check fails. Older
 recordings without a hash (the Claude Code CLI and scripted ones) are replayed as before; they are not checked.
@@ -79,7 +80,8 @@ STALE = "none: stale recording (the prompt, model or tools changed since it was 
 
 def request_key(model: str, system: str, messages: list[dict[str, Any]],
                 tools: list[dict[str, Any]] | None = None) -> str:
-    """sha256 of exactly what a model call sends: model, system prompt, messages and tool definitions."""
+    """sha256 of what decides a model call's answer: model, system prompt, messages and tool definitions.
+    max_tokens is left out (a constant per call kind here); changing it does not make a recording stale."""
     blob = json.dumps({"model": model, "system": system, "messages": messages, "tools": tools or []},
                       sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
@@ -122,7 +124,10 @@ class RecordedLLM:
             return Answer("", "none: no recorded AI output for this message (offline mode replays recordings "
                               "of the fixture messages only)")
         expected = rec[kind].get("prompt_sha256")
-        if expected is not None and expected != prompt_key(self.model or str(rec.get("model", "")), prompt):
+        # A live (Anthropic API) recording must carry its hash: one without it cannot be checked, so it is not used.
+        unhashed_live = expected is None and rec.get("source") == "anthropic-api"
+        if unhashed_live or (expected is not None
+                             and expected != prompt_key(self.model or str(rec.get("model", "")), prompt)):
             self.stale.append((message_id, kind))
             return Answer("", STALE)
         origin = ", ".join(str(rec[k]) for k in ("source", "model") if rec.get(k))

@@ -244,8 +244,9 @@ class RecordedAgentModel:
             return AgentStep([], "none: recording has no step for this turn", None, None)
         s = steps[turn]
         expected = s.get("prompt_sha256")
-        if expected is not None and expected != request_key(self.model or str(data.get("model", "")), system,
-                                                            messages, tools):
+        unhashed_live = expected is None and data.get("source") == "anthropic-api"  # cannot be checked: not used
+        if unhashed_live or (expected is not None and expected != request_key(
+                self.model or str(data.get("model", "")), system, messages, tools)):
             self.stale.append((message_id, turn))
             return AgentStep([], STALE, None, None)
         origin = ", ".join(str(data[k]) for k in ("source", "model") if data.get(k))

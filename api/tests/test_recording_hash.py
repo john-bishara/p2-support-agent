@@ -74,6 +74,71 @@ def test_every_live_heldout_recording_matches_todays_prompts(settings: Settings,
     llm = RecordedLLM(rec, s.data_dir / "log.jsonl", s.live_model)
     model = agent.RecordedAgentModel(rec, s.live_model)
     run_set(s, flow, "heldout", f"{LIVE_DIR}/{flow}/heldout", llm=llm, agent_model=model)
-    hashed = [json.loads(p.read_text(encoding="utf-8")) for p in rec.glob("*.json")]
-    assert all("prompt_sha256" in (d.get("classify") or {}) for d in hashed)
     assert llm.stale == [] and model.stale == []
+
+
+def test_every_recorded_live_call_carries_a_hash(settings: Settings) -> None:
+    calls = 0
+    for path in (settings.fixtures_dir / "llm_recordings" / LIVE_DIR).rglob("*.json"):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for kind in ("classify", "draft"):
+            if isinstance(data.get(kind), dict):
+                calls += 1
+                assert "prompt_sha256" in data[kind], (path, kind)
+        for turn, step in enumerate(data.get("agent_steps") or []):
+            calls += 1
+            assert "prompt_sha256" in step, (path, turn)
+    assert calls == 389
+
+
+def test_a_live_recording_without_a_hash_is_not_replayed(tmp_path: Path) -> None:
+    _write(tmp_path / "m-001.json", {"source": "anthropic-api", "model": "m", "classify": {"raw": "x"},
+                                     "agent_steps": [{"content": [{"type": "text", "text": "x"}]}]})
+    llm = RecordedLLM(tmp_path, tmp_path / "log.jsonl", "m")
+    assert llm.classify("m-001", PROMPT) == "" and llm.stale == [("m-001", "classify")]
+    step = agent.RecordedAgentModel(tmp_path, "m").step("m-001", 0, "s", [], [])
+    assert step.content == [] and step.source == STALE
+
+
+def test_a_live_agent_run_with_a_tool_turn_replays_with_matching_hashes(tmp_path: Path,
+                                                                         monkeypatch: pytest.MonkeyPatch) -> None:
+    """Record turn 0 (a tool call) and turn 1 (the answer) through LiveAgentModel, then replay both turns."""
+    import sys
+    import types
+
+    turns = [[{"type": "tool_use", "id": "t1", "name": "get_order", "input": {"order_id": "1043"}}],
+             [{"type": "text", "text": "ok"}]]
+
+    class _Block:
+        def __init__(self, data: dict) -> None:
+            self.data, self.type = data, data["type"]
+
+        def model_dump(self, **_: object) -> dict:
+            return dict(self.data)
+
+    class _Messages:
+        n = 0
+
+        def create(self, **kw: object) -> object:
+            content = turns[_Messages.n]
+            _Messages.n += 1
+            return types.SimpleNamespace(content=[_Block(b) for b in content], stop_reason="end_turn",
+                                         usage=types.SimpleNamespace(input_tokens=5, output_tokens=1),
+                                         model="claude-haiku-5-5")
+
+    monkeypatch.setitem(sys.modules, "anthropic",
+                        types.SimpleNamespace(Anthropic=lambda **kw: types.SimpleNamespace(messages=_Messages())))
+    s = Settings(data_dir=tmp_path / "data", outbox_dir=tmp_path / "outbox", mode="live")
+    tools = [{"name": "get_order", "description": "d", "input_schema": {"type": "object"}}]
+
+    def converse(model: object) -> list[object]:
+        messages: list[dict] = [{"role": "user", "content": "Wo ist 1043?"}]
+        first = model.step("a-001", 0, "sys", tools, messages)  # type: ignore[attr-defined]
+        messages = [*messages, {"role": "assistant", "content": first.content},
+                    {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t1", "content": "{}"}]}]
+        return [first, model.step("a-001", 1, "sys", tools, messages)]  # type: ignore[attr-defined]
+
+    live = converse(agent.LiveAgentModel(s, record_dir=tmp_path / "rec"))
+    replay_model = agent.RecordedAgentModel(tmp_path / "rec", s.live_model)
+    replay = converse(replay_model)
+    assert replay_model.stale == [] and [r.content for r in replay] == [x.content for x in live]
