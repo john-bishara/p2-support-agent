@@ -1,5 +1,7 @@
 # Guarded Support & Order Agent
 
+[![ci](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml)
+
 An AI assistant for the customer-service teams of small DACH/EU online shops and B2B suppliers (DE/EN). It drafts
 replies to order, delivery and return questions **from the shop's own order data and policies**, and deterministic
 guardrails check every draft before a person approves it: invented dates or amounts, refunds above the cap,

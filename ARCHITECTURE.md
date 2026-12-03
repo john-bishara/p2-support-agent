@@ -253,9 +253,10 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 
 ## Commands (single lines, Git Bash, run from project root)
 - install:      uv sync --project api && cd ui && npm install && cd ..
-- test-offline: uv run --project api python -m pytest api/tests -q -m "not live and not docker" && cd ui && npm test && cd ..
+- test-offline: uv run --project api python -m pytest api/tests -q -m "not live and not docker and not handwritten" && cd ui && npm test && cd ..
 - test-live:    uv run --project api python -m pytest api/tests -q -m live
 - test-docker:  uv run --project api python -m pytest api/tests -q -m docker
+- test-mine:    uv run --project api python -m pytest api/tests -q -m handwritten   (the Intercom webhook receiver, to be written by hand)
 - lint:         uv run --project api python -m ruff check api && cd ui && npm run lint && cd ..
 - typecheck:    uv run --project api python -m mypy api/src && cd ui && npm run typecheck && cd ..
 - eval-modes:   uv run --project api python -m support_agent.eval_modes          (pipeline vs agent, offline replay)

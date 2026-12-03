@@ -24,3 +24,14 @@ jobs:
         run: uv run --project api python -m mypy api/src && npm --prefix ui run typecheck
       - name: test-offline
         run: uv run --project api python -m pytest api/tests -q -m "not live and not docker and not handwritten" && npm --prefix ui test
+      - name: eval-offline
+        # Replays the recorded AI answers (no model call, no key) and fails if any committed result in docs/eval
+        # changes: a code change that moves an eval number must update docs/eval in the same commit.
+        env:
+          SUPPORT_AGENT_REFERENCE_DATE: "2026-12-01"
+        run: |
+          uv run --project api python -m support_agent.eval
+          uv run --project api python -m support_agent.eval --recordings claude-cli
+          uv run --project api python -m support_agent.comparison
+          uv run --project api python -m support_agent.eval_modes
+          git diff --exit-code -- docs/eval

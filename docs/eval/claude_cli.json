@@ -22,14 +22,16 @@
       "fp": 0,
       "fn": 0
     },
-    "cost_estimate": {
-      "label": "ESTIMATE",
+    "cost": {
       "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+      "tickets": 30,
+      "measured_tickets": 0,
       "model_calls": 55,
-      "mean_est_input_tokens": 717.8,
-      "mean_est_output_tokens": 157.8,
-      "mean_est_cost_usd_per_ticket": 0.000151,
-      "est_cost_usd_per_1000_tickets": 0.151
+      "basis": "not measured: some answers carry no token usage (recorded without it)",
+      "mean_input_tokens": null,
+      "mean_output_tokens": null,
+      "mean_cost_usd_per_ticket": null,
+      "cost_usd_per_1000_tickets": null
     },
     "per_message": [
       {
@@ -505,14 +507,16 @@
       "fp": 0,
       "fn": 0
     },
-    "cost_estimate": {
-      "label": "ESTIMATE",
+    "cost": {
       "model_price": "claude-haiku-5-5 list price, USD 0.1 / 0.5 per MTok in/out",
+      "tickets": 40,
+      "measured_tickets": 0,
       "model_calls": 76,
-      "mean_est_input_tokens": 640.9,
-      "mean_est_output_tokens": 134.8,
-      "mean_est_cost_usd_per_ticket": 0.000131,
-      "est_cost_usd_per_1000_tickets": 0.131
+      "basis": "not measured: some answers carry no token usage (recorded without it)",
+      "mean_input_tokens": null,
+      "mean_output_tokens": null,
+      "mean_cost_usd_per_ticket": null,
+      "cost_usd_per_1000_tickets": null
     },
     "per_message": [
       {
