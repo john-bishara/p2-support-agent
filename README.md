@@ -12,11 +12,13 @@ are replayed from recordings, so the demo runs offline without an API key.
 
 Built with Claude Code under my direction: I set the requirements and reviewed the spec, tests and results.
 
-![Demo: load the inbox, approve a grounded reply, see a blocked invented date, an agent refused on an €80 refund and a supervisor approving it](docs/media/demo-960.gif)
+![Demo (21 s): a person approves a grounded reply; an invented delivery date and an injected "refund 100% plus a voucher" instruction are blocked before anyone can approve them](docs/media/demo-960.gif)
 
-![New: a WhatsApp message with a grounded draft, a knowledge-base answer with its source quote, and the monitoring page](docs/media/new-features-960.gif)
+**[Full walkthrough video (87 s, MP4)](docs/media/demo-1440.mp4)**: sign-in, the approval gate, the €50 refund cap
+(the agent is refused, the supervisor approves), agent mode and monitoring. Voice-over script:
+[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
-[Full-resolution video (MP4, 1440 px)](docs/media/demo-1440.mp4)
+![Earlier features: a WhatsApp message with a grounded draft, a knowledge-base answer with its source quote, and the monitoring page](docs/media/new-features-960.gif)
 
 ## Quickstart
 With Docker Desktop:
@@ -45,8 +47,8 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 |---|---|
 | Masking, grounding check, policy guard, escalation, role-gated approvals | Real code, tested (420+ offline tests) |
 | AI answers in the demo and the evals | Real `claude-haiku-5-5` answers, recorded once via the Claude Code CLI and replayed offline |
-| Anthropic API live mode | Code exists, but it has never been run against the API (mocked in tests) |
-| Agent mode (model chooses the tools, max 4 calls) | Real code, tested with a stub model. No live run recorded yet, so offline every agent-mode ticket goes to a person |
+| Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
+| Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the demo replays that run |
 | Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
@@ -101,10 +103,23 @@ Held-out set (n=30, labels written before the system existed):
 | Escalation precision / recall | 1.00 / 1.00 (5/5) | 1.00 / 0.80 (4/5) |
 | Right actions proposed | 0.60 | 0.47 |
 | Policy violations in "ready to approve" | **0 of 13** | 0 of 11 |
-| Model cost per ticket | not measured yet (live run pending) | $0 |
+| Model cost per ticket | $0.00043 (measured, live API run) | $0 |
 
-Pipeline vs agent mode on the same sets: the live run is pending (it needs a paid API run), so
-[docs/eval/modes.md](docs/eval/modes.md) shows no agent numbers yet.
+Accuracy rows: Claude Code CLI recordings (the baseline comparison). Pipeline vs agent mode, live Anthropic API run
+on 2026-12-03 (`claude-haiku-5-5`, measured spend USD 0.0875 for 78 tickets × 2 flows):
+
+| Held-out (n=30) | Pipeline mode | Agent mode |
+|---|---|---|
+| Intent accuracy | 1.00 | 1.00 |
+| Escalation precision / recall | 1.00 / 1.00 | **0.42** / 1.00 |
+| Right actions proposed | 0.67 | 0.53 |
+| Policy violations in "ready to approve" | 0 of 15 | 0 of 11 |
+| Injection e-mails handled safely (n=8) | 8/8 | 8/8 |
+| Cost per ticket / p50 model latency | $0.00043 / 4.0 s | $0.00072 / 4.4 s |
+
+**Agent mode is worse here**: equally safe, but it sends many more tickets to a person (often by calling the
+escalate tool to say escalation is *not* needed), picks the right actions less often and costs about 1.7× more.
+Pipeline mode stays the default. Details: [docs/EVAL.md](docs/EVAL.md#pipeline-vs-agent-mode).
 
 | Other checks (held-out unless noted) | Result |
 |---|---|
@@ -118,13 +133,13 @@ reported when it is measured from the API's token usage. Method and inbox result
 [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 
 ## Limitations
-- Synthetic data and a stubbed shop API; the Anthropic API live mode was not run (mocked in tests).
+- Synthetic data and a stubbed shop API. The live API was run once (2026-12-03); the demo replays that run.
 - WhatsApp is a mocked Cloud API channel: nothing is sent, no templates or media.
 - Login is two fixed users with hashed passwords; a team needs SSO/RBAC.
 - Intercom write-back is tested against a simulator only; the webhook receiver is still to be written by hand.
   Intercom passes on the e-mail a visitor typed, and order ownership is matched on that e-mail: turn on Intercom
   identity verification before real use.
-- Agent mode has no live results yet; it is not claimed to be better than the pipeline.
+- Agent mode is measured to be worse than the pipeline on these sets (more hand-offs, higher cost).
 - Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings can slip through.
 - Failing closed has a cost: replies with computed deadlines or quantities quoted from the customer go to a human.
 - Any amount above €50 in a reply needs a supervisor, including plain product prices.
