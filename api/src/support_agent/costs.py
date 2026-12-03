@@ -1,39 +1,55 @@
-"""ESTIMATED model cost per ticket. No API call is made anywhere: token counts are approximated from the characters
-of the prompts the pipeline builds and of the (recorded) answers, and multiplied by the model's list price.
+"""Model cost per ticket, MEASURED from the token usage the model call reported. Nothing is estimated.
 
-- Tokens: ceil(characters / CHARS_PER_TOKEN). A rule of thumb, not a tokenizer; docs/EVAL.md compares it with the
-  token counts the Claude Code CLI reported for the knowledge-base recordings.
-- Price: list price of the default live model (USD per million tokens), see PRICE["source"]. Prompt caching,
-  batch discounts, retries and taxes are ignored.
+- Live mode: every Anthropic API response carries `usage` (input and output tokens). We multiply by the list price.
+- Offline replay: a recording made during a live run stores that usage, so replaying it reproduces the measured cost.
+- Recordings without usage (the older Claude Code CLI recordings): cost is `None` and labelled "not measured".
+  We never guess a token count from characters.
 """
 
 from __future__ import annotations
 
-import math
 from typing import Any
 
-CHARS_PER_TOKEN = 4.0
 PRICE: dict[str, Any] = {
     "model": "claude-haiku-5-5",
     "input_usd_per_mtok": 0.10,
     "output_usd_per_mtok": 0.50,
     "source": "Anthropic list price for claude-haiku-5-5 (prompts up to 100K tokens), as listed in the Claude API "
               "reference on 2026-11-03",
-    "label": "ESTIMATE",
 }
 
-
-def estimate_tokens(text: str) -> int:
-    return math.ceil(len(text or "") / CHARS_PER_TOKEN)
+NOT_MEASURED = "not measured (this answer has no token usage: recorded without it, or no model call)"
 
 
-def estimate_cost_usd(input_tokens: int, output_tokens: int) -> float:
-    return (input_tokens * PRICE["input_usd_per_mtok"] + output_tokens * PRICE["output_usd_per_mtok"]) / 1e6
+def input_tokens(usage: dict[str, int]) -> int:
+    """All input tokens the call was billed for. We do not use prompt caching; if cache tokens are ever reported
+    they are counted at the full input price (a small over-count, never an under-count)."""
+    return sum(int(usage.get(k, 0)) for k in ("input_tokens", "cache_creation_input_tokens",
+                                               "cache_read_input_tokens"))
 
 
-def call_metrics(calls: list[tuple[str, str]]) -> dict[str, Any]:
-    """calls = [(prompt, answer), ...] for one ticket."""
-    tin = sum(estimate_tokens(p) for p, _ in calls)
-    tout = sum(estimate_tokens(a) for _, a in calls)
-    return {"model_calls": len(calls), "est_input_tokens": tin, "est_output_tokens": tout,
-            "est_cost_usd": round(estimate_cost_usd(tin, tout), 8)}
+def usage_cost_usd(usage: dict[str, int]) -> float:
+    return (input_tokens(usage) * PRICE["input_usd_per_mtok"]
+            + int(usage.get("output_tokens", 0)) * PRICE["output_usd_per_mtok"]) / 1e6
+
+
+def call_metrics(answers: list[Any]) -> dict[str, Any]:
+    """answers = the model answers of one ticket (llm.Answer objects; each may carry `.usage`).
+
+    Measured only if every answer that has text also has usage. An empty answer (no model call: no recording,
+    spend cap, error) adds nothing."""
+    called = [a for a in answers if str(a)]
+    usages = [getattr(a, "usage", None) or {} for a in called]
+    latencies = [getattr(a, "latency_ms", None) for a in called]
+    latency = round(sum(latencies), 1) if latencies and all(x is not None for x in latencies) else None
+    if not called:
+        return {"model_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "cost_basis": "no model call",
+                "model_latency_ms": None}
+    if not all(usages):
+        return {"model_calls": len(called), "input_tokens": None, "output_tokens": None, "cost_usd": None,
+                "cost_basis": NOT_MEASURED, "model_latency_ms": latency}
+    return {"model_calls": len(called), "model_latency_ms": latency,
+            "input_tokens": sum(input_tokens(u) for u in usages),
+            "output_tokens": sum(int(u.get("output_tokens", 0)) for u in usages),
+            "cost_usd": round(sum(usage_cost_usd(u) for u in usages), 8),
+            "cost_basis": "measured (token usage reported by the model call x list price)"}

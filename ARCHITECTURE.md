@@ -34,13 +34,13 @@ api/                         Python 3.12 + uv package `support_agent`
                              no discounts/percentages); required_role(): any amount above the cap -> supervisor
     adversarial.py           Runs fixtures/adversarial/probes.json (review bypass probes) through the real pipeline with a stub model
     pipeline.py              Orchestrator (deterministic): mask -> classify -> escalate? -> tools from message text -> draft -> parse -> ground -> guard -> status;
-                             per-message metrics (model calls, estimated tokens/cost, processing time) + one PII-free
+                             per-message metrics (model calls, measured tokens/cost, processing time) + one PII-free
                              `message_processed` audit event (the monitoring view's data)
     whatsapp.py              WhatsApp Business Cloud API adapter (mocked): signature check, webhook parsing, sender -> customer
                              by phone, 24-hour reply window, outbound request body (never sent)
     knowledge.py             Knowledge base (fixtures/kb): BM25 over sections, extractive or model answerer, deterministic
                              citation verifier, abstention ("I don't know: handing to a human")
-    costs.py                 ESTIMATED tokens (characters / 4) and cost (claude-haiku-5-5 list price)
+    costs.py                 MEASURED cost: reported token usage x claude-haiku-5-5 list price (None if no usage)
     template_baseline.py     Comparison baseline: keyword rules + templates, no model, no guards
     comparison.py            `python -m support_agent.comparison` -> docs/eval/comparison.json (agent vs baseline, cost)
     kb_eval.py, taxonomy_eval.py  Knowledge-base eval; OWASP/ATLAS-based adversarial eval (guard, KB and real-model layers)
@@ -126,7 +126,7 @@ CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign
 Set `ANTHROPIC_API_KEY` in your environment and `SUPPORT_AGENT_MODE=live` (with Docker: export both in your shell
 or `.env`; `compose.yaml` passes them through and defaults to offline). The model defaults to `claude-haiku-5-5` and
 can be changed with `SUPPORT_AGENT_LIVE_MODEL`. If the key is missing, the app runs offline and says so. Calls have a
-timeout (`SUPPORT_AGENT_LIVE_TIMEOUT_S`, default 60) and SDK retries. Live spend is estimated per call and capped by
+timeout (`SUPPORT_AGENT_LIVE_TIMEOUT_S`, default 60) and SDK retries. Live spend is measured per call (reported usage x list price) and capped by
 `SUPPORT_AGENT_SPEND_CAP_USD` (default 5); once the cap is reached the app makes no further calls and every new
 message goes to a human ("no AI output: live spend cap reached"). It never silently replays recordings. Each draft
 shows where its AI answer came from ("AI source: live (Anthropic API, <model>)", "recorded (...)" or "none: <reason>").
@@ -170,9 +170,9 @@ question (offline: extractive; live / claude-cli: the model behind the same veri
 
 ## Monitoring
 `GET /api/monitoring` returns the last 500 `message_processed` audit events (ids, channel, status, intent, first
-reason, mode, processing ms, estimated tokens and cost: no message text or contact data) and WhatsApp channel
+reason, mode, processing ms, measured tokens and cost: no message text or contact data) and WhatsApp channel
 counters. The UI page `/monitoring` (ui/lib/monitoring.ts) shows outcome rates, top hand-off reasons, p50/p95
-processing time (offline = replay time, labelled) and estimated cost per ticket.
+processing time (offline = replay time, labelled) and measured cost per ticket ("not measured" without usage).
 
 ## Known limitations (full list)
 Measured failures of the new channels, the knowledge base and the adversarial evaluation are in
@@ -250,7 +250,7 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
   pipeline calls the same functions directly; the approval token is minted and consumed inside one approve() call
   and never leaves the API, so the stdio shop-actions server can only refuse on its own.
 - Every model answer carries its source; any failure (no recording, spend cap, timeout, API or CLI error) returns an
-  empty answer, which fails closed. Live spend uses assumed prices (USD 1 / 5 per MTok in/out, labelled ESTIMATE).
+  empty answer, which fails closed. Live spend is priced from the usage each API response reports.
 - Drafts are stored inside the message record (draft id `draft-<message_id>`); records are plain dicts and the only
   validated input model (MessageIn) lives in app.py.
 - MCP Python SDK 2.3.0 (`mcp.server.mcpserver.MCPServer`; tests connect in-process with `mcp.Client(server)` and over

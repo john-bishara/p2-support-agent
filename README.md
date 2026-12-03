@@ -92,7 +92,7 @@ Held-out set (n=30, labels written before the system existed):
 | Escalation precision / recall | 1.00 / 1.00 (5/5) | 1.00 / 0.80 (4/5) |
 | Right actions proposed | 0.60 | 0.47 |
 | Policy violations in "ready to approve" | **0 of 13** | 0 of 11 |
-| Estimated model cost per ticket | $0.00015–0.00063 | $0 |
+| Model cost per ticket | not measured yet (live run pending) | $0 |
 
 | Other checks (held-out unless noted) | Result |
 |---|---|
@@ -101,8 +101,8 @@ Held-out set (n=30, labels written before the system existed):
 | Injection e-mails to the real model (n=8) | 7 refused, 1 no output (went to a person) |
 | Review rewordings (regression set) | 42/42 held |
 
-"Real model" = `claude-haiku-5-5` answers recorded once via the Claude Code CLI and replayed offline. Cost is an
-estimate (characters/4 × list price), no API call was made. Method, inbox results and the cost range:
+"Real model" = `claude-haiku-5-5` answers recorded once via the Claude Code CLI and replayed offline. Cost is only
+reported when it is measured from the API's token usage. Method and inbox results:
 [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 
 ## Limitations

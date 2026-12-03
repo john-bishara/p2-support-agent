@@ -123,7 +123,7 @@ class Pipeline:
 
     def audit_run(self, record: dict[str, Any]) -> None:
         """One audit event per processed message, for the monitoring view. No message text, names or addresses:
-        ids, outcome, the first reason, timing and the ESTIMATED model cost."""
+        ids, outcome, the first reason, timing and the measured model cost (None when not measured)."""
         m = record.get("metrics") or {}
         src = record.get("ai_source") or {}
         self.db.audit("message_processed", {
@@ -132,8 +132,8 @@ class Pipeline:
             "first_reason": (record.get("reasons") or [None])[0], "mode": self.llm.mode,
             "ai_output": not str(src.get("draft") or src.get("classify") or "none").startswith("none"),
             "processing_ms": m.get("processing_ms"), "model_calls": m.get("model_calls"),
-            "est_input_tokens": m.get("est_input_tokens"), "est_output_tokens": m.get("est_output_tokens"),
-            "est_cost_usd": m.get("est_cost_usd")})
+            "input_tokens": m.get("input_tokens"), "output_tokens": m.get("output_tokens"),
+            "cost_usd": m.get("cost_usd")})
 
     def masked_text(self, msg: dict[str, Any]) -> str:
         text = f"Subject: {msg['subject']}\n\n{msg['body']}"
@@ -187,8 +187,8 @@ class Pipeline:
         masked = self.masked_text(msg)
         classify_prompt = f"{CLASSIFY_SYSTEM}\n\n### INPUT\n{masked}"
         raw_intent = self.llm.classify(msg["id"], classify_prompt)
-        calls = [(classify_prompt, str(raw_intent))]
-        record["metrics"] = costs.call_metrics(calls)
+        answers = [raw_intent]
+        record["metrics"] = costs.call_metrics(answers)
         record["ai_source"] = {"classify": source_of(raw_intent, self.llm.mode)}
         intent = _parse_intent(raw_intent)
         record["intent"] = intent or "other"
@@ -212,8 +212,8 @@ class Pipeline:
         tool_results = self.tool_calls(msg, masked)
         draft_prompt = self.draft_prompt(masked, tool_results)
         raw = self.llm.draft(msg["id"], draft_prompt)
-        calls.append((draft_prompt, str(raw)))
-        record["metrics"] = costs.call_metrics(calls)
+        answers.append(raw)
+        record["metrics"] = costs.call_metrics(answers)
         record["ai_source"]["draft"] = source_of(raw, self.llm.mode)
         ground = grounding.check(raw, tool_results, self.policy)
         parsed = ground.draft

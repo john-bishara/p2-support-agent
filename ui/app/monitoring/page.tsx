@@ -38,7 +38,7 @@ export default function Monitoring() {
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-4">
         <div>
           <h1 className="text-2xl font-bold">Monitoring</h1>
-          <p className="text-sm text-moss">Recent runs from the audit log: outcomes, hand-offs, processing time and estimated model cost.</p>
+          <p className="text-sm text-moss">Recent runs from the audit log: outcomes, hand-offs, processing time and model cost measured from the API's token usage.</p>
         </div>
         <Link href="/" className="text-sm font-bold text-glacier underline underline-offset-2">Back to review</Link>
       </header>
@@ -55,8 +55,8 @@ export default function Monitoring() {
             <Tile label="Needs a human" value={String(s.needsHuman)} note={`${s.noAiOutput} without AI output`} />
             <Tile label="Processing p50" value={`${s.p50Ms.toFixed(0)} ms`} note={data.latency_note} />
             <Tile label="Processing p95" value={`${s.p95Ms.toFixed(0)} ms`} />
-            <Tile label="Est. model cost / ticket" value={formatUsd(s.costPerTicketUsd)} note={data.cost_note} />
-            <Tile label="Est. model cost, all runs" value={formatUsd(s.totalCostUsd)} />
+            <Tile label="Model cost / ticket" value={formatUsd(s.costPerTicketUsd)} note={`${s.measuredRuns} of ${s.runs} runs measured. ${data.cost_note}`} />
+            <Tile label="Model cost, measured runs" value={s.measuredRuns ? formatUsd(s.totalCostUsd) : "not measured"} />
           </div>
 
           <Section title="Why messages went to a person">
@@ -83,7 +83,7 @@ export default function Monitoring() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead className="text-xs uppercase text-moss">
-                  <tr><th className="py-1 pr-3">Message</th><th className="pr-3">Channel</th><th className="pr-3">Outcome</th><th className="pr-3">Reason</th><th className="pr-3 text-right">ms</th><th className="text-right">Est. cost</th></tr>
+                  <tr><th className="py-1 pr-3">Message</th><th className="pr-3">Channel</th><th className="pr-3">Outcome</th><th className="pr-3">Reason</th><th className="pr-3 text-right">ms</th><th className="text-right">Cost</th></tr>
                 </thead>
                 <tbody>
                   {recent.map((r, i) => (
@@ -93,7 +93,7 @@ export default function Monitoring() {
                       <td className="pr-3"><Pill tone={statusTone(r.status)}>{statusLabel(r.status)}</Pill></td>
                       <td className="pr-3 text-moss">{r.first_reason ?? ""}</td>
                       <td className="pr-3 text-right tabular-nums">{r.processing_ms?.toFixed(0) ?? "-"}</td>
-                      <td className="text-right tabular-nums">{formatUsd(r.est_cost_usd ?? 0)}</td>
+                      <td className="text-right tabular-nums">{formatUsd(r.cost_usd ?? null)}</td>
                     </tr>
                   ))}
                 </tbody>

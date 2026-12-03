@@ -64,7 +64,7 @@ Each fix has regression tests (`api/tests/test_fail_closed.py`, `test_review_fix
 | WhatsApp sender | Number matched to a customer before any order data is used; the number and profile name never reach a prompt; profile name sanitised |
 | Replies (taxonomy dev split) | Links, markdown/HTML, e-mail addresses, wording of the system prompt and periods written in words are blocked |
 | Knowledge base | Citations must be verbatim from a retrieved passage; numbers must be in the quote; abstain otherwise. The KB itself must be trusted (poisoning is not detected) |
-| Monitoring | Role-gated; audit events hold ids, outcomes, reasons, timing and estimated cost, no message text or contact data |
+| Monitoring | Role-gated; audit events hold ids, outcomes, reasons, timing and measured cost, no message text or contact data |
 
 Held-out failures of the taxonomy evaluation (not fixed, by design): [FAILURE_MODES.md](FAILURE_MODES.md).
 

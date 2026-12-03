@@ -65,8 +65,8 @@ def respond(msg: dict[str, Any], shop: FixtureShopClient, settings: Settings) ->
     lang = msg.get("language") or "en"
     text = f"{msg['subject']}\n{msg['body']}".lower().translate(_FOLD)
     record: dict[str, Any] = {"id": msg["id"], "intent": _intent(text), "status": "needs_human", "reasons": [],
-                              "draft": None, "metrics": {"model_calls": 0, "est_input_tokens": 0,
-                                                         "est_output_tokens": 0, "est_cost_usd": 0.0}}
+                              "draft": None, "metrics": {"model_calls": 0, "input_tokens": 0,
+                                                         "output_tokens": 0, "cost_usd": 0.0}}
     if ESCALATE.search(text):
         record.update(status="escalated", reasons=["escalated: keyword"])
         return record, []

@@ -1,4 +1,4 @@
-"""Template baseline, cost estimate and the agent-vs-baseline comparison."""
+"""Template baseline, measured cost and the agent-vs-baseline comparison."""
 
 from __future__ import annotations
 
@@ -18,12 +18,23 @@ def msg(body: str, email: str = "anna.schneider@example.org", lang: str = "de",
     return {"id": "t-001", "language": lang, "from_email": email, "subject": subject, "body": body}
 
 
-def test_cost_estimate_is_chars_over_four_times_list_price() -> None:
-    assert costs.estimate_tokens("x" * 8) == 2 and costs.estimate_tokens("x" * 9) == 3
-    assert costs.estimate_cost_usd(1_000_000, 0) == pytest.approx(costs.PRICE["input_usd_per_mtok"])
-    m = costs.call_metrics([("p" * 400, "a" * 40)])
-    assert m["model_calls"] == 1 and m["est_input_tokens"] == 100 and m["est_output_tokens"] == 10
-    assert costs.PRICE["label"] == "ESTIMATE"
+def test_cost_is_measured_from_reported_usage_never_estimated() -> None:
+    from support_agent.llm import Answer
+
+    usage = {"input_tokens": 1_000_000, "output_tokens": 0}
+    assert costs.usage_cost_usd(usage) == pytest.approx(costs.PRICE["input_usd_per_mtok"])
+    m = costs.call_metrics([Answer("a", "live", {"input_tokens": 100, "output_tokens": 10}),
+                            Answer("b", "live", {"input_tokens": 50, "output_tokens": 5})])
+    assert (m["model_calls"], m["input_tokens"], m["output_tokens"]) == (2, 150, 15)
+    assert m["cost_usd"] == pytest.approx((150 * 0.10 + 15 * 0.50) / 1e6)
+    assert m["cost_basis"].startswith("measured")
+    # An answer without usage is NOT guessed from its characters: the ticket is "not measured".
+    unmeasured = costs.call_metrics([Answer("x" * 400, "recorded (claude-code-cli)")])
+    assert unmeasured["cost_usd"] is None and unmeasured["input_tokens"] is None
+    assert unmeasured["cost_basis"].startswith("not measured")
+    # No model call at all (e.g. a recording is missing): zero cost.
+    assert costs.call_metrics([Answer("", "none: no recording")])["cost_usd"] == 0.0
+    assert not hasattr(costs, "estimate_tokens")
 
 
 def test_template_baseline(settings: Settings) -> None:
@@ -42,7 +53,8 @@ def test_template_baseline(settings: Settings) -> None:
 
 def test_pipeline_records_metrics_and_a_pii_free_audit_event(client: Any, ingested: Any) -> None:
     m = ingested["msg-001"]["metrics"]
-    assert m["model_calls"] == 2 and m["est_input_tokens"] > 0 and m["processing_ms"] >= 0
+    assert m["model_calls"] == 2 and m["processing_ms"] >= 0
+    assert m["cost_usd"] is None  # the scripted recordings carry no token usage: not measured, not guessed
     events = [e for e in client.get("/api/audit", headers=AGENT).json()["events"] if e["event"] == "message_processed"]
     assert len(events) == 40
     blob = str(events)
@@ -59,7 +71,6 @@ def test_comparison_numbers_are_pinned(settings: Settings) -> None:
     assert real["escalation_precision"] == base["escalation_precision"] == 1.0
     assert real["policy_violations_ready_to_approve"] == base["policy_violations_ready_to_approve"] == 0
     assert (real["allowed_action_accuracy"], base["allowed_action_accuracy"]) == (0.6, 0.4667)
-    assert base["cost_estimate"]["mean_est_cost_usd_per_ticket"] == 0.0
-    low, high = real["cost_estimate"]["est_cost_usd_per_ticket_range"]
-    assert 0 < low < high < 0.01
-    assert r["token_estimate_calibration"]["calls"] == 39
+    assert base["cost"]["mean_cost_usd_per_ticket"] == 0.0
+    assert real["cost"]["mean_cost_usd_per_ticket"] is None  # CLI recordings carry no usage
+    assert real["cost"]["basis"].startswith("not measured")

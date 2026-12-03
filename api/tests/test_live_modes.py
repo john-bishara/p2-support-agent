@@ -198,3 +198,17 @@ def test_compose_passes_mode_and_key_through() -> None:
     text = (PROJECT_ROOT / "compose.yaml").read_text(encoding="utf-8")
     assert "SUPPORT_AGENT_MODE: ${SUPPORT_AGENT_MODE:-offline}" in text
     assert "ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}" in text
+
+
+def test_live_answer_carries_measured_usage_and_can_be_recorded_for_replay(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _fake_anthropic(monkeypatch)
+    rec_dir = tmp_path / "rec"
+    llm = AnthropicLLM(_settings(tmp_path, mode="live"), record_dir=rec_dir)
+    out = llm.classify("ho-001", "S\n\n### INPUT\nU")
+    assert getattr(out, "usage") == {"input_tokens": 1000, "output_tokens": 200}
+    spent = json.loads((tmp_path / "data" / "live_spend.json").read_text())["usd"]
+    assert spent == pytest.approx((1000 * 0.10 + 200 * 0.50) / 1e6)  # list price x reported usage
+    replay = RecordedLLM(rec_dir, tmp_path / "log.jsonl").classify("ho-001", "S\n\n### INPUT\nU")
+    assert str(replay) == str(out) and getattr(replay, "usage") == {"input_tokens": 1000, "output_tokens": 200}
+    assert source_of(replay, "?").startswith("recorded (anthropic-api")

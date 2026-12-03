@@ -248,7 +248,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/monitoring")
     def monitoring(x_demo_role: RoleHeader = None) -> dict[str, Any]:
         """Recent runs for the monitoring view, read from the audit log. The events hold ids, outcomes, reasons,
-        timing and ESTIMATED cost, never message text, names or addresses."""
+        timing and the measured model cost, never message text, names or addresses."""
         check_role(x_demo_role)
         rows = pipeline.db.query(
             "SELECT ts, detail FROM audit_log WHERE event = 'message_processed' ORDER BY id DESC LIMIT 500")
@@ -265,7 +265,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             for field, label in labels.items():
                 channel_events[label] = channel_events.get(label, 0) + int(d.get(field, 0))
         return {"runs": runs, "channel_events": channel_events,
-                "cost_note": "ESTIMATE: characters/4 x claude-haiku-5-5 list price (see docs/EVAL.md)",
+                "cost_note": ("measured: token usage reported by the model call x claude-haiku-5-5 list price; "
+                              "empty when the answer has no usage (older recordings)"),
                 "latency_note": ("pipeline processing time; offline this is replay time, not model latency"
                                  if settings.mode == "offline" else "pipeline processing time incl. model calls")}
 

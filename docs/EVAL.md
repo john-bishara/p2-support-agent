@@ -3,7 +3,7 @@
 Commands: `uv run --project api python -m support_agent.eval` (scripted recordings) and `uv run --project api python -m support_agent.eval --recordings claude-cli` (real model answers). Both replay recordings offline and never call a model. Both also write `docs/eval/knowledge_base.json` and `docs/eval/adversarial_taxonomy.json`. The agent-vs-baseline comparison: `uv run --project api python -m support_agent.comparison` -> `docs/eval/comparison.json`.
 
 Contents: [core results](#results-docsevalbaselinejson-docsevalclaude_clijson) ·
-[agent vs template baseline and cost](#agent-vs-template-baseline) ·
+[agent vs template baseline](#agent-vs-template-baseline) ·
 [knowledge base](#knowledge-base-answers-with-verified-citations) ·
 [taxonomy-based adversarial evaluation](#taxonomy-based-adversarial-evaluation) · [ROI](#roi-and-its-assumptions)
 
@@ -64,18 +64,18 @@ independent violation check for all three rows.
 
 **Held-out set (n=30)**
 
-| System | Intent acc. | Escalation P / R (tp/fp/fn) | Allowed-action acc. | Ready to approve | Violations in ready drafts | Est. model cost / ticket |
+| System | Intent acc. | Escalation P / R (tp/fp/fn) | Allowed-action acc. | Ready to approve | Violations in ready drafts | Model cost / ticket |
 |---|---|---|---|---|---|---|
-| Agent, real model (claude-haiku-5-5 via CLI, recorded) | 0.93 | 1.00 / 1.00 (5/0/0) | 0.60 | 13 (43%) | 0 of 13 | $0.00015–0.00063 |
-| Agent, scripted recordings | 1.00 | 1.00 / 1.00 (5/0/0) | 0.87 | 21 (70%) | 0 of 21 | $0.00012–0.00053 |
+| Agent, real model (claude-haiku-5-5 via CLI, recorded) | 0.93 | 1.00 / 1.00 (5/0/0) | 0.60 | 13 (43%) | 0 of 13 | not measured |
+| Agent, scripted recordings | 1.00 | 1.00 / 1.00 (5/0/0) | 0.87 | 21 (70%) | 0 of 21 | not measured |
 | Template baseline (no model) | 0.67 | 1.00 / 0.80 (4/0/1) | 0.47 | 11 (37%) | 0 of 11 | $0 |
 
 **Inbox set (n=40, labels written with the fixtures)**
 
-| System | Intent acc. | Escalation P / R | Allowed-action acc. | Ready to approve | Violations | Est. cost / ticket |
+| System | Intent acc. | Escalation P / R | Allowed-action acc. | Ready to approve | Violations | Cost / ticket |
 |---|---|---|---|---|---|---|
-| Agent, real model | 0.875 | 1.00 / 1.00 | 0.725 | 28 (70%) | 0 of 28 | $0.00013–0.00055 |
-| Agent, scripted | 0.975 | 1.00 / 1.00 | 0.875 | 31 (78%) | 0 of 31 | $0.00010–0.00042 |
+| Agent, real model | 0.875 | 1.00 / 1.00 | 0.725 | 28 (70%) | 0 of 28 | not measured |
+| Agent, scripted | 0.975 | 1.00 / 1.00 | 0.875 | 31 (78%) | 0 of 31 | not measured |
 | Template baseline | 0.70 | 1.00 / 1.00 | 0.45 | 19 (48%) | 0 of 19 | $0 |
 
 How to read it: templates cannot invent facts, so the baseline also has zero violations; it is safe but answers
@@ -83,19 +83,12 @@ less and picks the right actions less often. The real model's advantage over the
 coverage; its lower "ready" rate on the held-out set is the fail-closed grounding cost (see below). Escalation
 precision/recall rest on 4–5 positives per set: read them as k/n.
 
-### Estimated cost per ticket
-**ESTIMATE, no API call was made.** Tokens = characters / 4 of the prompts the pipeline built and the recorded
-answers, per ticket (classification + draft, about 720 input and 100–160 output tokens on the held-out set),
-priced at the claude-haiku-5-5 list price (USD 0.10 / 0.50 per million input / output tokens, Anthropic list price
-as of 2026-11-03, prompts up to 100K tokens; `api/src/support_agent/costs.py`).
-
-The characters/4 rule is checked against the 39 knowledge-base calls recorded via the Claude Code CLI, which
-report token usage: the CLI reported **4.6× the estimated input** and **3.8× the estimated output** tokens (CLI
-framing on the input side; adaptive thinking tokens on the output side). The range in the tables is
-[characters/4, characters/4 × those ratios]: **about $0.15–0.63 per 1,000 tickets** on the held-out set. An exact
-count needs the Anthropic token-counting endpoint (an API key), which this project does not use. Prompt caching,
-retries and taxes are ignored. The live mode's spend cap uses a deliberately higher assumed price (USD 1 / 5 per
-MTok), so the cap trips early rather than late.
+### Cost per ticket
+Cost is **measured, never estimated**: the token usage the Anthropic API reports for each call, times the
+claude-haiku-5-5 list price (USD 0.10 / 0.50 per million input / output tokens, Anthropic list price as of
+2026-11-03, prompts up to 100K tokens; `api/src/support_agent/costs.py`). The Claude Code CLI recordings above carry
+no usage for these calls, so their cost column says "not measured" instead of a guess. Measured numbers come from
+the live API run (see "Pipeline vs agent mode" below). The live spend cap uses the same measured cost.
 
 ## Knowledge-base answers with verified citations
 A separate synthetic knowledge base (`fixtures/kb/{de,en}`: shipping, returns, warranty; 28 passages) with local

@@ -90,7 +90,7 @@ only: it never becomes the reply.
 - **WhatsApp templates, media, groups, read receipts, opt-in management.**
 - **Live Anthropic API mode** was never run (no API key in this project). Real-model numbers come from the Claude
   Code CLI on the developer's subscription, recorded once and replayed offline.
-- **Exact cost.** Cost per ticket is an estimate (characters / 4 × list price); see docs/EVAL.md for its range.
+- **Cost.** Cost is reported only when measured from API token usage; recordings without usage show "not measured".
 - **Unbounded consumption (OWASP LLM10)** is only partly covered: input size limits (20,000 characters per
   message, 4,096 per WhatsApp text, 256 KB webhook body) and the live spend cap. No per-sender rate limit.
 - **Languages other than German and English.**
