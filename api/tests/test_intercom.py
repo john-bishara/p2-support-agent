@@ -177,3 +177,69 @@ def test_webhook_refused_when_not_configured(ic_settings: Settings) -> None:
     client = app_client(ic_settings, None, [])
     assert client.post("/api/channels/intercom/webhook", content=b"{}").status_code == 503
     assert client.head("/api/channels/intercom/webhook").status_code == 200
+
+
+def test_read_timeout_is_not_retried_because_the_note_may_exist() -> None:
+    sim = intercom.SimulatedIntercom(script=["read_timeout"])
+    with pytest.raises(intercom.IntercomError) as e:
+        make_client(sim).add_note("42", "hi")
+    assert e.value.kind == "unknown" and sim.requests == 1
+    assert "check the conversation" in str(e.value)
+
+
+def test_parallel_approve_and_retry_write_one_note(ic_settings: Settings) -> None:
+    import threading
+
+    from fastapi.testclient import TestClient
+
+    from support_agent.app import create_app
+
+    started, release = threading.Event(), threading.Event()
+    notes: list[str] = []
+
+    def slow_intercom(request: httpx.Request) -> httpx.Response:
+        notes.append(request.url.path)
+        started.set()
+        release.wait(5)
+        return httpx.Response(200, json={})
+
+    ic = intercom.IntercomClient("t", "1", transport=httpx.MockTransport(slow_intercom), sleep=lambda _: None)
+    client = TestClient(create_app(ic_settings, intercom_client=ic))
+    m = ready_intercom_message(client)
+    results: dict[str, Any] = {}
+    approve = threading.Thread(target=lambda: results.update(
+        approve=client.post(f"/api/drafts/draft-{m['id']}/approve", headers=AGENT)))
+    approve.start()
+    assert started.wait(5)  # the approval's note is being written right now
+    retry = client.post(f"/api/drafts/draft-{m['id']}/writeback", headers=AGENT)
+    release.set()
+    approve.join(10)
+    assert retry.status_code == 409 and "pending" in retry.json()["detail"]
+    assert results["approve"].json()["writeback"]["status"] == "written"
+    assert len(notes) == 1
+
+
+def test_unexpected_error_still_ends_in_a_visible_state(ic_settings: Settings) -> None:
+    from fastapi.testclient import TestClient
+
+    from support_agent.app import create_app
+
+    def broken(_: httpx.Request) -> httpx.Response:
+        raise RuntimeError("boom")
+
+    ic = intercom.IntercomClient("t", "1", transport=httpx.MockTransport(broken), sleep=lambda _: None)
+    client = TestClient(create_app(ic_settings, intercom_client=ic))
+    m = ready_intercom_message(client)
+    wb = client.post(f"/api/drafts/draft-{m['id']}/approve", headers=AGENT).json()["writeback"]
+    assert wb["status"] == "failed" and wb["error"] == "unexpected"
+    assert client.get(f"/api/messages/{m['id']}", headers=AGENT).json()["writeback"]["error"] == "unexpected"
+
+
+def test_retry_without_the_outbox_file_is_a_clear_409(ic_settings: Settings) -> None:
+    sim = intercom.SimulatedIntercom(script=[500] * 4)
+    client = app_client(ic_settings, sim, [])
+    m = ready_intercom_message(client)
+    client.post(f"/api/drafts/draft-{m['id']}/approve", headers=AGENT)
+    (ic_settings.outbox_dir / f"reply-{m['id']}.json").unlink()
+    r = client.post(f"/api/drafts/draft-{m['id']}/writeback", headers=AGENT)
+    assert r.status_code == 409 and "outbox" in r.json()["detail"]

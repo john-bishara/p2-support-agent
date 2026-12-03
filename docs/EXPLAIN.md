@@ -65,7 +65,7 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
 2. Passwords are stored as scrypt hashes in environment variables (standard library only).
 3. Login sets a cookie "payload.signature" signed with HMAC-SHA256; HttpOnly, SameSite=Strict, 8 hours.
 4. The server trusts the role only if the signature matches and the time has not run out; no client header counts.
-5. Five failed logins per user in 15 minutes are blocked.
+5. At most five login attempts per user in 15 minutes (a correct password resets the count).
 
 **intercom.py** and **intercom_webhook.py**
 1. After a person approves the draft of an Intercom conversation, it is posted back as an internal note.

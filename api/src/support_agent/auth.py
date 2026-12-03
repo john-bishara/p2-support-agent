@@ -18,6 +18,7 @@ import hmac
 import json
 import secrets
 import sys
+import threading
 import time
 
 USERS = ("agent", "supervisor")  # the user name is also the role
@@ -66,8 +67,8 @@ def make_session(user: str, secret: str, now: float | None = None, ttl: int = SE
 
 def read_session(cookie: str | None, secret: str, now: float | None = None) -> str | None:
     """The user name in a valid, unexpired, correctly signed cookie; otherwise None."""
-    if not cookie or not secret or cookie.count(".") != 1:
-        return None
+    if not cookie or not secret or not cookie.isascii() or cookie.count(".") != 1:
+        return None  # (a non-ASCII cookie would make the HMAC comparison raise instead of saying no)
     payload, signature = cookie.split(".")
     if not hmac.compare_digest(_sign(payload, secret), signature):
         return None
@@ -83,21 +84,32 @@ def read_session(cookie: str | None, secret: str, now: float | None = None) -> s
 
 
 class LoginThrottle:
-    """At most `limit` failed logins per user name in `window` seconds (slows down password guessing)."""
+    """At most `limit` login attempts per user name in `window` seconds (slows down password guessing).
+
+    Every attempt counts before the password is checked, under a lock, so parallel guesses cannot all slip through
+    before the first failure is recorded. A correct password clears the count. Trade-off: anyone who can reach the
+    login can lock a user out for 15 minutes (docs/SECURITY.md)."""
 
     def __init__(self, limit: int = 5, window: float = 900.0) -> None:
         self.limit = limit
         self.window = window
-        self._failures: dict[str, list[float]] = {}
+        self._attempts: dict[str, list[float]] = {}
+        self._lock = threading.Lock()
 
-    def blocked(self, user: str, now: float | None = None) -> bool:
+    def try_attempt(self, user: str, now: float | None = None) -> bool:
+        """Record one attempt; False (and nothing recorded) if the user already used up the window's attempts."""
         t = now or time.time()
-        recent = [x for x in self._failures.get(user, []) if t - x < self.window]
-        self._failures[user] = recent
-        return len(recent) >= self.limit
+        with self._lock:
+            recent = [x for x in self._attempts.get(user, []) if t - x < self.window]
+            if len(recent) >= self.limit:
+                self._attempts[user] = recent
+                return False
+            self._attempts[user] = [*recent, t]
+            return True
 
-    def failed(self, user: str, now: float | None = None) -> None:
-        self._failures.setdefault(user, []).append(now or time.time())
+    def succeeded(self, user: str) -> None:
+        with self._lock:
+            self._attempts.pop(user, None)
 
 
 def main() -> None:

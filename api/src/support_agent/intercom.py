@@ -9,8 +9,10 @@ A note is visible to the team only, never to the customer: a person still sends 
 
 Errors:
 - 401 / 403: the token is wrong or lacks permission. Not retried (retrying cannot fix it); shown as "auth".
-- 429, 5xx, timeouts, connection errors: retried with exponential backoff (1 s, 2 s, ...; a 429's Retry-After is
-  respected up to 30 s), then shown as "rate_limited" / "server" / "timeout".
+- 429, 5xx, connect timeouts, connection errors: retried with exponential backoff (1 s, 2 s, ...; a 429's
+  Retry-After is respected up to 30 s), then shown as "rate_limited" / "server" / "timeout".
+- A read timeout (the request was sent, no answer came) is NOT retried: Intercom may have written the note already
+  and its reply endpoint has no idempotency key, so a retry could post it twice. Shown as "unknown".
 - Other 4xx (404 unknown conversation, 422 too long, ...): not retried; shown as "rejected".
 Every error carries a short message a person can act on. Secrets come only from the environment.
 """
@@ -41,6 +43,8 @@ _MESSAGES = {
     "server": "Intercom had a server error after retries. Try again later.",
     "timeout": "Intercom did not answer in time after retries. Try again later.",
     "rejected": "Intercom rejected the note (check the conversation id and the note length).",
+    "unknown": "Intercom did not answer after the note was sent. It may have been written: check the conversation "
+               "in Intercom before trying again.",
     "not_configured": "Intercom is not configured (INTERCOM_ACCESS_TOKEN and INTERCOM_ADMIN_ID). The reply is in the "
                       "outbox only.",
 }
@@ -90,11 +94,14 @@ class IntercomClient:
         if not _CONVERSATION_ID.fullmatch(conversation_id or ""):
             raise IntercomError("rejected")  # never build a URL from an unexpected id
         path = f"/conversations/{conversation_id}/reply"
-        last_kind, last_status = "timeout", None
+        last_kind = "timeout"
+        last_status: int | None = None
         for attempt in range(1, self.max_attempts + 1):
             wait = 2.0 ** (attempt - 1)  # 1, 2, 4 s
             try:
                 res = self._http.post(path, json=body)
+            except httpx.ReadTimeout as e:
+                raise IntercomError("unknown", None, attempt) from e
             except httpx.TimeoutException:
                 last_kind, last_status = "timeout", None
             except httpx.TransportError:
@@ -135,7 +142,8 @@ def _note_id(res: httpx.Response) -> str:
 @dataclass
 class SimulatedIntercom:
     """A fake Intercom API for offline tests (an httpx transport, so the real client code runs unchanged).
-    `script` is a list of responses to give, in order, before answering 200: an int status (e.g. 429) or "timeout".
+    `script` is a list of responses to give, in order, before answering 200: an int status (e.g. 429), "timeout"
+    (connect timeout) or "read_timeout".
     Every note it accepts is kept in `notes`."""
 
     access_token: str = "sim-token"  # noqa: S105 - simulator only
@@ -152,8 +160,10 @@ class SimulatedIntercom:
             return httpx.Response(401, json={"type": "error.list", "errors": [{"code": "unauthorized"}]})
         if self.script:
             step = self.script.pop(0)
-            if step == "timeout":
-                raise httpx.ReadTimeout("simulated timeout", request=request)
+            if step == "timeout":  # could not connect: nothing was sent, safe to retry
+                raise httpx.ConnectTimeout("simulated timeout", request=request)
+            if step == "read_timeout":  # sent, but no answer: the note may exist
+                raise httpx.ReadTimeout("simulated read timeout", request=request)
             return httpx.Response(int(step), headers={"Retry-After": "1"}, json={"type": "error.list"})
         data = json.loads(request.content)
         conversation_id = request.url.path.split("/")[2]

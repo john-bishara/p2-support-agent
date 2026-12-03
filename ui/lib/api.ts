@@ -47,7 +47,7 @@ export type Message = {
   flow?: Flow;
   // Agent flow only: the tools the model chose, in order.
   // Intercom only: the write-back of the approved reply as an internal note.
-  writeback?: { status: "written" | "failed"; error?: string; detail?: string; attempts?: number };
+  writeback?: { status: "written" | "failed" | "pending"; error?: string; detail?: string; attempts?: number };
   agent?: { tool_calls: { tool: string; args: Record<string, unknown> }[]; model_steps: number; max_tool_calls: number };
 };
 

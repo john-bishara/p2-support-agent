@@ -3,9 +3,10 @@
 ## Threat model (demo)
 - The app is local-only: ports are published on 127.0.0.1, and the API and UI proxy enforce Host allowlists.
 - The role comes from a signed session cookie set at login (`auth.py`): scrypt password hashes from the
-  environment, HMAC-SHA256 signature, HttpOnly, SameSite=Strict, 8-hour expiry, 5 failed logins per user per
+  environment, HMAC-SHA256 signature, HttpOnly, SameSite=Strict, 8-hour expiry, at most 5 login attempts per user per
   15 minutes. Tests prove an agent session cannot approve a supervisor item and that a forged or expired cookie or a
-  role header grants nothing. Two fixed users only; a team would need SSO/RBAC.
+  role header grants nothing. Two fixed users only; a team would need SSO/RBAC. Trade-off: the throttle counts per
+  user name, so anyone who can reach the login can lock a user out for 15 minutes.
 - `SUPPORT_AGENT_DEMO_LOGINS=1` enables known demo passwords for the local demo. Never set it on a public host.
 - Approval tokens are minted only server-side inside `approve()`, after the role check. They are random, stored
   hashed, single-use, expire after 15 minutes, and are bound to the kind, the SHA-256 of the canonical payload and

@@ -87,7 +87,7 @@ class Pipeline:
         known = {m["id"] for m in self.db.list_messages()}
         next_free = len(known)
         for index, msg in enumerate(messages):
-            # Fixture messages keep their order; new (e.g. inline/n8n) messages are appended at the end.
+            # Fixture messages keep their order; new (e.g. inline or channel) messages are appended at the end.
             if msg["id"] in known:
                 position = self._position_of(msg["id"], index)
             else:

@@ -102,3 +102,32 @@ def test_header_and_forged_or_expired_cookies_grant_nothing(client: Any, ingeste
 def test_demo_logins_only_when_enabled(client: Any) -> None:
     assert client.get("/api/mode").json()["demo_logins"] is True
     assert login(client, "agent", "agent-demo").status_code == 200
+
+
+def test_non_ascii_cookie_is_refused_not_an_error() -> None:
+    good = auth.make_session("agent", TEST_SECRET)
+    payload, sig = good.split(".")
+    assert auth.read_session(f"{payload}.{sig[:-1]}é", TEST_SECRET) is None
+    assert auth.read_session(f"é{payload}.{sig}", TEST_SECRET) is None
+
+
+def test_throttle_counts_attempts_before_checking_and_is_thread_safe() -> None:
+    import threading
+
+    throttle = auth.LoginThrottle(limit=5, window=900)
+    allowed: list[bool] = []
+    threads = [threading.Thread(target=lambda: allowed.append(throttle.try_attempt("supervisor"))) for _ in range(20)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    assert allowed.count(True) == 5  # never more than the limit, however many guesses arrive at once
+    assert not throttle.try_attempt("supervisor")
+    assert throttle.try_attempt("agent")  # per user
+
+
+def test_a_correct_password_clears_the_count() -> None:
+    throttle = auth.LoginThrottle(limit=2, window=900)
+    assert throttle.try_attempt("agent", 0) and throttle.try_attempt("agent", 1)
+    throttle.succeeded("agent")
+    assert throttle.try_attempt("agent", 2)

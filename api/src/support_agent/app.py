@@ -40,7 +40,7 @@ class MessageIn(BaseModel):
     received_at: str = Field(max_length=40)
     channel: Literal["email", "webform"]
     language: Literal["de", "en"]
-    # Sender fields end up in the approved outbox record (and n8n's send node): single address, no CR/LF,
+    # Sender fields end up in the approved outbox record (read by any external sender): single address, no CR/LF,
     # no amounts or markup in the display name (final security audit).
     from_name: str = Field(min_length=1, max_length=120, pattern=r"^[^\r\n<>@{}\[\]€%$0-9]+$")
     from_email: str = Field(min_length=3, max_length=254, pattern=EMAIL_PATTERN)
@@ -170,14 +170,14 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
 
     @app.post("/api/auth/login")
     def login(body: LoginIn) -> JSONResponse:
-        if throttle.blocked(body.username):
+        if not throttle.try_attempt(body.username):
             pipeline.db.audit("login_throttled", {"user": body.username})
             raise HTTPException(429, "too many failed logins: try again in 15 minutes")
         stored = password_hashes.get(body.username, "")
         if not stored or not auth.verify_password(body.password, stored):
-            throttle.failed(body.username)
             pipeline.db.audit("login_failed", {"user": body.username})
             raise HTTPException(401, "wrong user name or password")
+        throttle.succeeded(body.username)
         pipeline.db.audit("login", {"user": body.username})
         response = JSONResponse({"user": body.username, "role": body.username})
         response.set_cookie(auth.COOKIE_NAME, auth.make_session(body.username, secret), max_age=auth.SESSION_SECONDS,
@@ -276,26 +276,37 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
         out: dict[str, Any] = {"ok": True, "nothing_sent": True, "outbox_file": f"reply-{m['id']}.json",
                                "record": record}
         if m.get("channel") == "intercom":  # after the lock: the API call may take seconds with retries
-            out["writeback"] = write_back(m["id"], record["reply"], role)
+            try:
+                out["writeback"] = write_back(m["id"], record["reply"], role)
+            except HTTPException:  # a parallel retry is already writing this note: report, never write twice
+                out["writeback"] = {"status": "pending"}
         return out
 
     def write_back(message_id: str, reply: str, role: str) -> dict[str, Any]:
-        """Write an approved reply to its Intercom conversation as an internal note. The result (written, or a
-        failed state with a message a person can act on) is stored on the message and audited."""
-        m = message_or_404(message_id)
+        """Write an approved reply to its Intercom conversation as an internal note, at most once. The write-back
+        is reserved ("pending") under the lock before the call, so a parallel approve or retry cannot post a second
+        note. The result (written, or failed with a message a person can act on) is stored and audited."""
+        with pipeline.db.lock:
+            m = message_or_404(message_id)
+            previous = m.get("writeback") or {}
+            if previous.get("status") in ("pending", "written"):
+                raise HTTPException(409, f"the Intercom note is already {previous['status']}")
+            m["writeback"] = {"status": "pending"}
+            pipeline.db.save_message(_position(pipeline, message_id), m)
         conversation_id = str((m.get("channel_meta") or {}).get("conversation_id") or "")
         client: intercom.IntercomClient | None = app.state.intercom
         result: dict[str, Any]
-        if client is None:
-            result = {"status": "failed", "error": "not_configured", "detail": str(intercom.IntercomError(
-                "not_configured"))}
-        else:
-            try:
-                note = client.add_note(conversation_id, reply)
-                result = {"status": "written", "note_id": note.note_id, "attempts": note.attempts}
-            except intercom.IntercomError as e:
-                result = {"status": "failed", "error": e.kind, "detail": str(e), "http_status": e.status,
-                          "attempts": e.attempts}
+        try:
+            if client is None:
+                raise intercom.IntercomError("not_configured")
+            note = client.add_note(conversation_id, reply)
+            result = {"status": "written", "note_id": note.note_id, "attempts": note.attempts}
+        except intercom.IntercomError as e:
+            result = {"status": "failed", "error": e.kind, "detail": str(e), "http_status": e.status,
+                      "attempts": e.attempts}
+        except Exception as e:  # anything else must still end in a visible, audited state
+            result = {"status": "failed", "error": "unexpected", "detail": f"Unexpected error ({type(e).__name__}). "
+                      "Check the conversation in Intercom before trying again.", "attempts": 1}
         with pipeline.db.lock:
             current = message_or_404(message_id)
             current["writeback"] = result
@@ -312,9 +323,9 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
         m = message_for_draft(draft_id)
         if m.get("channel") != "intercom" or m["status"] != "approved":
             raise HTTPException(409, "only an approved Intercom message can be written back")
-        if (m.get("writeback") or {}).get("status") == "written":
-            raise HTTPException(409, "the note was already written")
         path = settings.outbox_dir / f"reply-{m['id']}.json"
+        if not path.exists():
+            raise HTTPException(409, "the approved reply is no longer in the outbox: approve it again in Intercom")
         reply = str(json.loads(path.read_text(encoding="utf-8"))["reply"])
         return {"writeback": write_back(m["id"], reply, role)}
 
@@ -355,7 +366,7 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
 
     @app.get("/api/outbox/replies/{message_id}")
     def outbox_reply(session: SessionRole, message_id: str) -> dict[str, Any]:
-        """The human-approved reply record (what an external sender such as n8n may send, and nothing else)."""
+        """The human-approved reply record (what an external sender may send, and nothing else)."""
         check_role(session)
         m = message_or_404(message_id)
         path = settings.outbox_dir / f"reply-{m['id']}.json"

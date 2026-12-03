@@ -29,8 +29,10 @@ What handle() must do, in this order:
         "channel": "intercom", "language": whatsapp.detect_language(text), "from_name": ..., "from_email": ...,
         "subject": subject or "Intercom conversation", "body": text,
         "channel_meta": {"channel": "intercom", "conversation_id": <id as string>, "sender_verified": False}}
-     sender_verified stays False: Intercom passes on whatever e-mail the visitor typed. The pipeline's ownership
-     check still decides whether an order may be shown.
+     sender_verified stays False: Intercom passes on whatever e-mail the visitor typed. CAUTION: the order-ownership
+     check matches on this e-mail only, so a visitor who types another customer's address could get that customer's
+     order details into a draft (a person still reviews it, and the note is internal). Before going live, turn on
+     Intercom identity verification or withhold order data when sender_verified is False.
    - Intercom retries deliveries. Call pipeline.db.claim_channel_event("intercom", <conversation id>, <message id>);
      if it returns False the conversation was already handled: return (200, {"duplicate": True}).
 

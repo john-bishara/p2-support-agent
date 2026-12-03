@@ -1,0 +1,2 @@
+# Eval results are compared byte for byte in CI (Linux): store them with LF everywhere.
+docs/eval/** text eol=lf

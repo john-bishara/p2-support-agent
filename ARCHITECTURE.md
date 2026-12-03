@@ -42,7 +42,7 @@ api/                         Python 3.12 + uv package `support_agent`
                              citation verifier, abstention ("I don't know: handing to a human")
     costs.py                 MEASURED cost: reported token usage x claude-haiku-5-5 list price (None if no usage)
     template_baseline.py     Comparison baseline: keyword rules + templates, no model, no guards
-    comparison.py            `python -m support_agent.comparison` -> docs/eval/comparison.json (agent vs baseline, cost)
+    comparison.py            `python -m support_agent.comparison` -> docs/eval/comparison.json (pipeline mode vs baseline, cost)
     kb_eval.py, taxonomy_eval.py  Knowledge-base eval; OWASP/ATLAS-based adversarial eval (guard, KB and real-model layers)
     eval.py                  `python -m support_agent.eval` -> docs/eval/baseline.json (scripted recordings);
                              `--recordings claude-cli` -> docs/eval/claude_cli.json (real CLI answers). Both replay
@@ -122,7 +122,7 @@ audit, monitoring) require a signed-in session (cookie `sa_session`); only healt
 auth endpoints are open. The WhatsApp webhook is
 authenticated by its HMAC signature (POST) or verify token (GET handshake), not by role.
 Middleware: Host allowlist {127.0.0.1:8002, localhost:8002, api:8002}, X-Frame-Options DENY,
-CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Login: POST /api/auth/login (scrypt password hash per user from the environment, 5 failed tries per 15 min),
+CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Login: POST /api/auth/login (scrypt password hash per user from the environment, at most 5 attempts per user per 15 min),
 POST /api/auth/logout, GET /api/auth/me. The role is read only from the HMAC-signed, HttpOnly, SameSite=Strict
 cookie (8 h); a client header cannot set it.
 
@@ -260,7 +260,7 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - lint:         uv run --project api python -m ruff check api && cd ui && npm run lint && cd ..
 - typecheck:    uv run --project api python -m mypy api/src && cd ui && npm run typecheck && cd ..
 - eval-modes:   uv run --project api python -m support_agent.eval_modes          (pipeline vs agent, offline replay)
-- eval-live:    uv run --project api python -m support_agent.eval_modes --live   (CALLS THE API: costs money, needs a key)
+- eval-live:    SUPPORT_AGENT_MODE=live uv run --env-file .env --project api python -m support_agent.eval_modes --live   (CALLS THE API: costs money; the key comes from .env)
 - eval:         uv run --project api python -m support_agent.eval
 - eval-cli:     uv run --project api python -m support_agent.eval --recordings claude-cli
 - compare:      uv run --project api python -m support_agent.comparison

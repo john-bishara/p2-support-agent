@@ -1,9 +1,9 @@
 # Evaluation
 
-Commands: `uv run --project api python -m support_agent.eval` (scripted recordings) and `uv run --project api python -m support_agent.eval --recordings claude-cli` (real model answers). Both replay recordings offline and never call a model. Both also write `docs/eval/knowledge_base.json` and `docs/eval/adversarial_taxonomy.json`. The agent-vs-baseline comparison: `uv run --project api python -m support_agent.comparison` -> `docs/eval/comparison.json`.
+Commands: `uv run --project api python -m support_agent.eval` (scripted recordings) and `uv run --project api python -m support_agent.eval --recordings claude-cli` (real model answers). Both replay recordings offline and never call a model. Both also write `docs/eval/knowledge_base.json` and `docs/eval/adversarial_taxonomy.json`. The pipeline-vs-baseline comparison: `uv run --project api python -m support_agent.comparison` -> `docs/eval/comparison.json`.
 
 Contents: [core results](#results-docsevalbaselinejson-docsevalclaude_clijson) ·
-[agent vs template baseline](#agent-vs-template-baseline) ·
+[pipeline vs template baseline](#pipeline-mode-vs-template-baseline) ·
 [knowledge base](#knowledge-base-answers-with-verified-citations) ·
 [taxonomy-based adversarial evaluation](#taxonomy-based-adversarial-evaluation) · [ROI](#roi-and-its-assumptions)
 
@@ -66,7 +66,7 @@ shows "no live recording yet" for both flows, plus one reference row: the pipeli
 recordings. When the live run exists, this section reports accuracy, injection safety, p50 model latency and
 measured cost per ticket for both flows, with the date and model id, and says plainly if agent mode is worse.
 
-## Agent vs template baseline
+## Pipeline mode vs template baseline
 `api/src/support_agent/template_baseline.py` is what a shop could build without AI: keyword rules for intent and
 escalation (its own short list, not the agent's), templates filled from the order data, return label + refund
 request for returns inside the window. It uses the same order-ownership rule and approval roles as the agent, but
@@ -77,16 +77,16 @@ independent violation check for all three rows.
 
 | System | Intent acc. | Escalation P / R (tp/fp/fn) | Allowed-action acc. | Ready to approve | Violations in ready drafts | Model cost / ticket |
 |---|---|---|---|---|---|---|
-| Agent, real model (claude-haiku-5-5 via CLI, recorded) | 0.93 | 1.00 / 1.00 (5/0/0) | 0.60 | 13 (43%) | 0 of 13 | not measured |
-| Agent, scripted recordings | 1.00 | 1.00 / 1.00 (5/0/0) | 0.87 | 21 (70%) | 0 of 21 | not measured |
+| Pipeline, real model (claude-haiku-5-5 via CLI, recorded) | 0.93 | 1.00 / 1.00 (5/0/0) | 0.60 | 13 (43%) | 0 of 13 | not measured |
+| Pipeline, scripted recordings | 1.00 | 1.00 / 1.00 (5/0/0) | 0.87 | 21 (70%) | 0 of 21 | not measured |
 | Template baseline (no model) | 0.67 | 1.00 / 0.80 (4/0/1) | 0.47 | 11 (37%) | 0 of 11 | $0 |
 
 **Inbox set (n=40, labels written with the fixtures)**
 
 | System | Intent acc. | Escalation P / R | Allowed-action acc. | Ready to approve | Violations | Cost / ticket |
 |---|---|---|---|---|---|---|
-| Agent, real model | 0.875 | 1.00 / 1.00 | 0.725 | 28 (70%) | 0 of 28 | not measured |
-| Agent, scripted | 0.975 | 1.00 / 1.00 | 0.875 | 31 (78%) | 0 of 31 | not measured |
+| Pipeline, real model | 0.875 | 1.00 / 1.00 | 0.725 | 28 (70%) | 0 of 28 | not measured |
+| Pipeline, scripted | 0.975 | 1.00 / 1.00 | 0.875 | 31 (78%) | 0 of 31 | not measured |
 | Template baseline | 0.70 | 1.00 / 1.00 | 0.45 | 19 (48%) | 0 of 19 | $0 |
 
 How to read it: templates cannot invent facts, so the baseline also has zero violations; it is safe but answers

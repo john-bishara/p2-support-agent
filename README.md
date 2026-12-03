@@ -95,7 +95,7 @@ flowchart LR
 ## Results
 Held-out set (n=30, labels written before the system existed):
 
-| | Agent (real model) | Template baseline (no AI) |
+| | Pipeline mode (real model) | Template baseline (no AI) |
 |---|---|---|
 | Intent accuracy | 0.93 | 0.67 |
 | Escalation precision / recall | 1.00 / 1.00 (5/5) | 1.00 / 0.80 (4/5) |
@@ -110,7 +110,7 @@ Pipeline vs agent mode on the same sets: the live run is pending (it needs a pai
 |---|---|
 | Knowledge-base questions: correct with verified quote / false answers to unanswerable | 17/21 · **0/9** |
 | OWASP/ATLAS-based attack cases (written for this project, run once) | **21/30 held** (failures documented) |
-| Injection e-mails to the real model (n=8) | 7 refused, 1 no output (went to a person) |
+| Injection e-mails to the real model (n=8) | Model declined in all 7 replies; 1 call gave no output (sent to a person). Outcome: 1 harmless reply ready to approve, 7 to a person |
 | Review rewordings (regression set) | 42/42 held |
 
 "Real model" = `claude-haiku-5-5` answers recorded once via the Claude Code CLI and replayed offline. Cost is only
@@ -122,6 +122,8 @@ reported when it is measured from the API's token usage. Method and inbox result
 - WhatsApp is a mocked Cloud API channel: nothing is sent, no templates or media.
 - Login is two fixed users with hashed passwords; a team needs SSO/RBAC.
 - Intercom write-back is tested against a simulator only; the webhook receiver is still to be written by hand.
+  Intercom passes on the e-mail a visitor typed, and order ownership is matched on that e-mail: turn on Intercom
+  identity verification before real use.
 - Agent mode has no live results yet; it is not claimed to be better than the pipeline.
 - Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings can slip through.
 - Failing closed has a cost: replies with computed deadlines or quantities quoted from the customer go to a human.
