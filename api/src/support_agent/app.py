@@ -231,7 +231,8 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
                  "claude-cli": "LIVE (Claude Code CLI, developer's own subscription: local testing only)"}.get(
             settings.mode, "OFFLINE (recorded AI)")
         return {"mode": settings.mode, "label": label, "note": settings.mode_note, "flow": settings.flow,
-                "demo_logins": settings.demo_logins, "public_demo": settings.public_demo}
+                "demo_logins": settings.demo_logins, "public_demo": settings.public_demo,
+                "shop_backend": settings.shop_backend}
 
     @app.post("/api/messages/ingest")
     def ingest(session: SessionRole, body: IngestIn) -> dict[str, Any]:
@@ -478,8 +479,9 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
         pipeline.db.audit("whatsapp_webhook", {"messages": len(inbound), "processed": len(processed),
                                                "queued": len(queued), "duplicates": duplicates,
                                                "status_updates": statuses})
-        # Always 200 for a verified delivery: every message is stored by now, so Meta need not retry. A message
-        # whose processing failed stays queued and the worker retries it.
+        # Always 200 for a verified delivery: every message is stored by now, so Meta need not retry. A job whose
+        # handler failed (e.g. a database error) stays queued and the worker retries it. Shop or model errors do not
+        # fail the job: the pipeline turns them into a "needs human" ticket.
         return JSONResponse({"received": len(inbound), "processed": processed, "queued": queued,
                              "duplicates": duplicates, "status_updates_ignored": statuses})
 

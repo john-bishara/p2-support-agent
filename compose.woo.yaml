@@ -1,0 +1,68 @@
+# A throwaway local WooCommerce store for the WooCommerce shop client: no account, no public port.
+#   uv run --project api python scripts/seed_woocommerce.py        (starts it, installs WooCommerce, seeds the
+#                                                                     fixture orders/products, writes local REST keys)
+#   docker compose -f compose.woo.yaml --profile woo down -v        (stops it and deletes everything)
+# Separate from compose.yaml on purpose: the demo stack stays small and stateless. The store is a test target only.
+name: p2-woocommerce
+
+x-db-env: &db-env
+  WORDPRESS_DB_HOST: woo-db
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: local-test-store-only  # pragma: allowlist secret - throwaway container on 127.0.0.1
+
+services:
+  woo-db:
+    image: mariadb:11.4
+    profiles: ["woo"]
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: local-test-store-only  # pragma: allowlist secret - throwaway container on 127.0.0.1
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  woo-wordpress:
+    image: wordpress:php8.3-apache
+    profiles: ["woo"]
+    ports:
+      - "127.0.0.1:8088:80"
+    environment:
+      <<: *db-env
+    volumes:
+      - woo_html:/var/www/html
+      # Store-side helper: look up orders by the shop's own order number (see the file).
+      - ./scripts/woocommerce/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+    depends_on:
+      woo-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "test", "-f", "/var/www/html/wp-config.php"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  # WP-CLI, run on demand by scripts/seed_woocommerce.py (`docker compose run`). Same user id as the web server.
+  woo-cli:
+    image: wordpress:cli-php8.3
+    profiles: ["woo-cli"]
+    user: "33:33"
+    environment:
+      <<: *db-env
+      HOME: /tmp
+    volumes:
+      - woo_html:/var/www/html
+      - ./scripts/woocommerce:/seed:ro
+      - ./fixtures:/fixtures:ro
+    depends_on:
+      woo-wordpress:
+        condition: service_healthy
+
+volumes:
+  woo_html:

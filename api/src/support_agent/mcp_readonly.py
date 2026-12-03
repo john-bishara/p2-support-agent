@@ -79,9 +79,9 @@ def build_server(shop: ShopClient) -> MCPServer:
 def main() -> None:
     """`python -m support_agent.mcp_readonly`: serve shop-readonly over stdio (for any MCP client)."""
     from .config import load_settings
-    from .shop_client import FixtureShopClient
+    from .shop_client import build_shop_client
 
-    build_server(FixtureShopClient(load_settings().fixtures_dir)).run("stdio")
+    build_server(build_shop_client(load_settings())).run("stdio")
 
 
 if __name__ == "__main__":
