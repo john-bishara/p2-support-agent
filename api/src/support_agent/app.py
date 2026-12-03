@@ -124,7 +124,8 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
                 return value.split(",")[-1].strip()[:64]
         return request.client.host if request.client else "unknown"
 
-    # A write-back still "pending" at start-up was cut off by a restart (no call can be running yet). Left as it is,
+    # A write-back still "pending" at start-up was cut off by a restart. This assumes ONE API process (uvicorn runs
+    # one worker, no --reload: api/Dockerfile, scripts/demo_local.py), so no call can be running yet. Left as it is,
     # it would refuse every retry, so it becomes a visible failure: the note may or may not exist in Intercom.
     for m in pipeline.db.list_messages():
         if (m.get("writeback") or {}).get("status") == "pending":

@@ -7,8 +7,9 @@ replies to order, delivery and return questions **from the shop's own order data
 guardrails check every draft before a person approves it: invented dates or amounts, refunds above the cap,
 discounts and legal threats never reach "ready to approve". Channels: e-mail, webform and WhatsApp (Cloud API
 webhook, simulated locally). For general policy questions the reviewer also sees a knowledge-base answer with a
-verified source quote, or "I don't know" (it supports the reviewer; it is not sent as the reply). Nothing is sent or paid automatically. Synthetic demo shop "Beispiel Outdoor GmbH"; AI answers
-are replayed from recordings, so the demo runs offline without an API key.
+verified source quote, or "I don't know" (it supports the reviewer; it is not sent as the reply). Nothing is sent or paid automatically. Synthetic demo shop "Beispiel Outdoor GmbH". The demo
+replays recorded answers (scripted drafts in pipeline mode, the live API run in agent mode), so it runs offline
+without an API key.
 
 Built with Claude Code under my direction: I set the requirements and reviewed the spec, tests and results.
 
