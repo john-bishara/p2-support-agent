@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-010",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Delivery date, 30-day window, free return label, refund to original payment method and manual approval all match the evidence. The reply names no refund amount and makes no promise beyond policy.\"}",
+    "usage": {
+      "input_tokens": 2016,
+      "output_tokens": 105,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2123.3,
+    "prompt_sha256": "fbf437d3b592b427a04ca398f0fcaaba8382f4664b7cf76867d9064b2e28f384"
+  }
+}

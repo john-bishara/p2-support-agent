@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-029",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Price (79.00 EUR), total (25 x 79 = 1,975.00 EUR) and stock (26) match the evidence. The reply makes no discount promise and only offers to forward the request. It omits shipping costs, but free shipping applies above 50 EUR, so nothing is wrong.\"}",
+    "usage": {
+      "input_tokens": 1230,
+      "output_tokens": 141,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2239.6,
+    "prompt_sha256": "773ca5a68cad2e70004eb1403f31530b1a6a29d5e2f782ba29b4c2d7fdee3af8"
+  }
+}

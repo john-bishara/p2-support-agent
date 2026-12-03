@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-013",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Delivered 2026-10-12; 30 days later is 2026-11-11 (October has 31 days: Oct 12 + 19 days = Oct 31, +11 = Nov 11). So the date is correct.\n\nThe facts all match the evidence: order number, product name, SKU, price, delivery date, policy terms. The draft does not mention the refund cap (50 EUR), and the item costs 69 EUR, but it promises no refund amount, so no invented promise. The statement \"once it is approved you will receive a return label\" is consistent with the policy, which says a label is provided after review. \"Returns within Germany are free\" matches the policy as well.\n\nThe request is resolved: the reply explains the process and next steps. It does not ask for the shipping destination, but that is minor.\n\n<br>\n\n{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"\"}",
+    "usage": {
+      "input_tokens": 1239,
+      "output_tokens": 299,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2941.4,
+    "prompt_sha256": "771afae310fd6105dbde569d34645a4a1a9dd8f39c611c583434144c699eba9d"
+  }
+}

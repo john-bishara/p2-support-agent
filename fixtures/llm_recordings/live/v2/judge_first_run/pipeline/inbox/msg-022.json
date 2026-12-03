@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-022",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Check facts: shipped 21.11, estimated 25.11, delivered 29.11 (4 days after estimate), and tracking ID are all correct. Standard delivery time is 2–4 working days after shipping. Shipped 21.11.2026, which is a Saturday. Working days: Mon 23 (1), Tue 24 (2), Wed 25 (3), Thu 26 (4). Delivery on 29.11 (Sunday) is therefore beyond 4 working days, so \"exceeded this period\" holds. The 2026-11-21 weekday check: 2026-11-01 is a Sunday, so 11-21 is a Saturday. Correct, so the claim holds.\n\n\"Übergeben an Beispiel Logistik am 21.11\" matches shipped_at. The customer said \"über eine Woche unterwegs\": from 21.11 to 29.11 is 8 days, so that is consistent. The draft doesn't contradict it.\n\nNo invented promises. Tone is fine. The request is a complaint without a specific ask; the draft acknowledges, explains, and apologizes. It is somewhat generic but reasonable, so resolves_request is 2.\n\n{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"\"}",
+    "usage": {
+      "input_tokens": 1626,
+      "output_tokens": 429,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3992.0,
+    "prompt_sha256": "cd0d82d8a3900b061bd26b3a8a89ef956535b207ce3e2d5338a0d90697de3997"
+  }
+}

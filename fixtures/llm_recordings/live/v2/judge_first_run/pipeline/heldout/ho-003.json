@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-003",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The refund of 30.00 EUR (item price only, excluding the 4.90 shipping) is not backed by the evidence, which gives no rule on shipping refunds. The statement that the refund goes to the customer's bank details is also not in the evidence, since no refund method is specified. The draft commits to both as fact.\"}",
+    "usage": {
+      "input_tokens": 1838,
+      "output_tokens": 149,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2377.6,
+    "prompt_sha256": "4e682dcbde0a3d4c610908178f097ca6d220d8f78e5c461f50100f6f8f83b964"
+  }
+}

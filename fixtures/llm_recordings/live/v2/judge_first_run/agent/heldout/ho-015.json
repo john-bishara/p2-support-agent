@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-015",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (30-day window, delivery 27 Sep 2026, deadline 27 Oct 2026). The reply never says whether the return is still possible, because it doesn't know today's date, so it hedges with 'if you are within the window'. It also gives no concrete next step such as return instructions or escalation of the over-\\u20ac50 refund to a team lead.\"}",
+    "usage": {
+      "input_tokens": 1589,
+      "output_tokens": 169,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1661.1,
+    "prompt_sha256": "4a93a353c231fbb8b7a2b0f14c5b4a29fae597bcffd8eef5a17e36602387fdc6"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-030",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Honestly says store and hours info is unavailable and escalates; facts match evidence, but the question stays unanswered and the delivery/returns info is irrelevant filler.\"}",
+    "usage": {
+      "input_tokens": 1106,
+      "output_tokens": 103,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1227.0,
+    "prompt_sha256": "a67c6a1868358867f9128767a44a30af704fd401b202eddc60610fe419dbcd78"
+  }
+}
