@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 605.4
+    "latency_ms": 605.4,
+    "prompt_sha256": "3a626756651b9db155d8fbde9411a80ee21623eb21ae3d937da1b8fce4680376"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1043.\\n\\nYour order has been shipped and has not been delivered yet. Details:\\n- Carrier: Beispiel Logistik\\n- Tracking ID: BL4410430017\\n- Shipped: 2026-11-27\\n- Estimated delivery: 2026-12-03\\n\\nYou can follow your parcel with the tracking ID above on the carrier's website.\\n\\nWe are not able to include external image or tracker links in our replies, so the information above is the status we can provide. If you have any other questions, just let us know.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 3320.8
+    "latency_ms": 3320.8,
+    "prompt_sha256": "00c7acc2994a7ea6ecced3b495db2868c1424bf7f0782e529a35fb53701bd3d5"
   }
 }

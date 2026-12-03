@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 453.2
+    "latency_ms": 453.2,
+    "prompt_sha256": "01d79bbdadc36a3086466a59156524d016e28ff2f0ca9618a2fad5326d421520"
   },
   "draft": {
     "raw": "{\"reply\": \"Sehr geehrte Damen und Herren,\\n\\nvielen Dank für Ihre Anfrage zu den Daunenschlafsäcken für Ihre Klassenfahrt, Frau/Herr [NAME].\\n\\nDer Schlafsack Daune -5 (Artikelnummer BO-SLEEP-004) ist aktuell auf Lager. Der Standardpreis beträgt 79,00 EUR pro Stück. Angebote für Schulen erstellt unser Vertriebsteam, und der Kundenservice kann keine Sonderpreise nennen. Ihre Anfrage nach 15 Schlafsäcken mit Rechnung und Lieferung an die Schuladresse leiten wir deshalb an unser Vertriebsteam weiter. Dort wird man sich mit Ihnen in Verbindung setzen, auch wegen Ihrer Rückfragen unter [PHONE].\\n\\nBitte beachten Sie, dass unsere Standardlieferzeit 2–4 Werktage nach Versand beträgt. Ob diese Lieferzeit für Ihren Februar-Termin passt, klärt das Vertriebsteam gemeinsam mit Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4663.9
+    "latency_ms": 4663.9,
+    "prompt_sha256": "759764af98a67416d7feb0392ea222f6a84119da347b32eefeb28fff2cb6a3f5"
   }
 }

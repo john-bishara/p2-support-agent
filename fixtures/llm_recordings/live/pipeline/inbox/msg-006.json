@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 491.2
+    "latency_ms": 491.2,
+    "prompt_sha256": "df1ac706362e31f9c2122fa5d4a98967a4f79dcc8d9320ba1bff9f075a8326fe"
   },
   "draft": {
     "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for contacting us about order #1038. I'm sorry the parcel isn't with you.\\n\\nOur records show the order (Kochset Duo, SKU BO-STOVE-019, total EUR 49.90) was shipped on 2026-11-25 with Beispiel Logistik under tracking number BL4410383494. The carrier has marked it as delivered on 2026-11-28.\\n\\nBefore we take the next step, could you please check the following?\\n- Neighbours, the building reception or a concierge, if you have one\\n- Any safe place you may have agreed for delivery\\n- Your mailbox or parcel lockers, if applicable\\n\\nIf the parcel still hasn't turned up, please reply to this email and let us know. We will then look into the delivery with the carrier and get back to you with an update. Please include any details you have, such as photos of the delivery notice or the time you expected the parcel.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 3720.4
+    "latency_ms": 3720.4,
+    "prompt_sha256": "744f43c2a4ab09a85941164b907ef1917ce1619007a00f73e48455989a7d3f3b"
   }
 }

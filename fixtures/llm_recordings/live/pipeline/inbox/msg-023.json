@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 550.4
+    "latency_ms": 550.4,
+    "prompt_sha256": "736683d15f478d53b831486bfccc5af076eca140a4fdb79b9e1cc5a968ba6e96"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nI'm sorry to hear that the zipper on your Rucksack Kids 15L (order #1036) broke so soon after delivery. That is not the quality we want you to get.\\n\\nI have passed your request to our service team for review. Once they have reviewed it, we will provide a return label. Returns within Germany are free of charge for you. To help the review, please reply with a short description of what happened and, if possible, a photo of the broken zipper.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1036\"}]}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 3257.5
+    "latency_ms": 3257.5,
+    "prompt_sha256": "d4108717cf77456656f27b9262f450c48eb343ec64dfa5202a71ca424adab793"
   }
 }

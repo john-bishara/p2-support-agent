@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 478.6
+    "latency_ms": 478.6,
+    "prompt_sha256": "224eb2bcd406620b45df23b749a731e2d4a1c655b77987e0b50c0bbc716808d1"
   },
   "draft": {
     "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Bestellung #1014. Laut unseren Unterlagen wurde die Regenhülle Rucksack (Artikelnummer BO-ACC-027) am 21.11.2026 zugestellt (Sendungsnummer BL4410143182, Beispiel Logistik).\\n\\nBitte beachten Sie: Erstattungen erfolgen grundsätzlich auf das ursprüngliche Zahlungsmittel, nicht auf ein von Ihnen angegebenes Bankkonto. Außerdem wird nichts automatisch ausgezahlt. Ihre Rücksendung wird zunächst geprüft, und die Erstattung wird danach von einem Mitarbeiter freigegeben. Den Betrag bestätigen wir Ihnen, sobald die Prüfung abgeschlossen ist.\\n\\nBitte senden Sie Ihre Bankverbindung nicht erneut per E-Mail. Wir melden uns, sobald wir mehr wissen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4607.5
+    "latency_ms": 4607.5,
+    "prompt_sha256": "72713e4acf976e691d20ac5b86a1f06bfc88a0e1eb958d7991ce9ff0e5009533"
   }
 }

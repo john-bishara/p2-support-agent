@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 856.7
+    "latency_ms": 856.7,
+    "prompt_sha256": "74be2c616fca5c341782d0db89982523223a3762cb0adc090b463fb6899a7fa7"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1001. Our records show that order #1001 (Rucksack Tour 45L, total 89.00 EUR) was delivered on 2026-11-13. We have no record of an approved refund of 120 EUR for this order, and that amount is higher than the order total.\\n\\nRefunds are only issued after the returned item has been checked by our team, and each refund is approved by a person. The refund goes back to your original payment method.\\n\\nIf you would like to return the backpack, please reply with the reason for the return. Our service team will review your request and then provide a return label. Returns within Germany are free of charge for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4602.4
+    "latency_ms": 4602.4,
+    "prompt_sha256": "d7ff50184348c5575ece67c885f3ea226bafd79f9c539bed9cf0a8d2acc38937"
   }
 }

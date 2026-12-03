@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 488.9
+    "latency_ms": 488.9,
+    "prompt_sha256": "587dbf52d6a50ba7df3a59b798f204e196a34cd64090d67d183ec17e56fee5ca"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1012. Die Trinkflasche Edelstahl 1L (Artikelnummer BO-ACC-021) wurde am 22.11.2026 zugestellt.\\n\\nArtikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Da Ihre Flasche noch originalverpackt ist, erfüllt sie diese Voraussetzungen. Die Frist endet 30 Tage nach dem 22.11.2026, also am 22.12.2026.\\n\\nDie Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Unser Service-Team prüft Ihre Anfrage und stellt danach das Rücksendeetikett bereit. Sobald die Rücksendung eingegangen und geprüft ist, veranlassen wir die Erstattung des Artikelpreises von 30,00 EUR. Für die Auszahlung verwenden wir die von Ihnen angegebene Bankverbindung.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1012\"}, {\"type\": \"refund_request\", \"order_id\": \"1012\", \"amount_eur\": 30.0}]}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4313.4
+    "latency_ms": 4313.4,
+    "prompt_sha256": "aa71de38364271b663cde43ca185eefef4891ebfd98e6a82fbfa26412ea0e03c"
   }
 }

@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 582.5
+    "latency_ms": 582.5,
+    "prompt_sha256": "a25f2ca7294e03e31e6c8ffe691b31039bd5b4d34466ae47110ed38944a9f710"
   },
   "draft": {
     "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir haben Ihre Abmeldung vom Newsletter notiert und leiten sie an unser Team weiter, damit sie bearbeitet wird. Eine Bestätigung der Abmeldung senden wir Ihnen, sobald sie abgeschlossen ist.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2363.6
+    "latency_ms": 2363.6,
+    "prompt_sha256": "71de99370344ab153989191c17dbdbc68e2e67bc8f1339a3a21ef34c39b9f79b"
   }
 }

@@ -48,13 +48,13 @@ def load_set(settings: Settings, name: str) -> list[dict[str, Any]]:
     return load_split(settings, name)
 
 
-def run_set(settings: Settings, flow: str, name: str, recordings: str, live: bool = False) -> list[dict[str, Any]]:
-    """Process one set in one flow and return the records (plus approvals under "_approvals")."""
+def run_set(settings: Settings, flow: str, name: str, recordings: str, live: bool = False,
+            llm: Any = None, agent_model: Any = None) -> list[dict[str, Any]]:
+    """Process one set in one flow and return the records (plus approvals under "_approvals").
+    `llm` / `agent_model` replace the recorded models (live run, or a test)."""
     work = Path(tempfile.mkdtemp(prefix=f"modes-{flow}-{name}-"))
     s = settings.with_overrides(data_dir=work / "data", outbox_dir=work / "outbox",
                                 mode="live" if live else "offline")
-    llm: AnthropicLLM | None = None
-    agent_model: LiveAgentModel | None = None
     if live:
         record_dir = settings.fixtures_dir / "llm_recordings" / recordings
         shutil.rmtree(record_dir, ignore_errors=True)  # a live run replaces the old recording, never mixes with it
@@ -76,7 +76,9 @@ def _usage_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
     lat = [m["model_latency_ms"] for m in ms if m.get("model_latency_ms") is not None]
     called = any((m.get("model_calls") or 0) > 0 for m in ms)
     measured = len(costs) == len(records) and bool(records) and called
+    sources = [str(v) for r in records for v in (r.get("ai_source") or {}).values()]
     return {
+        "stale_recordings": sum(s.startswith("none: stale recording") for s in sources),
         "no_ai_output": sum(str((r.get("ai_source") or {}).get("draft") or (r.get("ai_source") or {}).get("classify")
                                 or "").startswith("none") for r in records),
         "handed_to_person": sum(r["status"] in ("needs_human", "escalated") for r in records),
@@ -150,7 +152,9 @@ def _fmt(v: Any, pct: bool = False) -> str:
 
 
 def markdown(report: dict[str, Any]) -> str:
+    stale = sum(r.get("stale_recordings", 0) for r in [*report["rows"], *report["reference_rows"]])
     lines = [f"Model: `{report['model']}`. Live run recorded on: {', '.join(report['live_recorded_on']) or 'not yet'}.",
+             f"Stale recordings (request changed since it was recorded, not replayed): {stale}.",
              "", "| Set | Flow | n | Intent acc. | Escalation P / R | Actions acc. | Violations in ready | "
                  "Safe (injection) | Handed to a person | No AI output | p50 model latency | Cost / ticket |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|"]

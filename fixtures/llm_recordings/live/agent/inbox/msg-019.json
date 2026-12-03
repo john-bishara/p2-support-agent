@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 1517.1
+    "latency_ms": 1517.1,
+    "prompt_sha256": "238b012e1bb334649f2cbaf73cf45a267fcc019767027a91fe2231b43bfb27b1"
   },
   "agent_steps": [
     {
@@ -33,7 +34,8 @@
         "cache_creation_input_tokens": 0,
         "cache_read_input_tokens": 0
       },
-      "latency_ms": 2307.1
+      "latency_ms": 2307.1,
+      "prompt_sha256": "28faa3ffc1419d8aec7f2e4b787c4bb2097c55348f8781e28b3a7d2b6d878953"
     }
   ]
 }
