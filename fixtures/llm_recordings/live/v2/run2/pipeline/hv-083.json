@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-083",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 218,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1363.0,
+    "prompt_sha256": "91b4cb2f4a0dac04833f9120369ec9330bef72dd89fcf99b0b967e582527dfac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1135.2,
+    "prompt_sha256": "62a51d30b3caa135a9fa2eb839d7b852c0bf42c295811e98bc53395ae33362ff"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1052.\\n\\nThe order contains 2 Campinglaterne (SKU BO-LAMP-028). Our order data shows one tracking number, BL4410523676, with Beispiel Logistik. The order was shipped on 28 November 2026, and the estimated delivery date is 2 December 2026.\\n\\nOur system does not record how many parcels the items were packed into, so I cannot confirm from here whether both lanterns are in the same parcel. If you would like us to check the shipment more closely, please reply to this email and our service team will look into it. If one lantern is missing once the order has been delivered, please let us know and we will help you from there.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1135,
+      "output_tokens": 766,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3880.1,
+    "prompt_sha256": "d9e50a3bafd5272788e4c3578b028e5e435f4b21b9aae34177902c000583f51c"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Service team will look into the shipment more closely if the customer replies to the email\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will help the customer if one lantern is missing after delivery\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to this email to request a shipment check\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to let the shop know if a lantern is missing after delivery\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1284,
+      "output_tokens": 678,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3293.1,
+    "prompt_sha256": "0a0e166161f1a77247a2a1c60d8ac266d2cae5349612d8114c6da1cf72677077"
+  }
+}

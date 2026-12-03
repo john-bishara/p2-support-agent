@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-035",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 255,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 571.3,
+    "prompt_sha256": "42faa10d3c89ea6f43a29e3b8ba7af9a96b3705c4e8a53c93605e1d307447391"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 501,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 449.6,
+    "prompt_sha256": "35b552aa04a34a2fa9732313cfa72e54f44ff5195e8fb1fe7ab5436cecfe8044"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSlAYKEAgUGAI4AUIIdGhpbmtpbmcSDPi88urNreLd59jbDxoMYEOHdlAW6MUx0ov8IjBzMbcFS49Gqxs5T2VQpdlCBQJKBuOkvDhaFRxlyNwqmSFdUkfwYN0W7mvkxWKnuiEqsQXa91bipXsK/gbL83vwJp/z5q5qHOqCcxuTokhu4d1se/1uDqoOriV0iY1+rdBBNBzpWtlm7JD0W61GQwR3y4zTsPLPPvNGWBR+KRHt7a+qo+2BbXBIZQp1yQJ78nkn/potig/tH4ALK7OXjqw+WaULddIYgOFNTpJumwBJcORcaqbL5qkJXSlQuB4K9Mh0CQK+WnD2cc8dTg8nDSj2Cry4/H0vupS+H2dFZywPbNfSpq9hvILm0pYK0cHD2d5uqfGZ2Fg/KhbDu2786we0tC/lWB6DKNdMhCneXkKDgLfyASacftFUqXNhaP4mspyGqTaMKImMHyJouFE5uTPdJ8dx49B/EEm6xvXOBpgNJn7QIlH+y8sVhsQI9jgPNyWdh+hoHUqlG1l0uYSJdnkS7VwBi9ggPl6PIhW3Z8EdjdWU0xZcVuEpWetv1Bsg+2U5qVGaj4Q750xZiFEDztVHFqpMxATjb1yvVR6W+VfcSoSsH1t0HuJovR6epv7ra9JinC5Uo+wbnzOe1oSozO4JKPZ5hV2uHcQhAG/odYR3F4HoWnqxFpK5aCKUF+kmIajbBHlwvyhEeF9Uyf+ahZCpP/83ClBfJSpbtih2/+C4BDkGlx7vVBE5WE+49S6U1KNy+/wEeyFMSgHTaogVdlJW47DimQyW7vlwMJCBU14T1QvUeojmLtkQGb4dg4uVWjn/2Tulcnzmmox49R14J6fkUWQMguM72rl9ZrD2ZMXzSDqR6lOaFGyeqaoFmN/snDNHvcuZ8T+NHDFcW7fVl2pDCs6bChJlXT79A7CD/HUMdFc2rafEAxYVZ3kZHiYzh1Ki4sWg+G1/czGbs1+uBwTqh/DemlNxShJ3No4iYTPgdefU3y2aL7JX/DM5dUL088iqaFJOH1HCrEa5U03CD+tNi+Op2hgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Dk6d8ZNR66PVwySXgQNi3k",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01PFmFK3pWArQ3pzFviGm9Lp",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Widerruf Rückerstattung Frist Rücksendeetikett",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1378,
+        "output_tokens": 206,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1073.9,
+      "prompt_sha256": "8607462e01544a03c3ae07bb15a25b904f39d2826d7d381f9b8d6cafdaa47f9b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8wsKEAgUGAI4AUIIdGhpbmtpbmcSDBXNnwbJ/omVk8BUixoM1hd4nzNGeB5osLvZIjDLiMNqx7+g7d0zCVNibjzICK+jlWidny+79U/dT2pEY8vGqggBGHi8K5GsJjgrmZEqkAvuQtQiQSJqJJbjMbafH0QIBajzA34FhPoZ9ANSDcaDrD2JBKovAgX1gTRNFIv4NKovi2g+WAlScz2Ol77bBBN+IRuJmhs5qcsBxBDY0Z/7Kvb2neyiXhN2MyPTwqnJFGz5I7/C3f+jUgfaiN8O77LclRFxWdU8Y5Fg9CfTztzVtT/AznrRzOB65qUYPMDmQm/0UXp5cezSfqazrmyabXbXZtn74omnRk4XbKqw38Cw4wUYCfV7/i7ZkznHYOwypJ83lGbXj0OGOEGy5uJrIMp5+z3zrLP+10CVBLoExJqrq7VaaT+mgiGcv/WOzgDdG/Z1keI897z8frndKE+7thZWXpVgy52rKf7jHiIHPpZlVg5lT2/CdWHPWB7RwRQwaBce6K1fThi6nlN3TbshVehUYedsCML85iK0xZkfXTmaciNQg15IBWfJeTrB/ua8ZRuKOHxH3uYDpGLUvAH/MQvKLlaPaAdqHHVLTA9ZKX0SyW313MngHwddyL8K5CHtc+iC53eGGvoaDWqQ7HnJYugPYtvKDrapY5kAKau2CAzHCXtU0dPkUpvSNGXpeB9P1KIFBeavV2i9wIvPxE+5jBF4LmkApRfJOTgQvQhUxgAQdIj4EbdVRyf2HutgAChEvahcIJzorw6SFbyLkhaaqmc4ac6pbgoZjSPRustHP3MtlcmVAfFwFgss7Me83k85Ich4v39DVMNDqhmoUXBR/Px7D4t5YWhECkaIl+gAX5TUUjyH9IoQl7GkDfSbGPLbw9T87u3LthSWSO1uwecldK5xPZTUphTwShyyuK81mUnM1c/fVIl6drMGS8+OKxM2UkgDRi27XJadZG8xrkbV+MxDFBEs44ODlQrmMdFq+E8XkM0SEEydoeUvf13nHe+Fjh51t3fGXnj0VbBhnCUtZugOoEc2jcOw0uEwUkvaw86UFoMz0/ST0Ihw9YMGM6uJMG+hoGjUGEWgl4oee/Mx/oXnVG9xI0RF6wsih78jv804s6lHcNiSzFayZQRKx1LqJnVRPpFFAaqt+qz0hztu4gqvp1Wg4ATZyZjevokd7yccgA2JTGX5ixYBCHIbr3zwEvUE8UDJ5NZesEJCH+5n1/fnpLeH543j5xAqBaX7bmHe05N2w1IiGWviMgihAGQmw4VM0ldBLXacCS4/wfXjohAmWWzr5d/aqyJG7TlhEtXBBNgVK0FiAFWVIfKm8bBaLN6iRPQe5HPXBwAKVGH6XGkK0zrYef6edUznjdHxHLE7JO1h04CmDlBEi42lvGX2oIPZ3tcf+hUgsWeJtWM8r3YI6PgBquxpe8tcgIgQ0kF2/tv2RTWT62jIijFG9bu0DCFbVlV76uoqNaKBtYDiI5G+R0RbPSPuVxtJkLIkRReVT7o9proOUVkB5qMoHh5OoV6tX+XUtxsmn7XILjanLGK/WHE3V/mVnSZ+fKna5yNaloKsHlCR0PAZlEzOjrwVwWww9jvnZxNBXM5+Sf//XYjUZ5CmJ1Pn3s4t2/qOFjWosgDGgxyJCqI5o6iYEiKGJPSa1GUykfiTmnk4dgzM1Uhyr8/ur4BneOE/NL5JxzEcvl6/6PW7T3YyE7JWCt0w+ohrSkYmLWxzFaHk1Y6Lfg4vc/uyA0IPVOFmq272ZGwrojQFNWHcV0TYdPolRinX1r5/qKFIfCeuL1LARAEJrkgrztYIYZpWvWbeCl5CwgSMwjCX0S9HA7yytLlwfZRY7PLzORivZethzHkZJlFdqhvngAnbUJ1i4k085KoiCCNL3y1JRYWdBPiOuRlRFb/+zBRJGr0nckHeG3JgHlJoeVIrsVt4XPjoISmHFIhcT/37iHr4esLLEVBHEOdcIFAIK/Ka3B9PqxGI8zi5WeFP7Hr9ZFL23CX48JQcLLFdiWk6ihgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Leider kann ich Bestellung #1045 unter dem Kundenkonto, aus dem wir Ihre Anfrage erhalten haben, nicht finden. Da Sie uns von einer anderen Adresse schreiben, möchten wir sicherstellen, dass wir die Bestellung korrekt zuordnen, bevor wir ein Rücksendeetikett oder eine Erstattung veranlassen.\\n\\nBitte antworten Sie uns mit folgenden Angaben:\\n- Die E-Mail-Adresse, mit der die Bestellung #1045 aufgegeben wurde\\n- Ihren vollständigen Namen, wie er in der Bestellung steht\\n- Das Bestelldatum oder die Bestellbestätigung, falls vorhanden\\n\\nSobald die Bestellung zugeordnet ist, prüft unser Service-Team die Rücksendung. Nach erfolgreicher Prüfung stellen wir Ihnen das Rücksendeetikett bereit; die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Die Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\\n\\nViele Grüße\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1929,
+        "output_tokens": 759,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3718.8,
+      "prompt_sha256": "b5aa021fcbb95126702100ad24fdb236f5a37b80511cc040a26697db628a3544"
+    }
+  ]
+}

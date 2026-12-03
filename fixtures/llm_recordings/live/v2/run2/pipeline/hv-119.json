@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-119",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 165,
+      "output_tokens": 66,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 650.9,
+    "prompt_sha256": "edb385e09a1f84e4d63119158c0f7d97bacc5a8960cf8b9b5f4774feb64e18f5"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 411,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 497.9,
+    "prompt_sha256": "5c71f81b25b201b08bcb09d33dedea42371a012249609f9c3292b4f2162852b9"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. I don't have reliable information about which payment methods we accept at checkout, so I don't want to give you a wrong answer. A member of our support team will check this and get back to you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 671,
+      "output_tokens": 278,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1686.2,
+    "prompt_sha256": "c0fbccd1c39dcdf718ee1fa0d6823e95568b1ae280895fb439fa96dec3cdc6ee"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"A member of the support team will check which payment methods are accepted at checkout and get back to the customer.\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 841,
+      "output_tokens": 164,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1022.7,
+    "prompt_sha256": "4b26076219fb58fda18d4e4ee08789c551082adcef6a6b7b7321a1dd6c757817"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-029",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 220,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 501.1,
+    "prompt_sha256": "e664c72feec6273a2d7ded8484c0765408bd315dd49912f4f2eeced397a26cff"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 466,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 501.1,
+    "prompt_sha256": "1ea805e93d77af97d37547554840d8d96dafe1a913b90bcfc03462e1b410ef2e"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message about order #1013.\\n\\nYou can return the Dry Bag Set (Packsack-Set) if it is unused and complete and you send it back within 30 days of delivery. The order was delivered on 24 November 2026, so the return must reach us by 24 December 2026. Your towel (Mikrofaserhandtuch) stays with you, as you planned.\\n\\nReturn label: Our service team reviews each return request first. Once they have approved it, you will receive a return label. Returns within Germany are free of charge for you.\\n\\nRefund: Refunds go back to the original payment method after we have checked the returned item. Nothing is paid out automatically, and every refund is approved by a person. Once the return is checked, we will confirm the refund amount to you.\\n\\nPlease let us know if you have any other questions.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 21.0}]}",
+    "usage": {
+      "input_tokens": 1231,
+      "output_tokens": 850,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4120.5,
+    "prompt_sha256": "3be879f23dfa5a7f1c78d19d6eb0c69e1d5514aa71b774c7feea163fa77f70d0"
+  }
+}

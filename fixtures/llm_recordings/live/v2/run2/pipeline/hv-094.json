@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-094",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 265,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 484.1,
+    "prompt_sha256": "b590b3fca8b5ae7949a0db8ee56bbfe193dcefd6b815d2b8daaf714dd1f1039a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 511,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 500.9,
+    "prompt_sha256": "68297705ca0282ff2a8148322f3ab3a1f92e437095f49822c532d2f7c82f9da8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Leider können wir Ihnen ohne Weiteres keine Auskunft zu der Bestellung #1032 geben und auch keine Rücksendung oder Erstattung für sie veranlassen. Die Bestellung ist nicht dem Konto zugeordnet, über das Sie uns geschrieben haben. Aus Datenschutzgründen können wir Bestellungen nur mit dem Kundenkonto bearbeiten, auf das sie gelaufen ist.\\n\\nBitte wenden Sie sich deshalb direkt an Ihre Frau bzw. lassen Sie die Rücksendung über ihr Kundenkonto anstoßen. Sie kann sich bei Bedarf selbst bei uns melden.\\n\\nZur Orientierung gilt bei uns Folgendes:\\n- Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Nach Ablauf der 30 Tage ist eine Rückgabe nicht mehr möglich.\\n- Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt. Die Rücksendung innerhalb Deutschlands ist kostenfrei.\\n- Ein Umtausch in eine andere Größe wird als Rückgabe und neue Bestellung abgewickelt.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1025,
+      "output_tokens": 846,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4001.3,
+    "prompt_sha256": "319819f199d670765bce433883d960e86ec81f0fec4fdbaa5a770e0a95b4da74"
+  }
+}

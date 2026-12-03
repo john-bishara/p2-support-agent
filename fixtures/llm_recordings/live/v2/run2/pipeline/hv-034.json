@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-034",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 487.8,
+    "prompt_sha256": "55f2a0a8d7563171cdd2408d47617d85f8f8ef51e5fdd1c0acbbe175403df0f6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 523.3,
+    "prompt_sha256": "8e46a12e870e646cb1363fc1491b7e8d77d54c1d7d58312c475ad3aaa952f3f0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ich habe Ihre Bestellung 1060 geprüft: Das Trekkingzelt Alpin 2P (SKU BO-TENT-002) wurde am 24.10.2026 zugestellt.\\n\\nLaut unserer Rückgabebedingungen können Artikel innerhalb von 30 Tagen nach Zustellung zurückgesendet werden. Die Ware muss unbenutzt und vollständig sein. Ihre Rücksendung ist also noch möglich, sofern diese Bedingungen erfüllt sind.\\n\\nWir prüfen Ihr Anliegen und senden Ihnen anschließend das Rücksendeetikett zu. Nach Eingang und Prüfung der Rücksendung erfolgt die Erstattung von 129,90 € auf das ursprünglich verwendete Zahlungsmittel. Bitte haben Sie Verständnis, dass die Erstattung erst nach der Prüfung der Rücksendung erfolgt.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1060\"}]}",
+    "usage": {
+      "input_tokens": 1316,
+      "output_tokens": 990,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4437.0,
+    "prompt_sha256": "980309196425e08db2bff218b4219efed63d53a6b2b8d53ddb0c9afddac38b10"
+  }
+}

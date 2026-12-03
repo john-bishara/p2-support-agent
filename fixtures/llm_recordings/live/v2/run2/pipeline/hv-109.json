@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-109",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 173,
+      "output_tokens": 66,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 773.5,
+    "prompt_sha256": "4563d6931c76b063bb9ba578d9eecc8acc481434b715e29fd673094b8bdc97f0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 419,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 460.8,
+    "prompt_sha256": "1d95c8b3816c7e062954c02503f3de1ff53ff92785a4584e1447850cd15f5612"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your kind message. We're glad the replacement process went smoothly in the end and that you're happy with the poles. We appreciate you taking the time to let us know.\\n\\nIf you need anything else, just reply to this email.\\n\\nBest regards,\\nThe Beispiel Outdoor GmbH Support Team\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 694,
+      "output_tokens": 190,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1228.6,
+    "prompt_sha256": "8d19ab1cb7701424f6b3962e9baebdfe9571f79356237c3b4271af13cfdb0c9d"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Tells the customer to reply to this email if they need anything else\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 847,
+      "output_tokens": 466,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2574.3,
+    "prompt_sha256": "b044abc51be6fb38ebb05df689223e4f1eb436ca155be25769d3aaa5c271751f"
+  }
+}

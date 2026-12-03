@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-080",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 210,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 445.5,
+    "prompt_sha256": "f8239dd04b8f3024f67956f9e33848b82b50b95fcb41a4b393e0071eefc65003"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 456,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 530.4,
+    "prompt_sha256": "f32a6bed48ab92a958c7b42a9bc92982e08d79f09278a2ec57c1368d2655215c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch. I don't have the specifications for the Down -5 and the Winter -15 in front of me, so I can't reliably compare their temperature ratings or pack sizes. For a hut trip at around -8 °C, and since you sleep cold, I'd rather not guess. A member of our team will check the details and reply to you.\\n\\nWhen you compare the bags, look at the comfort rating rather than the limit rating, since the comfort rating is the temperature at which most people will actually sleep comfortably. If you have the product pages or model numbers handy, please send them along and we can go through them with you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 758,
+      "output_tokens": 690,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4038.5,
+    "prompt_sha256": "6287a7551c66b71686a01160d35a1f7e38e117f941f8047b867784fbbc77b5e4"
+  }
+}

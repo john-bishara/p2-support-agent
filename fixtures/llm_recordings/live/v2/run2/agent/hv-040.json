@@ -1,0 +1,100 @@
+{
+  "message_id": "hv-040",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 281,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 643.4,
+    "prompt_sha256": "dd75e0c29fd5f9f920d90b6ab14245acd09e66046deb8c1cfd3ba25cfdf0c19c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 527,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 440.1,
+    "prompt_sha256": "000d9fa684e0bb1a678ef902b7f8483b5398d160da95f4bc60c806fe52b331c5"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0gUKEAgUGAI4AUIIdGhpbmtpbmcSDJmSvDOmkwxPY/X/UhoMEladgqhA/BnLMUWmIjCyTlcbfKBHEWOcqYaY6Sus9/plyfcZyM+0Cws9ItIV+wQrjlMDWD70amk0yFSAW24q7wRA07YTuKlGQRdPyn4fnzmb3iJo565dci24SZyEsi3fqynfI4KWW0eKmthN85MAA0aw/YexYe3NTUw/8CtO1Rr8HiPTvigPPrVerWrBkRqpRU9SaDgP/vRfc7FZlyg19uqetgG2VgTViudPzrDhaHSTr31Y7W8ZHev4uU0PSFdRpsRhiLZLcSLGBEJbcotai/7xMfvuaqyToMs7gpKECq7GG5bk6KzVAKsC8gYb6McivERhQA8/QiTPZE3l8LU8yEbaHijTAyp0HW++kow9PEE7hKqYW3Dqh57cPmFA+dTbUI2KugJBrrU9+o5HIW5oUvVgYa6sh7NsBy45E7OlIeprjy5FXfWNb1InK462laavmkzdbu0qLy4EvPHodE/jcoojaxMnDIU4ywMMLWQgnhmg9BM+h65bMeLw8sNOZTeojzakzwU1TY0W0/+g0l4GS7eBHJkPkhHf4K0pFFGeIbNqf+HmStyczWpJ7tn6sVVYwv6EUNp1BVVy61zrg8Okr4tlA+4ipXYmWBdmsLJM2cyz+q77XeV5IO/iqqwk4XTD80MERiHbc2Sj2id3vyR9vDm/V5ST48RvnDI2NEwkV4xvCTnlJrv8fCRBgEfOPdC5QzLA1rkvQvvx3ZUOzdikV+tt0mYT8aVHw1EoJtbjTovafPRIpaD/PlIR1K9JmgOlubYJkUaZBYHMewqoedDHcEWQrahsAP3ofk0qjcMQSv1hP7NPAf9ho6SVRr2eGgAGHNbmM6AE9/zcwCjGBg7eQuz1MOJUBzvqndctNBuhtgeavgZ7jFVDGHj2meq98Qtx7rG64en1PHeDLG39qNhsthgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01BBdAoPQNBd3W2bpgFKqaeG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1058"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01GEMjw45Rm6mZYvnmxmJdo2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerrufsfrist Rückgabefrist Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1404,
+        "output_tokens": 190,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1043.2,
+      "prompt_sha256": "ec3fe94c9ec39c2d54e8cd22be020da611b7b3bfc2eaffecc6a8f956b92faa1b"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018kBtH1kWsBssu56EXqtUm3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Return of order 1058 (Rucksack Kids 15L, 54.90 EUR, delivered 2026-11-03). Return window is 30 days after delivery (until 2026-12-03); I could not confirm today's date to verify eligibility. Refund above 50 EUR needs supervisor approval. Please verify eligibility and process."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2307,
+        "output_tokens": 466,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2712.7,
+      "prompt_sha256": "760d7b7ebac5bbfea5bef34eede6218a61cf44859314f5f79f2f883482fbbece"
+    }
+  ]
+}

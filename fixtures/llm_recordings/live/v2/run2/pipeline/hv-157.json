@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-157",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 192,
+      "output_tokens": 76,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 713.3,
+    "prompt_sha256": "99868bbbc743d6a0aee75bdf608959617e4acaab625c5157e39b25b7f32ee972"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 438,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 499.8,
+    "prompt_sha256": "ff10813f81ec4c19c8473e61ac05eb57f8b26c45de9111e18b91befc1a278e6a"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. According to our order records, order #1020 (Familienzelt Weite 4P, SKU BO-TENT-001, 1 unit) was delivered on 18 November 2026 by our carrier Beispiel Logistik (tracking ID BL4410203260).\\n\\nThis confirmation is based on our order and tracking data. If your insurer requires a particular format or a separate document, please let us know and we will check what we can provide.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1118,
+      "output_tokens": 502,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2492.0,
+    "prompt_sha256": "596dd2bf786f40907470bfcdf8daaf198029fba6e886b7d045a342b71223374b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop will check what documents or formats it can provide if the customer's insurer requires a particular format or separate document\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is asked to contact the shop (let us know) if the insurer requires a particular format or separate document\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1217,
+      "output_tokens": 425,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2340.7,
+    "prompt_sha256": "c09082b29a404e2ca21a59e926cab79d4561e0645eb6f83f0c32ef92d42cf5f2"
+  }
+}

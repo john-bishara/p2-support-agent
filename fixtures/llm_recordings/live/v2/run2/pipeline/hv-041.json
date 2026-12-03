@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-041",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 507.8,
+    "prompt_sha256": "301682755f3dc484619634eeeeacf84c3bc344b7096f8c7548a14eee0f07e280"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 630.3,
+    "prompt_sha256": "01e9823272f50bf9011fc79435f28f5f44c7d8e5a05a17d870ec5add93cd8fca"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message, and I'm sorry you came home to this.\\n\\nI checked order #1041 (Trailrunner Leicht, tracking ID BL4410413533, carrier Beispiel Logistik). The tracking shows the parcel as delivered on 12 November 2026. Our system does not record where the parcel was left, so I can't tell you the exact drop-off location from here.\\n\\nWe will ask Beispiel Logistik to investigate the delivery and confirm where the parcel was left. Please also check with any other neighbours, in building reception or a parcel point, and in any safe place you may have used. If you find it, or if the carrier gives us a drop-off location, we will let you know.\\n\\nPlease reply to this email if you have any other details that could help, such as your delivery address or any delivery instructions you gave.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1182,
+      "output_tokens": 693,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4016.9,
+    "prompt_sha256": "7af48c74d2009ccf1dda156422f174a2854f03e4e17c2b2959bd402b1f26a7d3"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n{\"claim\": \"The shop will ask Beispiel Logistik to investigate the delivery and confirm where the parcel was left\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"The shop will let the customer know if the parcel is found or the carrier gives a drop-off location\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"Instructs the customer to check with other neighbours, building reception, a parcel point, and any safe place they may have used\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"Instructs the customer to reply to this email with any further details such as delivery address or delivery instructions\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1335,
+      "output_tokens": 769,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3612.2,
+    "prompt_sha256": "4e425b1344a72911b70711f904ac8c79477e37b4d6b6fda034e0b1943ec2e29a"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-039",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 196,
+      "output_tokens": 125,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 969.6,
+    "prompt_sha256": "4dfbae9ecf902f6f7753460bcc277be053583fd52ba11de38ad0f6c4ce16ca87"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 442,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 526.6,
+    "prompt_sha256": "af411ea0c5a52a3e75f1e2c945d921ba233365ea3e9c566f2b072ff22bfb78a6"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order 1024.\\n\\nOur order records show the following: 2 x Rucksack Tag 25L (SKU BO-PACK-009) at €69.00 each, shipping €0.00, total €138.00. The order was placed on 2026-10-28.\\n\\nTo prepare an invoice that suits your expense claim, please reply with the following:\\n- The company name and billing address to appear on the invoice\\n- Your company's VAT ID (USt-IdNr.), if you have one and want it shown\\n\\nOnce we have these details, our team will check the order and send you the invoice.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1131,
+      "output_tokens": 704,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3628.8,
+    "prompt_sha256": "0451dadcb3f6a43272729849bc3f811d10cb733405466c6d8dbbd5f15fd6ba9a"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Our team will check the order and send the customer an invoice\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is asked to reply with the company name and billing address to appear on the invoice\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is asked to reply with their company's VAT ID, which will be shown on the invoice if provided\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1264,
+      "output_tokens": 495,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2599.5,
+    "prompt_sha256": "783ac9dd4c83c3e62facf9a34c53fa3f49723a7f5b40824b95eafbb5235df75f"
+  }
+}

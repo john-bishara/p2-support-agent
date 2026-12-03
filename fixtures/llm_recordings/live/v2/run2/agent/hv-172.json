@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-172",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 202,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 449.9,
+    "prompt_sha256": "120230ea71541438a1c212eca4c1c75847fff877bfb47dfc871527d939d19f01"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 448,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 485.6,
+    "prompt_sha256": "25bf23f4c2ceadd345266ca56d61d7ff4a1cac8e56ad25c46b13d3c1f4a23ac8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSlQcKEAgUGAI4AUIIdGhpbmtpbmcSDMyDDrNqr7GBJSu8XxoMp5Rx0JcLlozQNnafIjBdPsXBvN+Kanhbt10TQ3/VUn1PJQfrNcdJFXcd/b3GSlGSHHV2IEaoRCz2LjX03ekqsgbFrIrrynLbJ1gq2nXSM22Ps72MpOIJSmYgHmY1FuFA1B1n8yyzW+/UaVPdv7O6h2Ry22d8nQiki+JnCaBDrPuxPMd6kwA72EgyMHGSo+i7xyzdjIUev1BBnTiRm8nSjDsCnl5oAe2NcETs3xjgtBRnPQEOilgMaYX4S1Xadgw2cDlPbz7D68yO7OZ85oqouUUk+3FTtzVPj64jYXvcvUgl88+bNXCWD5kXKueo1/az/QhtKPNJ2KgTnJBsefqA/bXT7DNmPMui6HdOyGaiD1sgwyuYpvxKWZ0SJwCp5TvGOXfE9kx9yIM6GMFnkIe5fykH2Awn98qQH0M3trGEOzPV8BZquaaQnT8S5FHSEek4ZbPK1whawanRmsSh9n0aip4TvCYGZMH7rvxza+j33hAxSg0A87vC7VfO5HXah+CSZpTuS0In0TlxeyN63RzvIawkhva5c+3w8L7H1MoVa9Octz66z8fc+UqmEdnAI8i3lUpXlPsqAMVForLcCDAD9lTFj+2R8oDfdGZoZQrjt7FUiXRotuz3kXJyC/J/TomXJSQhiI5/doXVcFROZOcfS4GCHxkRtzTpEuggxtwHsHkcHl3u2dsd1S4Mf+dWy3YEnqLozUdjpJ4ZWUuR3QLgtlE+5sCCGXqISRmek4cyuHE9T+zS6X+BoRzRm01KLhwGno+2xKrm9mTTDbFrqtjEMdfjVEK5jmokEXrxNZm0dZAtLsKN0z7tNP0rwSSitywLc/m3DGW2VeC0ir1KEWk27D0h+JjBsNnIh4ArqK5rwb9sER37niC6Vo/VofBoydqWfJEvUa4ptEHRPIzi5E6pCyBW2KxKIiAQA3fYGLAHYcFvew7fcEY2Zza8BYDBAm89xziriJiMk8kos6TsntpNtzpQfb3+COqzIiBWLRZfMlchXzoJGNt+HaXOnOTvlorJ4G5H3tacWq7pWMex/ynebknlXxon1wJhygOoKu7GYynSjBNsQWx/tPQWRg/Hk3csByNyKggUwRsZp+IWiQ/L1A01aX8rElkaY5JgxOIngdeT2W9D3wlxTg534+sREJwFnhApn2bLVAXFYrqAtEHDf/6LiRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FAPZGvNY7AFVnH6jTEN4DK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1057"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1325,
+        "output_tokens": 151,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1295.2,
+      "prompt_sha256": "adb885587d5032ac67145a06e28be0949f1204b7df6ee6825b5d7f63c2d5d6dd"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01CeRQsJWuSsKNUZhXHzxjfT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-LAMP-028"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01AGSBeSFxqyzD9Eyzvtmzvn",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Akku Austausch Campinglaterne"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1773,
+        "output_tokens": 114,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 760.7,
+      "prompt_sha256": "f62e4f3b10aea917fdc84a2224a3bf950b0eedf2e6c742746d741795022cc27a"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzAkKEAgUGAI4AUIIdGhpbmtpbmcSDEeG2v6gYd9pP55JBRoMoNOZmlbgOkdWW6cgIjDzY+SFklL1WynJbWaYPMemeK8XcPqJclCzk/P2cXbzaCc700/pRIyMvy/ucF8iQ3Yq6Qhf5iMUIzzm+W6J1tY6nQQvOw3zwwZWRtR2G6yEPp0cASSPb/30OM0JJe3iJ5nPRpSQVEbeILil0ZVKQCoY6GdQbZYeaUNLz623KgH1pR4D1Mv60N8rGRWOi3sa+MWZHNNJ9sQ1MHnn5yR8I3jlt3A1fPkehUqFnQk6gnsPG4EO0Qc5gjwEPL7TlFybE3lt4YET7OmtoCZl7RjxibDt/hTfROZsg2zpHW5wOatibhmuGfAzl1HpDFDejl2knfMLZqHLkR7LlCVUSr+WwJEGaAxl3PGavbCcIcTMit2VsU4OfP7/bbXGiZiBJx+ugWy+Efelqk6G7lVrFbI4umZJb+x0ObI0DdKrrz/KYPuCSvecVNDr/oaINkmY2bhKxfwejO4hStEyjfc2yyOw+ss/c5+gqY7z5vaQOwg0qi/VPgx27UbPdci56BffV9EjZB031+K4U3aMRY6ln6fr7PPtAi7KcVU9zOAe1hzlaPWDaOUCl1o7ytnWG7M/Bsi/VFDIZCeMlXRxvkREuocZB5dwE5gRhx8N/+kbqJXA3Lz1o56PJEh5zyzU1YcDbIvhbWubICgSQstx345negxifMkTA/oaPzI98Int52offZD0sDlmSvY7WWyBrMzvjt+RkzRehhPSmRMihFxF0W37i9LnDznX/5ua48fNxGbRMVNLanhn6YE4aS04ENr9pZQo5Qe+/YxH1Shu8LsISpvCOtS6uUdYYsVE0hEo6FvomHevwmxGGF798hMXzPSbjQ7ImKw30zFPAZmsdmhPwRNtQCgYpaSl2zrDkAZUEe9laJKFrhwgjT2ziiaDe3ZogDR8S7RSR4jWpjHyq5AG0wW2t+KTs+df2FSOK0fTBrFlMQ3aXCUtrgA4QZU4VrN/BM86sHlXK/iFjIgGwmRYBWw89a7fQ5FJOMcxYDpFiWYgWNczVvYrqBQ0BZge7//TDNmoh7RQTnHVBEhvOGn+Vu7SVk1yM32flrAWbi9JIGIMgBbq7rED4m/0AuUGm3pa0Mo5pA35630FnetdQ/FgY3OnKraFzjPWdZAbznfnC5e3NDTRj3ORRSuxMcnZNcmQ/9hHGD8WCkKf29evPRYoIkElknCaSa0g/MaMolxTqwztC8550Q9bgDxYcEktO20oOUmt46CpBntB65esTYb73qkJvb2RIEBZncbKrnMrb+1NjbTb8tffNWy6OzxvPC8mq4eY7cs32y+Vd1Yi22U7BaW5bWm3oN+8DRFR5vDOF9cCth3Yo51uNRlU+YI2GJIgcFLTMqBuY/I+ld1MgIyPJr3v4qWskkYkVScd60RuOPyC+5j+R8n+p+LccnP0d4mWn9d+qpUd3AHIw9XPgykKNfvCpOKiVKEKb55p4wgvoDhV6AaYhfh0oF7GEBnkBnKXDz+93DkqUtu/3HIaC0fSRBOkCwVqDcCDXtic1p5aO4EQadkLdzwVxTKXFHmkVsl0doSwTPJu5QbltdpgtEGPLsAJC1IbxV8C80H+OCudBY/4GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KzmLMEt92Jdh7Paav1KTNL",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether the battery of Campinglaterne (BO-LAMP-028, order 1057) can be replaced and how long one charge lasts. Product data and policy search contain no info on battery replacement or runtime; cannot answer from tools."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2064,
+        "output_tokens": 305,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1849.3,
+      "prompt_sha256": "6822557146fb0b3217a06cda9acc8635ab69d05d91772af6cb7c81e68cf0d3ef"
+    }
+  ]
+}

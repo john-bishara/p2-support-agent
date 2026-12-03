@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-005",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 244,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 459.6,
+    "prompt_sha256": "f4aded6742243f9f0423fce825672cab1d78365e5a30aa1a2bcbfceb19883266"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 490,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 543.9,
+    "prompt_sha256": "4785ac40b59de395c60ef2bf233b7d3a0c8f42e4cc8df240687259acd1de0551"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS7wUKEAgUGAI4AUIIdGhpbmtpbmcSDKg3p2iVmZMOB/mMuxoMJTtleUOB/PdZwB69IjAoAqR1ZlJoMdA0mc4078QO6Zymc7G0/kzlwpjsBk0wVeKksHki0Ej9YMCTv4SlJPMqjAW1i2iZsnIk68I8dTn4UlgiwHAdNebZNUnhjcyGUGMBkINnk9JmOZumKAKTWXF2XbeAZpXknGwMQM5ioC027TRNpO22h/obyqRwr2xP55U7+Lq2EclT9aRHV0EP83pIyBf2WSgEUKHIz2HvpdiwRDibOkWoyeXy7PK233ZWTk/5CuXzPduXuehN/aewhFmCJFj5Cdm6mkxPDDyC8wjFLS1lnFAGqD9a5oe20nzKyIh3N/NKPb6zguzJBtssbasjOve6TYaTs/kmCX0mVQu3h/dJB1evVmwK3qXvED7oOWOXtkTK5Em9tim6hIuBBlF7BPI7IVEOH4sM+G7u+yjBp+wPP92x+puMoPP2yfZ9TiPBj5Q1j+li14j3hz+6ibQTz5aLwswC2xTPu4TyVHWIOgXbnNyXpOK0I9guu5nvslf3lX1ylUtPv7GrrdF9El+ww+tPcFOhHoSCfjmTLTOvI9ikclCYyUvfoPSzyntKiq1NeMijTAWglgIEz456/WWU+Fz2qAeM2krfD92ti9lTxbZT20nyKfcDdwY8pVwgCNueA2ibjh+HA/gYJ1eKX0nW0CoUmyfhrhSkY6+K7KKkoGCJ2BmwNQ2KQR87434kQ7Okdh0T49kLKErNbKaS2WJB/yX6imTned9+vBZfYIEgPi1TDGiElWZNKrlk4UdeJz2LuzPKUPfVuV9MEWyqJgmJ802IP+CVGqC3r9qK0SUTLjsOKMSB2VBY8u5T7vbiRurVlo09IiQufAO84OOlhymWJvyNgnPB/+J89pt2/8kdwvVsgideQEh6HfbyXEQwEP7zWdGAlrsf1g4izXBhqtNaMu+ZyFbFqHLmnH3Lp/WGUnN6waRkHnxpRVMIWhZzGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01L18UySV4sxBhGZ1B7cMwLC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1032"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01EwrtA3SDaeFskCKcWm2Eyj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Umtausch Größe Widerrufsrecht Rücksendekosten",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1367,
+        "output_tokens": 202,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1230.4,
+      "prompt_sha256": "9f1146fae75f3c11fbfa652b94f0900dea06a9dc684fad1adfd371273e30c51b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSvAgKEAgUGAI4AUIIdGhpbmtpbmcSDNtCvyJrgfYOCOYHMRoMEZvBn8ezUEiSBzJnIjCqHavpok3ePAlXojVbDp3EhSM0Ylorz4Y83HyNPvhd7DPCiyNiLcOyg3NgLD53iVIq2QeV/B0WFAmCgS0LVwJmA1EF5JHkQjKIkdQp0ay3TjDBlT+3eoMOD9KD+BJK4GgvDEKv1hYuZTZKlk+VurRU6Mdq2ZMhXezyI69BTzlvoZFLi7OAkkLSRglphU1XJJ7WhKMj5LhqbYAuIWnOwZYETal1ey97VssY8rrGv4EmyIVR1+T0nM0vr9fMQEas6v79JIfRgssTQbSVhhyB9bMTsQMG0IS8ypbCxXNdX0LosMLGlWUe6BvOkIs+NqNAqlVoPpuDUS5/36S4CK1z7LKFThi7bJGjJgQw4/iPp8R/XbdfuK+pP+WI2TuE8IaqUQxBiXTNYHm8Nj2aCJgaRmvtyCNSezFsaeJ0te2f6auUZagMT1AYzmyciNC6UgFjxPbKbwbacjuWYXihIlU+duhlIn8qUJEKgBMYRHchA9lQv/6sEb7ZvbV2kGoyUhDlKsHAvHbP8bu+zpdb9B61UcNu72soU2Jd0dket0hnEr18h+gYV6g4y1Bunm5BET85BI8Kej3Rf1qT4KA6q2003gOwq0HcbcFh3dj6OP9C0lIg7GnlMv1+3MOx+cbUlGdPou2af5ssNlXfc9BRTH3aSpl+zzzH2v0vFhXJd3B6FKH12982L0gRYm4kHxw35tq+PxKvKvkMKTU+oGUAA/s2qWgQMAaDVcWUdsxQJhHSKJIbG4hXBcXB7wOFCDHlcc2ZBOjwKvMtq5DhzAOyZMHAoO9WoGXkrltqa/Ffc8MUhnqzuVqg0bWeuDrLHjC4vWbvy/ID7xPOOHo1a761xa3kw43suIIW15HJom2+/BjZKYPAw6hv6zb8F6zBaZFLtq4Kpt2eRTAzM0FhJKYUTMjilBDYzwcSrPqDyXnwwXR/PbEcyW/Q0/kzuSnxt6gQDlVRbIH+XGgx3/0Rra/YvKWl7TxyefPYxVIbGS5d344TW311vLDVwgILhtC4oMyyOwn+L3hB6tkCM1BJkPAWu0hgqevnArkhXudnM1xyLxANi4VZ/xc7yd8Aza6NYcDylmNv5a8zP+yWmixb4MdyK3idUNemBy1lsDKux/bW87YDpnfurWTAsj1dk8ioICoJR9UYbByHiP8smEoC2HXB9czUDABXPotgN5X7VQJVGjOndMtHkcsrhhiLpxeHX1tDAefbMCt7jHsqsQ+VoNclyEjzMihc+Y5Clcn50toScPp7E6l2gOjOIXfjr5umI1Fzblx1H8y/yHst3g4jMynNcHAg4gKbGErpuRCL4462z1KfVonlBB6ac8E7zWKRbZYFiWTXjV85I7hnCZpsNGAQoCnTbghXYWpfKHt/7C5zdpFdGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01VD1FD1hB1QkJKzRKqXHf4w",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Lieferung Rücksendung Zustand original verpackt",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2232,
+        "output_tokens": 235,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1687.8,
+      "prompt_sha256": "1ab4a24b33bbcc33def589fa459072e0b05a99cf4aa5e39aa51a5571e8ca1a4d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzgoKEAgUGAI4AUIIdGhpbmtpbmcSDNZRcw230GdloFhwoxoMAPddGzVm8g99PmbHIjAF+bO8ffm7yuxcJqma0GNqNEBoXcHZsQq9qICRSu4MRbEfAz48uINDinSRbcJBWsYq6wnbBx1vYgzoUHlisbu2RhGM/BLdOaLsbDuECVklXe+c24vibOwQCZ7fBeb+mRZ9kx48tDJZKVUbsht1UfAfqwt+qWBrTxdUbE173Z43cFUm0ZlSjbGFLo9He/k9Gia2IA2AIOT3giQUIvvvnBWdoXwTv3VzCxv9nvQDV/6YxAm82ckam8KpIt4lG2zoyuSOFN43vHAafij+ZomBShE9TXRn1nwrBdmfJDdA+uXPVj4t2n6RRJT9CeO+Eab//95k8QRvhP5Gb4udR6X7A/OuWZMAu3l5M1vgwO3f0Et/fjeNdWj9IbdoFs07wxEE+HHmRqkBAn1DTMYi9ArQIVhFB/DDpqwV9YKWj0YAvFehQ3SfyHYfy0LSSpflvtvzkYbTTn4wifHvtFoC9WnYalskWPaZEeG1dYAFeqU5ZqbxjKR65O06j0CjX4cDT0js/cgZwrwdErPaIIEjhqGRA4pO3NGbT3SESP8YDny3wSumF5ZEAzg46ii8AjGwHtR7jF6wJblEMu34kFlb9weAQI//2cnTAZjiPDdbeKttkuUWwOJbWHwDAQNVzxScbzQu0CjU6x5dHpWiLlPvuBVo5THWQbwopBnISf56WTdgSfJNFPEnEQb7P+mIF9tm3Ydz7J98a2g+9ObJ31EjxEKHKIVkZ3Ue+kUXPSFJFgH2PmxX4p3/HZp6noMkaLAB119c2yXrNq4q6PePmjXBNPCb3MUmG9m4PiJ7ii0xqLYFiL4XL9WbpAAQ2htEBmDlKkhzH7gha/jjTgdb7D2Xjuw0bZMXuthvxonhCdw8HWgnCI3ahv+R3DqmEE0f0vO0ekg+H4mD0BIRvo9nr9ic1x8dP6TMVLIgamY47kkuOp9m8CWruoiaUJI8fF0dlJCifrxsAw4kUaO+ZhH7UQ+75txpxM/TGWhItpzj12bfKjA88/Sm7U5DsFqrlLgjyG+eb787whK26K+nNkYRN8yk5D+6dJAHBaOXx+YzNVW5PpXW4OkMdBCnfHg9irPhmPKG4rHvsl8AnY07BZ+j8GTGU88qlOn7JLeQsYlwOB0WFWcSq25CXm483PQs243sVzbwbidLj2Avh3mcOfGxliFWY3QymzxBhulHlzkchdUGs/A6Y2nqK13yELuLwYOULdft1WkvC+7yOB5GLWrk2P7hD1HFwl6dAyj/Ft9pLhqYhi5OsvO/OtW6Btii4nLe21geL95qn6tURtzLqIQm+fZtK6mvqErpjjyNKWrGJHazkmaneTkRfNDRisrllTjCGUinR1P8KBlvoHLViW4WCDkPZbQ7+T2TLTpemNpU1yhbShqnMYdyCsJNebsfg7DdJ/58YwGxzMDz7DKVa/jg65iNuNdIQY54ZoSCVEPGURxGoczsmwGdyMOKnar+SEwoiAQf0FZRbEhg+YOODnAieJM+r7x5mv29yHBvk5dnV5jgnVR0a1LFm0Of+dmSsQBpyFtVmVUKLfgzoKirwXXZ6dCkkSQm9k6A+EL9TjqgxaCBQbuS3Jg/F0k23JQEpP7t2LmW8zOuipY3YPrTqbtCLPaagu0fcM5S1kJIZa6D7S7V5uYfT1Cw00F+vMqSy5l0/ddwtXJUbbBMlsKXbUgufbF29ZRTUxfN7BgNeIQBziCWhJq1rVtiXGaurAnCo8zYjjbkXDEHNtBKhtxpAT9X2gXgDDDvtBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ein Umtausch in eine andere Größe funktioniert bei uns so: Die Hardshelljacke Sturm aus Bestellung 1032 wird als Rücksendung abgewickelt, und Sie bestellen anschließend die Größe M neu.\\n\\nSo läuft es ab:\\n1. Unser Service-Team prüft Ihre Rücksendung. Nach der Prüfung stellen wir Ihnen ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n2. Bitte senden Sie die Jacke ungetragen und vollständig zurück, möglichst in der Originalverpackung.\\n3. Die Rückgabe ist innerhalb von 30 Tagen nach Zustellung möglich. Ihre Bestellung wurde laut Sendungsverfolgung am 25.11.2026 zugestellt. Die Frist endet daher am 25.12.2026.\\n\\nDie neue Bestellung in Größe M legen Sie bitte selbst in unserem Shop an. Sobald Sie das Etikett erhalten haben, können Sie die Jacke versenden.\\n\\nBei Rückfragen melden Sie sich gern.\\n\\nViele Grüße\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2892,
+        "output_tokens": 774,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3512.5,
+      "prompt_sha256": "3e233e217bc4db908648bf360d41460d74ab347ae65bf19a965ff5a3ba695a83"
+    }
+  ]
+}

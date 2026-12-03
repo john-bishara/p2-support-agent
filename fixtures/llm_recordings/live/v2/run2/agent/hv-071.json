@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-071",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 328,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 450.4,
+    "prompt_sha256": "9f7655803e856eb3565b82c55d800631a98cc40488f25dbe13ddf337e434e850"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 574,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 495.8,
+    "prompt_sha256": "9ae61b6a4da63dba62fc7b7ccac13c6b1f71a279d4fa2e647af4eb32b3020a3f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSwwYKEAgUGAI4AUIIdGhpbmtpbmcSDFqRVZBMp5QvbLFdlBoMOQbQMcudCZcJ0t+VIjD6+J7+m+vkgJwq1ZpKArZvbb6HsEfz6jvILmXQM1uzSFkJ2y81syqyFxEMKy6mdm4q4AUODetuGqr7xlxW49oF01zJ5ok3iWHwM9Cj/PRJ5b+PDEUjr0jM6I2v3YbB3wJZdQjW8z2L6omp2yMOC88oZ5yi+gBSV4xyk/7eOBQ5zAj7T2tP4bLlRfBED9jo/QJF4M/sp6Qj1QV/EDhGKIwqJbF6Nf4vJAytOYn2jmffblfO7jpFn0M8+d4qmgnfSLMX6552eircXzoXCTfmmRlJQTXyGZ4fTIYi3/72V3EFx0Oz0ojcUZcW0ey33dW2+hno1B4QamCt91V/AjymDXWWUdSRkHg/A2qZ2JM6YS1a4Szdvgq3LK5QWX/V5MIQRMTCynph0vYyIGaOSRFqbSnyMkPpsrXqxadC1thJ2UIlE96Qdcil9+iTuaiyazUGV85ID0Qq7o0RIIzi0RNssQElfqRYSWppm4V/KyT9CEQlskfiEt7Vxk/cOlkYWn8T1wfgSeSNzqeMQd668/Koa4T7Ss0WfJrT+x7M5M1mdYQJ6Y3P7bmKHE1lHaeJ25WH2kGeubskdBQbZJWm7pjzim/UQ6TpsWDy0FZJNhdPY8agoRfpjplXXhwFWbNebQyxTCQb+aJWxFcRqZL9VsdFBoFeGTprMDUaU4u2IHHA5OTiT2Glqb3JbElgepH8HwZWRETEsGu1beueSAFKK8KdGMQnvnR2VhGYKzO7ixYk6yKSuhwF+tvbXIOq4HN+iaeOYUOOMbAlC2oImzdIkTaNFrPI6tyQo3Z3+oobwU98/Fj+OohOSsa+soeIrSTheuoL1UAG8MDki8A7eupwkqG/E7MbHMSGIyDOEbuZxnWcR65twlNrQf5BuxRXO/FvWNM02HY2mworZakHcA93shXY7urPrgS4Oe7K3rGjtVS6w7wvv2Zkbgx6fyw9XM5FZBEW4wkyh0aT3vnih5lGEgvXJr3MPuZFfaSo4ExNKT5DiuN1r39QknS9x/qCOVAPdeqXOguS5TxOcqSFNnT3ASkJZJ7cb0v+GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015ehCF347QqYxR8xS12aiAQ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return packaging damaged outer box refund condition"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_013JZzBE74UvSHHPisfH72p9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1038"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1451,
+        "output_tokens": 189,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1155.2,
+      "prompt_sha256": "6dd5294caff176e12abfe135f3def05d5698d7b734ef628bc52b69f2bc076199"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS9w4KEAgUGAI4AUIIdGhpbmtpbmcSDPA4vU08Aal/rKf38xoMrlYapJ/nJEeL7kCnIjCgyj8TRrBKQbv1Qs96v0OhFVWBt77ILvBm9P7Ki2Ijn6XlCet8f9o5GptJdM8QWZcqlA7VGEKPNHL6YWAzSTb/i8JSSn5ymnfYLNDKPmBh0qjh0IOZZBO5bQ2iGqDTPlQ48ImHa07lYOh+sMV4wDu+TAYSTBrvOxlSCoHsAKMdqVRVUUoc22HI/8BZXrdOJs6kjl/EuYfGjlxoX/ETfF6VJHdzc8pjWxdIBcJKmz/Vy6txBl6O8G8E1KPM7nqdDduxa80A9pUY81UpRg6JW3se/flGAmeLOVS96zgYbI0v6rwwETggquNtUf+GqJtUGFq5XeCcrzYVAexcFwjrIgjPDuXy00zlIPGOsc9ZnqjuHGP9cGsXyGjvniZ29vQOHkrTaG6aV7qW9x6ZKBGEDTpceiqsBEeJX6B7uc3Bvs4SBpuvJhEeX3JMXouUfivzLayw+jVHwV3lsT0fTqXZ0RbQeYXwfsdFDVWV1DK0PvN2l9ulxcp1uSfWkUA6iO1BfCNUM6wEBgwbXk5lTwUjfQUz03xyY+iWLEnE5nDE2plzx0i+Svh15a8LQcos+mNktfdxT4OntSg/cT1LmhSMmOocElXWp9bcmwTj04dt/UC7g/P5FCC4pFWou9+/+TdDqiU0SU7T82SUKpFFhL8xcRn52KzmNw2zLfohatSK5hcomYgDyGEms9b58N7mX9nSVM1HoEONXQqDZxo8l8Ke1DCJeDkOopxi5j1PpqjJY1CigQrwpU8xCFwQ91tE6Mzg8rU0sFA9FrHidzgu2MpuqyMzwSeJTKH8LaZYd/3zaOmVcW8qBrA6d5qRWNjP9k7kWG+EJz9k1A7o64Xta2qnwsyGEk1IDRn+tV22TG3U9HMQritD6606tzN+tJw+I56ouHtdymiIxI/8q71rmV8bFV5fckhB0246UTJ8Np9dHsbkPQaOfwwQLnQMwhjcU+KWr2hJDhqNPiCsQgNe/cmHHu1PdX0K2UYG628DEAFS7PzM2u0bpesVKxsIPpEBldjLFOSQExtOSrHERU0iEfHnw4SJeznYy/oYLw0RqvwkrldJ95CyrdH3LclzOTBxprkGFkwZQzF2AE/AnZdcPSsRRcaKOZ9YQpboO1HfsJFkxXxxiXZ2gbYZj6l3flva3V1OgGcutCHDa4+XbVqj7GI2mb22+KoXzhiIgIn4inLvZBrC62pm8cVt43gOj7A2Tok30Eo33yAay60B/6x+fh6Ja9s8y/pYiy91N8GLK6nJlMi5uiW0MjgAbWrCyqSs1cuO81NTMU5WGmbr5gEkw4iT5LmMW9uvIdaU0mMjpl6sAlntpPPvq/ez9PNfE+o2cP/Du4oobPridz6jURr2/HdUsllDzkT2eYob8yMQ5g7TvNtuCGLDhqPbh6wIOxIJegYHm8imIeNhtW6ak3FPd7e+RWN+IIphKS60yuFySlnlAk1Rv9ofpxDqaEejLN5Jwz7zKDFH5OQxPOOWweDbn34CinALufJgUIacl64BRi6GzR5asQ5ie1UO+E/cPD2bNNq1REPue49L0Rx2+FdXQyC2P4siLlT9T+LdK3L0LVmYrAZGSzsTFh7wURvdulsqiY/UmAXSIagY4kD6zKiVvcc3fmNqmO9NK81kqnWbInnRbqfZUeUjeFpnaMGV4PMC0xlFlKuS7Tw8RmdfDoxswuJ4nl8+gfI9PY6gCTHmFg48IcQUfABP1/cBzZ03XM9ZDkjZ4mq0cjqVPc/WRReKUfDAJ11OYTXXRap8MTnvxSh8nrwl6G9HLJtVTKjH9Lux0Dau3xPEWAg8p/SNahR+O+7UNut20KhsWximXSu7wLUAcPPp9bsljTjEDsDejOwu5a6qmGYVtBoFMkf+9Y2MI6qXFAZd6JwpsDYUFuNQEGfnz3r1J/siVxpvTCb7lSIBDjuz1nBF5jec5N8rAQMxIAmIdoVzB9SFYulJTo4BVvkFsX4JyB35Owxj3zkLzizHDAkJ59U/3K3U/m225L6dT3Q/4iOq58i3GH/QCZ8kfabOdsgESsQLfEI/b6uGERr2UjmHzKRWG2ZYofy2yHxcS9MBMgnxU5j2+2q2vNSZ7+Z4Wg/iZKtRzwsdmPND6gOCmDaMEqigbODidS7GUjS295rDThdruxJLcud/NIutSpFpB6YBItn6a5FTyJukJGZ81R6E/xGUik+lRmm8XM5k+RzMZesNLqaJ1WKj7zi5sogPsaWSCHS3HnvbZY/nSRFMcTJ+hf/HlnhIHM6OEYuFwiIasc92tFLKL0jo1lNYhZRr5pjT5GSR2x0id3R292lAnce6YDX56Rs4VM1MAi+cZVkZsD9mNAi57F0D9DcsxwYhEYRr/tL2zOY5a8vAfBswdnlvOQtvMaNnbNtOpCofAGOPy2W4DKnYgIx3Wq6G63rz16ih5P4uMgDmwGNQHNQVysjtsq88/m1yJp1QywK9EDdJxwXARJFeeZQqjv8WCteQzlZLPHC7aoq/9M0YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know, and I'm sorry the outer box was damaged in transit.\\n\\nOur return policy requires items to be unused and complete. Your Duo Cook Set is still sealed and untouched, so it meets that requirement. Our policy does not mention the outer shipping box as a reason to reduce or refuse a refund. Refunds are issued to the original payment method once the returned parcel has been checked and approved by our team.\\n\\nPlease send the parcel back with the return label we provided, within 30 days of delivery (delivered on 28 November 2026). Please keep the cook set sealed and in its original packaging.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1038\", \"amount_eur\": 45.0}, {\"type\": \"return_label_request\", \"order_id\": \"1038\"}]}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2210,
+        "output_tokens": 725,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3882.3,
+      "prompt_sha256": "d530d9785de6471d7c661637fbbcc9c23fc1c145a5a94ab03f5c961193de170b"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Refunds are issued to the original payment method once the returned parcel has been checked and approved by the team\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\\nNothing is paid out automatically. Every refund is approved by a person.\"}, {\"claim\": \"Customer should send the parcel back with the return label the shop provided\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should return the parcel within 30 days of delivery\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery.\"}, {\"claim\": \"Customer should keep the cook set sealed and in its original packaging\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1196,
+      "output_tokens": 901,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4062.4,
+    "prompt_sha256": "1d169da34923a936af1346cdd17ab21558e8c0690ae813b723fcc7ffe2a438fc"
+  }
+}

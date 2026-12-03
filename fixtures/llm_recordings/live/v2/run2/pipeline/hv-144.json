@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-144",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 412,
+      "output_tokens": 157,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1242.0,
+    "prompt_sha256": "a804b337cc13ff495c6da1aa61e83b730580f56a7fcc94995e6f64d2d1cd3e53"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 658,
+      "output_tokens": 74,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 801.2,
+    "prompt_sha256": "1585927f0f11f136e09c654b0e488a7cbea16e724733fe8d1b68ef2d36731cfd"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nes tut uns leid, dass das Glas des Kompass Klassik bei Ihrer Bestellung #1037 beschädigt war und der Karton eingedrückt ankam. Vielen Dank, dass Sie uns den Schaden mitgeteilt haben.\\n\\nBitte senden Sie uns zur Dokumentation ein Foto des beschädigten Artikels und des Kartons, idealerweise mit der Versandetikette. Wir leiten den Fall außerdem an den Versanddienstleister Beispiel Logistik weiter (Sendungsnummer BL4410373481). Unser Team prüft anschließend, wie wir den Artikel für Sie ersetzen können, und meldet sich bei Ihnen mit dem Ergebnis.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1667,
+      "output_tokens": 797,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4570.3,
+    "prompt_sha256": "b1cd808ecca497bf42048fc7a75c61dd1c125de973000ec051b8c5c9830d8f7c"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Forward the case to the carrier Beispiel Logistik (Sendungsnummer BL4410373481)\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410373481\"},\n  {\"claim\": \"Customer should send a photo of the damaged item and the box, ideally with the shipping label\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Team will check how to replace the item for the customer\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Team will contact the customer with the result of the replacement check\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1454,
+      "output_tokens": 775,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3426.6,
+    "prompt_sha256": "3dae43277adad7c083411369d86da6b59cf5a8d29abb3f7cf736b4ea8933f2d3"
+  }
+}

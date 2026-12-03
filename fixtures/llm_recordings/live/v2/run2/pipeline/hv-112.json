@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-112",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 308,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 477.9,
+    "prompt_sha256": "9d4afe5a2471b903c298baf1fbcf78b9ba8d2fdb0fff6f0f17dc96d01bc03132"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 554,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 460.9,
+    "prompt_sha256": "f4eb858cf0299f4c6e981ac53e8e8a3067f926fc41ce4c429d4583a13548819e"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message, and I'm sorry for the trouble with your order. I understand this is frustrating, especially after you checked the address.\\n\\nHere are the details we have for order #1043:\\n- Item: Trekkingzelt Alpin 2P (1 x)\\n- Carrier: Beispiel Logistik\\n- Tracking ID: BL4410430017\\n- Status: shipped on 2026-11-27, delivery attempt failed (\\\"address not found\\\")\\n- Estimated delivery: 2026-12-03\\n\\nWe are now checking the delivery attempt with Beispiel Logistik using the tracking ID above, and we will come back to you as soon as we have their answer. Please keep the tracking ID for reference.\\n\\nTo help us with the check, could you reply with the exact delivery address as it appears on your order, and tell us whether the parcel can be received at that address or at a nearby location? Please also let us know if there is a building entrance, company name, or floor number that the carrier may need.\\n\\nPlease note that a delivery address cannot be changed once the parcel has been shipped, so we will need to work with the carrier on the current delivery.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1366,
+      "output_tokens": 794,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4020.6,
+    "prompt_sha256": "6b8f6f23cd2eb0f2cf4b7df9dd84aa045b7c9859a7f56cd8f40e71245b7f2e42"
+  }
+}

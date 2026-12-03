@@ -1,0 +1,127 @@
+{
+  "message_id": "hv-067",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 318,
+      "output_tokens": 62,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 787.6,
+    "prompt_sha256": "e39d29d730298b88756ac119ebec415d0e2808f52bd137a00202030c3184bcae"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 564,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 518.8,
+    "prompt_sha256": "aaec5fd5492ad596030064ab766f91efc19048025d694cd8e134fd928541e0c0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzgcKEAgUGAI4AUIIdGhpbmtpbmcSDO5G4NxBioSJM1hvbBoM9pMFQ4wjpa2KdYGaIjBm3vViDRHYqU4ndfy+JfO4FYvDG7Iv09wMvBac11//wrWFUegtVbHo6Mk5eCmPisMq6wajZw2fohZX9S9LaRLARYiqDFkRInpy47Z9PhgE2+tXm96WuaQRER6mntV4X/BdXVzfNzpjYDOnrycandOf5Q+BjL+rWEhN0eRC0b+aNP6xPxwBQkbUC89ef3C1O6Di6B0k5nIPS2M651yy8lR2nUpf3yEFV6WAPg5T3fO3jlXHGZGioUp4o6WfWyL9QGZFp/i+kZPH15A+vKLJsmU3lTFh3o4FFfF+d9mpZyfhMwS9sQrDl8Z4HhWFZHUmuvA7X22bt2vTbooU/M+mgkt1D7+dPlwig+D0XrXMipqwBjuFI8XuNel50RJtabCdyRMYtpRLJli1Pe4D1vInEFt1UlUIZTNM0nFBo10nL3z97w+LxX6PZAxSTlKjV2i/oabFghDWOEppTAXvqdeQqTys6bLN9OHTzyjdjbuOWr01mPh8jc0htLO/D2xvWIIvERa3PvS/TBrukgi2KN2FROHn1vqcjmZg+d5osfWPnMmvWkQuH8CoTrl1L68wzqYMeCO/8gNg9PeaNJOfZ7DxqZiwMoDStr4DT9xlyhPYzzPaPsvasz+dFjUN5Q8eyvlkPxzyOwBvk8z9zO9BrHJY0t8wBXSRsw1wDY5ZzWDIO3ULa471/W85aj/Lso3+bGUpe8DV4FFJm55mxEx9kgUvNucoP2Ne9StSsxXeF5wvyLQpJpPEShzLiYjZu1ydB5zAEXIBo1qpaofwRL1iNHEp6FFOhvYXJIkoBiBXphmCPRnKgunijWrQim0+Hpepy5geeUA/4yl+GQObI2cULyihvCu49HTfNGO9qm2i23QO49p/AAJ7VqHFpU5LJcEWKvn726yvievexAeDG5jETzaCqa4CRaAKFZ02jbaQlFIAm4M/FUVept96FGC7dSyCpchxHL6TK0eMHAsWGtRyG0Vq6Yo+AalFZaZJ5UPQwsBqE1wrMA8/GRXCh/BAjWv3hiADoqdXjNCF9HiAbxRxG4NB4CKplE/F5GC5bFxvhmJ2ryUMuTPTNEZi69hCbhWFZOYelE2oj22KSKB47kCFW3wWU2mlE1ZNTEbiFjqqUhZh4VbeFnC38UFAPpdSp2wsnElfYKTmHV2D880ZCAP2JRZZFJ/J+0NpIGP9FiczNxsnMUw5Gl9/K9Y4IeEvm4WboIsihNOqJDZtGGfoW0ao/TUpxhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XnpCULGVmQre1vX7FXpGGs",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_018RFtoStVAxyjYt8nvGrxp2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Tour Backpack 45L hip belt pocket cabin luggage dimensions"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1441,
+        "output_tokens": 266,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1676.3,
+      "prompt_sha256": "00872626d13cfae4c2365dccc8861331974798254b55bcfc742173cdf1140e77"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_018kv9VoTRgyyFVqszEzr6PN",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-PACK-008"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2005,
+        "output_tokens": 55,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 569.9,
+      "prompt_sha256": "fd5ac44906e02e90a8f2a63176e802e0c5615f83c7fdc2925fdc3697db90eb2c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS3QcKEAgUGAI4AUIIdGhpbmtpbmcSDCLVHh+cd/FAnPEo6BoMARjZ78h/hp+5vpTFIjAYXvDkaJMACSnNRZLldkaYlu2Jhw8t+xk3g7xdtIRaBW7RVRDWC60RimOy0R7Rkuwq+gb6nmw777F1rB5mq+0mYQUgeNQF2sNIjmIMzPS5357wiTcXfar48g8ZX5exrOO1Hxtn7IMe3I8BL0y/c6itCS+ERzyh5m/GBHC0yz5M0uaEAlPv96RsZkOSlEoh0A5DaE+BPjTLxpCQIvUpoDeXf2h4ZE2vxG7w5bx3pYOn62lHoGiPApH10eMe9mbSUGgK+TtovOy4l6uTGystG/a7FvjhVW1Lt682zJAkkSAPJ5th5Jl/Ji5aIc75MGaxZGd/cMgJknur6xVXvimCsEavzktg3oQeWBaj2H/oRA9x1YYZccHQjDBjtp1J5An7Vi8FJWhKwT6o4wahg8XzQFmMEk7AaFh7l+bSsimjMpwyW4jHoFsgKAg0B58eUK3fxuyaHlXPmP1AJA2r6pdpsQpcqUFYZJdEhtsp3hFFSVsd+vylfrm2lXNfYOYw8KRvIBsQFddZgvaklvLNeHzYL10xaCZS8RtisDF+XrIOcuA7BrGCEv9i2eYpNLW62aehnAJD2hzaVKPsvZ5YI7ll+15DYVSjeQ+W/qv3HbyOwAi4j34fx/GDd5K9n9VEp08Ji+1DhvUANPLWTOVehck1ivX9gXe2IOx1SBaangM1o9BScP+yG+FkytrHARGKCIvAe1L+xR+E3aUIz0TBjwwU2BojqxIm4AHfsZbvLrWPwnU7eQWYbC/DOA8/KkqqeIXNtgSsKVTBLIyEsZcj6Q+dqMp/IdCjGHvYmkLKLoxH10jAi3WViboCt4IX75rdWAEOYS9BzpDX7MeQ2x58P/OcHUEfZf9Fd0lSSmQc+RE7+Lfb493fL7ENu3KAgPS35/Lwy4Wq17unaBKbWTggsaGJNZUIcM+tThM+uFOLIhDCCwytyiLaBGshrAB8y7xu3l9Fh2R9d3jC7JFB3+n1U2kextwAQWFXQgaYAzA00grwwDUXqqZ9PmwI57Zeq1JSzpRQGwRoG16t3zUCpVHfNxsU05yut4xtHZMUh7BMlJQQMVdikKqLYvfEMx3Fmu3YXnK0AKGdADDvgBwzOUjBVLRf5ZTqwEa7A5lO4eigWITw3XJ2faVTfWKdyNcQWQKWupZnz/MXCsVW2n1yRJcHw+Mq/CGrkXnVZgpeFQq8V0Nnic5f2t59h14SpUlJMAqlDf/xHvpvjtc6lvhyePI+yTxWwilfn45ofMhgDPi0vwLmjBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your follow-up. Your Tour Backpack 45L (order #1044) is on its way with tracking ID BL4410443572, and the estimated delivery date is 2 December 2026.\\n\\nUnfortunately, I cannot confirm the details you asked about. Our product information for the Tour Backpack 45L (45-litre trekking backpack) does not list a hip belt pocket or its exact dimensions, so I do not want to give you an answer that might be wrong. Whether it meets a specific airline's cabin luggage limits depends on that airline's rules for size and weight, so please check those against the backpack's dimensions. If you send us the airline and its size limits, we can look into it further, or you can contact our team directly for the exact measurements and pocket layout.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2194,
+        "output_tokens": 402,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2466.0,
+      "prompt_sha256": "5d573a7aa1c174d63cd906491d7d1a86ef04d7d6ffe4cd440095590e0f8aab7a"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Will look into the airline cabin-luggage question further if the customer sends the airline and its size limits\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to contact the team directly for exact measurements and pocket layout\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to check the airline's size and weight rules against the backpack's dimensions\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1126,
+      "output_tokens": 764,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3498.2,
+    "prompt_sha256": "df81fe7898f85ce3beb290122ad21c55d0f2f0ddea608b8632e357ce7231efa1"
+  }
+}

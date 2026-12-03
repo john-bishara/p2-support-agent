@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-152",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 98,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 920.8,
+    "prompt_sha256": "85ebce35464a5524b65b3ba52dd8381a244493c9323c28cf2dcc10dc70929c31"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 440.6,
+    "prompt_sha256": "6ab3ab0523e50bc0d3e1d4cde0866cbde4240efdb5a3ab9abade94775b02f06b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Leider können wir die Lieferadresse zu Bestellung #1043 nicht mehr ändern. Das Paket wurde bereits am 27.11.2026 versendet, und nach dem Versand ist eine Adressänderung laut unseren Richtlinien nicht mehr möglich. Dazu gehört auch eine Umleitung an eine Abholstation.\\n\\nIhr Paket (Sendungsnummer BL4410430017, Versanddienstleister Beispiel Logistik) ist unterwegs. Der voraussichtliche Liefertermin ist der 03.12.2026. Für Änderungen während des Transports wenden Sie sich bitte direkt an Beispiel Logistik unter Angabe der Sendungsnummer. Dort können Sie prüfen, welche Zustelloptionen für Ihre Sendung verfügbar sind.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1170,
+      "output_tokens": 613,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3099.2,
+    "prompt_sha256": "34da956b559bedc0337c1004cfbe24a6564d40d835b4b2e4a871f8da0904ab7e"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Customer is instructed to contact Beispiel Logistik directly, citing the tracking number, for changes while the parcel is in transit\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer can check at Beispiel Logistik which delivery options are available for the shipment\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 1437,
+      "output_tokens": 958,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4593.0,
+    "prompt_sha256": "f53e469875bf22cfb03ab7ad206c966ee344aad82bfc7b3fb6f1f621e01e69ec"
+  }
+}

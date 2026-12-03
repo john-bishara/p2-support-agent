@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-007",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 224,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 434.1,
+    "prompt_sha256": "a2f86d7421221cf897f3266616b2eb284a01ceab259dbe2283ac3c008b33c7ac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 470,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.3,
+    "prompt_sha256": "fe68575b82be4bc531ee9e5dd009d91acf242d6f56f3e398de8a4002385ec7c1"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your question about the Alpine Trekking Tent 2P and the Summit Expedition Tent 3P.\\n\\nI don't have verified product details for either tent in front of me, so I can't reliably say whether the Alpine Trekking Tent 2P is suitable for snow camping in the Alps in January, or whether the Summit Expedition Tent 3P is the better choice for you. I don't want to guess on a decision that affects your safety and comfort.\\n\\nWhat I can suggest:\\n- Check the product pages for both tents. Look for the stated season or temperature rating, snow load information, and the packed and minimum weight, since weight matters to you.\\n- Let me forward your question to our product team, who can confirm which tent is suitable for winter camping in snow and how the two compare on weight. If you tell me roughly how many nights you plan to stay and whether you'll be above the treeline, I can include that in the request.\\n\\nI'm sorry I can't give you a definitive answer right now. We'll get back to you with a clear recommendation.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 796,
+      "output_tokens": 648,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3653.0,
+    "prompt_sha256": "8ad5f446577f0590c10331df67cfcd7a265b73fe871013f194710b4d0f4a8c9a"
+  }
+}

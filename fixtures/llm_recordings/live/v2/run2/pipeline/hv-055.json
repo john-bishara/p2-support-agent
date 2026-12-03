@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-055",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1007.0,
+    "prompt_sha256": "9874a5a6bd1ce059d45bb8e2a854ccfb0842dc3d1776787cc9c8a21b0c926895"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 97,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 817.6,
+    "prompt_sha256": "5a456768c475550d1d8658f6111f3be16ecf6f5751cb43a615b7db947e396c14"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nI'm sorry to hear the zip on your Rucksack Tag 25L (order 1008) broke after only a few weeks. That is not the quality we want you to get for this product.\\n\\nYour options: we can provide a return label for this order. Our service team reviews each return request before the label is issued, so we will check the request and then send you the label. Returns within Germany are free of charge for you.\\n\\nTo help our team with the review, please reply with a short description of what happened and, if possible, a few photos of the broken zip and the backpack. If you are not located in Germany, please let us know so we can advise you on the return.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1008\"}]}",
+    "usage": {
+      "input_tokens": 1132,
+      "output_tokens": 676,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3780.5,
+    "prompt_sha256": "fd3001e636c93d413641668df68c7c7385c9dc1dc01a1a3bec67392aeeb83ae7"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Provide a return label for order 1008\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Send the return label to the customer after the service team reviews the request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"Asks the customer to reply with a description and photos of the broken zip and backpack\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises to advise the customer on the return if they are not located in Germany\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1286,
+      "output_tokens": 684,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3042.1,
+    "prompt_sha256": "12e371f36c9215c2cd55ee9e4c32584db7fbd8a906b2baa6e84d2cd315a4567b"
+  }
+}

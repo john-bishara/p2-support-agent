@@ -1,0 +1,87 @@
+{
+  "message_id": "hv-047",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 376,
+      "output_tokens": 69,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 721.0,
+    "prompt_sha256": "38ba8ba5d5f189f84db8c9ec7618be378c2f6ada55db422210575ea52d15f806"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 622,
+      "output_tokens": 60,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 640.4,
+    "prompt_sha256": "9a4bdcb2067147756747ab759783ed5ca35d0f64eee41b77e193dca0ce0777a2"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01WrfKo1Vb5UAWNsc5iKakuY",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1002"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_014akFmFVt8rCkM1EWJuKgxf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Stornierung Erstattung Zahlungseingang Frist"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1499,
+        "output_tokens": 115,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 828.3,
+      "prompt_sha256": "8df50e2d01fc8228931e37da8b1bcbc71b59dd29924685c25c49aeeb1b85d62c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxQkKEAgUGAI4AUIIdGhpbmtpbmcSDJgFmqrOtIV5vYY5XBoM6I0iJIjqC44WrakfIjDdF0xBTbtmVl4xGlIKjfBAA9sa3bgkBgR93vBMDYtcNMhrmxQTThBnx9w3Bw4edTkq4gg2Eh+BTDEWQTh8IN7dgHLyJ76aAAvLlxpvk+lS0d0OrEjDWoZdJl5gBhCQAsZWx1pvKZRxH3LDkUyqlIT+cMQDJRjmXFAEl2SeP1zG6a/JFABEwFmGOfruTc8qwitEETyPyLFIHkxa0xjHF33jAG9qGAHfwi2ddqwBPLZWU65ciowvhTAj2ZIK9q2y8H2UF4eKrHsc9YLJcl4zkKjS1C86/fV+cvFmn0a1ZLA0XL3hROMCBwFaHxyzQOvewTbYOIYMU2pWlaCKCvEqZVfd7NkIHTFstS1HlaLUyyQo7JmACfLMSWmvDoXIIqNz1vucN/bDwAj0L0XVbE+sS4D0t0K2kOuwPRTo17LKfFxwEJdI1ldA1X8NBQmxwKNz0K3q1ZnOxicyuR16wDcCQyB7ozIZe7D9PJNpKlCpDsoJ+OoCPKCVitpvt2V95PDLPQnEs+yjYsj5K1BcF4umSBxsCwIJbfDttbssFnE1y20aYC9fAXWkOTaSXxLWy0yIUi7gmtG99KkdocvALnYaELtbBZulc32AQTN9BApDKQ6t2YnmoZ+YbuL8w/tCQplRRZnPrIHjltMhY08CzpOWDzo7vCuYdflnqJWBsoWNqcKNzYuILxuCySdBubdEmglBAAWoAMsBdZPmOfteUj90JrTiJlEJlkpQePeIqv2QnjTNzG/OB4vjR0Kw4uaNx54sNSfSQUJwSuuV1M5zaahKjUTXgvtLA3ATuTyAlfGdhEmdalAj2yBQD8ysSjF3kOzgFg/EgPQt1Pc33us9xfLdG+Ma9wtrO1eCWtxyv1HelcVQTAcAGpOApU/Z9I2RFq+CHrvFMyg24fGtR4DaoN1E+AMOmI45ZIIKQG9b7eGj1O5K8DNLJMG9JRoVKby5HQUBFjTWnifAuBJWS49W09MH+iTOC7zQTlFVdV8+1UdnqnRbfQ5VYifZM4a7MWj3Fb+ssjwISyn7wU4p3KeUEq56qnvjoH4YSQkPKbv9nTMMec4wG55xLgLZ0/bi2e5s9du+zWQX0h+pMfAl1eC7Q3moO8ouOwuYINZOFu1cmqrqSWJ7EroUk7/pJX44NIIpbBcjIA31w58XCFYpjyjVEg5ljuq4LZX0MlD/x94BzHGgbbIeNVNREBrJx0Kmv/gPMst6Dx7+JwKI3Zfe6w8WoVNugyuDRDs1ZziRGbwhSh62jEg37awudUOAi4o6jBZhMyZUyq1dH6o5S4CwCbkbGk9/wx68YOeQXbZdAaFzbn8zT5GW/pyap6/D7sdqeC0cSzk4JG+HdFi9NrDQTZUYhm12tWCmbsRtdbpjNG68umv88iMdKIzFvxTRMNaZZ8Hkl9EthH6oGza1002U+FMssvzuteARirflawTjUDJpo5aDjEHw67UieSAyG7obXO3CdStnTlMlDoHLR/nS6E4lDZHEAqgQxkV7ZAkMJJKdxL6AywHpu62OCPqc1S9PrQBXRWQJRBobr7ny7z33A40ol+R6/0OXzRFLiW8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Unannehmlichkeiten. Ich habe Ihre Bestellung #1002 geprüft: Sie ist storniert, der Betrag beträgt 139,00 €, und die Bestellung wurde nicht versendet.\\n\\nAusgezahlt wird bei uns nichts automatisch. Jede Erstattung wird von einem Menschen freigegeben, und Beträge über 50,00 € müssen zusätzlich von unserer Teamleitung genehmigt werden. Ich habe Ihren Erstattungsantrag über 139,00 € deshalb zur Prüfung und Freigabe weitergeleitet. Die Erstattung erfolgt auf Ihr ursprüngliches Zahlungsmittel.\\n\\nSobald die Freigabe erfolgt ist, melden wir uns bei Ihnen. Falls Sie bis dahin Rückfragen haben, antworten Sie einfach auf diese E-Mail.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1002\", \"amount_eur\": 139.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2160,
+        "output_tokens": 656,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3071.9,
+      "prompt_sha256": "7157013c6bb223f58789f10946de4784889a08507ce8ecc71835246c1c45e1cc"
+    }
+  ]
+}

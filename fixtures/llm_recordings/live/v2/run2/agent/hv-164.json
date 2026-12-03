@@ -1,0 +1,116 @@
+{
+  "message_id": "hv-164",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 336,
+      "output_tokens": 52,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 770.2,
+    "prompt_sha256": "ae44d2d7dcb6f8c1840944a579666d8bf65868533b7b3901b977304b5bd652f0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 582,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 477.3,
+    "prompt_sha256": "1896f0b790200107a056401ddf254a9503fb9dc8601a17d42f5d7c16aa113dda"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS5wUKEAgUGAI4AUIIdGhpbmtpbmcSDKPdJOEOOL7ooc0mWBoMx9W8gMZcfrs02pWMIjBM8MHeRJvlX5eap/beq7PXW3+UrsNwJl1asPO8USobiTZMG0V8rVr2ViYiP3NYwc8qhAUC0P7udMNpr7cfqoRJulqIeLlL3TFekqTejOtIETx8nqdm0mQouHEvWkVHLdjDVRyxJgMuCys2QUaQ5ToSrii8EZcmCQIH0Mcpd1qENzNMtqq2nJsN6lq4UIh1HzU1YxJrMFe0W+1vYEulfLPAXuo8f7zTXmCHgZfiXQ2vbDiCklLZRgzX1YRat3UlVwb4WsUnnleMxxNH2woq8cSTc8hX9i6EY29K86tuOFJwSf49L8StCghDyn7CnDhSjdWyZ2JTzr0CQZqJJZALCC1j2fy8DNIzLptGnEyUAp2b+QEVLxPjvum9DHYJrdyHkqLHJ7BO3UEQ5CXwSbJOmORS7smDCuxOIquDxDPqfNSPJ8XS86QwGc82syTxKzZCGMNnvuS1gd+i1B40CVqNsPB3pr8zW9101++ji9oAG5KVUYUh3wDYJJjtjvjm53OFxjaGWRkRSTd6AkgtUDoO4F8q+MJq7IFzjfyW4btI0hcpkrMCiv8EUFmVKprGkWbnUek2x254b050QFKsSq4UNA5gOifgQ9+ougrdThXa8ElCqTuopbkagI13G4cgRTFw1tGi+eWoNcZOXXhsua1hcGTSO+bVQpz3WwpLTDXEmSJuai4E2HjPRKve4RNxXV2wrnVW2e8v3WRV1plIxApzig/pUYtFraHKdPX6nbSk6B4R4ZEdYLQIi8rmn5bpmn4hb68YMVtKtZrbB6wcuQwFfmt5x86jr7dLMNw0lR/SlZjs/AxuVy8DIIq6jglDaCnkaCGrRGzuE838yj5kRrRXV5IfKzb4HHFAeXuQmizP/q4YzOeFu2AdS74yb3RlgNyHHwRPyzgzqRJgQqsk4Q/6K02ZnFehWX5yChgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016TonJrn5WiLcS53vjKhhmT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1053"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01UkPSfhgsaGimZtWVJ6fz8M",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "exchange swap different product return"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1459,
+        "output_tokens": 154,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1103.8,
+      "prompt_sha256": "cadef99eebbbd69abe1caebc844f7b0b8ec2a3e81eb54ca7d1658e568a8519c8"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8woKEAgUGAI4AUIIdGhpbmtpbmcSDILVxYwacBgYWrh9ORoMZa4ijwx9myxeq932IjAJq5f+BDTg1yFd4H1O8bPuvY7WhJk1SQQjU8563H3ahbUE8xOdzI9AskX67U69SMAqkApy6xGniaYoBa+VP6WhqdqDMHmBQX1H8YaY+gMgJu+Wdj62+GtoJZvG3UTc1LHuEBVzBuLI5cL5i8PEixOy38Qy5p/cpXZtEm0T33q2Z3+CjS12QrG/2Q9gqRGXsdaGLRdTCGIHIGzhrRCXYONTW8XwKG8st17Pel9OHm6fs12i+qZKwbs0rfu/XxR8JzvgyjEC3GU+CyYr3uEU3++WTFEZ37hj6Fka7zIE9SBhIO122IVFkOPAD+cxVnbXkNBUO/G+de7UkcdMYABrYjtSIdottLZIeWRBhSSm0qkKBQKtA+LQmSBzyM8VJV283hrlGxRmdOPuMyv5xZ3AJSjdnbU3ACeTwE/4s1+5b8U/1Eu/VV+k+R5r5RJsUv3Q5CPg+b1DggqN8g3ABqljZq9siZAHzAr2YVeqfcY0W5p73NhLuTcRLNecT8z7t1h+Gr6C09ZEGlpRQNFsxzNtq/JGbhLkKaUOazO6HZr2CW+W+GqpqWquqaRBdoC13orF2I3CUaNRj1gCsTJUWUVotff5rM1NLffUJHqDwfMYBr2iE5tbSf2MiwQMDMVQY7OomBtjGA2zNgKp4+9jWnJjr50NJfk0GR7FM98O2LhQ9qbiHVqIrDSJNaUz+ayFGleSrrpYLmRtEw4Xl8IOXhjQRzNJVnaudJyZF08tJe/9hWUesachzy4Dgps4OeCCUGa/Hnb2ekbvZ7UIAFfX3hnC0ikX8uW2KFULmHQFniE6FKb2FokH/5YvbIeR1Q/Aj9XuluJBDGRB7qEYRiUPxkvUKMECbqyLIge8t+1yH3FFHDQYy+tanzeNKsq19z5zK65v76c2diXFQa61kIkQlietiURBSxbjkp/1/OjJIC1e4YUgc7xXrxGGF6lYr4NBBISS7k1nushtf5tMfQzq3bPbvli84kOoqGVNPkSleSCWgOYlq/99//H6xZBFWx7X8sqUHuxbYRm4uTTXGu/GvfDLVknAsUYUxfg6wEEl9TeX2Y2Abpp9TnrORBLixKOO42TVgPKSTiWk18UqzbJZMxZWA4WWZc/xfYzGtW0DnK7EdWM0o/89i2B2IFE58GhG/uPq5seJbw+YZMd3OkcFRyC+ai19IujUWNj+0vhcU0oaV7w7WIoy5DnPPRkQV8RyYEcPuCQE0Sm0+ElxRiogOL0zwaGmQ4DNZ7IeLmMK1/+8EQ306pAQeTyxFuRWN67OZD3ny++M3LViCkVZs9uYBdQtdwHs2h2+JUeKBy7ORCPdc28OugMwtbEJEmrs3Ame98lxgWZBeSkuEg6J9xeCf7Q9HqRRdzdAguBgWsWY4JaDFH0MTBO5NoAFNVadSFy3cWx0QDNrdXZ6GOdlxScmkSuy80A/R+jr97E3tN5+oz/uzaqxn9bKuJ7KY07h9D99VBTLGse9p4+XOU8Xr181IRRRDdEsPHz+n3Ie7kORzEgwxee1v9mpeRBf0l24TPP0NRIb1eBjjO0lvB1tpTFxYkRUJ8M17dNsHE7WrwvLlaupMZZoIvXqJ2ShdoVNLv+5gezv5OhvocpURlzv1HtMxUx9BCFgvqn951HElAiOCFwzJSwGtMXiclaN37Cr1WigiTIwAWw+GtmzaBO7tcB73F5ncL5YFJcHjsQEYukqgXjbe2kG+Xy+Mq6KHsqt9RdGb7grDopnMYVx3z0MQcJ3qwJDpYLRPKlp/F2x9mUw8iLeWsrl1Pzr+Ix4kjE60ZHKuXaauI+QyKsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01WVKakJW76BuH3Dzhqu2Zgf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return label refund after returned item received"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2150,
+        "output_tokens": 266,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1792.2,
+      "prompt_sha256": "a40aab92a16656a07566b7b52499287fdd9a8d3676a3ad519635d0343fc8a063"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for wanting to switch to the carbon poles.\\n\\nUnfortunately, we cannot swap the items directly within order #1053. Our policy treats an exchange for a different product as a return plus a new order. Here is how we can proceed:\\n\\n1. Return: Your aluminium poles (order #1053, \\\"Trekkingstöcke Alu\\\") are unused and sealed, so they are eligible for return within 30 days of delivery (delivered 2026-11-28). Once our service team has reviewed the request, we will provide a return label. Returns within Germany are free of charge for you. The refund goes back to your original payment method after the return has been checked.\\n\\n2. New order: Please place a new order for the carbon poles in our shop. You can then pay the full price of the carbon poles directly, so there is no need for a separate difference payment.\\n\\nIf you have any questions, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1053\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2677,
+        "output_tokens": 367,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1952.4,
+      "prompt_sha256": "476dd7811274284d834b4986c01ea6cc1b09efb8e7039809bf9d469c835919ec"
+    }
+  ]
+}

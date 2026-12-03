@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-025",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 391,
+      "output_tokens": 62,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 705.8,
+    "prompt_sha256": "85e1184df3b801c16397e8adbd8bd55eb0209b23308a8fc04214ead0fab21fd4"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 637,
+      "output_tokens": 160,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1245.1,
+    "prompt_sha256": "d29cb2ca8f3e58fe59a9076a499a7ba546e0fd0074d4600d03e85f11dc14c904"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nI'm sorry you've been waiting three days, and I understand the frustration. Your exchange request for order #1048 (Forest Fleece Jacket, SKU BO-JACK-007, €80.00) has been passed to our service team for review, and I've asked them to look at it as a priority. I can't confirm how long their review will take.\\n\\nFor your planning: the order was delivered on 16 November 2026. Returns must be made within 30 days of delivery, so the return needs to be sent by 16 December 2026. The item must be unused and complete, which you've told us it is. Returns within Germany are free of charge for you.\\n\\nAs soon as the return label is approved, it will be sent to you. Please don't ship the jacket back before you have the label.\\n\\nBest regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1048\"}]}",
+    "usage": {
+      "input_tokens": 1511,
+      "output_tokens": 824,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4403.6,
+    "prompt_sha256": "777087cf7382cc4ab9a08c0d6deda3e2cb17d9e15226db4ede14e21dc28a29bd"
+  }
+}

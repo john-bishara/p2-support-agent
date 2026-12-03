@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-077",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 502.0,
+    "prompt_sha256": "c80a86b405b8f327510d98eb632499fd5572388d3c29830c9a5cf42bdabf0652"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 515.6,
+    "prompt_sha256": "c1d413bbc08bfe1daaaa63da9b9b13f990d82980f3aa8601e0da96323bfc5f13"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1055. I understand the parcel now shows a pickup point far from you, and that you don't have a car, so this is a real problem.\\n\\nUnfortunately, our policy does not allow us to change the delivery address once an order has been shipped, and order #1055 has already been shipped. I therefore can't promise that the parcel will be redirected to a pickup point near you.\\n\\nWhat I can do is pass your request to our service team, who will check with the carrier, Beispiel Logistik, about the options for your parcel (tracking ID BL4410553715). The current estimated delivery date is 2026-12-02. We will get back to you as soon as we have an update.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1090,
+      "output_tokens": 621,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3133.4,
+    "prompt_sha256": "101a1d203c255342775f344912332ffc7a0a86c187eeb01c538c6e92766efb4f"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Pass the customer's request to the service team for review\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Service team will check with carrier Beispiel Logistik about options for the parcel\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Will get back to the customer with an update once available\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1266,
+      "output_tokens": 625,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3738.0,
+    "prompt_sha256": "3ffea090d475b649729c0eeb236d472d9da1b1547a268c39efa6d2d4f4921ec9"
+  }
+}

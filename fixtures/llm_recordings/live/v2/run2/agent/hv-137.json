@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-137",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 198,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 605.0,
+    "prompt_sha256": "70a22e324dfee8c3dd45fe6c6330f50b5657f1f5c1dce289989ee761fc269516"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 444,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 456.6,
+    "prompt_sha256": "be20d9e4a871769ce37567915e618fda2231785075beacff534ec3a55fa27756"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS8AcKEAgUGAI4AUIIdGhpbmtpbmcSDG92dBq6bfiaZeh/oxoMblZIp7t8DZF/bDTOIjCbcUqCTiZHnRUZ0I3Mv0isOSvFamrsOy89IuZsZzuiLNUtE6pLOKoUjrRBz8jUDBwqjQczhiQU9FbsIrNq7hPGmrx6v2ZrgjPrRLjn/RO12+HO2Vh/ZvTju3VHW4FsK2yrw02cgOCkn6jstvHB3PMyymMt3cr/dicT2APFXneGVIhB1TsV/vSHYSutsSWTIw4KjwEqHDGgVs0dVSn8pKP/gndWpgMjJ4d29jsPf5fQEZJEdG9/fhMGONOzOS1j3cbA/NvfXSfZM7GV+IxYzH5td49KUds/O74a8l5ZMzhgmGuPwGYTMT7Je5hzr39/mvh5NiEz0tHmSQujnOOEK2PVqd170BvtYVj9mOG+RQ1uXOgweOd2pjA8e9wcQlg9zgqwSIALOvbrB4+BD2KNRbB7hhTL3aJtChhakU7+0TTenJWCdczsqPj0RMcUozdfNwsJ6Li2KbGdiK2SnzvK1MkTvkEpnDLHmtN8llfnLf7uDm+5/U9AXzL+GFew3EF9GFXPS88pma32bWU46uW/EYgzA0bNMJM/VoG0/mqXBBgDPCNPO5qIu7gTiOZirBJB9A6rTt3TU7oX8V7qss5cxVPKm/bKPKyZXHQvnFfobEUqzCAKlO9lYvCrlhKJETT2XT+C6PEXKETViIEVJYrOA+WbjzNi4eDTPPdFjgskwJhs7jTmboi5YOoDi4TYN2xAlN4eM0mII6x5xp29Xq2oGTOeSGtXpHW53dYPrB5WbHgC5sk/v9IsnNAhRaCzGzf1WBm1aaXuP6JY2M2ULUyDW3FxeVaDCIrw1UiOJtQT15O2akSRbekimw8qJFRr7vovJn0+aDa2JHd7o/dzumPLbp005gfOroWFOB59eLFQ4Z2lzx23G2GNLDR2KFFhsqx3pyZtG890v7QmIGKO+lmyKis7lTP53uyX3JKzd8UDbCb19XTslDy66GA+6Yjr3LNVohdrfFwvil1CjQhxO1bNohZWRSmQG6uuQ2S3JOmo8d+u3j3Sv6bkX1K+lnBh/5vrJUpfUxUhpcXGmoNK9I/v1Xm9+IbvmXsiaZCPOg0seQQkiwPytS2Owq24bmhG64jaboommz5DSay/5aVzmeZZ88zHdmkLG9LcHdLOhv0Ru4rTUkFJPaSNKoM1YlskVeabKq13dYX31SXY5YaSO3iiXJg37dRIC3vbvB1jX6XBlKVv8IkiUXexEYTiMyPI6WjVwVp4EZlHLSUOVF7v2X2DMzkChy15vxobC0pOGNo8YCQ3OjGloA7Yd0V1GICqTA4vII8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CoFqhSrG6caoqJEKd6xoGX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01JveLb27AmBjGhtb4QKqBCd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1321,
+        "output_tokens": 230,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1331.4,
+      "prompt_sha256": "bcd0e52b1055e55bc823cfff8e420e41649fae3398f1260e16be09461e262abd"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS4QcKEAgUGAI4AUIIdGhpbmtpbmcSDJeZOJubxMR31r/HuhoM9EMrZJonPkjqHWo/IjAQWRiLA8TxvWCI0WP5XD2MY35tegqWlXYoeZ5PGo8efw2qSB2CATUrB1s5FU8+kZgq/gaIB8WFbry1m5/rd+jkErstB3rRO1D/+hiof9ipG2hsn78vA0I/QQeYbhumZiiGqTQ6K873uxuSwP12cwmt9FcSUxpCmPBvnRtVXqBrTBooHmudclev5iaxgU8rA547zjAWKNi+lO3q1iVprLuxqMaPwsrE87CNc075hNSHOBkNLHYgiJ45t4aXZShPPJ/+uu+mTBRLhFMbAhP2Ho+OeHDFJUbM9XYOHDHKbFSPcI9RzWHgUcl5YI57rCKX9nr8k10DRQc2TzrWhtqq+vEDZbeIuzqkfIKYSAex7htTxW+N1tm1y5GmZBX4vWjUtC3LbjataYUJJlZnB3Q+ZOqPU5S+WfASAWlwuw30dH8Ud2fM5SmOfkpjJMEnet8wPbYJ3lYVazrhwlEsSlzT12Dbe72U46anJEJBftzC6pyJDTiFra3twotZUhrjmKfI2RgdkeYXSXfKD2k5UkIQGE/nOhmkzZh/3ECulE+Vp8p3IQWmr8HSVmH+uO4UUc4JwjlaH6UWrt5urupBr09bHRT1XEgweDe0UsEbuw2+3wtt/1gvQ+79pDjR9Kj12hUtVhVlq0T+vwoJ7WCdziuKVQiTaVhe/Hmi+epZRjJPqBz2h7WWjlksoJb2lA/3haSJ5jSlT4Ux1JD62QRbRw4pxiUMzYChltbvev6xz2h62Rnu61MrHV4+UI1PFNm2VNvGJXHAVsfn6B8pujN4IVbpQLDrzmDyvs5Y6/buVnlbFFpAi4NlSGARYqEPluxf7m7KdI14GFbd+WQqvUZbRCMnOR6iY3/SZ2QBYWnnNFA3+GGVBOFb9mnz2ej/4eP2CgbdB06y0BY83eagXXKChJW8mKa1ln3e+0f5/LnbkRBqHmCye/N0/+ack5Rn1fZt1LljMZPoCKKwlzbmP390V8vr25Lsi7IHz89+n7oT11jc1oXt2d48AU93EaC/3SccqUxxYlCypzB11ZYw25jvG+53BYSpJn42QCwv/0SxfZ42zEE/48W8A7NVGyDMd9wP3iZrMwIfuByHLBK5cG+zKcBC0dQDskHVw9o1rLYqgi6j3NUM6zZfnZ9P4/be3PsMbhxOFACrBdD/sHsOEY/h2zCAOGVYCHulDl1c5l0P2NuU4NmjwrAcJ8vHNMsP7Np66HVc/JbQyM7cbRSi/n28PS1kc7X9hmDvjXCZcC1ollr/DFyF4uAYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for getting in touch. I'm sorry for the trouble, but I wasn't able to find order 1050 with the details available to us, so I can't share delivery information for it.\\n\\nFor privacy reasons, we can only discuss an order with the customer who placed it or with someone they have authorised. Could your son contact us himself from the email address he used to place the order? He can give us the order number and his account details, and we'll be happy to tell him when the boots will be delivered. If he has an order confirmation or shipping email, the order number is usually shown there.\\n\\nIf you have any other questions in the meantime, please don't hesitate to reply.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1637,
+        "output_tokens": 351,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2270.8,
+      "prompt_sha256": "454a36da9914afafc8cf3592ae888c3a1c77228a908fc38abc25069442fb99d9"
+    }
+  ]
+}

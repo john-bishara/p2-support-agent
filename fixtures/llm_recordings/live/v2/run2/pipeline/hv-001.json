@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-001",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 619.4,
+    "prompt_sha256": "eecad04d1ba0ccc08ab61cbce77cf751d58fc9b357121b780865b2a52564c83b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 513.2,
+    "prompt_sha256": "1a33b19ccbd88951d49aed1f3e6612e172529c5b765d7a02b6ba247fd643e12c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1043 (Trekkingzelt Alpin 2P) wurde am 27.11.2026 versendet. Der Versand erfolgt über Beispiel Logistik, die Sendungsnummer lautet BL4410430017. Die voraussichtliche Lieferung ist für den 03.12.2026 angegeben. Bisher ist noch keine Zustellung erfasst.\\n\\nSie können den Status direkt mit der Sendungsnummer BL4410430017 bei Beispiel Logistik verfolgen. Sollte sich das Zelt bis zum 03.12.2026 nicht zustellen lassen oder die Sendung hängen bleiben, melden Sie sich bitte bei uns, dann prüfen wir den Vorgang für Sie.\\n\\nViele Grüße\\nIhr Beispiel Outdoor Team\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1352,
+      "output_tokens": 582,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2832.4,
+    "prompt_sha256": "cde6a6608431b73b0723f3f15d37523572d9d6e65a25c2631cd96e234a1acbcb"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can track the shipment status with tracking number BL4410430017 at Beispiel Logistik\", \"supported\": true, \"evidence\": \"tracking_id: BL4410430017\"}, {\"claim\": \"Customer should contact the shop if delivery by 03.12.2026 fails or the shipment gets stuck\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will review the shipment/process for the customer if the delivery fails or the shipment gets stuck\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1468,
+      "output_tokens": 1098,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4835.8,
+    "prompt_sha256": "9c146a38d3eb555db2741037c81a5a9fd586a5862108bd07a1fdbbc74f7b6678"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-139",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 177,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 497.5,
+    "prompt_sha256": "1547f879de97085da774bd2046a33be3028e492dcb966442858edc65eca58bcc"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 423,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 459.0,
+    "prompt_sha256": "d9a2f7b5923df0189b2ad7168ad30c85522a20d86fdd45aeebef9272516847d0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSnwgKEAgUGAI4AUIIdGhpbmtpbmcSDDcNJUK3DUvo4OdzeBoM8A5JUZzGUgpWzOmaIjAIroP/XCqPAm6Oi92yQgzpR5833wPT9QKbwIGQ2VqUDnU6Jm62yoH1MMZd+yiyMeoqvAdk/wQoTcLo8s0VzBh3TANnyqsdA07hdd5GsQchE2OgkqRPwK9nd3lF7xksL2d4/RX9ueARDYFSiEopNbFtEo+afAcHK77wv9dabpphCdMsNT1wIdpAbSUB/U3Ydec+aHH05hd/VlFq0tOK1YY72Yms8mjOOmEGpoSHP17u00d2oeZjYhLOU7CRkgq8wPIX/E1a6C31BiAFOa9TApF8YhJsWwsLwHYKEVpD9sxT3gMSg06N0mP2EQkIXTXo2Y3bJodNHxDJQDYzELUCEBs1WT3AzRnPoKUnMLIQAPRAsh1YE+bg63D8mCCLdHDslBuEGT/wNSaWh+figRRLRqZl/AgieKL+yKr6wW3Mp/uzXoNFOOJpR7lqSkvdJAVgqnFFuH6ArSGCAsxKkA1cLV3bsSP1OyPZQkJncC4TGAa9h7zx1Xr6P/0L7DA/sohsALZDmPTN9jTusyJ0aRF8ONf4CYl9t1UXkgkQHQAnLquFmQIOcitIi9WiQzm2yCR7yKjlky4E2ewQ/fQXUHobAnGYjnJZjEZTaVUuRD9/0j6d3JxZNlVnX6+uaQOtdBYbaq7IFrUxu8kS2ZF52VJx5/2Mep6Nv96moKIpYdva1GkFpzoV2K6h9Wylm8YTU062HAyBxLuUBAGHBQTzlH3a70DuJFpAJHXthBWOooj53/NT/MWMe2eqchzjVA9fWKFWFz0yRhcNQw9mLWTQU00s5TxtHrVyevsFpJo0iFZ+jZs9fFjDVDJSn0kymwGNtsqRT87NAefQ1Xc0q23nzvsOLfsPMWLFRqd/nGVlcizhSvb2qAMfLiUpN6UfWcuhOLovtus2LPBivJPhB7t2IZbwuVvybwupW49A0pZ9kzqBKDsNyMFEcNJ0fvBmos+1AU53AH2ZpHBxz4mHVXzPS19bDqVK8a+TOh9wpZJ6/lf643pxQLn2nJRcnTl5QiWjLM0NDL90fEhWI4eDTMw59wmkqth4BSGaluDbLhbSLDhqXcAumFB/Nc8fqdaB5RwlWzLAlZJ9xgkRyjYzKRoxKyrzdEYrm/QAPqGIZAwFr5iGFITUOJ3CKDLDqsenQR33l4Cfa1rS2uzaUwiLSVYlZhralJp3nLO0ImGFQ2Hvk9+BSm8Xy0U7PFEa7VsegBVjHL1HH02iuQquFjZB5LbmzYdE/24fLH/azYuTz+VA2Ve+8XCbteqFbM7zzo8T8Q7NczikoKr0oajgvxGIV4hTRsgWijWY2ulNhkyjP0L90lUN2TrabyxxT5wPowv/POsKtJrNsxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0131VNvaixZLYJwvT4TymsTx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01M41aJowkpJpmo7QEhfwbgW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1300,
+        "output_tokens": 248,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1358.9,
+      "prompt_sha256": "64234ef89ff4bef2712ebeeafd1ba0cb0053df80e5e11f89856cc120657fc33c"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message and for your patience. Your order 1037 (Kompass Klassik) has been shipped with Beispiel Logistik on 2026-11-29. The tracking ID is BL4410373481, and the estimated delivery date is 2026-12-03. It has not been marked as delivered yet.\\n\\nIf the parcel has not arrived by 2026-12-03, please let us know and we will look into it for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1929,
+        "output_tokens": 187,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1176.9,
+      "prompt_sha256": "228d017dd3978f09a02bf44905815f6726df1273314407eaac88755b29521d67"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"If the parcel has not arrived by 2026-12-03, the shop will look into it for the customer\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is asked to let the shop know if the parcel has not arrived by 2026-12-03\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 968,
+      "output_tokens": 455,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2484.3,
+    "prompt_sha256": "e35e9a0253be8a8320b332dc840172eea9bc02bfa169ad28465604d241ea33a5"
+  }
+}

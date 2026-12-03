@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-012",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 136,
+      "output_tokens": 87,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 824.7,
+    "prompt_sha256": "343779367478a433a566cd24fa8767fb51faaf8d2504147cc2f8869b70dbf7ec"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 382,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 485.6,
+    "prompt_sha256": "70c3c8feb66f535568c2479cdd81abcffcef47f169b4097d5e85e62b86ade9e6"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndeine Bestellung #1052 (2x Campinglaterne) wurde am 28.11.2026 versendet und ist noch nicht zugestellt. Das voraussichtliche Lieferdatum ist der 02.12.2026. Versendet wird mit Beispiel Logistik, die Sendungsnummer lautet BL4410523676.\\n\\nFalls die Lieferung bis zum voraussichtlichen Datum nicht ankommt, melde dich gerne bei uns, dann prüfen wir den Status für dich.\\n\\nViele Grüße\\nDein Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1010,
+      "output_tokens": 401,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2197.8,
+    "prompt_sha256": "8cc54658a16f163f242bdfa2803ef3b69a39a19b12044a5140a0df0f76c4b6d7"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"If the delivery has not arrived by the estimated date, the shop will check the shipment status for the customer\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 1277,
+      "output_tokens": 624,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3136.6,
+    "prompt_sha256": "e78d3d958911648f92073d8bedbcec37e50a621d511b0cbbf810913d58f6b474"
+  }
+}

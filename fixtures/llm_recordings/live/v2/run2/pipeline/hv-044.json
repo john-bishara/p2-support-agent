@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-044",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 241,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 469.6,
+    "prompt_sha256": "0f27ec912dfe137c07cc85b3ee35a47436be37e94b5c31ebb55ebe66df49163d"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 487,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 518.4,
+    "prompt_sha256": "c37376e08922fc3f31568860b8342ad4848a567d415678d3034b13f8b53488b2"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Ihrer Bestellung #1053 (Trekkingstöcke Alu, 1 Stück, 39,90 EUR zzgl. 4,90 EUR Versand, gesamt 44,80 EUR) habe ich folgende Informationen: Die Sendung wurde am 28.11.2026 zugestellt.\\n\\nArtikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, sofern sie unbenutzt und vollständig sind. Die Frist läuft damit bis einschließlich 28.12.2026. Die neuen Trekkingstöcke sind laut Ihrer Nachricht noch eingeschweißt, was für eine Rücksendung spricht.\\n\\nRücksendeetikett: Das Etikett stellt unser Service-Team nach Prüfung Ihres Anliegens bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Wir melden uns mit dem Etikett bei Ihnen.\\n\\nErstattung: Die Erstattung erfolgt auf Ihr ursprüngliches Zahlungsmittel, sobald die Rücksendung eingegangen und geprüft wurde. Eine automatische Auszahlung findet nicht statt; jede Erstattung wird von unserem Team manuell freigegeben.\\n\\nBitte teilen Sie uns noch mit, ob Sie die alten Stöcke Ihres Bruders irrtümlich erhalten haben und ob diese mit Ihrer Bestellung zusammenhängen. Wir klären dann, was zurückgesendet werden muss, damit Ihre Bestellung korrekt abgewickelt werden kann. Falls Ihr Bruder die alten Stöcke selbst bestellt hat, sprechen Sie ihn bitte direkt an, da diese nicht Teil von Bestellung #1053 sind.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1053\"}, {\"type\": \"refund_request\", \"order_id\": \"1053\", \"amount_eur\": 39.9}]}",
+    "usage": {
+      "input_tokens": 1386,
+      "output_tokens": 1700,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 8179.6,
+    "prompt_sha256": "22053a5da70bab13b7ce9692e06d11078100c733b0c7bce6c1baac832ee704e1"
+  }
+}

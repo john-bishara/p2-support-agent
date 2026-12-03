@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-106",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 137,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1037.3,
+    "prompt_sha256": "0adc5b6976f8d0a98865c045cdf9c6e7b9ae7d2cc6460feab3f73d336df84c1c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 484.3,
+    "prompt_sha256": "ad300298db2bcbd5e848777145d07e522e43f02cdd8595c1cd0ac133882275b9"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht, und es tut mir leid, dass die Isomatte Ultraleicht aus Ihrer Bestellung #1015 Sie und Ihren Partner nachts stört.\\n\\nIn unseren Unterlagen finde ich keine Angaben dazu, ob ein knisterndes Geräusch bei diesem Modell üblich ist. Ich möchte Ihnen dazu keine verbindliche Auskunft geben. Unser Team prüft das gerne genauer. Bitte teilen Sie uns mit, wann genau das Geräusch auftritt (z. B. nur beim Drehen oder auch im Stand) und ob die Matte vollständig und unbeschädigt ist. Gern können Sie auch ein kurzes Video schicken.\\n\\nZu Ihrer Frage nach einer Rückgabe: Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Ihre Bestellung wurde am 21.11.2026 zugestellt. Die Ware muss unbenutzt und vollständig sein. Eine Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde. Ob Ihre Rücksendung unter diesen Bedingungen möglich ist, prüft unser Team nach Eingang.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1378,
+      "output_tokens": 1228,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6369.5,
+    "prompt_sha256": "4a488d9928e794c6334d478ccec62fd6ef68d6ad2df5f12bc99bbcc21ee1c94f"
+  }
+}

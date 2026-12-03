@@ -1,0 +1,99 @@
+{
+  "message_id": "hv-179",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 238,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 506.1,
+    "prompt_sha256": "e0416ff1475d07e8ac4917641b91ea8ed424d2b3165ab716f46c29fb02c6c3e2"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 484,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 477.5,
+    "prompt_sha256": "50196211c65caf7feb7ff454a47e65b6e1d2afba0e597be5ad9d4ceb4bd08257"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSyQgKEAgUGAI4AUIIdGhpbmtpbmcSDLEiae7CdBhKqbDh8hoMO2eOw3YHdEZQUl5YIjBKsuo+9+3DNcIR0D441ixtaMHzQVbYjcIyeNlbkxvguYpMhqLPYbiYYyqkO3FYp4kq5gcXXv8f3Qqg940Y9NPX+Q3gPAQvLHSj/0hJbIClOSBkFbaUICLqb7GeQE/0AiZk3xa2zwwrCB94YZt0L8MFAraG1qMgYuaipb3fCCIiPmt2suy8orh5QDbQUvI5yTy9BY4/ZAlU0TuJ+TqpNKMQJ6eOklrGR+F7Y+iooPT08ApqjmwpN27qKo2bwgf5fBx/SmWswrG2sLTHuGevbKxflIGd70GaNufQEpJmTaK6RV9niDTG08PYh21RPjbF/Q1jvXQmecL4c6yVcmtaWQBRFOnS9n2QipBKgFi6Rz5JZFZh9x5BqlrPB7yrP7y16a38igVJ1czOrI1ynlTa1wQdscs1vpm0+pcwmresrezSKHaDurQB1eQpdIpJz0TKVibLcaYrN9xrLM/BJdPSz8hOTqFV7TE+3Nh9801++xnvd1jeNJtazj9Da1iy9GWFUTKhDJ3R3cIh18Zfo3C5HwiGOM/xTSP5H7h+nbzNlG2q3NKXwI23GPDyOEljmJZ9F1AqhZXdm4iIk2goR3YZ2A1oQKhLoYET1VM0ZQ7pseGu+Rnihp2rDRSaMfmotn9x7gmonjmdR68+dTiAi8eE+Dzh63Q2o+CXOAAnFMT4lwB7EKMZFq7NsLfGVofAYM4f9N1W4aqPLc+jAkPVNFCAGdSNQDmNI6VTSYnNL0QDULFu++5JaIbtC4Fj0nqUHgrFIKcuKRSFfIgygUuUoeAqFw4edo80/Yl80yOOU22OPMIOAknLBjKNtW71+0RsuVu/iVynWaYe2hAUFd6Ue69D//qnxUoLLMf1riPvBKtLDLKyjIBCq2jmfXXKWzFLheEWMxmrFevwpm0nDy/XUIKz+7q9OwSjre9Is0zZf2HNI4dQqLwg99ChuvYiKfnmYj2s2yBBJ0uL/AXDsR3lxFldsse99craI5pBzq2GXEzeLHmYlJuNyqReUrw2oh/pLXXqRrpOjJvZ4rUOTDzbQJ5hO7bAHNagIh2S1FJVy0UY1QmQHSVyN1IaBM7/uaY0SesqBtpCJlkjXspTvoKbxHyAlhCWB4bGbTpkERc/t8p0qjYuYUiSody4//4S/7RxuVFQgt8F5t45Kj6sWntyEgR7u1IAabRDStqIOpnycuwT0MC8mli8LmEvgBhwYzBaw9r/o8aHbReYR7d16EbVwdcerWfnNKKCZNq9mIvUnZ0Fx6mum0Ddxb6jZJF0ZS5E1qNB7+1TQ7BOgFDh3U0CpD3RvL+LlHqW+1tEqHbw9cB5JfuUDvPiicNXIDdYMe+lUWZoKYpRRmNy2xsFso0iuuVr/jDi5Loq3h93bn5R7BCnZVbKjkhwItMLNfQ6exgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Stab46Z1GwUK9j1AP5JEyp",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "business quote bulk order invoice VAT ID"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01U2CTiRtieKVcQvt4jwQCzi",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "shipping to Austria delivery"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1361,
+        "output_tokens": 300,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1794.9,
+      "prompt_sha256": "886b20035503a336a18236e93005647664315579686d0b1026c43cd50abb43fa"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS7QoKEAgUGAI4AUIIdGhpbmtpbmcSDCpR7j0YtTpjzaPx5RoMa8YPD4hwGb6tDcZSIjCp4uw6wrCHzAUZkvDoQmHxmMdGCPk44tvHClKZi2nZJLjTXvQcFvrI7OMSGdHKbFYqigoedYm6D3c2NwNvd+tHNp2DrYApLMde7nCrYwUCAuJAizQsFsJNLvRuS0fo2lc5BkmEaKzAd9r2BIqmkvUi3W0dksLJ22J7TrGptxqJE1JGPUm9eril9n47L+ngkEY2CVhEWJl6QGbOMoR0e19NIIz5N9wAoMGXV4wLoCHu6V4DcgYGKs6TdGebimErvDAGuvy57TICj9/Pu7SqHBnxVoZY+nRFmWeHyOwyGvBHPkCMylVKL3RH5lhykOw42s0IRr685C746TSMpKlhgmAOQvl1z8np79/ke6oZm/Sb0/13ibb5ylqtrUnGMisvOVkwTyWyH3dSjvv7b1uoxMvxdom22Zio5fEs68hwEnCc9ujdaogcYu/nMlEylwq8Il8f0ZyW3OWnxx3INYJm9g8sW9tjeolVZF1xBVdqFhBP6GD+IE/btOhl/RNEmLNkzz4bhrdnrDxFVotw9w2076R4mSUpJ3/6UYHJj3kZggFoTcRB/Z8XvbaButl2tBH9/VmBcNNcQxuo6L/nfWm29D1nBNUiH5FtPAzG5KRlB2XaQz3iy3kdvHhV9V25cT64R/wraBvTS8pZ4i2LOP7+1WwTH3X5bLjWnS3qgml/p1O5Ofrjm28MNQ6AvCZifWCIyVigGOVfqSvN4ps7QVkpNsym516IhaakbECYWFFefEtCFPPEMWnTNVPkPduNInMjHKSTGplQrJ5lbu394Li42DLrsETRxZWQpQqptfmHitC/L3HeCT7G0aZaSrP1QPpgG/Yrf5ZtSF8zu9NURiSlenKi8/RULaH6qQ2gKgo18jMtiWpMMj7nYtvVL/9l2T0SchbQIVvxIzdHZtxo6MukiRAcQNMwr7tzoMgXPc8C2/myAmfBNYZ2QPLqRxmTELQ97SSCTDnambL6pDQT46MEg/N2+1Xi492+JDqERwueeW8vBttR5FtIsnymbu1w606qXM6RkZG7YlVaw1A/cqF0ZeOzCJDzC5B2Gk1rvj1sjfjMLYWqp0LUD/nYoKPM78Bh/HqTYeMOqQEkQk3DfFa/nUiXY1N33CUTT6xS/7gwGo+w5eiTLlvXCr/zxQC4u/51IXMmuyRE5pwpHFW1wv7398oveo/kTlMPYaNIu2lVz9+EXytamHdg5FwRyICo3bUojUwkKLShqfdakUQk2vMHaZ9yimu/H9mqwAIUSjaqc7/dfJOSxFmR5Oi/1LjR2fqSJOx84S3VBQfqtAMzCPYxTSuQqQLxyMiebtBfr3MyeAwlo8DotkgjE030U/AbzVBdSTTXbZfRlgypWDcVw6xB9G0YS3Lrh0WEM364FSa10cUv6Ux8MvALvwxjNKZRb/BU/Q6XoD+D30TPzKvMQ+dXA1RhC/avtGfThbmLlRnyknt/PDrZjR7uxDSxOUyWBVPkwiLVJKrCoxHyFT+Vf230T8Hj+YnBBEZwTXa52GHJFdNi/VywdJC1koaXL2oOBqJMUvH7Qw8vrJdhGr4xiZCe3Q8oyooHeBYgZnyhkxusG/OF8OrMDSeOE9RF746AQuM0by49Jx1UOODQsFHMdJTDx4cNCxi4/8ZC1HuWZFsc+/iD6YJtnLwQfMHr09OBJoG6HEdJXsSqRuVbNfH+yUtao2zyOMziGo55xc25XySbu3Tv1PLFi9rdwpsygn5Nhs3tixhIf4+0cy2ZZM9XdgIZ+FpqxZdOgTKX2Zdj1suRd50LcFPCDTcc060cZ/5arSoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018yku8BRtrgzKZQuZpkHWgf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "B2B quote request: 10x Storm Hardshell Jacket and 10x Tour Backpack 45L, delivery to Austria, invoice with customer VAT ID. Policy says business quotes are prepared by the sales team; customer service does not quote special prices. Austria shipping terms not found in policy."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2220,
+        "output_tokens": 376,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2126.3,
+      "prompt_sha256": "924e26bba226d43d0f7d85f2d277d423321769e8d957a975ff663beb9ce70408"
+    }
+  ]
+}

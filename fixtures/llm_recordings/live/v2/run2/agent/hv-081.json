@@ -1,0 +1,88 @@
+{
+  "message_id": "hv-081",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 218,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 487.4,
+    "prompt_sha256": "2a61462fa23b88c2fd06cb2b7c7e7c1f4dad78114f32fab33c132feede603338"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 464,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 865.0,
+    "prompt_sha256": "43cb41a3182214ed159cdce78c14e95de4c64ee3f1d1a99fda41f189ea4df9a7"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSkAgKEAgUGAI4AUIIdGhpbmtpbmcSDITUwyZYJF78XfvltRoMUj2oO87rjrDOffe1IjDKwyBbGuF7xLnSVLH5g6yy/pRheGS1jfpJ396DNdE7qKkPN9usSEbpBhauA+HT07gqrQdsz5QgJbZ6LmXXrEfJnUUqFwjSd1kPyjm+Wum4rMSg2zcXjUElzlsAuUU/95O1MptotxnXFxWzq4CjMFuhH//Sn6FRuNNl+TFgFsGwht72QAX9kma+Ok8wb83EarWoEFslOFLpu0ws3jJyVNXuHFAa/JAADTjJaLNeEEtcxmNWOGVxYiIAgSlN3x3c52FLs+enDTUHhAMOdEJyGGtfGhqIfbRrLYAWMpyhNfewrC37C8IDk7BmZLzc69xFdDyV7+TXXmVPkEcHB0INMMdftQjMnhLnhb4ND6VtmUGlBBukjMUNQPUKsSDhWwv7bF7M1SNOWJYzzfzIx/PyHvnlJ5SNh+0iLXwfjXw84lp3HhsPx7KBL4Zg7BY5w4/tvBQRQV9W9XQLl5ys1PpMDy6yOUEa9kF3hzTDb4Q3WeYdfQCQpWU5JFj/D1V524NCgoWwrz8Ee/ouFYCP3hRXtAaPgcGTJSrbZBjj379hKO0ZbRRAiioV7WuclLf7rwr2Vto28IZUbQN5LJg56RikfPVFHeg9Sgm/Wgc3wei8+M+13KxeS3TI25hHH7QgtG6EFYGXHmyPK6DBWm8ScRat2QWhO6KFvsvGBCgNP1AeGphcZCi+3sE5DdNdJ3U6X9wQWzDbiwbDbyg58Grz89ouvAjcp+xeGNnHDGoN+Z9eelCYmDKp6vvvKuZ8lyizt5S0IdRXeTdkA/ynkZOjAtXsYp/gakFvI2K3IZlQoo9O3Vd/x3nLpWZXwcfqM9m28Upryw2C47vgYGlJhoIdo8O8byFW90d1hVBEctdkUdjC+SGMW1BkYJSjo5/fezGNauRH6oF7F/LkOVI5xISRllc/db1k2FHu/jxtX42JcLl8TwQ0yCc/9NXdwJADKfhCbVSA93sBAnr0B7UjVHb9/Nxt67g2tOKWgweuzlRxd63BxhLiiJtPr1pbAwSthlPK7HICvdE5KXBm0LbqGi96RrV+dpRQfrB8+6ZFyunfqvugNYjA7hXtHVCXfGHprGg+fjDCZVGvidDPQv9Og29/Sd3+gn++QcFQEGFX7WJD5onHXS9019Iwh4sYgp1EEKrNn9kuraXNCnEMi7Ncpwk8SuYl1xWlHWP+m4SrujRXpI9DnfZKcCmhmXPy+WO9WL7nzV9MYEaAUQvsJncE/3wkO/hup0rGCXpjDtQlcXfqLHaaTZnp4kqSMtd1urO/7R6naNyeE+IRlIbSXOqyuHKTeWHqtLSzC4Eb1+gn+nV2UVaXGRtT7xgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Byy8d9TCHzus4iv7eK6hGv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Bergstiefel Fels Steigeisen Kipphebelbindung Riemensteigeisen Größe"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1341,
+        "output_tokens": 240,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1475.6,
+      "prompt_sha256": "66361156a4042029ef1c9d4325ddcdf491b000ea82d7b294f3600887745ed3cf"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS2QYKEAgUGAI4AUIIdGhpbmtpbmcSDGlXWax2sFHmP3mKXhoMjLJLE/Xp7q2CAT7BIjCPMm9YUffmo/Jr7m0rxD2mwDQTbC8M2o43lnFQw4FmxLUgZJFdi75wJ30ZWRbnDFsq9gWfJDWZQFsiw7Jbkq3t0DjpC7UJZr6cFew3wKKEzGjxGh2RrtkynZduusKxeofcCK/g3FMC+WnGaZq1IsL3d5cQpaQQG4hWYbVYmmDJ+VRit50n1hkJL81DqGcwPPOoLrWAiQ27JtcYVUUiMHk4X8UwAOn7egdQBWObQtj7d+cDY0xwI4vHeVZL5sq4d5uX9rW7qMhIGnWjAy6D/EeICYOqqzM2rHMTY5mIwUXtGCYyKypW2hIFDJmVdZmg/bwTK8/CGm/MWlUs4imTEaLjQaMJP9FQQV6e/bOUgln2JQENSHf7tOxiCO1Zx1WZvI1WFw/4QcHj6dhYHroos17V1WThZ1pUIPRs8VFafsAkRj5pEEtey1BvDdsaEarRvKiStV4YBeG0NCMLPyrCLX6RhDQzJqOaa0P+0GLs+2WfTUme8XBcF0JOJ3tNH7xgQ71t1s5nzKmmWhBcJyK59x6b5h7Ugr2V/0vgOblsvmN0OYckMIJZG1oHMErRJz2d4EW/Ze9rFU3DlIldjvmTXVHRQOOmQB/ZbeqPMPc1eY7ZIGhWK2pRFa9MBGLM3ikKuykSBJiUn/gMmPdDqS3MJeorOsjezWD/O9lG/RQVWIK5kadptL9JJqTM/pcu7iUoII6Z/+TZDcXQ+tPjm92waY8nJqPTSyumHhpWYL1QoVijuvdhcd5Cklvo+kAxvouZTiPLaBI0ZnzzyHZzsevv2MYXyLOey+TYLA90eFRU+pvG/qCaX4WG3gS1ONsHOIys20vpgUsFKIS4YK+rEHGiigP6wpCAlOusrY5KvsxpKG2K7GeAYk4K/WuSue/90ryo6FMMAmQDntbgY/uuNUupUoR7OJ34f2EiBNqEkqBWZAnNS6L6oOelYB7enNafEBT3rjcZd2AoTkVHwiRmCtdJFkP4qTBnw5dlS89NK5dunIpvL/1TZdcf1keBTR1dQHPpOwbnQEjkP6qIRgA+9uaHKYtqML9Y2tU4dRGoIzrdDOK3EEst10N+w8tuHhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Bu9gHpQGSPMveef8HzSDUm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Produktfrage: Ist der Bergstiefel \"Fels\" für Steigeisen mit Kipphebelbindung geeignet (oder nur Riemensteigeisen) und fällt er groß oder klein aus? Die Produktdaten sind über die Tools nicht abrufbar (keine SKU bekannt, Policy-Suche liefert keine Produktinfo). Bitte Produktdaten bzw. Passform-Info prüfen und antworten."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1682,
+        "output_tokens": 271,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1546.9,
+      "prompt_sha256": "4560361ef6d021ada9f1bee78fb8c5f82c32a212fea32302006fdf482fba2a1b"
+    }
+  ]
+}

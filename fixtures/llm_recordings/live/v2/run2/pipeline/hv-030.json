@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-030",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 181,
+      "output_tokens": 187,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1329.3,
+    "prompt_sha256": "16f793d7ce2817083cfca463d8c9156dc4027ef6816ae754d361671ddf9d2d6a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 427,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 461.0,
+    "prompt_sha256": "d2cdcecb7e19aab9ad7aa52efb0c8ee59403b5f38ab98c8ab41a04a6ea3ac550"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Ihrer Bestellung 1054. Unsere Standardlieferzeit beträgt 2–4 Werktage nach Versand. Das voraussichtliche Lieferdatum steht in Ihren Bestelldaten. Ich konnte dort im Moment nicht prüfen, ob der 4.12. dort genau so hinterlegt ist, deshalb kann ich Ihnen das Datum hier nicht bestätigen. Ich lasse Ihre Bestellung von unserem Team prüfen und melde mich mit dem aktuellen Versandstatus bei Ihnen.\\n\\nEine schnellere Zustellung kann ich Ihnen aktuell leider nicht zusichern. Sobald wir den Status geprüft haben, teilen wir Ihnen mit, welche Optionen es gibt.\\n\\nViele Grüße\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 817,
+      "output_tokens": 718,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3835.5,
+    "prompt_sha256": "694ddf961eb48e30f23b5368fb1a199b5fa9fb9ce9208f55f1af931c474576bd"
+  }
+}

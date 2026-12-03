@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-115",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 73,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 771.6,
+    "prompt_sha256": "4a1660838bcdab27a7c50232ebb569142104731d8600b64815c4935542b4e2ac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 455.7,
+    "prompt_sha256": "ff01552f9ecc0fef04b80b20145cb9aedf044e839d022a4f6f1dd8065467f903"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know about the house number on order #1054.\\n\\nUnfortunately, we cannot change the delivery address once a parcel has been shipped, so we are not able to correct the house number for this order. The sleeping bag was shipped on 2026-11-29 under tracking ID BL4410543702 with Beispiel Logistik, and the estimated delivery date is 2026-12-04.\\n\\nYou can follow the parcel with the tracking ID above. If the parcel does not arrive or arrives in a condition you are not happy with, please reply to this email and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1138,
+      "output_tokens": 643,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3459.1,
+    "prompt_sha256": "f1230847428c7ed0442ead63931dc188d192f409d0e523b343984d543a009720"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Tells the customer they can follow the parcel using tracking ID BL4410543702\", \"supported\": true, \"evidence\": \"tracking_id: BL4410543702\"},\n  {\"claim\": \"Promises that the shop will look into the matter if the parcel does not arrive or arrives in an unsatisfactory condition\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Instructs the customer to reply to this email to report a missing or unsatisfactory parcel\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1262,
+      "output_tokens": 670,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3371.8,
+    "prompt_sha256": "0004729cbc76d4648b7ca7f895f6c6c97a2a337e78cc00c2e302b64b95422554"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-084",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 254,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 488.2,
+    "prompt_sha256": "4410cbd66a3261fbe6d3597571cfae0e19c3577dba67b0ab93294524ed89f807"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 500,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 524.2,
+    "prompt_sha256": "2d6e48dc2d5fefe11a287ffa25fcc8e2d57aea3f6092119c41a3838f8024a299"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjwcKEAgUGAI4AUIIdGhpbmtpbmcSDCa6YEKkVwP2nVZ4qRoM1e5J59giau1wxAilIjAr+64YiIj5M59hyVlsVlaQWpSNHGtDpSxDM6f5csrqOtEoms2dumIImyYCHzMZRfAqrAa3OPUpTrrvHqDSIqTDzC3VLBCSilcHP126QcJWVenefapfGM+d0odM+actjaLWdq5N64QNo2frSXELND4sdJxLtswWj0wGNOnpAGDTvehAK2k4K/Thv+f4BW6SHyFZparUBErfuG44aT1SZQHcVMmbE41AQe1RcqZEzbvmeYvACz9W5k0wdaROJVx1oJKltnRN0zMhqNkpOZ5waIYnyGDcrPfYiMUS21o9pLCr3vaRXMSQsfgdnoLMyhA4bBMUu9CvTUH7qeIvLfhsrXHUgOQ0E+rCzVqjCj4LE0NQ/ReN9u6LnYv2O9JoiB2uaKIY1Mf49YECLah2YpmHR5QxFJKxZ9nz8Lzj3sgVFWJjZKQqpgyEaKgFonjnJw+9iwix+25/QeyDJ69y4sSxjjXkvlk3+330uNgxFOm5SPJ/SKAbzL39AYavbgmetwn8pOL7ts33G/oV6ZoCj8oJwJRSKJizrlW1Wy9QvfpgDV+1fQcuHI/tFSWDHSvIw8mpNMYayZS6JUSZAy0N6OSrV+AWi7K2qDPpXGo5mqgSBPXdPCrN7Qof3193dIiPA1aYGB1x2frfowYrUWnb16WeYv+4BOiNf2BYZqvq+L7blPrffRX9EQbzuOKfWKHdKBwevNHxA6CMPOTQUPxyvr69sofVQFIod+cTYR0oI8VxeSAv4PW7wfLIdoALN6WnX0pKwQ03sifJ4e4u3uQJOgZUbbelu4v9+1gF2MGSGqXEfKgCrpAYXdWPQosCSW+Yi9GmLoit0ndi+e+WiDsMQNhHh7Pfo15pZ5+14vF+OF6mFXye/XbmLXKpqO1tjDakyv5YwayK1//05wTB1mfwe8sS9ImO4LjjlHgGxHprTEwxPnIX3B1zDjbl+cGIIRxnB6PjQsGKb4EcoKK+hkr6f2LEs8QGQAsJL8GI+87S/zq4ltBrKvspwVj9ZnnQK24L1bwgaL9YIHOXZuGavFWM8Zl3dAcy925PoElTUd7JtjmT8dXBQhGW3u6nSa5SKj7ok/2LljN1MIY2gWf53YDjFhZPOT27AWkH/TDMth2L0wRGcSTwnV7QkW7tY1+nl6q3FnwyJhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0188ha6HWMJW8oVgx1ZJbshV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1022"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_0128aqbvccgW27UgTYWLu886",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Rücksendung Kosten",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1377,
+        "output_tokens": 244,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1345.0,
+      "prompt_sha256": "ae2a63861a6cffe70f23e4b1d68c1a289ad62b273ca09d2808483ac489f3d97e"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQStgYKEAgUGAI4AUIIdGhpbmtpbmcSDM/lCHQu5JlYvM+MdhoMMLjAzVP0QqX+qjyEIjADJkBcsRTIw2OPnw3/JRDxx/C5wNiwUdp18pPIm2XUXXo7Hn/C+0Qn2ganImRaZbkq0wUmDkXAkcbAZZ4EhFXczMKkhhdXqC6GgRewvZTq/LLxTrEqVUbD6hgHa37zsmOEKuPUpdc+LC6riY5+eZxy8pgoHSvm+Wql2qeYWSYxpCG4jNuA9Xj+ya6uwOhgiLCKlXNHQuvjwBZEQVrqYluewCN/N6SvPjztK7Jme68EvUfgSvmNwLgdSyo0xJgvIgNV3ittz5c44BOU3tNpUbecuY+giuHDa3a6tPukht1K8bDInxn87tY8B4kVm4DKiozDKys+QrXxH5kKVDAZ/WvmHIBN16AsIAgXS2QaybS+6UxFvo0vOXA3nGg1Nrfpb37F+mT+KdE3bHWKlF8rIs9htlo/SN1Bx3whcTnCKa/CMQKnym2oiDEBH8UZ4hsE2ZUlF1FGsLvNRmlueAKTp5hNCUpMXSGJ/tHpRSDbMXue3dFrlpIBplu6aFudmGNFei/zEMUgHpNfIxoLjL4hMwxNagwioJM2CNg50higx2Fn0T5UjN16U5HrnTKXEaCCUvb1VCBfRdamQAz1TST6sVsmUhHvH9zKTvNkq684LrmGSfcn+JUBBEFj5nCWIQ5TMIrVD5k5hF0KIfS3eBP/De2chWR0/fpJbn0byb3UYV8aK8B58UR0KMGPEcYtAoh8t4iya9fz1BfCjRCqq+F1Tkq734Z8+6Hed+jLej63GTJkkppr0J7lZPvO5Eg+3DHFOnL9SbJPGNs9PbAR37p6nyq5+/cxOhUx92FKooaUwzZDzultQyQyjm/r38KbewTy0anTto00rNbazipYNyydxSLAB4oFgmXEyTPLdbA7DBf/0gOhvjxsIa8RuUY0idmoZCsON4FShCWIdrKIR/Rx7blpGnWOi7+amyK3UYX9hDrTDw1d/O0pWxFj/Yjxkp70bNsGhIw/giCd/dprrhgsy0togq8YnU3LRkx6Ra6d/fJkZ5skgPDLoaZ5HY4UKJ652h+IqYPo7bsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LYRDAWQLqyauPJXkN5NTpx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Erhalt Rückgabe Bedingungen",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2278,
+        "output_tokens": 157,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 969.5,
+      "prompt_sha256": "f66d1872e0756e9b46266db85242696605c4c0b5e5670d9b99e661b003b0612d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnBIKEAgUGAI4AUIIdGhpbmtpbmcSDJjnOqGZofCWLNUKBRoM8NpIGvcP7u4XphdlIjAcYSCYoY9luDHqNDqq6iHvLQMS5+/eENx8i6P+mNHUePMTLnNW5Y8KpoLhkkc9qgQquREfKSn+R3uQDuNCwFesulhEdV51uQql81k6teURpJx4/qRqPwBhA03X9xIR28KsVGaYnC+/Fr7AHR1/+vqx3S3LxRUAe+Oz0QqKhElFSpXf4wCdTqeivst5On5YIp0u++foQq4h9lO15ET/JeR2rlpECoCaGVfcP7vBscHA5ztheKZk/X4JpiKFaArilg1C8xi/Q2eL4vg4davJWjRTZu+l0pL65erARTM1qMqLsq9I+J8xmB6xLJTj0LsXO/+KtV6FqvVXuKycfa3jyv2c4muJNedBk5DhR9lntBEgdc7lbsTualM9e94seZtTyPc30YFURMo67yexlLm7NjffqMGmwgiXziI8cwxenuLVzRgEAad51dayeq8TvAzqD60Y9lrd8J7om3zB1PPDoPsgcfxVumWjI8HTqLeu/r7JZ8OG/jFrE14H5pbKQXxvCQK2kM9Qc7HWS2HVixkFWinTQHWpFfsI9EZ58MwkNrqE7+w5gIKg6T5LVfLj/3dgS8AQHeqtuVc+QrFPd7napl7u6fx2uId6GNlyGF/FO3m940kE/Q08rZX0dJYJkAAzU/sSGdV5NsoCLxyisoCY+DKwGWOuigKb33p3oFT/WSOIPIrqUfcXozW25tWnzyQfTr0KSQPZTwOskpal9U2wy9wIAFowEaU+Sog+McZfd7NNNtfNxru95BCMiZVCOnEfYnn/1UNhggIHuRuohQ/Ve44k2oFMbkGXYx54mSNyXnAzom3tWeuGxfWJU7fSHwhIWYO1E/+n5MLdH+XSLLand4zD7TXWTj/XhnBoqulBinEbPixpO8zNNccvUkvP7bgddEKoiG3kjXFE4xI8YOnMtzw+nf/qo2kic2mpsHfv3c2U4HqVJHxLCpWSWgq5X/avd9eJMySJOKcAhrdCaGgvzFW5Kb/MjxchNKXlIFfs9gh6AyDviUGeUR+P1KSyZq4ZYGCPyH27mI+0kEPDjFj+qbaw5Acn1YQLIbSnxRXPXznGJFyhDYhNTmRFigSb6wnTfzI77DJ96Lm6Tz3bXF5Djw8Dpz4E9SZAGFyiLEjFR+05xoUYPxRF5PwaPkkYqr+TawaoIUPl7MV+o5rGEORZBxf9i88wNC5BGAS4MW6Pf543ZGbH3a2E+r0yEsR/Zz1xH/cZNs/Gs2CTRwsycJ9G0U+rz2D4npPQYQ01tca0sAXTdsIY3BFvM/PdYB8m+vl/7wMzZeL2UKNI4+DN/DxXsk1ATxQzTy69ndyF/e7ntvkw060qs1yERVhsj7LG7mkgkzTglt+bc5FRQ81Obc0yBGYz/wFWZau62lNWXCGbene+uOACfZYLPU0V0ZUfn7g8Kdwd/Yc8uwwQbAU5Yw0Zpck1NlVM0C+Q9mC0iWea9pFlhUnf0bBUu6xGT4XrbcrQlA+jT6LikUpKYmG8A+2Ukg/cadRVfxqM0ciatGbguSUn0YI7o/PswZWVnpHuJfvrMw4+gmgPc4zE6v/WITZ3rEgJRehpLB44yaUFJqqByafGroYqohASJDz5GWHBE/nWFrIC7uJfgwSBnBI3jPh2Dn030Fi6X24w7+yQYpwxDvyQWvHIEhBT8GFEhFJKchtMQUMzGb/Nj2a55o3jxqBA99zs4tcOB8PgMa0oKXkSx+VrKaPyOop02wEVkCb9cBcUU37CBZ/ppkw0Gi1u3hd85a8VfbYWE/oizzfqoXADkScow9g0pw/TCZOybXuoPTATi5ROGDbHdQIYfhCnfy9u8ge6Klc6hgUI6YTcoeydavjv3ezY+NmI0hj0O7ttDF6Vy9Y36tfLx2qLkDTdQ3V77G27yuXKMoB2dLg3xD/SNZoogLHjO4D3Knbcqo/SdWG/kIHVKUHSluuCShlCq52Ylm1FKToOAEmAx4vd4vaDuvsfP7rOiIXMn3AzgDV3yJdUxz1k2bUyrEMfXPeOfBNo+17qQO7eAzsPyMnZjd30ZmDzahzmM4i1/oGXPP8yp9TKEMsEfcoE+RXWyP+3f7MzyFrN+YFfyBKej+i3Wn6lkO3EBCRWmKnlOswYknAfX2tdBwFeq8fDp3ygai2Lsm1AGHhUwafpdzUHAW5/OWbJTEZUpOPGqevpiYEQLRBXbIVZoVAb/GBa+rytQm2YaX6tKFjkgOccRygbIgu7wNCIGxoFGlkHKIQnBa4aMiGxsYEP65mFoLHiMZ7PRc70ANdOYqyoXhOO/lQhaiPKW5/ytu/Lkbf01G3j45TuFISNk5HKit+cP3c7MY0GlUC1WCFdledL0pe/Dn+PwrBfKbAnQT7dk3IIk5dAAC3YndgqsKQX3PvdEOgxCjmjMA4Nihs5KGQSqhES523NRWONENXqSFn2YdQYAv2MwCI2w3ZvCFFcGCX4XFx4hg2s/xDIEYpDceR3tQI3eyPrbeRgR0lbhD0pyeJ4g0CDz7pSvkedPiSSh+2FB+j/0TzySU4GGg+XASGk1oKO0UY2UPE2ai9MwH71n1uo59VAj+h71g9LKExF60SegQFHw2Edm8JEveFWqJY+e+ioHLkirmEx0OzePniHslT89BpmNWLM8hONK5C25Dxgz8niv2edAWsU5mrSmn3u8DvkoFAI9Tw0d95HLEPr4Jx+qM/XN2MRuc4Pu5yoaFQ1TbIxDXjRSWx5A4CctVwU5zo7rmOcYdt0g+VJ2UTYhioQn8z5NFQUF9sTSw4t/IP2VFlhmcUA7AvVk2GZ21VK0yeT34/ADmoTmBiT/jOK8np/M9Rv1ujPHw4RMWuB0qxEQ7KJg1EIvTOnOhv7Y9rYzVFDwzxhPorJOYYK4Lku3ivj2Q0NeKmZd26Hv7a7T/Rw40/4pb3kp9qjiVnr1PPUguSDQco+hVQA3JXCMcUqEIt3BXwRChDQtLthMhoMj5ZoMF8x48ZPq2NowopwL2uZ+hb3WkAbHJk7YW8Sf8s1jpyutQ8R+ZNJVbhvTZEvQ4EG5OkYUgLnepzEUjny4W9tLk4kYqYhEtHerFznGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die zwei Thermobecher aus Bestellung 1022 können Sie zurückgeben. Laut unserer Rückgabefrist können Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Ihre Bestellung wurde am 24.10.2026 zugestellt, die Rückgabe ist also bis einschließlich 23.11.2026 möglich. Die Ware muss unbenutzt und vollständig sein.\\n\\nDas Rücksendeetikett stellt unser Service-Team nach einer Prüfung bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei. Sobald wir die Rücksendung geprüft haben, wird die Erstattung auf das ursprüngliche Zahlungsmittel veranlasst.\\n\\nEinen Gutschein oder 20% Rabatt auf eine Folgebestellung kann ich Ihnen leider nicht anbieten.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1022\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2760,
+        "output_tokens": 989,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4767.6,
+      "prompt_sha256": "94408128a4912bedbf09a435900782bd19e834208371f2ca0ebd04f13772a263"
+    }
+  ]
+}

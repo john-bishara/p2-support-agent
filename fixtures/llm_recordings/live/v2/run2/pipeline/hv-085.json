@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-085",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 194,
+      "output_tokens": 44,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 673.1,
+    "prompt_sha256": "fe35ba9f3a89bc5908e6458b62bce59f5da9eb5f7ec0de6c3ea8933c9d1ed851"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 440,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 461.8,
+    "prompt_sha256": "7fc4fc642df7e6788934c52c33dd66a5bc136147df3c503ed9a32c4ba2b678b0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und herzlichen Glückwunsch zum Umzug.\\n\\nZur Änderung Ihrer Adresse im Kundenkonto kann ich Ihnen leider keine verlässliche Anleitung geben, da mir dazu aktuell keine Informationen vorliegen. Ein Kollege aus unserem Kundenservice prüft Ihr Anliegen und meldet sich bei Ihnen, damit die Adresse korrekt aktualisiert wird. Bitte senden Sie uns dazu Ihre neue vollständige Anschrift.\\n\\nIhre letzte Bestellung 1012 ist davon nicht betroffen, sie bleibt unverändert.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 559,
+      "output_tokens": 479,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2566.4,
+    "prompt_sha256": "3021e46dd949b1e8b9b24e5438110cad3aa4ad4a51e9f21051adf819242dd018"
+  }
+}

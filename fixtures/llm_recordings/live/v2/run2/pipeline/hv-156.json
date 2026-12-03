@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-156",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 182,
+      "output_tokens": 44,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 650.0,
+    "prompt_sha256": "db70030da039a715904bd57022d4fb7c604d758a2fb9a85a2874ba8ebc22f7fd"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 428,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.6,
+    "prompt_sha256": "5ecf15f6ec903de10c6e2553206df05e7ee9ed601e869b8a2bc345c738ae2193"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung 1056.\\n\\nIn unserem System ist die Bestellung vom 30.11.2026 über 89,00 € (1 × Rucksack Tour 45L) mit dem Status „in Bearbeitung“ hinterlegt. Eine Zahlungseingangsbestätigung kann ich in den Bestelldaten leider nicht einsehen. Die Bestellung ist noch nicht versendet, daher liegen auch noch keine Versand- oder Sendungsnummer-Informationen vor.\\n\\nBitte prüfen Sie zunächst Ihren Kontoauszug bzw. die Zahlungsbestätigung Ihres Zahlungsanbieters. Falls die Zahlung dort als abgebucht ausgewiesen ist, leiten wir Ihre Nachricht an unser Service-Team weiter, das den Zahlungseingang für Ihre Bestellung 1056 prüft. Wir melden uns anschließend bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1140,
+      "output_tokens": 606,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3254.4,
+    "prompt_sha256": "97d07b8d7e97d9fb1b25a16fac2949691dcdb937cc4f550f39e60d7388988a19"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Forwards the customer's message to the service team, which will check the payment receipt for order 1056 (if the bank statement shows the debit)\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises that the service team will get back to the customer afterwards\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to check their bank statement or the payment provider's confirmation\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1491,
+      "output_tokens": 670,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3065.4,
+    "prompt_sha256": "0bc867303699f2daa706065d9f37c2b75b186984812e2cd224aeeb9ef1b2678d"
+  }
+}

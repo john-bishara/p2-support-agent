@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-089",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 151,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1060.8,
+    "prompt_sha256": "04d10e4729b76c9b3f8af07928e5886ea7742c5142f274dd283fc046719a4f92"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 499.3,
+    "prompt_sha256": "ce82d26136efde3281beab6c325fff75d68034ad14a99093b6753d8ede362acb"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung 1054 (Schlafsack Daune -5) wurde bereits am 29.11.2026 versandt. Nach dem Versand kann die Lieferadresse leider nicht mehr geändert werden, daher ist eine Lieferung an eine Abholstation für diese Bestellung nicht möglich.\\n\\nDie voraussichtliche Zustellung ist der 04.12.2026. Ihre Sendungsnummer lautet BL4410543702 (Beispiel Logistik). Sie können den aktuellen Status damit jederzeit verfolgen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1214,
+      "output_tokens": 610,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3051.9,
+    "prompt_sha256": "719c2aadfcc447f1681a2f44af35cbee75adf9376a42d099beb1c7de491c9da2"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Die voraussichtliche Zustellung ist der 04.12.2026.\", \"supported\": true, \"evidence\": \"estimated_delivery: 2026-12-04\"}, {\"claim\": \"Der Kunde kann den aktuellen Sendungsstatus mit der Sendungsnummer jederzeit verfolgen.\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 1365,
+      "output_tokens": 774,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3577.6,
+    "prompt_sha256": "600c2e232293a524357d841561f6ad6ca64142cbc48089fbcb0f00a52a5a3f3b"
+  }
+}

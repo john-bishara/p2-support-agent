@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-002",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 188,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 517.5,
+    "prompt_sha256": "ea886a96f88ba65a8825af86068c0258f656ca60695e20e07ffa4158551eab87"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 434,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 731.5,
+    "prompt_sha256": "521cd40e857aceb42ff54ecdf4103d072637156f41a2dff3294dfcd783f870fe"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Your order #1044 (Rucksack Tour 45L) has been shipped with Beispiel Logistik. The estimated delivery date is 2 December 2026. You can track the parcel with tracking ID BL4410443572.\\n\\nPlease note this is an estimate and not a guaranteed delivery date. If you need the backpack before your trip on the 5th, please check the tracking link for the latest status. If it looks like the parcel won't arrive in time, reply to this email and we will look into the options for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1095,
+      "output_tokens": 525,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2706.0,
+    "prompt_sha256": "73256fb75807df12ca46983e9a443f9e600082b8e8ad816c3bb0c09194c23678"
+  }
+}

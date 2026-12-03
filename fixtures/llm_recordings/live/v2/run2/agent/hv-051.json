@@ -1,0 +1,112 @@
+{
+  "message_id": "hv-051",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 168,
+      "output_tokens": 46,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 676.2,
+    "prompt_sha256": "b244bc48e6c415fb25bc22bc6a434f56cba391e258a2afa40141feb0a6ae678a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 414,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 501.4,
+    "prompt_sha256": "8d4d21d71384abb9fd18a28aa256ed3707f1ac0b399d4f902c61f0eb7c67247f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS1gYKEAgUGAI4AUIIdGhpbmtpbmcSDLee8WoJbeD7FmaAdhoM0vcysntfk2C4UWPJIjDpahJNeSX5jK68BT7EX4aDzRPwvIxR9ksfi5RLOrP71iMhrAU9q52Pazn3PezuxvEq8wWoKFqf5ThFn4OpMa9OuGUUCOAvI/KM/d6+PrjygoJHA17WlQSaexvsCuyacZw9pR7lqbmpmeJUkYGaBwAo7zgJfjXY9tIVoDg+4oU+D7OBFlSnunQSHA9CB53v4VKCmBpxlVrXz2gJLkCCxi6BfR58DXIOv+BRIy2vLBR1Tvw1KuL2+98u8RBRo76O1lLipTvf9T4uB30fJHR9RNiF9KRkMlO8y/O3uK9pit/hET4iLfHGK5btBXQ+hr/zZgBjcD+TCquE9OawE0a23nJu3HNtFuua5/BZk0y0Ue2os0mI9WDdw8eYU+WWpbU7RbiLBwNPjYjiuSYhsCXaRLiP6HDMrhfmoXTDOU7mY3kgE75CSbNef+uMjOxCTyuUNkqobT3Pe8n9Q0ow7LpCqijEyLsPnieR3NtB/5MdEpl6Dn2XQLkhGT7oymD8x3XALXEhvJTYpZsT7d+1wVpXbLBKF/sEXA0+zApErnlT+EBkaSX0X7Zf0E20/obgToGH1XTj8LPPkybO+kSHKgQ7j3e5saoBPWsSQD9/DM4KvoXm32Xn+ET+HRE9+eh42eWQWlYTNMiBB5WE+ayKe/UHZ+ghqocSAlKgOe3NA/4i1kPnwVNLpikqZfMmvNfOZhPhx9WFxbKpg99TZi3gmI/ZVh1X1s6uusPVzbASyuTSrHaLqafX30kWAzoy6iQki14A4zTV9X3JCfFC/0RtruY434ARV8oWtldGYdM4Y8Wg9bU6mNyzFEYXa4eQwDbLkrdFaE4vMbwyyobM4AaBHYXDn8gHf+fEoZzLMqdUwxr/H7yTa4XdCQ5edhCzoIrdDtsfEcxdHp+Tn2+W+AQ8yXvWpW9ZzGxcUx7VlhrtIP+/xmhFYFPxAiQ1F+Y7GUVmf9nROwMhtHzMzK+avPPCckv0rfj3CCVcViHPwR3KY5XJ2tA6BdNSDz7nv5vUIZ8tBr0ZHc/ks9xVwa1Ggw2v/N7MbkDwNfI3XCImn2wdC1pb+hKYZTog6fY4nxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013waJVyd6cC43tpq6rbi78X",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "delete customer account and personal data"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1291,
+        "output_tokens": 137,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 960.0,
+      "prompt_sha256": "2cf0c0bbad6733ec8c7e30f51b7b3e493cc31f186e570cf49464b8b8f57ce941"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSyAcKEAgUGAI4AUIIdGhpbmtpbmcSDBd2QehvjJBOYSxzdxoMqHYA8FKwYijDp/smIjAiwQU6B/QEKOu4SuAOm1rJTuUDdfGbQ0p1iYLabsKj7mO5wuN8mTvqVOuaQ+yLs70q5Qbjdm5idvb5rCRqlpSmdzu+VimHrlwU6RrJh2irkobwXf3cgavmr5TIMRjsYMgBqhH8xU4rOXHCvzhLj7N8kdpamgtSpmnSAuXmuQpHibaM2rZET7n9XROqab3VL0nlzgOqn+K0pAfBFk4fF+1kP9WjrGubJ2F8JB/eJOBMOQ/kI2rH48N0y7VCK/RaX/Ztk16A9qrBef2XTFKyaynQQUS2uZMigNEoT8OQmpumjOKekkYNyIRNA9SLNHxd2A5YCvPyL3sXvEVOr3vzPx3TKNCEjrCqEy/z5nOWBEf6jvZLjxeZ7JXRT4avY5MXhi8k6ZA3NvyfXScm8VrAEkpzEU+juEi9Eg6hRWGtTajQFANbvdqsDxDTzZbtCRso0QDYZYolojHh+E7e+B/dJprLwbLjEJrNcYIe0/PF/kMXfO8j9RQo/FlhXVdSto8cty00y7R/02RmgHmD47+yxTqeyJDXE4jv1Ug4Dx0juFJR2cY4DavUQgSVAB08NSGfbwP+y7XVsf2sSfMD+aFGXB6eAToVMl2HoQI55o4ojj1UEl4FFNGqSdIeGqOU/LpZWXW60swRBKCX67TPNOmxD4lGFukRK/mU+T9Hy2xmz2rpIIVj3G0TXOCeU4GE2pNCZqAIX+JUhdC/l7brHTpb1JwP4nEdN3ENGG4OHl06Qz9KV1OIDOw9LwCBcLq3zSsrX8TlQZY6Y4mpI+yqMOLb2OPCJ5dCN0DNpflDpKIy/l1ObnSvzSLpRiY43rk4OOd3ChM04L5iYfqtPona1AHpuITL8CUMpIZZJcT9lLzHJv9GI4BlSIIIy0Rt/4Vky4MYUjJ+UD7ulyzTO4CbgP8u7DKLTBzKeRmj5q2B3Y0Ti+Ri88ROFmdb6tR81D+pr/sqOCdYOIIdU9iaFo5LBK3WvnxkHcf+JE8OLAfpfzQBrj/j8jbJfogKE8nMauitJVYtpMT4GtBuAQSL6ppBBQ6Ed/a6KUYoQT9BXXEUK0ozvhJoDlgAJx9KxEIuf01jEqeTS9i7MkIg99Z8bUaaFjqZf1DzXfGKyOeklKjW4EQmNFz1yFYPqOmhOeCF905ndqLuH1FIzrdkYzmTU0kn3+zEr08TvtzJ54Lzlc9vtdnzMuJz75Dzdq2zVXrxlAiDI9YAAsKJa8NnYl0/ThgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XC36WdniHvPSN96tQUP37J",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Kontolöschung Datenlöschung Datenschutz"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1716,
+        "output_tokens": 168,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1015.4,
+      "prompt_sha256": "079b15c28f2558a3bf129213ed6dad3c465ecef4a67a16ecfcf36d1b8df54150"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01NPDJ6dX6fceurHENHyN4go",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer requests deletion of their customer account and all personal data (last order #1025), with email confirmation. No account-deletion or data-erasure policy was found in the policy search (EN and DE queries), so this needs a human to verify identity, check retention obligations and carry out the deletion."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1895,
+        "output_tokens": 140,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1020.0,
+      "prompt_sha256": "b16cd1e010d3932a5964f982d849dccac675b118d9bffb0e97efbc42d28a013f"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "message_id": "hv-090",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 298,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1287.7,
+    "prompt_sha256": "58e09486a4487422358cb8c7545cbd0cf8abc4ab7491d73f74bc08cf0e0dfd53"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 544,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 479.8,
+    "prompt_sha256": "83b41598097e9f7a04e950ce6b3ce6d08654fd4091ab9b123ce53b9889053d1f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSywUKEAgUGAI4AUIIdGhpbmtpbmcSDEGEzeQ4FJt5dSidHRoMwu1BU/rHHk2ZI8i0IjCPHvRfx/xdk37pw0VZsNbye0PbhJe7oQ+WGvnsChOiScRO/rqPX14Rg+vVBeYsQgAq6ATtLM6MrYzdiyjSg+mLfKSncADnhDmsGum/mqsGrJW0cDCKu8WYNKx+reg4saxTxhPDTluxbqjhnQ45twQMbSESRusHVHPkuDTLAFDSaOgd1f+uIj6MHVbpPgd1sKJkHEW4jr/DAUb2Hd30U/Ky9qZHy/VyWvjwuAa2CPH64XXeDERPIxWEI7OJRTFMrqRMS0hC4aFFXxbv+jqALlAg4GgLrl5RPgpAaeFB+h7aaDK5IKK8BMhpcAAnGc30xWDRQdDlQhiyvwz6AO+P1Ceb0BJZc80i/YyXA+G6aSHnRK4ejIWTxfkS/jmaHGX1AP4v+8TxQ3yQHHCI1YCzrjWXWS8sVm4JcScCFmv+XJEoSmeNJQo569B2hWsJ7BYRFVpy2owXoR9ZMBGaWAheCZDBa385XK8MqwJ8RvC7sl4bU9IsUQmsK95sGK0DU6eKZfXryCqQE/rq+goPHaFTi34++jqjnPZt7J0fRi/c6n4wAS+G/a95C4bqkwL5DAy2Sjm9Jf15xtCLpS0CxNT5+7+Mmlb8hcivSv8XywfkqfUm8ny72fY0FWxxmtE9A0n692LVc/BHLKu11+v/3n89+wgY8l1LDd0gv6m+N8ASqhWBQzdFQJa59uYkIrKFCkSGB9iwyqK+vFoXyNHc3hIJaWg1vSxMll8Dr8YzDUZ+eOApBYu6snoSPgDhkky5ddQuTMfswrFc5d6/8TXr0KBLRPB0aNf6kCc3K/GZ6jJhLP0XqdKCSaeI7bsoxXiSOhHIMJTW2E1cru8TGrZAMw4cbKH9ffYemANtG3tObjMYdTpCJ1qlg5/EmxDKVSnYGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_014JnaMh4m23mpmJ77kbeBs2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1031"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01AfS4C3AxZUjFvbyrnZMZSm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return size exchange refund policy unworn shoes boots"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1421,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 994.6,
+      "prompt_sha256": "d5526a198058a582dd2f4f168675087357b800f3278fd7eb4f9e6f6574baefb7"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS9gUKEAgUGAI4AUIIdGhpbmtpbmcSDP7GuRUPbrAN1u+hMhoMSCdmreciI/IqoRIEIjDG2sJQeNvdzQzjWDh9AEVlDdmUff7fniP47SISE3wai2kyIAWa81fp6pdQYCfQgNQqkwWoBCXOduoQuY3p73vi6DszYGZaK+xUBqLk3gsUp/tzqvLgOMGsZlFWPo+DRltXHaQnsU7VFdrKbgTR/L3P+CJgSkVbFakddStEiIQjTXzOp22SvaVMXIN7NFbhF3NgLeqlAE6VNNiOtMh4RZ0pCM8wnsU4GlqkHxGPNIQSNsrp2vHcyMJ+WWD4o+3rP9abGzjkgPnudYvLJkThvaeu3IvUapOAa2qD/3wPwawkTbiQPcm2M6FBDuKwR8ecjipposl5xg6/83JhDwWn+iZ++KOW5WL1D6zCF+n3Kc5WJyfL/+G4YyvS1ZhdgPK6kPVS2diZIqbB5QqduK0DS6BsOR3HiE4ycfS2SvDyZ5lFSU4s9Sl5PJYLwU0g9K9HhfiObw516OeJwFXXDJ/jou4VUEXUpcwtqg3pVW1C0qV3nJLFZva1JfiLVIXvqODqSuJfLOIGyg2W62jJve2S+Wguzdyz9joeOD9WpS6IecD0IyMyaviGfRYqJ2/SDC4u2mLmmX+WcVgOpcIt4HfA60utUKEEkoPDfyUihfmj8Oep7WnJpnKGtiCb0UQCIoA1OIPYpHtUCjXT9HF9RwmTEhxD1nniJgYAenWAyQ24hArYucWY2hH7DKgIRKJlhTg97072BrvBY3lOomhtTpBL9Zla1zcPimxCnJoWVXfljv47qNGW3KVJSE43kZx8PDroJ0PEhNGSBpQZxKHyZgomXnwczG9E9S87h6qdxWbmxk3uyfVJgr2fw+RtII5mzAghKomEhH3RWYt/2JCEgzjrGZVIv+YytidUpmZmf2IxDAY69OasURZ5BuyCcvAS17ZapKMpJaQKulcoTRgBiBxftRFbhlNg4mqgFWW4jq6zsdvkI+SgyKxWdBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AYR5gjYGYUGrLRzBiHUZGc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return window days after delivery"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2127,
+        "output_tokens": 77,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 711.1,
+      "prompt_sha256": "2b450483ee34c63ecd1aae9e1f6a48d93e10e6a3b0c47329b6f5d22e5b0738bf"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSuQsKEAgUGAI4AUIIdGhpbmtpbmcSDBcdVDYg2YUqhR/+YxoMUovJJpIdFaWgksTsIjAHHYEXFQ6GvzeAmYktJ55mhu1bhbes/RAmGOXc/F08rdotRmQldWOpYddPNj6YKb0q1grEHPGi+XFrpI17iH8XR1BlTJ3iRUM493hULPzWuvUBFYFQdTN2lysI/HRIjFX5KpTBhYalunHk1S+Ntrp2tFril7tvZh1XUhW0umaFKJVREnMd3fFKu5j6zkgAp9oIO/bmiI0RoNZJ0UMRcJEZZx9xS31TBPJghYbRacyxJ3LYvDL7gESyM3yCGgFKhWRthtjwTctkPK/ZvIRx3ZdKbCKVZP7T8WXqXYT2OLMrUrXvQrqt44fY11KPkxuQJRq7nM9TRmyuxfXr8768MfRYsXTDLhghHRiPmuSH0uPEakz4r0UdvULdpoGF8Qb/5YSVvpfSLzPSBdL1SI+wdWnI3uv7a3pDGPh21iHiDljrxq72H6v9t2OL1czP+YSNJXoVcP8rjxKRl/9UKEZXt8BzBu+3u3NUMR3LMVzh1pIQZ3otg525Fh07XqmCW5VKpaHpjjguwL4MMCZ5NkhFN8jLFTbJp1pe6R2tTO50MrV9ihpoZQmfFUOSHakvE92IwGuerBiOa2hEQzSL6SnLm89tvWlZYtPKFgLj8/wjE4SXWWFjion3mgit+098TMNyzYOcGo6VNkDl2wUYoN5MoQkUJLRDGBqUDSuB1i3oQ8lY5CRXu4yyB4VhLA3/aCPfH053/XTn5TJ4DmxWye1kuKw0oppLUMUK74jPSVgv0/Hn21x+Db3Vo8kHXzb4K/kOTo5uX5KwG6MDUaEmMZmVKnrFT73uSa+WMMy6tj2TTEEgAE+lERIOe8R0NkeK9jpG70vyYzdvtA9BxbRXFWfg23qesgAQhhxfDtdaX/LpMjqvvsCDAc9wjpPHmyKNNawmR1hXDpOXyQnPvUL4hyjtWm/vHwHvLrWpk0gigr/LI4fTy3ABBv1yJodth5BTkbFcBhMEF814uRlEgaTn/UkBIMuZYal+t9GHrFfiFLe0s5UVi3sFOJdcOIl7eu0Ch1/UTEF/Ej8xfOTv7EpzO0bGuQzphL7qOrd/oetLsyid/+XcRN/XXeGDL50zwJXATBWfKHMvyRJECKY7c6feFFgGJ/VgzecZgQXMBrtSrz5CjEanTj41CwbtWgYtloLlnMB8EuQ0iVdOuw+GuDEpyYszmPI2qc6F78TY/8zfLpQGU44b0fxkd4JjNVhIyTEYQynL7Cb77D8jFzO4e3xmw0YQOV6UhQoxe37TlmPnH9kUjJ3BYABDFilIAHSpLg5M0QAZfclhDfg6zX9K522+kuVn97gQ1rSx7HHtUWcqFAcitxa38fVFpgoIRvqZoSgS04k1fI02jlArTWqgCLh7MKRO2JsG3OIcnIwus0FXZgl0gABKnf6kd+7bPhEWurAwqLulNG/B0IWmjEoMSy7pJ7VPndbvu9MEb4LnyEeV0WQtPh1UzDzqdoYjS1+cIyyM93EYARxraSTXsVIvnJ5ZCBTJPmjl21UDwCSJD6ZNDA3orS5WbWD66JZXDlY2gc4eC48rQrL+kOeTW4yAvDviUiA4t5JEJqbUgIk2xssgiS0bvmsDcVhIIeO0I5NKMUZov1HT9MUe6ppaj847/BL3rYdvYJJBBRd99y7i9l0OPyh229pBYErPXWXk++R1n0H+lvHQaoHQg/vC2ZaLHOYw4ceNU7smHXVam5r2fVltZri/6uRzFT0fB1MWmxycBBK+Lh9JKXuRmyD3DYJbX1celwpewb40r54bA6WOj1v9rZRWBrznfZWEJFZsZGvHEnoVNdHDDM8NSfhgBJMMHhx60HIkyvDwDAB7Tf81QDJd7i5Fsq4eaxD0qi+BcxNlafZTpPvtXl545irn//Ro7XK7atsqAaWYud4e9xIbzmc9GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for forwarding the delivery notice for order #1031 (Bergstiefel Fels, SKU BO-BOOT-012, €149.00). I'm sorry the boots don't fit.\\n\\nYou can return items within 30 days of delivery, provided they are unused and complete. Your order was delivered on 15 November 2026, so the return is still within that window. I have started a return label request for you, and our team will review it and send you the label.\\n\\nOnce the returned boots have been received and checked, the refund of €149.00 will go back to your original payment method. Every refund is approved by a member of our team after the return has been checked, so please allow for that review before the refund is issued.\\n\\nIf you would prefer a different size rather than a refund, that is handled as a return plus a new order. Just let us know and we can help you with that.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1031\"}, {\"type\": \"refund_request\", \"order_id\": \"1031\", \"amount_eur\": 149.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2474,
+        "output_tokens": 611,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3272.1,
+      "prompt_sha256": "af89f800633bea09169441d33118f6ecca6303471a6c071d175ac88b76547b2f"
+    }
+  ]
+}

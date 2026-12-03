@@ -1,0 +1,141 @@
+{
+  "message_id": "hv-095",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 193,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 631.3,
+    "prompt_sha256": "1b8b6623d1f643b6726eb980ee31a8f47a5c6a758361cc861c500b026399e8e5"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 439,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 451.3,
+    "prompt_sha256": "891ca9ec9357fe55b7e98af93af70b8864c38e1177ef4c2c0612497390b75acd"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSkwYKEAgUGAI4AUIIdGhpbmtpbmcSDEOwDkmQPX3yOy2vtBoMoRmLyNGPdi76atdUIjBDYaoDLa2pPN8kPhQTuJWhXenUeEBuRNoIw218TryPhZBq5+S0E7JzJQOBjXNODlAqsAUlgaJVj6NEN4RFjXMYjFUvmZoUpT6IH6DbEWc9MuWeyBvhNWTuS/mjI7pwi6Cjx9+IvVElic6FuScA/N5SWxQcTRsUH5UYcAqx+7vU2ThHCYbKoMXICD/7r1Snn9Ac6nBFogBYTo4ZzTKk7v2BO1phyusq86RywUnafFjtCk/1mEjfiS5g4nahIsI25uo4CakFPAZt/r/GlwxL+rkys4XF0Q5W15/b8Oy0WUcau1u+HJzkeJcloi1K/wtVf+CGvGFFi1zk1jVjDRHT2MsMoncfTqe52zA67TP9vBNTszXQRwsybM+whtCc105cqkTOweDSeVaDPcmFkxd3/ILGza5Zr79hJw1ALlNwuxN5A9/Oq2AuKH8nbSlfBQ5eZdU5+VwReD3kSOIKbLZ6JxpfAoStKesGFfPVqS4iG1aRhz1iBxwIV2F/HeZJk6LxIJZjbUFbfvj1RKurheM/F39L9yyoWg2fEy4lBUUw3Eqq5tUzR1lHujPoFNnSw2O0jJaOiHVpmknJ+RzdgTpLOdNc1IHPEg4nBbwkcw575ZAq88dPFAykm28TlgVx6020bxJfRh85/ADy6NcOFi5/hHdTlX06PNjF0QJQTsdQaikTgkUqRnBynJzspTbj8BS0LEo1Q/zzQZfXtfyH3LFodUL8nYLRF6Mta0qfcGg6P5NXJAVUY55qcSfQAdgikk9fv2QBIe7NXYBogK1dOn7zZ8Y6eAp4qBQ0/Z+jMDWvhjKrrj3cK6543lDLA7RNDKR/qZEgeBCI1n/gqs3VysJhQF8fqNqw25k2jh2ipSqouSJNnUQWeh9RX+SJonsGFo//LLENKCt7dGjyGvwuYRbGe4xcevKPauQLDcxtmpP0zBoVgwR+x0TL7hU68OBntrI/xwmFiJMx1VKX+qFzsl+Sv+pTkL43GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016DUG9SiLqSaFGWgFbJ3M7W",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1027"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1316,
+        "output_tokens": 109,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 991.9,
+      "prompt_sha256": "217172d43af6d89f076e1d573a31b57ab216329074b5b0860f36fbeae7ba711e"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01KdXQidCHPivs8x5FwFHH1H",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-JACK-007"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1670,
+        "output_tokens": 55,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 558.7,
+      "prompt_sha256": "b5035e2f39a23ecca4e50f98183b8efb6c332ea75801bb2bfba9228e9344cf1d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSrQYKEAgUGAI4AUIIdGhpbmtpbmcSDC7tyK65DKgGIYMohBoMfagNhzWRHkI/zN6gIjD0KSi2hOzi9PkgbPc2KOwkj0WxOPeR3k9o9c23D++MBF5mascu/3FVyPcsrj71GOsqygXMnjEijyGOMaFPw9mndruDxtBzoOiU55/VKS1mXunUGYu+s2UrWHFBY83PCLVitE+ETWdqBzPyLciTrPu4HCY85wwnKMBjq/zDY6zk7EA9AC2a0WtrSAOg7vOR5RRwgUY7SgMrJEiuFdjbP96Jpofx8SugkVtfV9pwFM48AQdIL5AtJ9caRuI8T1Rp+wrtODuuKfSZBH/AVw/tjzqgRNL5EcE88TNbkBhSTVWtrdaaVhJ95v9j0Ho08yfhHhi83WEJADldAydUC5Z8fyqht8hHV1MhKzYfkUgmhqr5hMwNzQ45iGXY/WNGHl22xpnK+9E4POA0mBqFyDz29JBulybJpzFGDvwDNnPxsONIneH7yNh92QbuMDbCO8rPvw/QtNR/NjYY6IbZSiblkCebPnthV1IHH7Deoi82a7G5WUwxQH8tkaQm45DN6Ye70Jt+55mYa31kzE5veD7jFkd4qKawzEd1Gxe2Z6wttDtNTHErlqoVHPfzCZ9azy+m4RmonNcAUaHPlnzqQMWkJeZF/6fso2z7lidxD1MHDnqzWPPJD4PcXSxW+ccYVcTk9QK9KLOFTHt6DmhIlzEGztPu88uu4phz3XMHFdnQehQ4ddtqJlkHEuQd6lqA5sxuuiG3pZAokaH2ZIRmbZ+rihd6Oju3ujf18/gSGUTBodhJQlkhIH5Hmn66gQF9XfY+NwoTlR1vRHMLiCF5KGpxiR3vk0I8C8I9q2tfLr0wvK8QDFVN/8DafFHoYXuCrxW1GT7/eJWNY+pj3q7wNdFAa9rCTtjpy2xbf9IxvqF4C4BYnoGZYF92a5mTNHqT6jkziuBm4o0LFizwUFZyVjLlfTyMqcB31mDZAz8HzAQqa7Li+omS645SrRwmd57hO+N+B6csTwfKtAQnZi14TPsdzbhFcACtEcbLF6RhiXHnVZQlrYeQYyX9pPiYt/frAPsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01EYdp3PqTtHohdTk3DXbaWB",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "fleece jacket care washing temperature tumble dry"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1871,
+        "output_tokens": 105,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 827.0,
+      "prompt_sha256": "ddabe2b6fc4edeae2a11904b36bd4f329fda430b97cb4fd28e3e63688fa162c1"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzAgKEAgUGAI4AUIIdGhpbmtpbmcSDM20/lwMyaHBbdbadxoMZ2Zu3E6qnjpT6dfFIjC7V9Lqt7J8cxMLjO/+6Q2Bl07bDjDN/6QBR5/cnMxL1yqpOIdfwU/oTlT093ctIS4q6QdzsRB6zC8bmcnFKPnw+W0topZWgun6w+n8jx7NkXcQv2l36bYqv2S/RQswiw0XAlVXwhzqjYS0urK9BpYSxVKFq3XuqoSbSxxp+B0O9uahHp3a+FIFkfFaWC80kbvYOsrlzyOXyCX+4HBwEqbCGVF76qddUCCFTuCIstLxdjqE/W/np535ygfAEtDvR909/kJkgvZcNlDikZJcpKuvjj5VJV1cHFoNz1cc0wlL/dglxvBn8/CxKxuu25e/a7rWlv8IaC1Ud9GX6Ju1oToN5wNtR8K9W0324hi8qafwAJvLzlqbdSHkZjvdmpJDDcVXkC21nhtkeQlE4CgX4kYjInqZUaLKpcYeh8kSvkBWFoZgZw5rTalpXbZLDiskR/oACWKX3Ta8w+0O/LS9lhGkBgN6WndZGYqsO/wz49t31g/gHat2yAJr5ZfGbTEnZurOVGDUlJBF5RLUJ5VPS22p7PCIax1J3m0dsvb92cLreHjgoxiuvBcm4OM/hNqPGlrz7saWUeKVlijl03TBQsMRtgqsKnN4cJgfMrHj6qiINeLfUsRQKStsSeIcH07Cy+JpN1R0XG376zR8abjGmtP4rRIMZsQ01KwdIMPfYMX3zigkIUcYImq7Q2Q/Ya/DtxGVrJ74L7YYZTHQanMqBwYsxpB1ZMMaKgQjy4whSXK8IK0687AV1SHaeM8CqqbtnJZJBB2h7bervpp0pacaVoLU/OXAl36US6B9jK8dJQirr4WvXZRjTnVsKEfLX3xTZUtHBNancjpwU7227dW5IbpIaeBcnBUrjCcZbXQGXMK7JhToY3s8yqYI+I2RTrsOj5cB6/MZRlQ5HocDkN9eyussyef/PL5Uy/pqkxdY6P0Im6cNj0fiksd/0g2EUWAuywF9rn06xAyb9eqVMFjuxqqtRjK0Q3fh898vQo5rQxf+DxkvVTPbfDXQoEBOCVU8uMnVlc6gsxEkoTn+ZSlxhUF4aRgRkK9Li1/Dr+2rnpnBSMdpGUzHnU4UwkLVDQtS3DmuscySKgs7LILYrksxBZnK8CyfI+jOho+GCiElvs+SyP2joZI6Yc46IpMTQp7sX5lcrTNuDNGkVSMuKyQhgc77INqL7roDDHVToYC7Eool5/nE65muQ37E/F80T5TrosD5nJLdtcjtpJ2zc3aYwZNhi35jOWs1wY/JdHP7brxHAGSib7d1Isb0Rqfs5yKuVSSBCViA59dHGgnUZrfTePoQQlSLW9I8suIJZ8Vje8KjC6K0g+/UJqAO+YVrchm1rzizsE8ypbdhAlpLeaRx8ByMGh7F+MmgBBU/J/rzG3XMEF58Gkj4y3P11fxn2xgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MKTLUajkAy9zvqNPfbTFtj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether the Forest Fleece Jacket (SKU BO-JACK-007, order #1027) can be washed at 30 degrees and tumble dried. Product record and policy search contain no care/washing instructions, so I cannot answer from tools. Please reply with the official care label information."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1987,
+        "output_tokens": 278,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1499.7,
+      "prompt_sha256": "4f82c7933db50b50ce836ff9d2ae6db204b750e63bf27e505d99ee34ef38b622"
+    }
+  ]
+}

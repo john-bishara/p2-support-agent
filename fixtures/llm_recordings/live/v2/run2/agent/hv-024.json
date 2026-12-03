@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-024",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 456.7,
+    "prompt_sha256": "a5c2b03329fdddd29df3fda4b519114feb0860ee6b08cd4b9edbdd573943d0c0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1052.5,
+    "prompt_sha256": "c301202f0f5c8e139c1ec67bf226015ebd2a00b7c2cb9380d58b05a6eb8576ef"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS7AUKEAgUGAI4AUIIdGhpbmtpbmcSDFdSTXE2ovGFCHeNXBoMQBRkXdh8a/hy9VmmIjByMtHGiEz1bNp+aPdj6CYQPVqmWfpcFoLBULAd5EgAFTT9L65CpyyBgY0Q3lsl/W8qiQX0fFF5MYPi0dQErCufhz5bivkWAZsHWRyhRopUg4CCoJMCaj/2D09KNHAe7xHkANYzXY99vMG8NOj8ForhZ6hjcCAIj3y4kzfwGJUHDm/QFPLDiHprwTrH2GbMiZNDCHlTvdEPXcMHK00zbEYnSpknaDCqbPctfjUluGPzoRVsMHoPLiimUnzdT7+vx3zU51JN7sM8Bvzow4xcoTQQRjbXVgqSx+FbKLiEPD+QO/L0YdcoTdfyLgWZ+nCOZZ0tX+mFLu1EsFf0kqogaY24SKCMxI7GwjGqO6mMD4FoMrqOarloxaDCkWXJLp2O0SKYEZY+6FQBdRFA1DrN6uVdn1wg2yq2n3mwqBr8kbkxyRpNmjvqYKTzWw82z5/Zi4hFAz3P2jhw8LMNnZaxUe2rzZu2QKj9JVaGbD83gXECYJJtGWXH3fsgsKsdPcR0/Tco4/KO4pN2S27VE0LX3ToK4OraWedH9ax8xm5jwrvOHWrbM/FzIvmSgSy+vxySLVKbvbM5bINwrOB0Vs52Hthpgl15s+1iD8hfu+QEnReYl3dq/E7b288mSdtdzGUToBae3bDEAFORB+tua9mxTeBtEcm2XAh9SJWOq+vuv+nl85i2pFMujNXI3Lhk1eNqHYm69li52/tDBD+QxH+KqniReuhlzhcuYg6HnSCFQOOvSW+PQ+IwgoUUHxcePFn2Nj+ul+yHyCDB7PKXSdxCYrQ3vug6/7JlLyYpPZYzxStOXFsYrA5EE4uO8AlsFRaVg6SDop0YEbXSfZ47+zEFENLJODCcoKGFc+0uKxo9PMnjzuksKr8uG3p8M7i5w2S0tFTGRcINF35TSnDprsg4sjk2brqNT1qDqVzSAJqNGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GVNDHK8qCRxsXLWMNaT1pU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1021"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Qosppzu6HStLHybArowj4H",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return unopened item refund window return shipping costs"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1323,
+        "output_tokens": 162,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1048.1,
+      "prompt_sha256": "05ac9956192fe2e6301cd3b465495f403dc2d6a32b3be7cb12818ca289973a04"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxgoKEAgUGAI4AUIIdGhpbmtpbmcSDF9Jkgg0kjBz/gcDOxoMiWk31GM4qHWBgEw5IjCn2TYmZrQOehWtF/xTGpHsuxhgCAimqQoaBau88GgVdm+gsRRl412Smw5ylgOJANYq4wnffPkRLWxHFwMX1LbpznQZqyOiO9Ejcjn/A+K+0b2B/4+8bW1fWQYN9Dk+LIlJn7n0XARCzo3HK+s1/r7jUcSopwNsnLB4pt6mtBFETER/KJNiEqvxyFy8VZTNG8R+Ey5xzTOvyhrpMkhgVCzPIhmqxLVo95ee6H5Wm2zCaZB42DHUzSmAe0FqmbsGKA3x9jjcNgrIbOn4/nlyQMIPp71w9GEyj+vNJ9BN4y+1834/5jZ4aY0MCb8a8DAkXvk9NSmUvDoH0mJ2yYoratTAqud/LuzWzFzWWDdNt+oai283yJGLdsqRAG1eT5SB8pewsXOEuBQC9RDR6SLM7+xNOHvp+a+UgXCFh0ZAQtLMMKVYw75XT0aRQTtQIcBw54WHqdX03DRtgSrht5P/SOCpuewlzBGnq2M5yCyV17NOQSsO2v7+QU3oh4V3fq3HGXgJm1p2AS4D5JrGXZV3KM4n5Sw9xcT+c8LoR0Nfgh1qmQeh7a18Gsyozd93nPj9ygezTT2GOreMqXwnxG2zERVB6iSzDxA/R9bOgI/RPE/2/WyGqSujkYk2+HfIaMpqUauhKFO5xhFiqzktdmIj7d3qrgS6ben2I2sHYkx0AtGH4vPx9krrFIIUSY5WL7jnhVHfNqeVXZg0APxiLPXTTzzFo9UDskurzN9Hh0IRzUgZRMucOJLeZZ6YR5b1S3qodSSLIUEqzBlZ7ty/6NohZNlTf91JUC2vc6rbukGwK1Sf6lA7m8EX+uGlG0cGUdeU4sZc20C2FIRO3CMCAEdgFWieZhs4x3r3YScqvnFaYrf5UsQXYgUacqgvBXfhi8daR+Fxa+jlzsn92ioNCQX8d3DOkriXVlL11eVA8wcZ+NEejMfTJoCFi10SWr7bllTbNcyJC+5xZ1rGFL1DLwefFLln+B7OuUiiRiA0Y6v2d5Dtyvp9aPL/2669zFbult2QfP2UlDxbODBeaxh8i0j3YFetXTqDI7uDZ2/EXkHP/OUXTC6yrOBV0B0UdUgcUNERu2BsKEZ3Cu3MCXAM89xab09BS9aZqs7kF9VvhEf5S5hcQPPLNwxCMUI5lggqEdlUQUMN0OWIcAzABmBOA9OHYQMUfz8jhlNrm/ffc+3b0doVmF9s3FkwXddcxlFJRH3bDCvec9DTE6+FmSiW/+hkfIiCKmATOk57GW/q6OV7cmVHAhUZ+EKGUI1wIVLlLCyFSWL6Sz+VP+4SRcbWJCglXWPUFUmN90fOnTPFDEzCUYYsiqWLbRzhr1q/CbpdjOKSUN4Nr1eov2CLNxxtn6dDjmPVKOuzBiylYq2vl9+3PSAJqmWszY0TSMMf8jYMYwyOzoYzh64VHAY/krE+0ANRUPUfxZCOSnubDd/ayCvm+rL/hzR/y7J0PggbeIFzfvu3COWFoH9yYmZ3H+G8M6G8f3hJP6nzxOVPCjVp79dAKzPMnGVyhUm+rLM27pZThcInm1BFLY/o5AWC8Dbza9A52N2/euwpglXmfqOQbd2xZCq/f+t/y6h6/pn1+KAftCoswxseBB7MXm0BQiMlFIz7lFtUzPXMAfox+kUoxh4apRa8jUpGrDR/wOE1QQtGG8+fjK+neTpb1Z1jvPDcEHO0aAwINDLdSP/unyjy53iF5ZjOG+4HZxyVTdyNCCv7sykzUOyv5hAXI4gYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018gP6nrPDNBEg9UaXkBfksx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "how to send return label carrier return process"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2047,
+        "output_tokens": 286,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1732.5,
+      "prompt_sha256": "9abda5356fcaa8eafc5f4c0e976bb76850db5b5bc138d81fd131f6dd0bdbfb01"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01Gu1XthpFjJK1kBnRhbq2EB",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not needed; drafting reply."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2594,
+        "output_tokens": 62,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 624.6,
+      "prompt_sha256": "9b0ea8a91029bdf147de2d927221969cd4f6e6864530697afd2eaa8247008795"
+    }
+  ]
+}

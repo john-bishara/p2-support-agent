@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-153",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 154,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 629.5,
+    "prompt_sha256": "f91c8d0a628407c3a43f3deefcd16ab0f9845af788c8dae2e656fd69d60cf416"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 400,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 555.8,
+    "prompt_sha256": "b24fdf2202f802c4d142f4ba273865785634cf78a79276081394bba91a9c8bc4"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSqAUKEAgUGAI4AUIIdGhpbmtpbmcSDJrJglID7jN93RgizRoMlyhzCJFn772RzBUKIjCHRqvbVcqdCGvt2xOAv9bcUHGqw99KIrqughcZ0cpnKpkO1kUNcAheN29pEL4GCT0qxQTDfXHq3yYCQlKKfB2GUzmcom/92Lu2d0fXZionJIOfxf+g02lOD3XCxViT0/HScFHU2ZlUtXY5f77qdtnnI6rFvjBHuckODTDcLYjECTZ4LfGQSYM6IidflyGngcci7Vka4dIUtZvKnplhEyJI9e6T68Ga7vNsderdtrYO3bibkAcLvPTYWCvEqbAI7rSmb4N0ZuVOREDzSH+8JYrFcGZkT7WYSQIILOjmhU/7zR66RTh2l5PxnbvhtzTyBS/I6JYGXcL77G6/GsmTh14lpiBZUmZArFAK8nhQUyE0IqqJHu62dQuN94F7PCKxldUnRx3CKD9qpKIiQ27i/6fN0kr01RjVKKG39LKe3WdQJwjkf+ZOv77juAHsy824BSlRXX+oTutw3rHxq0r+bhTKUrJG1LO9G0j+d/PGZ7qj4ZNahCcrhkgWsYYt6WT98MEWI/7kDh+N9lf7+ZroYWV5n9G2ePqzHeaPCeXtXhX0hbhtL+H7+QCFPaWWD7RG65YCJx6gAgxR1Gb/uijTGh1OKyqQdFBiJ5OwpTUFKq0kBNiufK6XtVzOqoetqPem5DR2tac2GjefeAG9RndUFL0IiP8OpvnLFuh1tUxrhIeMa07PBg25s2WrnU40hDQ8goVxUwjvk4huC8zxjAbSwnPxIsyYLje6l2I2/3/c/1k3gY5WVDxnfLNplI+wqLHFFlM/Ba4DANZ3k2/FLI+Uyd+LfAcU51g7aY7zUdeJxNdSdzG0FDn0uFtXBneY7otUHBWdTykXU2abkBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01N4YSonjtqMD6pLrNU4PMCW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01B3vRbfRZMr53PjQLAWZ5qk",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1277,
+        "output_tokens": 127,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 921.0,
+      "prompt_sha256": "e810480d25fd5f58fbc8f208084c0868a43dfd046d6bae2d27434db880fb3424"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Yes, order #1043 (Trekkingzelt Alpin 2P) is currently expected to be delivered on 3 December 2026. It shipped on 27 November 2026 with Beispiel Logistik, tracking ID BL4410430017, and has not been marked as delivered yet.\\n\\nIf you have any further questions, please let us know.\\n\\nBest regards,\\nBeispiel Outdoor GmbH customer service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1792,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1566.8,
+      "prompt_sha256": "92f455325fcdd969c77261122b632b1a9b9831a46cfa812f30adbc97934b31d7"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": []}",
+    "usage": {
+      "input_tokens": 962,
+      "output_tokens": 222,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1326.2,
+    "prompt_sha256": "294bac6767976b56066dea70e11f850fc196b44b6fd1d95580ab9c30f6d74a0e"
+  }
+}
