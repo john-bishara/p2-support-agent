@@ -136,7 +136,7 @@ def load_settings() -> Settings:
     public_demo = env.get("SUPPORT_AGENT_PUBLIC_DEMO", "") == "1"
     if public_demo:
         # Never a paid call: the API key is not even looked at, and no live mode can be chosen.
-        requested, note = "offline", "public read-only demo: recorded AI answers only"
+        requested, note = "offline", "public read-only demo: scripted demo drafts only"
     if requested == "live":
         if env.get("ANTHROPIC_API_KEY"):
             mode = "live"

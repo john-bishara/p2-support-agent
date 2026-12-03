@@ -189,7 +189,7 @@ export default function ReviewBench() {
 
       {readOnly && (
         <p role="status" data-testid="public-demo" className="mt-4 rounded-md bg-glacier-soft px-3 py-2 text-sm text-glacier">
-          <strong>Read-only public demo.</strong> The 40 sample messages were checked with recorded AI answers. You can open
+          <strong>Read-only public demo.</strong> The 40 sample messages were checked with scripted demo drafts (some deliberately bad, to show the checks). You can open
           every draft and its evidence; approving, rejecting and loading are turned off here.
         </p>
       )}

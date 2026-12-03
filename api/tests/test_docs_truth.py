@@ -62,3 +62,12 @@ def test_readme_says_the_pipeline_demo_drafts_are_scripted() -> None:
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
     assert "Drafts in the pipeline demo | Scripted" in readme
     assert "AI answers in the demo and the evals" not in readme
+
+
+def test_public_demo_texts_say_the_drafts_are_scripted() -> None:
+    """The public demo replays scripted drafts: no text may call them AI answers."""
+    texts = {p: (PROJECT_ROOT / p).read_text(encoding="utf-8")
+             for p in ("docs/DEPLOY.md", "compose.public.yaml", "ui/app/page.tsx", "README.md")}
+    for path, text in texts.items():
+        assert "recorded AI answers" not in text and "**recorded** AI answers" not in text, path
+    assert "scripted" in texts["docs/DEPLOY.md"] and "scripted" in texts["ui/app/page.tsx"]

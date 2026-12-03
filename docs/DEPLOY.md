@@ -5,7 +5,7 @@
 ## What the public demo is
 
 A read-only copy of the review screen with the 40 synthetic sample messages, checked once at start-up with the
-**recorded** AI answers. A visitor can open every draft, its evidence check and the monitoring page. Nothing can be
+recorded demo answers: **scripted drafts**, some deliberately bad, to show the checks blocking them. A visitor can open every draft, its evidence check and the monitoring page. Nothing can be
 changed.
 
 Turned on by `SUPPORT_AGENT_PUBLIC_DEMO=1` (set by `compose.public.yaml`). Then the app:

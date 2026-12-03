@@ -1,6 +1,6 @@
 # Public read-only demo (criterion F). On a small Linux host with Docker and a domain pointing at it:
 #   DEMO_DOMAIN=demo.example.com docker compose -f compose.yaml -f compose.public.yaml up -d --build
-# See docs/DEPLOY.md. Recorded AI answers only: no API key is passed in, and the app ignores one anyway.
+# See docs/DEPLOY.md. Recorded demo answers only (scripted drafts): no API key is passed in, and the app ignores one.
 services:
   api:
     environment:
