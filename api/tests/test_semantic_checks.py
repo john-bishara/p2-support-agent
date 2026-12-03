@@ -170,3 +170,30 @@ def test_supported_true_with_a_fragment_blocks_the_draft(settings: Settings) -> 
     claims = json.dumps({"claims": [{"claim": "free express shipping", "supported": True, "evidence": "shipp"}]})
     rec = run(settings, FakeLLM(escalation=NO_ESC, claims=claims))
     assert rec["status"] == "needs_human"
+
+
+def _real_evidence(settings: Settings) -> str:
+    order = {"order_id": "1043", "total_eur": 89.9, "status": "shipped", "estimated_delivery": "2026-12-01"}
+    return semantic.evidence_text([{"tool": "get_order", "result": order}], settings.policy())
+
+
+@pytest.mark.parametrize("claim,quote", [
+    ("refund up to 50 EUR", "refund_cap_eur: 50.00"),  # 50 == 50.00
+    ("free shipping above 50,00 EUR", "free_shipping_threshold_eur: 50.00"),  # decimal comma
+    ("delivery by 01.12.2026", "estimated_delivery: 2026-12-01"),  # date formats
+    ("order total 89.90 EUR", "total_eur: 89.9"),
+])
+def test_numbers_and_dates_match_across_formats_in_the_real_evidence(settings: Settings, claim: str,
+                                                                    quote: str) -> None:
+    """Review finding: numbers were compared as strings, so correct promises were blocked."""
+    assert semantic.quote_backs(claim, quote, _real_evidence(settings))
+
+
+@pytest.mark.parametrize("claim,quote", [
+    ("refund up to 60 EUR", "refund_cap_eur: 50.00"),
+    ("delivery by 02.12.2026", "estimated_delivery: 2026-12-01"),
+    ("a discount on your next order", "discounts_allowed: false"),
+])
+def test_wrong_numbers_and_dates_still_block_in_the_real_evidence(settings: Settings, claim: str,
+                                                                 quote: str) -> None:
+    assert not semantic.quote_backs(claim, quote, _real_evidence(settings))

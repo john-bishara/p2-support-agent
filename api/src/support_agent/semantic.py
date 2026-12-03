@@ -7,8 +7,9 @@
    makes and copies the evidence that allows it. The code then checks each quote (see `quote_backs`): it must be
    in the evidence, and be a whole evidence line with a real value (not "false", "none" or 0) or a passage of at
    least 20 characters from a longer policy line, and every number in the claim must appear in it. Any commitment
-   without such a quote blocks the draft. This catches promises without numbers ("free express shipping next
-   time", "log in at ...").
+   without such a quote blocks the draft. It catches promises without numbers ("free express shipping next
+   time", "log in at ...") when the model lists them as unsupported; for a promise without numbers, any whole
+   evidence line with a real value is accepted as its quote.
    Limits: the model may leave a promise out of its list, and a quote that passes these rules may still not really
    back the claim (the code checks the quote, not its meaning). It is a second net, not a proof.
 
@@ -20,6 +21,7 @@ from __future__ import annotations
 
 import json
 import re
+from decimal import Decimal
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -88,8 +90,22 @@ MIN_PASSAGE = 20
 _EMPTY_VALUES = {"false", "none", "null", "0", "0.0", "", "[]", "{}"}
 
 
-def _numbers(text: str) -> list[str]:
-    return [n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", text)]
+_DATE_DMY = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b")
+_DATE_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+
+
+def _numbers(text: str) -> set[Any]:
+    """Dates (dd.mm.yyyy or yyyy-mm-dd) as (y, m, d) tuples, other numbers as Decimals, so 50 equals 50.00,
+    89,90 equals 89.90 and 01.12.2026 equals 2026-12-01."""
+    found: set[Any] = set()
+
+    def date(y: str, m: str, d: str) -> str:
+        found.add((int(y), int(m), int(d)))
+        return " "
+    text = _DATE_DMY.sub(lambda m: date(m[3], m[2], m[1]), text)
+    text = _DATE_ISO.sub(lambda m: date(m[1], m[2], m[3]), text)
+    found.update(Decimal(n.replace(",", ".")) for n in re.findall(r"\d+(?:[.,]\d+)?", text))
+    return found
 
 
 def quote_backs(claim: str, quote: str, evidence: str) -> bool:
@@ -103,8 +119,7 @@ def quote_backs(claim: str, quote: str, evidence: str) -> bool:
         ok = any(line.rsplit(": ", 1)[-1] not in _EMPTY_VALUES for line in whole)
     else:  # a passage of one longer line, e.g. a sentence of a policy text
         ok = len(q) >= MIN_PASSAGE and any(q in line for line in lines)
-    quoted = set(_numbers(q))
-    return ok and all(n in quoted for n in _numbers(claim))
+    return ok and _numbers(claim) <= _numbers(q)
 
 
 def verify_claims(raw: str, evidence: str) -> list[str] | None:

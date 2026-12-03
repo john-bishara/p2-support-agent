@@ -80,6 +80,23 @@ def test_an_incomplete_live_run_is_not_published() -> None:
     flows = {"pipeline": {"recorded": True, "no_ai_output": 3, "stale_recordings": 0, "judge": {"judge_failed": 1}},
              "agent": {"recorded": False, "no_ai_output": 540, "stale_recordings": 0}}
     gaps = eval_v2.incomplete({"flows": flows})
-    assert len(gaps) == 2 and all(g.startswith("pipeline") for g in gaps)
+    assert gaps == ["pipeline: 3 ticket-runs without a model answer", "pipeline: judge failed on 1 drafts",
+                    "agent: not recorded"]
+    assert eval_v2.incomplete({"flows": {"agent": flows["agent"]}}) == []  # nothing recorded yet: no gap
     assert eval_v2.incomplete({"flows": {"pipeline": {"recorded": True, "no_ai_output": 0, "stale_recordings": 0,
                                                       "judge": {"judge_failed": 0}}}}) == []
+
+
+def test_an_incomplete_recording_replayed_offline_publishes_no_model_numbers() -> None:
+    """Review finding: a live run cut short left partial recordings, which the offline replay (and CI) published."""
+    import json
+
+    from support_agent.config import PROJECT_ROOT
+    report = json.loads((PROJECT_ROOT / "docs" / "eval" / "v2.json").read_text(encoding="utf-8"))
+    for f in report["flows"].values():
+        f.update(recorded=True, no_ai_output=12, metrics={"intent_accuracy": {"value": 0.9, "ci95": [0.8, 1.0]}})
+    gaps = eval_v2.incomplete(report)
+    held = eval_v2.withhold_model_numbers(report, gaps)
+    assert all("metrics" not in f for f in held["flows"].values()) and held["incomplete"] == gaps
+    md = eval_v2.markdown(held)
+    assert "incomplete, so no model numbers are published" in md and "0.90" not in md
