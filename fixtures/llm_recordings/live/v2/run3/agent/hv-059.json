@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-059",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 450,
+      "output_tokens": 47,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 689.8,
+    "prompt_sha256": "05cd907409033fe34f6107178d3c5effe2b00a2ad2b8aa5f61b00173183813e8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 696,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 559.2,
+    "prompt_sha256": "864f032b5c417a7202afae642f02e7c58d36a89b7fb015042212c3464470ea15"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSvQcKEAgUGAI4AUIIdGhpbmtpbmcSDBVf/6DW/4eYU4Xx/BoMl+0S6c26SGAKHMpPIjCd7DNdYTGbKy25tOg6iVvGVp5JUigKcPcuPfiAwyY8nU8TraJT9KtSk1Uog3ubckAq2gYy82383VQdNteQGTNe7O+sMBuyGkW0S9Zrf37XHE6Itqd7J7fNWZOctfcRo3I0nUFaHpLSZwn9z8Ro08Nr8D21P/jiHT9SJJ09unduI5T0qxUg1T+6dlE36fpPYRLfEziblVs0oED/72HDoF4oFfMoExX6VEWIA6ldVjScTlltbDMs/4Sj223+usAgtomGdsCWsJX/ZKTCslvfBXJfr/64+VlmxryyWYcqVhLvEf5D8VKO9nX2H5BvxmBPkGp7Ib4fT3vwK5LplITBllA8GPuFFI4CRvFwOpvs3VVqi7K4vHrxZwKiEC7iSGtVuwL8uBOH4YzeIds9U31B6JUxXp80lNGFIlbuT54Ac/V0a0M541nlguYEd+mxBrtlQYwOhifKMJVYejBrc5sU+E1Y2N+TbtCABhqqXTIjpUSZKjOxqXZV2xXNUdB8r34OGcqb09gJ2JqiHuD8RIacWlg8hOEY1DwEdAt+yzSAe/pkmazfoSYmrfdu6os/TMNz5RUclvr9CPaou1LRuBO+Vn3ulpPAkLwmJ8hAv7+5Clu9/t0w1oEsUxBpUy6bRKKC1zw2s2Mq/Q+YxndGKaXzXnbYnElm93mQLWYHEt7qbtEBUycbv/0glsPz90al/XctDPIKlWrVO45hRfPFmeSfo+RD8GUARxj6qWZYSHOy50eljbQ3NJxVmNwx1Q2f4rFWWr2j52Idr2KIwDLJIHvXZbzHwGVXNUkDAcIKVL5eLYOVHHBugMrlMH/i37tmggl7fZs8QkYd0xL0vi91YpgFEZ0DSfzOo2hgGzCYSmRQl2D4/bb2KPdqze3lrGHIzuZ+KEyaPShpBLctt/h5ZM4ibNYJVJs8h0UGSUr9wMGLgCRB15boL8CaavUWEPa9rfYWl8RARaWAbczN/5bZAFUT9k1co3S5rlsfsvWrC/N/0f3W42P3A2Qp5SdGqJFR+uwhbO5UjKdDM+C9zKctZEpSM3C047etecod7ck9PAjYS87wSTuDURz+CQRXD7ZShLFT9atPzDEiARkGxrqyhk/VRCqIT3eOGGWynIaW4lTnFucuTZXic876f/17ZImYyFqif+K+JDL95voMa1X+EG4UkISvMj+HCOuEe7N5DucRYFkgo+4Tt8IhF0/S5XbZNswYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AytqL5nsg1jzoFLkqpHpHr",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1034"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1573,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1314.8,
+      "prompt_sha256": "8c7deac1a255b97c0fb0d8c54a45661d1f7e03e3c3c98725708843be15e117d1"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01VsA9S2X3ZHTREaSVCxf3hJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-POLE-016"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01B1PSvmj6qoDUnpDdpX6Spu",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Trekkingstöcke Alu Kinder Länge verstellbar"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1994,
+        "output_tokens": 123,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 857.7,
+      "prompt_sha256": "f3f997c8c20f2056ead8ee4b1bb6dbeafd4c07f5cc53c075817b06b2dd37bd66"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxQ4KEAgUGAI4AUIIdGhpbmtpbmcSDD+Ui4aGVFhzD6ui2hoMvvzTpkzDs/3HL1vEIjBG9Fgv8ruOc34noBQQ5Xdh5N6ckob4Ggbq5Heer8S58Uiz69e1RSJYgr3SnaEVR34q4g2qhmSTsBL4GDPte6xLEER0ATTYRmiGeAZ9n5CqHTwcFoUJJkPP/6jJHRyt5ndsZ7iblTxfjezurHGCpc5efdXZodjGFZTcoevKjxY1F3ZMfvzqCXkamQJlF4EBw2eMPGdJuxKyIVpZzKLU3LYD4ibI+2wnfMMonL/G3cVYDWJOSVNlXvcT9X6RH4EfxOvqKMOk5xCiAQIpARY9jadlkuQtaWirWShqp+O8u+BmOlDqCAPoUqznK/hbJwZ3kol0+L+V53pTNB6BjOFNiZ64uJ9Xob1kI/e57QQQuIUBY6HmUL6DwZfBhJ0SxmCQ36n5OetS383e88dIj2R69uyPozuQClY4QIoKnoqLBKIu017R4WTwYqtqMYYf30faR+BPo5YSDxtsV8Hr782+rQdDd+WJV/4KKw7C0qT5xcBlgDsosWyfthsuo5s/TIgSajiAfIQJ9nJnXiiVcbxyzW6h/pMI/uNYKqq2vE67XP4VCA5AL0dYZQfLQcX7XwQqtn12EFPEXlegV0F3oBy1heKv2Z/HaG4FBMmHbtJyQj+3gb2vkRnBL0FFYt0NFPCezY4/dB+68WgDTJqUQd85ijTSaD3JEne20oHCpVcZdShMlf2UTgzdk9VOIEXCSrUkzUhRMo8+EFI7XuFwJI3mHW8+Abhv7O0TPaPTjqAxcQTqnTk5qwqHnyNW6Qct2wSF9ORYZfaO0B3OQfU8Xr4q35q2eiiaGuH8fkmowfhXUGlNR1UcD0wliwIHN0oOZUkNIg9lC1fawc1Wy7AZ4GQRCl3mYTVMyrVDorJP7R8jgAMKWNYT0d4IUDjldN3rzKGkWpiMESDPDYhLCdter1klEBovasKB+/e4N84hQNE0GS9j/hF4BaFmkYmPwK7ZWzRm2H46McG/DI9yh7GyBmks/47n3jnV0FpE4TDLxQwECl+W+96U92+eEgnXmgVY3yx/kH4wUipjqtSW0d0q1ZMpi80qyQOUEdzqmyv9oHe1y/h3suv9RUwkZY65abhaQxVrWCttTH9FpUDci5SmfzWwzyMfN29yZhwb+/nIie8VaoV7Zak9n+9rHd19QYpmyItylEpeqVXmGMsMpFiphooAoXSBy8hWYGnymNiR97PvAi7dFj9T7DJi/J1RWg6lQw3VToc8yIBI3yfpNQXEEPatAAvcECwXlTFKPXPiphXK6gOqHThrGpLN/T5zn7YtCv/cxD7Gs6+Tga+AxiJStnw+4tiunVpLuDhHHkEEaJRD2cRNRWnZyzl8g+KxnA4vRHv9ExoUCkST9gr4Ug4+QaQ5ErdZ60SX6IbN4a5cCc1QvRfgh/1Vob8ZP4iJbJIlFeEbIvZXgFcLvIArrlzSNLUjNftDnXIvAaV0bSxMezJD/69W7FS4qLPcxDEpybp5THyUKODtyfOV3TRr2ecRfA34SSYesVbiatYMYG6TTP9YmLUM2Jve8FNS8cBgX9yb9knlHZBlQkM94EqsjRObFMqBC0CF/2pNtfFuWxTCqLb48O0nhBu35BOsYk31iDWkMEEwQXKQ3qT6hj3LTRwcBqrj9m4OpVlL8vGpioO/4MVZfuxuvwcUvauHj+KTQ1RYAhH+D4jc/8mgBmBfE9jKJ+fHODRxKLks/5LJIK2lKdNZyYSkNShC9KiDkKMYShIlEkovGq5apupud7bGUe+WJECjRECWOkl4fAjG801gJmBVq80PoWpSK4cZtzvKu3tBd9veOGFlNh5dr8Y7A0zzS6995vGoMbDsO3ogf9fbbQ6DUCjFyqcSr+sjFVPmzN6HuUDG3NzHQw9qMYT9h80wo8v/YgQL2XfKmYhqToxxDdqpqYUgCeD+gtiCfoxIlfKph/K9Kp7nmY+lvbWFjKJK1UvgObg6M3jSv3OrpqKhz29j0cXieEQN5OdGJmfDQX96f+vyJwp5P/joZomgGyGVaP6rGW1l0I+XLLRUnsWanJOhE43TYA7BDn4B4FqDvmO1YTJwrAheQ8FnP166gyYXFK4iH/m9ZMSmUcI/TB5pAlRnbg4WZeY9f94ti0bSQpAiFE89G6sYU4BXj3f6D6nTNTFv6oHKjZ5419j10Zjl3IzdYtk6dqwMM2Lr4gqRMh23uvIowRd6FjDRzrSEAutJ25Oe03OwAjZtydasCip6Enw12lWu86zS/ZB3AjYvD3DHYI8bpeznXO941/Ipvo4xO9FbzOnx69IwUYsmXBFoVwrz7pH7sogdyxkHFE5uoDawWHtwHorGoT2bdEAfs+5JtuxxcCX2CaCH/3UYALdWkn7resQLcwUSkqCfEsXPR9qPrg8v4GqX3jRWtn7uM4HxazA7eH7aBzh4I5RmGdXuGVClBO90AYkB7vkeGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01WEJBQ7m1dzPHYg4GLQPYMi",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether trekking poles are available in a shorter/children's version and whether the aluminum poles adjust far enough for a 1.35 m child. Product catalog (SKU BO-POLE-016 is the carbon pole only) and policy search have no information on other lengths, kids' models, or aluminum adjustment range. Refund for order 1034 is already completed per customer."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2311,
+        "output_tokens": 551,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3154.9,
+      "prompt_sha256": "63f3d22de71adcfa32e08f7d46c7c2f1c917144bb11bedf2997ea3f731812949"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "message_id": "hv-085",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 194,
+      "output_tokens": 81,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 935.7,
+    "prompt_sha256": "fe35ba9f3a89bc5908e6458b62bce59f5da9eb5f7ec0de6c3ea8933c9d1ed851"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 440,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 527.1,
+    "prompt_sha256": "7fc4fc642df7e6788934c52c33dd66a5bc136147df3c503ed9a32c4ba2b678b0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSgAYKEAgUGAI4AUIIdGhpbmtpbmcSDJuDv7jIHaet1zl1ixoModFvdON/EKDfBAPQIjClCzD2US3iwLL7I/X7CH9Shw4DH2gz6sg3D15TaMaoVmbHxK4VZQv4hCNG7B4+LosqnQUTcnzg5qRuyrHYgYyaXwylIZqq8piC1i9rWFUIfAbx0rMLxro2hqnuYdA9QV/iN7PqGkBNQVq89Pjg0jaNIjPjXHGlYOhVxCgK5wdAuf8bK+C68xoxWt6CBiZvAapY1uXe9tU8zWliDmWzUpL1+Dw+yRGeklmI22IJRJ3x7m23UnvOnekeEUMb3rTxvA4Iy+cbYq3HxMUxP6cpqoAVatgX4Q2zEtE2EML2018g+6sE78hWQBhd4ZvpQuYhuUD7sNj7KY6jdNyI5RHWszYBXN3IrwV/+fybEo7RHn1cEhJRNW4QuHF48Ju7muB2eV3PDgGgLnRVcdaHLv6d0JwOv9EBFD4be1dJEnzugQLBzx2x2IMIlArd2NFa74a0BVNKT3daRLObWpW10R+rwg2t+oWJ5KAtotkWidp4bxff0CCv/3+JMKx+54P3dAk1v8qtQVNE3S+9D7McXBAQiF6q4jx2t9rPg+VON9O8gcnckNOcw1xZQRg0vs1MZ4mjpJRaKgaCh+iZozjZ7Hi4wu1QK8hXiUbHdN/YO8iqIc9xC7QuDzpvILo1vAcBRgAiU8MuUxi18U/3YOCNkO8xGCKfVd6NcDK74DHSnqoeod4c/PJqU8TPDXD/K6/YEzUD1P0mubgjzcyD3LHKlQKARde+J5sZ4UVBEOJ2xcveBg5ierByGp6TDq0DR1XtfI2nikEhu3cyOjLDgAF9nIE8hpPU8DEOGZ/HBiy0ReO9V5CtB//zEbGoNLb8q4pG6KHxXCqK5mtm+vbCmus7C203oFXEat1Ymc/F/E432UQpdmOyuFQw8yCgGPsUFojzHz7yBqy7UHwz0XnkSzqei6YwnF4xP/7fBAhEMBOomi+yatF74xVssIhtoV+UWQnHdJ+Vv6oYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0189XCMy87w5fh4bL5WzyMSX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Adresse im Kundenkonto ändern",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1317,
+        "output_tokens": 136,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1002.9,
+      "prompt_sha256": "bcb2215c93e408f0ad5c13a89b8b2b3d1260a03acee4c628d9f2484e864e3626"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_015yvD6b3eqVaLsUaDkWeoZH",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "change shipping address customer account"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1464,
+        "output_tokens": 55,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 626.2,
+      "prompt_sha256": "284d4a83581db8fac197617ce66ea986410c653f42a86ced029452d916002dcf"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS+AkKEAgUGAI4AUIIdGhpbmtpbmcSDHsUV4KzywDqQk2QTBoM7vVT+PRBqD2r4kNMIjCvw4HvfoDlDTtLs93reH2q13ggIJ7rXOU99sNGlJo72FJPSbZy+GXP9i2PWpQybDoqlQkfUinxRvyF5/5vo0EX2EGlDlFh5EszKfEoU/WBRZoBFUKU3F2Dt3A0CWKoeP4N0o+XhOHX92h0YgSJyppWWng6bPKkroVUuyM0vSpzP5vH42u4AycXtmaEV5g+hnxyj7pzcFwRnpFX4G3MOSSrJX27D+2lKqL3FIQVLroUSsMqELd7/9jFBrQtr/QuV3qh+W6ytVYBmq++NJRtOM+L44D+ypTuiJm+e3+t0cPGplVeLNC2W1/XVkK633w/NRPS+Eux+y/524PWR0b8gSnnK7hB6xYjsOs0YpvVbVsXilivGfEf7Crfrr5greGttMyi2SnB3BN1WFXcsVamwdQMJQ/wQGeLqFG73suSaXZCfP2mNY5GdXPZ51IQAcTDz8doL7vIA2AEZU5J44C8KgkB2Pxw+68RThz/bs12mhtyJuAI5YB/4fOjyvi13y0MA1K0TjRRbGGkRB8VR9Hu4pewgY2UI31cTI3xLw1D3w+lJd1O3SXVtR0zmFZxoX4NXJJ9cdnpDeIfbWoxUw44QLAVhhMrdyRKdlDjTx2L8B4MmuPwT/gzeh6wBya0DaGz+fXVsvDN+x/NvQJInr4jXRQmYqxVhx2k6W2BTntUbgLdr99zCxylUQrzIYbqQ7Rel5jZf9DQQtXQ0tOIebiQIjilWjUmJkUQsU56ekusLxbqzNfp7TlICxAL5JzCTSofGtTS2r8vW0GErImxqJAeHLvxL1edON2hDnwPZDjZUhg8uG+PemVzTF2ranv4nC92alOPPqpjZfvWukAYIyRqGxGpgqQPtLc9F7gp4ZVPwBxg1s4wOgvhXpMV53OPLnkiLOugaP6wVkuuBuigz6i6qHS1wj4BZo5g1cqspsKZuygMv1mhHqZT6K4V1XuQdOI03et0LA79NMV2tvkYvfH4chSxw3+4FixtGfai8sgMUBxm0+5QZU22UnYfMa6t9CUH8/3mXrBuoUDN2dV4Frf+FUVZNaJZ3keoqgt5Q3q8nupefFHxjW/oVgSLO8KVhFQVJGCaj4VoTjBA2F2eso6KAhgsM8ZAEnzvqy5Zy5Q+U4eyd8vn7beonn0/4mBRzVJ7Iwts1sFZPzyMNvlED/N5OijYzIi5mVuStonXw2uDhm1mZNDSyqFWBtbNgOXIbA89jtuFxbCQ0rtClum4EhoAm4+8MEZhYvasfM14N8dkjayxnkOZzaW1ifqzdovCR9LC5ace80U5k+9Rzub+FdXIs4nVhHKXofyD6p96OUBBij18Ecfz5F+2aTzF1I1QNtdVBivBnGY6oCAf5vjwy3QCIl7iwe6PtsUnm/91JCZNAVWeCMTtDoxsdHHPwMPJApV/e6q8U+CTHPfIjjgOl4f7KsM0DaTPotoxeb+QZWcB2ENybCXyr3uGXQ/t02UzEI3TCCI4j8oG7PGAJIReK0t/Qd1Lfkqef0QPB/DsjUF2DzK1aAxDt8eY2kL3TV5gYFoe6Aq8t0VKzwQ34H+jVC0Q0T6itRxfZ5NaUrQi7AL2HWbmKJkaByhg7h9s60ta+Fm/OrUTy7grLYGSkj4PhhQ0UiKoFRN2R42ETikYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01WKm6AimBtr67qEmn7bfpPw",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1012"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1771,
+        "output_tokens": 238,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1578.1,
+      "prompt_sha256": "612e1316f4f06ee0752773ef073b4391f69fca1e7ddcf814274b44ac76a8dca6"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwgkKEAgUGAI4AUIIdGhpbmtpbmcSDFLCoHdQHeBJCK+dqBoMmdO/235eUq/12vLeIjCgtLbVxh8gqsjis6d0Txhz89tJ+HybSa6yDe94ofqzPvgUozCDToKVipUwjYodPGcq3wjwOXRxfsXkDo3/L7rK23Lm6H5jN42RnAXCDSdozURtkuYC5GugR947GUd8vJ5nLQiMGXhi3YToAEMcAOxzbT0b5lf6fF8aqV9n9KP80ba3Mg80reeNQKn9RQ3NfbhcWHFY0Jz3xK4dpoIJgYwj6d20OqiLGT+UlvifL2eqxadABrRrMWws4yKUmVmz5gr7H12KBXQy4WjZis+2iVFS+V0ZTpnQc0XoYgVBhBEoFygKj31P2YNdrd4oK1fFl4o7rj/1JK66s/XFhSQ7K2SPARwW3cHwhxMHZGRPUd27EIV4AmccyWAxazxPBXG69hxDWCOLKj79fWTsEHpPa+b1WpUSkaCN74gGHWRTcTX+uygB89h1FcI8P7HrnIvKXPcPFM3Y+mAmlJ7dn5FM64ms8C21lbSs3qpOdayZVxntCRFpwdiaGiJT8RgFEr1lzSwDUaJ7cgS5FcluN8AKpp1j3sq/PVnzCPR328ZrPT+T1XAg/ZDlIkgsz7rtE80IEFKkvng/egPzDRYu0LSffyNrQvcGoFXPs6r5CYL7dVx3d6Wk/8w4DgMGLFCzbZe5Rh0ORzakERq/i872CvmL/B8gLlSLRJQO4D4ilJzY108TX5MshyJIjt8oy0tA9tTj/KWDiNDCTrx96i2OPJ7MtokwkkI8Brdl8qxSiB13P2q92rXVbf9bGVrGOY3duTw3abdHYrMt8I33/kHqnMCcmu5oZuZFMCVw+9nRfP0iQHH+9hqtnhU+D+2gZFqKrDjxKPBZoUI8ItZezoxjifoLKE8fhEK/odQuF97jRpfICgRBXIaxfaoEZTHL9qRh0Z6nzEV5satow4ic19Xtiku1OeDfTKkdJxcPki+KHN27DuH4Oy3D/qYxIpzK+0cGfPSB9+HPRb+SHg+AQkfblz6zhC41wMIJCiuXxWbJF8OIyWZ4d0D+rcQeMHWKpg+zva3W9IBdBtgxJfIbrCA+O/AMQujiT748L+RsOtc8K64mUgU2FQv+XJnvJDmA9j1tYkDp5njPpPCzgXKPH8uAkjlQftgrj7uQi8WgMncOCnDwr1dwwa/7JWcBgaslKOWyff3cykcRbScDkHeuUlIpBtWJrXBBWxJWk4xjJclBavUnnvlWyLaIy4cIQ+Lb3i6qa67zdd6z53UuIVwEKGO3R9l0nx9OFgalzU4/Q6u5yK9K/Y4C2SGfssn12bykYjU3/b4UJ0dXqNq/Qwaowo+axdi3yUJZsiD+jfZPVq4tjxdfIG8Z0f996a+nh9thVnDk8JSLFbQoYxeHiJbuEt0JEAbAgAwLuOC/BkNFeeSUymg/TpM5vnkfEz7CLsUJ25KP4QJz8EfqW+uub1PnAh3htI3x9q5dGpy2nt4j/U4+Ee8WcUygrz9gDP9Q3xkzVyp3BBUEFdpRq1gRjSuvXOjdw5XN/VqiVjf5YwfzSuGzsPYcq2MRwsugzikZCjA0xN5KArFoWiirfeaD55ziq+FpCIrmEbDUyuEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01848w8UizcjhwMXATyvASmG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks how to change address in their customer account after moving. No policy document describes the account address change procedure, so a human should confirm the correct steps. Order 1012 was already delivered on 2026-11-22."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2260,
+        "output_tokens": 277,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1645.6,
+      "prompt_sha256": "ecb90d337b034ddcc2ce0b3ad9f31fabb7fad635da348de8c7c4da95993e00a6"
+    }
+  ]
+}

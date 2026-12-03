@@ -1,0 +1,130 @@
+{
+  "message_id": "hv-168",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 240,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 455.4,
+    "prompt_sha256": "091d51b8c64fdc70e887d111c45d4e0e9750a4ed9035681de14964ea00157812"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 486,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 507.0,
+    "prompt_sha256": "573ade38e1103f14e2e44380d16c15ec4e9c89f7daad3dec320a1b6cef69fc1b"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSywUKEAgUGAI4AUIIdGhpbmtpbmcSDFXV4uL6YkLImLVC2xoMJIZDrEWCC0iCeFAPIjCENpZCYfUI/63ueoDXrm6QSC1dePuf7p63ctEOkIK7pN6Tu+Qohs19sdxX/FC8tzkq6AQmU7/EeEm/xE3nQulKNe1VCUsmJAIDnMD7MyBZFIR8hy99ST+3fTQM3arfU0Y2D+0fayka/iikuhn5z0pb1cExquZ7zx0hzcV0KLeMG6c6rk+t/BljbsLE2xLMFmEwFz8NwCJsMadBtikSaqr2N38w0GpbsbUBn7qr9cAg8ueGtffa/cvGsWU61hs5+lzDS8+S+hZwENGVPktOPJ/4HflP7D3uTpuq43e3TAPAU8o+tcjZ8ol0PxQehxhko6DoKYtGaIZyRalV0An35LY5JqfDSYRrF2ceta8FytRdlVh1F3rpnNJQxf/GehKRgQopNRSyMh5WmEGsN70XWU1noWuEfF72OaJUDwObCZeccYuMlfme92z3ttVC/fk4ReiW8+yzPcAB33JzCMBGd1plcX8Y4SmsyGyDd+idaco3aaZyDSeIgWDf6LgCVB+ja5+khJvL9r5GlDsn7E3Xs3Bl3CuprXYJejW/jlbDuZkS6qFidXjg7vNtfvq79HUV6zApMUQJc/QYbApF+jD6LRUBxmKk1A0k/Fje2YVqMNkSLqa5E0w5neTinhT+YjFO3dFc8T1PduWyHTlyHn10ETzRMX3ZvY/EgyDqEef8+dZENjr/j/o4X9/XBy3pB6gO49SgZSOpSJreD9ceG9uA6yEKq9BrRAGWodc3CQwwiynnD9y17P2ZcH0MtFO1COZgV4fRYCdCzuWm9gr1LRdgQv0fJ+Ug/PdLFsNVRCs3sJuogWb49Ym6hX/xHrXAI0yrQTYSl+8rS+XtpBLUivPNRsKP6qv9ukyWQVOZFrPkF81TjAom58/pr7whPR/+GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0156mBRJgirWfzhcWBmSuaD8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1004"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01MrW62F4jMeBKz6Y5bPZTkv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Gutschrift",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1363,
+        "output_tokens": 180,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1060.2,
+      "prompt_sha256": "9b2316078c0027321ec2ee0f42d463142c5fdf30fdb189593b71aefcc44d2442"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSlggKEAgUGAI4AUIIdGhpbmtpbmcSDHabRhoscRS4IIIvmRoMIyPWuSxcbnhtYNsYIjDMfI0DMj0k5MHjyOPxi8uCadC0YnJzkKomFEv1lPyunw1jXJiVPru2PMFHEOxhNmoqswfklX7Xoh/8sDCZGqCukBGu1B1oml3VyU43tZkqHAmQWAFKVtJ5ZOfuP926w/wp3Q0KvwrAJ/EyxiEF7JNysudchysym6WCv/mvqKBPGWQkCQba0KoaUREO/JMZWF9ZdY5JkzLb5ZtxDzP9ISK0rXo7Hgwz7DFzftTNcMvbhonjFqCGUXSwiJRhguCmxznoSoyXOhe9oZpWcMl1XPQvPg1lJy98NDhwFlwulRSYHVUbbbdLpPHfovMngobXpIZFP/7ab4W9/OIuxwWEpD+aSUeEk1K2iHsj2oNm/jISGuJk5UvvTM3m/vFR3SmFcugoBQI05odkZcEltp/0omfduyD8XwZZVyFoyTRy5BCQMC3TDM2p9ADX6OBvMo45cTIfDDBMo0QtLsAFJ1tPmTD6QDVG3WJ5f5rriioVord5vxzHFvWktg0UYFzKc5Ycaac+dcNo6kwOzszv5tUnNaiAVFh5ntUAqyjahq7UvIIZp+ZENeqifuOS2BohBIqye15GcFld4oCi7HK5Xd0hR+wAxYWmDRyHGu1fBtKPEXGQChMiiD1R9YQtsk41MeVF/rlTV0KDjDLFWOeuvPBZpWwn7Jy04ORalInNtNy97hn2fmrYKjvOhrj2NqD9G8norb1jZEnIssPhsYf5i1BCsG/hS0my5v/ezBvBYNe3D1pws2BR4TMsyZHM52BiWcHZW9FPDZgUL9hHAFao6Bx62+VJYoLwhyrQ7L6jW1VcGFeVtDs1XwzZKzf96fQG4JLSl6J4PIRsva3eLw3FY/YNj584Iq0KFon2byvhFGJdcZFGi7l+4reszMVqYkjpVL1DAOyA3QFFQ2+nczFQwwt4GUnSZDql5u9M5ber90TjrajiMa0XuraK3BixSpQ+utCnojag+bgB+Smp3mRQMHmzRJCJVF5o6puEsV6pnMOVkf/MMOOEo8874HO7MdD/47fQRWu5TlhFiN3nl4gpLbntoJJbuCN5XCB/sAi0hJlUSVCTgyJkeGqgKFBrJBVn8SraSYlZAuKdSSlxr486Fer7cKoE6E21Vx7oncRgbftwnFrQkBeBlWK+iKPKJKFIllkh2qxVofG8GJ4u5p5FozaNDqr4Z4bi2bQQ3DY4sk1xH0wEcOUuvH10fT8KTZ5R/pKKceWkmkisDcVhNbag9Y2siHUjrTGRaYIpjnFPYlPClHODzFztJ9iUaplLhf+5I1HHM9qQsK2voS7KtvbIRu/u8U76l3P/Ol7YvuoiBCwKjdUg1Ywvf9PEixgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018j1CuTN8mwsqeqLdYcHG67",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "B2B Geschäftskunden Rückgabe Gutschrift Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2136,
+        "output_tokens": 238,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1354.1,
+      "prompt_sha256": "4841a830a66ff2223ecff2c534803e6cbb2b7f97779acae7db0c86f7127f6b83"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01UouiqQtTjKDVeVRDFAMV4c",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not escalated; draft prepared."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2767,
+        "output_tokens": 527,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3398.2,
+      "prompt_sha256": "436c23fe8d11d694ca44ec093ff6e05172333d539683129c04d21088e7ab8ece"
+    }
+  ]
+}

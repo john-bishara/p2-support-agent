@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-030",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 181,
+      "output_tokens": 226,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1569.3,
+    "prompt_sha256": "16f793d7ce2817083cfca463d8c9156dc4027ef6816ae754d361671ddf9d2d6a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 427,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.1,
+    "prompt_sha256": "d2cdcecb7e19aab9ad7aa52efb0c8ee59403b5f38ab98c8ab41a04a6ea3ac550"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_0112Ve3CAgqcvSkw6hD2dbMr",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01KgecEvaBrotxvQe4QrsWR1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1304,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 877.8,
+      "prompt_sha256": "007d87126cd215cdd2f5c3e5136aa980ed34cac15b394e7e9d00448d87d596bf"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS2gcKEAgUGAI4AUIIdGhpbmtpbmcSDDNbooqRHA69cF+oGBoMOIhQYO2MsJRAuX8bIjC6Bi8ibu73ZCdPwFBHmkf6wyobYD5+VGcLteF108F1DQIVAvzwnNsR30o9ys2dfroq9wY8cMjNQ8C1vE7thyfMZVufHBSwqvbL0Bbym6h0g1nCkppKhUoRY6PexPUPWLKd/lLDDXO2u9bIW5xK4mnmvMAea/uQBeroHOAgB2+Dvqbf2m3vpBym88khP8XoMCBeDSiqqQGvsW9VFcU/cDDX+9JGHfWicXJIXzEDG3no9vA8m1SzL3S/AvCjFtHw8p0rk8EgWhrsYdmBUt7DQi7uBP+zm0peMqhSW2NELPSB+/k/xhmeehuDxDK3qcA/68RGpeYbaGMuUONOu0Qm5JyeZ7+Y5nHAdd4RZjQ4FBdcxYE0Azfd4asgkWtVtcMQzm1voYQvLaOb78J3lpqCKK5Il4/wP/DEk4nzCBXn9WFlM0XFFnDxHYuaC6RtYW0C4aSbvy0lrgcuAf0R5WpLXcPQgyYuNEPSzhBhm/vH1AFmVz6smlfo4Nk9wAWe2hF22d4gdYP/XW7JWvus7xYoIwldkBz5vzQyqgUc9li66alQT+iXghZlq/aoP0xBPT5AN1+RRlFLXGTrZEglcS2gEJPFDOMdiK2YtACa7fk1F+JrCXOuWQg+QVXGzvSJiyMJ9oiVVvCYfDmOQ3UfgJcBiGgflI1tXPGKRi1DOHiAmS00SRU0Yigu5UPq0cByw/ki63WMfbOvzg6vGMXbZZPpOR9/I287psasuGjpxf+aC3M0Xp+K6t1ksnKDA+xTYFk4zEYAnHNeBFNs7Ce4NaKVHTQAvc3C27GXagm0RcaQWIJcxmK0NFClTNvUyFqr5BAoAV69nmZUdoJjYSbkrDI4AVvCgL8tpYv3YaWIdU9VBqZS3VqEkeCDuQXAudSN0f8guKM2il3pXd2b2Gdmhrza9lgfW+3qZ32bivqvdig30q9lLlRzt9gDCL26EF9w8jYB7t+L0zsncbSmr5Iyc11TPjK58uVXGdvQyOUAn8QBXRfzmO9htC7eUWidW2nPukfvrLdGSRl/75Fty0cRUKzpb6Kaa0BOdim/WN7yAfa/nbUnESsZf+30Tgs+Me499hJcNOa/tuwALqbrzZW596MSTi1IrXL/441rLn/kiFQ2buEGxNgccbUkxGPTXYB/yepEQe6nxqEvzqxO1dW4pYGvECqtxF9wzYujgSobZUCwyCLlEfjBSYhnguoRM2za5/I8mmZ0fGD/OcCYMvOAU+TUixinas9+SfdUGJVrwRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015iFj22snEiwFssAgrUKJbP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Lieferzeit Versand Verzögerung Expressversand",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1789,
+        "output_tokens": 228,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1538.9,
+      "prompt_sha256": "dd30e9d23b5f96ceb88ef99eb9f1d1674b9c223c36d736f03e215d711f624e5c"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihr Schlafsack (Bestellung 1054, Schlafsack Daune -5) wurde am 29.11.2026 mit Beispiel Logistik versendet. Die Sendungsnummer lautet BL4410543702. Das voraussichtliche Lieferdatum ist der 04.12.2026.\\n\\nWir verstehen, dass Sie gern früher hätten. Leider kann ich die Zustellung nicht beschleunigen, da die Sendung bereits unterwegs ist. Die Standardlieferzeit beträgt 2–4 Werktage nach Versand. Sie können den aktuellen Stand jederzeit mit der Sendungsnummer bei Beispiel Logistik verfolgen.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel-Outdoor-Team\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2337,
+        "output_tokens": 326,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1669.9,
+      "prompt_sha256": "097edee089f84a04e579daca6c92ba8ae10d735faa27b17a1a819cc00e6731fe"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Customer can track the current shipment status with the tracking number at Beispiel Logistik\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410543702\"}]}\n```",
+    "usage": {
+      "input_tokens": 1404,
+      "output_tokens": 949,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4404.5,
+    "prompt_sha256": "f4a6b3a916ae435ecff62a1de0b51c88afd625b8e695114e95ec6d7978086127"
+  }
+}

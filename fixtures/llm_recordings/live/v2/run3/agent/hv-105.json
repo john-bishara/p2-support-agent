@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-105",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 75,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 721.8,
+    "prompt_sha256": "cfcc7189678856ad8b3775f66ffc92c54bbdd1b7d01a7f94c05eb2ea2aa86b60"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 134,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1083.1,
+    "prompt_sha256": "91bcbcd4897f55f0a5fe22d9671d8a431cc124526ad9bbf66005b85f89c8f857"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSggYKEAgUGAI4AUIIdGhpbmtpbmcSDAx9YR9hxXmjZOVz8BoMe1NEyeTDX1fEr5UBIjBkrh5oevqydzG17FhYx4bTQaYyX4U36Lv/rMZkrNXqpGayqLfhx5nGuVRiwBNFTtwqnwUCmfkv5HFK9OKiJ+wXi0cTnfZGWDR5WlvmywsWfmEjkYdUCU6DXbhckrI1kBsHDjSmffNlc6cmajjxNce6aiXvv6rIWVHb3vMUBYrBuoqsdPp5VU3vRM7Jef1/JQgWxwAxJeb/e1teR7A+GVQ1343OqCRM5CjE+4zSTJNAwsEJwreU8BWyViZmddbYu8E/fnG3lWjYRrF1nNEj+kifP9zsc0EZWtu0HYg4K9WBBh4ujrzrOdWzNvhyCqwmvURNdjOLehtav6XBCn+zvJ/q2QOJhmjfnCvTCMWi5kXwwr0PlJqIWjEvQQk/yPsv2RH/KNM/c1DzSAsc1/ThxoUPMZ8e/9QNptWW6QcACbPIxoWZt4/AhH6U1T1dhmAUWGv7NY72eAb1oA3uUgZivBKOUle+UJBvzpYXQPPIhtSzQJyr25jTsXLDJAFYI8/eIyB4wrxY5VHGDZEGMtJko4VBFAlCIviqkLZf3GPyoNU6+37NAtD8cWRStKjh4xBB47fQ7JT/6Zm7fmf1UtFzcAJxXnz0PFZUplFXuoQelLL+B+KtrZL5jpEQcyTkXO7DujGiNjJ3g7mjdx5k6SQ5TM6dGwrcoQRJ/PbKp0AgCW6mohEvjXRlZfOYMnZy1yVffC27YaTa8hvLnygdX2DzR0NtAqD10sH1uGZA0+cnbgHx7VK69/uHn4aDX2oE7ssRKKJqAIxbISn0ooqcaTLJm6N1c/RNBX/P2aT7hStgZxf6nTjedhQESb+/2P2Hkd7wCQroBkt7X3TOixFaKyQ3ttsg9h/0Myxw+Yxw5M12+wVWJf6P6IWPjZEzFXaSefBe8utYM8h8+zQFhB8M2teYx+a3MjX47In0il5/kIeAz8DK9AuhYMsEQg/QKeKguF9xpZw1HhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Jj7Sjunt77k4pota3PmPeo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01VDwSYvcjE5fYzXHaCgc4d7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 152,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1035.4,
+      "prompt_sha256": "85bbdb1edacbd40b381c92b314f4ce89dc0981b518770114c9c19d089de6a8a5"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS7gkKEAgUGAI4AUIIdGhpbmtpbmcSDH1LRSPfqXTeR0AYURoMYj24Plsd3nXLoVq9IjCLV4SIQYXjIhlu48g/M+8LYzLV5g1lBFxd9MSfOtkkPaD8P5JuAHhF45EURsp0m9UqiwlTbp8IZndTgAJmAMwBDsG1FVWs1YZAb4gRp17ORlSqgTucY2NjM/ZWuV7YitrSgxydLFDdQGktVSaSYzn1/B+WOhfRvizccBWNA9iKKZW6uwj+/QWV5tkzI44sWP0gxMr6sfjfEF/NU+6smwjtKjd2L1Tdb98KfRhyzhptKx0s+P3o0F8XmzRhb7MYfgkGqSjdewzWgsjWvTbZzPzLWykznzE4hjLpo8X621AzmAj3CN1g9xYCylryXLTrYml7orwapT1c2mAqfL87vGtuSv3xiNYarC/3LqOHrmpfHtpBYo88a+UM+KTnOCzmbLufLZQXiM6ZwFkGkhSWqj6rK3d70Xk/NkyBwtt8Zp6paen4LR0rVxms5f1BM3Gm8c45+AINd+Z2NEPaSuKpbT+p8GAZZUKoM3OgqZrk2sKCvS7SVZjijP66ib1veDr6QGjHB6QJka8sTqaUQpmxVKjiBjUQ/8ouAbdw27pS8nt3i8I7S8uJuVToGrF/brzZs6GBFaz4gRq8v8jcbbLeSt/YjZLWRMxFD6HKYCVsAOVbJ+yQtFKiWQBL/h1WjOgY5nmARn3N5sSdwofhTJKe0/pQkEZcmqihe2j5rUcgk0tbNI7xbNErpOhC/qmRXLANqESVP0u/TCP45AJkpMBjVtY27QxrmXCEaLYPe9guAFGtw8dbNSqvG4AjxFf2BsOqR6h+pCjEUxkG/EI7jxQ80tUHQpdpYSqN6J+ktuALRWq6VO/tqdPJubOBux4k3dQrFWYE8DxwmM5KpzyipTTy5jeOBv1qsPnyD8JUYDQ8YJHIIMjncSd65hdGSys/PDJWpYp7CB+af6nuTNynIsU5qVfpwUbdDQ1M1yx2yYomfNG5A0YRj6FRFaaRMQjXRsNd9WfbNGGqK2zVQrHNumqsOtCx7HFu/ha93C2gUD30VcoLp+5lGF5RLw6xtYT/4rHHDxfntGLnjsBeSwfmaMqa9MrWlvPHBstzbi/N3XCRt4qlUbWGO0NpqfdQ/NeGkXV/JHNtKxmDy/+TApwx97u182G84+qrGnx6/6fjri4WgBPPBKYmXaOU4wamWJdqzNkuXyO0N5TWs7SMSMT7KA7lrjCkBZEDjMruhLQo9UKAgGVf6ZCdUFS2EgJ1JtCv/kJPElJpBr4y4IECzs4d1dCF39QAZpweKceQzfBcWtbGvC/JYGPY9lXQFUxAdX05vyBTnf9uIkZqLfE4U6nQzOD8E2YnQHtourOAAAEusdlcOvmu7VumDf5BczROem+E+5HRiYQTDKJJIUQCnx/R85aZO2oTCSzd3/I3oJ2GLBcq1uJBDNp+OXIZInO4avTRpil8QfP/UZkiukXg849Dq6TVFZfHLs1tfd4nZ5xnmhAhfNX78beTSrFkOXg+mLbhpqUsfAnQ45p+sgr1AJW3BODK5687tNyc0BnBr4zObG6kbdecYZOwVbY4RuDIsnZjdSk0yQKP17SbqTXMbGOzFQwsISqLDJdKegRv2W+fgOHOxsqYrUNZ7YyjqvHn3srjvCbtivIQxcJPMckIFT7+X/CBHRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nI'm sorry for the frustration, and I understand the timing matters with your camping trip on the 3rd. I've looked into order #1052 (2 × Campinglaterne, BO-LAMP-028).\\n\\nThe order shipped on 28 November 2026 with Beispiel Logistik (tracking ID BL4410523676). The currently estimated delivery date is 2 December 2026. Our system does not show a delivery yet. I can see the carrier status is \\\"shipped\\\", but I cannot see the individual depot scan details from here. We are checking the status with the carrier and will follow up with you as soon as we have an update.\\n\\nIf the parcel has not arrived by 2 December 2026, please reply to this email and we will look into the next steps for you right away.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1859,
+        "output_tokens": 530,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2836.4,
+      "prompt_sha256": "eddbe9db36d1263233a52100e328139cf3383ee4d79390f616b2e92245e89a09"
+    }
+  ]
+}

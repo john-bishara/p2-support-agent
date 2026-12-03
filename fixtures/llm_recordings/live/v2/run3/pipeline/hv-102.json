@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-102",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 245,
+      "output_tokens": 98,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 991.1,
+    "prompt_sha256": "a345c7dc0a3946e83373ca1190af3c6987442c1ee95e992ef2de40e1a7d9d242"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 491,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 569.9,
+    "prompt_sha256": "a7298431f5c628c6f7ca23667d0bdc4a0aea2199fad5131bc1d1e10fd6619ff0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Bedauern über den beschädigten Karton zu Bestellung #1047. Ihre Bestellung wurde am 26.11.2026 von Beispiel Logistik zugestellt (Sendungsnummer BL4410473611).\\n\\nZu Ihrer Frage: Unsere Richtlinien enthalten keine gesonderte Meldefrist für beschädigte Verpackungen. Für eine spätere Rücksendung gilt: Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\\n\\nUm für alle Fälle vorbereitet zu sein, empfehlen wir Ihnen:\\n- Fotografieren Sie den beschädigten Karton und die Schuhe, solange Sie beides noch haben.\\n- Bewahren Sie den Karton und das Zubehör auf.\\n- Melden Sie sich bei uns unter Angabe der Bestellnummer #1047, falls Sie die Schuhe zurücksenden möchten. Dann klären wir das weitere Vorgehen.\\n\\nIhren Hinweis zur Beschädigung leiten wir gern an unser Team weiter.\\n\\nViele Grüße\\nIhr Beispiel Outdoor Team\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1343,
+      "output_tokens": 1040,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5151.7,
+    "prompt_sha256": "56ffaac772ca53fa037b727c494c205fddd60fe1a9aba86c1fd453b6cfbca80c"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can return items within 30 days after delivery\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\"}, {\"claim\": \"Customer should contact the shop citing order #1047 if returning shoes, and the shop will then clarify next steps\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will forward the customer's damage report to its team\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs customer to photograph the damaged carton and shoes\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs customer to keep the carton and accessories\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1625,
+      "output_tokens": 1355,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5786.0,
+    "prompt_sha256": "97018539da946224970c0963530a6f0c970d9c4a9985cac984983457d0d49649"
+  }
+}

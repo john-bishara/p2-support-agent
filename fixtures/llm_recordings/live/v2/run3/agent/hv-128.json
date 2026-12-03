@@ -1,0 +1,112 @@
+{
+  "message_id": "hv-128",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 319,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 493.4,
+    "prompt_sha256": "a30ebfdbe74328fdd124f13ffcdcd1b3a66d4a2a8b8f14f754e438c1d12fbe4e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 565,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 541.6,
+    "prompt_sha256": "79dcff84e76fa3e7bac1e995028fd8df43b224356654b2acab612413a7241506"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSwQYKEAgUGAI4AUIIdGhpbmtpbmcSDBnl3gmzLzhzXc+bPhoMThkPKOh8eqvhSeKmIjDnzK0i0xG5Q4V1uuwGM+crbq2UJs73gb8n7mkb5mEA4eLvXCatdZOS189wJnELlQcq3gWaGn687k0rR1t903cb49grPdrDm+gX8Q7rq8evER6zhLkinDAALgG4BF4vvSLM9KKHO1SLU4r2XKFDLEnn8B2qC/jzw7WNbglmGm6JVUpjp9Bi/tks7A3Xngoh2MyaaJUFXQJGNnxvlLCoDZez3bacQoc6IvjGA/LzKvQpLlJ35cY8tlUXKRvzeIHllLxfGn7H6mRLQqvG9/M4aNMQIYgqe+cA/JbYGOh6x4RaMtoxb8av4O1jMgwk1UTtrU5Ri9KAP17m8HD9gpt49Y9+s/SSDTitqfHQ/DkHLofvfO8v82dDU23JZV/BD0PHBAaJH7ma8J6TovSrUD3sBaRb8lI+ZaNV7Gfb/c+rpiPjEdKKD6qFO7sc7dpRbRACyfVZbnpZIEI1adwkSR5iaq8g7asSQvGQCBKdnMSTS2Fk++ljSTBogT1ximOFTDqI+odslHQG3oeaOS3bxUzZEQwITMqMVphz2xxj9ZlVnwRkbRaE0V/vbcaD0bqfEJ80TShtEefOYQAS91owy7e42kUHY2VUBfyWUiQMMh3Cl05ideBbo21Apz3t71vNPhLezW+0Kg4YspWbilAunrzeHRL/+Ql+87qP2JjWg/Ldh9VoWTFNhvPBHENFy25Pz+ADGSTPZrTc9v0GJpkxkz/ydD02gfjBeoGbTKV+s8OtR05jOmnpTTE3a/eSZLiO3wTRaCOwL8GIgp1/btwdML9yTYv1dCsw1uvi9ZrfbGsQ4vZ0q0iJxbA/WHHnDzaTWyLjucpEKqSJvq8wUijzaeDLv5K6KuICZM+ZRYyBFDBD+/8fNYe7woV3u5N2cg92JEcjpJXZCYG4cuGUaNNw9tof4Luf6etKjzIp1clHEyHeT2UWivQ4vKjR4ygJezzTSrtI7EzM5zoCjeRTlzDqIHytT+32ERE3mhXI9Fx1TQmpq0eZ9OPjCrIaIXx7jTkDlauJhSVhNFMv0bnw90QG85GYHDwzXBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019yE2Eu2BBJ1BQsLWhByLig",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1046"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1442,
+        "output_tokens": 133,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1262.6,
+      "prompt_sha256": "90774318fbbf3fbb8ef36184da5c6977e652891fd06ff802d31b458c687e3fbc"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_011tYRwaEj794378kZmU9emF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-JACK-007"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1814,
+        "output_tokens": 55,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 609.6,
+      "prompt_sha256": "b333fc02a184dcdedec4ecc203755a318862867b0802fb91273a240ebbb09ea7"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01W9HMg6Vtt1dgUvpdTc5rfV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Product question: customer asks whether Fleecejacke Wald (BO-JACK-007, order 1046) is warm enough alone at around 0 degrees or needs the hardshell over it. Product data has no temperature rating or layering guidance, so this cannot be answered from the tools."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2015,
+        "output_tokens": 479,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2550.7,
+      "prompt_sha256": "b09db7651627770c195501811f15b84bebef78e766d54e0d63170d6403facc02"
+    }
+  ]
+}

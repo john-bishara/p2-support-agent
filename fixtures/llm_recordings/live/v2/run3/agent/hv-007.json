@@ -1,0 +1,110 @@
+{
+  "message_id": "hv-007",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 224,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 477.3,
+    "prompt_sha256": "a2f86d7421221cf897f3266616b2eb284a01ceab259dbe2283ac3c008b33c7ac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 470,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 466.4,
+    "prompt_sha256": "fe68575b82be4bc531ee9e5dd009d91acf242d6f56f3e398de8a4002385ec7c1"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSowoKEAgUGAI4AUIIdGhpbmtpbmcSDINtYjfylfB7T4otHBoMNC1IkpFOt4bKgxaDIjCXH9nZbC2snohn4Bd+3CQt8L3KSAvma8JITHmCoDd7R3uFafurpq6VnHXeOB3Rg3oqwAnAFiZ0rvkev9Cf2/S6sYJ6Nxph40arHUpr/yVIXB6u7ph55Y58Dqyt7D5rDeaqvflkQZgaSkkeoxnHtsXh3Qvrco2lHkSRMuTIIOGuW8h6c9x66n1iuTP4fKPPPIZYCPDwJRt9GuLhnJQH/MrAiW2hZqt/t/MmR6kSSpcbDXs5mei4YOiXYOk825u6WEm92ghpErzVDPY1OY89qUK6Ppv+QJUKY9CMuVt78pLUbF3B3bjtlQBWoPZZTTE7AK5rXGU+iDIX2inEsOWwvMsJ82ZPURKFR7IsWYyZjbvqCUL5uIukpe9c6/oWuDWzZjA/V+Kgw6WcF6psGED9mUvdCQAUT5TKmplHoFtWLmt52mRan1CYuTLUodH00GnXghlil/VeppB1yH6V+FDbNshSA0wOcPEgQDAkAfFNaKIzyFC+XdvU8tY4TR8i1ntJ6opPSOJ5dt/N5Q9QfAwdXB3dIO28qEtMzUjMmoZxIWug7meFevLuCY5UhnqmzL3BW0/j729TvqaOKkWLccc5AHJ1AHNw9dzFs3mU82iNjwgb6QuIXrgvRlIBo+MAN+zUYa1Ra8bRjy3ZYGnNOL4rLhcCAVb3DwPNpHLLb3b/hlhUzgB7+PdeAfEibbx9s+XID7G1B/qMgK/HP8oj9Zblo8Av1amIf3uiRWQ9qri0P3CSLvRNf+JjmNnsGiwPac+JgmsPwic4CH23f/s64a/AiKX4yFdQzPhvREkKfuEAOr0Htc/dkV98MvrBGsY1NpYJtUABa2jZ4Rf3T1WkASSImz2oe3zFLrU8JMyMWdgT69qLXpITi2kspXc4v2ezOTUhnGkmfStdLFrn5mKfxx8q/AhR7fKogjhEESnB3iMr3fpJ9aqVjE99r9a4F+7Emj23GH7cqfoQJ5odsVQCRhta8ERmMNcOFI+KgR5/ZwbRkuH35kU8jt68sqgQpwJ9B6f2jioij6EdfrQc6vfUzB6QgA6+XPEYPzyyI9t1Af871u/YyboAOsiTptu0BNcs4WvN13Qlyb3YTU95RG1flfGx/K54srg/hD9p+0Yz5YdwPS6hZDvweF44us74IbwzoAS41NUZN/6UldxFkCvKg7Z4ktvWcKXma37EEIKpleMm8z6M7AzpZI4gSpGPJK5Si7nj0tPy88ekQqanU9ZUtPKE/1jSb9eumQMaSCsNJSWXTaAO3nQAixIvlU52R/juvHxdDFC3s5y9prdoX7Bc5SvSfN4jIe0unwd4uCh46Q1TO3oGFI6kwe581uV278aU5Ku7m448fMpZkUhUuES+lY0E0O3zkq2k8Vmw34P+ZgajTTGs1sWEJQzGcKRaQ4Cg4/ugPweBPcTNVL1DTh4XRRrfZYw3slBN7e9citpT6li/Zx+pyqtmjEWeaHHmkw7PHmuHXQlLFy7OeSWGD2J+K3keJQ3wvq0KCuy489B3jQoR+RhnufnBPe153HsuJaSv/TcfkF9XlIugZqz4kyjKltVy12TtoL/pNpWOvfqwr1oiIkxBNAmoRoVSPe1Sh9fu0b9/mfZU6MTp4aX5VV+8d/UeA/9nVZUOEcd76gMklXiQR696Cn8H3JF3W3ynfZit4arhHAQIWaYAfVie+RidDfF1sgzV5EDcGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01UofJAYPnZaUtPRkgsyRtiv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "Alpine Trekking Tent 2P"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FL75LZaVKcqYVjaVHWHKqc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "Summit Expedition Tent 3P"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01UnX3dFWUF6NYDvH9Xq6zjd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "tent winter snow Alps suitability four-season"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1347,
+        "output_tokens": 445,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2218.7,
+      "prompt_sha256": "5f7034d8552cebb3af875b3580323732dcacb0e3ffe10fa2d8c64175b63fcd20"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSoAoKEAgUGAI4AUIIdGhpbmtpbmcSDGTrj67DC2StyqRF2xoMxkIifH/FziWq4EIoIjD8l0pMLzHwsqGfxNZO5zP5PZpbGncBcvRyWVRCLtjVhsiT838haATp88GNrWMKm1EqvQmgW2sobYx9vC4dYtol/3T/Q30e1edhKdnM1Hpwm9uqkN1s0IgmPh7bjrWmKw6HKHrwzuV3LqhQisDDzp/o9T+GuqZ1u2W8smg2PM7kSbKyS1uFJ0aZ/Yp0vSEWB1205onGTzNTAv8Yrf1wScel5LkClpohDXsk4ZZYM3TJSkNW4eOveYBAU80S0bK7LPBZILv4ZiPKZJpTUBXUQWiF0BICfGOD2gn8p6r1k8uQVHLjpqW4ozl/ZEY1UkSlsdp2GJMyEKKdBFm5OLZ6krgnBsWDMIdTWQGC8QGpPwD9DIMXbbkx1edfTi0AeqPPOw65aLuirCs7b5VadGY+eq3FKux66wpbEqj4e6JXhWRjXc/oajqIPXFnQg+Iivr92VDOKUQ0q9maJUzLxlkacO1USNh5F/VN3MiNdjwsKOxb1kZ7vC+NAC0OIpRvejP2CN2CIU8G1/isovVvGy6boIV7afbyRKKOsKxyD0JqFZ8I6TmbR5Pln4v9Llc4FIHypQmVZOdZeSJpGW0kPuddl22gg9rAvGreV9xntNUdwRFQ7pV4JmYzif70f/Hk0X3cbb7E8BQko8Qtv9ews9PkMPG6Ro4Ja0MRTADPKijyPveYwE2nF+cy6jZxlQB+wIZkLooPfIbIEwDsGEz3ntLmaWwVxda1JRqxNuzoJeZVAlAIKTLV8ARkPl+6YTmtFueKv0tLIx+Y+lR0PAuS+Djgo2BeeV79tK1O/wlJ+fEZCIz5StBLFKbSFohdiiGtCp6ldVQzM4r00A6ZAlJHdmFb2FyvIhkly7/xUvLuhulL+pIAxo81cdebylp+1fjikW9cRnSr/Qv2MklNYLedJ/uIQi6weEp8V5yLKaWxb+c3wlNLij4o8EHHwVwvkvexOQ6T9BUOcrHSuyKTGqMRVpENaUmMSvjoQNZv9gJrRn2wxTz3AQUCUVabDjmZaQfyEBQYMGnfKPuJj55a4pxHu6tC9JdZ4xOTBAGUiDXnM8FC5UgfOCCRhWWlJMDBl4E9fY6SanPZudB91H233KkV6sMG3iQSrrKjRwxZna6d3MDdYERfqpqvDWI73Zd59t3KdZ+L21f4noGOFnA4btg4pxzYR/CStwqSzbB/02WMlGeAaSS/3ROimRuIyDSm0v28dU4xRViwfx81/KK5LVCRieIVBk4E3PxDrnCeZ+/En7A2w4NpI2647G66R0DgaNr2CHAnHjGy+MjwgyErk/qxzdkBNRna0MhJUL5cmDSfLFDcLwbvVJROKx+5JS+nodmJLGAsi0yfCjOhTYfX1GHSiKrArxsYyupmsC48ugGtYg0FOLQKjtcDy6PhZcHMRo97s9Li0S2o3u9h481CiP8yE34IenUOFor8Tz2fW+KaCaDvkv55UICaYfMklniewhye3zWErCvBZZ51YjQf3sUshpTsiRMHRflGbjEz6i326mj0bmLoh2/OmmcPSo/apAW06E3IUIcBoq/BW6MuO52FOXF9TJUKJosbvFuOALUlJeC+XNdOYPOkfuLRb0VSOgENOFygmJ4Tvhbrou2RipupXvzmT+IgXl6xbyXfif6uqyj2q8YswTIGJHZmLqW8/+VhXZgtX050SxJc8I7DoM0x0osYBKUQGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LdLDxHqLTp4S5DJPUCm4bo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Pre-sale product suitability question (Alpine Trekking Tent 2P vs Summit Expedition Tent 3P for snow camping in the Alps in January, weight matters). Product lookups by name returned 'product not found' and policy search returned no results, so I cannot answer from the tools. Needs a product expert."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1900,
+        "output_tokens": 358,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1922.5,
+      "prompt_sha256": "aac77a8751e82e542cf43a2828936cc9a4839addb9a1fdf810aa3a0b01c41396"
+    }
+  ]
+}

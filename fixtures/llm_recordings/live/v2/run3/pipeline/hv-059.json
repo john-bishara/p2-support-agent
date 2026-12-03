@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-059",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 450,
+      "output_tokens": 72,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 997.4,
+    "prompt_sha256": "05cd907409033fe34f6107178d3c5effe2b00a2ad2b8aa5f61b00173183813e8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 696,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 504.5,
+    "prompt_sha256": "864f032b5c417a7202afae642f02e7c58d36a89b7fb015042212c3464470ea15"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Rückmeldung, schön zu hören, dass die Erstattung bei Ihnen angekommen ist.\\n\\nZu Ihrer Frage: Zu kürzeren Trekkingstöcken oder einer Kinderversion kann ich Ihnen leider keine verlässlichen Angaben machen. Mir liegen derzeit keine Produktinformationen zu Längen oder Verstellbereichen der Alu-Stöcke vor, daher möchte ich Ihnen nichts Falsches nennen. Bitte entnehmen Sie die genauen Maße (Mindest- und Maximallänge) der jeweiligen Produktseite in unserem Shop. Wenn Sie möchten, leiten wir Ihre Frage an unser Produktteam weiter, das Ihnen konkret sagen kann, ob die Alu-Stöcke für Ihre Tochter (1,35 m) passen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1792,
+      "output_tokens": 666,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3452.6,
+    "prompt_sha256": "20ec89a833eca6a0276ec44c0fb07c52c74668b494adf8bb655c4eab25447a62"
+  }
+}

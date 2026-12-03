@@ -1,0 +1,94 @@
+{
+  "message_id": "hv-047",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 376,
+      "output_tokens": 44,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 750.6,
+    "prompt_sha256": "38ba8ba5d5f189f84db8c9ec7618be378c2f6ada55db422210575ea52d15f806"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 622,
+      "output_tokens": 64,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 761.9,
+    "prompt_sha256": "9a4bdcb2067147756747ab759783ed5ca35d0f64eee41b77e193dca0ce0777a2"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_019ZZixU4Y1zCfPiA2DqiBb5",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1002"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_014RX66bLZZofsbq2zWFU1v1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Erstattung Stornierung Rückzahlung Frist"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1499,
+        "output_tokens": 114,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 803.2,
+      "prompt_sha256": "8df50e2d01fc8228931e37da8b1bcbc71b59dd29924685c25c49aeeb1b85d62c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSywsKEAgUGAI4AUIIdGhpbmtpbmcSDBNOqD43INgdOprJWRoM13IkhwkpuEpH4MIiIjDTdq3+VcfFdL664LhQMXtfR9JgONBUvj2SwlCSLKJ8AlmKCArkpGdHp252Sb8Ma4Eq6AosroOvWPhv+VXNUTuxjD4eabla5h/h9Em+NP6OGcGlM5pq/UVmEcOYZeSn5JkggQ+b/6VUCGBhAYRNvggXqnaX4ThimdJ/1cvW14SkhfD8jSVeb8+gKQAS0MjzhCApZ8pttC2uJYYdDm3zPUOI2xranQwEWnWAbVhJBW+XHcjM4n69oApUOPa+WMkcQve4+NOkwlWYq5dkbWvWXTxtdjWRlWc89u6vhmW5MNnVOvfnJViQ142PqyhhvTzmJoumpNRExf7Z3ouTt0IKhrg0XM5f2wbwNWIj9T7138L4w1Yo451tTnbdiaQjD0o6sq+HQuZg4ryaZqHDRE8q+PZt+2mLhTWsSzxkcne0w1l5yQEZBUgKH0FPeTteW/JwEJ0FZqa3DWrFxm7zIX5UNteO/tsZEPsJn4kCfFqcic2zTzTirsWeJqFBUd9DF/xnd8pQeMn778Im8DFhJPbehEmVqKiHvxpV1mAjRRCqI3KokKbATIlPvFihsNtRy2zKxQb3g2bfl4gEKLakvcTr6uGruxkMu9NeSVS2EK9JM455qSqFKEH2Fpo6LkMmlb7KQodRdbqXiUi+b3dFB5eG7SZawHgXk1qu0yYPlft6kYSxTOWaGnz0/RiNyyvnBU4VKieDXn9aoYn7vV/VHPXmgDcbERtQT37rCqodNOj0HO64ybkKpZ35SXR3BuKzKs/6QjNSY/ZVJ1BIUDum2Q57NVDQc2exkDSnSNE8YM/nqo93zSlVGWubP9BFPWVuGfCv3WXhu1odranGYTh4MEmEwrHSVwCjwzP8XJxgHln67v/+8EhqD4x4Q4ui1KwxwNFcJDUF7zttC5/2m4AwmXtg8mQhBOjjI0txSkeLdJtBUXc3fUgoOQ32Xx22fLWuM2gtyOYvoqjXRtcmdir3ZL+m0OwzwK4b3pKAa6BxGCXgfcoaejRJgbLLHPL6Yhp0YEPHwzuJTZQ4kzshV3v7358UWRqWu6rve2Nzjp9OdkYsZCBli4nFLbOYFnZ5m9cJ8AAg5LPQuYDZ+9OcpNy2i6u9/8HA8aAW7Vq/Wi9wEgQr86DJgkfqnmtuIVJ5/XII1zpmJkSViDn5z5IvTevxDvJkYhu5L1m90hZMljfe857yswxM8xlIV1/XrNgVuUm/DIy4rXhyBMufPz33/0CXGNTtgulMXqJH5G7wG9nq91HzvxEp4m1C8JXeO0nxd5jdBFflGaMkFLUlBdUIuW+eqgjQaBbRQhjoqOrEJ00STI65oULyUaE3VIT+a3Q8XL8Z5bu/otrybD0N8BH1KlZq3T5nTR6mi4YfFL7QpE59tVl1A0eb+YHuee0owtznj5dYTIFBVQ5J7nhD9j0L2ghIov100FFEoAbICXAptxAea8LbkN1i9ODcNXqYRb29Le31Cg28AO1uy66R0uTB8sopv5FANhY6vUSFdAjVLhe+DMRoU1T8OIKNvvm0t/CgpGHBBibwJ5gdaaN3EBiCV0CcfGUVXJ1DAO1XrLfmhPeBoZNpsgDG5CBCS+mfEV9/tFNkmVxHgbnohV1fF9deArDG7Qx8E/f1NXSAV9PP/Wff1pltndUFgJiPRKdRHWIUF3/8uL15NXkR1OMdkCGoTjOsspI55xmDCZk9hveb6jv4z4uLIz0EOVmSaAs6gq+LZUwm1IeHj4IF+TQXs2AIkXI/QFCUYsdS1D0zKuwSZCEdWypeaM8RjxxQPVHQRXdw9+bNKDinCNQVecFr57FvWN1ei7y/2wFZVdApYOv15D5c9HqrCAabYzqKGs5ZzRci385HO+Bi3CPaEl9oygHEGUttRnmpW96MnZ1tr7gM5ww9HfHhm8ziDFhcPdWBosf1fau/GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016y1odgJptTd6Ye2Nn67n2N",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kundin meldet, dass die Erstattung von 139,00 € für die stornierte Bestellung 1002 noch nicht eingegangen ist. Die Erstattung liegt über 50 € und braucht eine Freigabe durch die Teamleitung. Bitte Zahlungsstatus prüfen und freigeben."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2159,
+        "output_tokens": 453,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2561.6,
+      "prompt_sha256": "3dac0c11ae25b6e29ae64c69b5be57409451c12115d53e49e28d8a955f56958c"
+    }
+  ]
+}

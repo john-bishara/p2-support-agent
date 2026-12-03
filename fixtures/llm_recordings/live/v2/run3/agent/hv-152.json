@@ -1,0 +1,111 @@
+{
+  "message_id": "hv-152",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 87,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 844.8,
+    "prompt_sha256": "85ebce35464a5524b65b3ba52dd8381a244493c9323c28cf2dcc10dc70929c31"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 491.7,
+    "prompt_sha256": "6ab3ab0523e50bc0d3e1d4cde0866cbde4240efdb5a3ab9abade94775b02f06b"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjgcKEAgUGAI4AUIIdGhpbmtpbmcSDPuEeReRYHHpxpgANxoMm/uFIlk0rdsRTSZEIjBqpc/RUNYZ+Y4hFuU0nJYhY2zOIlxyA45Y3V0mpqL65L3lirv0tA55BOL4iDLlUkgqqwboFzMUMSlPfsNKpZtGXiwzwTzK1dOyrdsSBYjNef5IVHL5MNBvy51zDxOulqs86LfsLqln05svki7vkf6nbfkJSIVbkQ/4u+gIPi+/laMmAYUQibPEfXf9WkTosH6nz1Ob0aoXGdceERGdN4sPZXpUplT/68Ecuy5a5f+yKD9GNQKZY2NKSQFbzYLsyAD6dCxULjeb94CgzxrHBMUBc4TNFz2zbhGn3t5prsejLoqkPDLQzJ5aF+CS/y0p2eJW8+ru2lTvwTX776cFMEYFgaZHbJQgQ5tKPQx5UVve6SCelBIAiFPDwdT5fVrDKV2uYGJbXXoDMcZRlEADMc1T8R/ZF9Kw1AIy4EJDO43+zpsosqW1BcAJhHP0fIwzjADTwkhk4KJgT0N9auP/Il24u0seqnwEEkgRi1WjUzG8w16qiGTluNgy5JWgSrA7ICuzr8NREtAHHIkfPvXKM20/xlqoETVy3Kdzp7Py9vUCbAt3GBAPnXquVdB2HkmVwdlMMVacdSNT7BORIQXCxP5bkK6RLjGRgEgvfqX8ZdYfmb13eSI38/P2JDGAgniPJp8vPwI3iu2x+5Z14SbCMEw30jdqRiskLjBEICNDmPBWKcz73hVZod5QXBhhmwayXfWZyDF9QpoXE6Dw91vcugYvNLVWIOqRnzGIppsG/fWljPTgSV4bmrlNKVPqjhKkSSbVz7UbYC/Nkoon6iApA/0Vg2rEqbCWUgVbSf3H8spyv5JJgl2tb0333LDEWX1YKRo6hkGevNMd9EN6dgLT0+WY1KaPeM5PaJR/JeEC8eIoHPbYaTI4C+ktd0iKJWM2ntdnFFRemfRdtKq+rJvjWqdEfFRBp/cWnHJRcCZLC7Ap2ffhePhOl8DgOkcZNXurDeY8qsgrIlE+UBalwe2yEy+MGV1+E/fueGwPBIt3iLR7qwqbcs68/TRHbP2tjOqLk5f+atmStGfvyAlLCaVyzHJ1Mlv4huwAxuNDbxjJgmBemXPwYydvhXXFO8KvbTI+NFebZOvBoqfGzCuh/ScZMHh6qHnvEPJ/YZb2jJsoMe1zg/AkydpjthMMN7j0JVhpGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AMpTpqPSp5QtyaTPUsBofM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01JXqavy3hq1zBdew9ARY8vo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01EgYoDJ3NzFfmqg5Qo6kHGb",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Umleitung Paket Abholstation",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1323,
+        "output_tokens": 282,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1432.0,
+      "prompt_sha256": "38bfae3184afe82cc9318f4a54b0adb64ea2a8f42d992b5a621189023ee26df1"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MrcBz4RMeFv6YPRsNnfnLd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kunde fragt, ob Bestellung #1043 an eine Abholstation umgeleitet werden kann. Die Richtlinien-Suche liefert keine Treffer, und die Tools enthalten keine Information zu Umleitungen. Bitte Versanddienstleister (Beispiel Logistik) prüfen."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2025,
+        "output_tokens": 457,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2754.0,
+      "prompt_sha256": "07643e571271528eb5aad11546b0637f1230b3b84f522362e0081d2b6f5730ba"
+    }
+  ]
+}

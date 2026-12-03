@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-001",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 601.3,
+    "prompt_sha256": "eecad04d1ba0ccc08ab61cbce77cf751d58fc9b357121b780865b2a52564c83b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 546.1,
+    "prompt_sha256": "1a33b19ccbd88951d49aed1f3e6612e172529c5b765d7a02b6ba247fd643e12c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01GgvGGS5pAYE3hwL1Qw9x1L",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011PdshMQYHg7P2btQakWBf3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1379,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1448.2,
+      "prompt_sha256": "dc9b2219156f55e87f0b9543cabbb9cbbc0d7eea0569537cddbe140075be3f66"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSygYKEAgUGAI4AUIIdGhpbmtpbmcSDPENoeoaEqiv6JYaDhoMU3iWtczKze6u64vIIjAmEXGL8u87A4MuWQYeENevS0O2AVZreI8x360kjXvyZsvRuP9demZCEMzW/c7y+Ewq5wWsVtkJVwfy3C3rw7tioFuos+IsoBfIFlXdnLP6aZJBB9qYwN5umhVNCclAsOAMfpL7FLPXsMaFZlzLdho3z2xiJDgE5fdUBcXSvviPlBOoRVwEGraIEqXZzqzmYC/LEuMApn7W72LbuF0jfuJ3a/VL+Wv6f9MJH2pNiPQ1dMUE7trOsxl4lOl2HZFyRql7etb0l81+KWDb7iuTO8VLIsIEV+ENw+g8sMTXRVdJZGYqVECu9ht6mT+kcgXNCjCjrOvLMIhAz5Oj6aj7f7QvvqOrahnQ5T8uUaAN8G84KO+BFLMqglRbXUcIaHKnAnLW+d0suU7wC/FGo2is2d7BO2sJ8uvu3AP5Cle4RJn6FH1QXOWSkNYR0R1vLB7feh3Cx39jTVQcE5j9Y2Bo0psxTR38EMKM6+YN1JJVNKS4sX+XNzL1GhRCqxHftNIiTn89KNrZs7ilGfvXOBEhEsnxHYpzE4I12kZRMFHaBu6YZZou2qO3BkS0eTTMdHhKNG/Od7YCSyPv6BqkwRQeTNPkqhhmGiPmNLnm61w2yEApVR/zJgpuDx1nBnAOwNV+yL/C9hHVvsCs0m2ah/4BuNUactDGQmqh3e4JkVg5AqdAdDwxsVriI12bZlf3qawydtuBeMK/1cRvQ5tD72K39nkrIsy3uVggEVeCGWIa+5wylZlO0+9TK9NuThTjjElzfyggwoB32RRfel5XfzT/ffW9+d+lrP8YlTw2IbT2qGFs2rAQ4G5OD5HfxsiQKlBzMYUgSVpqMaIvitJ4yrxVuPbgqppQeEkSw87AandACN1+0yktCs09bvTTeVL80dSsxFQ/cRJdrdIRni2ohW2eCAXA8iCIFZXoVsv7flLNqo7zbx61DJgj0R1rWmgVmpEb3GjmbayKnDDlgkes0099BSvaaqoCRruxCEFKgVsVxrwru0PY8mwYMGVDXPzPuHxJEkkvYP+4Cqy87CKEuuVsh8G/DAyc+nx8P9NmKhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1043 (Trekkingzelt Alpin 2P) wurde am 27.11.2026 versendet. Der Versand erfolgt über Beispiel Logistik, die Sendungsnummer lautet BL4410430017.\\n\\nDie voraussichtliche Lieferung ist für den 03.12.2026 angegeben. Der Status steht derzeit noch auf „versendet“, eine Zustellung wurde noch nicht bestätigt. Sie können den Stand direkt bei Beispiel Logistik mit der Sendungsnummer BL4410430017 verfolgen.\\n\\nSollte sich der Versand verzögern oder das Paket bis zu Ihrem Termin nicht eintreffen, melden Sie sich bitte bei uns, dann prüfen wir den Vorgang umgehend.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1866,
+        "output_tokens": 466,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4310.8,
+      "prompt_sha256": "e75b76418d4205ae8b5a20727a8a6059015041f8eb3c27b4d8f574b1850cb431"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Customer can track the shipment directly with Beispiel Logistik using tracking number BL4410430017 (instruction where to check status)\", \"supported\": true, \"evidence\": \"tracking_id: BL4410430017\"},\n  {\"claim\": \"If the shipment is delayed or the package does not arrive by the appointment, the customer should contact the shop (instruction to get in touch)\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"The shop will check the process immediately if the shipment is delayed or does not arrive\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1157,
+      "output_tokens": 983,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4600.4,
+    "prompt_sha256": "5bddab0cc148d437be777441f420baa5e012f8e8289d9774ec559ccce9d707af"
+  }
+}

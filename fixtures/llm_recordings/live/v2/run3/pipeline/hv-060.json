@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-060",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 198,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 439.9,
+    "prompt_sha256": "c4661f0989239874b95ff804448024b15991be3fc644b9f0de1fe1d57796a696"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 444,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 455.1,
+    "prompt_sha256": "8e98f8bafa4c07aca3f353f76bfbf921f7637c04329e09af29b45e73bfca72c8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Order 1018 is marked as returned in our system. The return shipment (tracking ID BL4410183234, Beispiel Logistik) shows delivery on 23 November 2026.\\n\\nRefunds go back to the original payment method after the return has been checked. Nothing is paid out automatically, and each refund is approved by a member of our team. We have asked for the refund of €19.80 for order 1018 to be approved. Once it is approved, the amount is returned to the payment method you used for the order. I can't give you an exact arrival date, because that depends on the approval and on how quickly your payment provider processes the refund. If you don't see it after a reasonable time, please reply to this email with your order number and we will look into it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1018\", \"amount_eur\": 19.8}]}",
+    "usage": {
+      "input_tokens": 1153,
+      "output_tokens": 840,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4230.5,
+    "prompt_sha256": "cf81e023ea43566adfd1555e226f8f0e82338d66f35a0f2542674bb3bb415e1f"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Refunds go back to the customer's original payment method after the return has been checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Every refund is approved by a member of the team (a person), nothing is paid out automatically\", \"supported\": true, \"evidence\": \"Nothing is paid out automatically. Every refund is approved by a person.\"}, {\"claim\": \"The shop has requested approval of the €19.80 refund for order 1018\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"If the refund is not seen after a reasonable time, the shop will look into it after the customer replies with the order number\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to the email with their order number if the refund does not arrive\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1339,
+      "output_tokens": 1578,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6862.9,
+    "prompt_sha256": "6af1b194e9c7920b00ee02343fd3d0b500bb24653b1b2236d197d689fc190dd0"
+  }
+}

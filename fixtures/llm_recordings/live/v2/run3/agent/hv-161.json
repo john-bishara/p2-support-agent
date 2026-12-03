@@ -1,0 +1,63 @@
+{
+  "message_id": "hv-161",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 252,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 546.9,
+    "prompt_sha256": "258bd4e761d11348ae1c94a9d9b163d1a33ec0fb778a61c75d63fb9e951b744c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 498,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 459.7,
+    "prompt_sha256": "34c87010290ec6462cc7cdde4d7bf70faf00f1d0e85f6cadad5c7ed89067683c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2ggKEAgUGAI4AUIIdGhpbmtpbmcSDNrg5p2XvWvMQVp/5xoMfJNcCv/SIrGP7wJRIjBJwXH4fwlpADAylpWzH98y8S75n0d3Tl5busB3XPYm7muWSlNb9Q+HYNu/BlYW690q9wfdOJHsZ7ivPJTvPdKIuXYDs+FmojKPcoHNXAh1r73OY8mQ6RN/poMsseaxFtCjzXeGI9Qa87Fmde7tpUvtXnUJrDphIZDDou9XCOTEtm9PnT6Vaq/lb9xoUrvwZKzKUukSXDYRnH2wtPsdM0kqXuUEU4qEuhfLzCynWmzsSuuIgDnGVZGVhdXfK8xHqVW4ZBcjDhp7o6sxwC2cBc7C7Yg93gjmjqCXmNba1WJyFDPO2Ghlaz4l+Jr9c8c16rqwZ9m7de6i3x7yLztrJT+p2ECcZlXolqnRfQpbbkNv1OZQe06r6Pj6+62nmvu0X6WxnDcLw2KJcztvqLXQl8cT9oiwHNS3I4TCu6VEF8JAG042hEt8CFyij3AxCF6h5Gj9ZO8+t8S/GUL2elWANQotQeOHF3vAqWPyRBRmGXEfz7dPLGMom5KMznYnraYgLV5HgWBTVQHM1HCgQrE3ZzwK91wXJhyPcNTiUMFBmm2VZSQCLvGae7br/LrGhNhBTTZuCEX3buAHxdiLOxwYLlZ48mpXkuiSG9WKYDn6xaJ0yJKpynkC6L1Wv+DgQhCvSZN093QEx7GWshP0t83/onS+q60dn0hYoQlgf1LYjSDspCPUx8EdbiDORqjuiTZLPiab3Vcu9bGUxLbRryIPiT3xhLd8DTURZX3TAUQCXT46/eMVA1TEHwLRvhVASsmUnp8gFdq96XyAykQKzYjTDi56BErYBGPBGoojClnZwL1OVYFYdi13o1+qGATNkFe2kVkxSJ1HUVHRdSSF8rMFgJtwihEEBoRgAcWp0AtuG6kW9J5OqsvUKLlDcutMlQ42FO16YnlXYkdKkG7r+sGFiuCpurlDXVJvHeOB5QSHkv/1cm2BgJeXGxxHeO30EscBh6RFvXqION0ZlEpwNr0L0FdPS9Xa1Vf/hJH+/lNShwrn3NdJpzWs6nHrRhl7wbw9nPVUVyDVy/P4EShQ6hG2JVc1cfIg82oE8MFVaMDorAnSXej2xtEUWt+JjYl2U21l3vzej/TRrrB+2daXM7BUhYo/yeYEBNf9EuLG2IjvWfS/1ck9LwnR3uqsHSOWkqOBlXT2/K/x+1aRoOXv1PaxclMw8M2UJWz1qjVwx2QRRv0Kb5emxWeBKg8zvtkJl7UY0iFMGuvuTJ91OyUP+jyAgeKd8/VwqIL/leVd7qAFZJVzbJz+1PStX+Sw1Y9gWDFGKrcHSATHnTv43+j5qcMy/OpF16TJeS0ylZvPmepgC8dRM+aqw8Lu5wYNV+BUKed3KvgtFQvJ21/dMx4bA/OOVolAfg4qDroZ1+CKFZvAcgXP1/Aln7BVjJ/4XnNu8nk7IUdyM+S8zRO6XGUNGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Leider kann ich Ihre Bestellung ohne Bestellnummer nicht eindeutig finden, und über Ihre Adresse ist eine Suche in unserem System nicht möglich.\\n\\nKönnten Sie mir bitte Ihre Bestellnummer mitteilen? Die Nummer steht in der Regel auf der Rechnung oder in den Unterlagen zur Lieferung. Falls Sie sie nicht finden, reicht auch das ungefähre Bestelldatum sowie der genaue Produktname der Isomatte. Dann prüfe ich den Versandstatus für Sie.\\n\\nViele Grüße\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1375,
+        "output_tokens": 461,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2684.7,
+      "prompt_sha256": "136050833884dab5730ef89e63d047d17ba076d57342f2b1b1cf9558d6360aab"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer is asked to send their order number (instruction to the customer)\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop promises that an approximate order date and the exact product name are sufficient to locate the order\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop promises to check the shipping status for the customer once the details are provided\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 772,
+      "output_tokens": 811,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4125.5,
+    "prompt_sha256": "c60e87617ab3bb2eff7b210ea841389a1d04b5c1f22c34cb31db1e39095ab8c6"
+  }
+}

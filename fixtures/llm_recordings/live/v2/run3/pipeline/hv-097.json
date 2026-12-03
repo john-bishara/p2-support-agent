@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-097",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 428,
+      "output_tokens": 49,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 765.3,
+    "prompt_sha256": "5bfbca869885cdbafe76539f78edc23e66816597830080de987358710f10f8c6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 674,
+      "output_tokens": 81,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 861.5,
+    "prompt_sha256": "2c7540c0de8b8299b3b97869eec5f4404812dc62c6c2490aa76f9974331afb2a"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Rückmeldung und dass Sie bereits bei Ihren Nachbarn und dem Hausmeister nachgefragt haben. Das tut uns sehr leid, dass das Paket trotzdem nicht bei Ihnen angekommen ist.\\n\\nZu Ihrer Bestellung 1041 (Trailrunner Leicht, 1 x 129,00 EUR, Sendungsnummer BL4410413533): Laut dem Versanddienstleister Beispiel Logistik wurde das Paket am 12.11.2026 zugestellt. Wir haben dazu bereits einen Nachforschungsauftrag beim Versanddienstleister gestellt, und dieser läuft noch. Sobald wir das Ergebnis haben, melden wir uns umgehend bei Ihnen.\\n\\nÜber eine Ersatzlieferung oder Erstattung entscheiden wir, sobald die Nachforschung abgeschlossen ist. Eine Zusage kann ich Ihnen daher heute noch nicht machen. Bitte geben Sie uns Bescheid, falls sich bei Ihnen oder bei Ihren Nachbarn noch etwas ergibt, z. B. ein Hinweis auf eine Ablage oder einen Zusteller.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1714,
+      "output_tokens": 1063,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5947.0,
+    "prompt_sha256": "3eecf626bdeadcba8e0f5d452e397bce49156f3c9924aae2095ae3beec99614c"
+  }
+}

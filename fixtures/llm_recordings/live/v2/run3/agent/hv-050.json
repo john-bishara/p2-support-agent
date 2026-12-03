@@ -1,0 +1,133 @@
+{
+  "message_id": "hv-050",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 252,
+      "output_tokens": 62,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 673.9,
+    "prompt_sha256": "f2f9cc928c1ffd491d36479b8069109bc9ef07414c118945ed5a0d366df7c219"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 498,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 508.9,
+    "prompt_sha256": "9bd3665a2a1a0ded0fbc1a8ba14ee2ad60faf879e375e12eb47e76e384de347a"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS7QYKEAgUGAI4AUIIdGhpbmtpbmcSDDq7yfpR/wEJAoTbMxoMn92fa3SpfWyY1UfNIjBSdQGolFrlr6VLWGCD6g8ckmk4qFiDic12JelBrn6JoP6PGODbyPEGU1/mapRRJfAqigZq1ZXh0rfFJDDCwiQNWde76EZ+cjQ9hwetLq1vGR7rUAJwxXMwvGAqKJ6N/mDZx5vsmibT7vBgNj3ClyWjntlPF2lrNT1dGbb/kOsxk5gS8O0xIdExGDFfr2gKYaAiyO7FmFmmvFlQFM1l6r6lsf37W0StCF4BNBfcARVei490YaVCsbqjrIMHe31DdNI4cEToeHi60FGEgLYZnceOWHNIZrBTo2ZGurINbBmplTaojjq+7a7R6ML08SyotZ6yBNAqc1u7VtIjtvaalv038DOV/upLzC/d9+2Xbm9ha+5hKI0KmNLpeyRbYKboGeUm7WDtcSme843y/OID7vxMTiqJfzehL+kjJ2lGDXapj6fxrN2C7pU7BqoixIVwjY+jnozHfJxABUkX470texSlMDwKFVOMSUGV7UpfCkaMMQrsC8H+P9B7KMSFADh0DRfdamozBFPXRzkK1N72tkWpg7elh+RQDDQhrRiRTbfKiv+W++MhbVzUYQfIwMA4G6RJSx0KDtxRJB4BoZ3N5ysuLLWwAWq8zbAhUcZYEKV3Kg7lFSxSTHxfMfT19NhJ0EEAl2xKyVfBEeJd2folOs0oZUmUTVgPatzl6P+0A2csJ9eca7oRQRZwpJh3d2kidSnqj3W9fO7nv1OBXY7CjoWlDWoU4qM7w/yUzRpwV2RcMCzHLb9mZsve2+Q22dZTfmrWUlJKhhUVyx+iBXvveTUNA4KJ+XZ5KTvVL3UN5+2/Bta9VmurcLdDHluN/iAmhZsXlULbpZ/612w7SEBbluvNPaz+whbnC3DPX+bNqIDgccbSlCCt3WfEXw8Gps5dw/7GZN5iaCJE3v5OrZlC/4av2aiTpEuY0FY2T9gPsnsL+dLsKev6rFad7IrcsjmPJVkaI72KXdnbfgZ8mgyyU6YdPmbbDkLuQ1UhF041CZ+FW416Q4LafQLFr6rB3T1+8JXwT+xGnm6CWXW/etCZHBs1T7nG0QV2yfNLA8oZQ8DbsiJElDagjNh07OgbCfMA3DnokXmHLkbJO/b58ScSGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NtuGFGCGiZ8so4VaPLh25s",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1019"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01QJ24z5xZzXVzFsGqxbywK3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Reparaturset Isomatte Loch flicken",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1375,
+        "output_tokens": 230,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1367.5,
+      "prompt_sha256": "39b53c57d64d82ff0eeaa455b539050f9c6eb485d46aa4d2ad6b7ae6e8fd3b6c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSswcKEAgUGAI4AUIIdGhpbmtpbmcSDMMgqKvYanyUesgWqRoMot2AIDEid0JQC7YaIjBKZL+66Fq8QmwkggK5kNBoQSw7fsGZqiEv7D3p519YN+mh/focUs5veMo12DAi8ZAq0AZFDmj+z0yb1pNSFJh5ZuIKCQoGrPeYBhpEFMpt+umoGyJRJyw8Oz/GTU2F5mCE+rRCpYHNGqFvI9jyQII0LjT9OYFXqLHwr9p/bkxirTSELCIugwV5liW+bu/jU9V3Or/QAzolCyMMFXwMvaLq8O/psVybN+aQci5Dv9G3gwR4XivfwEkI9xmOFfbknRiFHmdGDl24FXMTu4mw/6Y3XlktaJsz33R1wbzZF+zLGEQTmXDk8EZL3/5FarFweOkkEv0dV7z0BHfzbpsPX8osOy8OMUPw8z+xl64zT9Wy1Y3qCVZn+8HkwfaXhBuGlo3mIy2JW8elUsR5E1UIFWOV1yOyZx765ywwowJhg8F6S9blE5b6ur97sycL65ZjbsroBE5HyTctUOEoW4K5O6RhjiJO/iIjYw49/pe23JqMOGJ+sCb0lrzgaqCgVbySX20ENBgvV6j6kC5/hwSzEqZKL/m9ftpKHyGoo30aQCZLzYsKWij7znoiISd3LLiMfEj73jeqDnk+PuP2lgPPFznWXbX9VIanWHerpp2qDmVdBolnIa/g7TeNlIoQFfASW4aLfJpqnMtSaxyN0QhsPKWctvraFTX2gfdig14VBqG5NIV/qmKkn/2j2R+rt9kV9VvuPo7oxVsohuE83fyCv1QnU82jx6ynFCGO2PsvHKXbKuTSBaAdl11heP1s4d89ELhZfNXL05Ubbr9tWn9G+7XgAY0dsCFerD/M3SHcZ4cfKhyEqNUKX8Xl3oJQonHZ4T9dtHDW/ABZ0TC0pNglB/vlHMIugvSQUz6gpeZDeyulZNlhNgr0hanaDhNgPe4yweA+w3eSqqX98GWneeLMt937JVRUd4071YnxPZIk5zikTYmlf8GPssNngqiykQd+icJR7LRDZ+A+VpXLNHh6+fn9gAdFjl8ha0A2rHzf3/vCjSBb1R1gnUWrgejNA89lf3l7BsftXjgbuvdKQ+FPX/qsWBsenmrvFrUuAE5Rb9CIDX2brcb5sWsc6Hdw6otOOFWdgw4C5uVAX//K8NK1MWF4BHMT6fg9O81YTjF1x8rfGoHR2Doi5dX8T22OJTbg0Y/95Pa6CaxaO9juRoCHjH2XRXp6MLO7YhBg5ovpCRFUBrF5UhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018cdbrCcMw7BoT213pYAntv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-MAT-015"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1910,
+        "output_tokens": 150,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1178.4,
+      "prompt_sha256": "03d2d0fe730a60892215ebfa28a85ecdf976b2e167cf45a2aeeb77222e2d7aea"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS0AoKEAgUGAI4AUIIdGhpbmtpbmcSDNzMpb0e1Za7FMgy2hoM4comxCZlm/TUtTcgIjCvQH9YYuj1PgdHLvkSCh1K6UvsiXmIU35tC83kdbmb/falY9a/K/IRkiF5tgMQ3Gsq7QnQSCA/9B2CxRra805hUKjonaflFc6N6lCax+iQQ6gcWS0BczUSblsCTDXlSKsYQyDCg5zEBEvJ0ZcerSHpxELqd+SfJVEkBIo3b2Xd9PX1fmHbfRQ7oi2hKrc0BUsPXk6D2dAzSv62jvVqa5dUswl5KVFGgRr8lCOTKoIJBUJRJr0207pwJFwH+ySAoaOcEEU7Ug/KPj39cPADHkMaEX291613t5cSMQcEkWkvr2wadq0fAbXTbADby0rRpjmCVVpvp6PDJ0c0SGmGC3DjEAq0yjFB4DCKGSCC9FwCIC6j4xBlCkaOKVqaKo6AYI/p5es005Pl+lFqDhek7uUsXpK8yutj8+wMUtg1qiPukHRFwlycFxQdOI6ciCdH38YKVnsid7/iWsCGnL/CHVnolFWSflYfUUj65Gm7yrAsKOJl4XpTNzgqCNgvyuAamhOPUoj3DTEqLYabdwjp0LIgaz9irtBuOUREhILffQEqnORyksr6OvickoOnq81i8lVmo61HWy97D0zMJGz5hdgdd8s8hqsjHv4aFNVTaek68HPnnzOX82Y9YDAQCBI/C7JQt0UsP1OIGSJb4cbzkGUJ2J5YUVaecYJSzZGTqRiB9mOipjn4gQ+XUxQEq0JwjlruR9zqBeYP21kqsPXcWg0IQ1/E8nzzCkY51Sgfxaq8Ti3eH2L8vUYbpJDnqIvYbYnZiaPxCtys5TJJ+NlGJyB5jCXncH0NdlXeeaTkBZSqHT2Sw27TLgi/B+kpzec2+4Nuktb8MSqfJ5S9LaeVc3ILNjAXwLMWnZoBYXZyhX08WHtUeObTo+6WPsIqLTUDAFWHWCg4zwoHmaSIheTp+ltfv0I2nSKFDTqi6I38esCyJhKSD/vHFWtKVefimvjBXbeBjCRAuINoIOOZWDq5/V+LX5GSiky6yIE5RYtEpKnENLdjXssH/Br87/A5j110lhD/mSK4v86YRWytGkjzsEoC39rGJeV2MrwZTGiwEJhjt6rO9c0m1JllOcRTl11znYQTYthrCrY/43tHfEnG90BerDqN6FNkhT4r1vftveKZXfVdiTB4QcxEoOd9u3t/a3Bu/Fq7A6p7AsWr99feRecRBjwtvE41cRVYv370JQs6DHK+AWrkX3gkO8RbQlJ02wMlu5MgvgZAFsTg2S9UT7oqiiA3N5thAtiBjIDe++0+t/ApTsbtKHr9xHbV98Yb9nntG2CZunJT1OJj0Wyef9BT/0u9++SxLZs+VIlojnub4xqEoW/V1/+Kd+G0eKYm25e564/KTiXHWDvdIVRFKdfLRsqGnea3niv6U59RCoZuCZNA6EOAHv23HFck47Q/QnNUZ587cV41hHEq3F2hhz97D9nsUrAAQkwICDncFQHpS0iXEFBN4syGElbzvKp1I0bnaQxiZpuLTWls2RZAXyoaF4H1GSyB6vRFs8xIrVRjyX8/KM2APm8ZTZ5I+3lNN3p05E/6XwiRVq+S21N0h2V1tJ72r759vfsRECWY2I5jYdUdMq9WMYY4OEpu8AaggKYRwlWJy6WJvCyUlScQoLom+76YXfdXMhyrjAo9b33EVo10Enzy4/OWRBsMjKh5G+oNTwFpcrSAplyzoxmB6HtEyeGRE1ZUdsBST8BolEv2Sq8M4aeMOicNitXcjoOWdAjqljdGCxkLcout8swptqAKGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dass Sie sich um Ihre Isomatte kümmern. Ich habe Ihre Bestellung 1019 geprüft: Dort ist die Isomatte Ultraleicht (Artikelnummer BO-MAT-015) enthalten. Zu einem Reparaturset für diese Matte liegen mir leider keine Informationen vor, daher kann ich Ihnen aktuell kein bestimmtes Set als Teil unseres Sortiments nennen oder die Verfügbarkeit bestätigen.\\n\\nAllgemein gilt bei kleinen Löchern in Isomatten: Ein selbstklebender Flickstreifen aus demselben Material (häufig PVC- oder TPU-Basis) bzw. ein Flickset für Luftmatratzen, das für das Material Ihrer Matte geeignet ist, funktioniert in der Regel gut. Bitte prüfen Sie vorab auf der Herstellerangabe bzw. Produktseite, aus welchem Material die Matte besteht, und reinigen und trocknen Sie die Stelle vor dem Kleben gründlich. Eine genaue Anleitung zum Flicken kann ich Ihnen aus unseren Unterlagen leider nicht geben.\\n\\nWenn Sie möchten, leite ich Ihre Anfrage an unser Team weiter, damit man Ihnen gezielt ein passendes Reparaturset empfehlen kann.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2204,
+        "output_tokens": 806,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4296.9,
+      "prompt_sha256": "b635198d64c8b0c10b68652e0c693e157e7a6705a8d7d3c2d11fa8a0f8b4f09c"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Will forward the customer's request to the team so they can recommend a suitable repair set\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Instructs the customer to check the manufacturer information or product page for the mat's material before repairing\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1409,
+      "output_tokens": 893,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4281.3,
+    "prompt_sha256": "5582fd43deb981475f27d6da1d23ba57a898c7bdc3aaec6a7f7b6113e10f272f"
+  }
+}

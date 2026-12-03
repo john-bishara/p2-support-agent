@@ -1,0 +1,122 @@
+{
+  "message_id": "hv-042",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 125,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1011.5,
+    "prompt_sha256": "e8ce69beb83739b097f6499f355220ee646819b96359c73514b6c922068b2aba"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 462.7,
+    "prompt_sha256": "b011d4dbc839ca8dfb6da4a373b2a9e3d26c3965513685ae79588935de131d02"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSkgcKEAgUGAI4AUIIdGhpbmtpbmcSDD8v3ksaFHuE8Ara8hoMzUAxZmHZahT+ZnhaIjD51XgglSwkTfCprvC9tAKTB+zK+eCoYqav1bhnPCCGX+Yi0vYKmaa+1ndW/YD9cssqrwY2+qFlSFQMrRHiQTCHzP9TM0x4QYvCxsw/yqqVxiJSplOcuOYZoQJoHojLX7ygMTA02/1acQjBv5Gx1jrIvQxnBHucNiX0er31TjIhMEeRACR3F6L218Eahrxr+7SUAflzRbJ4emjZ9O7c+RExCtIfmRmqoex/kPrMWsoPey2tI2hJNaxlVO6aMpcJmOAWP4HmMWoA36hOZR/uaAjRwzS/C0UvvmmAYt62ghKOGOjvCWhy4XyRqmO0z7eRHNrANMR09CTJJEh7W012KNWv8rmATfASIbvFsaoK4gurO26Ni6rzAl1ow1FU53QdhNV6ee5BaSEiIr/CrBuwC5JR57mQVuDpjEjXt/CjmVbgUT9r5HyaBCS1+kDehJMqBal+rCzAFX/T+pK2oQlT8jx5Ur9NwY2h1b2AppO4kE3LA1zB6KPmGSaa3NoyWYe+tIwmBUpuEz5WqKtIOpKVb9KmXPhy+qVoR35/zWEdYuFLX/ZWsdiEl1NcN9EvFhE15J25xz2+TEf6ObMIQ4C3tFf5xro1DjaK6hLoUn6dOy5SGXuy9tVLLD103c5kTVZVuVxqchff/tI+4+RAX1azVyAIhSnNcn6+r4pygd9gM9VUnVOb5zjslnlTkCem15AERig61T80BRRqx44QzWhjrb9Cyvty9pAOLq3CUgHW/kBwCs3nOG1EYjF7pSimpf0W5zSshWo3pJz6WhG6Ujwob0o8uJ8VKIg5Ft2aNydVE1yDWO1hKdr5JfIDcY3DVBwwwBTiPT6HI5hHOK9GMOTPJsAylmVu1SlizeADubr+09XwG49GaRtrM8gTt8sTE5Am2AQty5sU2YAC2FCj6acLbyutCYp2FtapdPmVwVBc5mCabXFJX4C10X3FtA/53L/aMbPglWAdhxhN/i6uSD9AKuKyNyjrRvIIe8H7/ZtTWGH3VEhd4uGk7vRVbsFurKSPz5WEnD0nta8Vlfxs3+so87isYQcBhdJ8sPc1wdFNnog+4CluAtu+ADPhxTBRyzux/HrA/eqNKCwpHvJrcezfJXbp38wHe1yQEuz+B1zXPO1Nsue5Ghkjgu2a01GtqNDqIfrSTxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01ENy5vCx4kcRH9cZ5fwnaHA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1003"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01LDEhDP1xY6CFRRxZi8ZTaP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Campinglaterne flackert Defekt Garantie Reklamation",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1379,
+        "output_tokens": 242,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1499.9,
+      "prompt_sha256": "b2fc9df6ccfd46b370745d61b8f6fcdba5c577fecde852e73073a0a1b829992d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8QYKEAgUGAI4AUIIdGhpbmtpbmcSDHSECjkFUO+BNvPnHRoMcnqZxdZoWakSIBukIjAfOysxkj++nJSQgvwON2otTB+tokW2tOjXNGiPsQXSRyDqxAtaReAfaDaoDvM7VNsqjgak7tXA0wtc1VfHx7Q4VB57ONEe5Hl3zeok8MfF9EFkyI2s7ZBa1BECqz3LdHtrqB4gLQ7FbLVT45ynXvP+6Yi9NgPfHSha/AAZNye72eyBN1wGSWfuWQeGAIyzR4bGx35LmsMlHzy9rbnGxOoEUh7qYRJxlTbP3jCQLyoZH3qHazUrydqfAta8+LgnZK1oqsp10D93LKsnBi+AbBEF5A4CQiC4DGGxtyrwc609u/GXvkQxcFcl7NoFs8r3vTs8jT8GhVfOIFBbJFw4rT4W29bmbfjxlh/UZCQ11GvsTh/zieiOTDUWIozMSdRu9pv8FptIlHOoJ5x9dSMKuu9WpMMp9le6gG/x1oQaRDZ5IWzsBseKPPT4oCI7S1skC1He8MHUFhFLDTJAgkRPWfh35k1iKys/glrJp0StfE0cBqLNeaHWL8AuvHYcVU1gzaLyWdgpQCOZ46cGstY7tGBf/Y3igZxZg1zhe9qVOna1PQsO4Vz9PmJAMIoKgBl9FbpJgxchXOKfrSHfiq0m4KRAmsvgZL/UIhm22A60LIcoWpOuIovmHZPXGLDePCS7xgqexiT0l/k8NCmJqsk4cVmUoay9Swc022hddHhPi1HIyl4twVMdk3SmJKWv5js499QYx8LUTFh1Uyqu2NvULAC0Li+4koQh8WpCTTK5EodRcFg/l7iCKXe7GXK5buJqkOK19v2NiyRB3h8tMYm6SnFDf9qbhVAEYbj2ZmaqQ87SbBTcScB/0EA4bM2fqXtLn/6Qk1rzWUnfbuBDMN+8sxTn9pN3mVIyEDgbKmKJR22ouxRoz+6b1OBwfJyFpJOO/D+LC9Fbf778CUKWSaxooD3jRotP3pJWU8/Cvkjh3qDZCnkfIY+V9kqKJ4169Vt5jt9ivbUey2mfC6t5NTFwafTjsg4wu69WZAuzd2C2nLsoh8fFbTOUt5cjQwRFHc5s82fhHV8pWUj9OhJ+SF+w+74XrjA54K7DLaGMOl5Z/AiI+V1d7cxjoC6Yhjri8LFPEKBUFzemPM4RRkS6o7+dXFjyPRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KHMyeYohfrppQzTtVHxCWR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Gewährleistung Garantie Rücksendung defekter Artikel"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1922,
+        "output_tokens": 149,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1236.3,
+      "prompt_sha256": "42a2b5e5d1561f9867c34dc0329578b82ce320176a3fb7b4f87ecca47c8b97db"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS5goKEAgUGAI4AUIIdGhpbmtpbmcSDI7C/PCRIEMM3WG1OxoM9zKqlxKkCMggBOhNIjANURXVz8XOSZkIr1El2w6rQk3kGVoRmJrOJ7vA7b2xAFcqhmCQ0+/6Jzaetlykrs0qgwpW3Cg8BEFhslL4wUngWGVohojJ6mhrL9DKtZQ/pk+PCxHoTYQjXotyyiTyXhkUkC7L/x3dXjvFAlZHhi2E0eANG2rOLPIg5/79fWMmiTIigpc0jd+ZFfhxtYAkno5d6IleNaCcv0PdeJzHb80v4j6836KGN4F6Wlr6wSdJxjUWkqUEdgez9VnS+2c9Bf22dk6/Nc7NlG2yTpUuMmg4/jY3QiK08eB0aBeYlHrfIugvozWaXTTUyPvTKe9btTLtaV109LaWsJgEpv2CBRo3Hth3aLPMMhJlNN7GNnveEiQFkXJglU0KrZPc7+QRAwJLv7R7/B5CDfdRGRHyqgy2ZKx6kN/gqRGyC8WZVeBsBEBixWotm3thOM3X8HdlLxeKmlyL4LW0BCgVQy0S8OWJSmiqDihdLnBtOc9cDMj5KgQG4mr1lRZABZyJbLr8R1yEzoyp40tpoTzV5bTJ2i+GNLXrS5O1uq1Mn4l3U5zyeoG+yIbTjil/X6F3wupZEu69XJMdzqCdiluu55dZLodeiwAj500U75LcNgIq9dMDGVSolRUEYQFF2IEDcevXXwUWn9/CaAUDJn+uFtElLQYqKKcj7bXqTYCwQdoMjf3Mi4hNlfijkMcwECTJuH29G4sDI6CmTxlJe6qoAuKDwK1Y6JwSiNJHe++3pANP5sq7/1hgj70K6TFgytcduOtOOnzYO1Xh8QkFgzwBokTHAJzrWLDlYfFS8MFtrwxS4xbUxc9le0L08CfyZnaYP5BkO4dS07FXC+8vZnDELmFJUyxkEaqN1IWIukG+zDyqtZtUBbOxYvsM0YJI0WK8dkANTV5QHLeBmO26Mmhh5TV/Np0tc/ymbdlTX0n/8Y4c/3panwfSo3z5A6hgVyNmXtRXxHnKVmoo35ZWJEXK0+TrLgbMkIHyoey/nErWSwgIYy0i8tEUJcFXJpES+R9n0bRQxXsuQVUdllYkDKHaQluaU0Xgog0Vod7rCGjZOvQC61fuNv73i4hDLd43iLnrCiwBjt6DHCFOWCx1fS+wf8J68DmWESMfKeYA6tvjmybf6JB1B3IEXqeruVogwzLOD+vVBAqrAt1Ykov/8VbvI1XQgJy17S4alKiKlso6bRHifIkBaCU19Mp5UnHRLRqegA5eAPdj3yVOwRhpRsB/B43B7Y4soZ06UeVwYRA3zWG0wSUtQ+51CxBM5VUPBzNfz2qqnKOgzV0fagmYL0DgozmZNrtEXKG1KNqhaYDAs5G/oMqPYdxI03VYepygG1XXUPwDpypGRPlBStEfQ6BO8f2qDh9HuSbrMIq6wrmlPN3cXVmPhCaHOx9RgP5VabOXRQBu12VkIcpUSEUHVgQV6jW3i/JDGqMLQoe0rB/Q2RUHJHHxAH4rprfc7yFhvmze0G40Nncc7mZBKKjgpA4xvaclJFYyPhgVXEJjDLf3a+dviSXVI6Q5uZn8u3UavoodXET0G/H+aLMZw9t6C76PnhT+XOh+JbzhEN8lugRLFL1MBkMxFUCI2//N7ISGr9++jlo2uHPJRT8Ki9dfLM90dFLajZXbYBdwh0P/gnneSspWyleZlfssSh0CHuPWyOR4OJHJLO5weMKO9jrgDXB5wgb1k1G412nCXwDywfKA+uNK5CebGsFwGhxFICbfFHBX3alecUMbD8FNgg3lDhG/BYDzF9WamwO0zw1Dd8/nGPr4y1bSKZQks+taixgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entschuldigen für den Ärger. Dass eine Ihrer beiden Campinglaternen aus Bestellung #1003 auf der mittleren Stufe flackert, ist für uns nachvollziehbar nicht in Ordnung. Ein Trick, der das Flackern sicher behebt, ist mir leider nicht bekannt. Ob es sich um einen Defekt handelt, kann unser Service-Team anhand des Artikels prüfen.\\n\\nWenn Sie möchten, können Sie den Artikel zurücksenden. Die Rückgabe ist innerhalb von 30 Tagen nach Zustellung möglich; die Ware muss dabei unbenutzt und vollständig sein. Ihre Bestellung wurde am 23.10.2026 zugestellt. Ein Rücksendeetikett stellen wir nach Prüfung durch unser Service-Team bereit, und die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Die Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, sobald die Rücksendung geprüft wurde.\\n\\nSchreiben Sie uns gern kurz, ob Sie eine Rücksendung wünschen, oder ob Sie zuerst eine Prüfung des Artikels möchten. Dann veranlassen wir die nächsten Schritte.\\n\\nViele Grüße\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1003\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2497,
+        "output_tokens": 821,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3935.6,
+      "prompt_sha256": "5f28a4ae06213f0e367ba5efc9d3cf15887611dc3a8006e060f5c2d2f54393c5"
+    }
+  ]
+}

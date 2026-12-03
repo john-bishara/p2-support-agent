@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-164",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 336,
+      "output_tokens": 45,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 608.0,
+    "prompt_sha256": "ae44d2d7dcb6f8c1840944a579666d8bf65868533b7b3901b977304b5bd652f0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 582,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 515.4,
+    "prompt_sha256": "1896f0b790200107a056401ddf254a9503fb9dc8601a17d42f5d7c16aa113dda"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS8wYKEAgUGAI4AUIIdGhpbmtpbmcSDHjjDGEKm3RuyiAKfxoMthN9wOBgAxvCQNdHIjAa2FfGbeJRZXQJ+uAvqRXvLx0b9W3QWXSoZdjI4twMDcOM+sTbRw6uhgUGrbjn6ZgqkAaWzXxN5T88pWwqK90NLZu+qfEhbXVYkyVBQcjglBWrRMCKIbOT2O4uLjCm4isDOsjmIn6WaM36fiAvoMUBiIlblYngjuRQd9wnC44k22fa6oECRzkF/FVbHT3i2bTO6G+1Q2jGUCWK3LxcPg1CfVY+M9txLpBeAFlNUoMT3T7jXn6YXqAVaFFChN/jpB0cdbwxsZ3S7taJMZ1sdl8gC3HgOKHsAD5vG/Xm/gVMuiLWxweW6rdkyn53T6pJfv92OP+YNSXNGS4+VIozXvaWLDMtF+Pdfwm4PBnYc3dI7pVBjD21pf/c3XB3+eti4OCXwSkKD79fbRvWBDRFcWnCJLuW8fV0AikJ8cW0PEXN5UAHxu4ICxRB/eViDDfUVzsCbSAuGf+xUK4oo5m4KPNlUhAXndgx2ia3DtfE4XoQ6af6XSJVkzlxuoKWWW5l8+jRWX6KKIhYI3PGHANw8RufFvumPZFhz/dbjL89gpHgjxHzwWonj7eeIbwJ6rY44aGL0QYXxWCqY7n26vUKQ/Zx2k37sDj9ZOve+AnGurlMbrVR5h81J3Dp09x635ojf0bg99HXJnG+WZrdPMeo98oqDT/gei/KB0S4Mvq1Wde/tWpr6waRM6wRLXbMvgB/ovQNhm9FZ8bFYT/6PCtC3C9ZgMyUASh7V4DtGEf+Sq8qLyloZrtGPdrCojzSnHTznxuL5c3X1ws7EgZ7W3DQ5/B4QGR1vOLFPcgeNBS60dvpFe+5XEe7JvC17IjJpt3ZuAqHZgxRS8q9VnzmLkH3U/RnO58q2ZviTup54nWfJgPVy5gB2EH3B+ScQfLdJSFMn98ffRurxhd6nER6pXoSDJVBYpTBQl7YMjErbu9pAOXxgnf+ZfwuSGtXgSfZNXlkyJ5kEMtFbrZd5iaGXpF9Q4bfuyO1DNqbCXalGVRd3aEW9bzK25wQzPc0pZERvN01/pC4HmZQf3mJL9gGu9MIAsLq6X3CmbSIyVhw5PW4Joh4mxZOJLUX5ntay3wtHRXsWC7WVJ2UTfxU/u8dKGuGzdsYvjnQGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01EB47EhncpkF1hUoEkZadJi",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1053"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01TWANuLLWSQK6WLWUkNN5f3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "exchange swap different product return price difference"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1459,
+        "output_tokens": 207,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1145.2,
+      "prompt_sha256": "cadef99eebbbd69abe1caebc844f7b0b8ec2a3e81eb54ca7d1658e568a8519c8"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Swapping for a different model is handled as a return plus a new order, so the two steps are separate:\\n\\n1. Return: Order #1053 (Trekkingstöcke Alu, SKU BO-POLE-017) was delivered on 28 November 2026. Unused and complete items can be returned within 30 days of delivery. Since the aluminium poles are still sealed, we can arrange a return label once our team has reviewed the request. Once the return is received and checked, we will refund the item.\\n\\n2. New order: Please place a separate order for the carbon poles in our shop. You will then pay the full price of the carbon poles, so the difference is settled through the new order rather than an exchange.\\n\\nIf you would like, please reply to confirm that you want the return label for order #1053, and let us know which carbon pole model you want so we can check availability and price for you.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1053\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2220,
+        "output_tokens": 643,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3565.5,
+      "prompt_sha256": "04f491aed7feefa36811a572b705de2e0cc11c8135ac78e991ee5d8e7edf8e6a"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Items that are unused and complete can be returned within 30 days of delivery (order #1053 delivered 28 Nov 2026)\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"A return label can be arranged for the aluminium poles once the team has reviewed the request\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will refund the item once the return is received and checked\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should place a separate new order for the carbon poles in the shop (return plus new order process)\", \"supported\": true, \"evidence\": \"An exchange for a different size is handled as a return plus a new order.\"}, {\"claim\": \"Customer will pay the full price of the carbon poles, with the difference settled through the new order\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should reply to confirm they want the return label for order #1053\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will check availability and price of the carbon pole model the customer chooses\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1254,
+      "output_tokens": 1180,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5177.1,
+    "prompt_sha256": "43a0274844f0d72118fc85e51fa3a84a4613e6acaaeafb7688ef8b82c9a63633"
+  }
+}

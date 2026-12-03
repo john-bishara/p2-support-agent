@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-022",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 536.2,
+    "prompt_sha256": "494301bd5f654b604a1e565bb74fab98c2c9d4d07889c00a349a50cf89ebaf26"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 524.0,
+    "prompt_sha256": "e64fdd57ee545a23b7f64508fae79a63b06e21d5b90a9c14c25b7198845bf427"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zur Stirnlampe 400 liegen mir leider keine Informationen vor, daher kann ich Ihnen weder sagen, wann sie wieder lieferbar ist, noch, ob sie mit einem Akku betrieben wird oder Batterien benötigt. Ich gebe Ihre Anfrage an unser Team weiter, das sich um die Verfügbarkeit und die technischen Angaben kümmert. Sie erhalten dann von uns eine Rückmeldung.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 876,
+      "output_tokens": 406,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2503.9,
+    "prompt_sha256": "2ba0fb91e095d2ab872406e41ee3c3413d2fbcd0961dc8040f1986bf92d8d47e"
+  }
+}

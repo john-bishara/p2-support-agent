@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-086",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 217,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 524.2,
+    "prompt_sha256": "04e3b3e23f4261b7633f83163401b3e977a9c7cb5b05c1ce5b86644d1442c871"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 463,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.7,
+    "prompt_sha256": "12e7b36f6cc6e03c7ec4a5deb84fb1c6c2969cad27d7a7dfdf9c02720398174a"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message, and sorry for the trouble with order #1037.\\n\\nOur records show the order was shipped on 2026-11-29 with Beispiel Logistik (tracking ID BL4410373481). The parcel has not been marked as delivered yet, and the estimated delivery date is 2026-12-03. The carrier's delivery notice you received means a delivery attempt was recorded, which we can't verify from our side.\\n\\nWe can raise the missed delivery with Beispiel Logistik using tracking ID BL4410373481. Please keep the notice card, as it helps the carrier trace the attempt. If you'd like the parcel delivered to you instead of collected, or if you have a question about the pickup, please reply to this email and we will follow up.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1175,
+      "output_tokens": 616,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3381.1,
+    "prompt_sha256": "2d85bbfd19329ad9be8cb2e349beae161b5381db197acccecc944ae36c09292b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The shop will raise the missed delivery with Beispiel Logistik using tracking ID BL4410373481\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to keep the delivery notice card\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to this email if they want delivery to their address instead of pickup\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will follow up on the customer's delivery or pickup question\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1322,
+      "output_tokens": 628,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2923.1,
+    "prompt_sha256": "bc923b27f38872bc4b0224f2fc80687d33a9a8067192053a84147c24a5377053"
+  }
+}

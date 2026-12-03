@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-104",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 74,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 754.2,
+    "prompt_sha256": "881c75436f95adfd65dab8fb19294706a8cef8a38ed5c4468964e7b0af76a962"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 561.6,
+    "prompt_sha256": "ef151ddcea12be68ee427db322d6362026f222c0915f4fbc5fb0a0d91a1ba9b8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Sendungsnummer zu Ihrer Bestellung #1037 lautet BL4410373481. Der Versand erfolgte am 29.11.2026 über Beispiel Logistik. Die voraussichtliche Zustellung ist für den 03.12.2026 angegeben. Die Sendung ist aktuell unterwegs und noch nicht zugestellt.\\n\\nSie können die Sendung direkt bei Beispiel Logistik mit der Nummer BL4410373481 verfolgen. Falls die Versandbestätigung nicht ankommt, prüfen Sie bitte auch Ihren Spam-Ordner.\\n\\nBei Fragen melden Sie sich gerne jederzeit.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1224,
+      "output_tokens": 495,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2285.7,
+    "prompt_sha256": "077232e5ab15d87cc414cfd5cc3bd69006ce8b2af7ed1f4699132f7398569804"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer they can track the shipment directly with Beispiel Logistik using tracking number BL4410373481\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410373481\"}, {\"claim\": \"Tells the customer to check their spam folder if the shipping confirmation does not arrive\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1448,
+      "output_tokens": 725,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3358.4,
+    "prompt_sha256": "68d50c6425d7657745ddc8170e88171ab0d2014687e841a5180b1b243fd5a598"
+  }
+}

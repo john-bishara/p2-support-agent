@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-168",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 240,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 461.4,
+    "prompt_sha256": "091d51b8c64fdc70e887d111c45d4e0e9750a4ed9035681de14964ea00157812"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 486,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 509.8,
+    "prompt_sha256": "573ade38e1103f14e2e44380d16c15ec4e9c89f7daad3dec320a1b6cef69fc1b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1004.\\n\\nLaut unserer Rückgabebedingungen können Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Ihre Bestellung wurde am 9. Oktober 2026 zugestellt. Die Frist gilt damit bis einschließlich 8. November 2026. Voraussetzung ist, dass die Ware unbenutzt und vollständig ist. Nach Ablauf der 30 Tage ist eine Rückgabe nicht mehr möglich.\\n\\nFür die beiden Kochsets (Kochset Duo, Artikelnummer BO-STOVE-019) können wir Ihnen gerne ein Rücksendeetikett zur Verfügung stellen. Bitte senden Sie uns die Artikel in unbenutztem und vollständigem Zustand zurück. Nach Prüfung der Rücksendung informieren wir Sie über die weitere Abwicklung der Erstattung.\\n\\nDer Schlafsack ist von dieser Anfrage nicht betroffen.\\n\\nBei Fragen stehen wir Ihnen gerne zur Verfügung.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1004\"}]}",
+    "usage": {
+      "input_tokens": 1385,
+      "output_tokens": 1125,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5427.8,
+    "prompt_sha256": "ad5d4e0f9b15cbb1bb2fb52a4183413c4b686705503d8458fed6711281fe998f"
+  }
+}

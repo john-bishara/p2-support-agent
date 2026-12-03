@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-012",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 136,
+      "output_tokens": 80,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 740.9,
+    "prompt_sha256": "343779367478a433a566cd24fa8767fb51faaf8d2504147cc2f8869b70dbf7ec"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 382,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 509.8,
+    "prompt_sha256": "70c3c8feb66f535568c2479cdd81abcffcef47f169b4097d5e85e62b86ade9e6"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSuQUKEAgUGAI4AUIIdGhpbmtpbmcSDGh8aPNpeHqsepJekhoMF5azZrO2XiwqGpcUIjDR3qgHcoRuc8hIe692VdGuzG8mTrWzVYhHmOBKs7z0IpAw2ugwpfe+5c4ry32FEFwq1gRM9VeVcRgHf7f0yZHtGOtkwsETiq7Sy7L2S2JHjXotV7eRECpfLA6xpl+XfJIam9dSHocI6Ba0ZQFPwt9OJervxiLs07L2Svn2XUpw+ebAH75Q4A9rflF+QP3d/Gl3cCwI+5GBx41WyWehM/RqEEwTgVCFxWBhuGH3p7jjcSfpZD8tsfTcNPOZ+viX/1okTbU3t5PoQmiTqfMh5a7/hRY6S7tlQ4cgExKYKvYrNjtWhEFQLZwQ98J4SrT3zc18RxHPQGpbc2Hkix/pfhECovGqwpN0f2HbpBiILWIuUCqks3vKUQVXRYidyk93UjZnRRQWyzMH2yZkAN+kQPXSMgS4wGk74ZIjvgsep8LduA3PwSEFcfIMZUl3izfjaq33tBCamh84ecm6ce8oqWiYD0Wbju//jOlgzr7UwstN1iOBTlW0dOf9di2FC9sakIO60cfB5zcfcivJVnKTcB0o5zZQTZUqKBN0Y4chr+oXcTCmBQNAZSjvhpex3bRL5luLDUDDEYO+NMGPrc6Tr1i1P5bglAikJPo0ITFjuStVAzQ1jbbnuNO3/u9zTWXIZcinYFayt1Zbbp97DY0ASC9jqLPQyeKVoNPXM8cRYvjW0xLqv2bDOKhC/9pUi42oDZM/tfJ9xdEXIQNyxwQi7ivlzvjBQQ6WbaoSxSDbmcs910dpimyuPxUDy/r2phGlqiOwJV4ledziEQe6DCjx6EU8B+viuXgQTTJeG81benaSj4y1zSzhaRZugbPDy9Yf1RkkCkf89ZRoSnY0fpjPvo/P/KW7Gtc/SpZlGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SRSJ2AZLpP1CFh4gZNHEwY",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01DHFhEXB8yH7q2Frws3Nzfq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1259,
+        "output_tokens": 135,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1148.3,
+      "prompt_sha256": "4fe8437b4eded2f487d7c73af2adc93835187a5c8c02c6833a3bb189e0db59b0"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\ndanke für Ihre Nachricht. Ihre Bestellung #1052 (2x Campinglaterne) wurde am 28.11.2026 versandt und ist unterwegs mit Beispiel Logistik. Die voraussichtliche Lieferung ist der 02.12.2026. Ihre Sendungsnummer lautet BL4410523676.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1775,
+        "output_tokens": 186,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1272.6,
+      "prompt_sha256": "f4202f06976bdb0a0f2dbaae6a2636faa2f1fe80e12a571b3e5edfa683d24964"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": []}",
+    "usage": {
+      "input_tokens": 971,
+      "output_tokens": 239,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1531.4,
+    "prompt_sha256": "69ad07d5b5a34a20beea08f8b95923dad7e23ff0a8e4577b98b0d9c6e6f8f880"
+  }
+}

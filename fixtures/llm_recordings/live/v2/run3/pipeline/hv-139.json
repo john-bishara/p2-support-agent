@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-139",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 177,
+      "output_tokens": 183,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1358.4,
+    "prompt_sha256": "1547f879de97085da774bd2046a33be3028e492dcb966442858edc65eca58bcc"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 423,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 525.7,
+    "prompt_sha256": "d9a2f7b5923df0189b2ad7168ad30c85522a20d86fdd45aeebef9272516847d0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. Your order 1037 (Kompass Klassik) has been shipped with Beispiel Logistik. The estimated delivery date is 3 December 2026. Your tracking number is BL4410373481, so you can follow the parcel's progress with the carrier using that number.\\n\\nIf the parcel has not arrived by the estimated date, please let us know and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1065,
+      "output_tokens": 349,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1931.7,
+    "prompt_sha256": "55d2bb3155bf15c4c401566b9f71513575b414ddf4faeb720ef4a500ca1d62e3"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can follow the parcel's progress with the carrier using tracking number BL4410373481\", \"supported\": true, \"evidence\": \"tracking_id: BL4410373481\"}, {\"claim\": \"If the parcel has not arrived by the estimated date, the shop will look into it for the customer\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1182,
+      "output_tokens": 527,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2541.8,
+    "prompt_sha256": "8e2fb457e76d368f417b9e5b4f7fc073f502b1e9106c10b73a4d7438aadd98c3"
+  }
+}

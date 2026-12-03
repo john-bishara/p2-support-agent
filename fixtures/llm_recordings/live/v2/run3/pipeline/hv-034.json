@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-034",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 529.1,
+    "prompt_sha256": "55f2a0a8d7563171cdd2408d47617d85f8f8ef51e5fdd1c0acbbe175403df0f6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 536.3,
+    "prompt_sha256": "8e46a12e870e646cb1363fc1491b7e8d77d54c1d7d58312c475ad3aaa952f3f0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ich habe Ihre Bestellung 1060 geprüft: Das Trekkingzelt Alpin 2P wurde am 24.10.2026 zugestellt.\\n\\nArtikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Für Ihre Bestellung bedeutet das: Die Rückgabe ist bis einschließlich 23.11.2026 möglich. Da Sie angeben, dass das Zelt unbenutzt ist, können wir die Rücksendung unter diesen Voraussetzungen bearbeiten.\\n\\nBitte senden Sie das Zelt vollständig und möglichst in der Originalverpackung zurück. Nach Eingang prüfen wir die Ware. Die Erstattung von 129,90 EUR erfolgt anschließend auf das ursprüngliche Zahlungsmittel. Sie wird erst nach der Prüfung freigegeben.\\n\\nSobald wir Ihre Anfrage bestätigt haben, erhalten Sie von uns das Rücksendeetikett.\\n\\nFreundliche Grüße\\nIhr Kundenservice von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1060\"}]}",
+    "usage": {
+      "input_tokens": 1316,
+      "output_tokens": 957,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4594.6,
+    "prompt_sha256": "980309196425e08db2bff218b4219efed63d53a6b2b8d53ddb0c9afddac38b10"
+  }
+}

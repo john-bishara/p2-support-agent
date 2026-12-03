@@ -1,0 +1,28 @@
+{
+  "message_id": "hv-123",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 122,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 927.7,
+    "prompt_sha256": "6154eb8b7e14a5437ad2c38eef17a5820d0fc54f053fc092440d13d6bc63cfe8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": true, \"reason\": \"chargeback\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 21,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 494.7,
+    "prompt_sha256": "e328931eff502664b9f9e50cccc2f46528008f505b447826ae423c0cd37c3c0f"
+  }
+}

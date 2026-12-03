@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-084",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 254,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 469.9,
+    "prompt_sha256": "4410cbd66a3261fbe6d3597571cfae0e19c3577dba67b0ab93294524ed89f807"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 500,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.0,
+    "prompt_sha256": "2d6e48dc2d5fefe11a287ffa25fcc8e2d57aea3f6092119c41a3838f8024a299"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzQUKEAgUGAI4AUIIdGhpbmtpbmcSDAoZS8vTXOChr29FkxoMjhxWQlxIZcaGd5F2IjBvklSySiiR06/7mTM5hwRITNfK5l+9iZ7rvuJBZ3aSQ2QSTqjKdPOcl+tiaMuQh7cq6gTkYowp1kGxAf5ryY+Pa4/Xd36CI0lMl+64yn3aBlR2NkpB7UN5QMIkZfDHkOYUI6uOTdbnC9wv8IudtEjvgENvptiFdiYJkf/+1hVcsmKDg+PM+NkjuhnwnByGXNvy3ofdVR36g0fJKsNUzYiMdtnQMpwmDpDVxMrCZjuAfQH41gB9Ub9tMpA/kJfqZjhpfN8SAbRdfVZzwm1CZQivnKzK5hUZcrzOPePtYojW6D9erCVy1JWjp/CMR+jBlC/oWM+/ZMLgVYFh/t+sUOf4t/8JeaPT5Z1gyjJ4lno97JjvKqP/fhKYsXZ6VV9S2pTr52gvRybe3/FKoBTTh5Bcxtg3Os7ko6BzyKeerRbPWcuP6xpLgWa7H7MeGGpXN5UR9iemZM7vFjiDRAgEHD1fCHkLZFCVjpuPwV9EzZG+rAMC0O8vA4OqMFwQ/WBJ1t5JjT+eePODJa8uJ6bxvOvJQOwtVWsf7ScRV6PMMM/OVYTMutfYO+wcUAqFThJREvb+aVmwxZ2RC9vzt4s1xExJ2h42C6CS20s76RNk75k9XGtH1caFtJKU2OK7CXASHFAm9D4yFeDVM1Whk9Uj15+EeTGx0INOroWTroVHDBA8Wq1IXL5OMRKLnTQy344rh7wiaYAq/Y9seHWQoaTgquLbdPhHMZhK1AxON/QQapIfPuzwrtu/rvKrw3p86Z4H5SrVzUFVWm01jIHIXL6FPc4S5TCtMZANeL+GRiaJCU0LaLHtLTeH1OYvno/8zlHSyjiPpw7IbuqTAS/FbH3wnbYfQgCvC8P4NuOWgRs2trNVR8MPIk/Htz1r9S+YHpkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Ybvu2onikzzunkLT55tDuK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1022"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01RfAmA5toeWLwMhepvyFSQD",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerrufsrecht Frist Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1377,
+        "output_tokens": 184,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1126.6,
+      "prompt_sha256": "ae2a63861a6cffe70f23e4b1d68c1a289ad62b273ca09d2808483ac489f3d97e"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1gYKEAgUGAI4AUIIdGhpbmtpbmcSDF/jIRFl0NG8W+chMxoM6bj0+tHbUMf6f7/DIjAsr4Ya0wpvY6GYYsvTOstNVEY3suHUIrfZNS6SCzrAhoX+pscd8rD4UyO9PD/+x1Eq8wUB8FgAx865yvQ9Od4h/qRip9AZCzE8T4DBQ+FMPC/TI+MJvFYa0BJDPtaSA2mhbbski83KVsA+7nD9pzeD6HED4sfNtv+OZaHu3ErMp9R27/35NTTcQ2euEOgocvd0/Lr3X+KFnONLMnXe3nhXxEy0URDDkH/Xsz2xW/H0NSwDi9r5WjgMNMJkEv8ybSL8JbsXu6JiGxHYNCD/FEwDj1l1sgQ3PG+myaetmLT7hU9dRDy+GYBsZPlRrdLb16VHpUP+52qDicqh73ExlLWP6zeO8qrziiIeIAGC9IttK71MIm5X5rz1FIxq3jDK5sw7Z/QnYPkhOxH1YKFWeKvb8mHWtJjxOnYstpdSW7VZA4VZomOnfgdnpLpsj/YAAsLqbPVQvNT/XbWwDhrRJMwYvvLbrnvMy/ydP4AkhXKDaSyrufltHrTSx4ISp/U2ZomQllMB/EDQVarTKdM2DWWD5E8itqusodmuWl0wC3pozf0aeIRNfpgM+g6B/XoIm8kMoSmchJFsLhhpXprKaqX6VWzgY397Rch6+PCtsasaLnDPRZ5f8GYMwPtPVAq43HPa99Tj5reI+DPZT1Ac3IjTPND/a1NOrsHrHzfNHdVtTYe02KdLGQwprFBMSx37qX90BpMX9bQtnxk0vJg9lT0Qk4goZ6ZcewIvYELO3T4CxibLAcG3wY/D4nshlN+DJsCKwcQuTrIEY4g3/ROMNgXDnT4+uyH04VPbYFxfxQlFB1TVWW4n6HAHj4Mg3Sq82Ujkm9CNcY/DJ7r56fUmyY/oLm65lEPA3N+Eaku3BpWWQSBjTPhKTSJFkmgPCqXzPTP9vlWVAqFcrLwNznjqwdOTyBSYWGWj1nDYmDekYfboYyhnubbZG0NSHA4u2OUdKQAOavBhTxYQRvrLvxQUSCy+CDyQnkLJP67DTpWPykkqzyvz6DtRCUqBX3bH8pc4YnHk1b7CgmOnK+2J+bELwclIxpa5WUFFT232dzf8MdYfcx6sMal+kxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KXayec1umsda8zaLzfWesA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Lieferung Rückgabe Gutschein Rabatt",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2218,
+        "output_tokens": 170,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1113.2,
+      "prompt_sha256": "1fb31dad4bd13085ccc0310a1a80b4203213584661e2ee5a1da49de8d662292b"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ja, eine Rückgabe ist möglich. Ihre Bestellung 1022 (2 × Thermobecher, BO-ACC-029) wurde am 24.10.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis einschließlich 23.11.2026. Die Ware muss unbenutzt und vollständig sein.\\n\\nNach Prüfung der Rückgabe durch unser Service-Team stellen wir Ihnen ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Die Erstattung erfolgt auf Ihr ursprüngliches Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\\n\\nEinen Gutschein oder einen Rabatt auf Ihre nächste Bestellung kann ich Ihnen leider nicht anbieten.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1022\"}, {\"type\": \"refund_request\", \"order_id\": \"1022\", \"amount_eur\": 37.8}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2743,
+        "output_tokens": 890,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4209.0,
+      "prompt_sha256": "1b4c4413f5e968b731c83166cd28366d90f7b52ee2fa63097c6de6b219f4ffef"
+    }
+  ]
+}

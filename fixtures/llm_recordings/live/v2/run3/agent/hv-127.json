@@ -1,0 +1,134 @@
+{
+  "message_id": "hv-127",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 389,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 517.6,
+    "prompt_sha256": "21bcb3e9e8fde46b3e81ee561c7a2a7a7a8a1c52bd4db99d350f5d0e88c4c19a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 635,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 597.3,
+    "prompt_sha256": "928a5e3720965f58234fd41bf5c5c18a1ff419269096aff1209af3ebb7b973e0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0QUKEAgUGAI4AUIIdGhpbmtpbmcSDPiwjn5BIdo7+3OMvRoMfhLeShBEcmMe9k2oIjDceloeMwjtRyaQt2UShXEdNFhLexfnP0s7UW5NBCjy1BKRBdQonoZo0Dnbnxh9PS0q7gR5QC6lrQXKjnblMCQb+bGHVsz6LAM2LiFf3Gm6lnSxzM/OdkAe0xZYyVYACRHkbf8B+yVyQdZp7f3NuucvAVTlCvAiXrwM03JuFA4vmgraeaspDSXQ3Opu3afZ+Tjef2ZxRAKWNTYwQHuHn+xZZvFUfXyJ6DjlDtt2zs1UIBjkY4MkJ3opb4W5Qgdmpr/m5DEHuo5fpaqCE+n4elvh7uTEboUORbfpmuWHQzuaekR/0uJZrZOJI82Rxc3pHtl+BRNOQRCzxLrZBZMz54ou8bTHTnIbkgc5sQb4dTSJPULuZTKmuBTYRI/5y/uZqgvKFQs6ShYslGAdfS9FeShqjb5W6jc+8CUqI8At7iOYuCE09Is2ndnbryBC/s38/hcxKSXmCaf3Lk6qjTLCaA4mY1jxKZ8c4+VeyQuwG25PsEgJ/WhOXUdmrBdHFVk7nMPUw19hG/CBFwClzKPJYAIdIT9CKnkC/GnYwDrTQHuVEKTkeAsB8Fyz37pkwqDCN1qYtwIPY0x6ANA0U98t+J/FsPn547yaq3bPZEA0iRdrNPf5dPKHGzo5mQsICWBTlyAiKcz++yKLg/4TV+bOu7AjVuUaq70nsyIgq9XJSFbbQsHSm7aWHszccZbG9qjYgbZTYQVXld+6Py9RtQFkVXHTiC55t/YqNT9Ux53s9OtUP12gkcp69k+cxrNIfNVm1nKesKZ0dqZZNTn+KKA81wYDsfF+AwwqClP8mWdBpjzmLogR9KmJg9uVsei7zXpY0a9o1piWOHZhuCsKTjacSYTaY9gzuLIZgII1oWc9aSE+kyLc5WTFKMPsY/dk/dLzcBL8GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01ARAcBEfJ1RUkNUBnctjjmw",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1012"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01JXHXQjVqFmmyvE2uuVZmy8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückerstattung Dauer Kartenzahlung Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1512,
+        "output_tokens": 187,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1049.1,
+      "prompt_sha256": "1af22c9a0120a6e8473bba0a7a59b0996106c902a261e6a095455646e875e817"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSvQYKEAgUGAI4AUIIdGhpbmtpbmcSDJg8Z4vP86CawRo7TRoMQzzYUWW9Y1WiT0oEIjDy+Ldvy9YARXI7OtFIDDLnFxutUcibKydyIg1006YouFObz4catwOotW6IN0M3T9Eq2gVh5krOR7yCUjgukgpWbGyjhJp1iG58Cf/PahuOxgvLWqaj5F7dlOfd6dA1AsqDMwdxyNu4SWWCofAceP7tCLXh2ICCmgkHw72mngJS9vkbK1Xemr9gJ5tR/mbaz2yQGxbtmh6C3AMGXbRP4LJrjuZ9b/fjHNbHUDnL0qfunmnWaAc9y08Z8Vx/QeH8TKoYGz7N77TDKoTP0cbQyxlShKI4UzEmb5fkSLSWB4c3GEnUH1a9nUjxHVTbtf1zR9dEdiQGCj3mDc0QlKq/jjRokmXS9+rxqVYPLrqT5hZrNtjEWAKuDI1cGoIQC8M7ya2s0M4/oApM72NIBY6iXqcaThAKmj1KQd3a8wC107ZsDQVEh33k+Ol9gSFzOsOuoVYpuiHSzxmmSIqAIFZrXewqWGvYm8k/UwHUG2q4d8wJl7Gy+b5z/uQCxt2B7H7kqhbCrK8Atsu5609LMOWHFas/0w5wi9DyvP43806dBf3re3KKx8wWpicel/K829ofHNpGMZzd/uf/5Ec7xfK6mdC56SU/IwjjSAG6fWhY02o20xaznl/bEvfwO/mK0XTfA5CBrTyyg3/Ki1yj0S5zthxa/+MuBamaJ4ao9DBNjusGKf1kKxSrxTivtJIsEShhCDszAEFXWMJL1DzSGE+qmPYM/yK7JnVRbA/uUe2nAI9kpdGCCKH4TnrV4arAaDFRXAtaS2M6yAC/eco2V1lb8Glf850wON/y/nOfwWaEgfWVu7uRPu3agYwPLJkkv3+OQNU/1on9F7L+r/seipdWXvOod48l/7jDv5vw7+ub/Z2W5hToSVytQUaI2JfnadCuuHPw6hqr1Yn0k9JOsQLsGhmnkyUm2Vb576J3ZD53H4Em2tERwlXYP8T3ZWyKQUEq0BaCv+5kxn8EhmNDZTqUdPSCSP++IkNpsx+FyD4HziOIdQcCVgvVMA33FD+9Gh4q/n23tA6vdIIT69AQJeuFGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012C9VyRBmgwHMjNEAHTBgYV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Erstattung Bearbeitungszeit Tage Kreditkarte nach Eingang Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2276,
+        "output_tokens": 167,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1009.8,
+      "prompt_sha256": "16022629e57f2ff9a68be192d1ca49adf91e99f081ebdd72650e477a65fda9bf"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Rückmeldung, und schön, dass Sie das Rücksendeetikett erhalten haben. Viel Erfolg bei der Rücksendung der Trinkflasche aus Bestellung #1012.\\n\\nSobald das Paket bei uns eingegangen und geprüft wurde, wird die Erstattung auf das ursprüngliche Zahlungsmittel, also auf Ihre Karte, veranlasst. Jede Erstattung wird von unserem Team manuell freigegeben. Eine feste Dauer bis zur Gutschrift auf Ihrem Konto kann ich Ihnen leider nicht nennen, da diese von der Prüfung und der Bearbeitung durch Ihre Bank abhängt.\\n\\nBei Fragen melden Sie sich gerne jederzeit.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1012\", \"amount_eur\": 30.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2868,
+        "output_tokens": 682,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3393.6,
+      "prompt_sha256": "fec9e47876916a533ab379dc57ab09b626580aeb2dbcda40c94e4251f608f9ef"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Refund will be issued to the original payment method once the return has been received and checked\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"}, {\"claims\": [], \"claim\": \"Each refund will be manually approved by the team\", \"supported\": true, \"evidence\": \"Jede Erstattung wird von einem Menschen freigegeben.\"}, {\"claim\": \"The refund will go to the customer's card\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1711,
+      "output_tokens": 984,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4537.5,
+    "prompt_sha256": "3f53b0f77a1ce5e6ed983118cdb387a94a6e02e9a292bffe6fcc208233498848"
+  }
+}

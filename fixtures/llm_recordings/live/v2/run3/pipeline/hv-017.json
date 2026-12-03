@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-017",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 478,
+      "output_tokens": 119,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1089.5,
+    "prompt_sha256": "74147ce34e8963d657e9894a6102de1c5490c87b25ce50c798cbc621fd5e1459"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 724,
+      "output_tokens": 432,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2652.0,
+    "prompt_sha256": "ea65baf482dc71275ca4624a20a2e83a8dc29336eae4690402b00a3b89c3984b"
+  },
+  "draft": {
+    "raw": "```json\n{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie uns Ihre Situation so deutlich geschildert haben. Es tut uns leid, dass Ihr Schlafsack (Bestellung #1035) erst am 29.11.2026 zugestellt wurde. Laut Bestelldaten war die Lieferung für den 25.11.2026 vorgesehen, sie kam also vier Tage später an. Dass Sie sich vor Ort einen Schlafsack leihen mussten, ist sehr ärgerlich, und wir verstehen Ihren Unmut.\\n\\nIhre Beschwerde zur verspäteten Zustellung leiten wir an unseren Versanddienstleister Beispiel Logistik weiter (Sendungsnummer BL4410353455). Eine Erstattung der Kosten für den Leihschlafsack kann ich Ihnen an dieser Stelle leider nicht zusagen. Unser Service-Team prüft die Angelegenheit und meldet sich bei Ihnen, falls sich daraus eine Lösung ergibt.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": []}\n```",
+    "usage": {
+      "input_tokens": 1855,
+      "output_tokens": 1238,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6326.6,
+    "prompt_sha256": "831d66efe5d49a3d90c4bdd1789e1ecbe857701f6f1106bdec32bac6798e3ce0"
+  }
+}

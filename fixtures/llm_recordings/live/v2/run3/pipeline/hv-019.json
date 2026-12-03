@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-019",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 204,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 547.6,
+    "prompt_sha256": "9ea6e1b1b549155ca300366c8066aaa3a2f6c006a12befe7b0c5709435ef6b33"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 450,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 499.4,
+    "prompt_sha256": "cf692c638e5c02fc45e42418214eaeb785eb5ff1171c99068a018d2dbecec653"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThanks for getting in touch about order #1055 (Trekkingzelt Alpin 2P).\\n\\nThe order was shipped on 28 November 2026 with Beispiel Logistik, tracking ID BL4410553715. The current estimated delivery date is still 2 December 2026, so it is on schedule for the 2nd.\\n\\nI can see that the order is marked as shipped and not yet delivered, but I don't have the detailed carrier scan history, so I can't confirm the parcel's latest location. If you don't see an update by 2 December, reply to this email and we'll follow up with the carrier for you.\\n\\nBest regards,\\nYour Beispiel Outdoor GmbH Support Team\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1140,
+      "output_tokens": 778,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3844.8,
+    "prompt_sha256": "0c8362205f67b2f85d2c7f0ca0075ba9da85090211679add133a5cc76414ef56"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"If the customer sees no update by 2 December, the shop will follow up with the carrier on their behalf\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to the email if they see no update by 2 December\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1267,
+      "output_tokens": 487,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2404.6,
+    "prompt_sha256": "ccff674e01ca430bb4b99088e4799d14a925496698fa66f798f4fe88ffa031a2"
+  }
+}

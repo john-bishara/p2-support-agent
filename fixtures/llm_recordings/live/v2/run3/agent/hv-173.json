@@ -1,0 +1,112 @@
+{
+  "message_id": "hv-173",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 449.7,
+    "prompt_sha256": "e4f06536725513c4c4df97d00760e0e2145942146616c3c3ee9781629812f6bd"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 416,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 494.1,
+    "prompt_sha256": "7f9558483d3a49ec3de73d6739ce3a045e2ad2d73433c544c26f9b1a2d9b036d"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS3AgKEAgUGAI4AUIIdGhpbmtpbmcSDJigG6jB+6BvdHUAWxoMe5WPfiIjJbRRiMSXIjCx4rzTnzs/RqveE8/IAt5P2LCPbZh85QUkHHtF4sy06uq+z7FB3m57ugdv5dAbunoq+QccgXA/y0ublkjpDg6Bbwl+OdTE6eVfm4x641rAWDd7AXP6Q5tZRmCyFVTJUE5qwnF+yWbDzZqLWyz2mAwFZ3e4a2nLJs+LEQbxnEf8iGSkNFcFJENYwJG8gvCzF4jelNoyjS2Y98AznwzdYrdhRHa5RlEfbXpgHIL1NmqcRv07TmLPvLqCN7g7LorbnlOsr41W7hM3A7Pn7Y+em5KAqU3KMJFOCjB/qigFw+ryN+kS40niHltGuKmrC5NrbTLEQrM8Zw2L1Cr2cl5hTP1Sv12q35mHTYlIMHXIvrzlCpJrfR5xQkxprhlS/iOlrbKaeAP1WE7XFV2a085KwjBfqgD7aPyv0PzpK1BFAaPoXIBT+28kRTFMxeJ5NF0eq5jlSgqGL9W9CAJzjPAL98219jL8HZNBaEvMcECtuDaOTd/oiZCdisoZb7I/nfPcRYvvO56chZ/n4Ud+H54vMxS4qQfniqskKhTS2KMD/DFWt6B9n5L6F+uFeyw4KaV/dayJ6Rw+vwjF7dQOUMp1w1pVi+uRUrx+yKUB5THpb+YM6g5Tdzi+nF3u9nz1EkPAiU4wEnCpWjHU4bXf7n94xS/O7qtRxwb03zst/voEiAcS/c2Pc6gafYSMqlibAdoxm9LdeXCGtBugQtr3WnVm7icd5o4IKPlszd5gUYFmX2CW8gmhUaufYhq+0kF1PGbIM5bV1PFveSdN3CNT0KPAsYmH6MAXCz6shyko9hdnY7IAoV3WPN2n2TO8a0m65gfSStj8HtaV0KxARgDZVRqbPymIeGsflpVn86vmw5cmaQiv6rqR1131KLkAOI8yW3wxbcVcagiPN+lTJe+wPDs8MzW02V1Rp1/UVsViYhnFRuYFELBHKID8K4bdhNcdJW19JXvs7LNySp21pzZMks8gE6KG6DXKuApnyvtxkIAAeHerYWt3TwG/+PKD7ucBmCyabpWvK5tiDeoNfXa8S/JwMs/nNsFQISBDgLzHOpDkJojaz/SZHxMlPNKEqe9ngDmgMej94I/RirspQ+HA+cHgF694tC5jAQcUf0h0o60fv84xyKE/JW0RCoxssFf3mKeKs5eVLwGSVRGnpKIMxZj794L1uoxHebyL8ESzJ1IMmdGKiOvT69FnDMTy5u++8Xrtin0CKP6mQY+uk4Pze8NaRJwII1mQTlxkbysFSEWoJDbqPXSsvL4l3vGy/y4aLr82Na3fcgK08o0LAZh3pqhnV3zNxsAGLGk1NHCFBGj8T11bgmQW+f5W/LjeP4z6NvVfGbZyLueA7ydPkizk9VqSsBxdDi5q0GatXw2VNZ0oXh9q1MFdCRNB34VBgLvPjVckCzvDVJYGS2uaYqePgZAYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Fspx7wWB6BgmAmBKueRjMJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "Headlamp 400"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1293,
+        "output_tokens": 251,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1617.4,
+      "prompt_sha256": "a18349d7e6a9647609986dd2692e9c72dbc692dbc2092e8b1fa64e1b189d210d"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01CuTkjxHMx7FgCwVVGU4jUk",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Headlamp 400 IPX waterproof restock"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1559,
+        "output_tokens": 64,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 607.6,
+      "prompt_sha256": "2432233ceea82f72d9dc2ec1faba68d2d4883cb633ca741eeef35b4ac71ee14b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSiQkKEAgUGAI4AUIIdGhpbmtpbmcSDApMSzcKioAzm0LVeRoM7zUTRkU/WXSVSpllIjD53z1+ayYkHvpJ3KVfniwBg9hqQ+6c7UQyGCFQ0hBoVeofLAomRmpEA0Y4mYNExnkqpgjsTrsLHMW7YUTbzv2h9kkdYKNLVFH0NW4mOoPSksqYAVE2edJj8RQEZoJX5aP2vy58lu5TE/Wq/tJXKGAUEneQz77PpyLmVQm8sAUiYf/U29N04HOViTyHVQPKRTkzjujCjnXTukaQ9iu3bZmBQiFjyOEa4hS4n0sWOXoZQBGlGCUHWVvPRblYQRC5/m5CAlEFBfwnzT/V+UVbjb4TPw3pQ2ZESbS8NayPRHvgUG9bg1GfU8hLJuIwmXqX1KI7umAs7IaGoESjSwbAt6d1HjDUlGxt3ZQbbUJK+LZ+vrOprD+c5NYL6Vfny4UwL04scaO3Kb0WQrARWZTnz5L55mS3Gaj1KkuNDgqX2vbSpZGIokb94JG6JrNxC6ZNyzpt5gSVCJGTi6UEaAZHmFYyJYQLOeffA97wT/88jSBbotmvM2QdyiiLPye9+v7J4lStS0X/bePJcI6QL3ABL9fpgzFljUAftoyVzrYaPnqkFe5lQ0FUk0pkNBUkXV1OdXouVbAwIIsD6tGIdNCAUjIeHOeGqce6DEqkiVj8yhDlTcOhhcARmtpG+6c5Xes8MAIR013VgBoI1Xu+rRIfkYBYLo0DraNDRDJInMsgXR4fYSefyQwtVLzbQDswBFjhFcoT//AYwFi/M7+xT1ajbj2I4dQjQiGGndZKFkjhtibqg6Mbj9QHpMQbB2UYJ5vZuU+VTeoC2/uTyGeT/ue2+dRPZnZcA5LIFPS3DZNw0DVipH6TzypCS7ldetNgMCWSozDUao7CguZxDTRxkiXBcTK3q/UzDhT32xQEYyeFEGBNFbodmW+Bm96U/xOrn3iNNzH1AgDmGGJw6dDg2jaPD9s8kdNg4pqh3VBZszOEpC6iDYO6l7MXgYwb67UVrc0j6bzBGnOUqg9lWRSbLeghVVDW8wR9ovLmcBnsToFjRdrbkyaMnUutbmOxDayDGjw6tS9OYpN2qlxTKQBPuBKXlfW+9k1cT+8NhEbK7/2+fisOxJaLwM9VxmuARUbn2tnwi3daq1cpGg78BOTG2BFSLGWe/uuUiVQxIHhPD+VxmhhU4L2b6yN9JKkA1qucLAh8cmJJ6aDj0dbG6Pdk9Bag5EeIqVUfvQIm9WhoeLdzqHNNMJnyfUAsQVD5LtB33pox7a3ES7zAbdGDAYYQKe8A8h6j6koLAmKJD2x22A6KYZhus4moPQhsl0xs41RUG3n2pINjyCpUEtTnMjzhRmEYWaiJDklUVHNExmVmwqmBWiPlF58tvQKwmXV3+/IOwIFj18QoZWvQb/VpEdHGPVEsumtE2k9xjQVsdx3MLR57ROMWq7yago4Rna3jJcY/nfj2ioOJl0zsFnl2XHyua21WJ0FHyqrB9e31ifdKPZB1+CeQ/iV7UNUA4ZGB8L2qmuQDhU9g7UNEfx0GRIIYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AWvvSTGxGUnAFjuNiGZ7Y5",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether the Headlamp 400 is waterproof (IPX rating) and when it will be back in stock. Product lookup by name failed (get_product: product not found) and policy search returned no results, so I cannot answer from the tools. A human needs to find the SKU and product data."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1634,
+        "output_tokens": 296,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1822.5,
+      "prompt_sha256": "9010e59f07f4fe256d55728dc7952915af5c8743b24b0e6df2a67eeed1af0359"
+    }
+  ]
+}

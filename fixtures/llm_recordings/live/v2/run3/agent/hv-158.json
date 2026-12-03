@@ -1,0 +1,133 @@
+{
+  "message_id": "hv-158",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 228,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 449.2,
+    "prompt_sha256": "3917ec47d817abd9bc0facdf4f7d57e968eb574e202c18acc9e28402cf8a9104"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 474,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 508.7,
+    "prompt_sha256": "4f3fada919d5778090af635d95288c5a041e9d54c8a3c55846b85633b75a082b"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSxAYKEAgUGAI4AUIIdGhpbmtpbmcSDIK5FFWazigCb1UR1xoMB0MVjaoYoi9ibJjFIjAbSHJdDUD3ThYht5FzVariRYyuqNnhEEd92qpJLUOIP2gJP/6klR9En7zYwDVpn6kq4QVv7hHlqYqKgJoQsM3UnJtM1PUxI5smRK8NhTboJkeEGWDM0xsUTlvYwexfYka/nNjkfbjaiEo5hFxlVShSNXkjYu0aeeIOB0yJutNykQFEhK4OVQSAnHAX1NHKCnaB02XONt/hVrz/F0v6McFDRlgc/6t+DbFM5eSWvPp7w36vQ4m8D5oE46U526YX+JNPgc32XLIr4sXdf7lioKzU6QA69qh/Nur0DZLQteAlkcLQKflm3kfJDThJvJ3/vcaKpIwVgLaW12gQa4MWuDi1ixK/peTxrLVF2mCp07kw9JjQElp6NsfqFyQLsHDRIYGJ4N76tWgnDVla7UVqC9kNdOfF944YtlatpDA0xigNTEPQ0grgVUqlc3qkC1f52HAY9rS+BAulMHiySe4NbXVTFTfJ5MV0NUohcBKV+WvpVt10Lt0DdQ3FXyBYI/pR0iio245ywq8tPW8Ouc1zX98gbngl70dVKxD87XI6oSFSErGm8iMgWdKpHOslVcAKYx2T19nSVWdpdSa3rIgLAkKpmlq5upF7p4YZyJQFImr9eR27sDaoNW3b003hjqjVY3xHM+zpbMvnv00hgFRnQdAYbiWYYGX1rQz7dzztfUCidDRL7WC/KlyD97a+kI3x6dXfUgKOIRWpEDEUstc3KDNhkgPdKxmn5VmqCMIfnNRDIrRD1jKApLLu5OETAGwMRlh317RYoA+0Naw1TSHAoFMSMPIJOLPuHDwQ8wgW5bqq7bwgmytglxiZztWpBWLHCOnbLK97AtJWrBxw9xdz0ughgfP6unpt466OBrl51BYHeBWuQzh695mlgmm07ze4HmQaly70IUBPS1KldOrijlNtRyiBxidgHzDQIzKk5aCrdZPLCG6jw5spiim7zNQp/Yfl2SmIzZW/R64Qikj20VudAgP0FxoO8aptkIelq8KSzvtnC2tRuktMhqJoR4MGan61RSl3nRyletZib53YIAZI6ik4bxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01UGsJb3g3x89g8psnmB6enB",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01GAMK3nWg2repXFAtcM6puC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1351,
+        "output_tokens": 182,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1060.6,
+      "prompt_sha256": "101105487735e341ecec23cc241f27ee3681db96c2e66ca5f0a34f9a2686fe57"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSngkKEAgUGAI4AUIIdGhpbmtpbmcSDM8QVHZfnS/v8huFLBoMgP7GKAN1GmZq3IAvIjBEnZooRPK41VRpMBAKO/MhntY9MnWF6s7goWUpqLGxV/8CkviGg2x0o1/XUH9QPhMquwh1uP+7qly1ufYsMlaY23RJeFkKty6f26dFylgSrc1PX2sKQOKKKLSn7LblcSxMappBxH0BaSDUduTvDGn9NYMq/oGpRCuGECtf7TvKLdFLrHGJt2ciFQI/jY0lubOSJfZdHNoEVnbTAp7If53zZwheR8mHGqGKjuniLtGDvsJy9ctH1dXgyE1qxeZJSAaaFTGc6jcJK6s4FV491QJaW/sblh32064NF6dGKiJZfDefDkI8OYM2r5dgm4Em9koD1nE1GFpAznxQHy5CapDwZVAJPC2nIM5zqWj9S7eaVt+p3GXAJGfsHNBNRkKv+jR31ZkvQvaOC+vX3s2nQ3ueDIxfEsZ8kmYitV8lKPfTlZPGJhtgyXZEB9Pgb6q14Q5CJ28wP/RwIsSR5G2fYKVHIduVaOvhXs8ZTAs6UEmATPFovblzFxmoDv2CMyj9YovwhG7Td7GG2ezCNRx1Rn3WkhNqgv0pVIdPk+t2Q/TS27d2knuBm0pTejjmtkLEB3OlKpLUQfNj7WRqwrQDvcc0TsuVL6Kf7rkFQ/OZKSuQpklEV+3wIOSBelc6W544K6J6yG7a/0FiO4W15wrIWMS2lVc1an07ay6UG/JQ7j0nkKywPDfu0n891CumE7UQL2dbVxPHu435baw2EroyoD9rP91pzZM323copr2aYkLETTiGaP9vNnH23/vF0DEefFWDAZSp4OVk6Ag4jkihsjNhIx2qUZu7EtMcq1OOVxv2NhxhW0iCIjD+eR248/RsbWOd4BJB30RMTSmkQmuywRvfL3+s0GKvrncrCcQ7I2/jusDbSwRZnr0NdtYB6OCt33NMzhYt05ojMqj81B6zfz8+vBDSJBPpAXqjRfyL2jNw943Z+Qe06Tl9O9mibgReo9PdMjwMB2B08yQ/Q362k4jSP6BEvMBr6INGPVOmdUIp4LL92hhR8nh4UBkRCAMgbXaWI9x8s/H2WboP94z/RefsEK+QASXVRBIqgvJerqfrj1Pwl3EizaB8yYa7sNzelF0onEmIwGoR3z7ZwP6ZGJchojc72ykEsInW0CM8lxrlX/cMkRT7eku/PWmv42gbKRRO5FkXo31WBAgr1FMHjBxEVT0iQ8qEzSTtoOdetRdxHyjHHIViQMRAUeF7hwrDPiplBvcqQiyyB55zCtbAQQMbfpsJ+aObh0YTBotlYoB1NahwbD9SWgaiiLrHzN8SMF7czmLcoRc0oLnV9S1m6ceHYjtr/UH5ziw72ip2LPuQvJlU1lDYeB0mCRbOM3VSWuBUAt9ymta7DKNVCXPjF6otlRigcjt3AyRP8bqvmTAAHSNg4+pUDcqlVuOXAyxKxu8i7bKdwFZxoMeDQ3MzCNPKdABLa/VIdDkqlrEkUxEJgiX6aGk7lQpPxm+GVAWg1nmmt0kgsaPIuHH1V5T7PUvbe20gIf9ojGr1E6Sj9U8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013EnKQLoPDfqW68avVBTRww",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Zustellung Nachbar Paket abgegeben",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1931,
+        "output_tokens": 261,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1585.8,
+      "prompt_sha256": "e2d17cef98eb909103db2cbedaf83eefb40fed638657f7c031fb86433752700e"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzQkKEAgUGAI4AUIIdGhpbmtpbmcSDPtmSWNYD34IlDLQaBoMtyHi7nKnPpp9OeZgIjCXFkeFZOsKrgzdKP7nS8B/nSTd9XwK2q1rPP1qVjMl8+JktQzU8aNCTrHGpSdYJ4Yq6gjb1goG6VcmCZsfxJV/DPMSsUk/f89A3QjYmrnnZPIrDSsVEdi2yPgLwwh7j8yOM2lPJHyZIuppQBlcaYe+hW+xldmhJwNwiCR3oV1D4oaLsAGeN2SVotCq9CkpEwkP3mbyO3QCNzCX5+I0UB/Yb2jiAJu9284NxYrBVjYiTLS4zUWlZZe2qlOwzWfChcyH+eklsep8gcfCL2ybTqgaEdGb71AbtAYmD9HztZ+nViONIX2N6BxggnOUAq9eQZo9eZLaZ2DmlHSE/Qw6jiLr8zJnaFgPiefO0chXBa7dr/dGouRSXCVbrrys5TjOwRVMp4G/nVxpbT6qyybSV/kDl0GtFuf+Sx2YQ6g2udXrB3u+bfDb7qP1DfLHEMBfbOo+IlTuuZFMxbkO/q0yHQHG+ZVavv4u6s/CrQcQ5eHr16stPOYywlu61PkPtPPYRL1HP0N3omgz4nXRPnFCCIS24bLjSW6g5H57dmptQ0e6fdBe7Vhz+PvqtgWTByrgEywFeT8RPcGToHoPX9OrzsPjEw1WLtsccqby1CptckgFfZ0G++Ssjm4lEaGRlMqlEpv7jUqjFtzoq0pcWjrOKPP+ieZspAWPtI0CsoD2uGDDUaetoh0K16BrODIRq4kzXxLnQeOAQMtJMobuwJW0GuAT3IDbeaE9pazZmCr5f8Ko/imXzrkXvCyyhoCZ6uL48ZZ9u82Owf2H/KYA+DkD/SgpawWFRKlidps5f8c0RXnbHoX8JONLJxBXep5A8fwp1D8ARe+KD7UhlXoD4EYvjWgXBTIZ0ATQksQC+FAlPlVYjhKKlo0zY8lwo9tZ39Vh4LD8hne33ra/KI4+pyFclQwZDfEA1DVxcvWk8qN95YAmpxJ1jhpqcwTdmPMU25u6IZb4wO/7rahhCYhol7kZVd3WFrAB1sTAdUP/2SU5YqOoq5RjBeb+dqKXGRRuH0dgeihD7xZpxxQ/Lhq3kw1LnQ+EREf87+0VCEz3xTHpU1WmKvwi75/kERZ6I2Y1ab1bmoCCAv5g5lSqlLLT5NqxfsG7+FvFybBSYUjZPMsX+QEKntzg1DX+VseTFJ8cuq1RZiuomFtUCveO6nuMQuCoOtZ3lb1lplkfROUhQPiO+p7UzGQ2HEysUJ6Txry3sK0bjNFqtQIxjNNxi37UA3mfeupQbbDaxtmH++IPEwKnE5KdODwAnLOw7sZbNtGFyrjPyVbpS8lxBBzMWUa0OaLN8JhU/7FseyOiELe7GQEV4krhTYToGivahhxOmAq+JR2xoZl/AonNWuB+0tfoOxjhXy39k0Q9DPIPH0Pu2Vd48rWQN+qMpimSw2R7DCg30jdKILDS+8OID4A16MFRC7Tpb0eYCnUNUmcYUVjmj74WdWiSck5qBBdaONCIrxMn6DCjVE15vL36qxVuSTeUMCIF9MK4tUrtwKVzmgQbe6Rz29QpkWZaH7Gh6eFhO3GYamTp0NHTKhLsstXUG4jp5+/ZmmpSd5jzTLjX0zRMzRJsiRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1045.\\n\\nIn unseren Unterlagen ist die Bestellung (Schlafsack Winter -15) als am 23.11.2026 zugestellt vermerkt. Der Versand erfolgte am 20.11.2026 über Beispiel Logistik mit der Sendungsnummer BL4410453585. Welche Person oder welcher Nachbar das Paket angenommen hat, sehen wir in unserem System leider nicht.\\n\\nDen genauen Zustellort und den Empfänger können Sie direkt bei Beispiel Logistik unter Angabe der Sendungsnummer BL4410453585 erfragen. Der Zusteller kann Ihnen auch den Zustellnachweis nennen.\\n\\nSollten Sie das Paket nach Ihren Angaben nicht erhalten haben, melden Sie sich bitte kurz bei uns. Dann prüfen wir den Fall weiter.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2350,
+        "output_tokens": 630,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3070.8,
+      "prompt_sha256": "6565ba597870c6e571b63431863b9a76b6a2d6d79410d5f3d5453a5fd9d5206a"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Customer can ask Beispiel Logistik directly, using tracking number BL4410453585, for the exact delivery location and recipient\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410453585\"}, {\"claim\": \"The courier can provide proof of delivery (Zustellnachweis) to the customer\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"If the customer reports not receiving the package, the shop will examine the case further\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 1352,
+      "output_tokens": 909,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4047.3,
+    "prompt_sha256": "8f9c1a97b8b7a31b2570cdf696106eb213860a4015d67a7aadd4d88bc7068a28"
+  }
+}

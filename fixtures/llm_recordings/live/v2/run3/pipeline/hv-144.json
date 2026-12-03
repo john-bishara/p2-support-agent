@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-144",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 412,
+      "output_tokens": 113,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 909.0,
+    "prompt_sha256": "a804b337cc13ff495c6da1aa61e83b730580f56a7fcc94995e6f64d2d1cd3e53"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 658,
+      "output_tokens": 67,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 761.3,
+    "prompt_sha256": "1585927f0f11f136e09c654b0e488a7cbea16e724733fe8d1b68ef2d36731cfd"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Rückmeldung und das Bedauern über den Schaden. Es tut uns leid, dass der Kompass Klassik (Bestellung #1037, Sendungsnummer BL4410373481) beschädigt bei Ihnen angekommen ist.\\n\\nWir prüfen Ihren Fall jetzt und melden uns so schnell wie möglich mit dem weiteren Vorgehen bei Ihnen. Hilfreich wäre, wenn Sie uns Fotos des beschädigten Kompasses und des eingedrückten Kartons per Antwort auf diese E-Mail schicken könnten. Außerdem geben wir den Schaden an den Versanddienstleister weiter.\\n\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1667,
+      "output_tokens": 915,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4838.2,
+    "prompt_sha256": "b1cd808ecca497bf42048fc7a75c61dd1c125de973000ec051b8c5c9830d8f7c"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The shop is checking the case now and will get back to the customer with next steps as soon as possible.\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to send photos of the damaged compass and the dented box by replying to this email.\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will forward the damage report to the shipping service provider.\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1423,
+      "output_tokens": 428,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2290.3,
+    "prompt_sha256": "a17819f4755444b67307c65c0ab767384027cc3d9c673d40f5147db63ef8732c"
+  }
+}

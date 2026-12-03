@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-011",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 194,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 837.5,
+    "prompt_sha256": "596900bdc3a43c8b158b905a12984aab358f073dc336eda8c924676c243caebc"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 440,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 541.7,
+    "prompt_sha256": "07174f5a060f2b2c4b18f46818bdbd09683a88b66fa8c7386ce4ebed80ad5a46"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzwUKEAgUGAI4AUIIdGhpbmtpbmcSDKU5Tkn+WXG1HStksBoM66FFgkMwdLzqfxUIIjCgKpHmD8ij8Ha7DBmn8VacrG694c3cQEKILKDJ8DfzPkRcjevMTerZLWPAnb/sK8Eq7AS+HtNWD5hPjOtXvx2ozzRXI21C+JWqpUl1fKTmEmRZMRzTRNmC+tz/cfnH93q+XCukHSiZZihXDCGsxs8ET8huHtNs6TK3ZpTaXsocnviSjqQtwmpgcl9vs+lnqulNILe3FNe3Hhl0LHzjHnQQFtJgR1OzHyyXmda227BT6h/zQixCmrU6E3PnwrP3fIVjUunAeo3PFCGYnJxIcppq3Mh03W4LbokOiOyLWeWlLqawJQKm7I7tBWRJUkRDGADjn75gi9H6wu3owEu1SVilxOuwq0yhopcwYU+oBglMwAdzXNUeeZphq2B8u/jvXBUqZU20qIqnPP2zPUW70fTlV72xwbEDHvaLZCNDJ017CHZcFAr5YCjhJd1bzO+Xa56kN1fU7p7oSuvgpfsCu9LbhKbNlo4uV0LVQ4EtmewitzEg5T68MTXjmuAi23EltNiZ50qwbS7vahPVRCZ+GDX4IvBpsBzQKwqMaeBSI4PwB/Oc9YF6WcNQJXWeS/6GkdRURwlEW4Gplqs42O0dxRDgxNZCoWdTHWPKWYdNsFLCmKzJjH4zRyTU4/5zm4nOsvP6gOFW+6BvvccgIe/BaLPAdNnWmOMHyMk37lmuiaXRbELUk+KF3MfvnCaxvgCb+TG97wBKVPMC8JkCPWROeRMEeTUNlApHaRK6VcjJbzt9ohR6KoKltCi5OOrr69OPECiBemmJXrE6NHVILMLNdk0krvWg17cporelEMpmk1qjddU6hdCOTqjWJRCcQK3XaTj0UoKHDTxuKZk1GvEgBxpSjhBlQac6RHTrwP0GxZAfb94NQUCutZfv2jR4J+5/ARgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FobRdEGtCzqX5kRrADPh4d",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1005"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01DAspT6StvWRzBT9eNjbikx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy change of mind return window return label"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1317,
+        "output_tokens": 149,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 992.5,
+      "prompt_sha256": "67b796899b4ebfaaa19f53da3faf50b6ac5ee43a5c072cd5ab7e3add602b5dbd"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1005.\\n\\nYou can return items within 30 days of delivery, provided they are unused and complete. Your order was delivered on 22 October 2026. Returns within Germany are free of charge for you. A return label is provided once our service team has reviewed your request.\\n\\nWe have noted your request to return the two pairs of trail runners from order #1005 (listed in our system as \\\"Trailrunner Leicht\\\", SKU BO-BOOT-013). Please confirm that this is the product you mean. Our service team will review the request and send you the return label if it is eligible. Please make sure the shoes are unused and in their original condition and packaging when you send them back.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1005\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2002,
+        "output_tokens": 867,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4205.8,
+      "prompt_sha256": "5efa310d8906a82b27175a0b168686a315effd9480820834c18a338953fb51fc"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can return items within 30 days of delivery, if unused and complete\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"A return label is provided once the service team has reviewed the request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Customer is asked to confirm that the trail runners (Trailrunner Leicht, SKU BO-BOOT-013, two pairs) are the product meant\", \"supported\": true, \"evidence\": \"items: sku: BO-BOOT-013\\nitems: name: Trailrunner Leicht\\nitems: qty: 2\"}, {\"claim\": \"Service team will review the return request and send the return label if eligible\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Customer is instructed to return the shoes in original condition and original packaging\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1178,
+      "output_tokens": 1154,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4821.0,
+    "prompt_sha256": "53fb12a5a0a870be551181ec19b80e766caba02f2b75374d0c2cf0bc333d0de6"
+  }
+}

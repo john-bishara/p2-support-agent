@@ -1,0 +1,118 @@
+{
+  "message_id": "hv-094",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 265,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 505.0,
+    "prompt_sha256": "b590b3fca8b5ae7949a0db8ee56bbfe193dcefd6b815d2b8daaf714dd1f1039a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 511,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 467.9,
+    "prompt_sha256": "68297705ca0282ff2a8148322f3ab3a1f92e437095f49822c532d2f7c82f9da8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS9gYKEAgUGAI4AUIIdGhpbmtpbmcSDMFaTPzyw1+GPgYWkhoM8H0Z9kpohQF48VgSIjBKbcJWXrdvGH6GLxXhk/jKjCUt11So+zZ4X59TNL+GKYuzsP+yfunODApxRIVUbw8qkwaNPftjVZLKycjVKNnC27bmwK/sFsvQWPh+NH+8neg317oDXJPkxUiE5kJkhLPL515o0Az22utOGt7102g9IdVk4/oMeoAD9vBbkvoL4BV5HRr+KLw7h0dLQVzZuBPOphSHyagIThaUwhH7AH/OoWH2evYvi2zbjAfrRCkFX04Fx/PdjXXdacYtyGB+JLOa0DCEaJ70yK8inEq53iJJEH2Hw+HkxD6Hg86nL6xENX5W/2K5FxiVAdidOxM2oaZ15lYDR+CP/TUyzFxQZ5+5zNGV9lQjzUc3njokgGQhbLhXQXdBDB65Xvoqu/SzCcoHFH/0X3p8yg+wN4dM+nLxXEfk+hH5PRCMdmcrK/fwDGqAhJW1tcltvhonf7TOWufM7HsJP6F3Av3DEfoMZdsEms9aOXk3Sz6HaCxMkDFkAy0FrP4YRAGSlUwnhtRi8eEP1SVU6C1zKnND6vw4UgLDjdgXvEa1FX2N0aBFtBUouiv7aJ0wJPaUM+VeWmcZg63qQK8rjZEVNmd6B2hvN3e09uN4CWt0R4gQNnwNk9Vr/XGdnDEN9Bb6Lm9d0M3znS4rCyUpwYR8Yvivoq+dVixV/cAX9b1wB3OM8GJXsU5ef/RwaaC3UIabAO+kZqrvM8zjQ92HqMCtvZQ7rigdOYVWMuVdSy1gNIvZNMTGdVMHy5Swxbk1KLVtetu19bxLdkdf8xu4VF5qEfA2/MCPLJ/Dmrv75ZOcopM5W0jIfZrXwKtoOswF/xHOBL7Weu5uZUYjHiEpRQgoTQMzbo7vWP3pSLlzenAB+KwWG4BTAK8N3yFPLDf+68R/PeOeLH3yaLPvvXG5nvaT38sTutLaJ8G6bbKSYeHekgyUNdDOmin8sjvIFmDVCLcp8yv5CVKIZzdvDIektLu4W/8mEeS2RgLtY/1XsX88nNBwLEH2JRmI3jjyWfls3OBr3Oth4VJeGr5k5EBdqf8+H88qJstYUFQlUXKiwhbwFspy/0JQcC+osm7TFalr/WHOjQMIBwrtU+zV6HA76G+4AZMC+RRmk4p1anfsD5k2GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015FRK5deRerkHXMYFNtpGsR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1032"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_014ixoNUvUnthBV5PPUZX1zb",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Rückgabe Rücksendeetikett Erstattung Frist",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1388,
+        "output_tokens": 236,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1518.9,
+      "prompt_sha256": "49d5032a17b56191adecef624088f400095a77676fbe55b735a878815855d2c4"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8QgKEAgUGAI4AUIIdGhpbmtpbmcSDFX04lPXgO9qTrIwmRoMLykhHM1+5MQdnh5oIjBOkc5jxsOz7Dbwb8mAHzpLX4h6VNZ9N2Y3pktrlLInw9gsRt2elj0BCE95VM6RJI8qjgg9AP+vHf/sOHy13vNC6Ld8gBmdef7RJKOlWvAJNO//fACCDHl43r7CMM9e78S2knbQiDJFhMBMCpmn2A0zTx8M18Ykzeob5um+MzosNxA3mRAEJ1yo9qAO1BbQUw3vpvUT0/s9MKh9oyx8K2nyBoyCesgXCDNIGiBL/WTY5X17JSkCCEyH/vO9yMsaB+obKBmjf2B98CLeva6f8nlIyGLXeJQXosVRvDadJeegEejSTjesLrJR7JqJ1v42SE6q3x5zU7wRtTVtBcRgYMHHMWkb4j876OcdvVX8HCbQBwAnB/aHcCG/iyq1poETjPHXQFlAXGBFW7W1bAXTdGuSBuY7NK1eB18UkuNoX6e3HVQo98ZhNbMx7un9he2X7OXgCwPrIBPvWYhnPR3pw3g5tkS+597doZDoEzPsF9hoORVH8OmhDlMaovx1ITwpg2rZJXkn6XQpc2PsOkBMUYWHU0+bIIME0+M3Ev3Jnopn+O/uNSWrvqEVynmsWG08cQSwnfUaiTOGl08hvJMqWYYOjCgy3HPRqleqikzdOSC7qdwZa9gBOO64b+Ey97zWnbQsEn5VBpytWrB0gAWBCwHO/g6Pw1LJLyiohl2uXwudI3WD7SO/KTlw2NX5O9QQhG3q5ZC6aJtjJKlkN3K6YQZZdkjcL/t3EQxwxCBuhHV6K9ASdiD7DxjgEdiqRhPZvwkrnh3EB0Plu78ZqUMGcAxYDjk7UOSlyPCg2xWgnX2ZshhlDsGJHw3jkLsc3UlAzjGJR1N0Qvoj0zA/ADYKKEz8tlegatZQSjtztCk8BxbvNTrOKc+EiQVVTdNo4IpN3DhahhQFBqz2aY9keembrS318ysV0EeQ6+JCAydTmoi5bWA4OwYZ0lCfpF7TdSzHQNu8/oLtgH1wWc2z/KaiJy7FEP8z8tF1ZkVGw7KlwMqPhU2OfIk49E2MBkhlu/80+Dl7SNnjMj0/uMK2erH8XaeHG7ksuFyhRuD+IYkw4AyY4Ec9U4qj8bJ33pYQ2JEP7mAWhDLbr2POKCoJe9s1WKj58TzuFq3HOFH3NgovPuCqjccfN34rQ8mhmV9TKoNSJWBe7ILvmAedfRWfGYlZYwcRR62yf5C2zQM0dVVEWaJT9sat2Y9F5wjjWTZcgF/9WvHF3QBlQnx2yvpkBuE6FRP8eWkiSpSQC/q9EdxcRgUz+o6jHRnXnBCs2dDHgkVL/0c68KjOBIonDVu+N5ilYDiBJ/txkhHVVV5Yk0EBLco3YRTEfwJXZSD49RrqSfeKaldvLqS4FB9jxVgRHWol0byp8kBkRVZo7mYO+UrDUfQxXNDn+LIE+Ii93MN/HGg2isfmTruZ3ZHvcJOs0n5wuzbftfHaoLo18dbV2lWOIddNPGIYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CmBuF6cbM6j8zBs1BtH8fd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Bestellung Dritter Person Auskunft Konto Datenschutz Vertretung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2091,
+        "output_tokens": 234,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1889.9,
+      "prompt_sha256": "3ac161785b10b51d3b5f6f7a1b606cb87fa4cf2b15997c5b84e36ab2021c52a9"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zur Bestellung #1032 konnten wir in dem Kundenkonto, aus dem diese Anfrage kam, keine Bestellung finden. Aus Datenschutzgründen können wir Bestelldaten nur mit der Person besprechen, auf deren Konto die Bestellung läuft, und nur über die dort hinterlegte E-Mail-Adresse.\\n\\nSo können wir weiterhelfen:\\n- Ihre Frau kontaktiert uns selbst über ihre registrierte E-Mail-Adresse und nennt die Bestellnummer #1032. Dann prüfen wir die Rücksendung und stellen das Rücksendeetikett bereit.\\n- Alternativ können Sie uns schriftlich bestätigen, dass Ihre Frau Sie bevollmächtigt hat, die Rücksendung für sie abzuwickeln. Bitte senden Sie uns diese Bestätigung von der registrierten E-Mail-Adresse Ihrer Frau.\\n\\nDas Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt. Innerhalb Deutschlands ist die Rücksendung für den Kunden kostenfrei. Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2426,
+        "output_tokens": 562,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4138.0,
+      "prompt_sha256": "efdfa7618bd5901030eb15fba216e49132ad86791a215f24b85b603d4c6466f8"
+    }
+  ]
+}

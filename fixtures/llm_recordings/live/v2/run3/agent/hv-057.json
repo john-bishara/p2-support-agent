@@ -1,0 +1,122 @@
+{
+  "message_id": "hv-057",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 273,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 421.9,
+    "prompt_sha256": "80cc266ae6b6f8b4868f7f8a1ceda5d52d0d66aa5add71c17b29573fee5c693e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 519,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 510.0,
+    "prompt_sha256": "886a723b952dbe3baf8bb8f498c19eec421674b2ce622ba640db24e1dbcb26ca"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSwQYKEAgUGAI4AUIIdGhpbmtpbmcSDBsRGbAoElZUVh/orhoMKo9g8sODW3gSWVH+IjAPr1xDzECA4HjeGZxSfnPOCpILVkoMdUWmHxI+TQLJHnUBacVMvHoJ6+6wDxJ0kicq3gXALmkq/TAI117xIBkDkN57WFwcNddhaPwYbCbJ024LO5RrphAr8D6tfk9X0fb6u1r8ZI8egyBx5ZV0OkssvznUZIbyoqCcazwIrHf671bPjnXP1NQcTurH4lWxzAiVH7qeE78sTe19NxSStnXN22s2mAM0l27xW4vi0yZ6zejXrG84XI8JiD+IFxl5kkGMqyQHTuDcmcLx8h8aXEXoNnOZweKvR08QXrvOJQGzjipJcaSePG9FCgFT7CLtfTbO9HO0o5Dy2agbM+3T6I0K5rfFaHbLudaDXznRR9Z12BCkFDmHdFRoBzc92dum9+yaML8RzE5vV7pchnzGRXPT9yUHAgcLAIb7WeI52WedSKfzqO0hXocl0gKa34dfkM8pYSFFupw/kPdE+ta2DBlRp31oxdCjYUTjP4NtcPBQEyf5UIZibWxmUQhyladSozvQUp2xwj+0B5G//r1LSFKXW66hTdk1JNOc/HVdOkW9OKg3ZJV2WGzBdqBCkgMi4TubsQhNs3VpKi49rFQ9vrVIUngdmjAwh99Aj9lD/w6y/5QDN2T+b0xgCkDjYfk98c8NQrOEaHfVKczP9AdsvEv+zXXtXXgY4c2x7gIj3QTL+CQ1mi1D1dsVDtH+J2AOX84cU8nQtCJnx6LsBPtgb4JW43lQuJz4N/FDtcRJZb9V+ybj90CIGfcDIaKniahfrsv2CS0UWIk8UBc+TzJjndwWIy1UGQm5baTUxsLw75J70B3ys9p4fhqDHXO5B8eYFG5zy7tHTcV+U8KYAviLv+MB4Gg6Rrr2uX67sgBOMYVkxt6rBJIUPQjGm2Ni/v19wUR8BwL+nrFoIgMqklVHrGPbvotCR6aNKqXNobryFGLyKdnNZbWekGguhxRzFX1qiEyYr6JS+9KD+iV73LGMsbjN8B3/OdwNg7WZo3PVY8bj11w8unJdGBWcCghhq1vlNLd9+RTbic9v52TgxqD635wEDBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018CbBpFTvvkqSMeXybkv8b7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1028"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01RzHvqsSBQrHTFRpQxCEA8g",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1028"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1396,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1020.7,
+      "prompt_sha256": "501fff8a0daed395d2b1f71427b017f9a45e56fc5c0c8d16645133e28141353c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzQcKEAgUGAI4AUIIdGhpbmtpbmcSDKasTZb+u1cyBrZzkBoMomF4hhQWk6hIJ67aIjDtmP7ULitOA2NcGeabtsWcdF8P7PDD9eASRUsYPexMHJGZDz5bYmZVOP6RVR9ALJIq6gYQ9CHeI9/QXtQIYyenvo1KIBYxA9ECoqzWijgN6ktPkTqBSbeD4UbATalQ0tgajHZ34TAcf7YycNKuOFAwR50Tk7NP4bp2yPUUTSC1lCpzi7Da3ngocstnGdNyXf/V8+p9e4QzsMLCbFSNqLE2dgurKer47Dp0WPD0PdWdBYHrIOYKjM0o6mJ2Ra8uH1xKEQpDHpjd9CwoGTuKJhPBbIEqMnqtrr4tuoe934UbNWRPnv/4YSKhv3odyu3oFcHh/XOm4DX3JcqvY9jw/NAIwuaYVenFHiZbmeDG8lgAtRSZ9FlyBqspIgVQ7YuVn2JWUfmc81IAGavSTgacBTgNxeoK/2GlriX8/jwl3P8yss+pNFumBoNHd3Wxd4Y1Iafq9Tu4tcMVS8qHg/b2w2WQqG3DzRk9z2Xp2gmdwbNQ6yzHSYFeX7U0UHKT9vWsRYtDWQQrg6NqxVLCslwZusiIbl4aniM1tU3erVG7MFwEfEC039nmyIW1K4WXkM7KGHWHd1YKVBaXKKb8lcm7trLN3zgpcVqGrkyto8sONuuUzREVVexqrUGodO+I89ZZlVFEMiTh9OLB2ERvRV4jjFoTwaUq5QM1zwZ9Gwq5ikMpEH0n3D3viaDONSVUY55bS+DcfaUsDL7E2CZc9zQcPzJS01BKEpYkSAnsHl4uyUI9LoEmAYcpspeFWSUTzVJFMb9c2kL9xC6FHz2MxvYqUi6ezrUq8aX5+WiXiN0DTGDCeKxQecxQjIKuZLkGxjybUUfvSewwyG4YjgyLsfB4lHm7LPlkOqol5fgdrmq956G3h4bjFsc8YUY5cVe1taRv5W2qKiVm4gQ7Ipd2heKkDlTIAWPhXCQmzj3oaxQ9sNJ0RuxqBgcoBPvBjPrV87Tz3El/T9G9CeDK92Bwe9IGJxYnLhFx1yNGh9XJ4mb/vBXHsvNF/qNIdGz2YnnP0iyPNbb+Qh0powC5y1oN3Q8/zyBiH+Qs1oxA1JzKe0GFcHyDTQIDfr7uqJrRhOzosM2n7W1Zj5puoH0IrkfDoZxej6xoRHUaScbUxo0AE5mFmUDyS+P0ViPE4tNGDC+9jz3wdv3rR3GS7IJPbyD/0xV4sxoEwjBGyVTiahbYyno9OuFft15k8bHmQoQF97x6L27ebJj7XklAKdhd42/IoOq4GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016edyma53dgEfrRE2zw9aZz",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Erstattung Frist Rückerstattung Bearbeitung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1965,
+        "output_tokens": 196,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1285.2,
+      "prompt_sha256": "94cba5b5d8f1ecb3dec0ed098784e035b1f51478fe159ac2e486bc247b701610"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSqAsKEAgUGAI4AUIIdGhpbmtpbmcSDHyoECyKvFuNexQg3RoM39+HeU18LhRQQ6IGIjBXh4JLbJkMSG0VZ6xNBqgwFSbIM1qbThbiV18nODd6WJ/G+CnfNc4b0KqYCsd62HQqxQqZgm3SERxHxqR7lvXZDAxtnb8EC7oxxbdDguDGJrJ9o4f5Jemy47uQ55xX7IB0S38u5PfpXMjtNJocAgEqdnHWXUxO408z1vyt6KzDvcC9PIFEck4TAv0HCZ8I+hO5gSzfQbbPCQ2uS/tpTnApyrC90CEFkLx5ugshaHMFv4Mdawsw6juf/dEQCP0lqDu9jWcjE2FBL2l9OnPWvaLAAiaW73tg1M1hdX6LokubKpv4KMwg0gFNDuKpAGtPyCC7bRyKts65NLubrC0uIfoESDJ9ihT3Ob8IE8FeqrWd1gFyKv64GyR1KbEKGszMZ0LjEW/HhYIKvS6N/T+sdJyZyxIOQT70VztpyVpWw8OS3Urc0lr3tcspBTsYdNqaw0ohEaThYClm9vdkCo+Yc2t8weDS3FRbzUDI1OocGF/wo5VroBylbddeHmId0s1S65BWCUoC4XWdwHEQ1Lz5skEPWi5GppbHdHhcmepTLXjmulBsan6PcwsVtyuU4EsHcnpWVS7d+uZlnp3J8OqqTA07JbhK1QV/7CankMchAFOwEM1OzxPLeYQqhFWdKRZHwW0+KozcHgDKxp/NPaWYGyb0yvfAkkcuL+ULFA0Ze8BgtCvd7dcsLQq/0NN0RbPy2mpUjK4+eNPY5qkAPk/Fm0uMvSksh20a3V4J9fb7ohirlm8lTB3bTYb0fTDMhmeVL9DbMURzglG6xPdl/Bw2iJguO/M4GGHbxEBMBHV9p6i91jBW+frRRM8xFlXx3BSckmYQaNnD8jjQzFn9kXLMzwIylhbVTpKRyVu1Bt2PoggsjumLpedbCy0DAHV1DlHsMxUd3fUPtYePqQZ+WvUVXcWulbG1DYsbHy9YHn9/eTwYteV4r9Pb9EUVNDs8Rdqf/3+1WUWdvfaefisX7px0qJjrs+O/tUFKa+nhkotKYQUPKdDSJ77HwaJKtBgBEkdDKvXxKZLT2onbXW3wb2VNBwOV1Njh9FtRAiW1wrZU7AxMoVrl7t92Fw6+7+cyvsd4pqJYqUtdFhbdxxxMtLadudcq3wSy+G41qX+hF4LUjXmgdUn5HwjMLMgtIfO5KQQR/XHVLhOxhdAamD36bI+chw/Igt52HI87c3LC9tbt260Jal8DNcvsTyecnPJlgDd9VWj6bmf6ST38Y7Gra7SjQxMxy5ROeLmhPxORxBh3mXBvrIeulb/tcFIyNEU9okgZYMgHmNDhSzvBFIJg3j8kiAtGLf3NFhRNYO1dvHrjYKYFpCrF3KJlkllorpGixRPGMn5vtnDIijF3Scc3BBv7/3pYBNS9cAisrWVSwnasASQQsCKAq55fGZxWe9QdBxE9EnIJ9nfbopZyl7eTDL3SyQEi8netnkuuvrnzPbzSTgrHhE1aenn2hZx5f9fSoMCZoTeQza2hBFj/UVsV7lhSyXU3YqFPgD+qj4gsX69PDC6B4968PlAz4q9oTpJDf6ZqbswcIpOjbkVQ85PmaVAIreh1cUA6vbQwl7cLI4n5MCXubCOOyWi5J+lWOtK2RGMNjEf5pUsVb2yGhIeArAmknr6uwZSPdbo5TzrK+tOxCxN/4434na/PzUQvt0VIh3BvODk+qo0xy+enULLf9q5bGoXWp3rOuqjacnkiQ+fF4z3xxZZ63f7hc8wRBFCMtBaXFuXs7+U/hWomuI+ssA+j1m3q0LV+9sHs9L6QJ7XJPEQd4Ar3slW9b2BnLEot9zJrnMvksHm+xuW2Z6iQblkaLDo/43FPBsujly61sGv7/ZBxn3B1cMcKc7K+kjADDUsP6xCC5kmPu5NayBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Bestellung #1028 (Isomatte Ultraleicht, Artikelnummer BO-MAT-015).\\n\\nIn unserem System ist die Bestellung mit dem Status „zurückgesendet“ hinterlegt. Ein konkretes Eingangsdatum der Rücksendung liegt mir jedoch nicht vor, daher kann ich Ihnen den Eingang nicht genau datieren.\\n\\nZur Erstattung: Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde. Eine Auszahlung auf ein Vereinskonto ist daher nur möglich, wenn das ursprüngliche Zahlungsmittel dieses Konto ist. Der Erstattungsbetrag beträgt 64,90 €. Da dieser Betrag über 50,00 € liegt, muss die Erstattung zusätzlich von einer Teamleitung freigegeben werden. Einen verbindlichen Auszahlungstermin kann ich Ihnen deshalb leider noch nicht nennen.\\n\\nWir werden Sie informieren, sobald die Prüfung abgeschlossen und die Erstattung freigegeben ist.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1028\", \"amount_eur\": 64.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2562,
+        "output_tokens": 803,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3712.4,
+      "prompt_sha256": "914d4b3dbec939e3721a39090f6454226ed714a96716b50db8363a1127a8b91c"
+    }
+  ]
+}

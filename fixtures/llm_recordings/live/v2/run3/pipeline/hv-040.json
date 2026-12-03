@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-040",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 281,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 462.2,
+    "prompt_sha256": "dd75e0c29fd5f9f920d90b6ab14245acd09e66046deb8c1cfd3ba25cfdf0c19c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 527,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 521.7,
+    "prompt_sha256": "000d9fa684e0bb1a678ef902b7f8483b5398d160da95f4bc60c806fe52b331c5"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung 1058 (Rucksack Kids 15L, 54,90 EUR, Versand kostenlos) wurde am 3. November 2026 zugestellt.\\n\\nUnsere Rückgabefrist beträgt 30 Tage nach Zustellung. Für Ihre Bestellung endet diese Frist am 3. Dezember 2026. Die Ware muss unbenutzt und vollständig sein. Da Sie schreiben, dass der Rucksack unbenutzt und mit Etikett ist, erfüllt er diese Bedingungen.\\n\\nWir haben Ihre Rückgabe geprüft und leiten sie zur Freigabe weiter. Sobald sie bestätigt ist, erhalten Sie von uns das Rücksendeetikett für die Rücksendung. Nach Eingang und Prüfung der Ware erstatten wir den Kaufpreis von 54,90 EUR.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1058\"}, {\"type\": \"refund_request\", \"order_id\": \"1058\", \"amount_eur\": 54.9}]}",
+    "usage": {
+      "input_tokens": 1415,
+      "output_tokens": 1061,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5381.7,
+    "prompt_sha256": "9d963920da6df017373fba226e255e1f3fc963a86227e1a4aa7b1adbf1e10daf"
+  }
+}

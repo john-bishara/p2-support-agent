@@ -1,0 +1,135 @@
+{
+  "message_id": "hv-032",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 244,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 475.9,
+    "prompt_sha256": "5bb0607f55ba83f7e8a0354fd1a4e2072215726ae333e73b279d3a70e8dc8768"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 490,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 511.4,
+    "prompt_sha256": "f69f30378018158de50c67dbc94896e940cf2818bdabb02e0f263646623b07a9"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2wYKEAgUGAI4AUIIdGhpbmtpbmcSDPOQZiNDu2wbpCWk2BoMQCVhsVc4KqUDD1rSIjB8UEyJEf0hraXPPlpDn3Xqj8bESwAejPAQIWam6LnMVw6ulVaSGV+tCR/ayJG4S9Uq+AUGYGDGeEm78dWtycIoppwqvBPlr72ttiT4Jx/MImUVCG52mVW8J7hDaDLfYjkVfTxgIqGw5hDztWVgp5G2sIJgAYgNTMHEfDZcbipgC3ft3RoB1yMT5k/pfGxjyPDvxE3oapylmXyfx/cAs2uhY85b9jvUYw0D/wQxT5/zS/bFCsESEefEpYNQH3gJEoHzxOdkN8NYy6xWMCbSE/jQPOtbFczB1dP71X0CQxeLiEFsrHuUbULTvUuYKvWfYHj4ufZImnUV89PkCHx5ojRW1xZOf+BN/aqQ5yKV24xXGyxXeq21ZDjJjFF99wwvhcsglEZWo+dXWnqhISr1eKFU/1hKRIhnZmamEGfxTxl/9NlFU4bsrlVOsicpUCWW2EV4mZX8jSueEC3aOJq8vF09pEVq4QCuBXovgKWqVAYNnxrILjvtQkEhV6vrw4fBD/S3KG1hat0jQhXR8aEg7o9hJgQOEwttCN9sjgWSvKQjNWkmqZ6M/3Rv6RwMW1UoNeCxCRuNDnubT/+AYzVyYTGHTxmSa9VjkF88UBCeKeFlycXFt2H686Pgujfj0HJxjWu5TqcLCA51UIPmUSiidCOL3pR5rCAvtx3Q2P7eecPYOcqRYKN2lSsz/K6Rr/noMNvBfkyaFrzJFIDkIvCs3iwNAFB1Yc1prpo9Ym39O8GrXnRMjuaygnwJjXHXAmTc8/zDu59MkAmB3C7pDHj1WvTgM8zBRXXyWSM3PdUsi/brA1G3cauUpJJIjFD9pdTc4psD4bjq5HNJs6Sq6Flpcdv+1xTFH9T9R8PUtll40dLtf6wBtLK500dnZyJ4FF7+vBpnQvbuH9nnUQT/QIc3K4V5YOMj8RtsORy7QBLzpsj6q1qZJW0jeFQe+dmm+5P/zXSfh62EY2ioGw2rhRfJJRJlj9TqewfK7DefAeT62701u/tQdyg58DsEBzujMfTorjpkUk5hNpntkk33t+0AzGK3YganxbmwGtT2FunqcaEDUqWxkTQxCrfEiZCLGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MD8LyreaSBd1A6k5APG2eX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1042"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011eyPfTWGVdDqT3d9jSTbze",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Benzinkocher Brennstoff Autobenzin Flug Fluggepäck",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1367,
+        "output_tokens": 237,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1375.0,
+      "prompt_sha256": "fbbb7dbcd64a803a23318e508a76099d216ae3000ec2ae5ce08e105a27621848"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01SZesMqCCWHdTir9mdCSMfi",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-STOVE-020"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_013ica94Q9WQBUeLyxZoUY8S",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Kocher Brennstoff Benzin"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1909,
+        "output_tokens": 114,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 856.6,
+      "prompt_sha256": "24a4f6ad5332a624f1786f34407c31523248cac5d00a7a7364383c2913029787"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Wh9HFTAQgfh7yjRF7A1DQF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks which fuels the Benzinkocher Expedition (SKU BO-STOVE-020, order 1042) can use, incl. regular car petrol, and whether the empty stove can be carried in checked luggage on flights. Product data only says 'Mehrstoffkocher' with no fuel list, and policy search returned no results. Needs a person to answer from the manual or product specs."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2226,
+        "output_tokens": 518,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2748.0,
+      "prompt_sha256": "5562cba98b14585efddb4396f96ac17d0bb81ebfb0466fa74bc4f08098bf9257"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-083",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 142,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1074.2,
+    "prompt_sha256": "91b4cb2f4a0dac04833f9120369ec9330bef72dd89fcf99b0b967e582527dfac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 442.0,
+    "prompt_sha256": "62a51d30b3caa135a9fa2eb839d7b852c0bf42c295811e98bc53395ae33362ff"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSqgUKEAgUGAI4AUIIdGhpbmtpbmcSDI+0dD9H9zcS+iUQHBoMgwK4JrH6QaMfc3ncIjBO/TxONRjv+gUThkZSOG6wngGjqzT/OovIq08pf+aVvoxZ4Ks+9gjoLNdFNpKCxsUqxwRdmcqcaJOyt9y3I3Orf7F0pIt9qJNG61vW0qF7Ei6UugUm1xTWK6GNn2uu2fRLV2ZQlix7IZrvl7B0Dw1uHBpT+uWPszCnZT5KhXqn2P/wFPTkgKuFYd/df4ZZsXz7TQkMEDan1tTG/tWHcaGgzfnh67/Kf15517ZmF2deS5bphrmJnMsZuaU4fCUkOxXIBFUiQRdqcbd5u3ZDKqmKwnbJ10C5st1hYzO8uN39JtrPUpzA60crYgmQEvClSadGBeFzdhr3t2MB4g5s0enjMfxetemF+6Yvkcel930rFZrwEJGOirBVs/J561ZhvJhTpBR34xMaJn2Jd6B2UadgaVMvqYWI8s1xmsidEjGB/YkCu2tusM2a0AlSHLpNcX2/yDRivMRQWJhuULFSUCxeP63vZu32E6Z2tkcP1IaG8O328oH0gfasIKb4D8c+z1KIrFdUqpskl8VhWVCwBqI5Ce31xSjDhPfbejlwvRHw+NV7+TofrBD0pmKfi6BoysHGqvV96TyPDOiv3fgQTMIuAc/2/fla3zHAzI7sMfkH4tT06QnLaAImypa5c9DvW3ouir6AVh1bAAcARCdCOjlYrwhICej3h7Fz54yoiguRI/4WLY2WL0R8bCTlBtnPdZ67ME3zcA15Byt0NplWIr57c+eZaN0FeGwYo0cHtDQofycU+5ZxCTYB+L1F5mS5H+hxA/vysGxx9YCGUTweHgjFzO8ygfb0YUIPmwHhFVmsleubHoW2GU/eMtmoo++30VNiXrqKbP4p67P4GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SddRy5Req95XLibVR2qHfN",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01LytRywr9cjwy67LEzg4tuV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1323,
+        "output_tokens": 127,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 838.4,
+      "prompt_sha256": "7cb25ed5af3b4c5dcad9be0034729490755830dde8c733fd60947401f5bb6ff7"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSsAkKEAgUGAI4AUIIdGhpbmtpbmcSDIyA5d33e19Lkn+uohoM7RV9T6QKWH2L5zuQIjA/pzmJAMRsljmQo+3hlGNzYsXGQD1cct4JD7yURWD9ZhaPRPVpnNQ9cPJbHzRUVXcqzQjTJOY4JnRYhHmi7CtyaEleBTj60PN+CQ0cmg72yEKMHJQrPEw7vffh6WS27MmyAJ6wyhSwPXalLOLWkC9KKfU3WRCK31Dgc3r6g8+69lwxwsNUc0B4O37xsXsB93zT0yKZZfUCtBgEUTyOnTcC1QH1KLeUtK6KvV5sS2nxG/uTl9oGGEptRVYVuSKR6u8PsTbA/IkFkOTeVjYtXSFVFuhwqGSVylrUFCozXE3CZcB6LRVlj5czpZDycngeXBeJd3ahmPE5Vw5VJz4YDDL+9M6czZhbW5khZR5uGlIYTsjB/gFnCvhHYXMuyyJIIOJF7pXKt8oXBLZ6ym1uTwvFg3xajhljA2NP7XCU92eDeKCDp1ZYfL5hDElZM6RMquiSledfTXUWYMcu8RiK+bcjwwsrzw7w4UO+F6vR2G9jkokYpzWb64XLpFDisXrryXf+vlQN/Q8nAXygHsNi6Vr80od68ODTYywEPQtAnmpmdbtszpNvKpFM7+4fXFvDAHAuYjtdb5dGRg0UYztDqH0B5S6MrV9iLE3mzoZK1tNWciZAQtkXZ0wcHSfjYuniSXPQNKopzZpqnnCVgy9ofr5rK+9D7nxs8kEPBwcs9yoSgzWjiFeJnwRii/owcSARVpoq6oVnKK94fPsGTeHy41G+ESJIPn4Wwzbbqxcl4ayjtHYYLPUf002vm/fwTCmnsDnCqZ51hNNYbiIpgnuLlflQgN8WRyyGigsCxL5klsHLqFuHbEGZLaub+HKcTl5OnQ7nfOfXVALxnqPs2ZcaSBa/7mrAhtZv3TZpAi5vRrZzBHYctWg9vXm0BfqPnUKQXgYKFuPtXsOPtsqndeAZ656PxYYu71jco+BmCi1Q6MEk6gTUBN5rM/SHOkSFFmp/v/D+byMCSYpZZfTQe9C0OR54S01hU46zzdWNtvHmCkDQXAjE+YEHvsH00d+pc2ZZKF26GUJfEEf61qIcb2xS00950nrxnkiyU4fa4Uxe8nNX2wUxUTiv1IhYxsfRZxbIropdQ2s5ZMUlErey3GlDFkywGGl/pHOjhBz15rPAwk/bTxOQLECGX8kLVdjouSyE8TFPLUnpQgq+CUv5RZIR7ck+eZqD/66d+NzvR/DcAClIpmcRgfyOgA3c1UySb1idGiVvpdHZqSx94YaKbFG5bPoD7ZMgZrqRkrT4hyCT+rHIueITHoe7TK2SFrsM3W8AZBrE6K0Gjbn06HCjJ6st7dXVgQYrDlzW6kKDV7XajOHjSh9AS40HUrY9zg0dBFI3yX1Rt/MjGpeVX0Syw4NhJKDJHXecr7DZ9jv7+ywjmO39mPXE1vTzBQz5hAdExfmaWcmRsFCSfkpaVvyLf4H/TKau1djH6XaWvPyL1GPBfYG8dXKMHIK18PtT0/GRXeThh+Sr5QSF4H6y6lrxIccnIYKlzLC3Lht2a0t/Dv+MDHTDfQkPIMkqzXGPUZD+6Smh6ewYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. Order #1052 contains 2 Camping Lanterns (SKU BO-LAMP-028), and both are included in this order. The order has one tracking number, BL4410523676, with carrier Beispiel Logistik. It shipped on 2026-11-28 and has an estimated delivery date of 2026-12-02. Our system records only this one tracking ID and does not show how many parcels were sent, so I cannot confirm from our records whether both lanterns are in the same package.\\n\\nWhen the parcel arrives, please check that both lanterns are included. If one is missing, reply to this email with your order number and we will look into it straight away.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1831,
+        "output_tokens": 447,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2460.6,
+      "prompt_sha256": "7f0d3b5876c4e0a3be150da01f63430ab6d83b9251121268b37bb3467ba64c1e"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Asks the customer to check on arrival that both lanterns are included in the parcel\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Tells the customer to reply to the email with the order number if a lantern is missing\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Promises the shop will look into a missing lantern straight away\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1042,
+      "output_tokens": 580,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2947.0,
+    "prompt_sha256": "3b762f91c3a23912118c86fe9118137a7ce381bfe9b839f59e3668608918d1ee"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-027",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 233,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 549.7,
+    "prompt_sha256": "7681dc24505eca524cf404343938b88aa16b9d06830f3196c462a99e836e5dfe"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 479,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 569.0,
+    "prompt_sha256": "953e6db071d8b34750d11151865519920399be9b06b45f3087573c2b5ecd96ee"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1033 (Schlafsack Daune -5, Artikelnummer BO-SLEEP-004) wurde am 27.09.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis einschließlich 27.10.2026. Die Ware muss unbenutzt und vollständig sein.\\n\\nDas Rücksendeetikett stellen wir nach Prüfung durch unser Service-Team bereit. Wir haben Ihre Anfrage dorthin weitergeleitet. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei. Sobald die Prüfung abgeschlossen ist, erhalten Sie das Etikett von uns.\\n\\nBitte schicken Sie den Schlafsack erst zurück, wenn Sie das Etikett erhalten haben, und legen Sie die Ware möglichst vollständig und unbenutzt bei.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1033\"}]}",
+    "usage": {
+      "input_tokens": 1314,
+      "output_tokens": 774,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3587.9,
+    "prompt_sha256": "5c7250dbd90e6d8ef6705f4dc2204d50b4c6aa04e75a94a0d99d724e98ff6e1c"
+  }
+}

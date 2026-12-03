@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-115",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 53,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 726.3,
+    "prompt_sha256": "4a1660838bcdab27a7c50232ebb569142104731d8600b64815c4935542b4e2ac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 523.5,
+    "prompt_sha256": "ff01552f9ecc0fef04b80b20145cb9aedf044e839d022a4f6f1dd8065467f903"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know. Unfortunately, we cannot change the delivery address for order #1054. Our policy does not allow address changes once a parcel has been shipped, and this order was shipped on 2026-11-29 with Beispiel Logistik (tracking ID BL4410543702).\\n\\nThe current estimated delivery date is 2026-12-04. You can follow the parcel with the tracking ID above. If the parcel cannot be delivered or you need further help, please reply to this email and we will look into it with you.\\n\\nWe apologise for the inconvenience.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1138,
+      "output_tokens": 654,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3833.7,
+    "prompt_sha256": "f1230847428c7ed0442ead63931dc188d192f409d0e523b343984d543a009720"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Customer can follow the parcel using the tracking ID BL4410543702\", \"supported\": true, \"evidence\": \"tracking_id: BL4410543702\"},\n  {\"claim\": \"If the parcel cannot be delivered or the customer needs further help, the shop will look into it with them after the customer replies to the email\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1255,
+      "output_tokens": 593,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2742.4,
+    "prompt_sha256": "8686e7cf60d8494c12b26bdfed7d2c25a2a2e6a94062917c57343cd34e1b7476"
+  }
+}

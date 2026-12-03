@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-011",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 194,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 478.4,
+    "prompt_sha256": "596900bdc3a43c8b158b905a12984aab358f073dc336eda8c924676c243caebc"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 440,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 458.3,
+    "prompt_sha256": "07174f5a060f2b2c4b18f46818bdbd09683a88b66fa8c7386ce4ebed80ad5a46"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order #1005. I have forwarded your return request for the two pairs of Trailrunner Leicht to our service team. A return label is provided once the team has reviewed the request.\\n\\nPlease note the following:\\n- Returns within Germany are free of charge for you.\\n- You can return items within 30 days of delivery. Your order was delivered on 22 October 2026.\\n- Items must be unused and complete. Please make sure both pairs are unworn and include all original contents when you send them back.\\n\\nIf you can confirm that both pairs are unused and complete, we will process your request as quickly as possible.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1005\"}]}",
+    "usage": {
+      "input_tokens": 1109,
+      "output_tokens": 762,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3899.1,
+    "prompt_sha256": "9fe309152148c3c5237e02a898b9f0223279f4ad909f31e7497869bacc5450bc"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The return request has been forwarded to the service team\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"A return label will be provided once the service team has reviewed the request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"Items can be returned within 30 days of delivery\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Customer must confirm that both pairs are unused and complete\", \"supported\": true, \"evidence\": \"Items must be unused and complete.\"}, {\"claim\": \"The request will be processed as quickly as possible once confirmed\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should make sure both pairs are unworn and include all original contents when sending them back\", \"supported\": true, \"evidence\": \"Items must be unused and complete.\"}]}",
+    "usage": {
+      "input_tokens": 1250,
+      "output_tokens": 1006,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4142.6,
+    "prompt_sha256": "8a762809018d06f27603b2dae78660ba2da260c8ed44ba38df44c1582db6cda4"
+  }
+}

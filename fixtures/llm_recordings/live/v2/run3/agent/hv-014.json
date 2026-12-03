@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-014",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 250,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 458.2,
+    "prompt_sha256": "b33bedf4f8d47f55ea1e90f1ed2c1a1bd08be4f7181d9ab0e3ef47814721da9d"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 496,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 482.7,
+    "prompt_sha256": "f742d74a513c973dcff7c49da2e66249b8511b885826298dcaa193ecaf429e3d"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjAYKEAgUGAI4AUIIdGhpbmtpbmcSDOs+1PBsTkTHg7OuZRoMmE0TZnSh9y7ondlNIjBoum9ycUmld6Jcek9SUe0OoYlEAglm9sF8wM6hgXsUCKtb2mj5mI4huxn9yO9DzDYqqQUzE5erZNRedJsI0hSDHpOUGnhbbTw4sI5h5/XCAM0JHgb4oAvWGegG5JeAO+JZZU7kH8SmP0D+tj3VjWkm6aFiYBaUHukbMP32FRjfE3X0/lL1NBRyqdCSLUWno+NQODkOV3ocBZvEbXurbeJSVo0xmvtuChyKnXuwkcNXvNsZDY9qXaOYyIDWYnyuwuyYuBpMRGXqwGQ1RmFmrjSuUgfh/P874iEGb8pyj4xx9vFS9qMZMRpNOeoTmyxh/MyJGkppC+TzMA7AFaZGamQxc+Evg3MJe/rWQ3m7AfMWWxBbeg2lHVvhCInObjr8GrZhGFGhMxD3aVH9oJg3AZ9lkYw0fhzIz3uw0Q2OfA/Gx+xoCdaIk7In5XJ0PFYzhdN8GtqeQugCIN1REMtIDYSEF8x0n5d9crHf/KFutfh4OlgCZUvRl6bEB/Fx+DAGP1Ucj11Kuw5CvRBCueeyZVabA3Fxq7DJDqWfmrP6yKefkKc+HaEWAIXNOFmmz4pu/7d0KP7jNN7MlUpwEnSlSd1Z7JMBlR0uMKzLFxgDovsaazP7VfKwpAezvq3y47QDJfspdX/4+MV/jZVCId//LNm2P4CsB4WKyB6MNrZ5GP6HX4mKX/W32REDEcdmZ04jByp7w8LvBwQ2CQ0orxBEFrR949w7HDVcmp5ZZ1SGNW8JbuB8fphMafACsgzD8SszF2IWIGV1VaC7QIBbWmeKH0IvsusQh/9KYzuaTbgOOJcZzeMpjwzYJwlp4idHG505Nr3URe5j5sfehJ7fMJd0LqABpPvJj3k0+aHQ+/G0AswXf9omDmSORAsXKUoecg+TWCDV6MYb+QqlfccwjSTMh3QAUIyhjIgLQFU5ItMCEidFFEbcmpaC+a7npPoNqJ4jqPPIE0YtDKaIKOylQCgYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AdyeKrRMoUs5cQovV7jgAX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1012"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01AYxYpcMoRAzsuejLTZG8bC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Rücksendung unbenutzt originalverpackt Erstattung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1373,
+        "output_tokens": 195,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1260.6,
+      "prompt_sha256": "7c296de9323482ffb4945f2821d9171671633d8ac7530697a3dd7d0d745c4052"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxQoKEAgUGAI4AUIIdGhpbmtpbmcSDAt0D3h2/UHEtfg0CRoMRBhUpr9qrvkpQCVoIjAyHrM1cbvESDda75NXnjWjapZfKtwvh5HdGlzkIx7eJT9Bu7xCm2wumBPa6ugXswEq4gnUSQ7ioH2Bo4/o4MGu0YxGFJ8eIMb+PeBYeZXPtTbXb+j1nzUFYxyM6TW1bgJ94o2VAEyFETMjGcCioF3ifhr3njtPro2fBM4EcOlqwbTBtxnSJezJVPoXyobhnZ585N2tb3LicxFQ9Gk0p4LqGcx8vyAT6fYM9q8UV7V0APGH9tiMjD1lOLZJBaKk8iTXz+u99NxuSnTUsWO2miW1kGtoX6THTCi4sbKqa72ToQEf4l6QezhxxZuzEfEcdoWUD5K85sIreRqx4U8HQZbuuP8b4NbRgp40rYrVlsiFrA8VMld04iz6f5D/o+0IKXH0HRS/+kKP92P91FmdnaNvWa4ItJZVCFo0s1eaWfMzaClM9tgdSqHcArgYwRQ5gG8W0rjL384CeWEXLU/3w64d6ke9WecnN/S8nY3F8nOpNLW2EECoEFR3dy7W/Bv70GbA6o9Iem9MG60hJSlky9acoRLl4K2drOSTLlidS99txjy5/sUNKZZAKfem3nDrbFcrRCu4cqD4CvMyOebZi3u2S0/A1FxbF3KqXGWZKs3rCUxYEeJiYRiloreFS1XYZf0l3qzYCVllclPWzLZnWibYjEN/Xh/qk8F5jFiJCtq+diP1q2chyp0mZPRtMfUoA4mZ3n0pqKEfwv0pDhgFkjPEwALhKg3XpXdpzLCnmpNpkhGEqedxwjvUM8EHHj11J7h/UhroGG0P4d89MPS/hCX6AH40kcehMbve+5RrJbBnZsHC8swECi4vQ27E3+yxFvzEFPcZ9kt5UCG2Q35kYAGh3tKCH94k3qy1H6miz6jFC3bQMIJXLH9XkInB6ZrVOnEmhdUy4Nj+uWcGphIjrUqcXGNNcHktel/sysE+v1SbM0Wu21eDJjK8TEEeWwg9Fnid46LQVOOm826MlP4hOxPqQOiSnqq3XJe4kYZvJGVu5l7YRiBWCmdImZdkVNTrnRP3HOrkL93jG8Rl2nHLxzeBhY/oGFfbgQK8B9+L7NDhFtV2x49mrrWRw3UsRMrq4u3A5ioze1X3vQkAP777xjY3c7pMR56SYGbp/4NDoiyTnEIG8NqayUXnJez0foo+YnjP305ZzJ7Vpp1vJ/HY1VUggWmVyPBnuzJ8YuaIO0yMG2+twGpqXAwJRmOCmLzflAuuophKzG4H4+DwONQijyIVfh2ovoAuKlPjfQOvd2ZLJsrZt3BXI/izcRLjResetKa3ho7s5BFvdSjWno/wxcYOu7UlIJ6relwqD4+zRHcvkEqR3X5RrbbqJBk4gwR2771JJaxRzm5dlJUP1Ss/iH9D9OD1+ABwUKZngrzsWEPr7784VW62WHb79LqYeU2iDgzDgZvRXvg/Jm5WSM1erjIOQbK8iIO+vRM8QVFxVtguKr9RXbdwuMX/g2SFWNQDgqRc1wmO7LgLshLc7oxfnO0VKJ0gCb2Kpc0AY8X/HzoW8+sbpn0yuTgOI5Ml/rt+aarbL5jxSkjqz2PFxqYaRxlenm+UtPoPqFPj9g38+4tOENK5fa6zOQDxuhyK2ihdjC/cRPtXOt7J5HbAfCm6F/r57tS+DEapEpC/bGhb4C7w0X52t9Nb6cuPYjPJWDKLS2QMSF6IDfS46yMoixEKcBXX8zHRob4xw0+7SHgPLn9/coJfzAii/Mc16I3CzFeQwFLCeZkcxxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Bestellung #1012 (Trinkflasche Edelstahl 1L, geliefert am 22.11.2026) kann ich Ihnen Folgendes mitteilen:\\n\\nSie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein. Da die Flasche noch originalverpackt ist, erfüllt sie diese Voraussetzungen. Die Rückgabefrist endet damit am 22.12.2026.\\n\\nErstattet wird der Artikelpreis von 30,00 € auf Ihr ursprüngliches Zahlungsmittel, sobald die Rücksendung geprüft wurde. Die Erstattung wird von unserem Team freigegeben. Zur Versandkostenerstattung kann ich Ihnen aktuell keine Zusage machen.\\n\\nWenn Sie möchten, veranlassen wir das Rücksendeetikett für Sie. Bitte antworten Sie uns kurz mit einer Bestätigung, dann senden wir Ihnen die weiteren Schritte zu.\\n\\nViele Grüße\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1012\"}, {\"type\": \"refund_request\", \"order_id\": \"1012\", \"amount_eur\": 30.0}]}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2287,
+        "output_tokens": 783,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3581.1,
+      "prompt_sha256": "faab3a49528d1394e5a0acb763d4d8ff259ca1276492879c6324a4fb09c236d2"
+    }
+  ]
+}

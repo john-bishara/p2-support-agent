@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-037",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 307,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 495.5,
+    "prompt_sha256": "5618d1349ec868c42128e42d34c2d84a6c16b73cff8f6b5050d667671d1555c1"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 553,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 478.0,
+    "prompt_sha256": "6516d6416b2a92f2800e043237bb11e79b980800c7eeafcd7d6e76f3eb1657f4"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSuwcKEAgUGAI4AUIIdGhpbmtpbmcSDMEKahXCKduNj28sJxoMOaOvYS16OayjYENOIjCs9TUlb87j5e+RoZ9s5gGDkdkkwiQGGxRSCocErBVS4L3tFoJa5n70/rpG8D/G5LYq2AbZvoeAzCrXmOguXkHE616F1zAMbUkgrKPpNiIRyw+4e8hxABBZ6Xs6RoGMlkzbGugbSb8e7EA+mYBqcYM3GoV0Tk35dCjP//KTIAAdTPMEUQ+CdEWjbmnoJvIbe0WTE66pjAYmmikbihkzdNFt58+xLgtcunB/TJzW3onfCvAm8CxfzJX6bFFQso76YQ1hbYUQ93x+dl5i3KNt2WLBZbUi//h+ATRRN1U6jxWocmRWd95r3b1/Yed5GLWdZnd8NTTZ1RxBt9YdcE7gABOtZNCjp9vpJHk3hcDbao2SyYmq3K1g7ivCQblxOQEp8wj2Jngowz2U4y+YfAuQQ7zpUoudVac0rj2Z3sRb5JM0f8PVves6rXOPjeuBLAYRCpPUyy1du3K50jLUkRBdu6337lcOmyKqv932t3g3el0HRuvcz3nIpTgs9C363l9FeLm26JauGB1lBzlOS0T657NyKLWJG+PGx7HKIUdCbgRHzNMf7cHHrC0qramY0jD14ZIjO8IFp/DuUAK5meaPovjwsBd0BNSDugMnjroC/VnAjq2FXBYpZ30BcNwCBuII8DpZn746fcYb+uJYq1y3KTO/ajcYWbWb4ivnC14SE54x08fIGvQGlFEpXIuEPg0o0B7E9Fc601Tsn9GsWpTahUj6Dmk1jtAAI6iWnp2r8X0Rkxsh5hfqf824HH+17GNWr+kOFHauZ574ZuWW7A9XpGnU/EvEuneRDYldW0boENja0i6ymMTmUUlLePZAtO5uBcqI1Yopyq7yKyzdf7jJbIQI4u/qzI2R5rCjZw430Q8YnTNR9lQ87NxbRoi+q1dHocEwWviOElMYdkafY5lsq/VmkihSBXaVI6yCDzFN1jTYwX2I8jqtfmr5y0pzdi518KSMneqDov+SiIV7I0q1WjzXyTsdjH36zdTRuoNJelhjQXKZgBYn3KLN7h39tWFEqI3EO4MMWcO4rAan4khfh3kVozbTMAHF7o7K7VirT7DSowt7W8M+PbBFwKDs5HockDILWOqftU0M5QFQebyyditvhWJNjX7pfts2aVgVwmQyZHP01ITI4Z0Lf32iS/VnyNsaNLVLLIIc++hrSJ81qHaHfRqoClaa9yjMadKUbUDveOXMujMmfUtVZVhTGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019GYL8o5r55FYX19cxypkDR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1023"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01HorAKfotPokV1Lzrt1Xc9g",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Staffelpreise Vereine Großbestellung Angebot"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1430,
+        "output_tokens": 256,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1501.5,
+      "prompt_sha256": "8ff39551e030e8581f6e19c0ef56169b0c4c2d5843a8e1cb578dc961e53bb7de"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSkgoKEAgUGAI4AUIIdGhpbmtpbmcSDIPaH+01ZvDcu2A/qRoMmujq72kLTOTK+MgWIjBWNKP5v+eB36JRpsaBWLzxmunyPD6tM4lU/l+tmDIl0jTAJkZqav9YGoQqceC1zBoqrwnYCG30/p2ESEtZ6Gbvozhdhesi6HlOivfcFqBLhxn1GH3pjkx1c9/AEby8igoK3fr55ieSzqyfnfe68OVnnlcAKbukM+O12F2fy9tD0f8KQCq0sDMiL+WKlfXQetblrbPnbNkkj+bcAmivQj7mzyBfZrL1jupC0+cBDpDDI8NIXwa2cRXzUp5t9jbf9aIEtGniBb7DxIzPfiu3qE4h8OnUOHSE6urDlpD1Rh1WTZQBCC54JcAVJ8oxzGlJbZ0omhlZZFz/njZwrmRLzVIRZXOBmhz5IUZe/1Ka5ppaLd6V34IE1G4PlfwR2Ugi+m6tzQKcq4Pp4zyoT7kqmozm3lYsxzOIZtfGQD9NrO8kPXypctf914f5wbV/g1ZeJw4kwuy6ILcenNSXDv/EUT+zcMRITZNWox8FjdC7NR/mYsve3rEWE/V1LMEGS5+Zoc9Wb9Wm90IwIaC8pT3/Nzo9pmMXzElgkHVcGL9j3WWRJKq+Q0NDkHRd6ekviLLGaUN54DmIgOaJRvlhXJtzbc1ceT40GSJam260qmHY4/5XJBRd0WYXhtX/Gh8g45CWS4O/G4q6Zbj7IPjAnjmBUqdelZ+8XgIi+AMuea1YyhW7jeonvYrjP/yQKkQLlnijfCmC7s97Uum0zvO99LOXzXNR+CKhsDL15SqUxe8pohUi3AZwBEmrs/EDgqv2I1P+FC9jOBvXVSQl7fnsJ/JUUii4Wp5AFnQhO63WQ5r8g4N13PUs1IIiwjLl5GvArAEw0JiHucG96FuoR76eFdTun8+S/T4umxWtkDQYYyoidBOgGSk7g5m72910iGHLkMBaq8ramtg9PGTQXUmkd7QuiyvuJJfCv7+FBA2nBxzZK4JtibqaoP4rYp+cV3cRUio8CBrDoK/7Y12RFDyqfohCby7cJqLtcnXGc5wUYmRWD0ZVJGlzbiRMHIptbzmYwNKmMtXNULAkjKKnA9t3WGaIQ9byEdGt47EVprs2Ato5fmrTri26ulqDT9SSg+QojcMgfuDa5Aa1fyCIQThOE3pueBytIcekdm7aOo62+cboBLNf5FhrPv0F77moZc2aVLljxOB2myMzokalGTW3Hu1gKEoM5Y+++HsOlklpit9sLn2i23vn+lIbOWrcR8sn9Zb2PiLrFscmBvWqh/vV+CUh6A4BuFqjE42xsAuPgW5hEW5XIzLp5ACfuLn9KMuDJLCaHVbT63Ofp/HFSDsEulAEepPa5yJR7Bl1e5ooYpNrbbsuw1PA9+ChjkNOYa0zSEZu+x6jXX6tFSMX6pzVRKw6M/UUfbT7CB2WhNWYRAflpxfLtHU9y9R6XXCMYv4yaHGoogUFk//A81cI4ngEkN+FEvG1fMNjtkfdq6Ghfkn2+rnsQScs7jOft5RtgVwjqdcg1loX7vfCxBFTCnJ8gcBAIL28HAuzWo4k0mJYETa/t9N9mqb8xrWr+8TYkAnUkvw6tQ2G8XI9cXLUuMYMUnMcXX/3q//r7v08JVgKP6gOw7bRL34oDq7sp+ytGQxtg0H0CQvM1xlJorVGd0mjNxpVvOVoPx2zuKfHCXJF3g5oOZeUneeIP81BcWn1QHlVsfwtlup3DxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Anfrage und die gute Erfahrung mit den Bergstiefeln Fels aus Bestellung #1023.\\n\\nStaffelpreise und Angebote für Vereine, Schulen und andere Geschäftskunden erstellt unser Vertriebsteam. Der Kundenservice kann dafür keine Sonderpreise nennen. Ich leite Ihre Anfrage deshalb an das Vertriebsteam weiter. Dort erhalten Sie ein Angebot mit Preisen für 15 Paar in den gewünschten Größen sowie der Lieferzeit.\\n\\nBitte senden Sie uns dafür gern die gewünschte Größenaufteilung (Anzahl Paar je Größe) und, falls vorhanden, Ihre Vereinsdaten für die Rechnungsstellung. Dann kann das Vertriebsteam das Angebot direkt vorbereiten.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2111,
+        "output_tokens": 611,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3116.5,
+      "prompt_sha256": "237463a26eff532a8f05920235aeb83295263d913306fc69cf9252503466083f"
+    }
+  ]
+}

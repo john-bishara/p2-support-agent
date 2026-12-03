@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-106",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 158,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1178.1,
+    "prompt_sha256": "0adc5b6976f8d0a98865c045cdf9c6e7b9ae7d2cc6460feab3f73d336df84c1c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 518.0,
+    "prompt_sha256": "ad300298db2bcbd5e848777145d07e522e43f02cdd8595c1cd0ac133882275b9"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht, und es tut uns leid, dass die Isomatte Ultraleicht aus Ihrer Bestellung #1015 Sie und Ihren Partner nachts stört. Ob das Knistern bei diesem Modell üblich ist, kann ich Ihnen leider nicht verbindlich sagen. Ich habe dazu keine verlässlichen Informationen vorliegen. Unser Support-Team prüft das gerne genauer, wenn Sie uns kurz schildern, wann das Geräusch auftritt und wie stark es ist.\\n\\nIhre Bestellung wurde am 21.11.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, sofern die Ware unbenutzt und vollständig ist. Nach Ablauf dieser Frist ist eine Rückgabe leider nicht mehr möglich. Falls Sie die Isomatte zurückgeben möchten, teilen Sie uns das bitte mit. Die Rücksendung wird geprüft, und die Erstattung erfolgt anschließend auf das ursprüngliche Zahlungsmittel. Jede Erstattung wird von einem Mitarbeiter freigegeben.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1378,
+      "output_tokens": 1191,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6140.3,
+    "prompt_sha256": "4a488d9928e794c6334d478ccec62fd6ef68d6ad2df5f12bc99bbcc21ee1c94f"
+  }
+}

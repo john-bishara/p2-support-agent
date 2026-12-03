@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-076",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 70,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 827.8,
+    "prompt_sha256": "874ec9b4272ff692c86884bda1e8b9ceb46d654cc2117974314abba4123d6ce7"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 518.6,
+    "prompt_sha256": "f9d2c4536237fd92c60eba5533400da9858b84e254f0d7805d9347cf35fb5a07"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung 1057. Wir haben die Bestellung geprüft: Sie enthält die Hardshelljacke Sturm und die Campinglaterne. Laut Sendungsverfolgung (Sendungsnummer BL4410573741, Beispiel Logistik) wurde das Paket am 13.11.2026 zugestellt.\\n\\nDamit wir das Problem klären können, bitten wir Sie um Folgendes:\\n1. Ein Foto des Lieferscheins, auf dem die Campinglaterne aufgeführt ist.\\n2. Falls vorhanden, ein Foto der Verpackung und des Inhalts.\\n\\nSobald wir diese Angaben haben, prüfen wir den Vorgang mit dem Versanddienstleister und melden uns bei Ihnen mit dem weiteren Vorgehen.\\n\\nViele Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1337,
+      "output_tokens": 712,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3834.8,
+    "prompt_sha256": "a13ca68bad7c2f99621d5330042aec3c3a19af98daac132c2a321296acf0c593"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Asks the customer to send a photo of the delivery note listing the Campinglaterne\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Asks the customer to send a photo of the packaging and contents, if available\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises to check the process with the shipping provider\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises to get back to the customer with the next steps\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1544,
+      "output_tokens": 439,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2213.9,
+    "prompt_sha256": "c80a611cacbcd430eb8f6387cff3e2ebc371ce919c6d618e388dfb8681924c28"
+  }
+}
