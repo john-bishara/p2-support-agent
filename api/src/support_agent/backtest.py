@@ -79,6 +79,9 @@ def read_export(path: Path) -> list[Ticket]:
         tickets = _read_rows(path)
     except csv.Error as exc:
         raise ValueError(f"{path.name} is not a readable CSV ({exc})") from exc
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"{path.name} is not UTF-8 text (byte {exc.start}): open it in your spreadsheet tool and "
+                         "save it as UTF-8 CSV") from exc
     if not tickets:
         raise ValueError(f"{path.name}: no tickets in the export")
     return tickets

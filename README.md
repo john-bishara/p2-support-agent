@@ -11,7 +11,7 @@ open it in a browser) · [87-second walkthrough video](docs/media/demo-1440.mp4)
 [why this instead of Intercom Fin or Gorgias](docs/WHY.md) · [backtest your own export](#backtest-your-own-tickets)
 
 An AI assistant for the customer-service teams of small DACH/EU online shops and B2B suppliers (DE/EN). It drafts
-replies to order, delivery and return questions **from the shop's own order data and policies**, and deterministic
+replies to order, delivery and return questions **from the shop's order data and policies** (synthetic here), and deterministic
 guardrails check every draft before a person approves it: invented dates or amounts, refunds above the cap,
 discounts and legal threats never reach "ready to approve". Channels: e-mail, webform and WhatsApp (Cloud API
 webhook, simulated locally). For general policy questions the reviewer also sees a knowledge-base answer with a
@@ -65,7 +65,8 @@ column the backtest warns. The report gives the share ready to approve / needing
 mix, every block with its reason, the measured model cost (or "not measured") and editable ROI estimates.
 
 Offline mode only replays recorded answers by ticket id, so your own tickets need live mode with your own API key
-(`SUPPORT_AGENT_MODE=live`, spend cap applies). Order lookups use the fixture shop data until a shop adapter is
+(`SUPPORT_AGENT_MODE=live`; the spend cap applies, and the run adds to the real cumulative spend file
+`data/live_spend.json` by default). Order lookups use the fixture shop data until a shop adapter is
 connected, so order questions on your export go to a person. Policy answers use `config/policy.yaml` and the
 fixture knowledge base and products: edit `config/policy.yaml` for your shop first. Live mode asks for `--yes` after
 showing the ticket count and the spend cap. The [sample report](docs/backtest-sample.html) replays

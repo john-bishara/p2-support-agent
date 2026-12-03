@@ -285,3 +285,10 @@ def test_the_report_states_what_is_masked_and_which_shop_data_it_used() -> None:
     html = unescape(SAMPLE_HTML.read_text(encoding="utf-8"))
     assert "the customer's name from the export (and any salutation + name), e-mail addresses, phone numbers" in html
     assert "config/policy.yaml" in html and "edit config/policy.yaml" in html
+
+
+def test_a_non_utf8_export_names_the_file_and_says_to_save_it_as_utf8(tmp_path: Path) -> None:
+    latin1 = tmp_path / "legacy.csv"
+    latin1.write_bytes("ticket_id,body\n1,Rückgabe bitte\n".encode("latin-1"))
+    with pytest.raises(ValueError, match=r"legacy\.csv .*save it as UTF-8"):
+        backtest.read_export(latin1)
