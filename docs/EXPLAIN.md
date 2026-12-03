@@ -111,6 +111,20 @@ described in five lines, followed by what changed after the December 2026 review
 4. Writes one static HTML report: outcomes, intents, block reasons, masked text, measured cost, ROI estimates.
 5. Every value in the page is escaped and the page loads nothing from outside; the sample is regenerated in a test.
 
+**woocommerce.py** (the real shop client)
+1. Chosen with `SUPPORT_AGENT_SHOP_BACKEND=woocommerce`; reads orders and products over the WooCommerce REST API v3, GET only.
+2. Maps the store's fields and meta (tracking, shipment status, English names) to exactly the dicts the fixture client returns.
+3. Over https it uses basic auth; plain http (signed OAuth 1.0a) only for a loopback host or an explicit opt-in.
+4. Timeouts, 429 and 5xx are retried with backoff; 401/403 are not. A failure raises an error, never "not found".
+5. A contract test runs the same checks on the fixtures, on recorded store answers and (marker `docker`) on a live local store.
+
+**jobs.py** (crash-safe WhatsApp messages)
+1. A SQLite jobs table: each incoming message is stored before it is processed, keyed by channel and message id.
+2. A re-delivered message hits the unique key, so it is stored and processed once.
+3. A claim takes a lease; a crash leaves the job to be picked up again after the lease or at the next start.
+4. A failing job is retried with backoff and marked failed after 3 attempts; only the run holding the claim may finish it.
+5. A background worker started with the API keeps draining the queue and survives handler errors; every step is audited.
+
 ## What changed after the December 2026 review
 
 ### 1. Honesty fixes

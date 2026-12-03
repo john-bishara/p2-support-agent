@@ -35,6 +35,7 @@ import hashlib
 import hmac
 import ipaddress
 import json
+import logging
 import secrets
 import time
 from collections.abc import Callable
@@ -46,6 +47,9 @@ from urllib.parse import quote, urlencode
 import httpx
 
 from .shop_client import ORDER_ID_RE, SKU_RE, TRACKING_KEYS, load_policies
+
+# httpx logs every request URL at INFO; over plain http that URL carries oauth_consumer_key and oauth_signature.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 API_PREFIX = "/wp-json/wc/v3"
 ORDER_FIELDS = "id,number,status,date_created,total,shipping_total,billing,line_items,meta_data"

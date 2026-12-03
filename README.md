@@ -67,8 +67,10 @@ mix, every block with its reason, the measured model cost (or "not measured") an
 
 Offline mode only replays recorded answers by ticket id, so your own tickets need live mode with your own API key
 (`SUPPORT_AGENT_MODE=live`; the spend cap applies, and the run adds to the real cumulative spend file
-`data/live_spend.json` by default). Order lookups use the fixture shop data until a shop adapter is
-connected, so order questions on your export go to a person. Policy answers use `config/policy.yaml` and the
+`data/live_spend.json` by default). Order lookups use the fixture shop data by default, so order
+questions on your export go to a person; with `SUPPORT_AGENT_SHOP_BACKEND=woocommerce` and a read-only REST key they
+read your WooCommerce store instead (so far tested only against a local WooCommerce store in Docker), and the report
+header names which one was used. Policy answers use `config/policy.yaml` and the
 fixture knowledge base and products: edit `config/policy.yaml` for your shop first. Live mode asks for `--yes` after
 showing the ticket count and the spend cap. The [sample report](docs/backtest-sample.html) replays
 the recorded live run on the 40 synthetic inbox messages (`fixtures/backtest/sample_export.csv`; the few human
