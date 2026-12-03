@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-021",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 254,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 480.7
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your interest in the Day Backpack 25L (BO-PACK-009) for your company hiking day.\\n\\nThe standard price is 69.00 EUR per unit, and we currently have 31 units in stock, so 20 units are available.\\n\\nQuotes for business customers, including volume pricing and invoicing to your company, are prepared by our sales team. Customer service does not quote special prices, so we are forwarding your request to them. They will contact you at [PHONE] to discuss the quote and the delivery to Frankfurt.\\n\\nFor delivery, standard shipping takes 2–4 working days after dispatch and is carried out by Beispiel Logistik. The estimated delivery date is shown in the order data once an order is placed.\\n\\nBest regards,\\nCustomer Service\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1029,
+      "output_tokens": 725,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3708.5
+  }
+}

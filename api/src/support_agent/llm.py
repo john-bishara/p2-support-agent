@@ -9,20 +9,19 @@ Every answer carries its source (`source_of(answer)`), so the UI shows per answe
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import tempfile
 import threading
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
 
+from . import costs
 from .config import Settings
 from .db import now_iso
-
-# Estimated USD per million tokens for the live model (ESTIMATE; used only for the spend cap).
-EST_PRICE_IN_PER_MTOK = 1.0
-EST_PRICE_OUT_PER_MTOK = 5.0
 
 
 class Answer(str):
@@ -30,11 +29,14 @@ class Answer(str):
 
     source: str
     usage: dict[str, int]
+    latency_ms: float | None
 
-    def __new__(cls, text: str, source: str, usage: dict[str, int] | None = None) -> Answer:
+    def __new__(cls, text: str, source: str, usage: dict[str, int] | None = None,
+                latency_ms: float | None = None) -> Answer:
         obj = super().__new__(cls, text)
         obj.source = source
         obj.usage = usage or {}  # token counts reported by the model call, when there was one
+        obj.latency_ms = latency_ms  # wall time of the model call (live), or as recorded during the live run
         return obj
 
 
@@ -91,7 +93,13 @@ class RecordedLLM:
             return Answer("", "none: no recorded AI output for this message (offline mode replays recordings "
                               "of the fixture messages only)")
         origin = ", ".join(str(rec[k]) for k in ("source", "model") if rec.get(k))
-        return Answer(str(rec[kind].get("raw", "")), f"recorded ({origin})" if origin else "recorded")
+        # Usage counts as measured API usage only if the recording came from the Anthropic API (the Claude Code CLI
+        # reports its own usage, which includes the CLI's framing and is not what the API would bill).
+        usage = rec[kind].get("usage") if rec.get("source") == "anthropic-api" else None
+        latency = rec[kind].get("latency_ms")
+        return Answer(str(rec[kind].get("raw", "")), f"recorded ({origin})" if origin else "recorded",
+                      usage if isinstance(usage, dict) else None,
+                      float(latency) if isinstance(latency, int | float) else None)
 
     def classify(self, message_id: str, prompt: str) -> str:
         return self._answer("classify", message_id, prompt)
@@ -103,43 +111,90 @@ class RecordedLLM:
         return self._answer("kb", question_id, prompt)
 
 
+def save_recording(record_dir: Path, message_id: str, kind: str, payload: dict[str, Any], model: str) -> None:
+    """Append one live answer to fixtures-style recordings, so an offline run can replay it (with its measured
+    usage) later. One file per message: {"message_id", "model", "source", "recorded_at", <kind>: payload}."""
+    record_dir.mkdir(parents=True, exist_ok=True)
+    path = record_dir / f"{message_id}.json"
+    data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    data.update({"message_id": message_id, "model": model, "source": "anthropic-api",
+                 "recorded_at": now_iso()[:10], kind: payload})
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+class SpendMeter:
+    """Running total of live spend in a JSON file, priced from the API's reported usage. The pipeline's calls and the
+    agent's calls share the file; one lock for the whole process keeps their updates from overwriting each other."""
+
+    _lock = threading.Lock()  # class-level: shared by every meter in this process
+
+    def __init__(self, path: Path, cap_usd: float) -> None:
+        self.path = path
+        self.cap = cap_usd
+
+    def spent(self) -> float:
+        if not self.path.exists():
+            return 0.0
+        try:
+            return float(json.loads(self.path.read_text(encoding="utf-8")).get("usd", 0.0))
+        except (ValueError, AttributeError):
+            return float("inf")  # unreadable spend file: fail closed (no further calls)
+
+    def over_cap(self) -> bool:
+        with self._lock:
+            return self.spent() >= self.cap
+
+    def add(self, usage: dict[str, int]) -> None:
+        with self._lock:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            total = self.spent() + costs.usage_cost_usd(usage)
+            tmp = self.path.with_suffix(".tmp")
+            tmp.write_text(json.dumps({"usd": round(total, 6)}), encoding="utf-8")
+            os.replace(tmp, self.path)  # atomic: a reader never sees a half-written file
+
+
+def usage_dict(usage: Any) -> dict[str, int]:
+    """The SDK's usage object as a plain dict of token counts (only the *_tokens integer fields)."""
+    fields = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+    return {f: int(getattr(usage, f)) for f in fields if isinstance(getattr(usage, f, None), int)}
+
+
 class AnthropicLLM:
-    """Live mode. Once the estimated spend reaches the cap it stops calling and fails closed (it never silently
+    """Live mode. Once the measured spend reaches the cap it stops calling and fails closed (it never silently
     replays recordings while the app says LIVE: review finding 12)."""
 
     mode = "live"
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, record_dir: Path | None = None) -> None:
         import anthropic  # imported lazily: offline runs never touch the SDK
 
         # reads ANTHROPIC_API_KEY from the environment; bounded wait and SDK-level retries on transient errors
         self._client = anthropic.Anthropic(timeout=settings.live_timeout_s, max_retries=2)
         self._model = settings.live_model
-        self._cap = settings.spend_cap_usd
-        self._spend_path = settings.data_dir / "live_spend.json"
+        self._meter = SpendMeter(settings.spend_file, settings.spend_cap_usd)
         self._logger = _Logger(settings.llm_log_path)
-
-    def _spent(self) -> float:
-        if not self._spend_path.exists():
-            return 0.0
-        return float(json.loads(self._spend_path.read_text(encoding="utf-8")).get("usd", 0.0))
+        self._record_dir = record_dir
 
     def _call(self, kind: str, message_id: str, prompt: str) -> Answer:
-        if self._spent() >= self._cap:
-            return Answer("", f"none: live spend cap (USD {self._cap:g}) reached, no model call made")
+        if self._meter.over_cap():
+            return Answer("", f"none: live spend cap (USD {self._meter.cap:g}) reached, no model call made")
         self._logger.log(kind, message_id, self.mode, prompt)
         system, user = _split_prompt(prompt)
+        started = time.perf_counter()
         try:
             resp = self._client.messages.create(
-                model=self._model, max_tokens=800, system=system, messages=[{"role": "user", "content": user}])
+                model=self._model, max_tokens=2000, system=system, messages=[{"role": "user", "content": user}])
         except Exception as exc:  # any SDK / network error fails closed with its type as the reason
             return Answer("", f"none: live call failed ({type(exc).__name__})")
-        usd = (resp.usage.input_tokens * EST_PRICE_IN_PER_MTOK
-               + resp.usage.output_tokens * EST_PRICE_OUT_PER_MTOK) / 1e6
-        self._spend_path.parent.mkdir(parents=True, exist_ok=True)
-        self._spend_path.write_text(json.dumps({"usd": round(self._spent() + usd, 6)}), encoding="utf-8")
-        text = "".join(getattr(b, "text", "") for b in resp.content)
-        return Answer(text, f"live (Anthropic API, {getattr(resp, 'model', None) or self._model})")
+        latency_ms = round((time.perf_counter() - started) * 1000, 1)
+        usage = usage_dict(resp.usage)
+        self._meter.add(usage)
+        text = "".join(getattr(b, "text", "") for b in resp.content if getattr(b, "type", "text") == "text")
+        model = getattr(resp, "model", None) or self._model
+        if self._record_dir is not None:
+            save_recording(self._record_dir, message_id, kind,
+                           {"raw": text, "usage": usage, "latency_ms": latency_ms}, str(model))
+        return Answer(text, f"live (Anthropic API, {model})", usage, latency_ms)
 
     def classify(self, message_id: str, prompt: str) -> str:
         return self._call("classify", message_id, prompt)

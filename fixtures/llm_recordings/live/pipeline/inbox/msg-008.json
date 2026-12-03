@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-008",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 173,
+      "output_tokens": 75,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 842.9
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nthank you for your message. I'm sorry your fleece jacket has not arrived yet.\\n\\nI checked order #1046 (Fleecejacke Wald, SKU BO-JACK-007). It was shipped on 24 November 2026 with Beispiel Logistik under tracking number BL4410463598. The estimated delivery date is 27 November 2026. Our system does not show a delivery yet.\\n\\nYou can follow the parcel directly with Beispiel Logistik using tracking number BL4410463598. If the jacket has not arrived by 27 November 2026, please reply to this email and we will investigate the shipment with the carrier and tell you the next steps.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1106,
+      "output_tokens": 591,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3652.7
+  }
+}

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import AGENT, FIXTURES, SUPERVISOR
+from conftest import AGENT, FIXTURES, SUPERVISOR, TEST_SECRET
 
 from support_agent import whatsapp
 from support_agent.config import Settings
@@ -26,6 +26,7 @@ def secret() -> str:
 @pytest.fixture
 def wa_settings(tmp_path: Path, secret: str) -> Settings:
     return Settings(data_dir=tmp_path / "data", outbox_dir=tmp_path / "outbox", whatsapp_app_secret=secret,
+                    session_secret=TEST_SECRET,
                     whatsapp_verify_token="verify-" + secret[:8],
                     host_allowlist=("127.0.0.1:8002", "localhost:8002", "api:8002", "testserver"))
 

@@ -1,0 +1,31 @@
+# Public read-only demo (criterion F). On a small Linux host with Docker and a domain pointing at it:
+#   DEMO_DOMAIN=demo.example.com docker compose -f compose.yaml -f compose.public.yaml up -d --build
+# See docs/DEPLOY.md. Recorded demo answers only (scripted drafts): no API key is passed in, and the app ignores one.
+services:
+  api:
+    environment:
+      SUPPORT_AGENT_PUBLIC_DEMO: "1"
+      SUPPORT_AGENT_MODE: offline
+      ANTHROPIC_API_KEY: ""
+      SUPPORT_AGENT_RATE_LIMIT_PER_MIN: ${DEMO_RATE_LIMIT_PER_MIN:-120}
+      # Caddy replaces any X-Forwarded-For a visitor sends with the visitor's real address; the UI passes it on.
+      SUPPORT_AGENT_CLIENT_IP_HEADER: X-Forwarded-For
+  ui:
+    environment:
+      PUBLIC_HOST: ${DEMO_DOMAIN:?set DEMO_DOMAIN to the demo's domain name}
+  caddy:
+    # HTTPS with an automatic Let's Encrypt certificate, in front of the UI. The only public ports.
+    image: caddy:2-alpine
+    command: caddy reverse-proxy --from ${DEMO_DOMAIN} --to ui:3002
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+    depends_on:
+      ui:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  caddy_data:

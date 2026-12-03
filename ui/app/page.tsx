@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { api, ApiError, type Approval, type AuditEvent, type Message, type OutboxItem, type Role } from "@/lib/api";
+import { api, ApiError, type Approval, type AuditEvent, type Flow, type Message, type OutboxItem, type Role, type Session } from "@/lib/api";
 import { countBy, intentLabel, money, roleLabel, statusLabel, statusTone } from "@/lib/labels";
 import { ROI_DEFAULTS, formatEur, hoursSaved, monthlySaving, type RoiInputs } from "@/lib/roi";
 import { Button, Pill, Section } from "./review/bits";
@@ -18,6 +18,7 @@ const FILTERS: { key: Filter; label: string }[] = [
 ];
 
 const ROLES: Role[] = ["agent", "supervisor"];
+const FLOWS: Flow[] = ["pipeline", "agent"];
 
 const APPROVED_TEXT = "Approved. The request is in the outbox; no payment was made.";
 const REJECTED_TEXT = "Request rejected.";
@@ -62,14 +63,19 @@ function errorText(err: unknown, role: Role): string {
 
 type BenchData = { messages: Message[]; approvals: Approval[]; outbox: OutboxItem[]; audit: AuditEvent[] };
 
-async function loadBench(role: Role): Promise<BenchData> {
-  const [m, a, o, e] = await Promise.all([api.messages(role), api.approvals(role), api.outbox(role), api.audit(role)]);
+async function loadBench(): Promise<BenchData> {
+  const [m, a, o, e] = await Promise.all([api.messages(), api.approvals(), api.outbox(), api.audit()]);
   return { messages: m.messages, approvals: a.approvals, outbox: o.items, audit: e.events };
 }
 
 export default function ReviewBench() {
-  const [mode, setMode] = useState<{ mode: string; label: string } | null>(null);
-  const [role, setRole] = useState<Role>("agent");
+  const [mode, setMode] = useState<{ mode: string; label: string; demo_logins?: boolean } | null>(null);
+  // Who is signed in comes from the API (signed session cookie), never from a switch in the page.
+  const [session, setSession] = useState<Session | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const role: Role = session?.role ?? "agent";
+  const readOnly = Boolean(session?.read_only); // public demo: look around, change nothing
+  const [flow, setFlow] = useState<Flow>("pipeline");
   const [{ messages, approvals, outbox, audit }, setBench] = useState<BenchData>({
     messages: [], approvals: [], outbox: [], audit: [],
   });
@@ -82,11 +88,13 @@ export default function ReviewBench() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([api.mode(), loadBench("agent")])
-      .then(([md, bench]) => {
+    Promise.all([api.mode(), api.me().catch(() => null)])
+      .then(async ([md, me]) => {
         if (!alive) return;
         setMode(md);
-        setBench(bench);
+        setSession(me);
+        setAuthChecked(true);
+        if (me) setBench(await loadBench());
       })
       .catch(() => alive && setMode({ mode: "unknown", label: "API unreachable" }));
     return () => {
@@ -103,13 +111,24 @@ export default function ReviewBench() {
     } catch (err) {
       setNotice({ tone: "error", text: errorText(err, role) });
     } finally {
-      await loadBench(role).then(setBench).catch(() => undefined);
+      await loadBench().then(setBench).catch(() => undefined);
       setBusy(false);
     }
   }, [role]);
 
-  const approveRequest = (a: Approval) => run(() => api.approve(a.id, role), APPROVED_TEXT);
-  const rejectRequest = (a: Approval) => run(() => api.reject(a.id, role), REJECTED_TEXT);
+  const signIn = async (user: Role, password: string) => {
+    const s = await api.login(user, password);
+    setSession(s);
+    setBench(await loadBench());
+  };
+  const signOut = async () => {
+    await api.logout().catch(() => undefined);
+    setSession(null);
+    setBench({ messages: [], approvals: [], outbox: [], audit: [] });
+  };
+
+  const approveRequest = (a: Approval) => run(() => api.approve(a.id), APPROVED_TEXT);
+  const rejectRequest = (a: Approval) => run(() => api.reject(a.id), REJECTED_TEXT);
 
   const selected = messages.find((m) => m.id === selectedId) ?? null;
   const statusCounts = useMemo(() => countBy(messages, (m) => m.status), [messages]);
@@ -144,20 +163,38 @@ export default function ReviewBench() {
           >
             {mode?.label ?? "…"}
           </span>
-          <fieldset className="flex rounded-lg border border-line bg-panel p-0.5">
-            <legend className="sr-only">Your role</legend>
-            {ROLES.map((r) => (
-              <label key={r} className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-bold ${role === r ? "bg-pine text-white" : "text-moss"}`}>
-                <input type="radio" name="role" value={r} checked={role === r} onChange={() => setRole(r)} className="sr-only" />
-                {r === "agent" ? "Agent" : "Supervisor"}
+          {session && !readOnly && (
+            <span className="flex items-center gap-2 text-sm" data-testid="signed-in">
+              Signed in as <strong>{roleLabel(session.role)}</strong>
+              <button type="button" onClick={signOut} className="font-bold text-glacier underline underline-offset-2">Sign out</button>
+            </span>
+          )}
+          {session && !readOnly && (<>
+          <fieldset className="flex rounded-lg border border-line bg-panel p-0.5" data-testid="flow-toggle">
+            <legend className="sr-only">Flow</legend>
+            {FLOWS.map((f) => (
+              <label key={f} className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-bold ${flow === f ? "bg-glacier text-white" : "text-moss"}`}
+                title={f === "agent" ? "The model chooses the tools (max 4 calls)" : "Fixed tool calls (baseline)"}>
+                <input type="radio" name="flow" value={f} checked={flow === f} onChange={() => setFlow(f)} className="sr-only" />
+                {f === "agent" ? "Agent" : "Pipeline"}
               </label>
             ))}
           </fieldset>
-          <Button disabled={busy} onClick={() => run(async () => { const r = await api.ingest(role); return r.count; }, (count) => `Inbox loaded: ${count} messages checked.`)}>
+          <Button disabled={busy} onClick={() => run(async () => { const r = await api.ingest(flow); return r.count; }, (count) => `Inbox loaded (${flow}): ${count} messages checked.`)}>
             Load inbox
           </Button>
+          </>)}
         </div>
       </header>
+
+      {readOnly && (
+        <p role="status" data-testid="public-demo" className="mt-4 rounded-md bg-glacier-soft px-3 py-2 text-sm text-glacier">
+          <strong>Read-only public demo.</strong> The 40 sample messages were checked with scripted demo drafts (some deliberately bad, to show the checks). You can open
+          every draft and its evidence; approving, rejecting and loading are turned off here.
+        </p>
+      )}
+
+      {authChecked && !session && <LoginPanel demo={Boolean(mode?.demo_logins)} onSignIn={signIn} />}
 
       {notice && (
         <p role={notice.tone === "error" ? "alert" : "status"}
@@ -166,6 +203,7 @@ export default function ReviewBench() {
         </p>
       )}
 
+      {session && (
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)_minmax(280px,340px)]">
         <nav aria-label="Inbox" className="min-w-0">
           <Section title={`Inbox (${messages.length})`}>
@@ -208,11 +246,12 @@ export default function ReviewBench() {
             message={selected}
             approvals={approvals}
             role={role}
-            busy={busy}
-            onApproveDraft={(m) => run(() => api.approveDraft(m.draft!.id, role), "Reply saved to the outbox. Nothing was sent.")}
-            onRejectDraft={(m) => run(() => api.rejectDraft(m.draft!.id, role), "Reply rejected.")}
+            busy={busy || readOnly}
+            onApproveDraft={(m) => run(() => api.approveDraft(m.draft!.id), "Reply saved to the outbox. Nothing was sent.")}
+            onRejectDraft={(m) => run(() => api.rejectDraft(m.draft!.id), "Reply rejected.")}
             onApprove={approveRequest}
             onReject={rejectRequest}
+            onRetryWriteback={(m) => run(() => api.retryWriteback(m.draft!.id), "Tried the Intercom note again.")}
           />
         </main>
 
@@ -221,7 +260,7 @@ export default function ReviewBench() {
             {pending.length === 0 ? <p className="text-sm text-moss">Nothing is waiting for approval.</p> : (
               <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
                 {pending.map((a) => (
-                  <ApprovalRow key={a.id} a={a} role={role} busy={busy} compact
+                  <ApprovalRow key={a.id} a={a} role={role} busy={busy || readOnly} compact
                     onApprove={approveRequest} onReject={rejectRequest} />
                 ))}
               </ul>
@@ -253,6 +292,7 @@ export default function ReviewBench() {
           </Section>
         </aside>
       </div>
+      )}
 
       <section aria-labelledby="roi-title" className="mt-8 rounded-xl border border-line bg-panel p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
@@ -286,5 +326,47 @@ export default function ReviewBench() {
         </div>
       </section>
     </div>
+  );
+}
+
+// Sign-in form. Passwords go only to the API (/api/auth/login), which sets an HttpOnly session cookie.
+function LoginPanel({ demo, onSignIn }: { demo: boolean; onSignIn: (user: Role, password: string) => Promise<void> }) {
+  const [user, setUser] = useState<Role>("agent");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      await onSignIn(user, password);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sign-in failed.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <form onSubmit={submit} className="mx-auto mt-10 max-w-sm space-y-3 rounded-xl border border-line bg-panel p-6" aria-labelledby="login-title">
+      <h2 id="login-title" className="text-lg font-bold">Sign in to review</h2>
+      <label className="block text-sm">
+        <span className="font-bold">User</span>
+        <select value={user} onChange={(e) => setUser(e.target.value as Role)} className="mt-1 block w-full rounded-lg border border-line bg-white px-3 py-2">
+          {ROLES.map((r) => <option key={r} value={r}>{roleLabel(r)}</option>)}
+        </select>
+      </label>
+      <label className="block text-sm">
+        <span className="font-bold">Password</span>
+        <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)}
+          className="mt-1 block w-full rounded-lg border border-line bg-white px-3 py-2" required />
+      </label>
+      {error && <p role="alert" className="rounded-md bg-alert-soft px-3 py-2 text-sm font-bold text-alert">{error}</p>}
+      <button type="submit" disabled={busy || !password}
+        className="rounded-lg bg-pine px-4 py-2 text-sm font-bold text-white disabled:opacity-50">Sign in</button>
+      {demo && (
+        <p className="text-xs text-moss">Local demo: agent / <code>agent-demo</code>, supervisor / <code>supervisor-demo</code>.</p>
+      )}
+    </form>
   );
 }

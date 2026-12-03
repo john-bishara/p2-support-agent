@@ -46,7 +46,7 @@ function Ledger({ message }: { message: Message }) {
 }
 
 export function MessageDetail({
-  message, approvals, role, busy, onApproveDraft, onRejectDraft, onApprove, onReject,
+  message, approvals, role, busy, onApproveDraft, onRejectDraft, onApprove, onReject, onRetryWriteback,
 }: {
   message: Message | null;
   approvals: Approval[];
@@ -56,6 +56,7 @@ export function MessageDetail({
   onRejectDraft: (m: Message) => void;
   onApprove: (a: Approval) => void;
   onReject: (a: Approval) => void;
+  onRetryWriteback?: (m: Message) => void;
 }) {
   if (!message) {
     return (
@@ -117,6 +118,8 @@ export function MessageDetail({
         </div>
       )}
 
+      <FlowNote message={message} />
+
       {message.status === "escalated" && (
         <div role="status" className="rounded-xl border-2 border-alert bg-alert-soft p-4">
           <p className="font-bold text-alert">Escalated to a human — no draft was written.</p>
@@ -167,6 +170,17 @@ export function MessageDetail({
               Reply saved to the outbox. Nothing was sent.
             </p>
           )}
+          {message.writeback?.status === "written" && (
+            <p role="status" className="mt-2 text-sm text-moss">Written to the Intercom conversation as an internal note.</p>
+          )}
+          {message.writeback?.status === "failed" && (
+            <div role="alert" className="mt-2 space-y-2 rounded-md bg-alert-soft px-3 py-2 text-sm text-alert">
+              <p className="font-bold">Intercom note not written: {message.writeback.detail}</p>
+              {onRetryWriteback && (
+                <Button kind="secondary" disabled={busy} onClick={() => onRetryWriteback(message)}>Try again</Button>
+              )}
+            </div>
+          )}
         </div>
       )}
 
@@ -215,5 +229,19 @@ export function ApprovalRow({
         </div>
       )}
     </li>
+  );
+}
+
+// Which flow produced this record, and (agent flow) which tools the model chose.
+function FlowNote({ message }: { message: Message }) {
+  if (message.flow !== "agent") {
+    return <p className="text-xs text-moss">Flow: pipeline (tools chosen by fixed rules)</p>;
+  }
+  const calls = message.agent?.tool_calls ?? [];
+  return (
+    <p className="text-xs text-moss" data-testid="agent-tools">
+      Flow: agent. Tools the model chose ({calls.length} of max {message.agent?.max_tool_calls ?? 4}):{" "}
+      {calls.length ? calls.map((c) => `${c.tool}(${Object.values(c.args).map(String).join(", ")})`).join(" → ") : "none"}
+    </p>
   );
 }

@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-029",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 48,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 582.5
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir haben Ihre Abmeldung vom Newsletter notiert und leiten sie an unser Team weiter, damit sie bearbeitet wird. Eine Bestätigung der Abmeldung senden wir Ihnen, sobald sie abgeschlossen ist.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 896,
+      "output_tokens": 421,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2363.6
+  }
+}

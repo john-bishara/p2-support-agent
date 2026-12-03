@@ -1,0 +1,78 @@
+{
+  "message_id": "ho-009",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 195,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 650.3
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS5gUKEAgUGAI4AUIIdGhpbmtpbmcSDDAZCUr55zAzt/TgxhoMmOLmzzVAADlOVD5CIjBw+Z/YhZjEX6Ezr6hdlSocJW0QQxcptvIwKxiUd/Y/Mc11kXckLiANHlUFjwzBmOcqgwWLBCn499NJWDBR04iLJKyTyy4+gUNxPhE8wsW32COdBB7bdOoYI1tEincf3XlAhULPqUM4TUplhVUGUGrX+R7RIAgSLkSVKmwnudylUFO97jaleOe9zXxXmSSfhRnNgZLKolN15AxmmUiu/eKjzV1snr/RsRsy/x+EXlj1HDvXVQ9a52UlBfYia1wucX2nMfzL4M/evsKQJ49ZbnvsoBeLdnuEZAbiWb4T5yZFxgvj9fuFqmEFmeY6+G/94abE9eudweKuFki7hgprfpBrigAEYK+YUlsTtBt/XXgyrFVC9nBYTbJNQRf6SdhOjxRoZah2VZnmp/kOjN+nzP6CRVw10ddyCGxxhonnUn1xRoJeKUK5MWmwV15GAMuInB8x2m4TmWjxMJlshLBfiPHaoJp+UuskGGmsH+x4vbjA63shwDb0t9GIFcdRg2Sjy07bGQM3p171y+M01ZrLemMjzs0Ql3FVAqSI2CZSd/p1iOx21p12VsWVPvTRAv2mD5TKdHo3aBHXV4tGgX699IrtrszUbfaxizcDGfrJ2XStPbhfALF7D/GiZKt3A9C//XTRxn2ji3n+yAFK3RBtdBYonH3C4wb8bclbgUWzpBHokxFFj7UlJBFqMMHqj0W+O/8wo+h2IqtterDBL8J3kVhDABTBYxZKPV8blNgN0NscaON4cQ5Wf+ex0NwFmO+c/yQ6U3kgzDgqNxajXHZtBbbr0xnCjIQqVLpTEo43kNIxPxQ+y7ZifgWePeoTErWR2mt7t5tHhn1yzRB0jv5okv+G4D5Vx52oorfgrgYF70ZpQgjshVsLn8J0cT8ADDAX7lzxr1G9EK6iTHT7FHMnPrvCJ9CWhZ+7GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015ZgxwpW6A6PaubXswwk6TF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1051"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01E7uKaecg4DwpbzQmqSab2V",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1051"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1318,
+        "output_tokens": 147,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 856.6
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxgYKEAgUGAI4AUIIdGhpbmtpbmcSDL2Sm+8Bw05lR/fLRhoM3JbY4qy6UzQxpkM/IjCihvLAb6Ow6OK9BbMPsiorBfTp/32crD98Y5BjVqAEao9qzBumy8nBXHqvAQE+Gzoq4wUSfqAScEl6cPPDpG3JuhiatWZ6cCIT6TF+ou1txkBff2lSb75WWXEDxy3PWr5xsJgQlL/rTAxv2OorhSj797RCSBdJ8FSOicigG+2X2gcSMptzOAoU/6G2yFfXFyQbbUYQ4y3wqrHwz18/NzrgB8twNpW7HHgphCBEUYt5mUERhCb5+5+kitmRUI8Mfs6h8TBzWSyUlZQLs/8eAB7nkYUfJUY6G8tgqFdo3vXFlsBqJH8wuHCRYJqqMu6yMYGG79NNuB4hqaUc3xgDrjCwrbxoIMOBmpXAmwZZjQxr+0HxIH6fBl6gK/qbfz4KE0bnnYUbokaWaup23GAgH8z1mss8V1Ir2zuCHb46xBDsvOgq46hrjW4l6tiMjPykrZkv4X+F5zCBs3dn2oXT8vJ4p/3NjuNfgrj8YOd1WcM0VR1Q1RVT/HbS5PFjSPf1+SeKPQelV3ahMkeBig7OoPMZfwJWeqamMBTL+149g8pV0h572/TC2G9c/WepTn8gHonh3Z4IzpVkp2D9yIZdQT34PMQeWxhQGhjUjmDaz5fcImt8bW6Xvzgt1ob80g5SwQXN64r52zHE3kpFotn7YrXLkul+mJJpJglwToqOlk5VcaA3ObUUyGEf/oJAs4CsgbsemVg5wjkIFNS16F2TvRG+5mgu/+nfdI5rrfQrBHPNyVKLZ9aOeNI5t9uagvo/PultEo6qcgUPN8xt8z9TbPgurY4q/pMPDxzz70RJkdyZVOzU2uZtOF4l19U90CfslODwmYPdmHmP76S9dEmIs546Q+ZU1Km82jmJHYlXdrsovgN9pF4XmGUxS6g2+tJPFVWpCv6HVdz5DKil+YNOahDOb3JU0kAcKJEuxMIRUTd4ZjtpCrZipExNaQICgFQDScrQnRTUHrRrsAcgBb4DVCB1/9oJefZwsHBBUI8ldvOvASBJs7oqyFy+qmh9I4nN1pvR9lm69day9eU9ZUGiq0zbHB4UD3AgGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. Your order 1051 (Stirnlampe 400, 1 x EUR 24.90, total EUR 29.80 incl. EUR 4.90 shipping) is currently still being processed. It has not shipped yet, so there is no tracking number yet. That is why you have not received a shipping confirmation email. As soon as the order leaves our warehouse, you will receive a shipping email with the carrier (Beispiel Logistik) and your tracking ID.\\n\\nWe apologize for the wait. If you have any other questions, just reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1808,
+        "output_tokens": 295,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1741.8
+    }
+  ]
+}

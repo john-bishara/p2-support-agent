@@ -1,0 +1,102 @@
+{
+  "message_id": "msg-008",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 173,
+      "output_tokens": 68,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 905.3
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01LSGXChKYBBoHCRge3U3hJg",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1046"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01X9JjBfSSt2tZKbttzzRvvP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1046"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1296,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 765.9
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS0QcKEAgUGAI4AUIIdGhpbmtpbmcSDMj7NRvIU4yIN5UUWxoMKBL5yPJogNmwom3YIjC86DYBWsvm0bXTIOmOzVD0zNu/vN8ztXKZO2bY2Rr9xvawdycCkRiT1Bk74ZKKQR0q7gZOEkYiig7rh0k2L6Jz7nZQ+vQsvrPqu1OLW3MPSD07qG+OC+iAMxKH5OVOKjnqqqxR/dNpNqBkH7bO1MWp5ndvSL1e5qfU1MWy783sbLPILPmW1FOB6Ek3Oz1TqGhtTcxZnJsYqe70QGSgmaIjFQSVr8isB2F7Jbuv1eOFAfORAbGFANgaXEf178skXw9WvEBMsne8EAurGZ+pRfqRWj3cWrWkOG2xd+fAXMW3xAgWxa7kHV/JtJFi1MinlO3xHQhjF74Iu/42EvunVsQ5mJrdVCJJW1sR0HrPDHl10z1+OkF3FsdrPlUujoLr6TSIcXhIsOuGw+NVfW3yPJ+3RZqGBZWCgCFXwTIChFEPbPGiVn+dic4dgxyaqJI3MthyRRxFlM9aWtIL5jLV+RTZJSzPy/G8Jlg6SnGUmBLqFuE7F2hJMinEfjeUyf4LzewKwonvgTiFAXkcdKS4bBMbtRvUgBfV3RxwEX/f7pigZDsIOu34zFkRWQlLaFv2Q9F+Y0KTrPL/9xWsjuMgg1z7Ova5F6wnx6csica6vtxlwstopCmMce9Q8+hOLJQ31f8loHGeZxojB4zLItjyEhuiQA2PuBBTJ4pa6zvOU9iBXTKOC8meHsuMxvryGmwDyc8RaXgowoyKAp+33nRmmI7DBAavXuXtw7XzKvdsVrB7d+6LEEuPeK/wlV2RdHvBmxCJqaBney3H8FYN+Ja/7YQap+gdWs+uQGoYQgFzugPOOtPPrp7mcU5hJkj/SbiPZyhUOvBlRlyCkxVuiWmKTvPo6zHNYVUBeMmgw/fiuy1VrDqH7Krl/FKx3qHPgQ68MXggOzNnzThA+HQXMQCiXycWPkyFCb4wZQv6fW4qA6VplzKQVlwFxg+6BDTdqQYJBRnO7SMR9In5cBR2+BthoTgZiYkvs1wWmiWO1o4GSh8fSIuAt0mAeJ1EKR7ipXtM92OwFOUGItxDW5E/cL3JPPfBEtJCIcxvrUaq2UR/L3COguaY/3kpdDiHoIHPTm+CpdvbgKZ5Wnli4vc/HUqL5u2I1PP3TG2EYyuLWenOpJkUJdmIChhTr35XCiszDoI55jiZVdM48xTTrV4eOjkrlICNv6GJ3A+G4+Ht5FPj6iVJXEX5xlzdmxcUcLIcN8lX8MVewZrqFODpZJIDeWMoyg79ThgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MPjJYjGYbFzZD79bnWz2CZ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "shipment delayed tracking not updated lost parcel investigation",
+            "lang": "en"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1778,
+        "output_tokens": 214,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1501.3
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8wkKEAgUGAI4AUIIdGhpbmtpbmcSDM9JIYTBL3uDTavrgRoMYBVMIMu4473eX0SKIjC0tcTn9JDXfoxPvcUgqprTCWqbYPoo1ohBjopSs/ovdPOK3JaZMcNkCh2RU0g64YIqkAlj5kQUMKQSBM0JyBP/KAyiVQmWZooDZUpn8DU6jAaUIxiVo3JXEtmQD+yMtyGBTVi2oBafwSZugKWq/ch1f3R9U3oNtdvmQUKSHqUMBpXtH3ZzCMnvg1EFqusK7Mjz/YMc/BAkIoi8z0oy3nB4vYkmclhr6ft+fy+NCIkyj42GuDJ0H2kV+ChrcYg0xJn5kayJdpLspM388zdQdx5E9uJJ7r0o2eFkvkAXNakdS11sGJNZ53tlpArjxokr3S7gLGaP40suP4RfCOx5wH9m7DO7HkNyZcQ7xXEYiD+hy3Nlb71u4bhRzMT5P+sMtk8/iQksLvAtGZHYCFVfw64NNwZ+1KT6TiV09wAhkmdN+iBOq+wIn4ATW5xdlEO23+S4ewBPuSS+frE7flt9Gu8gHRSx+7rXtnhO6vF4NClfOkX4eSjYEnwtp5NP7cdiIggejcCUGZcAZ9cGlvSfek6BKc80tO0KEv3CV9ISMHh/XL4Q8Z+pH8Rgod10rX8+3FSwaZDE6Py32CXy6HLD4RnQ2mTi2QMEdMBRWiijnfAy5FEhRyUmHf1M4H+UtcYtjoIbeNUEC5Zd2CHKEFV2qrxcRT81XAx10aiov1Ccr2FJg1AYUPCperS0zQtiaeKx18XX2LaYzaMFLcuNuAbwPr2A539MsZys7BpqShqSRHpQWMhtzXEovSM8+VuvOB9hitqJBsdwAo9RwTNq7a04yalWpWA5iW00wIqxFkRsvhkroNelfbLZUJrQ2ZS0zh9m8tNF31YoYCCu4NA/cAr52bwP5mJkeSDNuRUJhwl1Di6j9sK2mmifbSOYUlrGNHvcFuhJSo9hBYxaaojdiSu97a7ekp0xfxlCj30M9TNzdQc5HR6tJGMs/m5V7xHfIpxwrjv1ZJBHuWSmFuVS3FaxQgxKafsjAlU+FUfpGNJJNnYyVQs/yVWkO5MHwlytW30pVq7B9vO3s2DfGjEODnDFFEC3Evi3O4D9iZ/FnGw01HmT7NfFrAc8vnTrSLW/09AIufrS2t6nQAqMPHwkz6nsfeweIC7SrPA18ib6FkGTo8eSW39TYVtjPi9KwFYmwy3OT4O3n3innVevk7TsqO6s2ONV0fcVJi+vmLzphQJ8DO2m1dP7STEgLwfqsJEB1FfFeMYwTVzmHY7GMJ8ri9SNyPjKFctD0tqznP7FGQM/JVXPMI+/4hK+wVhToTw3SFXWhT4qeu+b+WssohzhhYjUZgPHOkfoqRUfUHKj7/683falGAictMgeOjMfa79urB4I9lYqWsMqi/IufvZmhPu6xp+4rPiiuxR5axLxX1Gnvj/4KzhzJnd3qo2Gz2pb1pzdKhla0269NIoa3VGe2NpNsDOgQHVBL9jWLIKqTtLSZwxGEO2R6kyLWX1Nj69AW1sySQn0FhZvZ+JaiSvWbWNOwMqO82JK3QiZtwz7E04Y5LOqoJxuXd/ZbGNq/iKUpC3R8vKazv/wPiKBqvCpdkwsLhoe2cbMvLjilPCaZm/tCeYbmTNOqSIzLahC69rMPqXDrjq2pMkOcLIrZFQT3O26fjkS8U60GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message, and I'm sorry your fleece jacket (order #1046) has not arrived yet.\\n\\nI checked your order. It was shipped on 2026-11-24 with Beispiel Logistik, tracking ID BL4410463598. The estimated delivery date is 2026-11-27. Our system does not show a delivery yet. I can't see the carrier's scan history from here, so I can't confirm why the tracking has not moved.\\n\\nYou can follow the parcel with tracking ID BL4410463598 on the Beispiel Logistik website. If the parcel has not arrived by the estimated delivery date, or the tracking stays unchanged, please reply to this email and we will look into it further with the carrier.\\n\\nThank you for your patience.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2247,
+        "output_tokens": 516,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2580.8
+    }
+  ]
+}

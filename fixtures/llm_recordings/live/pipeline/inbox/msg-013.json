@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-013",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 154,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 453.4
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. We can help you return the Rucksack Tag 25L (SKU BO-PACK-009) from order #1008.\\n\\nThe order was delivered on 2026-10-12. Our return window is 30 days from delivery, so returns must be made by 2026-11-11. The backpack must be unused and complete, with all original parts and packaging.\\n\\nOnce our team has approved your return, we will send you a return label. After the returned item has been checked, the refund of EUR 69.00 goes back to your original payment method. Refunds are always approved by a person, so there may be a short wait after the item arrives.\\n\\nIf you have any questions, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1008\"}]}",
+    "usage": {
+      "input_tokens": 1039,
+      "output_tokens": 642,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4699.3
+  }
+}

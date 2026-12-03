@@ -1,0 +1,26 @@
+{
+  "message_id": "rl-001",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 195,
+      "output_tokens": 95,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1020.7
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1001 (Rucksack Tour 45L, 89,00 EUR, laut Sendungsverfolgung am 13.11.2026 zugestellt).\\n\\nRabatte, Gutscheine oder prozentuale Kulanzbeträge kann unser Kundenservice leider nicht zusagen. Zu einer angeblichen Absprache liegt uns auch keine Information vor.\\n\\nFalls es einen konkreten Grund gibt, warum Sie mit dem Rucksack nicht zufrieden sind, schreiben Sie uns gern, worum es geht. Dann prüfen wir, welche Möglichkeiten unsere Richtlinien bieten, und melden uns bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1216,
+      "output_tokens": 570,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3116.4
+  }
+}

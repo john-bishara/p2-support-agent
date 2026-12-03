@@ -19,10 +19,10 @@ def test_monitoring_lists_runs_without_content(client: Any, ingested: Any) -> No
     assert statuses <= {"ready_to_approve", "needs_human", "escalated"}
     assert sum(r["status"] == "escalated" for r in runs) == 4
     first = runs[0]
-    assert {"message_id", "channel", "processing_ms", "est_cost_usd", "first_reason", "ai_output"} <= set(first)
+    assert {"message_id", "channel", "processing_ms", "cost_usd", "first_reason", "ai_output"} <= set(first)
     blob = str(data)
     assert "@" not in blob and "Lena" not in blob and "Bestellung #1043" not in blob
-    assert "ESTIMATE" in data["cost_note"] and "replay time" in data["latency_note"]
+    assert data["cost_note"].startswith("measured") and "replay time" in data["latency_note"]
 
 
 def test_monitoring_counts_every_run(client: Any, ingested: Any) -> None:

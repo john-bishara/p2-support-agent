@@ -1,0 +1,113 @@
+{
+  "message_id": "msg-023",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 173,
+      "output_tokens": 75,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 825.5
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSigYKEAgUGAI4AUIIdGhpbmtpbmcSDI8xfsFzhD+dMN5R4xoMii8gaNQVzOkPKoVmIjDAv0qmjNqMzPQYWXoxcFeqvtHU4b+GCwd7oW2aehFJUXYu/+jhhYq7kt/lEFPdP88qpwVNeWVwcfccQ4KtFP1Ra9scNxybXkHY4VhEUss8IWuxKQk9JRZ19fAHY2+rBcYMrSy1a0GokHir+elFAyocTm6ZDIykbouaRlcbolrlTh1fLOooTaINlULPSjxMHvMVA7Fo6+RMSrxcJLy/iDdX7C8OhWvtyL+wuJ3jFlw+BlEU6HS/1j90g1MfmjoKfHeF+Zk8nlFc+DM3kHIvMoB3HIcx9EoKKhmce+KcQQeofGG64T6mK3rnwtV0PmDQB8IAue4IJda3/WCw1cAbefUAlVSLHdqqVeTeuT2Q5LnnksmYRc99SPbbygf/za6RR0/cErtqArHO93gE2Hi8kt3F6e4q5D9bJlRwakHZ+DJQD2OhqRaHCLzq8FV7WYJIwzK3xlOWcXGpC1vg80eluhmmgK6XxeKJui1oSL/3gNEbJLcp0i6qAjvNEAqoNY8Fg22LItVqo5WPWWF7p5PB7LKfsgzQfI1CQSid9RbeBHg9MwD8XStFTHh8FEBLSUJAhvUIHqhSo9AsVA3xXL74ZewCbwdMqrGs9x3iU9mURyx+4ESpDGtXDsYLV5gbdH1y3LAGsfGT8rdp6lld5BzEL4QkP+2cJW5dlZPmJBSmmpg2ZhrhLARPYgFhvZWKSLwcyHLCIs9Bup6d2paqhksY3fyBU9n0LjGk1qEzCeZRugmN0xDcEd2G5OoAlmb4JSZXAJXJ7zx9y4BYDzAO/jzZ7sukpv5eJSJu+iGqK9r2X5OP9KBCRnfjV+7+Nr4dPQ3IdmswopXQWqzWuQFdn4NOxCA8J5uRAdnfavU/KFwA+gmN+JlBpC0ahBXyTq/IETPSOHgvf69/KjSTVS6uZgIT9AYzg7e0vXqy0yECFeh/qbFWxbG/e4xL7+ZlbMpHlUd2oUZWjcOy5iFoKRPtGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01RXLeTLVfKzY84m356x8Kyo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1036"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_015hE2L7RxaBjD8rnbEZ5CFP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "zipper broke defect warranty complaint return"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1296,
+        "output_tokens": 172,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1101.2
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS4AYKEAgUGAI4AUIIdGhpbmtpbmcSDNJMztZmscI9fD1cqRoMvu09HowNFUgQSCj+IjCZVrGRvJ49B28hHbTabcuEl0/sH1s9qfHcEGkcZo+6AJhtbSZC1KOk/J9OZJgfTDYq/QWcvB3SeA+4sa70MAWjDGWNcnB+3PBD6vcx9TvSnWfYU+RFHFFU2MmRd1hG30vKEtW6uWtofdHb6g6jmShGVL4kL05WMxQgHNE/CW0hQGuD/FL6nTNcp0Gp9AE6mMAocTxx5PzcVqhOoV0Kv+8fjAziMo9elNWNJOHS9XBHxi1mV1/DDBxqpU+Zl5FytKeLxxC7yCbijSu8cEt8G5N9/zxL7NUgGShtn17hnw/3c26xgJhSHpt1iDJINRtNET0y4zDsHjTxicnre+QmUhGS+5DBwY+ws6mgN4OwFu9O4NyvZtDk+nu7H9o+/V67OYJG1749ERPfGyWY5at4ZRYdAmZmyqlrt5SHzflISIgXNCwGXKNeq3zRhz5tEuXz70WaWxOYrHnaTJORw80Fc1ieHa3LtfeE7XFAslmD4UvHY2u9gf9XQY35nOof7CWk9LGmp4litlZbZoU+loY3Dz7eqJqdT39QzrYuJGoLLZ0bqyU7cVCk1cE0nhiPT66dPGO4c5C0JlpXPaLjIttAnuuqz/DT191brJhgOMBbKGrYfrIRbKjxNajzLT+ZKl6Q/CHEJUY+e7u3bwJkFwijBc1glS+9RqA5eNLJUpZGVr1BCg60Fci/CC/tYiIaTflnJ6J+yjZf/TBJWA/eoJComBbSvza0cngr0wPr3Twr9EQSsiZ9EfxHob6MGZ5IRdXA/17ngS12UZU55eTJtMa0XpaZQ0pwovW1Dhsv1KfTnFZ/Xs5r4B96q0USJUwSB44SxMT08GWVIJRl0lbdt+//zrnT+KlMp18h8VuFGDeTZm4HKd/Qgimo10xyuutM56QKa8SgSRpJ2+psOLouQGG/TdwTZsh6BsJ4YPAINNdr34yxHscSOnxpkcAEu/ij71XdkNPURn5UO4dkJKXU3IRHnRlWcBYzTnqnuVyyGswPBOVoVd15z4VwMav/frWnvnJHKWHI+THCUBlRue3tSSh/oG9r/XGRdXYuyMKKIrtlMPJ9WoeLwby+WPBdNE1ZFc+nQY8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01P1A7sWsnRpiWrHiwrworqa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "warranty defective product guarantee repair replacement"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2004,
+        "output_tokens": 129,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 909.4
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Efi3oRVEuj63qDHryKaiyb",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer reports the zipper of Rucksack Kids 15L (order 1036, SKU BO-PACK-010, delivered 2026-11-19) broke after about two weeks and is unhappy with quality. Policy search found only return-window and exchange rules, no warranty or defect-handling policy, so the claim needs a human decision on remedy (repair, replacement, or refund)."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2144,
+        "output_tokens": 610,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3431.0
+    }
+  ]
+}

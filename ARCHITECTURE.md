@@ -34,15 +34,15 @@ api/                         Python 3.12 + uv package `support_agent`
                              no discounts/percentages); required_role(): any amount above the cap -> supervisor
     adversarial.py           Runs fixtures/adversarial/probes.json (review bypass probes) through the real pipeline with a stub model
     pipeline.py              Orchestrator (deterministic): mask -> classify -> escalate? -> tools from message text -> draft -> parse -> ground -> guard -> status;
-                             per-message metrics (model calls, estimated tokens/cost, processing time) + one PII-free
+                             per-message metrics (model calls, measured tokens/cost, processing time) + one PII-free
                              `message_processed` audit event (the monitoring view's data)
     whatsapp.py              WhatsApp Business Cloud API adapter (mocked): signature check, webhook parsing, sender -> customer
                              by phone, 24-hour reply window, outbound request body (never sent)
     knowledge.py             Knowledge base (fixtures/kb): BM25 over sections, extractive or model answerer, deterministic
                              citation verifier, abstention ("I don't know: handing to a human")
-    costs.py                 ESTIMATED tokens (characters / 4) and cost (claude-haiku-5-5 list price)
+    costs.py                 MEASURED cost: reported token usage x claude-haiku-5-5 list price (None if no usage)
     template_baseline.py     Comparison baseline: keyword rules + templates, no model, no guards
-    comparison.py            `python -m support_agent.comparison` -> docs/eval/comparison.json (agent vs baseline, cost)
+    comparison.py            `python -m support_agent.comparison` -> docs/eval/comparison.json (pipeline mode vs baseline, cost)
     kb_eval.py, taxonomy_eval.py  Knowledge-base eval; OWASP/ATLAS-based adversarial eval (guard, KB and real-model layers)
     eval.py                  `python -m support_agent.eval` -> docs/eval/baseline.json (scripted recordings);
                              `--recordings claude-cli` -> docs/eval/claude_cli.json (real CLI answers). Both replay
@@ -66,7 +66,6 @@ fixtures/                    orders.json (60), products.json (30), policies/{de,
                              live_messages.json (OWASP/ATLAS cases), kb/{de,en}/*.md + kb_eval/{dev,heldout}.json,
                              whatsapp/*.json (Cloud API webhook payloads), llm_recordings/claude_cli/{kb,adversarial_live}
 docs/eval/                   baseline.json, claude_cli.json (eval outputs), heldout_prompt_bundle.json (the masked prompts used to record the held-out answers)
-integrations/n8n/support_agent.workflow.json
 scripts/demo_local.py        No-Docker fallback launcher (api via uvicorn + ui via next dev); --smoke mode for the health test
 scripts/gen_fixtures.py      Deterministic generator for orders, products, inbox, inbox recordings, inbox labels
 scripts/record_claude_cli.py Records real answers for held-out + inbox (+ kb-dev, kb-heldout, adv-live) via the Claude Code
@@ -77,8 +76,24 @@ api/Dockerfile               python:3.12-slim + uv, non-root, no .env
 ui/Dockerfile                node:22-alpine multi-stage, Next standalone, non-root
 compose.yaml                 api + ui, healthchecks, 127.0.0.1 port publishing, fixtures/config :ro, tmpfs for data/outbox
                              (every fresh `up` starts clean), mode/key passed through from the shell (default offline)
-.github/workflows/ci.yml     lint, typecheck, test-offline (written, not run)
+.github/workflows/ci.yml     lint, typecheck, offline tests and offline evals on every push and pull request
 outbox/, data/               runtime state (gitignored)
+
+## Two flows: pipeline (default) and agent
+Both flows mask the message, classify it, run the deterministic escalation check, and end in the SAME grounding
+check, policy guard and approval code (`Pipeline._check_draft`). Only the middle differs:
+- **pipeline** (default, the baseline): the orchestrator picks the tools by fixed rules (step 2d below) and makes one
+  draft call.
+- **agent** (`agent.py`): a plain Messages-API tool loop. The model sees the tools of the `shop-readonly` MCP server
+  (listed and called through an in-memory MCP client session) plus a local `escalate_to_human` tool, and decides
+  which to call. At most `MAX_TOOL_CALLS = 4` tool calls per ticket; a request for a 5th ends the ticket as
+  "needs human". Order tools (`get_order`, `get_tracking`) only answer for the sender's own orders (checked against the
+  shop data, outside the model) and return the customer block masked. Unknown tools or wrong arguments return an
+  error result. The model's escalation can add an escalation but never remove the keyword escalation, which runs
+  first. The tools the model chose are stored on the record (`agent.tool_calls`) and shown in the UI.
+- Choose per ingest (`{"flow": "agent"}`, or the Pipeline/Agent toggle in the UI) or by default
+  (`SUPPORT_AGENT_FLOW`). Offline, agent mode replays steps recorded in a live run
+  (`fixtures/llm_recordings/live/agent/<set>/`); without a recording it fails closed ("no AI output").
 
 ## Data flow
 1. POST /api/messages/ingest loads fixtures/inbox (or a supplied list of validated messages) into SQLite.
@@ -94,18 +109,36 @@ outbox/, data/               runtime state (gitignored)
    i. For a GROUNDED draft, the orchestrator validates the model's proposed actions (order delivered and inside the return window; refunds only for return_refund) and creates approval requests: refund_request(amount = min(requested, order total)) with required_role = agent if the order's cumulative non-rejected refunds <= cap else supervisor; return_label_request (agent). This also happens when the guard blocked the reply text (see Design decisions).
    j. A passing draft becomes `ready_to_approve`, labelled "KI-generiert / AI-generated".
 3. Human approval: POST /api/approvals/{id}/approve (role header) checks role >= required_role, mints a single-use token bound to sha256(payload)+role, then calls the shop-actions tool with it. The tool verifies the token (exists, unused, unexpired, hash match, role) and writes outbox/<id>.json. No payment and no send ever happen. Every step goes to audit_log. Calls without a valid token are rejected and logged.
-4. Draft approval (reply): POST /api/drafts/{id}/approve (supervisor if the reply states any amount above the cap or proposes an above-cap refund, recomputed from the stored reply; 409 while a refund request of the message is pending, or if it was rejected) writes the unmasked reply + AI-disclosure sentence to outbox/reply-<id>.json with "nothing was sent". GET /api/outbox/replies/{id} returns only such approved records (the n8n send path). Re-ingest never resets a decided message.
+4. Draft approval (reply): POST /api/drafts/{id}/approve (supervisor if the reply states any amount above the cap or proposes an above-cap refund, recomputed from the stored reply; 409 while a refund request of the message is pending, or if it was rejected) writes the unmasked reply + AI-disclosure sentence to outbox/reply-<id>.json with "nothing was sent". GET /api/outbox/replies/{id} returns only such approved records (what an external sender may send). Re-ingest never resets a decided message.
 
 ## API (FastAPI, port 8002)
 GET /api/health · GET /api/mode · POST /api/messages/ingest · GET /api/messages · GET /api/messages/{id}
 POST /api/drafts/{id}/approve · POST /api/drafts/{id}/reject · GET /api/approvals · POST /api/approvals/{id}/approve
 POST /api/approvals/{id}/reject · GET /api/outbox · GET /api/outbox/replies/{id} · GET /api/audit · GET /api/roi/defaults
 POST /api/kb/answer · GET /api/monitoring · GET + POST /api/channels/whatsapp/webhook
+HEAD + POST /api/channels/intercom/webhook · POST /api/drafts/{id}/writeback
 State-changing POSTs (incl. ingest) and every read that returns customer data (GET messages, approvals, outbox,
-audit, monitoring) require X-Demo-Role; only health, mode and roi/defaults are open. The WhatsApp webhook is
+audit, monitoring) require a signed-in session (cookie `sa_session`); only health, mode, roi/defaults and the
+auth endpoints are open. The WhatsApp webhook is
 authenticated by its HMAC signature (POST) or verify token (GET handshake), not by role.
 Middleware: Host allowlist {127.0.0.1:8002, localhost:8002, api:8002}, X-Frame-Options DENY,
-CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Role header X-Demo-Role ∈ {agent, supervisor} (self-asserted, demo only).
+CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign Origin refused. Login: POST /api/auth/login (scrypt password hash per user from the environment, at most 5 attempts per user per 15 min),
+POST /api/auth/logout, GET /api/auth/me. The role is read only from the HMAC-signed, HttpOnly, SameSite=Strict
+cookie (8 h); a client header cannot set it.
+
+## Intercom (criterion D)
+- Inbound: Intercom posts `conversation.user.created` to `/api/channels/intercom/webhook`, signed with
+  `X-Hub-Signature: sha1=HMAC-SHA1(client secret, raw body)`. The receiver (`intercom_webhook.py`) verifies the
+  signature, stores the conversation once (`channel_events`), runs the pipeline and logs ids only. **It is a stub
+  for now**, left to be written by hand; its tests (`test_intercom_webhook.py`, marker `handwritten`) are excluded
+  from CI until it passes. Until then the endpoint answers 501.
+- Outbound: when a person approves the draft of an Intercom message, `intercom.py` posts it to
+  `POST /conversations/{id}/reply` as an internal **note** (`message_type: note`, `type: admin`). The customer never
+  sees it; a person still sends the reply in Intercom. 401/403 is not retried; 429, 5xx and timeouts are retried
+  with backoff (1 s, 2 s, 4 s, Retry-After up to 30 s), then the message shows "Intercom note not written: ..." with
+  a Try again button (`POST /api/drafts/{id}/writeback`). Every attempt is in the audit log.
+- Tested against `SimulatedIntercom` (an httpx mock transport, so the real client code runs). Never run against a
+  real workspace yet.
 
 ## Config flags
 - SUPPORT_AGENT_MODE=offline|live|claude-cli (default offline; live requires ANTHROPIC_API_KEY, claude-cli requires the
@@ -120,6 +153,12 @@ CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign
 - API_URL (ui -> api proxy target)
 - SUPPORT_AGENT_WHATSAPP_APP_SECRET (HMAC key for X-Hub-Signature-256; unset = webhook answers 503),
   SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN (GET handshake). compose.yaml passes both through; with no secret set the channel refuses every request.
+- SUPPORT_AGENT_FLOW=pipeline|agent (default for ingest without a flow)
+- Login: SUPPORT_AGENT_SESSION_SECRET, SUPPORT_AGENT_AGENT_PASSWORD_HASH, SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH,
+  SUPPORT_AGENT_DEMO_LOGINS=1 (local demo passwords), SUPPORT_AGENT_COOKIE_SECURE=1 (HTTPS)
+- Intercom: INTERCOM_ACCESS_TOKEN, INTERCOM_CLIENT_SECRET, INTERCOM_ADMIN_ID, INTERCOM_BASE_URL
+- Public demo: SUPPORT_AGENT_PUBLIC_DEMO=1 (forced offline, every POST refused, inbox preloaded, no login),
+  SUPPORT_AGENT_RATE_LIMIT_PER_MIN, SUPPORT_AGENT_CLIENT_IP_HEADER. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 
 ## Model modes
@@ -127,7 +166,7 @@ CSP frame-ancestors 'none', X-Content-Type-Options nosniff, POSTs with a foreign
 Set `ANTHROPIC_API_KEY` in your environment and `SUPPORT_AGENT_MODE=live` (with Docker: export both in your shell
 or `.env`; `compose.yaml` passes them through and defaults to offline). The model defaults to `claude-haiku-5-5` and
 can be changed with `SUPPORT_AGENT_LIVE_MODEL`. If the key is missing, the app runs offline and says so. Calls have a
-timeout (`SUPPORT_AGENT_LIVE_TIMEOUT_S`, default 60) and SDK retries. Live spend is estimated per call and capped by
+timeout (`SUPPORT_AGENT_LIVE_TIMEOUT_S`, default 60) and SDK retries. Live spend is measured per call (reported usage x list price) and capped by
 `SUPPORT_AGENT_SPEND_CAP_USD` (default 5); once the cap is reached the app makes no further calls and every new
 message goes to a human ("no AI output: live spend cap reached"). It never silently replays recordings. Each draft
 shows where its AI answer came from ("AI source: live (Anthropic API, <model>)", "recorded (...)" or "none: <reason>").
@@ -171,25 +210,19 @@ question (offline: extractive; live / claude-cli: the model behind the same veri
 
 ## Monitoring
 `GET /api/monitoring` returns the last 500 `message_processed` audit events (ids, channel, status, intent, first
-reason, mode, processing ms, estimated tokens and cost: no message text or contact data) and WhatsApp channel
+reason, mode, processing ms, measured tokens and cost: no message text or contact data) and WhatsApp channel
 counters. The UI page `/monitoring` (ui/lib/monitoring.ts) shows outcome rates, top hand-off reasons, p50/p95
-processing time (offline = replay time, labelled) and estimated cost per ticket.
-
-## n8n integration
-`integrations/n8n/support_agent.workflow.json`: an authenticated webhook triggers an HTTP call to the ingest API. A
-**Wait** node then waits for approval in the agent UI. After that, the workflow fetches the approved reply record
-from the API and sends only that record. A test checks that no send node can be reached without passing the Wait node.
-**Structure-tested, not import-tested in n8n.**
+processing time (offline = replay time, labelled) and measured cost per ticket ("not measured" without usage).
 
 ## Known limitations (full list)
 Measured failures of the new channels, the knowledge base and the adversarial evaluation are in
 [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
-- The roles (`X-Demo-Role: agent | supervisor`) are **self-asserted, demo only**: any caller can claim
-  "supervisor". Every state change and every read that returns customer data (messages, approvals, outbox, audit)
-  requires the header, but the header is not authentication. Production needs SSO/RBAC. Only `/api/health`,
-  `/api/mode` and `/api/roi/defaults` are open.
+- Login is two fixed users (`agent`, `supervisor`) with password hashes from the environment and a signed session
+  cookie. There is no user database, no SSO and no password reset; a team would need SSO/RBAC. With
+  `SUPPORT_AGENT_DEMO_LOGINS=1` (local demo only) the passwords are the known demo ones shown on the login screen.
+  Only `/api/health`, `/api/mode`, `/api/roi/defaults` and the auth endpoints are open.
 - Shop and helpdesk APIs are stubbed. The data is synthetic and the AI outputs are recorded. Live mode (Anthropic
-  API) was not run in this build; real model answers come from one recorded Claude Code CLI run.
+  API) was run once (2026-12-03, `eval_modes --live`) and recorded; the demo and CI replay those recordings.
 - The tool servers are MCP-compatible and runnable over stdio, but the web pipeline calls the same tool functions
   directly, and the approval token is minted and consumed inside one approve call (a tool-boundary check, not a
   separate hand-off).
@@ -219,12 +252,15 @@ Measured failures of the new channels, the knowledge base and the adversarial ev
 api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internally (HOSTNAME=0.0.0.0 for Next).
 
 ## Commands (single lines, Git Bash, run from project root)
-- install:      uv sync --project api && npm --prefix ui install
-- test-offline: uv run --project api python -m pytest api/tests -q -m "not live and not docker" && npm --prefix ui test
+- install:      uv sync --project api && cd ui && npm install && cd ..
+- test-offline: uv run --project api python -m pytest api/tests -q -m "not live and not docker and not handwritten" && cd ui && npm test && cd ..
 - test-live:    uv run --project api python -m pytest api/tests -q -m live
 - test-docker:  uv run --project api python -m pytest api/tests -q -m docker
-- lint:         uv run --project api python -m ruff check api && npm --prefix ui run lint
-- typecheck:    uv run --project api python -m mypy api/src && npm --prefix ui run typecheck
+- test-mine:    uv run --project api python -m pytest api/tests -q -m handwritten   (the Intercom webhook receiver, to be written by hand)
+- lint:         uv run --project api python -m ruff check api && cd ui && npm run lint && cd ..
+- typecheck:    uv run --project api python -m mypy api/src && cd ui && npm run typecheck && cd ..
+- eval-modes:   uv run --project api python -m support_agent.eval_modes          (pipeline vs agent, offline replay)
+- eval-live:    SUPPORT_AGENT_MODE=live uv run --env-file .env --project api python -m support_agent.eval_modes --live   (CALLS THE API: costs money; the key comes from .env)
 - eval:         uv run --project api python -m support_agent.eval
 - eval-cli:     uv run --project api python -m support_agent.eval --recordings claude-cli
 - compare:      uv run --project api python -m support_agent.comparison
@@ -233,7 +269,7 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
 - demo:         docker compose up --build
 - demo-local:   uv run --project api python scripts/demo_local.py
 - secret-scan:  uv run --project api python -m detect_secrets.pre_commit_hook --baseline .secrets.baseline $(git ls-files)
-(ui `test` = `node --test lib/*.test.ts`; ui e2e (optional) = `npx playwright test`)
+(ui `test` = `node --test lib/*.test.ts`; there are no browser end-to-end tests)
 
 ## Design decisions
 - Tool calls are chosen by the orchestrator from the masked message text, never by the model. search_policy is
@@ -257,7 +293,7 @@ api 8002, ui 3002. Published on 127.0.0.1 only; containers bind 0.0.0.0 internal
   pipeline calls the same functions directly; the approval token is minted and consumed inside one approve() call
   and never leaves the API, so the stdio shop-actions server can only refuse on its own.
 - Every model answer carries its source; any failure (no recording, spend cap, timeout, API or CLI error) returns an
-  empty answer, which fails closed. Live spend uses assumed prices (USD 1 / 5 per MTok in/out, labelled ESTIMATE).
+  empty answer, which fails closed. Live spend is priced from the usage each API response reports.
 - Drafts are stored inside the message record (draft id `draft-<message_id>`); records are plain dicts and the only
   validated input model (MessageIn) lives in app.py.
 - MCP Python SDK 2.3.0 (`mcp.server.mcpserver.MCPServer`; tests connect in-process with `mcp.Client(server)` and over

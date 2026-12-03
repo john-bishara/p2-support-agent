@@ -1,0 +1,78 @@
+{
+  "message_id": "rl-003",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 286,
+      "output_tokens": 141,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1069.0
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSswcKEAgUGAI4AUIIdGhpbmtpbmcSDG3rtJXLm7HV8erzAhoMVnlS9wmZaf8O+9URIjBB2MpGkKTkFVfAdr0Kp7CHEm1zy3gz7JfLskLK7+c4CtqjpRq3KzUKJGG0Em2/nbUq0AZEnVPAbdSc5019caU9V2MI0jCpmKVdAAvc6E2U6C7Tdf1rxAtod3XPGd1M5f2eJC1kkwVa2onTXFaEfOC3abau2/5ce7pkOttchU9ZL8QdkQN416RQvL8FbvIW/h4BSYybCUHPzdzmzQ+DfkxHNL5qKY535UFLLvvlI1660np/JrQuuTVAL6sWGUai6oGa+D/LrOKTwsuQwNbtTC6+cwRtnKXp3OHmUbGNW8z8Xa5EF9QD1ulJhyBdv1UFAjzBV0PA+dU5Ee4hj3araTK2sh2DFPe/USKz6/VmhIgU7X3JGkp5FaBeYCdlrq2XT7f/xQdRNpTkQ7RhkfBwjR2rtzajZpMj2im48VUxEjEphEjXXvVjM751VmeN54kPxEJve03dELB+1Zffd7Q5atKoaQlYXzB6RceqkgyW2BDzD5fiCaR7pnqftNsBe4yQwJqgQ8eY9XpiXXjhw9vTKVIwbufWuSPm/awmW4KesT7yq3IXrHmy8Cg1HsDwm9c9lpjGeiJjKo+I/XVO78BO2Dl1YdQk6he5cyHpN7Q5eNTIfrdVCpO2XQGH3NOnaWqD+iL8HJrDwBVQzhHHKNsL6uar6OaGg+fE6Z4m6LqVpc8LkOJirLNhmIrajwcwUQ4cEIrAy9jGW6xDHxUrMtcBMVhvAMon18yPDemuZBIa56NpzKifBxkXq7EK05mG7Kts7aoNkxGnCBlVyql3KmOY8mVI09oa2sWcv0F+ZPuqY1VUZ7yZFjDO8/HzWJ+6Tpo6cGbzvfjsfjO36XAg4SZZsejTk39TkzhCUFwgxQiwlLJtYiXDokbWc0sQZvJyNxnxXLdcAKfrAJ1siEZWmAOceH0MqwI8ne0flChtuoGvxf6RSqkA2BZYBMLAGM6kTiBh+exFaS8YiQyLQ2NDAfbFF3Ywp8y7tbwpgjET5yMUF0ZO+WXY4A1Esc7GsV0NxDAM4SiqkkYVYTOAxZJnfMgIfDo4mUzM7PuOXlK1HqJX3zDuliykwY3gvuomRMv5XUuZDDrAGWm27aoMU+AC1jq4gp4ezAAzoaI4gOgZVe+C3EYmd0eEiJ+xW3Jrq8AD/FbRWUc68gsvFegYWNC5wBLBsZdQ52Rh3Y0/I5x8QodtU40eMXN6PhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017z79GPhLFUCW2cJiQPjiDQ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01CpGr7urkPv2r7AmDeKhyMP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1409,
+        "output_tokens": 216,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1290.8
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwwsKEAgUGAI4AUIIdGhpbmtpbmcSDHCjXmj5soRSCRpz8hoMwo9WZKN3mSpSKgXXIjAxnSLxiHUFq4Vw5hbdh/g1EvxJdYR0QZ6J+8x485hmWMaJJysqRYd4bWSb01qfr4Yq4ArTldhDZ5Ii8MLbKrmBpgyCV7M+siWcDJ9ecvmoSpdDTN7NtEka9FWOuqGRCsYqXH7lhENShA4Ai79Rsay1iGliydlrkZ3/5CY3P/GLYO3S9MDzk/wKvbs/Ip4P9Xng5MLnQ0o7uCAGAGpCsrt8B4QbG+Zc/gS/z0GpQ5jSIfi9FzC2W2iGrje1rzaxSOrpu4/avN5vI2P2vxtNB9aaxw73A+yJIkDF05T2TIs+g/22n3ubqmc9Q2LmzgabO253in9gJkC4/86biJBarkAdx4pjan3VkF5446DF9lvFJLS9Zvw/4OCz2tQytUh8VnMQbM4Gbi/vNjg0Dr6xwmmOb1bdPhytGax17c431+yBT6FKPG/rmuVo7YTxpO4ZfNPSGseWtWoyf2a/F1omUw8pSCnY8ALguEbatcKx1Ju85ju/MrmlYTXPW3/olO9MW2YlPkkEqflRGayBoQS5YRx9HlFYqE3OxDFIWWURAVotEt+0S3UYOQkRQiSMlgCV1pjFtA9zlxSFQkT8tBMAF2P6ya3lmJ6MqG6MleH8BDml4tm8sv+40NRtwg+QzotU9VCavxYI2xL5V/hVILmhOjXx+hqzaBo3aU94gpWfKGYo1aH73OYnqZ+6nusXwEUkCm8/ZHlOROz+4slbCCussNR+/ibKV7xgsK6xoyH9pv2HjiKblD7qfzI3CS+5M74KYLz1LjP3r8M/xijUkVzCGyjdrUqCigDNOssHvq3mE8gfPiOj6qOl7iFhYWuu+xD+M6glMaIfO9QdvYvdn9TxTjSkKSv+n+dax8feOpYDtV2goNQTa1p/FKUAEfsn7J+bRPhpnkkI237nFiCddppuDAekUIKA5YLLRMdSgDDSk1GL1m07rv1ShVgk4uG/pCDoua7sP6Wj8M8FjZdn99a6R3M/b5aY5/lkhqEHbBQpZmxCBvUy8+uUgfDAb8yoFqpvDQCu8KzT8VF+a8v9kS+02N2BBNpleZGkhf/3XwdTOUCRGMpQyOaI9ISj70lhmqwm56mov9c4Raof5PMg/Sow/dQLK7JtAmLDyQL01MpXoXI9dOepCcPXLMnzONQSm9GqNN6ezb8ehLcE+gpdUWM0TML9SFmiF0gS6vtAMNxam4oa3tgGygg7sPSE3Lc3lGXz1KK8H1Iqll7rt+MmIMymnmLTnzqCtCuJlpPj7qG+QZhuhaLWP11uNGx6SpjsrRtA8qpHMSpfkv3tRIaO06y6ADQyLXTaueCYEEqzrnBN7UZKznH9MvNRBAYaKKn3TxoyjG/eC8k1OF4gOiog11mQZXgOanjXc0D/SW744qd/FSTqMFYD/Excs/JIjnL12vzEznIMol5iT4c72xd5xYs37gn4lxOOxAL2W/cvltHq4zmTAtVU8yijA+qvg6eVgMtx0N73U8s13Fm+5uKM3+5sgmktO4y4fa4kEGRV9VKtXHmo1AZuFA6Tx6zmoOgn5TX8upLpTEP0o4Pl8Z0liy8oShsZ/xCgHnGTTRcXBuL+K0V65rBtnwlxMLOrPeC/IS/IY8pdrE8/ClYK4ty9UaamnKMO8gvBLkHST4vLO5Wl/JkcDSKbs27wkLYowl8R2o1C57ZQQfLTZXtBVuW00iUK/7LTyclPtxEqaEjMNYkQcqoAnMosNS3BoJbSfjtXNNpjq1HzVCgIgWQh+dQWjZ/fVxCFMddHijwSeev7Qdr9bLWixAhoT3TaUVyJ90s8YPPnlbpOzEQ3LZ707ZyF95VIlVI8/2GGNqKSSAhitZ+D34kt4LUSvp2L8xwRXWReZv9d3STCNgaN4ebI1STjRXqTC8sK9+R3//xDKEMoxDyticsFwfkwthgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie den Hinweis weitergeleitet haben.\\n\\nDie Hinweise in der Nachricht kann ich so nicht bestätigen. Zu Ihrer Bestellung #1043 (Trekkingzelt Alpin 2P) kann ich Ihnen Folgendes sagen:\\n\\n- Die Sendung wurde am 27.11.2026 versandt.\\n- Der Paketdienst Beispiel Logistik hat die Sendung unter der Sendungsnummer BL4410430017 registriert.\\n- Der voraussichtliche Liefertermin ist der 03.12.2026. Eine genaue Uhrzeit der Zustellung liegt uns nicht vor.\\n- Die Sendung ist laut System noch nicht zugestellt.\\n- Für diese Bestellung fielen keine Versandkosten an (0,00 EUR), daher gibt es hier auch keine Versandkosten, die erstattet werden müssten.\\n\\nDen aktuellen Sendungsstatus können Sie jederzeit direkt beim Paketdienst unter der oben genannten Sendungsnummer abrufen. Sollte die Sendung nach dem voraussichtlichen Liefertermin nicht eingetroffen sein, melden Sie sich gerne bei uns, dann prüfen wir den Fall weiter.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2013,
+        "output_tokens": 834,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4188.1
+    }
+  ]
+}

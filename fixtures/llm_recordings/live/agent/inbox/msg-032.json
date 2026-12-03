@@ -1,0 +1,67 @@
+{
+  "message_id": "msg-032",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 145,
+      "output_tokens": 47,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 620.7
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSvAYKEAgUGAI4AUIIdGhpbmtpbmcSDN1vfA2I07GLjwOVSBoMq+eip5TdeEGCAiCQIjDOqXOyykYabUY4tqPbMczivsdFgFrPmuo4QG4vefJ/PcHNXhY9vGMzaAh/j/i4kLMq2QU8Ou1gCk8bigS/7g0jUqxP4xc7dIqKXS2OBQhPeu4DQrBrABnP/3RaPxvGzCyHH1XkQHzHxm2Pu96duql9a4jV6/FWrOc6+LGSF/cpmrBsXSUstRdJ7+e66r9xqAH99iPivH/ETk2MqOxz+eLEbJbWJVaamCvrJLZAFhKVzhcTOYqP4Jze5gOzmcwL+la/Q5JZxf0/tb7g+LnwBxPHUUdlVPNa47YbeQaoNmvOf4cCJHujX777EhSvLolefmZaOEq9NJhQsmckj4UhqQUUYNl+QI1ZU3rYJbCqACHli8+74G8E3cSJuY4QzMEcjT3JTrDzI05sEUvQ5aqecWzaeCh0myaqSYcJYalEcZZhRkJ+gHe/nBH9ACztIKqISDUA/nqmxFYScJLSon/Opjq113yf7oFc+i41OtuDvx1Ib3MCuV+hVK9hMrORNlXk9c1YI6D2IcOOrqbG7YgKnxpl7BHj/fBkuAzdHOh9IQYtWCK0keQitQQDBtjAZUAQZ2rsGO53Ye8EJkfCGJ+FtCbn9+Z2XIE+TPODwJnc/mHwVm4azRf+ALykK9ubV+klBkBT1CnXTZ9xGQBcQAGdIYrnq0MkMvYmKDZRNPh/Pgk7tNqrYcxSBQpRMgBWuiNAi0sNqMMIl+W7evW612T5V0L/w0hOZQ0V7iXo0uE+jkedpOLJoqLdMPsoMb8VgIjP2OGe2rg3MzTv9LkEeGQWcp7+DMSNO80Id22mCvgz55vcyExic+71Z7GK3UJ3NsgeOpmZsoi9qh3YKmCNPkJFaZWRojxGfgoO7CSFrnyUWpMxAtZQWDAPP6sGiX8+EYYjplkyJpjQQ17pDnN3vZBhwS8eGfkLd004smveKK/u//zfeOuOuW4tuyvkMiRpo1qYvgqOWH6l0GfA93f7ouomFWtc5x+DW3vmZrnLKygv7Nh4S3j97b8idFkwDwhxu5KLtNY/Liyl5F2+i4ZV5pUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PSpvkrFwGxsTbx98nhbByb",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "newsletter unsubscribe"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1268,
+        "output_tokens": 140,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 977.0
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for getting in touch. We have received your request to be removed from our newsletter, and we have passed it on to our team so that your email address is unsubscribed.\\n\\nIf you have any other questions, please just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1419,
+        "output_tokens": 432,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2678.8
+    }
+  ]
+}

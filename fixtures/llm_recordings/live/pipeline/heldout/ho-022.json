@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-022",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 282,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 474.0
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1032.\\n\\nSie möchten die Hardshelljacke Sturm (Artikelnummer BO-JACK-006) nicht umtauschen, sondern den Kaufpreis erstattet bekommen. Das haben wir vermerkt. Die Jacke wurde laut Sendungsverfolgung (Sendungsnummer BL4410323416, Beispiel Logistik) am 25.11.2026 zugestellt.\\n\\nDas Rücksendeetikett stellen wir nach Prüfung durch unser Service-Team bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei. Sobald das Etikett freigegeben ist, erhalten Sie es von uns.\\n\\nDie Erstattung in Höhe von 119,00 EUR erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung eingegangen und geprüft wurde. Dabei prüfen wir den Zustand der Jacke, also ob sie ungetragen ist und die Etiketten noch vorhanden sind. Jede Erstattung wird von einem Mitarbeiter freigegeben. Eine automatische Auszahlung findet nicht statt.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}, {\"type\": \"refund_request\", \"order_id\": \"1032\", \"amount_eur\": 119.0}]}",
+    "usage": {
+      "input_tokens": 1412,
+      "output_tokens": 911,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4201.6
+  }
+}

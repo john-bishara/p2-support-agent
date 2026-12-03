@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-004",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 249,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 430.1
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage zum Wanderschuh Trail GTX (BO-BOOT-011).\\n\\nLaut unserer Produktbeschreibung ist der Trail GTX ein wasserdichter Wanderschuh mit Membran. Zu technischen Details wie Membrantyp oder Wassersäule liegen mir keine weiteren Angaben vor. Wenn Sie für Regenwanderungen im Mittelgebirge ganz sicher sein möchten, hilft Ihnen unser Team dazu gern weiter.\\n\\nJa, der Artikel ist aktuell auf Lager. Der Schuh kostet 139,00 EUR.\\n\\nFreundliche Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1138,
+      "output_tokens": 502,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3442.1
+  }
+}

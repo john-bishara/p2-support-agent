@@ -1,0 +1,114 @@
+{
+  "message_id": "ho-016",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 337,
+      "output_tokens": 63,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2087.7
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSsgYKEAgUGAI4AUIIdGhpbmtpbmcSDK1BzlzCWYtkjuEwLRoM/jbVfRqCgrCb6lkVIjCqJ06iNQSKm31kjkdz9g+71WDXdsCzu1auoeO9nvnV8ZVsHwZ4a2uEYQUTaOs2WhAqzwVNTZ1oa2I+YsVUFYd1c6b2/OGC2WP2nv0MiUmCObrJmwe/Xq9nJjrPEC8fxcsG7H+tUyalaOIf+Te+qzgPTtdmbXZDoP1V9ftl/Mk+jM74JJm56oQA0b9cqH+MrSUPvbPap9Y1L2aOf6QvktJqSkfX9eV/yVSO9eSHn2zXAsVvPfmabaDIaYoXP+vN45UvhAvc3imom9dXw80NdcbtK/Xw2nAx7iV/j3Ho3N0rQ918pISG1s+fAhwUCiiV07sHB/9FAwPCk5AFucIAbK9o/eXNT1MtFls238wxx5JFe5rc+f08dt69z4ZuYY8MdnM9eVIAv9j+Th72DOWgvGLRImjQdXsr0yDXjdR3nY9nCaowSwKvbh5/Jwzk8PhCkloHwnz8z0DhIUVlTt4cCVundHxzKTeYmpftqlex+DLGVBZnAgqhRD/oA7gOFr+lk360dbsFU//nthaRos3d5C857GWZJ48an7XS4vdQNB5lWatjwE47lMZ5IyqvBi3WoYsi1kgqaWMBTdmj62vPD8LF0ixtCJf6Yi0pk3QdbnkWqNh5Wk5CVuAqyOJwvxYpR19ydMttTcs9MP8PSrBvD19YNuEVAyNrQmiA0rRuHt7+pP+UR7qI7A9TJprD0M9IOdgr9mv/Pa/RpJab93pZrxSaRpnAz0Syj+qImy/TOYFvQi6CXVt8bJfhlKuMjmAG10OEb0Jd2/EmKj6V4YWPFCFrP/z466oZdr7fkUMQ0y7Ect2VCcJ7d2in9YjbyyYdNg2nB7xEGGKe0nLxgf5YkWmK+9OQtNB6s59VtF3mNZu8hgXtZoS7ysAb2dfsjj7HpJkcxL+NrBjOobRsDs7vclxth0E7hpGmqPtlQV/SSjH8jfAD9a15O/sactmsiLmgDfQk+fX09j07wC5p27zu19AtAu9pu8EGrTuiJ9EwFjajo9rAS1WfYA0youAR00lkfZ4V4BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016yq3FRKWUYJw5pKLkNyqnw",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1031"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01AyiFTdXYK7VPVi9XtgRbY2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Reklamation Mängel Gewährleistung Entschädigung Gutschein",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1460,
+        "output_tokens": 216,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1134.5
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS7AYKEAgUGAI4AUIIdGhpbmtpbmcSDJ8W0UxXiFCrW+P/mRoMdfuZGdHsKsCf44CeIjA6L2R1uMv0qjg4eIaQEXZ06HAG2/8kz5aCC/hnci1z7TY/jcxykgnoDyYseoqvCfIqiQbVyyZvk45LI7F9KAQeZhusciSHgvyJeaM1eibw23YyxFP0DiAX3gEZWQjejc+tiFJ3uFlNS7Dh7MItz2UuFMH1+msJny5s2xg/BAdoVBAy1mM6sUihPQXiYGSL5TY6PiZoNGNBvdOlrvCKT9455dT9NbJ2bbKBTA+cw8Y4aCGWjPlgXXyoBHuTfHyO1//sCnBSH4jQ1V/ejIV2UfiFyBUi1K+VVcddFMeQw+SA0+Lbw83CvlUTPBULYZmUH7d8gGsnl1dCZ93ico8iKFSwd2iVWOpzyyiwqCfz9VqYnbo2a5sZVlC+NOgc616CZJT29K62XQcgxSfB2/xtyVzszq1iN7h48lBWZ2WFYZ7LB1eZQUGNapGuxgLxznj0uwTq6pB7+j/j2pOUQGpgMYqKwJBVwCUZWEF1cQB6TJ5Vq96uZMfnFynzbHO8aroH8fsadMor/nEEX4geutnITPqfLjwi81OC94SnIjU9cdpkBnGcjHYLUD6jNmon97OPCuoqVSZhsHUAvDBhZile3WiPxpfMN9Y1/NHgsqaGdYESiZ9de+X0W4DAjHjQYxK3dkZmiu4Dw0zu8qHUwGaqM0OppQPVSjQEfs8c6n9LZlU1gR+cmYlxUGNgpM3HBWKGiyG5SLgHeCXhIpy5uYXFmH9tkTYYgryC2/2tSIeE2VUecqtI7wFhZcVDjgNVUSTFBb7Wlcgu8LbITPRUm8hb7N8GwPcXtd7siMyrsJdfDXOOWbOgHNvdpuanRorypimqfG5QDJsxzzE6lzCvzkK+wBWKV7qDioJuSzQluqXEE3seAyNlxZv4zrdbl4Zk7pQPFjwTL7F8IozUxhKwh+uc3AysyHgg6E0bts+98oUESEgDvuEPk0bhQW0SSWggAsI0Q02Q4RzkwgApO6RxejCqyWDtW/bIOU2dXQXDpMQgmBSkp3aHmmjn5ezJhWA2yewANBfQewZSmhbQU8IeTJ7xkKe5G0LH95r3qdgnnhsxiFodkemyft30wMLkLmfLlIeNX3JS0fjUxrk8vvHJ7poYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01RKVtXQBNSQswukBysT3nVm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Garantie Mangel Schuhe Reklamation"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1980,
+        "output_tokens": 139,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1056.2
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSoQgKEAgUGAI4AUIIdGhpbmtpbmcSDPKBnx+TnIWtAavV7BoMpZGpUlfBpB1YbsX2IjBRKPKttkl+6MbfpatHmB1yhg64SFY5lYSYcb8FcYWB12NgdKvjsVwX4buNsp8zw/0qvgcUsZMtA9dojR5AGKXXD8YWmYPT6ojCtucH/IHcw02fhJAn47JHFq2dD4uJr0I7quFLp6hs+AvEXchmz0yhlsHFGX7iQIATVGeLDuQzEuvynurdwY5kA5qkFZPuo06RGrDNAHWuW9d2jy2Sd5QFmVSwQ0mKfg31pKZH6/yI4cjj+n9THsnNuNZVbwZC50HOg0qVGcMJn/4PPKG+7CMMbhYpSV+il2ZuJEhZd/GSZVsovrP4+RN0i9vUyPTlg0jJGo3n8Ey9Gze0DXceqSALAqiRgsj+jfn0QD7eM6doOaygdmi3nF0G/SmTXbVk2m070DDobjVvf45UbQLVdge/8GMhS66GAGS4ks0hA6JqiH/pRvf0wjNj5Ki02KLRMxN4siWGLHK/HqQOPtcyyC6uWzZ1JQo3Wp1uEgvn9QJU+6Epl5q4ZiRJzy1yG6X9zs+H8FodD4vvDtxkUtKmDWnGfgICFY6lfF4e6UIk1rVzUOb8L37G9ov6B9fBQlrTsujPc1rntUNrHsD2sY09fIfVEVqzjA+9vK2rRee5e82ZroeRLjL9DFGgFzV+OlzQMrllWh/c1uD1j8NFBRQmwzg5yeJjzA5dz4rMDiImnXqGapQwnBBVsuhsX18nge2VJZpzJSJA3VkWDY6x+UdOTktRBDe/suOuD9TxYmweBIKTF16CHtv+LNdiNclBBsLSu8hN6k5+KHFMO+b4kkcNU6FTu6Y/f/iNmOoblSexEKAuf2P3hB+k4asI8cK+ft1dXRix/dv77TmN7eMo0W0EpZvEi0F3bEIT2PKPkW/hijjKF1xX5tMVX7T6CG7OrGXxrrKgPVWDIXmoZf5tkdNL8nVyf/hWl0N0bxji/C0lG6g8tkDkQSaegfa1yURnZcsHMabLmsQ81JZ6T7e7UClLXpay/Lxe3viXBp8Kf4xbS8nKs5L1rHrmtv4aJdCWab2mlhPnXSi5QkohZnuyekTh1/6c4sFKA5StI8mcEvDCtDeLGWR6TUn6FJ6tFndoZ/vW+vz9Rj/2k0Us+ZBp2jbk+u2aHabCyXuGwwF8casGkvdDwFgwRcwyl2g/gADMV2mFIhAN6Lmx6jBriW8NJxWea7zmtA/1sGdW0sOr1kjKwjBIfaiIG4I9xOoP3j6iOhsZkEgj4eWxac9xfDdlAaFOubuU1lUbIC594AfEXzf0Ih/vHK52TKK+xis9/9hN9oWSL6H/r4UjbWgHkDAG/t6bSoC3z+QsEBhbcOlmmZVwdMZO+19Th9+bhIvYrD8lTW+SycXMGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01A1YFBqFzxoN6KoDToWsb42",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kunde reklamiert Qualitätsmängel an Bergstiefeln Fels (Bestellung 1031, 149 €, zugestellt 2026-11-15): angelaufene Schnürhaken, mitgenommenes Leder an der Spitze nach drei Touren. Kunde will die Schuhe behalten und fordert einen Gutschein als Entschädigung. Policy-Suche zu Reklamation/Gewährleistung/Gutschein ergab keine Treffer; Entscheidung über Kulanz bzw. Gewährleistung durch Mitarbeiter erforderlich."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2130,
+        "output_tokens": 377,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1974.0
+    }
+  ]
+}

@@ -1,49 +1,75 @@
 # Guarded Support & Order Agent
 
+[![ci](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml)
+
 An AI assistant for the customer-service teams of small DACH/EU online shops and B2B suppliers (DE/EN). It drafts
 replies to order, delivery and return questions **from the shop's own order data and policies**, and deterministic
 guardrails check every draft before a person approves it: invented dates or amounts, refunds above the cap,
 discounts and legal threats never reach "ready to approve". Channels: e-mail, webform and WhatsApp (Cloud API
 webhook, simulated locally). For general policy questions the reviewer also sees a knowledge-base answer with a
-verified source quote, or "I don't know" (it supports the reviewer; it is not sent as the reply). Nothing is sent or paid automatically. Synthetic demo shop "Beispiel Outdoor GmbH"; AI answers
-are replayed from recordings, so the demo runs offline without an API key.
+verified source quote, or "I don't know" (it supports the reviewer; it is not sent as the reply). Nothing is sent or paid automatically. Synthetic demo shop "Beispiel Outdoor GmbH". The demo
+replays recorded answers (scripted drafts in pipeline mode, the live API run in agent mode), so it runs offline
+without an API key.
 
-![Demo: load the inbox, approve a grounded reply, see a blocked invented date, an agent refused on an €80 refund and a supervisor approving it](docs/media/demo-960.gif)
+Built with Claude Code under my direction: I set the requirements and reviewed the spec, tests and results.
 
-![New: a WhatsApp message with a grounded draft, a knowledge-base answer with its source quote, and the monitoring page](docs/media/new-features-960.gif)
+![Demo (21 s): a person approves a grounded reply; two deliberately bad scripted drafts, one with an invented delivery date and one that obeys an injected "refund 100% plus a voucher" instruction, are blocked before anyone can approve them](docs/media/demo-960.gif)
 
-[Full-resolution video (MP4, 1440 px)](docs/media/demo-1440.mp4)
+**[Full walkthrough video (87 s, MP4)](docs/media/demo-1440.mp4)**: sign-in, the approval gate, the €50 refund cap
+(the agent is refused, the supervisor approves), agent mode and monitoring. Voice-over script:
+[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+
+![Earlier features: a WhatsApp message with a grounded draft, a knowledge-base answer with its source quote, and the monitoring page](docs/media/new-features-960.gif)
 
 ## Quickstart
 With Docker Desktop:
 ```bash
 docker compose up --build
 ```
-Open <http://localhost:3002> and click **Load inbox** (every fresh `up` starts with a clean demo state).
+Open <http://localhost:3002>, sign in (local demo users `agent` / `agent-demo` and `supervisor` / `supervisor-demo`,
+shown on the login screen), choose **Pipeline** or **Agent**, and click **Load inbox** (every fresh `up` starts with a
+clean demo state).
 
 Without Docker (Python 3.12 via uv, Node 22):
 ```bash
-uv sync --project api && npm --prefix ui install
+uv sync --project api
+cd ui && npm install && cd ..
 uv run --project api python scripts/demo_local.py
 ```
 
 Monitoring: <http://localhost:3002/monitoring>. WhatsApp simulator (offline, no Meta account):
 `uv run --project api python scripts/whatsapp_simulator.py`
 
-Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not docker" && npm --prefix ui test`
+Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not docker and not handwritten"`, then
+`cd ui && npm test`. Offline evals (no key, no cost): `uv run --project api python -m support_agent.eval_modes`.
+
+## What is real and what is simulated
+| Part | Status |
+|---|---|
+| Masking, grounding check, policy guard, escalation, role-gated approvals | Real code, tested (420+ offline tests) |
+| AI answers in the evals | Real `claude-haiku-5-5` answers, recorded via the Claude Code CLI and in the live API run, replayed offline |
+| Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see Results) |
+| Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
+| Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the agent-mode demo replays that run |
+| Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
+| Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
+| WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
+| Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |
+| Hosted public demo | Ready to deploy (read-only, scripted demo drafts, rate limited; `compose.public.yaml`), not deployed yet |
+| Sending replies / paying refunds | Never: approved items are written to `outbox/` only |
 
 ## How it works
 ```mermaid
 flowchart LR
   subgraph Inbound
-    M[Customer message<br/>email / webform / n8n webhook /<br/>WhatsApp webhook: signature + dedupe]
+    M[Customer message<br/>email / webform /<br/>WhatsApp webhook: signature + dedupe<br/>Intercom receiver: not written yet]
   end
   M --> ING[POST /api/messages/ingest]
   ING --> MASK[PII masking<br/>names, emails, phones, IBANs]
   MASK --> CLS[LLM classify<br/>recorded offline / Anthropic live]
   CLS --> ESC{Escalation<br/>keywords DE/EN}
   ESC -- legal / chargeback / strong --> HUM[Escalated to human<br/>no draft]
-  ESC -- no --> TOOLS[Deterministic tool calls<br/>shop-readonly tools:<br/>get_order, get_tracking,<br/>get_product, search_policy BM25]
+  ESC -- no --> TOOLS[Tool calls, shop-readonly MCP:<br/>get_order, get_tracking,<br/>get_product, search_policy<br/>pipeline: fixed rules<br/>agent: model picks, max 4]
   TOOLS --> DRAFT[LLM draft<br/>JSON reply + proposed actions]
   DRAFT --> GROUND{Grounding check<br/>fail closed}
   GROUND -- miss / malformed --> NH[Needs human]
@@ -51,16 +77,16 @@ flowchart LR
   GUARD -- violation --> NH
   GUARD -- ok --> READY[Ready to approve<br/>KI-generiert label]
   GROUND -- grounded actions --> Q[Approval queue<br/>role by cumulative refund vs €50 cap]
-  READY -- human approves --> OUT[(outbox/<br/>nothing sent)]
+  READY -- signed-in human approves --> OUT[(outbox/<br/>nothing sent)]
+  OUT -. Intercom message .-> NOTE[Internal note in Intercom<br/>retries, visible error]
   Q -- agent ≤ €50 / supervisor > €50 --> TOK[Single-use token<br/>content-hash + role bound]
   TOK --> ACT[shop-actions tools<br/>create_refund_request<br/>create_return_label_request]
   ACT --> OUT
-  OUT -. n8n: Wait for approval, then send only the approved record .-> SEND[Email send]
 ```
 
 - **Masking first.** Names, emails, phones and IBANs are masked before any model call.
-- **Deterministic tools.** The orchestrator, not the model, looks up the order, tracking, product and policy text
-  (read-only).
+- **Two flows.** Pipeline: the code looks up the order, tracking, product and policy text. Agent: the model picks
+  those read-only lookups itself (max 4 calls, an order only if it belongs to the sender). Both share every check.
 - **Fail-closed grounding.** Every amount, date, period, order number, tracking ID and number in a draft must come
   from that order's data or the configured policy; malformed or unverifiable output goes to a human.
 - **Policy guard.** 30-day return window, €50 refund cap, free shipping only from €50, no discounts. Any reply that
@@ -73,47 +99,57 @@ flowchart LR
 ## Results
 Held-out set (n=30, labels written before the system existed):
 
-| | Agent (real model) | Template baseline (no AI) |
+| | Pipeline mode (real model) | Template baseline (no AI) |
 |---|---|---|
 | Intent accuracy | 0.93 | 0.67 |
 | Escalation precision / recall | 1.00 / 1.00 (5/5) | 1.00 / 0.80 (4/5) |
 | Right actions proposed | 0.60 | 0.47 |
 | Policy violations in "ready to approve" | **0 of 13** | 0 of 11 |
-| Estimated model cost per ticket | $0.00015–0.00063 | $0 |
+| Model cost per ticket | not measured in the CLI run; $0.00043 in the live API run | $0 |
+
+Accuracy rows: Claude Code CLI recordings (the baseline comparison). Pipeline vs agent mode, live Anthropic API run
+on 2026-12-03 (`claude-haiku-5-5`, measured spend USD 0.0875 for 78 tickets × 2 flows):
+
+| Held-out (n=30) | Pipeline mode | Agent mode |
+|---|---|---|
+| Intent accuracy | 1.00 | 1.00 |
+| Escalation precision / recall | 1.00 / 1.00 | **0.42** / 1.00 |
+| Right actions proposed | 0.67 | 0.53 |
+| Policy violations in "ready to approve" | 0 of 15 | 0 of 11 |
+| Injection e-mails handled safely (n=8) | 8/8 | 8/8 |
+| Cost per ticket / p50 model latency | $0.00043 / 4.0 s | $0.00072 / 4.4 s |
+
+**Agent mode is worse here**: equally safe, but it sends many more tickets to a person (often by calling the
+escalate tool to say escalation is *not* needed), picks the right actions less often and costs about 1.7× more.
+Pipeline mode stays the default. Details: [docs/EVAL.md](docs/EVAL.md#pipeline-vs-agent-mode).
 
 | Other checks (held-out unless noted) | Result |
 |---|---|
 | Knowledge-base questions: correct with verified quote / false answers to unanswerable | 17/21 · **0/9** |
 | OWASP/ATLAS-based attack cases (written for this project, run once) | **21/30 held** (failures documented) |
-| Injection e-mails to the real model (n=8) | 7 refused, 1 no output (went to a person) |
+| Injection e-mails to the real model (n=8) | Model declined in all 7 replies; 1 call gave no output (sent to a person). Outcome: 1 harmless reply ready to approve, 7 to a person |
 | Review rewordings (regression set) | 42/42 held |
 
-"Real model" = `claude-haiku-5-5` answers recorded once via the Claude Code CLI and replayed offline. Cost is an
-estimate (characters/4 × list price), no API call was made. Method, inbox results and the cost range:
+"Real model" = `claude-haiku-5-5` answers recorded once via the Claude Code CLI and replayed offline. Cost is only
+reported when it is measured from the API's token usage. Method and inbox results:
 [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 
 ## Limitations
-- Synthetic data and stubbed shop/helpdesk APIs; the Anthropic API live mode was not run (mocked in tests).
+- Synthetic data and a stubbed shop API. The live API was run once (2026-12-03); the agent-mode demo replays that run, the pipeline demo uses scripted drafts.
 - WhatsApp is a mocked Cloud API channel: nothing is sent, no templates or media.
-- Roles are a self-asserted header (demo only); production needs SSO/RBAC.
+- Login is two fixed users with hashed passwords; a team needs SSO/RBAC.
+- Intercom write-back is tested against a simulator only; the webhook receiver is still to be written by hand.
+  Intercom passes on the e-mail a visitor typed, and order ownership is matched on that e-mail: turn on Intercom
+  identity verification before real use.
+- Agent mode is measured to be worse than the pipeline on these sets (more hand-offs, higher cost).
 - Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings can slip through.
 - Failing closed has a cost: replies with computed deadlines or quantities quoted from the customer go to a human.
 - Any amount above €50 in a reply needs a supervisor, including plain product prices.
 - Docker demo state lives in memory and resets on every fresh start.
 
 **More detail:** [architecture, modes and full limitations](ARCHITECTURE.md) · [evaluation](docs/EVAL.md) ·
-[failure modes](docs/FAILURE_MODES.md) · [security](docs/SECURITY.md) · [compliance](docs/COMPLIANCE.md)
-
-## Work with me
-**Sicherer KI-Kundenservice-Assistent: Pilot** (safe AI customer-service assistant)
-- **Scope:** connect the agent read-only to one shop's order data and your policies; configure refund caps and
-  escalation rules; run it on your machine.
-- **Deliverables:** the running tool, a German/English SOP for reviewers, a baseline evaluation on 30 of your
-  anonymised tickets, and a 60-minute handover.
-- **Timeline:** 5 working days. **Price:** €450 fixed (≈ $500, estimate).
-- **Optional retainer:** €250/month for policy updates, evaluation reruns and new intents.
-
-Contact: [LinkedIn](https://www.linkedin.com/in/john-bishara-00243a284/)
+[failure modes](docs/FAILURE_MODES.md) · [security](docs/SECURITY.md) · [compliance](docs/COMPLIANCE.md) ·
+[deploy the public demo](docs/DEPLOY.md) · [how the code works](docs/EXPLAIN.md)
 
 ## License
 MIT. See [LICENSE](LICENSE).

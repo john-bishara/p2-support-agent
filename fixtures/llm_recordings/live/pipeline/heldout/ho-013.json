@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-013",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 218,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 447.5
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about the Forest Fleece Jacket from order #1027. I'm sorry it doesn't fit.\\n\\nHere is how the refund works:\\n\\n1. Return the jacket. Our team is requesting a return shipping label for order #1027, and we will send it to you once it is approved.\\n2. Once the return has been received and checked, the refund goes back to your original payment method. The refund amount is €80.00 for the jacket, and it is subject to that return check and to internal approval. Refunds are approved by a person, so I cannot confirm the final amount or timing yet.\\n\\nIf you have any questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1027\"}, {\"type\": \"refund_request\", \"order_id\": \"1027\", \"amount_eur\": 80.0}]}",
+    "usage": {
+      "input_tokens": 1171,
+      "output_tokens": 793,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4256.3
+  }
+}

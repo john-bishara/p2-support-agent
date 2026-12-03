@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-024",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 177,
+      "output_tokens": 109,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 952.6
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nes tut uns leid, dass Sie uns telefonisch nicht erreicht haben. Danke für Ihre Nachricht.\\n\\nIhre Bestellung #1037 (1 x Kompass Klassik) wurde am 29.11.2026 versandt und wird von Beispiel Logistik zugestellt. Die Sendungsnummer lautet BL4410373481. Der voraussichtliche Liefertermin ist der 03.12.2026. Laut Sendungsverfolgung wurde die Sendung noch nicht zugestellt.\\n\\nSie können den aktuellen Status mit der Sendungsnummer BL4410373481 direkt beim Paketdienst Beispiel Logistik verfolgen.\\n\\nWenn sich die Lieferung nach dem voraussichtlichen Termin verzögert, melden Sie sich gern bei uns per E-Mail unter Angabe der Bestellnummer #1037. Wir kümmern uns dann um die weitere Klärung.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1168,
+      "output_tokens": 632,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4636.0
+  }
+}

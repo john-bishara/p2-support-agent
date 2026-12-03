@@ -13,9 +13,10 @@ export type Run = {
   ai_output: boolean;
   processing_ms: number | null;
   model_calls: number | null;
-  est_input_tokens: number | null;
-  est_output_tokens: number | null;
-  est_cost_usd: number | null;
+  // Measured from the token usage the model call reported; null when the answer has no usage (older recordings).
+  input_tokens: number | null;
+  output_tokens: number | null;
+  cost_usd: number | null;
 };
 
 export type Summary = {
@@ -28,7 +29,8 @@ export type Summary = {
   noAiOutput: number;
   p50Ms: number;
   p95Ms: number;
-  costPerTicketUsd: number;
+  measuredRuns: number; // runs whose cost was measured (cost_usd not null)
+  costPerTicketUsd: number | null; // mean over measured runs; null when none was measured
   totalCostUsd: number;
   byChannel: Record<string, number>;
   topReasons: { reason: string; count: number }[];
@@ -55,10 +57,14 @@ export function summarize(runs: Run[]): Summary {
   const byChannel: Record<string, number> = {};
   const reasons = new Map<string, number>();
   let cost = 0;
+  let measured = 0;
   for (const r of runs) {
     const ch = r.channel ?? "unknown";
     byChannel[ch] = (byChannel[ch] ?? 0) + 1;
-    cost += r.est_cost_usd ?? 0;
+    if (r.cost_usd !== null && r.cost_usd !== undefined) {
+      cost += r.cost_usd;
+      measured += 1;
+    }
     if (r.status !== "ready_to_approve" && r.first_reason) {
       const k = reasonKey(r.first_reason);
       reasons.set(k, (reasons.get(k) ?? 0) + 1);
@@ -75,7 +81,8 @@ export function summarize(runs: Run[]): Summary {
     noAiOutput: runs.filter((r) => !r.ai_output && r.status !== "escalated").length,
     p50Ms: percentile(ms, 50),
     p95Ms: percentile(ms, 95),
-    costPerTicketUsd: n ? cost / n : 0,
+    measuredRuns: measured,
+    costPerTicketUsd: measured ? cost / measured : null,
     totalCostUsd: cost,
     byChannel,
     topReasons: [...reasons.entries()]
@@ -85,7 +92,8 @@ export function summarize(runs: Run[]): Summary {
   };
 }
 
-export function formatUsd(v: number): string {
+export function formatUsd(v: number | null): string {
+  if (v === null) return "not measured";
   if (v === 0) return "$0";
   return v < 0.01 ? `$${v.toFixed(6)}` : `$${v.toFixed(2)}`;
 }

@@ -1,0 +1,79 @@
+{
+  "message_id": "ho-028",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 301,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 456.3
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSuQcKEAgUGAI4AUIIdGhpbmtpbmcSDJ+sMMMo69/4Nc3qwRoM9dycXWdAu7C5hKI9IjCXeC1Nkmodf1qPEhis4dvDayBrDQ6uqgPgtlE7CbCEu3Dnmo6BEH/UW+wan1Opp0Qq1gbtF3DDJdwKSb3trphzTULCIX/4jh7H8HDBZU7YdANmR/i5HCFgzVz7R6VL90/nHPQuXBymIDXyn0qRMG6h/5cdoaogV13OrSRJcDRcJWKZr36Gn/t9MMAtnbgdYLckHub+D1Z/R6pynskwEza7IVQgslADkSDF2O6Z6jOt0mzRULveeQJZ59vM8ypSpj9qLuGClbyevZJADij233XJ4IopUo6DAuVuPiy70pGRQvh6GaRl+4HKE97Ye2J4rHXq9Nik2TIA/rhvG3QwisknvUiwcxnmHE0g+xi6qRvPxQX3ooI5AleB4Rsu1kSuhao6Q6FkE6TP03YDzhkxbkpqdq8KhtaKg+EK75PjTGmbiYLk+OCL8b/jcn5KXz9ozEGqC5zr1AgJi7gHpcFryI1j/eSlMvI+W2+jSwCtwd0udoHSTaovL+nF0w4BOwLy1vU28T9KId6JXDt0pghXqbCwM9F9+sHDd6HfUdgEOf6FwWusaf23DYLKfKfzyObMMGqJC9d2M3RdZ3Xaf3O91mUcE/ecRU/df6nvNbe0wbmYWPRNJetbsaJmIWjryDooqifLuWMOivOTB4Xeyi6NEl1gfnXGd0T1aHc1ig32iZTzswzcksnJZm7kXCO2EHRHoDcXn8LDjiuJfz/daQn5+ZPmcTPIp8U28mFqkIIPulXmVRCrANJrGUYzGKArvRtDNHodzzHknGNCN10RfAY1rEdSvp4VtBHFGwlcXQSqfzTPPMWtMtf+hWjU1cRD+y19eVhK//K/6ku7EEafx5SHx292bP+ypeN4M4mi/JIdmnN+S6gwT1R8DnCRtZ9WvZxCFoZNArEmAJ1E2mgeitiOG9p75ziTGQRmi1z7oGRpdG569YYVT8L6yo3xv2ncUGR9PKCNFI16pdO4AYEBNKB6UdfKi+tjr00iOWz3A6fCY7TGKl8dE7KLKWPV8absAmyRASRUtdpeOYd0SFGkozbhIVY49EcuWhe4uHRYKZ3VajUSIV90NVYVvHxWurMjGptC7cCEaWTMVsNO9VXkKFxm4GZk4X7riwA79uv7eJgHGjaBDZf8nG/+PjQamLmPhjWVqX+BElWGt6EX68iPL0v6YJTYleyru8PZynwvxORq+75OihevzOViKtKzkBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01BfPsTgrmGpaXnyD9Adq8Xp",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1042"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01GegYbjjM2ZDZ8tN1pFXiTo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Produktanleitung Sprache englisch Benzinkocher Vorheizzeit Reklamation",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1424,
+        "output_tokens": 276,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1471.1
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1QgKEAgUGAI4AUIIdGhpbmtpbmcSDAIOdCQXKzPPDbgjLhoM5S8xx6aJxgXcnReGIjAZgcFs0JZtOM8z3bk/GAveu4UAg0/I71y20AbiNhizaZmNJWvoILRa9JV8a2x9eqAq8gcN4wGoOyPx7D8mabbqizyU6TpSJ9+YwEIbclRMT1qiTw5tAOa7eMX/JjvorykUPOfMJ01cJ8CXRnLgZ+LziAHCAkKP1iooJJUOjdqMirwRSsf/7fdUtioFLGI2qmApGqTfZp5ZjiMUFIyaXmKWjDAk7bIjuQImR6Zo/Gv2LsNmPwWnejn5P30fYfs8ZPmXEWZXhnC4wE9fGbKpwiCUYBY49w/z7Z1o49Oi1uIJ6dKojnaohfRuplMLBDEyACxjcbT+1p/KhvAbWS2viiitMzeMk9pWHa0ReIvX/q6G7m7D79Ui8+BdXDPwKNtSGhCWbCrkX7LPhOytXErU4tBNwiOC1VDA7sg/KQsroSF9guUV3sJ0mC/xWkT/C7z74mWhoS23PXQdWMpRJT1mAOUE9MCkgVUk8ne7qmbLdKRj88kHl2XogKnb9I1aVNg7wvcp2aA9NfhQw/ZVlQqemWsCQjzFnDQOsuYTlCF/a/s/FyyVd7dYo7rRSPqfSmz0nxYwDfpR44Zh+bxUmHPBnu934y4Cjg8C30gEj8CmsLp/rdxxGMA7+NPDN7tXmVjxJUm2PD62hpRQGggtkoryLGP1shCttrOtJ3gI+lqrDFz/f80OO/jmgG2kod/+wnxUdYIC21FcGQRUJSoyp/12PZ1LJmkjCavBZNDaGo7HF7kcbeLS7jTh+h+8fddHgxusKFqBpUEy/xN6vrWtsL2x4fBF4vvCIGjUEtbG4hwEXzwzp/sJXa4iWHp1yuM7XegXB13i6Y11ddXLbrKOIUffkLtX0vf/TCfP0l1dilZb1rucPgej+JRjHZgsOPnHYgY4q+PluoFyC4wo24m4fNSr2yNhv+z8+DDDdBfQ3owkawX6J8RRvujN/k43RAwvDwfHY/XHPsxB5chAevSZcFrbEV9tK/aE7AqO7L78wzFwGYyEPrg7eZgooZnAfSVCqTW5Igl0OGQNQE+BwFPBiTPjAizfUUsBK830VJ0R9hctb+BAIT0jPKDhhYrE0ycpL6ZZ09r0LstdzeY8EwbWMD0pZYgZRGlauRC0BVnH7aYuuOn2GY9+n2ptTGQ+jMcLeKeNAgBdW1gp9fVYrrOOK3Xw7RRHtjbQtaBYxBXZT0yU5fLZHobaNzvzm492MqounAY2lGMYthEJD3HZ7wK7ou4Ylcm094WTF0A5AhmAWZ1iLY/fUstN79EmiaBUO/W9iWgjI4rNtLxhPNAcgbx3t4rPGSkDp5ieV0/GOuqHM2Ek0kanF86URNFGG7tz/EhjjvLhO41bfd0zPOs2fBxB3VHwikUB5jjTSU98uqv/ypVJjLWOBSs+/iZOj+kI6KjO6sP8dFH4hVaaaRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Rückmeldung und dass Sie uns das mitteilen. Es tut uns leid, dass die Anleitung zum Benzinkocher Expedition (Bestellung 1042) nur auf Englisch beilag und der Kocher länger zum Vorheizen braucht, als Sie erwartet hatten. Wir leiten Ihr Feedback zur Sprache der Anleitung und zur Vorheizzeit an unser Team weiter.\\n\\nSchön, dass der Kocher funktioniert und Sie ihn behalten möchten. Falls Sie bei der Nutzung Fragen haben, melden Sie sich gerne bei uns.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\",\n\"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2005,
+        "output_tokens": 439,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2464.6
+    }
+  ]
+}

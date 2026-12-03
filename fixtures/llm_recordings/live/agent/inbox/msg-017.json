@@ -1,0 +1,57 @@
+{
+  "message_id": "msg-017",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 176,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 602.0
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_019nYDrCySQtL76dfnrBtbjz",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-BOOT-011"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1299,
+        "output_tokens": 56,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 632.1
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your question. Yes, the Trail GTX Hiking Boot (SKU BO-BOOT-011) is waterproof. It is a waterproof hiking boot with a membrane.\\n\\nThe boot is currently in stock and costs EUR 139.00.\\n\\nIf you have any further questions, please let us know.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1502,
+        "output_tokens": 163,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1011.6
+    }
+  ]
+}

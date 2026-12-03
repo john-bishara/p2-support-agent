@@ -1,0 +1,78 @@
+{
+  "message_id": "msg-038",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 590.5
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS1gUKEAgUGAI4AUIIdGhpbmtpbmcSDNQQUCplhpU4jPGGCRoMjj6XPjUofpMczWFnIjC6BcLaMpfrR7i+A1xiJg9gCKZhIrnE50yMT+fOWvPODfd8jdko1s/p4ninAINkgCcq8wSwzjeTWEoo5ergit0MkyC3i6v1wBUoDiXQv1bm6Rr8A1IrMhkAP0bPThgAp8sw3Tbi/GFpwToN2VfFOB7tlxGlnGGjb7EyTYGHgJDBrrn1CVmBU+YqLZtUXb2G6S8l/6JGgnSHu8HhjhPAhVjkyV7hPpDLKAYPPYNuq9s45m9ZjFQqgjBuDXiI3tWrWTFV/vQ2fQivK7ZCJkmDiPMbkFjbxObh+PEaPhD81e+btdyY2FQHqxRN3a5RXNDWVuDv1MOyBS6di3tXDukU4OGFHrTCw5i5G39yVpVyZ+oKMoXD4xGK/s5DsqKAZZN25o7WktXIya/NghXux1svE7H9519acMBxF9E/oNcrsViYAkBejMt02KcrAie3JrKZQlx48/MbHL5bquDjdbb9uWY5WHu2NhQxmUbsEukORAaaSsdrERMDdO6ig9m24R0zPZ0NarX+ChY088/lNn91141rDIIK8uQqiyc6N/Jid8o/FEqxvvv4/RkI1vbI1VxCdZVTcoOQt+3OXLObpOG6F/dJ3mqqHU2uAbp9bmUvpplkbRkPu2h8fnzKombcExSUkJ383juRv1ztCSo4CHdEIxJhoOWjBbnAFZjYsveMCpyuhuNwAx4/PSv+OC521AzW8lxKdXypkzW3cucJMmT6eq53EGVvr/UIf+p0UvCQGy+anQ66EKxx7ZYs4XxCOP0SBUq7yoT1APWi0AMPfakgpCmkfqTOqMLWP3opDNqaBx2QacIkzmjiInS6GDe+zXmcehKMQUjOO4s5F6cVRx8kH/lrYyWDaDP8LlBmJI/u4RjPtxsvkT+v/H2l1eIC2vWihANWP6606tIYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JGtrBEKHzx8APS7TiDWV7R",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1055"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_0117r57zFEyzVtKrrDjfcCfT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1055"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1293,
+        "output_tokens": 138,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 857.2
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSoAYKEAgUGAI4AUIIdGhpbmtpbmcSDO1L7jQjOs/zcOr//RoMotGZozpKJKDrVBNqIjADlNK8ytwSQ3Ksk3bLtUkkPqNZ+GSmfYdMzao9kDpQLPwfV1QysnpsVW6P1F7e8YsqvQUYV/hz4+yejRWuXzjJvBBMvwpGKeCzmcPzQuVlfqEmKB8W3A6i6oaZDlZfElhYQxmEmGYEw0T3ySOGVnUkkW9UC94spdgiuBhSStiKw6eNEelYtSc2ZCi1ayT+4gVyJW+g1b/UPnZP+1BNY8rDHU2g10N9u6HpRqXa/ANDwryGl8m+F4532DMEw3vlGB6x+tIHVlQ49T/xoEMIuyVIyN34vo/zoUieoKfEgsBN1Dcoeu2C9vs8X/y8M4IJjA3Grr1Rrto0sujCY9t/moSHOlMqSSeaXjBe2vHXRGMEJi5jYnOB8xsQ7QyWc/rns6BDZkYllKdxMDKqikCIukh3+v5i1wIGqNET742yh2d1bTznQfIybNGfUX1tt0DFX4khc8YMBCu5T06UKD20KMQB5H/Sd73CG6HLCh9o8P0SFH+647EvhN+uKFRZIvSQbNJhcM+Qp8uOK8xrGppxYfo6v6624jJ3AH4qqmWQc86IHQSXyR+a9mbBO5VQbdfT71kbdxe1YwVpR0fAn/XSGYpYM7vEFrcboo8Va4n6xR/7EWiE9LLzP7QI+X64Ak07KIN2jgHpIM7FfvrIlyR/++DNF3H1sZIs+xqF0iMsYB15SWWRMNKIpr5YMrHf4eJTfc+k+C6HtVTXm1RP57bd4ARELy6IXmDKFTmclXsaeHxXQEgwFuiypjkaGeMlKgiFLj22PrO85mnRmob6FIuGloOc82HzV7b6BToRo291nUW3O4VFVEoMJiQPlhwiFL94V15W5WVxGrVeYdVEtykjlDUncSTWWPGJsOvMpMO44p6yAEvDPALQYEvHoe42Kmpqvz3rqlfe0TL1lgEMxSXVrelPqmRrV5KYrLlJkgtDVBq6sPLgIINd3yJDbxGK8m9F7Aysh9ePY12kqV8SlSpE3OLZkGyXMz9bDHCNiCJe6ZzHfRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. Order #1055 (Trekkingzelt Alpin 2P) has been shipped with Beispiel Logistik on 2026-11-28. The estimated delivery date is 2026-12-02. The tracking ID is BL4410553715. It has not been marked as delivered yet.\\n\\nIf you have any further questions, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1819,
+        "output_tokens": 218,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1317.1
+    }
+  ]
+}

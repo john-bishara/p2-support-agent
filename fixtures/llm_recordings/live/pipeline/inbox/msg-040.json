@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-040",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 183,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 437.0
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Die Stirnlampe 400 (BO-LAMP-024) ist derzeit leider nicht auf Lager. Einen Termin für die Wiederverfügbarkeit kann ich Ihnen aktuell nicht nennen, und ich möchte Ihnen keinen unverbindlichen Termin zusagen.\\n\\nDer aktuelle Preis beträgt 24,90 €. Sobald der Artikel wieder verfügbar ist, ist er in unserem Shop bestellbar.\\n\\nIch bedauere, dass ich Ihnen gerade keine genauere Auskunft geben kann.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 992,
+      "output_tokens": 614,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3090.3
+  }
+}

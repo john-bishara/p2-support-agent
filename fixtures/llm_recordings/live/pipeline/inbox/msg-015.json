@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-015",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 159,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 540.8
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1013. Both items are eligible for return. The order was delivered on 24 November 2026, and returns are accepted within 30 days of delivery, so you can send them back until 24 December 2026. The items must be unused and complete.\\n\\nThe items in this order are:\\n- Mikrofaserhandtuch (towel), 19.90 EUR\\n- Packsack-Set (dry bags), 21.00 EUR\\n\\nOnce the return has been received and checked, the refund of 40.90 EUR for these two items will go back to your original payment method. Refunds are approved by a member of our team. The shipping charge of 4.90 EUR is not included in this refund amount. Our team will confirm how it is handled.\\n\\nWe will send you the return shipping label for tracking ID BL4410133169 once the request has been approved.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 40.9}, {\"type\": \"return_label_request\", \"order_id\": \"1013\"}]}",
+    "usage": {
+      "input_tokens": 1099,
+      "output_tokens": 844,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5021.4
+  }
+}

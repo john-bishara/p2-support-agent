@@ -1,0 +1,106 @@
+{
+  "message_id": "ho-013",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 218,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 453.0
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0wUKEAgUGAI4AUIIdGhpbmtpbmcSDP7GiYC4U6FL9WzNKxoMcmvIdhCsTvxoVd4nIjDo1Dula+wkevZC24n5JU9Y5L83926RwiEFOusNJKRhze8pK6HJDerhrOVIOmBcFbUq8ATGvYsgMsE32d1Z8zF10iirdyIvFpqCwrs8RH4Z/iJ02iPrstSXx5IzQzZuvhZVh2uJeIA+y0EeFJErO/b6J2HDBznIgVYpgsXbHDt4lxMNdBuKWY0Jr5zn5hBz7DJSmm/j4DxPqVwjOpJJymlaIFxTRR1NZAekeXP3F/KRGA7l+/qGEmBVK/PfKL7TW7O3vYT419VWmNR8AltLfiUrz6Q4dIoa+PiefDqMFtcDP1zpKkwwrEZWTioq5oXgdt4miR3aU7Rm23g2PtCypEfFxho6y2k46KksiqkOoGPpCLuE7R2v3ibQQu5bgaWcNyYJqPBlHd748KfirYDZj+cSqAqr0RY0mHhBXyMNeQLkFBruQb+Yi6Er69Fp7/CPKdpLVRQEWf+EJdbkZE0nFT85UriF3nR6e6P40BtT7Ie8y0VcaAym1U5XtQ8TCiy5uKKsGE1fiJWXKZsM66TvQUElvK/Crtqa7OWB9sMkNVNxM8yUBKQbuRasOkgELkWaY3gFzXQ2uSFY75F1Pe6ikuEp3j2Lr9rq7/yt2Wqa3/8DdfHgXE0bFSpG2HViyImoUF1UPssYIjPqailXBLqqWp/arNkaijKZiw/BKvpP8hCh/GIQLRqi/BiePR4g1784rSRCZIRXyLO0GJdH+T5tZv6JIBWJSa5LnKPYhG02fwwVPJPWj8jO3c4jndQI2cW6+b8mXRQLayk7q066SMKihCEO4f+kIk0ce80ahhj11xPB6qYgoYMNvbfdwKOlKUJTLZTP33jO6T4+WDkeC2H2dE+Z+HmMO+onWUk/PDXU6swZY8XVQfhObpW1g9YLkwksGpcH+OEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Un2R1wCLhJtbjn7GNyCreD",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1027"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FobwUzh3oPj5AKNByjRFPB",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return refund policy tags attached unworn"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1341,
+        "output_tokens": 151,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 980.0
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnQgKEAgUGAI4AUIIdGhpbmtpbmcSDFg2oIcCbaM5pUcV5xoMDpYE1J/zWEIqvoDdIjDfUyRJJgw8W0pfcBD0O5oPRqlStFlTFAoH4t0Na68FM21+Ilq9K7CTbK7i0gQNOxsqugf+YA5fEwmPk/yUMRxRrp5wEmMGxdfnXX5d7YMJakJhNscHFNBjHkNxwQry2g23u7OJyo3dGQ/pFWM2RMXE8wXR0BGEhZ36OMa02iaXUP9A6/EXqo5gnyq3LEPn53ux8nZUk4O3LzpU4zbeAkpzmcWNCpw5BhLrZXgsUVSEzANX9T0dxUrjb6RjPNqyQoPBJyw7EMZd/4SPwSY4bpD/gtRLORkP1QQnmuoyi2LScPz10DG5qNPYOzvj+mds8s/f+xrDjvY8Txt1oJcksb7kixyBNRIJlReX6BdNaR3uY0Ht9+aOXytAco8b2HaYLgqTx+XEcBUN7I/xUfan1+k0zb1x6VJn1weLF1OtTfXou7+YsU+Rar4U9swZr+kZUAg+dNslke14nGD+REVFulRhLIpa+7IdNZd8Htn2bbtZaEVyNBjnnBBs5MyQAtrrGJ8q+7b/scJYBQIu3WfMkNhbIb6f401x6OuFvdWm5EJAGlIiNjDbXbdoM9GeMmxzqlN5TXCCXkXIM7hn8iS3U37KMbc0EXsyVDWujLMuCV9fa8xNQpfMOZFTu5pU5Z0YA1SkY7lj+jTltUf28vX3b2w6rPyJl4qBcioARHFpZeHLXh+850MwxA8LFVn2SzXysBpwk/NENvmAfr2mt6emD88GxiAm2bjid5Xz6X+qR+suE8Z9yWxSF3yXED1VZ5kwGFDQ0hGwKtRd4tMMi+66Pz1wPx4FauxZjpQtIjWMoAjGuONztdtQrnlNMN6UiZKPNqXU2GDmAz/Rc1Vd1UAh2Etk+fXAslEt9EKw/OiyFpNO5XW+VRc8HVhLTq4Wduufu4p6E9faDPQAQh0AU1m9YhryNx1udsCswdwLZstUd/RRptELBHwoqeA9xTKQxgsDxrLdivaXsxWh7Ey/eBrL5SAG/QqvIeyTgnYWu6m2ueO7dFpOTdElHyrtZfU6MNtDlXWUIXU7NHOifyRQKkWva/E2qnCZpSIifgIlETYOFGKUpikrEIh609VheS4likXIfgfWJsAmUcv669SKgnSn+kS2fD4VYZ0iVGPbtU6b9WVdjiEW/R8I93N0tkQw1wpNsahPKbj38prD9soop2Cf6pPHfkCOdO0BmX9Dw2Wqg86IpfPnLCOzNSl4zCRx68OYn/+hAy+ZBzh/DxEK3ib1gJHzU8RAA2Zeb8X8P8TkRqLdUXIKLvhlAh5WHhx2veFWBRB8Su37mvovartYhgOyvn0TFAMp7naD2QuyDkDH+Z2C6SBPTE9Lf+/iw6fFBDgYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0127rdGDHVbm6z4tNdf1yraa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "how to start a return label request steps"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2064,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1280.4
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS2goKEAgUGAI4AUIIdGhpbmtpbmcSDBu+Q47evmexm5oSwhoMrrviv9lE30vwLOi/IjBIIEtqTw9Flz+LfS5JMQSo/LZ913yefqCtwDjQ6+UOl8hUoIEoR6Qauuyq+A9Nr4Iq9wmPfmiM5z1TakTvqy1Qb0CbvN8KNw/sDKQuPA+dbgVXDDMeZlu21E/r9RHvArREx6NzQIOgyyQVZwYk7dw9XR220/q3/jCJKTHTfRis7TrGcE57ntpMdnpI9zqiQzIBn74wF38EVBqvibhNwU8OVulwAZzCQeo3fQBPMiKwRkFpRqmtcjTjMqCq+p7vgXP1jAIs9EK5GqXRXGTY8nOtzGtOLW1ZJwHZTh1RJ2Sidpb9h1osNXWg7gISOloPUVddW4Y1Kgob7DHySuuKqzPDQnSXeFgT+EnvjUuIIAbXy388uCxliuS07vBp0MtZ4WiPw27m9+5ZPZ4ISCja6d4ftOKvSRkqvCqrnSULJF8Mqwd1CF1AP5uvRkYaTrV/VKNh12wfIkI5m5Ou8lrU/srLaXxrRegAlkLgpA2u2BrfUumak2wr5xYr+xiAo86+46PSkeu5YS5+mewcLn0YANddSAHkvbFw5pO/TesIROevbFN4UK0gNXHcgiaNW6jjqk9ChNiNpMZXBSYeSCwKAvJQuoxNaw13FSpmZ1jYzLIDqSefkSa/DvHRyK31VRgnjWLzm4AtjSiHaqCwC20N7BvLPhhuZT+s07YYyVn5prt5GJQMKgeCs9p+SdaSJ3EeN3rlAu8dzeRcm6hBSVwL1QPAa3ZhhVFJ8m1K4i5agrCxriN2kbqu+GCFANWfzYzxONwNPPyMl5V7r1G2gL8RoUby4a0IyQi4H1d+dzMEhhVgdIZazB5X5i1kZg4rs2cw1mQ+Ygw9q+Hl6LtpsTzdceofCUdnr7eYSiu1xfcXtIcUQX4NTnuUhATEnIGua5jxTbdEw25b0CWq34AQg/Hs68eUUYaJD4MYwj+cqEqrG+fszH7X2ppy4fO4wYnLySAnXoOA65xGaBwEnC3Dr0+5thL96eiyqjWAMihMWVZTHeADG11cbnB4gFEDlugsEE6OYRaLWsBnm/kHKzdfBoJxLFjR6gPh/18hqEgF6m2cIFkZPOllAkOyPacCUm5ePEKlsr4Lli/aGY30mVVlhO3TRHMWDG7N1osmuWddQ1pQEq4sR32egc6zXwExwWhVo1SA+U0Hgmf/tDXYlc5tMBfO+dFCGA4dXgEHPP9fTbkdKAGle1QPIZ+PJmAsQX3aAPqk4Ay0FggL73cGfdyrmSD8ai6xo0cJIjWfe88lpVvEndWHu2uPnoXP1pJQxA26qksz+Q6RR5mytsNXg6IrnxTHGrOpBY6Gh5pOlHtkQvvBrJEPogpdh0xX9Onfp6iBNHGX8P+X7AV2DpesjOZrIWdohlauB5jm3/moHPNuGjuQ+4ibhBiVs5FsEWfqV0p4dgDKU2/Yf2O1XEuQMEnR25hYTSJ/W3/r/gcGbkxXNv/Gw7ocRKSY3WLg3bww7gjAFX2qevSnB1qhPvSEwDx3KvUtOx71RTZT0TmKaRIakdZ8aTVfUTHiQRNRCXuZ1StQlp+VkKFFm8ybE4myNrtu8Ye20vnGBqvrcv0otyDw/aTmE2D66AD2gsErRfqAKnBlD3G4WzmAq6bh9omaVDuq3iC4+ba827UMu/A0hpRM8q8OuF4hODWKDwZ71N2vVXDzQqABmW2rco17AnEjugvrLWUnQMWYvK3gzq4wIBtroLS938WiUpBc16OEmkbDTK0ur72yWRQNmbEwYUsxezm1h8jOM2i3Iud0gldpFN/wjBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message. I'm sorry the Forest Fleece Jacket (order #1027) doesn't fit.\\n\\nHere is how the return works:\\n\\n1. Our service team reviews your return request and, once approved, provides a return label. Returns within Germany are free of charge for you.\\n2. Please send the jacket back in its original condition, unused and complete, with the tags attached. Items must be unused and complete to be accepted.\\n3. The return must be made within 30 days of delivery. Your order was delivered on 20 November 2026, so please make sure the return is sent within that window.\\n4. Once the returned jacket has been checked, the refund of EUR 80.00 goes back to your original payment method. Every refund is approved by a member of our team before it is paid out.\\n\\nSince you prefer a refund rather than an exchange, no new order is needed. If you have any questions, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH customer service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1027\"}, {\"type\": \"refund_request\", \"order_id\": \"1027\", \"amount_eur\": 80.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2475,
+        "output_tokens": 620,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3187.9
+    }
+  ]
+}

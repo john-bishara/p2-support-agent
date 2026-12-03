@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-036",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 161,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 453.0
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Ihrer Bestellung #1054 kann ich Ihnen folgenden Stand mitteilen:\\n\\n- Status: versendet\\n- Artikel: 1x Schlafsack Daune -5 (BO-SLEEP-004)\\n- Gesamtbetrag: 79,00 € (Versand: 0,00 €)\\n- Bestellt am: 28.11.2026\\n- Versendet am: 29.11.2026 durch Beispiel Logistik\\n- Sendungsnummer: BL4410543702\\n- Voraussichtliche Zustellung: 04.12.2026\\n\\nBisher ist noch keine Zustellung erfolgt. Die Sendungsnummer können Sie direkt beim Versanddienstleister Beispiel Logistik verfolgen.\\n\\nBei weiteren Fragen melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1142,
+      "output_tokens": 557,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2535.5
+  }
+}

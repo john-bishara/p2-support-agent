@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-030",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 191,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 473.8
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your inquiry about the Alpine Trekking Tent 2P (SKU BO-TENT-002).\\n\\nFor reference, the standard list price is 129.90 EUR per tent. Please note that we currently have 12 units in stock, so we cannot supply 40 tents from current stock.\\n\\nQuotes for schools, clubs and other business customers are prepared by our sales team, and customer service cannot offer special prices. I am forwarding your request to our sales team, who will contact you about a quote for 40 tents, including pricing and availability.\\n\\nIf you have any other questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 893,
+      "output_tokens": 450,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2522.1
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "message_id": "ho-024",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 249,
+      "output_tokens": 79,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 947.1
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSmwYKEAgUGAI4AUIIdGhpbmtpbmcSDLeN0J0Pi9K0OKaWNxoMJ1xanJL6HvGT9/2eIjCu9dWRfsCnovJ3E4fEhFqM/eF2NHQA97SW0jtEzlZTVcOodf0unw0o97Nlsu3vmqMquAU+xP9RLLA37s1wCD2/D1+3vmI6EChP/hed22P7W7FEfxxRdmECmjUF9roagtN5NGhwvU+qG1pvS2TExK4M6WVmDpE2YCBe2ms6xK8YZjdeMkUGkHyzm4UkOU/0RzjZWawSXP1BvxfuW2VNz8lWDy47zELr6nKQHGQSQwIO77LniY2Bpc2NGCGeLXcKM0JN3fbs4FkxcHGG5KG9armc6KfinXoFZNayOy4ID3L+D3SDnjECgRI0BiVY4YUg2TYYVQJClrae7qP0s8fZ6DxBRm6uSNZq3bhIW9ol32Ud1x2LDZLMSykCUWkvzKzG8+Pfc/wJiVwMsyvvUmKwgs3BobhQ82GIXYPQ9tBmcA2OEbvt5uLTrtlN2cTN0EZCa/ZpduhoEzIF93GrTaiI6yqbYpxM1fCAG3pccvTd27spF4Z0DPOYCbhwF1ZL0OXxw2naSj2C3FhJWwYcj/PVqY+ROvNVD0LDOBfs1v0B0CBBCUPjk7n89fUZ554tWDhdTaDlItBtiyB691FmNG08+sfLt2UBZrNYWRLqtn2AFioyIcxgu27C+B8YDSpgF4xK2lvk2hZGhhXEwbqURzOitcuFCpHMYd1IuNgw2+i5f9+Dgj+7Kur1ONTaF8MA9j2l42FLBcr1bxLE04uPvOlVVDzZNWGuw2aQLLd9Wcz7BRhkbk4nlbmyDjFqAOpujfWAoMalqu/uIqkx3d7vY2DsqojgH9bJPbiQmPnQ/PRReW+dnMbsX0tqAYqUZ51GxGMD6Ay8xf7vPaDBkum4YglaMt/R9cbau1KlEHwvRll+rzIoLLXMA+KqQAtd3phLRk1f40Y3OhPWA0Ne2TTg5T7Kc0R3x8YbJFDFJuIsMHD85ztI/oGlljwnLqIdINcuMSd70gylvGSxwjPl+QmDBNv5N1bIea3Hqy2bYV2R3OoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012xCPetNPeyEyTCArudB8js",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1057"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_015iUSZpMBAyXfEk6XN9A2RL",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1057"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1372,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 949.1
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSugYKEAgUGAI4AUIIdGhpbmtpbmcSDMlUmrPULEDjBI0ZihoMo5QlqP2OkzB5eWnLIjB+TjuxBSJzCdgsijaPsbJ7PKr13t1hEckH7Ga6nrK/gc4pa7Qsh9LaEc8vmUYp7l4q1wW3sEJjiOcaxBC6BRqPicovN7LlPCXTo8Escja4EL3DcovgmQqTdxMiaTAiR8+MakyLI/F8e0TAIFsF1VVSVYVfQTqKkdQw0id7jV+VhNVHKTBTol7ow00+G/POOSQHRSQVQLb57DWSrcLctz62NtoTn6D/zpdV5wpE3VTgRKCw6O1mtAADN08DSDZ+HWXzsOYdPMMLXnHb8PyqZu+jHiu2bta6ZRFyVL+Y0yV0dYdJqY/mhXo8lxbC6WAdrBaFXXB2VqfgMBHJDAIoJJCsL03+R7Qs6fqO8SxyRZJAH0OtzAzhSrLTrO6R41hgHHzxKprYZrLdoaF74Ks/aVVEvKeWrLZd8GFUM4yeVtpOr9o/Agv2kvwUEFe5IbGvf6GQoyG/UAMwrGiyIKUpBP2Sv03STR3dofweJa8yoxV2atwfPiB7wATumDIKVVc+7Ko/jgvYybk3nKXV5rgucorHK7o4vtWKBOZlXGBT5R40+P0hoIyuwRpYKVojDxS1Q4J4z4DvrWKjVbnOr7nKfREBIDMBUYITtLZ9GkKolpA8w6k5YXB/nRtfLVBR2q488jrzPwg8/E2Z3O4pXEFfgSVKytdf7Ud/on2moNgHKO6ekwr1H2ylmYLbkkHZHKLbLw3q1Cmj1e0UzsnhrBkGygYjK7rLthDGSGyhJCtMvDi4vU/7BQ1R2OIX9eBICpKvuQ+EudmlRrLk+BE3yjwRQRFqxk3Cc/prqor349krKbevSBto9QJfCnG7jQxTzaPXCaduB1wpDQf8LlRNLrjeFAyCCi0crUebdj6QJcGsgXtYTkllYhc4olvSC/UomisUqix7RYfEHjSaGYXWXlwNXa1C2r0+w5jXFYamJZTa2W/2rZ049mrN199lBZnnmcpkF9pwcj7OMEfOq36zSLX+6NboyRSUQQTOb2+sJQMMx+KButNsCUmQS3pJ1TOF+kTb5D+iH0TTJ6CnisiZGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01G2rUYovx15cxDQjYV9eNc9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "fehlender Artikel beschädigtes Paket Reklamation Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1993,
+        "output_tokens": 150,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1029.6
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS9wYKEAgUGAI4AUIIdGhpbmtpbmcSDKamtlsbemB1p/QjaBoMbPE3BmTajs07mULGIjBWqEqy2lWzLt0BBsHX6SwqAjUdIJIsCuBYCnuOiew9unlCMx/TBoSApk9c4+ev5TQqlAbiqF6h8njMs2W5oNK3QmMp2SpbuASc8Bxgd9q13UWnjziuFo0GdkS6uQRXtjOy/7lEAeL4ocNdok9wb04++6Mi8zO8YRSaGTE6hzBcSP0m/91xZErBSiN92cJV0klirKaNd63X73hyAZnv8D00qZ9Ppb/VgLvyLCDIOCbVLPWvgqdcE/1PtO0E0u89oSjAgGD35b+Lo6G6B+UBCRxyQrrtedrACmJHZpttMRIKWPPT41ESwVAHeLi01rky7pe4EPFH5eK40VRHtBEiOqdYPl+dPxQGf1EqlaThmAONiYI8/t/WY6JSbz5nIN2ZQ35wwFlD/he7kWf8G8qLJAcEwV8TnzKuraK1Y9D72J6L3GFWd2791aXGMLCm6T155WHPCCFGg2qV0ZQkRFa2VI+ApHqrCPMKTbpUPRn87Fa1UFxEuxmiTyIbaLAVHA4uqGwWe3WeNHtKudK5hWZKWTP1zY0AGeXGoMPSFHLowYyrJDkhXzSzjMIHGDE4wTAdsqvXtznDyVc2I48LiItRSixs478yDrDasslmOm08J/a9PEahiAi5jrezfSJkwPjmJqK09tFei4Mrt/zng+giCixpeFIEastxGJU+J/fCXkAXk1UqFL0b6ikxnZqsd8tefkOeCY9pz3lAGPYdhvPld84CI/8cxdKeGxx8vSB8NnKxPIXLBWQBrdQ6Mh8a1oyLt6yOjYpeOLtvBJkc+DHL8HFquxhzw0SeQ346FmFDIzxeaSKMW17XB/Owv7/ssUCpyUgSDNZkTJ26Xg2o8cZ1eAGOEWG/8GsI5l6OTS+bN4tMsMNDmySTdXaynxBp966YTPVIY/8LwkUJnqn0r0C6W7SZTCTA3toH7Qhkovl1j8IonuW2kxUHt5XrmNXWVvWv1450BnOhJASD0KlhviSdGsfzKZ/mYy3tRmbmT7uBvmwEDgWpICKRDYD1EqmsFv29TykdzXavHOxRqPRD2VFMNjMHCUlvuwCdFHUAAvlVQPFKqWp052rgFyrTY8L7/0kPQ+ICICTSDqqGA4JIkWg1Fj7GHnwIqIEc7xgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01B5hMUWnaz6iG6EX9HKse7h",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Transportschaden Verlust Sendung Carrier Nachforschung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2563,
+        "output_tokens": 162,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1265.7
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entschieden, den Schaden zu melden. Es tut uns leid, dass Ihr Paket zu Bestellung #1057 beschädigt ankam und die Campinglaterne (SKU BO-LAMP-028, 32,90 €) fehlt. Die Hardshelljacke ist laut unseren Unterlagen angekommen.\\n\\nWir haben Ihre Angaben aufgenommen und prüfen den Vorgang nun gemeinsam mit unserem Versanddienstleister Beispiel Logistik (Sendungsnummer BL4410573741). Laut Sendungsverfolgung wurde das Paket am 13.11. zugestellt. Ein Mitarbeiter wird den Fall jetzt genauer untersuchen und sich bei Ihnen melden, sobald das Ergebnis feststeht.\\n\\nBitte schicken Sie uns, falls möglich, ein Foto des beschädigten Kartons und des Klebebands sowie des Etiketts an uns zurück. Bewahren Sie außerdem die Verpackung bis zur Klärung auf.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1057\", \"amount_eur\": 32.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2736,
+        "output_tokens": 776,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4234.7
+    }
+  ]
+}

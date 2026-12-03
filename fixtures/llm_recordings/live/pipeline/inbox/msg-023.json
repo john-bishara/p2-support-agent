@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-023",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 173,
+      "output_tokens": 47,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 550.4
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nI'm sorry to hear that the zipper on your Rucksack Kids 15L (order #1036) broke so soon after delivery. That is not the quality we want you to get.\\n\\nI have passed your request to our service team for review. Once they have reviewed it, we will provide a return label. Returns within Germany are free of charge for you. To help the review, please reply with a short description of what happened and, if possible, a photo of the broken zipper.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1036\"}]}",
+    "usage": {
+      "input_tokens": 1078,
+      "output_tokens": 573,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3257.5
+  }
+}

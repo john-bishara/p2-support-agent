@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-020",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 205,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 479.5
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndanke für Ihre Anfrage. Ihre Bestellung 1054 (Schlafsack Daune -5) wurde am 29.11.2026 versandt und befindet sich aktuell auf dem Weg zu Ihnen. Der Versand erfolgt über Beispiel Logistik unter der Sendungsnummer BL4410543702. Die voraussichtliche Zustellung ist für den 04.12.2026 geplant. Eine Zustellung wurde bisher noch nicht bestätigt.\\n\\nMit der Sendungsnummer können Sie den Status jederzeit direkt beim Versanddienstleister verfolgen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1257,
+      "output_tokens": 451,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2311.6
+  }
+}

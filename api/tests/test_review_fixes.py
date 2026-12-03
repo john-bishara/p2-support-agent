@@ -160,30 +160,6 @@ def test_order_of_another_customer_is_not_disclosed(settings: Settings) -> None:
                        "note": "order does not belong to sender"}]
 
 
-def test_n8n_reads_send_a_role() -> None:
-    from support_agent.config import PROJECT_ROOT
-
-    wf = json.loads((PROJECT_ROOT / "integrations" / "n8n" / "support_agent.workflow.json").read_text(encoding="utf-8"))
-    for n in wf["nodes"]:
-        if n["type"] == "n8n-nodes-base.httpRequest" and "8002/api/" in json.dumps(n["parameters"]):
-            headers = n["parameters"].get("headerParameters", {}).get("parameters", [])
-            assert {"name": "X-Demo-Role", "value": "agent"} in headers, n["name"]
-
-
-def test_n8n_webhooks_authenticated_and_send_uses_api_record() -> None:
-    from support_agent.config import PROJECT_ROOT
-
-    wf = json.loads((PROJECT_ROOT / "integrations" / "n8n" / "support_agent.workflow.json").read_text(encoding="utf-8"))
-    nodes = {n["name"]: n for n in wf["nodes"]}
-    hook = next(n for n in wf["nodes"] if n["type"] == "n8n-nodes-base.webhook")
-    wait = next(n for n in wf["nodes"] if n["type"] == "n8n-nodes-base.wait")
-    assert hook["parameters"]["authentication"] == "headerAuth"
-    assert wait["parameters"]["incomingAuthentication"] == "headerAuth"
-    # the node right before the send gate fetches the approved record from the API
-    assert "/api/outbox/replies/" in nodes["Fetch approved reply from API"]["parameters"]["url"]
-    assert wf["connections"]["Wait for human approval"]["main"][0][0]["node"] == "Fetch approved reply from API"
-
-
 def test_outbox_reply_endpoint_only_after_approval(client: Any, ingested: Any) -> None:
     assert client.get("/api/outbox/replies/msg-001", headers=AGENT).status_code == 404
     client.post("/api/drafts/draft-msg-001/approve", headers=AGENT)

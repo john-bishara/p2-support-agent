@@ -1,0 +1,108 @@
+{
+  "message_id": "ho-010",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 362,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 434.3
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjgYKEAgUGAI4AUIIdGhpbmtpbmcSDECgdgZTbV54lSrxuBoMwwkb0XyEJUBRQz0dIjDFSweG0uW7rQ4z8rvW6BzDbjsILSKWNVhHXnmDKEK7ZsZGpiI8EwQj2Z+jxPAOIwoqqwW2c79985mDJWWGiA0AqQnSE9Uedl6oJc9BJ10szMnufqvQSgUdISbiPv3DxA0tIKdL9aIkbzBarb1tCPRItI9eqOMVK7RNhamlRAWfMzdTHkR+1OdWXjQPNwYFwCHUnMwA79wRsHwSn/Kmino6UA8wv3u5/COrd9WyFz+op/6goRBJsUNzte1EEDosvgmdwgJoDFgE2G/w4gnN5oduAIJhs3rygtUYdg0NSFYvAuf6QAw4EkcYKtOozfOEU3VoNEK47mr2oGLy2qmy6N+J3RKWrfxkkbs6tdarJs1l2xhG9Ru+nCmqCVGGXFR4tiuTXtj/i639fcJRSMvnjoodZ6tBTZRFIZFN0hB4qhderXUG/p6Yj1gwPcPEiwGdVbAlW2Nm+yjZsdDV5SD5CP2tXjtr+4H1AjgmLqCY0xIBI/XBtzAxgvyvrelq70JqeZCofVv7GITU72k4w365MtO0+Ek70oLDMuC3DX3zDWXU37JPPWWa4F5FryHdtLWX8SItcJO39CPk0CrEnjEP79ijG4/LU88FLFVCy7enG6oEAsOLWCRx6yQtrr1c0pfMv6HsaMahemeCUWQe/WKkwhxMtRbWtSP6lriUMorsA0vcjJ8MxeJs9bN0SbJJlbhBRnXpekXW/bUiXomgytkGGqhf/DbLW1rTbXkSBlFG2syyW37TEcKtJD2olfKg7XS7u/JGBcQv/BtjbPfZJHr11DeQTgt1qr9hDahv0Ztnz8c09H3wN5aqymS2OVc1iQoAmRBTUg+EqyrSa+RaQ/QVTwva8oxMium8wjNvWDkqzleW3ICI8gfGs5A/r9U25zFJUx8e7gUUVN2B9tm3isFGYW4Tn88ZGN2iZnjGsuWdh8qZ5L1crG8kxX4TlCdrKZ+KoYfJzw7NIEhVthdlutTVNhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DzwravC2Q2qyRua6ZVZfyS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1014"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01EySGPya8TRznXx1rpUg9N3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Frist Widerruf ungenutzt Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1485,
+        "output_tokens": 203,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1099.1
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1wYKEAgUGAI4AUIIdGhpbmtpbmcSDKIxcXHQYbuAbr43hhoMSThAIULO5cV+YajNIjBx5v5CgGgNXMpqFnU+FNiGYTn/1IQuC0emltlWh1tOghqCFLhjL1l4ZmC8APFQ0Coq9AXKVkFRxExE7Wyu6Ae/xXy761KTqoepNu8+7p3NASwCRsww7vPC0a4KEJXFBsGQeljwDSo4L8QrVNj9bqCH1NjyN0IVXxMeiKsN4lWlF0OQBlZ+8/e6b4C2dvvxLJ9zaNmlobHcD0F+F5EJ5WxSbmWDjPZ6+dLDBU3lZuZW3QGdvXly2gca5R0rg8yFEGbteIasIyCLkCL4V1jK5Hfh46eCjBi4CjrqrWsKMxjOQrykj3TytfoUq1dFyVmwflI+HxogbjOQFfI6jWJGYELV09ha1Hoi0TnZVLbECm3mZK1H1E7mmicoGXNyT+g9HnMj9rREDGiy2gDVU1m2wbvpZ3IZtNXFXpbj9M1WuQeSbvaZptjwxST4+62NMZmnwisaDA5135zGeJTvbHP/1Lah0TOcQfEVsGyHe/7uDdNmv1n6TrGVMyVFb5MNypH6Nc6P3e7/14P4W8PWLmyr3F/9X7qdksVnw17DqHIe1Jvr5txWYe+3N813Yxo0EZIt+96EB14UU3DkCDFqjkGg/qb4ZTSPHUhhdFR3aJOiN24PIuGU1r2QCDbEM+MKXlQUncBz5ExqpeTpuASxrWczngH+1eY+j1k1YU5UColT7Ki170gi45EtQWLGl/DRESyw9xCuZAkmaqZFYR9/MwL6iAN2pUVQEAgBNFkOs/WChri/zzTiGRuzhMgBIfncwquwgmWzkEfL8nNURQmvQmu8/d+LTnyr4r+cHgkuX7CUAUJKnCxfc2q8RLr0g0c/s/0WGu/7TyvdE5ZHwE0Z23mM+mKu1SXq9HDwcASBKK0SxiRBEqDIWcbC6UOG7rWOl518qKM7hu1CsQUiy623nM0TTidNoskn+yEJY6oCI3BIdOfwPp2kp+0Lg9Wac4LepXHxM6YlYHzrjQOdVR+NATlGoZA+yHtG96rVVakPKhXisElqPjg/l7XC8S9BkSBDUuwt0VEhBFmldhfBTmHIUHdsYls6gsQChRCkdDXh3QOToRiNo+WR+7QNvAUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Qsou2DeajtTKcohBPGbYY9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Lieferung Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2382,
+        "output_tokens": 154,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1003.4
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir haben Ihre Bestellung 1014 geprüft: Die Regenhülle Rucksack (SKU BO-ACC-027) wurde am 21.11.2026 zugestellt. Nach unserer Rückgabefrist können Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, sofern sie unbenutzt und vollständig sind. Ihre Rücksendung ist also innerhalb dieser Frist möglich, wenn Sie sie bis spätestens 21.12.2026 absenden.\\n\\nSo geht es weiter:\\n1. Unser Service-Team prüft Ihre Rücksendung nach Eingang bzw. nach Freigabe Ihres Anliegens und stellt Ihnen danach ein Rücksendeetikett bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n2. Nach Prüfung der zurückgesendeten Ware erfolgt die Erstattung auf das ursprüngliche Zahlungsmittel. Die Erstattung wird von unserem Team geprüft und freigegeben.\\n\\nBitte bewahren Sie die Regenhülle ungenutzt und vollständig auf. Sollten Sie Fragen haben, melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}, {\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2961,
+        "output_tokens": 890,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3958.4
+    }
+  ]
+}

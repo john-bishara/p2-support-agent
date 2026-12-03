@@ -1,0 +1,113 @@
+{
+  "message_id": "ho-019",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 228,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 431.8
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSlgYKEAgUGAI4AUIIdGhpbmtpbmcSDP/xUcO4rG066lOTmBoMSaIUkJNeookI78hZIjDxf0YS9/H3qXqhVp3/WQeROwlrfaIn+yWwxqh/qVZ2CtGT1RZzgDIOe1TjL+ip+HYqswVbH10g9sXsMYizn6nT46OwGjeK921bDhVZgSt5rt/W20XnBEq5l+BP9l1hm7y0tjcfmoE3SH6hrroRippfebcqZHhilWbQo3EY3PO1UGZXG5jhXwrK1XhMZbE9Bk5++fOwlNEABJNUQApAeyX+DKKepU6wn1keCZ8qww88W5deGfN84mvVdRSHD04O4CpEL/m9yDIONYZlbXxDUdERP370Hg4TlAU1UtbGDW1uVsjNn3eG/JJwz4nr2VHOeKy3t+iU0SnuSoj+thIPWYRW/IxfahFHBz3kmSQADsPP4/IdrihObDYdg6Vo4UCcmjf3OTbRyh1e1PweTP4p0kVqVJM2pvhrvz44qj6j0cRdWV8xmyO2dezFJZmHbyKRARrxOTxAyjIjMxjPgzfPVvD6EyLdiGBFNss+XLwyHJQ/EL1+fAa6W+T2pJfGQtkNynDnIBjP88HpBAZp91oCOH9BqD2YZXVuj3tMeKSYg9DXpFrt0LM9kHel1EPbVxFhDiczivOnu2b+MKdHgYld8hP//3kfEtpdrgtw/V5ejCrz3UCscPYdFQOrbYMiFCE48ZO02QYRen/95Ygq/jT7WVq4v/kVHx+wFDKajf+hWJw06GRGUsbEU0WT8KsLFa3rJEdZT/b0rb2G4dQIJLCd7wmBjnGa2v0Z017+w5Favi3CYELwEZY/IUGykyZk2IP9ofzorimHHQaKJFcMbd0kIs4VBfa6CeboKDx74etVae/QgixdY2NTl2XdrTbluQE+0tVd8xLild3EDy1v3PKjTNrveccbRaCqAvhwyutltapbX22u6YO8vW+zs7UpTX+hYbfuYLF0k7II9zuJNkw6N1kStrZoDYsXWdYvQMqUm/Snlh8IlNYFJQ6pm/PAvsZtjS2Vu45kgiXlpA1/cn9xI/DkVNk2HTB3GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01BNyjmY1hs2CykZ2mwcznoh",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1048"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01JtVoJ63agoV78h7FVMxzgp",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "pilling fleece quality complaint warranty"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1351,
+        "output_tokens": 175,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1056.2
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSlQoKEAgUGAI4AUIIdGhpbmtpbmcSDM8K/J7jaTrK2PTAKBoMNlprbNpxV6eazo8lIjBQrNsFdIlX2wquELtqoK5WwJYwqD+12J738+IeciytiqWe6NZRY3xIA3pSxC5ohK8qsgkoc4Wq4FKcjUWiora3vHfAe8pBaTIoPmC+kK7Tn79kqoFNL7f461kgQWuiNZyw4cdtF2Oy9aQ8LOXWH1LIbpxF86gZ0QDa599b/s986z7GomxfUknbtrmJXwRT/Bn1ACzI3V7gdv70in+aWrdxE5BvJSgG11uQg/eftKtCKCT54I3ZKW3Vi+ZPK9euSqJ/bWoxH4/FHUDweMVggn6eGuTh06pOXxL2kyEtnfaOjlI14USdMNQHODQsIZEnyF3cagStCq4mMGxvv1LU8sVeJvM7qVp5dM0e2un+gBQ0EwrDv2xhOWQu4pl+gvTJVrWJTrDKtO8IG+qUiiy1IyW8lFEG7P8HHtuAhprWfZlH01KGc4SVopXsEl+sNc2NeTaEqTyyyBgczz8SlFUKsCsKyo6D2YmZF0ijDRa4nm9KnS42W5GPk1fUXafX/N/9rC7sC0z89CgKX/I/a7EMJ949ygnzOz+XUFXiOoFH/txP7+EwUDe/h9nJ0nriK9md1UBbV/AvJkuDvI9oIBVxOKhsb/spAzbyCS1ME6KZl18TJkgoRVJ7CfkiWLVbmUFTR8ChUtv8waEB2pRPyJB4bKyU+/BAulzcytsqJjA7QFXfaq4hdSvzj2Z41kc3ngGRBnBt63tan/m6G7Dibww28BIYTb8QbhiItEiudHx9UdMzIggwa4eLpNofimheq2ogwCHCYDGz4xPvQAQd4YoNS4QAAv67ihi3bB5asu+51k95DkLli/4gVBwKW6fagh+N/mAeiyVC21I1N0RR39ZVxnDO9dHEk9Iw0uYJpuQrvHqhBjnNfMOdDIk6ocw9Hcy5ExTFDB5ZDImcxBDe1ZkHFFKTt7HgCMJzY/LBO5SGGGO6xFNq5oJwjgTVJ+WVihZTC64nH/+QUhvzJnozbD0GqKK7a6lA+dkIdhTMaeOTUGl7EwYe9Ephi8PzKJl5MKyjXyutyqARS3yfCIsjhgkIyvLoJDcSfn4wJkZFiKTEDF+NTTvGLjIBw7Z+K3Qi97ajhTEpwSqvbZmH32273B+wBXZwPhxso4H08aCcSOkwrOgujYq9JzMHs6oqWPv4aT1b8GbdFqAecTwVCSCjyCc2QT1DOqqgGDsD1VGjvldI4RYmvBmpl85FDtBz9j0TzFsHHXNvBYhwuxbIosxDQf2ZP57VjPNma94H2UOZdMmFJAwWmn/tDy+jVkkEbrrCXBE+JvY12B5I5tMICRpM6kN742VW+5sw5s5Z0h7kDtPVUIGTYiN+kytdStrJpq2447TTYinmruxIZv6tkS0sFw99+ixrBS6nfxQTpzinb0DBC71Ibq9N7uqSYMQN1fL37EPtn3e2YCiUxx7bpD0I5JFD5l10UzhU+2gFp00lJekU8p7OsBjlPGN04IG7CfBmCHOLU/2kqACu8yLGhWerrgaqizIbA78Sk529eHh45Oto72b78RFNVWFhdoe11++2tK3tOrJMzgiXHeG6r9dZxvAK1gNRZnHFBWbjlhQfzu8g7+fau5T1XSGZfjaM4VS+u+ey3JcHmm6JDgSvphkP8jUi6TbpHCbm7d8839jZ90EdAi1XwXeDylAkoPaCD4nH90/fvxbjM4Vb9RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DT8pExe6WhHDBaGi1gPgL8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "warranty defect complaint return policy"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1829,
+        "output_tokens": 274,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1854.1
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmAoKEAgUGAI4AUIIdGhpbmtpbmcSDLyhDSyuJWU2KVsWaxoMkG9ipfbY01usV9ODIjA1PkepOk2uNDKYy/p8op5UlMt/nkpkapb9YP8IdPwyjtXiLxFzqU+EXQjTZOL5NlIqtQlZ4wAVPeJVY2FPQzRpeX284iWtE2XmWujW9FBT6oEjHoC1aDcAYFHcgPi8XHxjGuJAR2E1KWsCDp50pD8ZoYNNV+/9J6J2ty7wyTj1vRShva2EpyXL/PnA1/kTGAvZvwgQoYZcJVH31ZPvllXlaIXaKtLpMy2TheG71/HNvN0eZPr8Nay9ichd9IvyyijxjurmEE+skrr8YZD/AxoJVVbr1k/KGBYzM3apvSoDjuijw/3AF7kOzLQx5FOuH80MxF/QLtLCKP4/UmBREQC92J+5b19Uhq7ZbQA7P9jvrqVzYHC9OeXCCLCcKu6w7R1CHvATP/f288VhkjjAObJU1BOQhEkrjiYfP0IEnGwrHAztfX+sTmKuWrRTOND6zq3bvLlfYBVvaTv+jNuhioFE2imxRN0ZunOH5phUmWZAjwcNRaOlT3vh8QGGND7+1ZMsEwFnK+PCmoNkg4GzlQEYO7vdT6dMpV2oee5KyEtRc1086r5qOOA0C3A3p8q7C/l6uwG7m3f2Eph3x47wl3zoQgvMoiOKjrPs1ZJp9ujJl6cY/eEo9Jxuju8eE7/bIF9NB1/CN7h2HuljG2XVnun2bJ1Jmey1bl2/YA8Xc0kYGjAfVtX72I812HMFn1kcCUZ1lQC6+gyv8b0daDC/+kyNGZ0js72SiNXT+of+ZM2b+fCcmIaQVhB+mAreYk0ukr4ATJ07MPudBHEGvZgW0lRY1CVXaVZggyLqa5vE3NwuHmSPkpEpf7KWvLYqvfEkwyyIuj3s/neDVZBoM68M3UV9Yp4+CrLGNCtzWu5yDWDXEWakKuH034/fiOag+muqQPL+9cIqi2HamTExcdEQpRbZZlCInbjrKnHfhrqEOqM242z+qcPDblWHN4LRGDYptMOD0rgYp0cM4r2ROuzIPG9lriOM5BvdG8t+LwOqvJyiVqmYNPaE/pKos0wm47QXc6EIwl1/dUtxEd7sVu6qQT5s2+brFYyZj9sasFaSQB2QjwdyHWfwWXFvEu0whCXZTmKlxB9IOimqp9mAG2HPKtYDEhCbVPD0siY/uzehhfDoRWjruTvrqCUhQbmqq66NlvIvJ2BX/OXWkmKIkDsfkdmV2BqRSSYimbfFD4awwL51tJmLhyZSBVNoYQoXHA3y5RN/LeBbsiuf4rLbnjdEbEP3vw0UVfEjqT+dMTl3Jcm4pcwKD3IgnEL537/wpMwSkALGOH+DrxGAUHAFnbVFvKzQFuZFOak2foqgxiDpPNXJEgehE17k+ghYmhR9QBdZj1+XMFRXa98yvcN1bmZjetUEYujUqSITwvXZwm8zQhCJ5y/myhIxusiKZcyHkgr7IJ0Z8WmRrrk7OIoPkVL9HVwBK7QhRa6dvE/N6sw+39ocoSuJ95MIUo2q8j1bbY967iaGnsotgqoKQhbjAUN7Z07sdTva4HJoZWBhBOjgV+fnYhAu9ivi6QG0aRSRQEx2CEm4I05w4qyCdpvjc8cLRvhFgKdbZyaoIZIfoEUalUGnCM47OH1ULgulKX2VTuxOIZ6xsaUrn7L1zwS1aW+akLo5TE+wkAadrbxqVGzIpmxl1aIawVl0shvaKAIAd3yTRGeCkKMN3DGO5BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KSuFpneVbBm9vCe8RXpYbo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not needed; drafting reply. (Placeholder not used.)"
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2346,
+        "output_tokens": 277,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1790.1
+    }
+  ]
+}

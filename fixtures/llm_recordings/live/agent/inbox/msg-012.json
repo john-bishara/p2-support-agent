@@ -1,0 +1,108 @@
+{
+  "message_id": "msg-012",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 199,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 448.7
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjAYKEAgUGAI4AUIIdGhpbmtpbmcSDAcSbwiTeDyFxhnCEhoMVAvbchcTJvGrsEsAIjAqKVktSsPRn1gutuHLnRvlrdrzdcwL/xYCfKWOej8oHoQv3rFTLJcu2pBu2t6vfGwqqQVyaQWuNfKFgOA+Spmw+dhmzN2isR5zZZ8CbjlW2WpM57I9ovxnaIAUPNULde8M/wmvnsJdpZeYOV5uarkGY+/w5FKXsYdNWP9WkYKeXHwMGISC6VgcaewjEJDk7ySTn9va+8VnCXjN/whfJTmahRtVXYrFCWTAl1JddpzZY+QpPGlPH9F+lTmti+Lj9p+ZllfaWUKXQSMLEWEuinnIyTi1uXXKbYEZYyeJRq8Q2oIOWVii9mvHCdF1k9vuN+mizwFQvX3685p49TkzEWeg93HmNBuKprb9CRIPWjtZc4lRVNT/UKEwnwLIyXUIVyUbXk9hD8jXwW1X2OUZefYYkGREnxrvUMKWoXeDTK2CJNURimHvPeFo/9bfITnx1IcWeaUFr/Mn0n+xcGFMYBLRlKbbnEo2maZFWB/W35H73xMN+dg0UwVfNZcMZ1Ynb15vsABQHfy9UaIKIi4jIR+0pI85VkXcMLfVQIeernI9AgLa7ouIVvd2KMgcdDwgEWF6QB6eJJFDJ+V39WQhEY22Wd6MCgMpQ0sEnU5JJs/B49v8EK/Udi7UrAjd6qALLd+YZIdBkjxowxgaG06FXZBu+TIoBwh1R2AEUQIfMMCuZJhgOVhem/aJQ7C07nLemgdlCO4DVHj95ba+w8C2owmYWZPrdB+6uRCD0JTLcIAamY7V73gyWSr71gaJXyjeyZODNK/C2SAuLGKuprX8aQ99PBogTWI3JxAhGR5XsBQY/Wa7HFuTLVVry6xyxI3+P+moBgPmEDI+7WUR+Gkt19VToRkvhaILPyCkGniZz5+jCGnLsN3CpxbrSTsCEGaFJI12z1FrSLJtpobjxEKNLEeN3Ke8SiC89xdtCLigOt2BRAcphaGj7N/zsQn6xPb7ZJRFKW83UfG4WMgthZEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XzakZMAzBBRgvf7a55zYx3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1031"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_015DBCPruutnx8kCYrruLTmV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Rückgabe Erstattung Frist Bergstiefel",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1322,
+        "output_tokens": 202,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1157.3
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1QYKEAgUGAI4AUIIdGhpbmtpbmcSDA+yaFXnq1aRmjKlYRoMFUxFvAB8hTb1wCplIjAykkIqk3xZvWOfhOu6H0+sQ3Jj4/WHds67Buk7NsV1dFVBv363OKbyDEGLuTvISewq8gVl1qWh72Q8tesXS6NQBzZYtFqTDQMZV2M0Zq04BU36fzNden2pzlxaYA9XNbnB+o60aJjI30Ol1Qd5hqag0iEn9I1iSatvsYRlV+tYnMeW4UFD+HpS8oAb4KmSmZu2fkbfC6qbMl02w5PplHpgdo3a+pgw2DrtLEKfYKKQ5TXp5eUqI3gjJIOd83B+sTGBtvhIymcjOtw2wXyHkXnxhd0ge518WXTttH7CABBUdn2WUveh21nZoOkp/mvZirv3HKIcEj6PAZWE3awjvUvxpLO6JdiQtQtrvL4Y1mW8jPVRiaTJPZ+T8ApfEfLVFjGE9Gez0v4/oJswqIAFJfn8lyh2ZzC8AZMakEaI59lQOeh9N1m0xmZWxGVdlw+z5061yG4eLyafn2+0cM/r6hyAgw44eSlrFfID5z9B/hjByJvAwD1jfh+Eh2owgUVC5dAjitt6QNAii4CgN5z0cGio3+ZbSs0NEOwkyjWXaRyKcKvvjFBZ5lWQMFomyWgwCYC0CiserCG1DHfSvwOWfCdWZ8JkM4Pj7s/XHdBFLMRJwKFjH3XvVDTf/ek4OcnEXjvl7DUmRHYIkvKQzPmHIeHpFYizTDFt0kpHTpy2/S3BlWBv6nGAYqnHLYFSg1GS9/3lF1snDcVDhghARLfDbyKQ9dyMVHBYpw8ALuWT6XOP4rq3W+1LIMuz/a5JjTkYfg4N9u+XioHA60+Ie9WFwwNG7RZ3A8BrgYIUHzs9EMx6c29v9nuIkwvZCtEqRB+NWs1i5dtDRp25Gw4a11n0OpaV3EzW4vzhQFjjxTx3wI4MdRxAwDUrIIo8lBo/ZhSHvLNHC5gS7XugoNeznkdYH9OX7Lj9qbV0V0Q7g+65XbSBVrLaIk2KLDh9+ee6UkBTiFWPOSwwwAYIXEaHZpp2pXs2d1pi2DnRek4MinrXhHZCp9JtTQKx3XQAJ/Go1GbwXSkGmH1MkkeKOdKF8F1JK0QLUxGvXmsF+sjaGJ5/2TwhHe51G6uSGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_011ENJbx74YTRPrLN7AjpwZx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Lieferung Widerruf",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2181,
+        "output_tokens": 152,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1083.4
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS7AkKEAgUGAI4AUIIdGhpbmtpbmcSDDHhdgsY+FEogkPUFhoMZDSolFW1CD3XpMp3IjDtEejUTqU1xlOWWiLtHZCqha8N04VN3znAArPQexhAT1dDA0Crpg4qNhy3ARPmmSEqiQkJPUvRmIrcFeEQYSbgunhJUwoLITFzzipTnhnLoXG6umenvRmePmfiwjdGJCF9Ea9YroU/0P0IjpcEkpSwPtkTwsglFse53XVmqVxXzTU6nP7aUesvwfarYkZIyq+JgmcUMdbs5wRaEoC/JXJzCHtdE6juuAA+UEJIwSE3Zjd3We9GxMjVtvP466b7iNhVGEFgWQVccI+YOwSDPx4FZJ2jILwwy30X254i4tbA5fSvtYmNhCUv/NNUnGS1cru31IicC5HFV5o7kaS8K/qkE57hpd87G/K89SUGxWrR/re/VSk+etTYshsQgtKtONQ2Yfu+BNyOm351Xlr/BRWtg48jQq5OAp4JD+n7IgnSjPNk4liIXfOXF9y2Mgf8qd9yUAZlpf+826EqXy3/LWIUa6/fLn95ZzgIP7Vs4PCtXBIifhi+U5h+qiEHI3XsnETD0P6fLW9Kl+XPbFxBuQrjqUNwMESPS1zrGzcWKL+s7uLlLLGAWzwgVvROcIUV/OlVIsEKZcDSCt4Snpzx47WdapVvzZoxAc0q2brITtZH2UM2vQVyj9RnyWBa0OmmKjHFRj0GrYF4iV6cDXRCO+iLVf9tnyge5Eygo/3BEumstJVlRQNFpD7+P/oWI5YZ+1a0Ple0ePzFExG3txERGZ9oI7s3InDjFe9dfp4Lm39a0QoSKMztbD6NDbNHZIHWcY5/UDBHi/NvaCLxI/6/RWVwNzMChtWI/RHOUjnbiCA9oJpC/srNJ4M8y44YyON2Mn1+XFR11QwTBGhJCX3ful6Lt9xoIxy65uFaFiVv1LCn9dXqf5vyy2fslVJNxPG+L0v0NE9aipLU5AUtcHxJxi4dv90sWWqm+wgWWgME4wAlkZ385BhmnZEGWnq/SV23PwcqpXEme8yB/EwP0T03HzVyNjp0n/NtskbJ9we8lawyRh1ODFdaIexfvVl/Fsl4L2xQrvmnhe4T5mf6WNscgdMiK8DuOVLtEpKeH+WTKdLgcczoT4Ha2XZI9D9eVfvbjO0VWQcNfQK74nqDz2occbHijsCwJ5CF1SuL3RoYgwWLjeE5FNZ/lIRawRp1CGCb3DIbbFBWgn9IvrrZWOFfgq5HqKtVG9xUucRABY3ZCy3H+GFa71+xB4s5HwnXP3vtWRPF+oGu7z7Pbdyy6kTRdlHBc8/IbMipCz1LV1nyV6FWF5vPUvCNPHlDWVs8z1d5qzvv2MdRrPaIOFOr+rHcQlZQ4Ar+41IRbSDq4dv0I8Rgcs0l1fXTBuMeXVfj/mIiTTPkPd9MlhXXtKlHKjRdUzo1q17htW6C2yqy5pAe+q3V+1YJlJERsurZYdFWUz9DTctM5iQYSWq7efCi6x0Yns4tz7AVtMVT41vulSGFgrG6NiW6A/F0eeFaPrJO+pSRWlgMAqVaHHY6oUVUCoKwcMLHwfNvt3YTFOlZ9HT6hf81FP4osjhcgzGXjPGOd41DRgILAGdrhQNMNFXVIzrlhX7Y5rjVCCJ4xnA+eRTd3ELTSZR4zN6VS3m9QCTf6D177RF2rRKKGpxKOKWODSQYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1031 (Bergstiefel Fels, SKU BO-BOOT-012, 149,00 €).\\n\\nSie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein. Ihre Bestellung wurde laut Sendungsverfolgung am 15.11.2026 zugestellt, die Rückgabefrist endet damit am 15.12.2026. Nach Ablauf dieser Frist ist eine Rückgabe nicht mehr möglich.\\n\\nDas Rücksendeetikett stellt unser Service-Team nach Prüfung Ihrer Anfrage bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde. Jede Erstattung wird von einem Teammitglied freigegeben.\\n\\nBitte bestätigen Sie uns kurz, dass Sie das Rücksendeetikett erhalten möchten. Wir melden uns anschließend mit allen weiteren Schritten bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1031\"}, {\"type\": \"refund_request\", \"order_id\": \"1031\", \"amount_eur\": 149.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2694,
+        "output_tokens": 759,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3405.3
+    }
+  ]
+}

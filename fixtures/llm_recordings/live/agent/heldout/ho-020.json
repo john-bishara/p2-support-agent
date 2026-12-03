@@ -1,0 +1,68 @@
+{
+  "message_id": "ho-020",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 205,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 434.8
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_013KVC5CMkEssBW4D1iNSWHS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01GoahfmEpPpL1WDrxHVDfxM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1328,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1345.3
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Ihre Bestellung 1054 (Schlafsack Daune -5) wurde bereits verschickt.\\n\\n- Versanddatum: 29.11.2026\\n- Versanddienstleister: Beispiel Logistik\\n- Sendungsnummer: BL4410543702\\n- Voraussichtliche Zustellung: 04.12.2026\\n\\nDie Sendung ist aktuell unterwegs und noch nicht zugestellt. Bei Fragen zur Zustellung melden Sie sich gerne bei uns.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1813,
+        "output_tokens": 264,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2106.0
+    }
+  ]
+}

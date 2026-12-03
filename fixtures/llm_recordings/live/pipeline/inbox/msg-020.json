@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-020",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 185,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 428.1
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nder Schlafsack Winter -15 (BO-SLEEP-005) ist für einen Komfortbereich bis -15 Grad ausgelegt.\\n\\nWeitere Angaben zur Komforttemperatur oder zur Grenztemperatur liegen mir derzeit nicht vor. Falls Sie dazu mehr wissen möchten, melden Sie sich gerne erneut.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1018,
+      "output_tokens": 421,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2165.7
+  }
+}

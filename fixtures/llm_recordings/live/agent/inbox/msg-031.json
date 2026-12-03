@@ -1,0 +1,75 @@
+{
+  "message_id": "msg-031",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 157,
+      "output_tokens": 50,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 571.5
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSoAgKEAgUGAI4AUIIdGhpbmtpbmcSDIuVrAFWh7JOz9audRoMuCljvIQ7VF6QVlWVIjCE0uDdQPD52JY3MiDgDN9ekMV8sUCBqIUFCMq3HXJtnJRAMq3C7btIvffoZVD+RsMqvQeso/UgxYwVUdYqueaya4ezJJS5c45gLEltnEsiocsnYuCmO987ihp8u6SYV+VDKiVm/7X9Fi+STkC9jvZpwpnaDOWL32fQCgE3r3aPIA4PK4gQfAuitEPJ8C8YajXpX2R9XjqZAERMkTGxMnuvoIAEyYV8/JRjWzmys9hoTHu+VcACviHggan/KY2GVlP3qf6336U4Cm/bkdkvM5aNdW957e5uh4P4kGOHT7NzUswGENasTjS4e1K89IG5OZHft2gWeznNBqXKQWAun8MtcuUyCAm8NNk2t+ef6OwxsUfRaFPy15m5kzmp9kfQe+vWdq0cPuScHs4fYU1tckW48akn1Naae6SWYvoLhxAZhnyEJDzjaq7Bhh483vd5ouuXBVHNEXZ7PfKPu8OPL/859k95kG4tUoDmWQxH8BBQk8Zlsb+EbEJcoASvVSrmkXBAGWkFCJtcjk2+jbORqMplywxAFP0J3hYBOyJvxUAixXdyxPVUT7u8+LnPgxk0InnsSX9oZ9rmojBKdLgM0MhkJAVxLVHHhxdNvlDehh6QXZ73LF1zOpkoN0olNxAirhVr4CXC8phHrorjkGwMlzoHeWABtlfttHlDbGTZyE2OcPSjgxK0K/rSh9q791xEcsRReQcMIqd2ao+ggeK3zXRhAwqFdD3Sw6I3WjMg6a3Qbk+0iFOq26agGGU4PgdkKd4cXdFJkaZ5XMm854Aelqbs5mWAD3FY2G6qIwMs+M5L5m85a23tYhAsfr1GDZkoDTz7hUOSdIM+9Pg/69JI4VG1+lRp11XJJ8f3n/ijOjo9Yc0NeWdgMpZBtmfxs7Zc69qewXGdymC+K6cjvU1L7d+ANVEonNO0tW+u2GGaiUXIImw6vXkDWJgVXEdyTvyNi9NPtfLZLVh1iQ0IuQcpDV3JOGzFmGvR+Dop0sNtOwvP2IjLTJZTcSBMXJUnZGjsMPHssmflrT2Awlp0GvTvX6LESW6Tx2YSHbSOS8EuH9RQzfXgqTXqnIDgt2e5CuDa4Cj/WwRH3UmOegWT4kUqmcXc0PvRyyfVh/Jt+nzKZjR/CW/0RC05xoOE576CxylW09IhwNRAR8DqfDCvh4/+ANG11l99Tt0hLD8e+qNbdo6qw6adEEP4doW1eEgx3zvkSTQ5omUCduScgM/1X5YHhLKan719NIfTaXwJdKZ9y0X4gKTRQy5y50VSlwWQFK1ozT6TbCVeAHtv1mlj3yz4PdYozLdJh/DMhllcdcVpA7p0EdADECJAQifHMM66FKNtD24YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Ny5nyDuCkvfXKr2Q5QYKBk",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Stellenangebote Aushilfen Lager Bewerbung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1280,
+        "output_tokens": 237,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1520.9
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSngcKEAgUGAI4AUIIdGhpbmtpbmcSDH1VAauwgBdXChQSPhoMBIhwe7lpvSaHiepCIjC3FwhvbaA1UNh02Qo8lFxAdjMZAI3bzPEywjHalDvg4rToc1Ct7A3cQ4rNW2KC7SwquwYtX1LbH6LZ7ELpN4hvmocRw3BD0hyhKJJM5ONBZ+/7Lfg81M9SwS4LXC4nMujQ04Pco2OFEuHnbyvOG7f/N33a8Rpu5uCDEToaOqOU03MClUj5Y/cVFhYgjaQaVmhCOd5yd9flJ1rwpt4WuyDElxvru0WWD9pQPEUICdMfOosFtTNIwZylvvQtQjPOzWDyxH9o26vXEMwG06EvO5hGPTN9eA/mvNWAWGXDrYkxLMvaGircaOc+nUJq1rgYxQoOGKFQQzMAWunFTIMXqPYGwesWn1XD7tEywx38eAleDQXFIk5YLGmwcnvIr0QoPsGr6MPq2aF4XMnJKNf9pb9WCwgKL7VINpYjOagNPwIRdVlNYUkmP5QDwiOf6PsmjWKqrnQy53jAuUWvHfjmfdSfrpnjpudTyFzH4SUbNj4TZ/J3VMEoQF2PzS6JgaUOF8NV6dQC/IKsaEW70sTlBuM2o0G6FJnlumvY/SJ09mIMvXx1ZvaJyOr7WgP/JOPdErvsxJ2uEs8GL72zy0gM83OgHuHVJf5GLlmVBDAjtKomw07pER5j5lsjjtcQIx/sTR9vU4gpi9+sZwDOUNcgw7eBaI6+CfKUAsN/qU9+EWgFyjT444DjQZddskz1TKJv1NzE5tKTxQvJIxPi9beyRZ1wwCCZnHEIXSmQ9XWO6eMrl5ULfNcCilVh7SUdS8KE98AvOS6v4l4Pyb2TwFuC4rArtw2p8xYwii+4Izu6ytpj+j38NNFt5QJju9Cr1t3LtL6qABX0Mx29Itwlj24A/D4f4s8Zxvwr2AXCZIixcAT1tvpkLreSDXwNVZgPbevR6QMx4L8bpvC6pcZ7FcIzL85U6gtLscjzXFzcGgIJBh9VUHbRGI4sPN+jXe47TwSKqdnX67fS93f/tEUTNj4VY99tc9Jrhvd5zFHnPZjZblgsuNEFEBlI6e95/r3Ckhn31+THF8vkkRs4+sCkqukS4m8r7YbAcvNEmIEtOJO+cREAEhH5yEyGd5jrBhVeLAnWPbMewEJR91Ubia0xu1YqEpSDhgcYguPihqzleVqss2Ezy48cngnrrR5eyKF28+hmXKWV4dub045BcqLCru/CvBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01H2La5UtvyJqLXmTrv4anfS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Job inquiry (not an order issue): customer asks whether Beispiel Outdoor GmbH is hiring temporary warehouse helpers (Aushilfen im Lager). No policy or job information found in the tools, so a human should answer."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1528,
+        "output_tokens": 213,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1302.6
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "message_id": "ho-023",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 207,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1252.7
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSkgYKEAgUGAI4AUIIdGhpbmtpbmcSDAyi0EQldDmrFykmFxoMEjRADmi03/qBiKC1IjDJUlrKNFW9aDuUlS/k+C9lsdi3RKNUuM647OO1KfN02XK4Gb6im82UIodpKRSgAowqrwU6mE01Kb1RW//tLQKxKHjBhy9JaS+pxFyoShgvdGu9OkAuDFrnOSM/Rc/ZoZ9Rb/HWrmbr04Nhwhk2vDn59IJUUDFzNCLb9G8i7TYS27DFqvsIwriv/O9+PXY353eGaiV43bHtLjQZxIyAljwhK6MwkaxB95yGKeqhympU+hUkln9C+hgQIpjY9macN2MRd/NqjsSc95KRPYptLV53owVxRlR16skNfHtwrOLdAeReI+HkPhac+kTFP9DCRyWT/1zRnVGWh0oBpib3Cqaw8BfQH2cUWvmwwB8o3Z9GJHaFBEhtiJkCNPn4PfsPz257mUYXVVyFpYrJYOOAdFKT4s5dWYlT0DzfbvzS+ZQPNoW6BKDo2SErSZU4nX2xjYpyx20GFTmG97Cw9AZSwwu7R/iuGOh7+nQ5rseA/4LEyWa+OC1AlnHJIOpVAVRvvLjmQrkJMncPeoFiuzk4rci8IDh1zYSSe6wYQM2/DsLU8qkV4tZjJ6wAdnhOciNFdVxrwLA63l5t+Zj5gLPWpI6RZLLXgmjQk0fLCGA28kjWWbb9v6uNxHhzA2iySY75UQwS5xbeE5HtrxbFoOvd5d6Kf2caZyWvBe+7dLwP285yesVfa3NQ8jzrUjgfjTwVp/4gj0+IxpoI4k88u+mgNiGJXt4N+qvERyA5Kh1E0gw8KyHVfZ2BBqGR1+EsSfvtY+q5bkkHL3DYuPo74jEphHevtWalmvFGH5o/iUl7l22+e4wOcXPyOi4f4thVaOXKANPV9dcaCYTqQYA5DI2yrMJu8Lg16Y+XzQpt3+GU7n/MULldSr4rsiCYSfhj6I7bzZqGqnkJjJuMznD4akwKmhgJNmr3rW0Y8Wk9DzIPWVsIQMkJWg6VsZHgaFKxen7eB6npAVC6RQXMskUFn4rzsqMeAfQYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018coFo52S5eo8WNTt1HJxFR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1055"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_017R6m1D4n2eVqmicttfeUqr",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return before delivery refund withdrawal policy"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1330,
+        "output_tokens": 177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1103.6
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSoAsKEAgUGAI4AUIIdGhpbmtpbmcSDN0n6iS3p02nG97GEBoMy5qfxi07/58F3i+zIjDjw9cUfbUBxKG4JWSoIquZ2AnHYXUFPqLWl5My9RQy86IgatUwPkr/SnJ4MQhBdWYqvQr1hlchC/k4PqTwIpfcskNasSeY66tz+cF+Go/sOshUUH7anYFnl4L2fvTEn6HibXbWt9tuS0E1hJxUnlKW5tbxDZ323P0rzRo81Dh5EmvAEMkHiTNp+QbmXTfGJ+WexmXgcXYnUpvPCx+O5ARLiH2eB81GpLyw8mwJ9KBY9/HJ/tJ3fG2tet2YR/WfbZ4p2LZu7h46/2TkbJU70fQhDYKzOP4vVChVBUCH126gLcqwD6fM9rekl4F8WxTAF9uV010cHWl0dkPpUK35NkobzHLY3PrU12Hk9z1OB3U1fPcjzY85z58TzpR+bjGeE/zHclJgOFhH+95TjdNZi6/uoPuqUEZLzFhoAYWt5Ah7bDKs9w0ArmUimDLbzen87O/IWDwJZ68Wxjva1Dh0Q1KQb3RegEKWlUhZABMhRwSH5jcs8Z7dBQPFIV3Qx46fI6qjxdsbP8IngfCfT4zwkvwveRgmwZqTIV4kJSNzSWuZ8EowHOjZFMjyPQDa8YJDaDYmFEeAwlCxT5oUUa5NQeqJ0PYn+D+po4ZFUhSjr0DDSgp3sfgKfXXGcK0hAg33N3VZpNMu8t+qKKwshr3Dkfl/Sg09uqSs+6I1S8u7APSBsTkBxNzf4PslYyRdNLZFZ40iFXyrxHbg6ci8qWXkgVODo2F9XWE71yYZLv1wrfuS0bnDLCYJtmC60Wq6uYJdsVnhJZxrPpCSkTk2iVyzPFP3/n5nBEIM3Baykp5GE1TBd7+flIWlJ8Ild9LWOIGCmYh+UH62n3dmDHOnjIHbSEToyrXaX30c8OYLWZK/8SKNnolbskI/NTFNJmqldfA8SMI6vI63juqCDJhodjqODCo8HtzqW1yE0fy0fKOW2k8bJ0BZugJpy9bQeMuBKqa+dEjBQqQk+YqrEbeSznN6HHmcPDIaTjk6UOXRKVQuD3XWBurxHvGZTAy9aq7gC5EjCCiFGH6WUPxCV4e63H+7gk1Z9UYTGjy1d/wSiaD56a9HopAF6IrSYKumoHI7jaerodrY4la+CA5FLj6BOUlJyEQxMa8ixuWBRUJZK01GJRDAJF6o78ZrIBKFZ3JF+8WSLiEetQfpoLJtYZl0kRaBQM2M7B25Zg/gPsB5Ge3WXlCcXV72msppuczqEgB4wYnV9P950Z8wksMsMQFyXbDvt3AHdb9Qg1XTgoTE0T94TU8iXA2ORBOCORi5dJVIA66yRFO/mporud4ClGRtT9o+NqQ1R+B08jzK/gxA2xb9u3v2Zo98Dz09lJTRckioWyX+mK8aPYoxigMRxhUZgMeIJhSHYApFBQb/2ztcjr1Fi+YNCdEwge7XqHNOSREsH86mo/CcGx108W+GnK/86hPlFOrPgTr6vAiJQWj8IM3koWnj91Nf/iS+aLdRsGE8IXisvMJnm9EOpnZoFiPsnW2tHBZ9DJam1vk+/OATOIDM7iPewH/Qq64wB/d/kS7pW5Q/UbV7R6O/B7sIT/OKmNTO89A0TIOh3AJjAnsMA4hdkNq920WxGR/KtHnTDlh0CFTz3KhoaiRbAVM6McNYf5z4iIBlExV0BYHfgrEHpdk7kmjvZdfaygZhmv68mLx7kyPNTsh3IP4UxffE1xoT0k6lVz1w1VFdN3qZsZjHCmp0NVD/RIoWDe2hDdm0+hGp4qTJmYaWd4rhAdkcca8lJasmrjkOT1sZXvjbwd+1qPK8q2g+cRM9IgQq2ffmWNjrjPtealOqpZMkqX4uvuyDO+8297bTjU2h+j0mRzEJBMkWGWuo1fozC6kvw3mLcvSUiEvQFWgYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KmDyVtHAm8YgPZiBt23ihm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "refuse delivery or cancel order after shipping"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2084,
+        "output_tokens": 312,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1911.7
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch about order 1055 (Trekkingzelt Alpin 2P, €129.90).\\n\\nI'm sorry, but I can't offer a refund straight away. Our return policy works as follows:\\n\\n- Returns are possible within 30 days of delivery. The return window starts when the parcel arrives, not when the order is placed or shipped. Items must be unused and complete.\\n- Refunds go back to your original payment method once the returned item has been checked. Every refund is approved by a member of our team, so nothing is paid out automatically.\\n- The order has been shipped with Beispiel Logistik (tracking ID BL4410553715) and has an estimated delivery date of 2 December 2026. We can't change the delivery address once a parcel has been shipped.\\n\\nWhat I'd suggest: let the parcel arrive, keep the tent unused and in its complete packaging, and then contact us to start the return. We will then send you the return details and check the item before the refund is processed.\\n\\nIf you have any other questions, just reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH customer support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2657,
+        "output_tokens": 395,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1941.9
+    }
+  ]
+}

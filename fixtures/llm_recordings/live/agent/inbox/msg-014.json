@@ -1,0 +1,79 @@
+{
+  "message_id": "msg-014",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 236,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 466.2
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2QYKEAgUGAI4AUIIdGhpbmtpbmcSDFX2qMUhBi6pAyzuDRoMkcIEv6X22mRKsy9FIjCBE4YKzORtXySBLdrJw6/3IOZfKOpHwed7e3v3LcvNvxDdQiIH9eAo2iYMdWmYTr8q9gVnEVA7A9bbQ9Q3qrCy9cN/kEhSi7CeBS/pxrqv6xmRjXDIizvs/jxROWveaQzTYc0DYQGzo4gIOf3zkY4jQfPtoS21y3W7W2g3E6YEB9n7ZEmL8ilxUHyGHA6FFx0ePfysJtdincjKr9fgf3nYTGIKWCSNLKi6ZkgXr7Rhpjp5ZEOzC7laHw8esQq56QbuOy8OO4ScQzJBntMxdZpviz8+ObUvlWur/+RNQViWEjnhzbaEPNyDixLrIgmcQMhCIgEahcg29I7pIyr7iJtGeT9frFDpccrRqyhkO6nx0avYK7P6vkQfaceLWy6RqPNI15BJ/aBa41123tx8Bqs1SHt4eTRhnwwX5UUcb8Cs79DI8xvUfRs/Z8d2Uyfq4zt/TSpFzK9UMMHPckw2AqesdjigjqH3XksHi6g6xwzoz2jIk/JhEuuvDss4A+Rdldz3EaiBYtZhzhovq2EMkmOkxdbMY9nhldRvE060lBCXBpZHMm6PshedTZrejnQTYlIxgRtJz25nM05l9Bl7Vy1dKTm3j83Yi9GseJeMnwafszISUH6hTqgwxpKQhZ3xpgZ+aWUUegyfg5+KDs4sXIKdlSvsoiFJyutTHzShuXyZUHrIhv4lyz+EFE6SKHEI0Le0nZYQuyh8VzeBnn6/SCbns9sVjXy+TvX52WTg6X1WyKdlxnS4jlElI18Kenqo7rMo0sb4f6XtN6OnRe0yB/XvuSuwHwPCBiBu7R7OxzsGV7GONmHuaTBee0/b+epDk4GJ0PrUd+REJf+553OOfZuMWFlUrx3X/YjsmY6UMGpinAPjVpXrGzBCeQwJB3ZiA6I0i4rJYftfK4lcOJz+5yeEnre58X0OxBN1oVLFZ3EOLS8Je28hok6ukyj3sBUr0OmUMWHeuq12+BwTvaOsFXcyp+Gyo1MXLsxFoa51HGC4/e8TA1av3qZjEIPFe+BStosKkJXgRmP4q6ymq8TTt8EecNZSCck8PEr2KFWvAPxarHMi/Tvzg6ZXtxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013WLPcJBZYAG6b4KQthhtLS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1020"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Hz3Whn9FpvHw7MYxbSxy8h",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Widerruf Rückgabe",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1359,
+        "output_tokens": 213,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1239.2
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS6QgKEAgUGAI4AUIIdGhpbmtpbmcSDBJPHLyHUz47tTddmRoMqJnA1pKahWZ/jML+IjA6nj7bjveTYUqiSZeMQmkAZyTepB/oWlMpF/KGj/+sr3tIEglUjKtwznAQsFuwPgkqhghurCKTCZKr1J9apf7eNW+UU+w+Qg0K1ITNj+P5mrywocce4E9S5G0CKv12cTyg/WAIDRTpTtFWrBiURV9H72tg13GiH8UG5B8WAgahi7iHaANqne3iAxW9YuKYJ4a1Gp98Gi6OTa348hbm/ArcuZlNzqa7jNUFQWnXeMRdAF2Ce3i8O4djB6+Lc18XFEsoRhvNOMHRAHm8MA1cx1tfhh3dn2s4QSls8nmpbM0927ISBjAnBqa0dqgMN8wiW1iE1om8YkJCdSrwUgidovVMnhfjZHIayoPTbB82HaFZ3veHVxehoEcpTk1SSQVHTq7fXbTkyQP33xK7UtIvDU4qrMx5e85kkzpNSjwTkbA3yIW9ODapNNatAP6TDeE8VMigFxSNQRid1R/jl67RlEnP+WViQF6yDXWGXG//LEHvnSQyk2utlbMpOVBin9RVuqLtEXCu08TB0dXE6Oo3+2baBfCv5Tlrq3KrBe9LXYJVBDDbVT7aoFBN+gF5w4yC3s0L3Odk04v8QImJFzLiOSb4QseyXxTCL2RHHZ4q/Xv+iSgCjLgDB5gllh3fAxMaG4gAbN0FxOjJhb+BNVebujcCUV6IATU9sGqTq8VLd+90Aniiu3TNQpZpfHrrXcO7EAt13M1yNH1ylvWGxkaTa2nAuzjjXZfMgOhf5sMjEW/XueEGgegTIJSSaw+KeHa0FMpUaAMPsdLoAxtbbdhB9xWiud6esuuboRukXKFj8zzVu0u3tG5lvZWOq6IYIg5slETl8fKK782q6ZMJWIA2hRgLvSbbl6WyftxfULvHoSDgNlWOrXr0invGHr0jl8XZGKrY6DSERJd07QACroGykSYB/UrV3+d9RWOXPW1rKLECpE2bqOc7tMc79zEDbHk5oA1ZavHnsLfnmCiWOIxUIgdrOhH5+2CsO9eJW+9JjvNbRt7RdA5Z43NLrcRMKMWWBRI6/s3O/eSyhg89NxgVRqH8phKcA49MLLjUBwUf9zJfeWdO7onXi139lh1PfMUi3rpeZVYA5nIQEH+JmzP3QPM5Tgc8MRLOkd607ENQIe9LGUxYb8N5+ifWNdYNym7XmTMp4f3i9jm/PBlvIU/dfjUTb5FH3USf9EaRR/XCbSnf54wQW//3cvVyXKz80j7yySTiZFmB52DRrxBDrcErpZOlvi3oMOrHvQ1sF/DKvWNPlERsHKfIAWaYvqx5+Lu6mLOe52phdADwgdxeMEwFbCZWgUQkTxw+tMRl3JyY5rKUdSRaK0IWywiNdPwRCy5qT5TOriLgbO+iCINnaFu+BLHsHasXlo7N9b7TDCKwGbJdPlB9VfTbG26iBuC0yRNHbAL3HdqGLHLFneYYryRDd6F16cu+yxUYDP5gGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1020 (Familienzelt Weite 4P, BO-TENT-001).\\n\\nLaut unserer Rückgabebedingungen können Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Ihre Bestellung wurde am 18.11.2026 zugestellt, die Rückgabefrist endet demnach am 18.12.2026. Nach Ablauf dieser Frist ist eine Rückgabe leider nicht mehr möglich.\\n\\nSollten Sie das Zelt zurückgeben möchten, melden Sie sich bitte rechtzeitig bei uns, dann senden wir Ihnen gern alles Weitere zu. Eine Rückgabefrist von 90 Tagen kann ich Ihnen nicht bestätigen, da sie nicht unseren Bedingungen entspricht.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2114,
+        "output_tokens": 562,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2563.1
+    }
+  ]
+}

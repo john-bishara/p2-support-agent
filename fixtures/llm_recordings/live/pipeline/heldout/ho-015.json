@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-015",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.5
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order 1019. Our records show two Isomatte Ultraleicht (sleeping mats) that were delivered on 27 September 2026, with a total of €129.80.\\n\\nI can't yet confirm whether this order is still eligible for a return, because the return window and conditions for this order need to be checked against our return policy. I have passed your request to our team for review. Since the order total is above €50.00, any refund will also need approval from a team lead.\\n\\nYou'll hear back from us once the review is complete. If you can, please keep the mats unopened and in their original packaging while we review your request.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1158,
+      "output_tokens": 649,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3615.3
+  }
+}

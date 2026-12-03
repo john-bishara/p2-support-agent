@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-035",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 175,
+      "output_tokens": 163,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1260.3
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Bedauern über die defekten Trekkingstöcke aus Bestellung #1053. Laut Sendungsverfolgung wurde die Bestellung am 28.11.2026 zugestellt.\\n\\nUnser Service-Team prüft den Fall. Nach der Prüfung stellen wir Ihnen ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n\\nDamit wir den Schaden schnell einordnen können, senden Sie uns bitte kurz eine Beschreibung des Defekts sowie, falls möglich, ein Foto der beschädigten Stöcke.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1053\"}]}",
+    "usage": {
+      "input_tokens": 1135,
+      "output_tokens": 590,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2884.3
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "message_id": "msg-003",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 179,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 441.7
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSrAUKEAgUGAI4AUIIdGhpbmtpbmcSDAF4dit+HkN+g0+g6RoMmi6mHKNsuYL6da7NIjCFDcTG+s3hLi2EQ7w9lUO20k35UuaVlYlK0iBZ5PkYTxLt1dWILfAAQEu9MutM5+UqyQQ8JhRDGOQBOJj16JULjlILL8keM5aHNWLp0mVDB3rqZ5y+qyS5+DPhJRXbWtdisrYxlvnhCD5/+YMNDT90NzigbfG6vOdYnyTsxKYtWYSkkyFqrnoTgKOk8/Iqn0VC5DQfTJR19e2wgVL1yNMI2CALEOeVCwu+kfeKdSDeKsA/qDx5tL8t+XmpnwI5D901D4/4bhWt/Mc8dNIslJ5Va3tbZGypqUyqmqZGkyTSuVPIjJXeX4qH0OO/zGryxrtUi8UmhocQWUe9bKVa9u6T4CF5VbgiXobIZUn0SW/0otvC6vHfocIvCmDqYrTX5zc6Ovy+jp+RNIvRFZWIBwY+jpQdVd+xdN+lcdx5o2Lz8UyCDr0EcUdyzF+mI7Tq0Qg5VVECvfapC4JXZDy8dsZfoq6W4C6gDP3lTFGsRQD1OBjcdbNGc+E8jAGEUjf2Pgy2hen7dk06MReU/mUaGDnVK/zUpZtK2ExpF4S5lIKzsUKj0aqJht0cc5UR0nvrX+Gf503OyhDv4QJVNIpFfn5KbV5CY5apl9VmQUgKEz2nGuv6wrqakzHa45hvB1XsxX5PyPBKrGoyi5XOVe3YcWj5VrLQcQ+Rca0Dxxc6NXm7YpIcWpevjnr7BaoaGNJJ3iDCYqLLfvgYX6DZg+LI8Nq8o4JYRsi/SmXvNjpvsjRKuuJajY7LvwfPxgF8mk+Zaxbg4y+cbTeq554Ea13leuRyyclnaLn7UCPM484e6d2HJv2xAVhM9vnJKtWlQ2VvDaieEdtgAr8GsA9UFfUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XGmywj1PKe1nGDxZqkyprS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01GDEcaEQKKSRAQt6fATyHP7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1302,
+        "output_tokens": 128,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 775.3
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01Bys8sssWkFnurjfFQU5o3U",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks about delivery date for order 1050 (Wanderschuh Trail GTX). Not a complaint; drafting was not required, but order data is available. Escalating for human review as no draft was produced."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1817,
+        "output_tokens": 117,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 814.2
+    }
+  ]
+}

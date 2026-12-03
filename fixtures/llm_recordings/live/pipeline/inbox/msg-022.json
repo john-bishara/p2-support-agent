@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-022",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 186,
+      "output_tokens": 107,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 911.9
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Verzögerung bei Ihrer Bestellung #1035 (Schlafsack Daune -5).\\n\\nAm 21.11.2026 haben wir Ihre Bestellung an Beispiel Logistik übergeben. Die voraussichtliche Lieferung war für den 25.11.2026 angegeben. Zugestellt wurde das Paket am 29.11.2026, also vier Tage nach dem geplanten Termin. Die Sendungsnummer lautet BL4410353455.\\n\\nUnsere Standardlieferzeit beträgt 2 bis 4 Werktage nach Versand. Ihre Sendung hat diesen Zeitraum überschritten, das bedauern wir sehr.\\n\\nWenn Sie Fragen zur Sendung haben oder Unterstützung benötigen, melden Sie sich gerne bei uns.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1202,
+      "output_tokens": 798,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3820.7
+  }
+}

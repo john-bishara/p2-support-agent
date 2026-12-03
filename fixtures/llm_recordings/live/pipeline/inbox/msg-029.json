@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-029",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 217,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 488.6
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Anfrage für den Wanderverein Talblick e.V.\\n\\nDer Schlafsack Daune -5 (Artikelnummer BO-SLEEP-004) ist aktuell verfügbar, und es sind 26 Stück auf Lager. Der Listenpreis beträgt 79,00 EUR pro Stück. Der Komfortbereich liegt bei bis zu -5 Grad.\\n\\nAngebote für Vereine, Schulen und andere Geschäftskunden erstellt unser Vertriebsteam. Der Kundenservice kann keine Sonderpreise nennen. Wir leiten Ihre Anfrage deshalb an das Vertriebsteam weiter, damit Sie ein individuelles Angebot für 25 Schlafsäcke erhalten. Bitte teilen Sie uns mit, falls Sie dafür noch Angaben wie Lieferadresse oder gewünschten Liefertermin ergänzen möchten.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1103,
+      "output_tokens": 695,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3536.1
+  }
+}

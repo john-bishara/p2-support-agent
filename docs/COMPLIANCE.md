@@ -11,7 +11,6 @@ This is engineering documentation, not legal advice. Each client deployment need
 | 3 | API → PII masking → LLM | **Masked** message text plus tool results with the customer block replaced by `[NAME]/[EMAIL]/[PHONE]` | Offline: no LLM call (recordings). Live: Anthropic API | Names, emails, phones and IBANs are masked before any LLM request. Each request is logged masked to `data/llm_requests.jsonl` |
 | 4 | LLM → grounding check → policy guard → approval queue | Draft reply and proposed actions | Client's machine | Deterministic, fail-closed checks |
 | 5 | Human reviewer → outbox | Approved reply or approved refund / return-label **request** | Client's machine (`outbox/`) | Nothing is sent and no payment is executed |
-| 6 | n8n (optional) → API → Wait (human) → send | Same as above | Client's n8n | The send node is reachable only after the Wait / approval node |
 
 Retention: SQLite (`data/`) and `outbox/` stay on the client's machine. The client sets the retention period in its records-of-processing entry. This build does no automatic deletion.
 
@@ -43,7 +42,6 @@ Retention: SQLite (`data/`) and `outbox/` stay on the client's machine. The clie
 | Anthropic API | Live mode only (off by default; no key in this build) | Anthropic Commercial Terms of Service + Usage Policy; DPA for personal data |
 | Shopify / Shopware / WooCommerce APIs | Not called; stubbed behind `ShopClient` | Apply only in a live integration (API licence and terms of each platform) |
 | Zendesk / helpdesk APIs | Not called | Apply only in a live integration |
-| n8n | Optional workflow export | n8n Sustainable Use License (self-hosted) or n8n Cloud terms |
 | Google Fonts (Atkinson Hyperlegible, Familjen Grotesk) via `next/font/google` | UI build only | SIL Open Font License; fonts are downloaded at **build time** and self-hosted by Next.js, so visitors' browsers make **no requests to Google** (no IP transfer). The Docker/CI build needs network access |
 
 ## 7. Fixtures

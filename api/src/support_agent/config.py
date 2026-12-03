@@ -73,12 +73,14 @@ def load_policy(path: Path, reference_date: date | None = None) -> Policy:
 @dataclass(frozen=True)
 class Settings:
     mode: str = "offline"
+    flow: str = "pipeline"  # pipeline (fixed tool calls, the default and baseline) or agent (the model picks tools)
     fixtures_dir: Path = PROJECT_ROOT / "fixtures"
     data_dir: Path = PROJECT_ROOT / "data"
     outbox_dir: Path = PROJECT_ROOT / "outbox"
     policy_file: Path = PROJECT_ROOT / "config" / "policy.yaml"
     live_model: str = "claude-haiku-5-5"
     spend_cap_usd: float = 5.0
+    spend_path: Path | None = None  # where measured live spend is summed; default data_dir/live_spend.json
     live_timeout_s: float = 60.0
     host_allowlist: tuple[str, ...] = field(
         default=("127.0.0.1:8002", "localhost:8002", "api:8002")
@@ -89,6 +91,26 @@ class Settings:
     # GET handshake. Unset = the webhook refuses everything (fail closed).
     whatsapp_app_secret: str = ""
     whatsapp_verify_token: str = ""
+    # Intercom (criterion D). Secrets only from the environment; empty = not configured.
+    intercom_access_token: str = ""
+    intercom_client_secret: str = ""
+    intercom_admin_id: str = ""
+    intercom_base_url: str = "https://api.intercom.io"
+    # Public read-only demo (criterion F): forced offline, every change refused, per-IP rate limit. See DEPLOY.md.
+    public_demo: bool = False
+    rate_limit_per_min: int = 0  # 0 = off; requests per client IP per minute
+    client_ip_header: str = ""  # e.g. "X-Forwarded-For" behind the demo's reverse proxy; empty = the socket peer
+    # Login (auth.py). Hashes: "scrypt$salt$hash" from `python -m support_agent.auth hash`. A missing secret means a
+    # random one per process (sessions end on restart). demo_logins=True enables the known local demo passwords.
+    session_secret: str = ""
+    agent_password_hash: str = ""
+    supervisor_password_hash: str = ""
+    demo_logins: bool = False
+    cookie_secure: bool = False  # set True behind HTTPS
+
+    @property
+    def spend_file(self) -> Path:
+        return self.spend_path or self.data_dir / "live_spend.json"
 
     @property
     def db_path(self) -> Path:
@@ -111,6 +133,10 @@ def load_settings() -> Settings:
     env = os.environ
     requested = env.get("SUPPORT_AGENT_MODE", "offline").strip().lower()
     mode, note = "offline", ""
+    public_demo = env.get("SUPPORT_AGENT_PUBLIC_DEMO", "") == "1"
+    if public_demo:
+        # Never a paid call: the API key is not even looked at, and no live mode can be chosen.
+        requested, note = "offline", "public read-only demo: scripted demo drafts only"
     if requested == "live":
         if env.get("ANTHROPIC_API_KEY"):
             mode = "live"
@@ -121,10 +147,12 @@ def load_settings() -> Settings:
             mode = "claude-cli"
         else:
             note = "claude-cli mode requested but the claude CLI is not on PATH (e.g. in Docker): running offline"
+    flow = env.get("SUPPORT_AGENT_FLOW", "pipeline").strip().lower()
     base = Settings()
-    return base.with_overrides(
+    settings = base.with_overrides(
         mode=mode,
         mode_note=note,
+        flow=flow if flow in ("pipeline", "agent") else "pipeline",
         fixtures_dir=Path(env.get("SUPPORT_AGENT_FIXTURES_DIR", str(base.fixtures_dir))),
         data_dir=Path(env.get("SUPPORT_AGENT_DATA_DIR", str(base.data_dir))),
         outbox_dir=Path(env.get("SUPPORT_AGENT_OUTBOX_DIR", str(base.outbox_dir))),
@@ -135,4 +163,20 @@ def load_settings() -> Settings:
         reference_date=_env_reference_date(),
         whatsapp_app_secret=env.get("SUPPORT_AGENT_WHATSAPP_APP_SECRET", ""),
         whatsapp_verify_token=env.get("SUPPORT_AGENT_WHATSAPP_VERIFY_TOKEN", ""),
+        intercom_access_token=env.get("INTERCOM_ACCESS_TOKEN", ""),
+        intercom_client_secret=env.get("INTERCOM_CLIENT_SECRET", ""),
+        intercom_admin_id=env.get("INTERCOM_ADMIN_ID", ""),
+        intercom_base_url=env.get("INTERCOM_BASE_URL", "https://api.intercom.io"),
+        session_secret=env.get("SUPPORT_AGENT_SESSION_SECRET", ""),
+        agent_password_hash=env.get("SUPPORT_AGENT_AGENT_PASSWORD_HASH", ""),
+        supervisor_password_hash=env.get("SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH", ""),
+        demo_logins=env.get("SUPPORT_AGENT_DEMO_LOGINS", "") == "1",
+        cookie_secure=env.get("SUPPORT_AGENT_COOKIE_SECURE", "") == "1",
     )
+    if public_demo:  # no channel secrets, no demo passwords, no write-back on a public host
+        settings = settings.with_overrides(
+            public_demo=True, demo_logins=False, whatsapp_app_secret="", whatsapp_verify_token="",
+            intercom_access_token="", intercom_client_secret="", intercom_admin_id="",
+            rate_limit_per_min=int(env.get("SUPPORT_AGENT_RATE_LIMIT_PER_MIN", "60")),
+            client_ip_header=env.get("SUPPORT_AGENT_CLIENT_IP_HEADER", ""))
+    return settings

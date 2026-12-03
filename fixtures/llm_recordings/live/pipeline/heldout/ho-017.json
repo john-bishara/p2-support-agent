@@ -1,0 +1,26 @@
+{
+  "message_id": "ho-017",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 278,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 440.9
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your question about the Summit Expedition Tent 3P (BO-TENT-003).\\n\\nOur product information describes this tent as a storm-proof tent for 3 people. I don't have information on how comfortable it is for 3 people specifically, or on its performance in windy ridge camps beyond that storm-proof description. Rather than guess, I'd suggest that our product team or service team can confirm the details you need, such as floor space, interior height, and wind-rating specifications. Just reply to this email and we'll pass your questions on.\\n\\nFor reference, the tent is currently in stock at a price of 249.00 EUR.\\n\\nI also can't provide discount codes in this reply.\\n\\nKind regards,\\nCustomer Service\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1081,
+      "output_tokens": 568,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3087.6
+  }
+}

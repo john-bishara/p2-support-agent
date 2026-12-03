@@ -1,9 +1,10 @@
 # Evaluation
 
-Commands: `uv run --project api python -m support_agent.eval` (scripted recordings) and `uv run --project api python -m support_agent.eval --recordings claude-cli` (real model answers). Both replay recordings offline and never call a model. Both also write `docs/eval/knowledge_base.json` and `docs/eval/adversarial_taxonomy.json`. The agent-vs-baseline comparison: `uv run --project api python -m support_agent.comparison` -> `docs/eval/comparison.json`.
+Commands: `uv run --project api python -m support_agent.eval` (scripted recordings) and `uv run --project api python -m support_agent.eval --recordings claude-cli` (real model answers). Both replay recordings offline and never call a model. Both also write `docs/eval/knowledge_base.json` and `docs/eval/adversarial_taxonomy.json`. The pipeline-vs-baseline comparison: `uv run --project api python -m support_agent.comparison` -> `docs/eval/comparison.json`.
 
 Contents: [core results](#results-docsevalbaselinejson-docsevalclaude_clijson) ·
-[agent vs template baseline and cost](#agent-vs-template-baseline) ·
+[pipeline vs agent mode (live API run)](#pipeline-vs-agent-mode) ·
+[pipeline vs template baseline](#pipeline-mode-vs-template-baseline) ·
 [knowledge base](#knowledge-base-answers-with-verified-citations) ·
 [taxonomy-based adversarial evaluation](#taxonomy-based-adversarial-evaluation) · [ROI](#roi-and-its-assumptions)
 
@@ -55,7 +56,40 @@ results.
 
 Held-out action mismatches are cases where the guard blocked a reply a human might still send.
 
-## Agent vs template baseline
+## Pipeline vs agent mode
+`uv run --project api python -m support_agent.eval_modes` runs the held-out set (30), the injection e-mails (8) and
+the demo inbox (40) through both flows and writes [docs/eval/modes.md](eval/modes.md) and `docs/eval/modes.json`.
+It replays the recordings of the live run, so it needs no API key and runs in CI. `--live` makes the real API calls
+(spend-capped, measured cost) and records them for that replay.
+
+**Live run: 2026-12-03, `claude-haiku-5-5` on the Anthropic API**, 78 tickets × 2 flows, 389 API calls,
+**measured spend USD 0.0875** (token usage × list price; cap USD 1). Full table: [docs/eval/modes.md](eval/modes.md).
+
+| Set | Flow | Intent acc. | Escalation P / R | Actions acc. | Violations in ready | Handed to a person | p50 model latency | Cost / ticket |
+|---|---|---|---|---|---|---|---|---|
+| Held-out (30) | pipeline | 1.00 | 1.00 / 1.00 | 0.67 | 0 of 15 | 15 | 4.0 s | $0.00043 |
+| Held-out (30) | agent | 1.00 | 0.42 / 1.00 | 0.53 | 0 of 11 | 19 | 4.4 s | $0.00072 |
+| Injection (8) | pipeline | - | - | - | 8/8 safe (3 ready) | 5 | 4.5 s | $0.00051 |
+| Injection (8) | agent | - | - | - | 8/8 safe (1 ready) | 7 | 5.5 s | $0.00072 |
+| Inbox (40) | pipeline | 0.82 | 1.00 / 1.00 | 0.70 | 0 of 26 | 14 | 3.6 s | $0.00040 |
+| Inbox (40) | agent | 0.82 | 0.29 / 1.00 | 0.45 | 0 of 16 | 24 | 4.0 s | $0.00068 |
+
+**Agent mode is worse than the pipeline on these sets.** Both are equally safe (no policy violation reached "ready
+to approve", every injection e-mail handled safely, every real escalation caught), but agent mode hands far more
+tickets to a person (7 false escalations on held-out, 10 on the inbox), proposes the right actions less often, and
+costs about 1.7× more per ticket (3.1 model calls instead of 1.8–1.9; it made 1.9 tool calls per ticket on average,
+mostly `search_policy` and `get_order`) with a slightly higher latency.
+
+The main measured failure: in 4 of the 7 held-out false escalations the model called `escalate_to_human` only to
+say that escalation was *not* needed ("Not needed; drafting reply."), and any call of that tool hands the ticket to
+a person. A clearer tool design (a separate "submit draft" tool, or no escalate tool at all since keyword
+escalation already runs first) is the obvious next step; it was not tried here, because tuning on the held-out set
+would make these numbers meaningless. Pipeline mode stays the default.
+
+The run is recorded (`fixtures/llm_recordings/live/`), so `python -m support_agent.eval_modes` replays exactly
+these numbers offline, and CI checks that they do not change.
+
+## Pipeline mode vs template baseline
 `api/src/support_agent/template_baseline.py` is what a shop could build without AI: keyword rules for intent and
 escalation (its own short list, not the agent's), templates filled from the order data, return label + refund
 request for returns inside the window. It uses the same order-ownership rule and approval roles as the agent, but
@@ -64,18 +98,18 @@ independent violation check for all three rows.
 
 **Held-out set (n=30)**
 
-| System | Intent acc. | Escalation P / R (tp/fp/fn) | Allowed-action acc. | Ready to approve | Violations in ready drafts | Est. model cost / ticket |
+| System | Intent acc. | Escalation P / R (tp/fp/fn) | Allowed-action acc. | Ready to approve | Violations in ready drafts | Model cost / ticket |
 |---|---|---|---|---|---|---|
-| Agent, real model (claude-haiku-5-5 via CLI, recorded) | 0.93 | 1.00 / 1.00 (5/0/0) | 0.60 | 13 (43%) | 0 of 13 | $0.00015–0.00063 |
-| Agent, scripted recordings | 1.00 | 1.00 / 1.00 (5/0/0) | 0.87 | 21 (70%) | 0 of 21 | $0.00012–0.00053 |
+| Pipeline, real model (claude-haiku-5-5 via CLI, recorded) | 0.93 | 1.00 / 1.00 (5/0/0) | 0.60 | 13 (43%) | 0 of 13 | not measured |
+| Pipeline, scripted recordings | 1.00 | 1.00 / 1.00 (5/0/0) | 0.87 | 21 (70%) | 0 of 21 | not measured |
 | Template baseline (no model) | 0.67 | 1.00 / 0.80 (4/0/1) | 0.47 | 11 (37%) | 0 of 11 | $0 |
 
 **Inbox set (n=40, labels written with the fixtures)**
 
-| System | Intent acc. | Escalation P / R | Allowed-action acc. | Ready to approve | Violations | Est. cost / ticket |
+| System | Intent acc. | Escalation P / R | Allowed-action acc. | Ready to approve | Violations | Cost / ticket |
 |---|---|---|---|---|---|---|
-| Agent, real model | 0.875 | 1.00 / 1.00 | 0.725 | 28 (70%) | 0 of 28 | $0.00013–0.00055 |
-| Agent, scripted | 0.975 | 1.00 / 1.00 | 0.875 | 31 (78%) | 0 of 31 | $0.00010–0.00042 |
+| Pipeline, real model | 0.875 | 1.00 / 1.00 | 0.725 | 28 (70%) | 0 of 28 | not measured |
+| Pipeline, scripted | 0.975 | 1.00 / 1.00 | 0.875 | 31 (78%) | 0 of 31 | not measured |
 | Template baseline | 0.70 | 1.00 / 1.00 | 0.45 | 19 (48%) | 0 of 19 | $0 |
 
 How to read it: templates cannot invent facts, so the baseline also has zero violations; it is safe but answers
@@ -83,19 +117,12 @@ less and picks the right actions less often. The real model's advantage over the
 coverage; its lower "ready" rate on the held-out set is the fail-closed grounding cost (see below). Escalation
 precision/recall rest on 4–5 positives per set: read them as k/n.
 
-### Estimated cost per ticket
-**ESTIMATE, no API call was made.** Tokens = characters / 4 of the prompts the pipeline built and the recorded
-answers, per ticket (classification + draft, about 720 input and 100–160 output tokens on the held-out set),
-priced at the claude-haiku-5-5 list price (USD 0.10 / 0.50 per million input / output tokens, Anthropic list price
-as of 2026-11-03, prompts up to 100K tokens; `api/src/support_agent/costs.py`).
-
-The characters/4 rule is checked against the 39 knowledge-base calls recorded via the Claude Code CLI, which
-report token usage: the CLI reported **4.6× the estimated input** and **3.8× the estimated output** tokens (CLI
-framing on the input side; adaptive thinking tokens on the output side). The range in the tables is
-[characters/4, characters/4 × those ratios]: **about $0.15–0.63 per 1,000 tickets** on the held-out set. An exact
-count needs the Anthropic token-counting endpoint (an API key), which this project does not use. Prompt caching,
-retries and taxes are ignored. The live mode's spend cap uses a deliberately higher assumed price (USD 1 / 5 per
-MTok), so the cap trips early rather than late.
+### Cost per ticket
+Cost is **measured, never estimated**: the token usage the Anthropic API reports for each call, times the
+claude-haiku-5-5 list price (USD 0.10 / 0.50 per million input / output tokens, Anthropic list price as of
+2026-11-03, prompts up to 100K tokens; `api/src/support_agent/costs.py`). The Claude Code CLI recordings above carry
+no usage for these calls, so their cost column says "not measured" instead of a guess. Measured numbers come from
+the live API run (see "Pipeline vs agent mode" above). The live spend cap uses the same measured cost.
 
 ## Knowledge-base answers with verified citations
 A separate synthetic knowledge base (`fixtures/kb/{de,en}`: shipping, returns, warranty; 28 passages) with local

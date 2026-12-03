@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-007",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 187,
+      "output_tokens": 80,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 737.6
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Bedauern über den Schaden. Es tut uns leid, dass die Trekkingstöcke (Bestellung #1039) beschädigt bei Ihnen angekommen sind.\\n\\nLaut unseren Unterlagen wurde die Bestellung am 27.11.2026 von Beispiel Logistik zugestellt (Sendungsnummer BL4410393507).\\n\\nBitte senden Sie uns Fotos vom verbogenen Stock und von der Verpackung, wenn möglich mit dem Paketaufkleber. Unser Service-Team prüft den Fall. Nach dieser Prüfung stellen wir Ihnen ein Rücksendeetikett zur Verfügung. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1039\"}]}",
+    "usage": {
+      "input_tokens": 1211,
+      "output_tokens": 718,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3582.9
+  }
+}

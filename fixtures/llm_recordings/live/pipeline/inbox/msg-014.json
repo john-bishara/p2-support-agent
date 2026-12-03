@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-014",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 236,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 402.5
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Ihrer Bestellung #1020 (Familienzelt Weite 4P). Das Paket wurde am 18.11.2026 zugestellt.\\n\\nNach unserer Rückgabebedingung können Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Für Ihre Bestellung bedeutet das: Die Rückgabe ist bis spätestens 18.12.2026 möglich. Nach Ablauf dieser Frist ist eine Rückgabe leider nicht mehr möglich.\\n\\nWenn Sie das Zelt zurücksenden möchten, melden Sie sich bitte bei uns, bevor die Frist abläuft. Wir senden Ihnen dann gern das weitere Vorgehen und ein Rücksendeetikett zu.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1329,
+      "output_tokens": 735,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3249.0
+  }
+}

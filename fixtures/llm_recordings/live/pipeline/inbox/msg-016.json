@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-016",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 177,
+      "output_tokens": 62,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 771.1
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht.\\n\\nEin Umtausch in eine andere Größe wird bei uns als Rückgabe mit anschließender neuer Bestellung abgewickelt. Ihre Hardshelljacke Sturm (Bestellung #1032, Artikelnummer BO-JACK-006) wurde am 25.11.2026 von Beispiel Logistik zugestellt (Sendungsnummer BL4410323416).\\n\\nWir prüfen nun die Verfügbarkeit der Größe L. Sobald wir Ihnen bestätigen können, dass die Größe L verfügbar ist, senden wir Ihnen das Rücksendeetikett für die Jacke zu. Nach Eingang der Rücksendung bestellen wir die Jacke in Größe L für Sie.\\n\\nBei Rückfragen melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
+    "usage": {
+      "input_tokens": 1132,
+      "output_tokens": 711,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3247.2
+  }
+}

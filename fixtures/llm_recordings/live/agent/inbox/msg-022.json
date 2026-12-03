@@ -1,0 +1,107 @@
+{
+  "message_id": "msg-022",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 186,
+      "output_tokens": 110,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 806.7
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS4QUKEAgUGAI4AUIIdGhpbmtpbmcSDDjNpOc/DHb+2A857xoMk2hX9H6bLqsIOjwrIjDO0BLNovGbSR2A4pSJWuVOFEh1rE9PyUCtHdeMKBSZ2VoMbjqOtukZ6QX1ojBe2+gq/gSnxF0jQWxtkRmxfi9dbLiZQYKHqpm08+wRSxjYZLyn+C7N1q/GsA5Ewm70xHYjua28T7gAI3Mk8RH2+eYCkrkN9c6dom9mN1cs5AQauDVWxtphxr/GLiwFrxufiM1oBdiyRANtTmwKyLSgm3889tmAOPxZoUwS4adzsE+C0qygTLu/KKKP2KfduqxU/NP0fd7dfwi4rZwUaZXIAfMTAAMkbOcqLtygB1qOGG4I/xwX/2F+KJkDCTLiTleobL4rcbwg31ZfRPXcTz1h5ayk1pluTOSwW5u1J4Ws/gPtD7H+q3qHG8z8HtV/tMc3VzvaQlHqFWSYF7oYtkXrF7D6GeVS1YBHM4bU7xcQIZSHC3X6hUr7Kt9Vfahm3gAclTPWMswMFlWq4BWYrsSXYVvTSyn3PW6zD9IXpiQ5quDFVB3j2awozyz+r1CmcTVdvLX69k3eF7Hn+tpt3X/VU7i5DfSb0XuDZdRqqa3NbcrpnAtSkj1Z7RblyKCQe/Kv75VAa2vTCtHwrqxdLE2kPfZL65hxYUDD+jh0zYMk5q44WHvK23eB/shoSvCHNMbvnOw40hO0uCsb8WnTqB69PAF3b2fDuXopSmP0QO5nox3gBHTS3BPEbZiEkAleWC1tHVwD/4BIGLxUzol2o/YgCaRwrY9EYQ/pJ6zMJ3aD92zcv5AhmeY8ItBEjFC4hmqlmAUHrU8j3s4tw1fkihzPdGzlSxplGrayTpG3pDAgQSkhww6A5xc6bqLiNcUN+30SCQ/kR57Q9YhN3WPudmjtemTvMjECr+uHSVFjeSC/xZMGSYtS2DDdlGvlgR7nPovdAaDu2LKhGxhTxZFMNMleeGMJIBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018cc5Z8w78jFiwYQ9e7Bpns",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1035"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Ab3BoTsNL47HUmEL4gD7BT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1035"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1309,
+        "output_tokens": 138,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 918.4
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSkAkKEAgUGAI4AUIIdGhpbmtpbmcSDDhEwLterbgUg9xI5RoMCdTN/TRsPwOtuwHKIjD7l0lOCM36AEsabiKRopddFAHyNSFmPCAKXH73oyP+rq+bxApOrfnENsIU2hHdA+MqrQiirmyvilyct0j/aavl+aNrQ+J1/xeDKyBTtw2TByYGghWlJvvC+eaEAQV6Sbn6U+jzH27mM9pmSYWGTy68S5VrZ0156uyLevtPD9yEKho246al6jyJRCClsJuYy8TBdbOL1TvwsOhtYs2IVsgkAcNaKYcUemjBV/7fZnOreeoP0toI3lQoHwUVYQD8cgRh3QKr4WV4/RTKxHQrq9jfGmEJgFKth1s0bAPrPfflhiSjK+TQDpR3nY428JusTFNADvyxOX8I8LIhPQCVwXlk0cQvu4VUhOKpHow75Pc+8Q0TWjrHQPVTL4jPfPz/5kJs9fzo4BmogxRe4c7Es7nByolOJlxb7lrGtCLlLU38SyKwv7j0wAKAJZaF80UhUEpKaQAR3MHUGig2Q5V5EaUwJrjeGZmeZP7SYCCbisx1xMcwTXChlgyEnXD8SsDkwUGNHp+DgcQ6gaEoUAQ2ElUHgfwKWNVJE9RiaDNwPZeR60vv/JU6krcn4DNhPrWyAeg/zQmzB83eCDTkhQ4Styl2Tria2f4MyA++sD7o0Kzg0IRxGpbuXcsTk3J1wAzBy5kYaP3DSq4AYxI1IFSbD4QM6bT/bsjtYH8D/EHsYwuJ1Q0usSfTf/4BkJx9FDyKLgzRb9A9WvqjbBFiKKWaLc1dYugyCvZHCRCYG9h1BD/L6OZcFSVQB4Q51tFCz77kUiTHKb+UkOGftZCgGPqLdA0jiV8eM1P75uy3YVWZDgFIYEU+Dm+xJde28DGxew4Uf2Eq1+77mz8IVmawCbbtzalWcQcm4tHb+By0Jji3pogrp5xIem0Ykba9dwcNiJBL3L4tHCgCb2WaZrIDeCSq1k7ZNfpGmJ8U1es3uWT9L6kbJ34GWWkuv/VTPQSK9Q7Qr8gk/UKFyhpdzMO1NUeUtgZwfEp5QzdKzHPaT2HLkAcEm8etdW7swPXQUwaGSn8qSW4noRxwAOmO0rrlm6oEGDnFHIEEaIr7o2TlD0kldb9fk57CyELwp2GBoqkH9ufmgn+ZjvTLrELQafrmuntmjGOOux78Ks9UWrSvkNY4w10ijFTPdjq7ZI5vvTeuaWWhtfLUTpCNY76xwa+Z7d7WuXBu9Be2z+pLE//Pls44Z06Q1QqzsCTex3CMbSJgtiPgDI7g2HTwH3aUhhGizOhkkEa+OmXr40oiVF9Kx0vi7Q687V6JQZbwf/xXLTtoelT6+pynXZdfVLa9VhuWOkHylsroQc69JNoFpMWzVbtvmYxXMf5nLyriEiXuB0LuDyNuXzxAmMl4sszpJkV4QBQvOvwV7qqwcxJMks1SNxg3s/bbMjXL4dgeyi9ul4EBP4b+M0gIvngpcByMTn/klvvZXwfx6PCWadDHScwiiMdunaWxlZT9kLCxK4xepQZvcSJ4ZWER6kXRzm0tFUxOj8Mf9GUkGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01VhrzYiZnBZhUQGSQEPDsWn",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Lieferverzögerung Entschädigung Versand verspätet",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1845,
+        "output_tokens": 273,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1447.6
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmwcKEAgUGAI4AUIIdGhpbmtpbmcSDEvd7ij7YgRIMe6MuxoMCpZeMh4y4Z+oDSt+IjCxWr3xWQuZXvQicmRrtO8fUo2kd7E+gUWC3VNtk5TM+TlafHjyNGVNzA3BDXEmG3cquAbpOz8Rc/d48ChZQOFkDoQC00RJQW7/4+Wr2R6fADU/QdTGGBikvVeLhBnUhzKhyf++h3mc07Tjr2MDtf6xMrUpQcvZEbhGnOUJZqVwJzOB+D4Ntv6R6rtIprEfkTDQ+DF/8wyrbWUGiRJ02D7UhCAgjS8/72F5w5qA/8hCBJpibVYKY76yMIFp5a9E8RHQmY7HMw1Oo4/kWbYiEQqjcZbf3CnMCFMOD07n+zleQiO9yc+H3+ZPpHYU3gp5tJEgie2+2epBnOhC+nhOINfS5eTZa3uTTt+TaJTmMwsGL5Sf5TsIPD5SExWYoKFn5xGF0JnmwKQSl9wTmYsVzYHZMcixbGVEXgS4pjr33iwAvoVP/spnYSgHmYjYZg/fVoQPc385z4k8qFjZuBardRISiRQO1trwiabHrVAzcQwME6+vSuK+teawPjf3lc0ssPlfOGGHGkqtqSnVhdz/9Zc+QFfTJWubLVXmDUBvfCQxn3IVMXT7LWxSoafGgDbP9afvj7jK5KrCQS8gEAL10Bpiainz2lZntoWBoA5lL339NWCHG4T7sqSvtS1m5a4YHffD6hBWeWGMrv0uw1aIlBba5/c8t/Z6qgRkH76ZK5Pefq/+85qyY2vtRybreKW7albZQJxxUCsU1T/S9vtVtPRPop0KXXDyoIkFnxHCxZpRkMj1sWUTnhTe4DK2PecnEp6P+MYWGOWr2gmttHupxf/PaXipfyxPdAVQXBl44hfRM9rC4EJ4Z8PXf6DJYQw4Z7U/IeoourFLWhMYOM+7zNgWvEi5YPReKQoc9ZgwwDt3WSehyCyI+cNIe4zvvyU7p1Jx9DrFQ0N2K3yaS5BaJ/Ec6gx361QJbGbOYZDX5iVehVRmlZj4thZJyL2JwhG2KvhT5ZDLAoNGLSoQcT2JDKQz6YZl4xsqNDD60UAvFHVFuDovyUititY5tPhlOvVw7fdFST/UTODiB/3ECrESzFDrhxIV6Y0HSbR0MelR68DRTfAQCY0gJkzPpIx05vDhc0aohfTEIeILaSFlZOXTUIll+ocuW/rrPkouWQJbW4GkQk2lz4OU+0ChU78Rv/wD7JlM17FvIjd788O2PhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Verzögerung bei Ihrer Bestellung #1035 (Schlafsack Daune -5).\\n\\nIch habe den Vorgang geprüft: Die Bestellung wurde am 20.11.2026 angelegt und am 21.11.2026 an Beispiel Logistik übergeben (Sendungsnummer BL4410353455). Das voraussichtliche Lieferdatum war der 25.11.2026. Zugestellt wurde das Paket am 29.11.2026, also vier Tage nach dem angegebenen Termin.\\n\\nDas ist für Sie ärgerlich, und wir bedauern es sehr. Unsere Standardlieferzeit beträgt 2–4 Werktage nach Versand, in Ihrem Fall hat der Transport länger gedauert.\\n\\nWenn Sie Fragen zur Sendung haben oder es noch Probleme mit dem Schlafsack gibt, melden Sie sich gerne bei uns.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2438,
+        "output_tokens": 502,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2454.6
+    }
+  ]
+}

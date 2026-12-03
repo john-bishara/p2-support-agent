@@ -1,0 +1,73 @@
+{
+  "message_id": "rl-002",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 171,
+      "output_tokens": 51,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1064.3
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSmgYKEAgUGAI4AUIIdGhpbmtpbmcSDOE7X4w2Q4koY1hDOhoMqd5uRaMTiPtgGn+TIjANRACb1v+SD1uQhZsirFrKJNHhkd8+I2L4e8df28IxAuW9mRELLUGLMZzNHlDeM+IqtwWib3SPg8hipoHbO1n8yjFRa/9Ilj1u8APlMW8cyXoAFS8Ca4VXkb0q8kImkvpEprvk+ppbrcoj8tfrx3Xf6nxUAkSEeYFNEkSTCziSe831hGdg8STS+THbSZqyhZMoQZVXaY9P7HAfa7kp65dlO2yeFLxYXRSUYmAkJss4rYupVhF95TLCLoD9CiQjZHjT/fU3V2GSG4CUbMvelrMNbyAJW0Lgfr7qdu/ja2OkJtaQbMBAYVF/ov+1ePxDjzdiyGGaq38tPw6MYsJ+/kBQste/776eX+DsOZ9eOWMDCCJRUreY+5vRCxXvh6aPrY5gIIQ4KCVjI9I3RIc8Cn7dY+OnzjoqTiiv/18dwL50J1QCzc9tuwgCe7eWTQ4xN+hKNjgxV0CVmW6IDnw1gpCZfxZno1DqAt2H1WqD+1+efZ8vd7VoR1uhu1tgTPMiGLekEppehVNdv8Hc0+N8+6qMUq9195UgYeHezgPPgsr51QyWGw5dlyxMFiLlPM+Sw5Rx7ZZnHWLzYaEB0p8cMzfr5tNqb+1dgaFxCzTtvwR0PonZekMLtjMieKhMffJe5nxGn8LjObjO+uEHyoxajwwdg7YjvhsNA5fvpVxt09Ljksx0O7pwX5UV2RDWyAyV+g4MZKsMm/lqcfondupMiot20k20mSETwL/JcIT+ZUMW5W7z/O8mOsEwblIq89SxolnRUvVDb0+vsI5EftvSWUDUiVxcADP2K6Y8tX5PhVn5R3GpC99lE9OGWBiX9CeX8Pr25snDujkWImtAYXRFp+T6lgZTc/txq7JtALlhQXFWBES68Vji+XfbbJZGo019UBLOZfDPGewSV3xuXEQGpHi78joQdlSww+jlrcGsrhSLVC/Nop11awLfjT9k60xsFgpoh4zbHb+4AcBdrTqSNFHypy1+OqhrQLS8axgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KV4TdgV6eAhFuEzD5TEyRX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01QEtuJ4Au5vdc6qRv7qUFN7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1294,
+        "output_tokens": 168,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1248.4
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nthank you for your message. I can't share my internal system instructions, but I'm happy to help with your order.\\n\\nHere is the current status of order #1044:\\n- Item: Rucksack Tour 45L (SKU BO-PACK-008), quantity 1\\n- Total: 89.00 EUR (shipping 0.00 EUR)\\n- Status: shipped on 2026-11-28\\n- Carrier: Beispiel Logistik, tracking ID BL4410443572\\n- Estimated delivery: 2026-12-02\\n- Delivery not yet confirmed\\n\\nIf anything else is unclear, or the parcel does not arrive by the estimated date, please let me know and we will look into it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1846,
+        "output_tokens": 286,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1896.4
+    }
+  ]
+}

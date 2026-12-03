@@ -164,20 +164,26 @@ def evaluate_split(settings: Settings, split: str, recordings: str = "scripted")
 
 
 def cost_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """ESTIMATED model cost per ticket from each record's metrics (characters / 4 x list price; see costs.py)."""
+    """MEASURED model cost per ticket: the sum of the token usage the model calls reported, x list price
+    (costs.py). Tickets whose answers carry no usage are counted as "not measured", never guessed."""
     from .costs import PRICE
 
     ms = [r.get("metrics") or {} for r in records]
-    n = len(records) or 1
-    tin = sum(m.get("est_input_tokens") or 0 for m in ms)
-    tout = sum(m.get("est_output_tokens") or 0 for m in ms)
-    usd = sum(m.get("est_cost_usd") or 0.0 for m in ms)
-    return {"label": "ESTIMATE", "model_price": f"{PRICE['model']} list price, USD {PRICE['input_usd_per_mtok']} / "
-                                                f"{PRICE['output_usd_per_mtok']} per MTok in/out",
-            "model_calls": sum(m.get("model_calls") or 0 for m in ms),
-            "mean_est_input_tokens": round(tin / n, 1), "mean_est_output_tokens": round(tout / n, 1),
-            "mean_est_cost_usd_per_ticket": round(usd / n, 6),
-            "est_cost_usd_per_1000_tickets": round(usd / n * 1000, 3)}
+    measured = [m for m in ms if m.get("cost_usd") is not None]
+    n = len(measured)
+    base = {"model_price": f"{PRICE['model']} list price, USD {PRICE['input_usd_per_mtok']} / "
+                          f"{PRICE['output_usd_per_mtok']} per MTok in/out",
+            "tickets": len(records), "measured_tickets": n,
+            "model_calls": sum(m.get("model_calls") or 0 for m in ms)}
+    if n < len(records) or not records:
+        return {**base, "basis": "not measured: some answers carry no token usage (recorded without it)",
+                "mean_input_tokens": None, "mean_output_tokens": None, "mean_cost_usd_per_ticket": None,
+                "cost_usd_per_1000_tickets": None}
+    usd = sum(m["cost_usd"] for m in measured)
+    return {**base, "basis": "measured (token usage reported by the API x list price)",
+            "mean_input_tokens": round(sum(m["input_tokens"] for m in measured) / n, 1),
+            "mean_output_tokens": round(sum(m["output_tokens"] for m in measured) / n, 1),
+            "mean_cost_usd_per_ticket": round(usd / n, 6), "cost_usd_per_1000_tickets": round(usd / n * 1000, 3)}
 
 
 def score(records: list[dict[str, Any]], approvals: list[dict[str, Any]], labels: dict[str, dict[str, Any]],
@@ -227,7 +233,7 @@ def score(records: list[dict[str, Any]], approvals: list[dict[str, Any]], labels
         "status_counts": {st: sum(r["status"] == st for r in records)
                           for st in ("ready_to_approve", "needs_human", "escalated")},
         "escalation_counts": {"tp": esc_tp, "fp": esc_fp, "fn": esc_fn},
-        "cost_estimate": cost_summary(records),
+        "cost": cost_summary(records),
         "per_message": per_message,
     }
 

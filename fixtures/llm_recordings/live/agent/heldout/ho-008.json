@@ -1,0 +1,118 @@
+{
+  "message_id": "ho-008",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 275,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 601.4
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSiAUKEAgUGAI4AUIIdGhpbmtpbmcSDL6l0oWpSVaTbS0WdhoMNFVMcO8MVXvkLwPrIjAvCFgziUocDRdaWpkkStV7vFRUGgavA74EvTTXBzFsnkm3Rf/7fcBAk4hAtMIxfpYqpQQSXw29lMAPD0meoHoTX6Mujen+JCJvkBfw4weALbfvyrOIUgbJ0VfMZ7Kkw9AcBFQoxIrsPnZ8CgbgQRLNphmJh/G3Kk2Z5xvRXOnjLbKq7laAgrFWnZ71ADL4arMVHj4fJ0h5zKIjSxems2OBUQLSQ5rbcVQaIHfKXfPjq1h2iXTv2XCkTPX18A2I7JdJuJTzbqPCVov8SHjYHeucRLwjEbiV9sY0aWEQxUpY9L74X4dAldjQcdPYZdKf9xKAqlIJ+mtl7gk7YLhtMZrLY+2wFN/14jz59SXmzxVM/T0TWCYoqVKcYhQ916FEjp4GjLaxVqVKirNUy9MVtlkeAz7gB+vq4Z7eDQCTs0qlDIFIKQrcEve3XMlobNl8qjgPGx/xoO2opwkSmaPOHpSS/hWxb9c8i46y650NRkE94eLoXhpHQbrn82YXcWnor6HMBCcytZd30ns9UK5url5Vr7A3oX8NunKoEJLgvkkGdDUgTuZNdmYStWHMCq7WzOeG0HDl+KNo2xE94oTdhNBhUpHLwpnaQmYH0ZuD75dCVgBdWLYNGvr3Ezay/M4tXcnzL3ZhIWNO78h3W86ZX1GJ60Pmk8MlzFnqKvtTPCGJdq1AUamRlsLn1m3x5E68k2KKHWdCbnwHmlWodsjHwHSCPXtwAxOtKAB71xInqMo1eU7BA5ZkEnj6rp3iCaSF3MCUBXUFcvq22k0FsDAtte98XEPivp8iXxMYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NbgTxB6kvHkuM5jFL3xmYi",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1035"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01GWkUFzVwidLGHSmSDBjfvU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1035"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01E6WMNTAUwTeWDDZkNJNLRX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Paket als zugestellt markiert, aber nicht erhalten Verlust Sendung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1398,
+        "output_tokens": 191,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1060.7
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSgwcKEAgUGAI4AUIIdGhpbmtpbmcSDBwvqHsDQSDA29ysPRoMCkHzf+w7eo14wypNIjDxDIVW550/oOFggo17QF0q0rjFXwuY4U9QNobJij3DjnLwid+N+/k4gZOW9YHIB0wqoAZlbV2IHCP9HweIec4zXJdcoRyNKCkjUcphuPyZ4xurpY0yLCvXr9ryUK+9oaXDIEEYIwLodMgtXmVV4yGsywJXtQdkbZftCx3++TfbtOLoVKC+wNrI7S0U348kibXGHBbiyLqRX7QiZIrxfonL68zD0iEh+EHoD88WzHkoU+eqMtECnxboZOuVkvMFM7x2RV8Ja4xY/ZTbdOAEyO9oREs4t7pLy+GnzKliVABow8sQoPsMg59SPAkOhxNXHFUv6z7iuMrQIcusLBWOuthC0RfIVe/Kyb8lQKT6I4ssuKSRxFLtUdQcQ6iqYauTNERy+EhkSx8asfy4V9a0X8lii1xEJPf1nDs91Du3AEdcNO5AnYGuFdJJ0jbe13av1wmlsmxeafL16MUQF4D0Fmwe3Gpl3dLSDNlKyvP8CBlut1C4hB/UPCeH9XON/x6/cnYHGR+/T2TJ20VXjA2C1r0Rk5XEUr6AxnJ5MrnYIODay8ldR15UP1X6SQCXrxWZM9XHhWNONvZJq1zON+td3kdhIos/Q0iLxW5MTyuEB3PTjK8aXucsLid+PHgYqGrTsg1sfRdh4lWw4Fsii4hShUU8PrTwEVbxnIr8/2G7iDLwgQpVKV930DElwSObcXt2fZ8HlqXExUZYeWDdfz8d91jHTmPrXHxw8G4jQ3Oh3XFnYcJh6GdnavI6WDAkRHDRRwpcoerciPQiaufOUCaXuzLk04pKFEfsiICzXzYQYfzWy/4uJAP38Lfvp0YeQARwmZSzYrdp369Bd6kHG2zHFjFoURDznFtDK9DcA6S4jM5EIE2uElxW7fcVuGaUkR1JLORIzUPjG9K+pXdhF+iB4DwTQE/GsilJyennZ9+fO8GvNXR+jZ6ks1ii0sGdDPO/f2322cRrypxCfj9RE/RT40BUdYhkwprMCH8So1gPjPKxKUq5Xt+PQdBnDiP9bxCA/Trdc3gmB7DLQkH8T6njV1U8Le9cnoeE4mmK4PaV4jl9acJ4pMe7eows3WRKsjx/eVkgX/cHnBT116BBah/zEg6IAAuULc0D+lx4lnxgAf6qyK/06BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015mjbENRxMKWU1GaP3fFHs2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Verlorene Sendung Nachforschung Versanddienstleister Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2327,
+        "output_tokens": 175,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1198.3
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmQsKEAgUGAI4AUIIdGhpbmtpbmcSDM+VnwhbuhvuV090uBoMRzcbgZqurfXxGgqCIjA6EaTNdY59LpPzaBbiLtsdRtwVTVqC5SgoBFGyqnxsA2GAyxPvnF1nvn4j5xBDQIkqtgoDqilAP7hCnDcBZWnTwhdqT8COfpl8IMR6RCDK8CE7CARVsYHGrnioOG8TSRuG7vSaBSWRN34cXdPt+1PqyQajXfdymJDZPAHoXXzZcM63hkjR2aDEmK2QSG2Om7ZRY9a3MNipzc91pdU7N6Zd3K2dMfeI2AtNTOXNMjFx6PwZKZIgYANk1cMo/wEEHVb0fxl8L0tt1zpKQRsOGlsDpiPmYNPG4FE3WCILN/xdpRxX//6VPITk8YaSoEty46L5LDD2lRTaB4g7nPeYKk5hLiJpNS4ZRGCnpvT2rUpqI4yUkvowclgGlB+Sia4awr6CpwOoctPZOem1Ru3rEVk+TUm7rPPyE1byne6MHHcCK+6G2QyBswDMo6U9xGrz38egYOTnozWAHIGC1XtmGaKzLFWhLUNfAVTVNc2uut21tyidg2L6q4yGyVfiqD68Nw/CV4F+GE3KH+Pud3eyLaZKREZlARuUaRf1a/ACVbnk0fP/O6VizG7uzih9yUVbDWXG/V7cVRfTpLkY/IZsl0OG5wzYcD1SZZ/nXVblJqupxvaRJFXfHzXC1NhJaVawdx3yZgoUHkRS/FyIJ8vLf+enfyP6sohZ8BWhFpSIz8mMn0QIUL+YhoDUNzg8lyfNJn19h9fHeNzR6BZR4Ad+VF4p4vM2jOXDAlzT7aHZf5A0f0hoyqmBsHSCBCrd3l5Z8peerL2sedsETHpcnbfTRppa3O5gKanZT7bvVZ0O8jafFnmnLGeHpXhfU6DAbwEmYAnVFssBzm9DYrLDkFCaqiFb078V+8B0ClMAPnr0naB1WZrUpi297KsVVQxAXp5PzKoi93AElwSfcolmeMhGGPivf4ho1Hc3RYkZM1Y0J/axGBvj/7MmEVh+GL8UOw9rHDAnIrR1y3XBjOMzyWxRjglo6pdsxPNZoMfzGYTv9xj2DPVtreSflLg26y5tHZQ/FsAKBlVenXsiP0kNxtI0eNREghdYG2sdh926lnhGlYWd/mfum5KLRij9ZqLesKPXfTf4Gp8NFIkmGxFSIL5Kc68d9uNx/JOF5SGPARVnaqURmD2ijicK7cGAGMPXch/bmVHQIAXJWA9DXw6GC+Ck6KqVm8+uKLAcaYvPu73lVfSPUAENIQFrZAA3eI2HFrqYASeXORko+9kNwmD3mVocEn9DNr3RxGM/xPFUJ98JpqoFAoaiIt9V7QvzSqJscl2kUNpNC08VHLtOGnk68N3qouFRvT+oDT1KdzwzGxLyvTvVZF8dstMJrl5Z0Sms1GVHfyuOA2bntMBGcW7quGC06JVB/KRDhimA1/UzgJjTYO8+Yidb+01vRH+tuAfMaEsDjsKfFdkk7SI/Rt1vuJiuq1MwhcdgrQE3QXEHLh51evEgZHYbSXW1rvBOFBQm3JA/ifqjnjvwan/deO8rMdP0w64Gst1cE1mNeW8XKCH/TUZMf3eQdRVa5giiNnnNjRUcuRLuJUsL+VoA1JBsqrlMyBVAZDpTJVl87HlhhDKhNfNpEu9IQxKWi8nd2XGjA0EVXX4rRVsNGhwEoHw22hbfV0h4hRcellP6p400zfwhEdJrNBN2jRlYgSUuJjkD8I3E6ro91W69FMbNm+XbxV0A+ZZhB86ALmRXabrYVsd91GlAnl1zHGLrQKgHs3enRliaOXhALKGQuYD+4NjFKIXxHigMXkPrPNcmXYryIUlC7VPnKZLPb4QAXxEa3oFEQsnA9p2EPRmLI00/q1jKevmCrdVpXUHEvHW+EodxJIdEFjZe9/vdZ88C5dP8iBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entschuldigen der Unannehmlichkeiten. Ich verstehe, dass es ärgerlich ist, wenn ein Paket als zugestellt markiert ist, Sie es aber nicht erhalten haben.\\n\\nIch habe Ihre Bestellung #1035 (Schlafsack Daune -5, BO-SLEEP-004) geprüft. Laut Sendungsverfolgung wurde das Paket (Sendungsnummer BL4410353455, Versanddienstleister Beispiel Logistik) am 29.11. zugestellt. Da Sie und Ihre Nachbarn es nicht erhalten haben, leiten wir eine Nachforschung beim Versanddienstleister ein. Bitte haben Sie zusätzlich noch etwas Geduld, und prüfen Sie bitte nochmals in Ruhe, ob das Paket an einem anderen Ort abgelegt wurde (z. B. Hauseingang, Paketstation, Gartenhaus oder bei einer anderen Hausnummer im Umfeld).\\n\\nSobald wir das Ergebnis der Nachforschung haben, melden wir uns bei Ihnen. Wir klären dann mit Ihnen das weitere Vorgehen, einschließlich einer möglichen Erstattung bzw. eines Ersatzversands. Eine Zusage zu einem bestimmten Ergebnis kann ich Ihnen vor Abschluss der Prüfung leider nicht machen.\\n\\nFalls Sie Fragen haben, erreichen Sie uns gerne auch telefonisch unter [PHONE].\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2775,
+        "output_tokens": 904,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4475.4
+    }
+  ]
+}

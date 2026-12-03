@@ -1,0 +1,68 @@
+{
+  "message_id": "ho-029",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 47,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 619.8
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSqAcKEAgUGAI4AUIIdGhpbmtpbmcSDHYEoPgZ6/GqrFn8DxoMN7ZN6JEIDu6gL3x7IjAaFUHOgSSAn4YY14aRNCrAqwZ0gLS87Eos82qBT3A7oLT5QTvAiHNFT284pe5e8EwqxQbuwMvfpcgKhnKGHimo5kNv3sAAjw+eTdlVM3SJmSIC3XnOnjVaEi0zHio422uYn3Bgyc2CME4H1nYfKZkQJkYCXpHveMD4kb2XLRlmAEmEKD6JNNUv31q9aE3Q9cSDuZklUdJJ0EHSFFRM3uC2hGhhThF6wPdfIs5Mm3QQnGqv5yc5a3co+mAJvqczdTMDBfiUWRUfZIZVo5E3QENLJygQmROdWv9Kh9FnhAH+JogLrKNF/toJcC/8WV+Zw3TzSRB2KF59jCxSqjDVeQausdyUunVC3jSq41We//vGVAhI7kwbx4RnTYO1fMQutZlIl2ka+dEXwGHzA7yTCjSutHNXErizKxp3vaBx0HtpHYhYJeO81Mf2YA+bDXz80I9Dt6ifXnVwMtwrcOLT47z9cknaTh56sYD9YXnUjts9S4dVhE/BwsE4HNDfgHHBQIrD64XIi/zT6V80njWGbA1RR2PjQ+xQpx2x5nC7WrR0ch/FMvQdXw3vCxnmSO+B0ppXICyXma5o78sG7CrYAM0mPMJezPncOpo3bUbYcTZTR1oKW6Y+kUxqs9a2GccqB4Zalmi0q+1k9J2xNcCWp8rr6Wgy5e/jGV8KAQc/2KOBh/mFrFmjoBHsjtJMotlNdfByigXf0dH50Gpnp+cQJd14Tm6yFkcRo44nDMbzViI2W+Us+evZRPEDcuF25RdAI2evjJT1ZpBtWL4rxxWpNs36hT5LpWRRvsLilbkTcGrFBD29MaXOogWioWei81LdaRdo2Jdhp/qgG3OizQptObLJT40AL47bpw+JaQsm4HlOzi3wQuf1AJaDjoGSFGHHk8OxRmVezikHNCOsDdbUVW4gTcNls/nVXmF1gFDa+VVWAYRMpScY3tNsOsGIdNQPLXvwRN01sQgABM/EPshVrA/tCJBUWX04/TelKfJVa3BOylGvOzbBE/BicYItF3n0MT6nwKrAsn50PQCs9Cr3f6ZiY5NzyOd0vwZH06xn2TEECpeOhA7PpdG4C2SGsLLYcxxK5xHTnvLWF7n7Td3fWb//hELJMkv2+kBvqpwF+h2XrQCUS2/vkIHP3IdMXHfbDzoXWJTwAOQZk2kVRNq9+WJIucrBh0QmoI8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016ihH5yjgLvN5JHNhRqWGgn",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Newsletter abbestellen",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 191,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1388.9
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS5QYKEAgUGAI4AUIIdGhpbmtpbmcSDOaqHdCOhO61IAWSCRoMYgVVwqA2E/ipPOTjIjD76cPX+eirkT+W33tS/PmrT07XDoFPh2oIwF08TmHWxGqzbbLSP7meMPTfzUdI16Aqgga46Ry4VXa6Qdt36ZVTfsIR7eAjp8yPUFF7ZWepdeFUISbt0IDmiWaCVb+aD6PQJYuqqUvZscrtxW3iMnJduS30RrAT+x/il+/JzQXSUdk1FqKmwtzuCzq4cM2L+3nbTtoCfhCRUcCzpr55GFFsWL8TcHK+8VbQuezyC9gbsIaAY9RKKTHfc5CCv5MUMEaaAhLkbGEaQEVldcFc7mw5fmPHS+AvxyZZF2nWpbqwqd/nnbnXMKfa6IzCU+fvGwEiv7alvRnzddl6uIXjNzydwj/DqGwzJySfRU3TPKk+WwG2bm+gwB0b5qvi/8X4JPxxzCyqLvwiHbnQs+KrQVdB7NgpC6WLrWJgGONKIxijQLGcJ9LfdPOnjTPEhb5iCTHA0TQMWr4BMOvc8FNHuVoxSg/5S50Var0SMdZQoNEJsS6Mm8ktg49uBihF6snInrVN6mx59PTS8qkBjBbmqjwAtWwLSMLcHdzSCv/REuHBTytgjtvO7n3cf4peZLCQBgCu+VdsSr1fk7J/OOTfosXls/1/0AkWw0pcck3W9zHS2GPcU3434IsxSjaWjZHk4LvXlbw1Zn6q6kCPbgnqcnNFhLpv9Xnq6VLykmUKmUD5UI6k08PAVcpi9/7eWNnsg1usQ4vZ1oO2t7jLrMGmsrJ5dLwwCifaVtlDPcoeP+gO/YCxzjsxHL/VhXO2yEnd+A/pNHj0ou35o+POSMZh11ZTM90Nh6KBIBI+TeonUtO8FADiBNOKwOjhAvmCNnlhhlRtjGTYq57IO0ZQg6ALFOHyxNPLwblJ2dPy6ErnVzxQVMVtFcyQL927EQIzIWMsMXo943o3XQPRHV80NB/lBk4rEmwM0sNdN2+V2x6I34cTPF3TaSQWsoAkYiPGrHAs7ZXDypEISrQTz8vyfOBgacanHtffm8HQ63lNgWuUb0P7NhelHaW8nzGgYrTk4u884OZXb4lKJlmAaAlp+kUAKb4tjMMGxwAnKz3EcnIciB0exVg4jC5hCUIwF4pkI1L+IYWVjK+REBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir haben Ihre Abmeldung vom Newsletter notiert und leiten sie zur Bearbeitung an unser Team weiter. Sie sollten keine weiteren Newsletter mehr von uns erhalten. Falls Sie in den nächsten Tagen trotzdem noch eine Mail bekommen, schreiben Sie uns bitte kurz zurück, dann kümmern wir uns sofort darum.\\n\\nIhnen einen schönen Tag!\\n\\nFreundliche Grüße\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1528,
+        "output_tokens": 315,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1972.7
+    }
+  ]
+}

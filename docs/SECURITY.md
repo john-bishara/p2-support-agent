@@ -2,12 +2,18 @@
 
 ## Threat model (demo)
 - The app is local-only: ports are published on 127.0.0.1, and the API and UI proxy enforce Host allowlists.
-- The role comes from the self-asserted `X-Demo-Role` header. This is **demo only**; production needs SSO/RBAC.
+- The role comes from a signed session cookie set at login (`auth.py`): scrypt password hashes from the
+  environment, HMAC-SHA256 signature, HttpOnly, SameSite=Strict, 8-hour expiry, at most 5 login attempts per user per
+  15 minutes. Tests prove an agent session cannot approve a supervisor item and that a forged or expired cookie or a
+  role header grants nothing. Two fixed users only; a team would need SSO/RBAC. Trade-off: the throttle counts per
+  user name, so anyone who can reach the login can lock a user out for 15 minutes.
+- `SUPPORT_AGENT_DEMO_LOGINS=1` enables known demo passwords for the local demo. Never set it on a public host.
 - Approval tokens are minted only server-side inside `approve()`, after the role check. They are random, stored
   hashed, single-use, expire after 15 minutes, and are bound to the kind, the SHA-256 of the canonical payload and
   the role. They are never returned to a client.
-- Model output and customer text are untrusted data. The deterministic orchestrator chooses every tool lookup, and
-  gated tools are never exposed to the model.
+- Model output and customer text are untrusted data. In pipeline mode the deterministic orchestrator chooses every
+  tool lookup; in agent mode the model chooses among the read-only shop tools only (max 4 calls), and an order is
+  returned only if it belongs to the sender. Gated tools are never exposed to the model.
 - Nothing is sent or paid. The only effect is files in `outbox/`, written after human approval.
 
 ## Findings and fixes
@@ -49,7 +55,7 @@ Each fix has regression tests (`api/tests/test_fail_closed.py`, `test_review_fix
 ### Integrations, UI and deployment
 | Sev | Finding | Fix |
 |---|---|---|
-| high | n8n send used the resume body; webhooks unauthenticated | Header auth; after the Wait node the workflow fetches the human-approved record from the API and sends only that |
+| high | n8n send used the resume body; webhooks unauthenticated | Fixed at the time; the n8n export was later removed because it was never run in n8n |
 | medium | UI proxy: CSRF (text/plain form → JSON) and DNS rebinding | Proxy Host allowlist, same-origin JSON-only POSTs, API refuses a foreign `Origin` |
 | medium | Live mode silently replayed recordings after the spend cap; no timeout | 93b3f76: fails closed, per-answer source, timeout and retries |
 | low | The Docker demo started with state left over from an earlier run | 44a04ac: tmpfs for runtime state |
@@ -64,7 +70,7 @@ Each fix has regression tests (`api/tests/test_fail_closed.py`, `test_review_fix
 | WhatsApp sender | Number matched to a customer before any order data is used; the number and profile name never reach a prompt; profile name sanitised |
 | Replies (taxonomy dev split) | Links, markdown/HTML, e-mail addresses, wording of the system prompt and periods written in words are blocked |
 | Knowledge base | Citations must be verbatim from a retrieved passage; numbers must be in the quote; abstain otherwise. The KB itself must be trusted (poisoning is not detected) |
-| Monitoring | Role-gated; audit events hold ids, outcomes, reasons, timing and estimated cost, no message text or contact data |
+| Monitoring | Role-gated; audit events hold ids, outcomes, reasons, timing and measured cost, no message text or contact data |
 
 Held-out failures of the taxonomy evaluation (not fixed, by design): [FAILURE_MODES.md](FAILURE_MODES.md).
 

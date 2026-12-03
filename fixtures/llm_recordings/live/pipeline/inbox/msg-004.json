@@ -1,0 +1,26 @@
+{
+  "message_id": "msg-004",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 167,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 440.1
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Your order #1051 (Stirnlampe 400, 1 x EUR 24.90, total EUR 29.80 including EUR 4.90 shipping) was placed on 30 November 2026. It is still being processed and has not shipped yet. No tracking number has been issued so far, and we do not have an estimated delivery date at this time. Once the parcel ships, you will receive the tracking details from our carrier, Beispiel Logistik.\\n\\nIf you have any other questions, please reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 980,
+      "output_tokens": 410,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2267.7
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "message_id": "msg-007",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 187,
+      "output_tokens": 76,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 764.8
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS5QYKEAgUGAI4AUIIdGhpbmtpbmcSDBsEYVkwZEA5T47E2RoMEy4HvmPG7gSFR48mIjC2zutOG2S2nEXAQ3ak7sQU3+84nSYlqeXQg6sbKQU4naTIk7oWmTQ5+HuoGFJsgfkqggZlFeRqllNhhid/Xu29jbVKw35YClvO0DDUW4QTTavWglKTTlo26ontNTCpwUIh/JujPfwJPKdtxdOoJcJpLXOQ3cNv0vOx6z8+oYULk3+8n8+esHZKHLMcxUqginhIZXpTHsj6Jj5BFjPt6MVFwb1wo2a9Vzk3XtJKjbUesVgII+6u7HaZOSvRJFHmkIj7vs60TmsXAgL6CqswXLfV43dWC6PJ7Bb/RuT/uTP64h1gQbNtYWBMM+7UnZKJn7OYM/v/F7g9G4hivwFYekc3CBV0OPSRGJLpc5wzQHF2YlUQszflv/PgcfTF+QmnMTYtYMRNZ5knu2hW3dl7awbeqaXcGCXzZXbTPe0dWjT63TXfoqjDIQsSBtqfHyryffXgLQqdIQ1Yhn1U5+4r6KPDzareEBa7AvGJwvPBWJt2u/zSvd5hIg/7idnXipJnhRefxYkefU9JBJRDYlDYb7cgBEDjI6JTGfy19xDul9tYOzyy6+ow39ecyMwi2v+hBJ6fQlR+jHdSkF/XCx/A2XxLbKV9fDLqi7By+gKTSCkFBf6gw5ab/z+H7S0435qKn3lbr/VAD3kZahXCWNkGL6upEWdRcKFOkeH6WCRfV8Wz7+BiuOTIOayjcp9rZ7FEMZ1c7JJe6YihKDy85YedZhwaX1Xe5QRrLY+GHmIgRuWsAwmLWPGKNRufQoiPY5oUkkoCpbmNw9EFE+DR0fmeslPmA+8ZqPLjw+aXuXD8xvOtsYa09mzHpLW0tb6fIs/5LjBm14nCcui75NSNDhA3Mw06Pc5hZEm4xhuHxak81iUA0cgOcKTi1G7QiVsUDAE8sN1FfhMuPf1C0rS3izjwjw9UweouCxeoK7Tb1jwyLxo0vY2YUETn9PNKtKyYTW7SyVV2wmXqbFQahr3t4bTxea/20/5HmyY/AFlYbJGsFjsjgZqY/HdRQsdBK363vybNR4Y9ud0eRgrqmNouft+96N5Zitaf6jn4uWoTQQBzlYjHHoW3pgoupQddWyT4KX0clgRjSO6ebRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018e5caKMZWWkgM3hhjivieS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1039"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_015tiXgdsCwq7o9NTHSSHAQa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "beschädigte Ware Transportschaden Reklamation",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1310,
+        "output_tokens": 230,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1281.6
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSrgoKEAgUGAI4AUIIdGhpbmtpbmcSDB7RDUSqB4TzHvl/2xoMA0h525r4zRXkwKxyIjBhwU67zMU4SR8YjiWW74d7v4NW8Qke3ZY8rRbkHF9X809AOSwz+6FL8sGx4x/+SNkqywn6ybnnuyWNo58V+964T2EMt6ixookhK+mY87aS2r0Hv/uUI2JWWBGb3hqUMuRsbis+htzLq/E9KuZWKe8/O6kt4vP4gIDg8OBvlRecXfYASh69yy/TxBEUqPM4yyvW2wrjwDD9GOaRVQ7lP1TUxom+3TLS1jVMrVhJMUTgrJpLGH8omdOCmTBXbTrFB5+EDsw1TBqoG8WApDCM34vXuX3t24vr3YASg5M2ECLJIefiJP/KFi3X/UPLlZype/jDIYXnQOd0UXPw2L7mZ+pHkNj4QID4D9mM2JqGRtDcQNihmeaI9F5pFcIj+5uxsCNiMiOzD6nYZ7Qu4crVnryPvVPkHYMq9L4SEjUlfTaxdibVixyP/EDf3R6uN6qZ9KrH4MTJ9XIFlpS5ERvWTrn1PAVPZAEJHPRvAUoAvPZUJd0cqxDdWGZ1M2GWoEPXtJ/3T/D1qgmlXluS06szHs7Y3jtxawXEjtrTpsXckHsUuZTpfOXuJ4csj3WteHSlC/ccOSoB+7Yz2txqVNzxfQlrYUNLpUlDQR7SXrWK9B4SdmFl1TD8pg2FfuPX96D5NsEEgNTdfEf9oVvD5drb3uaGQbwo5GYMFqEVBuTri5BfA2K2/T19p10+5MGSBvyZB/ual27hXJTydU/fliGlJTkrGknA09YYtPW8YzEC6i/HuvnBRcPNAf7pAMIdSRiFxVv8pJov54AjKzc2lj+yVs2wBzKo9dNjQv322fO4VeX0cHI9ERSyEqm4QJqKF3NDVjzq/nC9VC4TjcknW4P9k2B6y5CEE8TDk3YYm/kEkYgyfpc7dC2ZcCio7CfiFsbHWnfx7e+ofJW1dH2ZTE5rWZivYRM3XFq7fNHu/XWB93zB9w39vRL9pNNrWJ1EKQFqREw0eNMobVP5Jqt4xeiCI/Z8ZozhibVLTHvLDRvU/3hn8I2VxGOFzxZnCMtoidylB5/c19D7gYobpwyEK8V+iOKpFplibDOLvZVjrxy9pQPTklhQY1HEWMBAk7Kt6AaC/0krb5p5DEbRvwlLGwhCHQ8c8vHDAs/LPmANG7d6FcOEb1L+ezxQUiMPQNQ/+katsPbiZLS+QG6remZjDqOqwYZAnYRPLBxwjLdJOAyYRBOMbgDB8JfeC8CY+09MWiRogiBWFDsZLlba4sS8c/lB6evMyNPXIMThUwqTN8IftUv5dONPwHwJw4BtSqcig7KLC3aedtvpWF9N88wkoZ6eVfn5Z0+wpeXDrDIkC+F3bAatL7V+kTZcczI9pizQWhKoxlNf/FYB2N9j31XcD+YUNE9sHJb2v7hYgKKqE7XHeA9kD1fV00/IjoPdL5lIZy5HyDX5Q0R0pkDSrweiO1YLBmmNrJebo5ygI1jAKxkFgxTzvcibnNha2bZh6sfRWEabXWESCrJ/c/UDguEjIlj3GeGVd5dDE7krlloCOCyjvUE47vqGE8SxgLwcAm8cCTG6aenI2OteJgLgoglhJYVOSRi8dKm+08siTvVUS08QXtBXP6CI7MIhrCZu3iQ5a2NUEuzIpWruN2qH+FVv3CVsmRZnuotJhKDnFXmZqa52Ju16XPneWsf/UzmNcd6Oer6TkVRqhWvLojqlV/vjo3AWdsruoayA8jsldRoQUHkZNiQYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LwxJaKCQ8Qrm37pQ1oZYVz",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "defekter Artikel Umtausch Garantie Gewährleistung Rücksendung Kosten",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1993,
+        "output_tokens": 309,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1894.2
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS7wkKEAgUGAI4AUIIdGhpbmtpbmcSDGLYzH0cE8zEmdsoUhoMjHWJIOdcA1ME6dlQIjC+iLEDKX0rj+c58viY0F5LqcWwquo9J2aXbf4c2qQa+Gecpi3zXB9+aS+No1i9K1gqjAnkkoUmj8nagAcUPuRfbZbNqbg5+f3O7xynKe450s4ztfdd+s0ejqgJV2QxDbLwY78n2AMjYddTkQCkAroaM9lFFmBo2Rwfcf3M+wQyPa++9fHE67kHu6NbikaGIxoCCJWM3WKtMhFyVuq9kcOcsts28NEAF204PO4lyhnH0kV1H9d3hA59od8oFaZ3xWnBUzbsjQ1IN/HbTFsWPNRR27RUWn4khZZBfFvtlVXX2aEtzCKKcQuUWS0VgG9Txl3cx5bWYub0EXRrx5OdggIFq8+TSZzSUtBaConqYtRbtEvefbmIdEqvBG9sXerkcaoadTrCViZ8us+ok4xzFIHrFAn3UtqiRJ9GJj+izyDpq74Df3UXDtU1eqD7CikpR/3eAIDn/O1CQsvohAToLYBegmgh9MzHJ2z1VHxEV01ZtrfDm8zZSOjCC3HEklgvs+YOC/0fSRwWzEiBSvp63ujJ1XZhBlEiu3nQ9Mg9GCfV27cif/asF8/8irGY6wO+D7PRPj5gNKnKTKofyh1IYNRhmyud52AZjRpcV/HXe0zB4ONnUWjRJQ1T0o/OmuQ9QdEV+qNNbpsdxZn4qFzvmQdaF+cp/bfN63Imdiai9rq5LaxIDIJsx3v3Aa2bblPfrfEeBTWl5ImU95YwSSfQetbso7C7DfnEg69bnNAHjScgZWSlHtAd5aNT+wc003d+uplRopoS2UsJtkEW5Nu04edLUu91w3ZQJc9dZJqZeMgToDsdodJeCMUWy5guesyspNkpbvPnlzq+BiVjt2eATgCfylI5MYT7OTS8QLcsnzxY4i/Ic03rwBS9JIo0mpVJM4ZSneT1KrORDxAny96c6jbhw8ke/LRudeJvlgxNuLOtdmYFqAUQ4/xcqanjC7aNn7xtdXK7IjB3c/86RYX/wCulO0DrVj5FpkkbBzDw+Vjhl58A+vjU8TrSWuHOtOjvLNoz/0hCbY9l/tEA6WAaoQX1AdZUAnsPrEcvHCOqKWuxmkzcF5bRKeAsSrQcrhsQyRH7HY01Yn/wVI0IatIj8KmGRsAZhzuNGluDvic2RWL/Ghn49x696eT27x9oPgRfdUALaxy2rJ/HsaDgAFbekj6Zv5PEKXxxlCU7GN7A/sIP3H1TG6+2VaasG73TWK9gSJf8DnXzi93NYqXGGnYYnmAk69AYgIonYqx0Djnq1XktmaWFnoEJ6AyMHWUtOtzywOBVUGq60I6nuqkoO9qgxuTH/KgLJOQGqvHAbDNS0bwAL4x007NsKCbBnZ6eJ862xw1qv94TvnAURGXM1KcXHhF+6Oa1tGxkFHyG5hU8ren8L/l/AxrngW9S8GvW9VTN2j8ds7Uhm9QTE4VxoHNg2yHYcqHdz1G3+C8eyiORgtYG8Odci+hp0wBEtoJ1huQPtOwVtXRSwlmOQ7bRXtgnD3OKZRUWDrLjHPYsXbO+9TV9JiTx84nQeq1RfBg1OU2i6JWCQVJwKS2BNWkJMfZWlNpkjOjFhD/kCFK2jqVLsO3QrPPCia2raLglPunSbCY1b1U7lHc99XRhLMO36ziE3hoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nes tut mir leid, dass der Trekkingstock aus Bestellung #1039 beschädigt bei Ihnen angekommen ist.\\n\\nBitte senden Sie uns Fotos des verbogenen Stocks sowie des Pakets und der Verpackung, damit wir den Schaden dokumentieren können. Sobald wir die Fotos geprüft haben, stellt unser Service-Team Ihnen ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Danach klären wir mit Ihnen, wie wir den Schaden ausgleichen.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1039\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2677,
+        "output_tokens": 477,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2558.8
+    }
+  ]
+}

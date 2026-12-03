@@ -1,0 +1,85 @@
+{
+  "message_id": "msg-015",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 159,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 443.2
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQShgYKEAgUGAI4AUIIdGhpbmtpbmcSDFfMriqFQnrgCcmPFRoMY9/EHw1KvENe65YNIjBMWiskz4MKkWnuaS74waYmsYvzqPFdzjQK6goZ3GjPg+WiaXd/ldBu6tjl/EntcjQqowW0YFXAjU0bDBf8abScQ8w5aL4QMiXWepODZoRsxtC+X7BsHqBwrejUUIw8lWv0rQer+3QSB1A3+PDcdS+y8b07yz8t3MMWllNRVtYkAVf3hsXMTeGZpWuHQW5EbiuP5UrtpvQ9DXivBpBKGyrF2S2oXPJFc68CBR6fr3gDb2BR3TwxzP29+oMDni+1CfK+uhuzz9nvREfWkWa3TAwNesWJvga7uls32oi+g18zuw4cAEV5URXPmGAnSEhCQZCGq252uRlPoqY0PapfMbGCGn/0hFWhjbOtdwjSpqoXld5PnBYTZH2zWLQ8OOxh7tg+s8VSY1AcaCURpL0oeCSG6YNUxbw7PVTGyCYz7fJZ0CCWvu4RoW100TZU6TZycB6UALIbxshns/bCTDL5+NTmeOLwq9JUJvFC+UYlJvKvhZU8wzSnRVQ4ZU96Pdq5d+u8FtSgM+AnLqn7zFwPGcdDvSEBTuJtx2I3USZn88c4TVbFmbhUsCuFj/1MAijsXR7xh94bbdSN7uvFO40aumMfnH2PVgJW5Z+VDns6ZkIfaRTEBuof28LF2nI+cG6EMPkCcUnHWoVQ9H7Z24QJP482MAHFuCtlwLEI8p9GUNEapsGeCTdbYS5/lyT9XZZOHuP25cmswOZGPYYlFvQ6EGUUl66jplI837uQRphBOszi5vyF4uwtDQQVwn63AGTup0MyJU9tPwG8YAPvVQ6eqEP9CFbSYK8T31jNCT5MrXjR4pCL+/VXUgJi6r4saoQ09mr2N7CzRBdpFi2fpyR7I/is9AxayUbSdEMxo/I+BgjnB6CtYlx6+ci63EvsuNmOTH+3Y+uLvgUV9KNf+LBlTvPsFu8KlpUhlKlsJUrut6c+qfUaO9fg6gYZdKHkX8m1zq/O0MrvCLAYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CFyvHRwwvmoTzaqB96P827",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1013"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01MfriRpxQ7z8Xkr6NR9oZNt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return window refund policy"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1282,
+        "output_tokens": 160,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 934.8
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PuRm7MvnWUzUaP7W8haV87",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "placeholder"
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2065,
+        "output_tokens": 732,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3876.3
+    }
+  ]
+}
