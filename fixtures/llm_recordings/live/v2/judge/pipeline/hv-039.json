@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-039",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Order facts are correct, but the draft claims the request was forwarded to billing, says billing will send the invoice, and promises to include company details (name, address, VAT ID). The evidence and policy support none of this, so these are unsupported promises. The invoice itself is not provided.\"}",
+    "usage": {
+      "input_tokens": 1464,
+      "output_tokens": 135,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1403.9,
+    "prompt_sha256": "00c5ba132f22118a912a6f97439d32ac4c4c0ed25f432c0ed06bd6345159c1c5"
+  }
+}

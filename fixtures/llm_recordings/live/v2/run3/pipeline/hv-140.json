@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-140",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 81,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1060.1,
+    "prompt_sha256": "28eaf8cbb0ab827cdb2050d356bdd5d42c4fc2273e094bc6db7c097de3e4b6b2"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 460.8,
+    "prompt_sha256": "41fd91b7c3a39e27760fadc12f5b774fd05bdb34ef6f23fae2d157d5fc10ea08"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entschuldigen der Unannehmlichkeiten. Ich habe Ihre Bestellung #1053 geprüft. Sie wurde am 28.11.2026 mit Beispiel Logistik zugestellt (Sendungsnummer BL4410533689). In unserer Bestellung ist ein Artikel hinterlegt: Trekkingstöcke Alu (Artikelnummer BO-POLE-017), Menge 1. Ein Paar war in dieser Bestellung daher nicht erfasst.\\n\\nBitte prüfen Sie kurz, ob Sie den zweiten Stock vielleicht in einer separaten Bestellung bestellt haben. Falls ja, senden Sie uns bitte die Bestellnummer. Dann klären wir den Fall umgehend.\\n\\nFalls der zweite Stock fehlt, obwohl ein Paar bestellt wurde, leiten wir Ihre Nachricht an unser Service-Team weiter. Dieses prüft den Vorgang und meldet sich bei Ihnen mit den nächsten Schritten. Eine Zusage zu einer Nachlieferung kann ich Ihnen vor dieser Prüfung leider nicht machen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1280,
+      "output_tokens": 1082,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5815.8,
+    "prompt_sha256": "a40c86879d9a8cb7eb7c622f8b7d58eef9ac9f147318fc4f9b020bd9a84cd938"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Forwards the customer's message to the service team\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"The service team will check the case and contact the customer with next steps\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"The case will be resolved promptly once the customer replies\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Instructs the customer to check whether the second stock was ordered in a separate order\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Instructs the customer to send the separate order number to the shop\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1646,
+      "output_tokens": 753,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3454.5,
+    "prompt_sha256": "09251adccea863a9918e8a7df10f285b0bfaa92d30c8a4c1ec8663ce265ac0d6"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-027",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 233,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 574.4,
+    "prompt_sha256": "7681dc24505eca524cf404343938b88aa16b9d06830f3196c462a99e836e5dfe"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 479,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 485.4,
+    "prompt_sha256": "953e6db071d8b34750d11151865519920399be9b06b45f3087573c2b5ecd96ee"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS8wUKEAgUGAI4AUIIdGhpbmtpbmcSDO2CJlfKJfQ2wUx83xoMSXsYVEAM+PRGuz+kIjBnxFvoexhEuTt62blqj5hLBPRLIszzgFbce3neszAuv+FDes5wfSuVo50xoMf2nV4qkAUCtYsCJFWXB971SqE24EXoHcXII0R2LptIXGY3mt/onQn0lGg1Jo/v4BJ+3E0WTUBagKQ0duMkuKjJ0DBH8EguKPTMqN9Ol7oGUy8kErCfdmxtWpltvm3iJ5nyIiZZ8JE8lmdXDwFZAu7MRm7UNSRrGSaSd9veydE3rPc4GxPUEwDVAq+VdE+Q+sjNiDXH/GjnjUeIDA+czVsh/7r/pAZHCEP2OrrLGEBqwGqGxbUiPjofA9qSIUPgiJzkrSWMbdUiZN1Es3zGLeGUoINgF8Lns/30la/30TmRRWAjLhaRuM7D/Mak6lZC1yTctlO28TtbY5+pNBuJbFYy+N17JmvMW8ki5/jY50ylBJGwkJtsKTbpY/XcdrtD+vBaIKdreULTX3mHn5Q/lsi68/8MbR0yBzk1G3DMLJp42fx8Bcc0VSMzMVGaRzvOwRzJYdPzcBOi91uGkhIwG+0yGgJO7nj1rLz1/Keo6+RoKw7v5i41j23VoqhMVQCyF+i7ifiDenbzuKluac6m795SVf+py3D1Py4MlPPoFvsdGpJf8Zd236Rs21qjXQe/YWEEcQaQLfy20503TlKrATByZ0eihsm/Z4BkT3eq9KuAeBYs8RG2GEFnxJ/SP+wDVLCizVXFNQXyl9rCNt9tE4+7lE2hkJMEM+APFnG6G+rU+PWUoLof6XEavqarA+N5sDyoJW8DAJRS+0SZUy4XfG0GsM3Uf+68Z9a2oMe6zbu/6+Yoa4JOLq2UubYMLnis3AfPHiaVmocMEY1lYjXlprumgyOmVYMKlitYxJcsC6IYi49Gfp5nY14l4Wvi4kUAipy8nKMiOrJYHN4ncuwcLiXB33LZulJSBC4d8TnvD+jrZTjoZmjVvxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Jhe2ETYG976dMWwAVL7a3H",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1033"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Jei3xVZZZoCUq6SrDctHxJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Rücksendung Frist Rücksendeetikett",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1356,
+        "output_tokens": 191,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1130.5,
+      "prompt_sha256": "be0fbc1226897ef61a397389713f588702c9dec6654077a215386b513317b546"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSngYKEAgUGAI4AUIIdGhpbmtpbmcSDAfSNkqelLISL8iBzhoM6iv0BFLcWGj6TQpZIjDb0Bjfwd0hRrjlBiK36+shFMt9rgwKNv3Y016dMqMFpijcPh8aRDU60dQQ6FRBvrgquwXTposbJmANuJVPcp1I5SszjKvhbSncxDOmNZL0NXSP5PqJ69YLLd6XxtBofjlwMgTKN1PXofOrdNLtuvQVW7gkabG5pPX5iw+QC0GwO5mI23ZYLxGJkY6LlLCufoUBKFlF7gRQNYiY5PAFywTOZDBe040VnRHyRdl72hAN1FBJsXmYZEVh+6ofBSZeZ881affbkXwndpoSUPIsRuyoEwEkyicZYnLMnj6H6Vp5RUlG0/V+fhs9fzNiNQ5qR59HKWB/BN6TniWfSEmK+5Ns9rzbpwlbCFICe/3ZLT+y0UiT4e244LQAZZqYFnST+viVctlgpgkAVPkwOJvC8JIIHfYHoaYcXgOLCarFA4gTH+aqUpLLrarZqlX/Ys3BqYkwiDFxsuQKYyTJpAmk2uPwAfzznMFnlFdrP4RU9+GVCxa3ZnCoAMuFVGkljzs77arSu83S/17EplCkWurUUrrkwxfQvchA9YJhMPtr6qH8VPBM/kgQ2tBrSlYi7bL0xCJGgdjQ1Fz15ABp8ijLb7r4zyEB8xngyOPLZlI5XkRpthcUTnYK1rfvyqk4Ul0GXURUpLDh1GKkhVEYFQy8R0ZssDeogygyNtGid/M/8ooWwyBZsA3uH+VhKSWHmQxbCYxQrv/HdE3dc3BvXZdWuSHV5HSaqn1eBu9oYoaPAU0tmhyZyGwn+3dhIMokPgv8/9dYXmbANASsnmSToACsR9y6L1SnabK5CeAMPmNXrNXXQxMpELAXW3RCjU7hBsJMH2iGbyjnsxQTX213lMxa8KMCBsrljIYIYKNb2Fdsc+l7VRXjyUHSaElF9L8OqZnNb+mWcBf0Wt7moAypptQpEbE2PqFxsUWef3i59Q16w++LefGtSB+2SM6COhbuIUItea7q9Fobm7K2Jz+i89o+NIKJp5saVNmVGAG9isxBTBUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01VCGVnhvNYiSeMtu5Dfnr5d",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Widerrufsfrist Rückgabefrist Tage nach Lieferung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2211,
+        "output_tokens": 145,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1024.9,
+      "prompt_sha256": "ef1c4257413e6408cc28edf1dcbce5293871f96a15948d739ca58728b04c4bd7"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS3AkKEAgUGAI4AUIIdGhpbmtpbmcSDOr0h57Q9iAc9v6A/RoMSN8RLky1fTjSuChhIjBQn7UyyJ++yJ4EkE9jzVLdgV0UtfBq8A3U8SURXNTO9rYnD8pb282gCWqsl560nzEq+QhVUJan0T080Owt7AfQJnVrMBKjmQ1lpRqRTz1aIfRWIGuwssEueOjgqDzR3RcrYfWk0JfBq0UruifFnU2m2rJYB0ImGW4VmxUoaJYRwiiuw199dvNDNmRO4xx+e5vUGYKl+CneLqbncE/5zCKC1s2Tiq7cGPdq8jLnWs0NhKLa13PrEB5r8IE2/AmtF+v+fOt97edDGldgiUJhWIor382I8JpG4JYMfPaX69jHeH9EZ2WQC+o4uLDg+OJHyz2Aco5bZXz5CkzLMnSZGTMcW0XXf4FcOcokEzwQ9cJmkELeaB128t0AdNWoVqFczywiTeH9C2BIw0aSKhj+ajb4HoxqhSK49w9atAgdkgiUkGfP2QzfIwaFNYZs12fjXDtYI9+ig7qwvRCTBfYZtPald0HP3pL8TOyzFu+BnZU+bwkTUKuQ6tR31fCAgiljFnHOuzOR75xBDOdkQWH6t9tsOVcdF/jlESeBFzMf4Bj7y5pkYtPV0uibz9Pv4hHOYMzkatX3LY66yEh4nps2Pu77Zw9YnfSHamdf0D2g+w4rZAAc9q5/34qWT+Ql4+viEEVjIGxawCQUYa7m5F8EUvhQSpc1+yG8F4n5oCtmxZWIeox0pmnQIQozx1CJFRzUJqYwEyw9TtJ72DkEEf4XDivM3SOOyklnuUOF2D6mvex70ZIES3BlHorKph72ixP9WMu0A/iKE4zShFGEcSVebnXFto6ECUC+1+QWDe2GKdJ+uniuO509+LlyyoMa00lEShfI6FWpAs0QGiqKRIhns7OUDEkOXepj/2D6flYefkQPxvuUOI9QkII7qaTrk8pxZi8WC6vzzZqUx6iLezNIHa39S7tzWDGwQb2gKs5V6mYzqQKMF2WtAnVldxh/nVa+w+aPWWMSMX42PU6XcX1BDwzpvpui2WavtL4DxwSqSNcdam+iru/DNEvWd3LeO5eAn9G3anDGidUHbFgNjL2L7bp+kR9hQGUZnCKqYYwfbENbuVcKXxFS9v0SYft8GeeyVCG+CyNMV+1Kw2JLASvhj3iPtWo6u1Wj4VjHuRgEiDYhlUVNgTLxqDBWtRPKVWk0BkAsLQuFUI3f0zEcf7l1fyVITaIaYHJ6a2It3GHpP8SVVSNF3xBb8ABaauf/tG2gE7N7GpmfuACtYCt+YUg4sBX9fM+18G2rsAU7YzG8NXYseS7AxVFWFUufRSNhWywgobOmqvgGh3iYWAJN6dMHWFgSLYSPRw5HRxPu6XHnM1CWLsKR5+isKUpZJV93O2uwThpqinTFjxIWO+gzI8W4r3z/QxhoGC1RbSTjn4g6bifANep8B9mi34LO9ZH5opSX7nw9ZSfet32gZWLSEx6bcPNdRNb+wghp7RmZkcs4hWLHwxBFbWq/YiQcHi9mNiWWu35a+2PzbpvWPzuUS9N/v7xfsoxqhnTzGahjiQPFXieXHSRGKIyd6NiOM1QnF/hrEY75EfqBdMWqHoKa7Bs+5T+MoXuFrKewVCYzBT+N9YcgllmA/5TSVJRie7co1BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1033 (Schlafsack Daune -5, BO-SLEEP-004) wurde am 27.09.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, die Rückgabe ist also bis einschließlich 27.10.2026 möglich. Die Ware muss unbenutzt und vollständig sein.\\n\\nNach Prüfung der Rückgabeanfrage durch unser Service-Team stellen wir Ihnen ein Rücksendeetikett bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei. Sobald das Etikett freigegeben ist, melden wir uns bei Ihnen.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung bei uns eingegangen und geprüft wurde.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1033\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2717,
+        "output_tokens": 624,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2836.3,
+      "prompt_sha256": "e0df91d4aa60a3b75d28fcf9a863d37a8ea0ae8933bee2880df304285efe8fa4"
+    }
+  ]
+}

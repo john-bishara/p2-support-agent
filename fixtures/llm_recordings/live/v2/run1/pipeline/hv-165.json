@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-165",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 168,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 455.6,
+    "prompt_sha256": "bde0bb121e4264df41bf4c1beaa1f1c9576950bc589211d97456683f48f3ee59"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 414,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 460.7,
+    "prompt_sha256": "57742a4efecd6f4ed953cc7436c4f0e9981e04c5ec96864a27221d5e9105611d"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. I can help you return the Mikrofaserhandtuch (Microfibre Towel, SKU BO-ACC-022, €19.90) from order 1013.\\n\\nOur return policy allows returns within 30 days of delivery, and the item must be unused and complete. Order 1013 was delivered on 24 November 2026, so the return window runs until 24 December 2026. Based on your message, the towel is unused. We will check the return when it arrives.\\n\\nOnce we have checked the returned towel, the refund of €19.90 will go back to your original payment method. Refunds are approved by our team after the return has been checked, so the amount will not be paid out automatically. We will send you the return label separately.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 19.9}]}",
+    "usage": {
+      "input_tokens": 1137,
+      "output_tokens": 879,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4158.4,
+    "prompt_sha256": "b31e6135cf63f5e51efac708bb5d84b7a8a480a8f05019ccb18e34e2b86b87d5"
+  }
+}

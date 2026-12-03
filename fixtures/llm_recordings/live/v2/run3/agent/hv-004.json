@@ -1,0 +1,104 @@
+{
+  "message_id": "hv-004",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 297,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 509.0,
+    "prompt_sha256": "f1ccff9b4def0af1b56df213bd32920951b8ec686c9e0dee4264cb989bf70906"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 543,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 458.9,
+    "prompt_sha256": "f7fa8fa6c48ff98cd34db871af616f94ce5282e8426af98e70657be1edad89a1"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS6AUKEAgUGAI4AUIIdGhpbmtpbmcSDPkEJw5UNuFIGUwg9BoMA8D3LnNd3hojMs3jIjA/6r21RUgI78JLVopQvBtf3Cme77ZnvKRn/QRJkO41/h1dYHHpMP3ZAK4ji1qNuXMqhQU9JxzCjn1kJZ3d/ndbZ8yISCuUWFH8LzW61onmmRrEMzyNRtqYsNVMo3nFIrkFWIMXys3wu0QtGrCMqZMb1uKaUOira71+C1627ya/+2/RnSdI8bq0TZDEdhkGejHj5StatJGVqwSX7DYIP+8MtyRRw4tYBrE3dEvAnTlL+9O7HpwlQ5Eobb90fa92p4cjvy3dzj+JbkJ/3Wdr9asetu8NmFkLltY6Oe5AW06L+NqxzISfbbrYkizaeasdIm7QhG2sx/HOYlwf3vyWRhI8KNfRlvPaqimAKBqfDA5z/kq045Dt5DmYC4TDmaPd5Ryy5KsNrXSXtvJQGrQXBgnisSyf3aKM2ECD4twt4Uu1uK0B2a2KLR5VrdPm0jdE3urAA9FmXfvhsfnHkrF3iJX7OQ1/AdaqHpmxfUa3MqJde2RPkIEF0mDc9XD5LqxIOZBVI3IlJFNKhgDXkIs4jbqzzq7FD66wvmqSKHY1lvJVb/5xrhlFIte12PTfCPQA1BRyz+wVmMHj75iJtxZ99mjPyhEkoEYm00d7DAEnB1f1RhqZJ0tXQLziM/s3AW2mMQs2D7qLqyIAAQxU0T1GPL9ADI+7yRsuxLYuE7gWW1KtPTPQtCs9YAcKridaVcxpxs8OZZxcNUPFdHRJHffGpsieIcehxEORJ4nmzf069pULCoz5SIHDKE0qwu8B+JYIdi/CcwPmcY36tLom+bW6Pa8DqN95nMMpwi4FuwogWyhssCbyE19glepcYJOdz5yy9rYjGxkfywsMMNbF7CQZMFSl5l0ELSewlOdl+X6qKNQUJGZSlSi/N1I8CIm+0wp1+dE5xDvB6ZRzxyus5Pnr8QWdJomgPhQOIm4YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01T1RECRekYxsoU8PzV7VM6K",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1014"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01XSf3nzVZxMFsy9uzeD9EnD",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Widerrufsrecht Frist Rücksendeetikett Zustand Artikel",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1420,
+        "output_tokens": 197,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1319.4,
+      "prompt_sha256": "f7bd05dac68303898871a1b106ff50484d8cc9231cdee38aaab18faef19f9f60"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Bestellung #1014 (Regenhülle Rucksack).\\n\\nEine Rücksendung ist innerhalb von 30 Tagen nach Zustellung möglich. Ihre Bestellung wurde am 21.11.2026 zugestellt. Die Ware muss unbenutzt und vollständig sein. Da Sie die Regenhülle kurz anprobiert haben, prüft unser Service-Team zunächst den Zustand des Artikels.\\n\\nSobald die Prüfung erfolgt ist, stellen wir Ihnen das Rücksendeetikett bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei. Die Erstattung erfolgt auf Ihr ursprüngliches Zahlungsmittel, nachdem die Rücksendung geprüft wurde. Wir melden uns bei Ihnen, sobald die Prüfung abgeschlossen ist.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}, {\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2336,
+        "output_tokens": 831,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4044.9,
+      "prompt_sha256": "68dbca264f01e7cd85c7bf5a4db0846660ce263ba522b0cf6920f19fe75524f2"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can return items within 30 days after delivery\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben.\"}, {\"claim\": \"The service team will inspect the item's condition before the return is processed\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"A return shipping label will be provided once the inspection is done\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"Return shipping within Germany is free for the customer\", \"supported\": true, \"evidence\": \"Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\"}, {\"claim\": \"Refund will be paid to the original payment method after the return has been inspected\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"}, {\"claim\": \"The shop will notify the customer when the inspection is completed\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1515,
+      "output_tokens": 1161,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4609.7,
+    "prompt_sha256": "bed0aef118aac641d21e181a76b5c3ecbecfd8de4646c02def188d5879ba0627"
+  }
+}

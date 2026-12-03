@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-031",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 463.3,
+    "prompt_sha256": "c7a8c701463afc31d3ddd1884dbd5190383e8fd859f99e3f3650d94ff2a0b959"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 511.7,
+    "prompt_sha256": "a92a79e419328c2621c6021094b3db95f068d4cbd846d56fea8b8a6abd12ce31"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nthank you for your message about order #1015.\\n\\nWe have noted that you would like to keep the Ultralight Sleeping Mat and return the First Aid Kit (Erste-Hilfe-Set, 25.90 EUR), which you have not opened.\\n\\nOnce our team has checked the return, the 25.90 EUR will be refunded to your original payment method. Every refund is approved by a member of our team, and nothing is paid out automatically. Our team will also confirm the return conditions for this item and, if they are met, send you a return label.\\n\\nIf you have any questions in the meantime, just reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1015\"}, {\"type\": \"refund_request\", \"order_id\": \"1015\", \"amount_eur\": 25.9}]}",
+    "usage": {
+      "input_tokens": 1268,
+      "output_tokens": 690,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3469.0,
+    "prompt_sha256": "5be3cc0589169ba89227ce5506f208896ca0473358f782dbe61964e247536cfa"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n{\"claim\": \"Refund the 25.90 EUR for the First Aid Kit to the customer's original payment method once the return is checked\", \"supported\": true, \"evidence\": \"items: name: Erste-Hilfe-Set\\nitems: qty: 1\\nitems: unit_price_eur: 25.9\"},\n{\"claim\": \"Refunds go back to the original payment method after the return has been checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"},\n{\"claim\": \"Every refund is approved by a team member and nothing is paid out automatically\", \"supported\": true, \"evidence\": \"Nothing is paid out automatically. Every refund is approved by a person.\"},\n{\"claim\": \"The team will confirm the return conditions for the First Aid Kit\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"If the return conditions are met, the shop will send the customer a return label\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"Customer should reply to this email if they have questions\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1327,
+      "output_tokens": 1547,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6858.8,
+    "prompt_sha256": "ee7c0047e00434dd2f10b8ecd4083669811eb6c969221e11a7a1674711a04260"
+  }
+}

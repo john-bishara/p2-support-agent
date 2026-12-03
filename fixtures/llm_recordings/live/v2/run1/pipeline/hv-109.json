@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-109",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 173,
+      "output_tokens": 67,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 650.6,
+    "prompt_sha256": "4563d6931c76b063bb9ba578d9eecc8acc481434b715e29fd673094b8bdc97f0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 419,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 453.1,
+    "prompt_sha256": "1d95c8b3816c7e062954c02503f3de1ff53ff92785a4584e1447850cd15f5612"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your kind message. We are glad the replacement process went smoothly in the end and that you are happy with the poles. Your feedback means a lot to our team, and we will pass it on.\\n\\nIf you need anything else, just reply to this email.\\n\\nBest regards,\\nThe Beispiel Outdoor Team\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 694,
+      "output_tokens": 241,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1356.8,
+    "prompt_sha256": "8d19ab1cb7701424f6b3962e9baebdfe9571f79356237c3b4271af13cfdb0c9d"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The shop will pass the customer's feedback on to the team\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The customer is told to reply to the email if they need anything else\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 847,
+      "output_tokens": 302,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1518.5,
+    "prompt_sha256": "cddb500624319ba3654230fd93d0e3095394f1f08dd085ec6f0c4bb820035013"
+  }
+}

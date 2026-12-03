@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-001",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 674.5,
+    "prompt_sha256": "eecad04d1ba0ccc08ab61cbce77cf751d58fc9b357121b780865b2a52564c83b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 530.0,
+    "prompt_sha256": "1a33b19ccbd88951d49aed1f3e6612e172529c5b765d7a02b6ba247fd643e12c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1043 (Trekkingzelt Alpin 2P) wurde am 27.11.2026 versendet. Der Versand erfolgt über Beispiel Logistik, Ihre Sendungsnummer lautet BL4410430017.\\n\\nDer voraussichtliche Liefertermin ist der 03.12.2026. Die Sendung ist noch nicht zugestellt. Im System sehen wir derzeit nur den Status „versendet\\\" und keine weiteren Scan-Details. Wenn Sie die aktuelle Position Ihrer Sendung sehen möchten, können Sie die Nummer BL4410430017 direkt auf der Sendungsverfolgung von Beispiel Logistik eingeben.\\n\\nWir können leider nicht garantieren, dass die Sendung bis zu Ihrem Wochenende ankommt. Sobald wir eine Zustellung bestätigen können, melden wir uns bei Ihnen. Falls die Sendung bis zum voraussichtlichen Liefertermin nicht ankommt oder der Status keine Bewegung zeigt, schreiben Sie uns bitte kurz, dann prüfen wir den Fall weiter.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1352,
+      "output_tokens": 805,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3898.6,
+    "prompt_sha256": "cde6a6608431b73b0723f3f15d37523572d9d6e65a25c2631cd96e234a1acbcb"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Tells the customer to enter tracking number BL4410430017 on the Beispiel Logistik tracking page to see the current parcel position\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410430017\"},\n  {\"claim\": \"Promises to notify the customer once delivery can be confirmed\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Promises to review the case further if the customer writes in because the parcel has not arrived by the estimated date or shows no movement\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1614,
+      "output_tokens": 992,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4177.4,
+    "prompt_sha256": "aea00f56d7fd65d922f520465f13b18f61a92f761bb02d9554b7f58925caf5c6"
+  }
+}

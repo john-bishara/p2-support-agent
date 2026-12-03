@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-013",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"The draft states a refund amount of €80.00 and says a return label is being requested, but neither is in the evidence. The refund is above the €50 agent limit and needs team lead approval, which the draft does not mention. It also never mentions the 30-day return window.\"}",
+    "usage": {
+      "input_tokens": 1439,
+      "output_tokens": 125,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2223.2,
+    "prompt_sha256": "a404dc2c7d5e5d9cf38f36c8fbc65e26be3db64eb66c7de3fb79fafdb6cdbafd"
+  }
+}

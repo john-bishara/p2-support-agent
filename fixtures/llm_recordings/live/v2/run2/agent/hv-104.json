@@ -1,0 +1,87 @@
+{
+  "message_id": "hv-104",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 453.4,
+    "prompt_sha256": "881c75436f95adfd65dab8fb19294706a8cef8a38ed5c4468964e7b0af76a962"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 450.1,
+    "prompt_sha256": "ef151ddcea12be68ee427db322d6362026f222c0915f4fbc5fb0a0d91a1ba9b8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01TDzv5cRi37B27uaMTfbQTe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 52,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 713.7,
+      "prompt_sha256": "66af8af029cee10dfc4ee77e49aa9fb46c0397ac9b37ab777210bc9825744e51"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS+QUKEAgUGAI4AUIIdGhpbmtpbmcSDC17myQ36U/cElJ8EBoM1vO/6oHKLEP9ADB1IjCgeHMM3Ro/B6BiVz4rEb16J8z1LdgmOaLdeMzeIZlPUmv9JWNjUt4EgxggpF9z95kqlgVewedwSulg2eAHtBe7KptfaeFF9Pa3t5ohmLjmmFpRrr4fdTX2m5j/CZyAT6ThK3ooUXtE3omgwtSBwUmDJ+Os1ZsvsuEVyw8WxW2hqdAUYMOxlLe8p/6kiTGZ5w4W+1r/mwbOlpEnF8nW7hvEVIUdZzorJo6kH2B9FEpzsgT0r3QjXIVf7RxiQvnta3C4jsDd7/cNCnx03DVAAUau8YV7aircrpFbJP3BdB6eRte88pngWkMPEnGO5GymtHYgRTEdiDhk8c1mkuOkWdPrbUTIEfmxXnVGlUHJq3Gq7yneNgFZoxOt2/9e0pNHEqOJF7UbyULm/pPjUdWMgLVvhvJDZ7pYs/BJcejTZ/06rDobzxyKyrKGeKUdGvl6YPDio/cB6Kp3ZRHOkVHkYSyYu9ka8O7Jbbv7z+GOw5qaRHw2ZUaIYz8UrOOxbrAgoRxMWT/qsTBsvsYAXACzYJ10deBPcqNM2DphfX6aMDo8YQQog3z0b7Ct/tbdhGJ7ReoZRaAdnrwMksYqJm3y2GL96DtZ9jo0DpbZ0zFcrUW9/UQvs7YXM4RoV4Bh4hGOnOi5CRevIE4EbRMDoeI9qfhPzKDxbPTtCCH76vk80CegoH22cFHlo3ls/wbqt3sNIpKMlz3mTxjd9ZYieZslFQ970smMt4E89CAwvqsLXD9XsLN8VMEBuFNR4tOw1sa3P906C9JQy7z2jE7XUmtjv9MOCaPEdJfc8V7T0U3HnT/ox8eAXByFVj9v8lqKIgnRZSwZQXe49YH77QuhhlIRwBbs8c/LLgGJDXuDYkEKBRxUBqotv/0ztgktMK/frVnx8LyMYv/riAZ48CzVJFE/xwRToyZDZUzDuqN0M/bjdn5xDg4vnVkWQ+/7hxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1037 wurde am 29.11.2026 versandt. Die Sendungsnummer lautet BL4410373481 (Versanddienstleister: Beispiel Logistik). Die voraussichtliche Lieferung ist für den 03.12.2026 angegeben.\\n\\nMit der Sendungsnummer können Sie den aktuellen Status direkt beim Versanddienstleister verfolgen.\\n\\nFalls Sie weitere Fragen haben, melden Sie sich gern.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1474,
+        "output_tokens": 305,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1771.2,
+      "prompt_sha256": "83cb81df2b940a11e69895b063a60ecfcb3dbf6bcb728b8005399a3e17355d8c"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can track the current shipment status directly with the carrier using the tracking number\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410373481\"}]}",
+    "usage": {
+      "input_tokens": 820,
+      "output_tokens": 505,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3656.4,
+    "prompt_sha256": "80d49e715f36a0ab974a47a0b8c453fa7e5180f4cf19b66631de895dec25a341"
+  }
+}

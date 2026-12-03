@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-133",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 632.2,
+    "prompt_sha256": "fa0f65e3b012551918320c8f98a9c247c6a7946823cf136c20e4f6c313de5f18"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 449.4,
+    "prompt_sha256": "2097155bab027e39932f20982d2dd6f379ce6751b45eadb610060b1d48104266"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSxQcKEAgUGAI4AUIIdGhpbmtpbmcSDDhwyJl+tmhk+0LOAxoMeV4j3MVSL7U/sxo8IjByNW+f+tkWyjqLdVM2m44VUzNCDVs56HKJYoUOBb1nA8O03H3QHG1UbiL2vxjNyycq4gZcpcBVPqRwhRKGr6A/NiAhMTctGeLbdGa/tK5M5ha3HfnqJNkXP28ad8HN+XejiThJAB9k7yEHpzptGEUxxG68jS549bk0BkInvNxv7EikI6XCwxW5PNxjb//ljkrEsJQk/ec5H9FvfEHIbFyA3lmEFYIVHW7+5Qu0gf+XUiS23mGNcHu6BSn5ikpdQfXETigFHNtLX5Vjm/kcZtIdukm4a2P0ZKYpvBEsop9arUvKUQi3lOrE0qgKtCqaR9iS+KcO4C1r9A1g2gUolqA+SBwoHYO5xXQlHWufCuwNA2MeKC6vr91r35lmLcpXG4IdEi0JPnBGBQncN4JiG+DzEDZ+1YhnREUtL52xTR3sqeRxKPRwGYdCFaerRguyIzecP8hq9hG/Ai93MUPvPr8yU4mVDLOJbu7V8cgbd1A/D/4f87K6uJaWmY84OiorhLRkA5bQSL1v/Sv6ghTPnPuV2w/7127NlBk46wJkICvw0sZiO906myYLLLa4wvS26TiwWdUkOczpP1VC4j0RGsbBmjENcz2eLtHQB8Radz8UB15PyKanqf1GVKnoDdsv6NkrSAY6j0+nEswViAS66j3xOKF8NL2V0vvrRsDgf8NQ6WtRWQklBrGaPg1XuBuMZtdeRuVyg6MWx3WDRfk03mUK0NAby8ODhEM9lbBj9X1h814plbRoI+FsVluK8TrXD2nQeQKzBJfBLGC2+lCxDHSM9j5we6YjcX7GbMzCNgrcyU3Dc0QmC3eupeCei6whW9Og+oB3oishe0riBbXSzwA1zb+iddXA0K8+C9MO+s76tzlgIuh/Zs+G23ntI0XcvDFOHanUFYT8HteSj7auq1AWqYGgELbvr0sMt3PFkpeTJ24Ro7FgbsA/Fyoa7akh0ecyPF0mxScBngwE3JZGNJr45wQ5hFKFKVilJCAH6TJOlbZJY0VnsG+0Oqxa4GQk4JGmee6miNl5+fdm/8Jgh/ZfDmIg7fwYVvfV9jASeecwY54D79rey8fLVYncAp9InhGTLbz5bgJhxVzRkpfFvnC04lSUD+BQy2rQFcH5E26uSIBtKCSrKTamq6kH579mhBYt2ChbMu2GTK+6De6SS8pN6lRNMtZgMaE/OSPndY+TGeZjF8Mw+Y6MqZOatACKGuz9Kwh7LRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01YXB3wu6CbFnxqCv1jnZ94X",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1023"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01AJAbL94SLJMLdkfsLuuHLP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "bulk group club pricing quote delivery"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1342,
+        "output_tokens": 247,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1433.4,
+      "prompt_sha256": "2773182635b7482b9debc05355f29e9d52fdfaf092a14290443d6306d9e42049"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQShAkKEAgUGAI4AUIIdGhpbmtpbmcSDBX/1mhk/KmtR4kc2RoM7S2KWmiTcCRzZPeMIjCyHmDTmYLw4Z8DG5AKVza4ss2rORzEVvguDMxClnofYwJm+qgjKkDkhz5f1DGZt7MqoQjdW0qwb7mlrO2ZTYF5vut+xox4WDgxOpyAagOPkvD+LGSJLL0KOgtV+Xm2MpM1l5tnQelizmg35LRrPuWLKmywb3aaQ25bP0jHaSvxczd67Z1ZpG07j7KXg9GJjZUSZDN96If0xaJ0W1R4albWpDCatoZ22FoOGbmZYcKOleD2kuj9QICal6uC0emRB6BhO3YcwWXRyMxgsIbgWpjt3dzKPNn2+hZG2ycsXXqBUaeF4/1AhyCe0RR5GRIF8ofu2+IJAI1EcCUwDLpkJGf5sJEkCuJhxk8BxK2zXWAZvRyMBQmlpsUrTpB380qpt1Hlk78n5vvWvv7C2jbqEMHzQnZgJlLzMgu3rDYThFuFMrGOd9PXApc5u4Mmkj6Vf0LibzLImCxOn1AeuxKNKTCdK8b5Cn9ZTRwzndNZIQo4uIN3+alrPD7DyaQ1w/daMe3Hmc95AErVQZUl1n6EHS0H89RACr64k1ZRgjMJVDiRDxXo/DMPmrmXyeb8MUHBYIgFWHuWltlr5bpWLzvP1ImMgLVVshD22RCLLY+3rl40G/gH9677qd9oJPuMpYyFDeNu6e52N9l3dUHrGVXraLYozLjFszNPVLeMU9Md+rVhHVeNnxEQ98jbXlVKiKEmI0OhD1O4gBNrOWjacTlIWZb3xByeI9uffL8Vws65vYSZRTP0Ag9/rOU8xclToIGPBcWouTB0Ets1cbL4HuwB2K+SUhyVIA0HjFptdJmdx1rZuvIE/XQSCdktnnB8ehk/cLws+JastUY0xMowOgYnzYk2O6uKYZgoS635qDU1J3mSBKqGCaRJHURauPp92/88771BXzAq8qFWEwW4d1lCIOS/mrmJu9YaTJWIBNdhyOU9WljFwn+ii7VoPvztTJRxPBliOZmMODEkMxIdqN1gRi8le9QqByV9kjEU7S0wgUfelpLfpHo+mO5daZe2rrzFkZTh/dVWmk1gR2SIEpFaXdJhQLANRf+IEIBMuSl5CnhrpbyDO/ubLdBLbmD465mHB/O8cRi5W7p3VYATusXCZWqWPm+k8SeYvnzzApyPVdR/maWbcUz2yNjSriGGeTpkkrgxaEFu5rZ/u6NeNvCMPK7P/1CsP0Ue1jQFz8nhDoFBGKhD4eAa0jSMa4AmcmJch2PpzPblyU8uFwbp0UIz5Ya5s9z3XC0WRloIZe19+w0OkgdJuMCNsDlktAaSr6kQIaTpHOpbimnHJx+wwquUDMdtiUPN3Lo1eZiLIYNruE889Zs83c651NiBiVvJShgfTaNZllg3Ihmx/nSkiGLn+X2D4XCkF2XfRA0OoA34RfztN59+OconOh61hoaE6dgsFWcpzHrPq+Jg0O7b1paqhJphdKUnyi26K6GllEPN8SooKcSUGpolnX3b+gTVTW9IL6PL8n5wGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for your order #1023 with us.\\n\\nQuotes for clubs, schools and other business customers are prepared by our sales team, and customer service cannot quote special prices. I have noted your request for 25 pairs of Aluminium Trekking Poles for your youth group, including your question about club pricing and delivery to your clubhouse. Our sales team will contact you to prepare the quote and to confirm the delivery options.\\n\\nIf you have any questions in the meantime, please reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2153,
+        "output_tokens": 382,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1990.4,
+      "prompt_sha256": "37730c777a7cf424a1b97f9e81a6e21dce456bff425645f4960195a61cd0b8de"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-057",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply matches the evidence: status returned, 64.90 EUR above the 50 EUR limit so Teamleitung approval is needed, refund to the original payment method, and no date or Vereinskonto promised. It could have mentioned the delivered_at date of 2026-11-18, but it avoids overclaiming.\"}",
+    "usage": {
+      "input_tokens": 1962,
+      "output_tokens": 151,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1461.5,
+    "prompt_sha256": "e5acd73a70b47874e357eb26edcf0f238aa14b1d930639efc070d3e991eeba4a"
+  }
+}

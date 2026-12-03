@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-017",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 478,
+      "output_tokens": 111,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1022.4,
+    "prompt_sha256": "74147ce34e8963d657e9894a6102de1c5490c87b25ce50c798cbc621fd5e1459"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 724,
+      "output_tokens": 168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1336.5,
+    "prompt_sha256": "ea65baf482dc71275ca4624a20a2e83a8dc29336eae4690402b00a3b89c3984b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie uns Ihren Ärger so deutlich schildern. Es tut uns leid, dass Ihr Schlafsack (Bestellung #1035) erst am 29.11.2026 bei Ihnen eingetroffen ist, obwohl er laut Bestellung bis zum 25.11.2026 zugestellt werden sollte. Dass Sie sich vor Ort einen Schlafsack leihen mussten, bedauern wir sehr. Unsere Antwort vom 27.11.2026, das Paket sei in den nächsten Tagen zu erwarten, war vor diesem Hintergrund nicht hilfreich.\\n\\nIhre Beschwerde zur verspäteten Zustellung leiten wir an unseren Versanddienstleister Beispiel Logistik weiter (Sendungsnummer BL4410353455). Dass Sie den Schlafsack behalten möchten, haben wir verstanden.\\n\\nZu den Mietkosten für den Ersatz vor Ort: Eine Zusage zur Erstattung können wir Ihnen derzeit nicht machen. Wenn Sie uns die Belege senden, prüfen wir Ihr Anliegen gerne.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1855,
+      "output_tokens": 1246,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6651.6,
+    "prompt_sha256": "831d66efe5d49a3d90c4bdd1789e1ecbe857701f6f1106bdec32bac6798e3ce0"
+  }
+}

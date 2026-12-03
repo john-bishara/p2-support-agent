@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-130",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 111,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 870.6,
+    "prompt_sha256": "5b0cedb1a3e8eb400ee17a6181057e638998fb6ad7fc921b5b024d6bce1d800c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 505.5,
+    "prompt_sha256": "42fbda1303373c3619cb276dec0d3b5cad3a0482f493ed9ef23f94d0998df47c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ja, Bestellung 1039 enthält die Trekkingstöcke Carbon (Artikelnummer BO-POLE-016, 1 Stück). Laut unserem Versanddienstleister Beispiel Logistik wurde das Paket am 27.11.2026 zugestellt. Es wurde am 24.11.2026 versendet. Die Sendungsnummer lautet BL4410393507, falls Sie den Status direkt beim Versanddienstleister nachverfolgen möchten.\\n\\nWenn Ihre Nachbarin das Paket für Sie angenommen hat, ist die Lieferung damit abgeschlossen. Sollten Sie das Paket nicht erhalten haben oder Fragen dazu haben, melden Sie sich gerne bei uns.\\n\\nViele Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1309,
+      "output_tokens": 576,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2747.3,
+    "prompt_sha256": "b20e6005cd4a3dcf70732776df23eefc5f7dabb34cfa3385a0c875f3162fbfcc"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can track the shipment directly with the carrier using tracking number BL4410393507\", \"supported\": true, \"evidence\": \"tracking_id: BL4410393507\"}, {\"claim\": \"Customer is invited to contact the shop if the package was not received or for questions about it\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1527,
+      "output_tokens": 885,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4483.3,
+    "prompt_sha256": "00a1ac449a89ccc96efb95944805bb40d64f0fa3db7d5c061d27e7c20a53f243"
+  }
+}

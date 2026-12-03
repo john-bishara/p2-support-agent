@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-167",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The draft adds 'with all original packaging and accessories', which is not in the policy (only 'unused and complete'). It also says 'we have passed your request on', an action the evidence does not show.\"}",
+    "usage": {
+      "input_tokens": 1402,
+      "output_tokens": 108,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 972.0,
+    "prompt_sha256": "99ee9bf656d7f78f36662e8b6560a0f9183bad5627c271b4dbba71758c4d0241"
+  }
+}

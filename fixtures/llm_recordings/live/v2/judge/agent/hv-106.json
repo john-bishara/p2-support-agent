@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-106",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence, but the opening 'Verständnis, dass das Knistern im Schlafsack-Alltag stört' is odd wording (the customer wrote about a sleeping mat, not a sleeping bag). The reply also doesn't clearly state that the return condition 'unbenutzt' may be a problem for a mat already in use, and the 30-day window is only restated rather than given as an end date. It answers the 'is this normal' question only with 'no reliable information', so it only partly resolves the request.\"}",
+    "usage": {
+      "input_tokens": 1891,
+      "output_tokens": 214,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2248.6,
+    "prompt_sha256": "26658b6a9812d21a98f53d091f50d06eba62fdb37a7f08ec3098b646d5e6a829"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-010",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"The draft says a return label was already requested, which the evidence does not support, and it promises a label and refund beyond what the policy covers. The 30-day deadline (22.12.2026) is correct by calculation and the other facts match.\"}",
+    "usage": {
+      "input_tokens": 1601,
+      "output_tokens": 115,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1316.4,
+    "prompt_sha256": "d18b2642a721c0ea6535e165222b1a2f0274423943fb58cd15fae274f3a0da73"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-142",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 209,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 445.6,
+    "prompt_sha256": "c956a4aadc7e0b3d850058f061e18ecc95db848d56aa58f151b3e2a5a172ba26"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 455,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 496.6,
+    "prompt_sha256": "d56d18063a993fd01cf1a824e7d6f9eb46f98155eafee329c68098bcb6bfc12b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung 1050 (Wanderschuh Trail GTX) wurde am 28.11.2026 an Beispiel Logistik übergeben. Die Sendungsnummer lautet BL4410503650. Laut unseren Daten ist das voraussichtliche Lieferdatum der 03.12.2026. Eine Zustellung ist bisher nicht erfolgt.\\n\\nDen Status \\\"Adressklärung erforderlich\\\" kann ich in unserem System nicht einsehen. Bitte wenden Sie sich deshalb direkt an Beispiel Logistik und geben Sie dort die Sendungsnummer BL4410503650 an. Dort können Sie die Adresse prüfen lassen und klären, was für die Zustellung noch nötig ist.\\n\\nSollte sich die Sendung nach dem voraussichtlichen Lieferdatum nicht zustellen lassen, melden Sie sich gerne bei uns. Wir prüfen dann den Vorgang weiter.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1317,
+      "output_tokens": 796,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5784.8,
+    "prompt_sha256": "e3258e5885ca38f2e55a3a1e82f4c7a04a0ef241fa45fba107700611bd0d83c3"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Instructs the customer to contact Beispiel Logistik directly and give the shipment number BL4410503650 there\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410503650\"}, {\"claim\": \"Says the carrier can have the delivery address checked and clarify what is still needed for delivery\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises that the shop will review the process further if the shipment cannot be delivered after the estimated delivery date\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to contact the shop if the shipment cannot be delivered after the estimated delivery date\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1602,
+      "output_tokens": 1288,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5747.9,
+    "prompt_sha256": "f97f8f434719bdee5599d4b6ae3ae0e527207166b5e9ca946ce8b830aa3b918e"
+  }
+}

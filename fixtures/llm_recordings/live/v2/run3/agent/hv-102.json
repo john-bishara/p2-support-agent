@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-102",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 245,
+      "output_tokens": 91,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1017.9,
+    "prompt_sha256": "a345c7dc0a3946e83373ca1190af3c6987442c1ee95e992ef2de40e1a7d9d242"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 491,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 504.5,
+    "prompt_sha256": "a7298431f5c628c6f7ca23667d0bdc4a0aea2199fad5131bc1d1e10fd6619ff0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSngYKEAgUGAI4AUIIdGhpbmtpbmcSDHCFtpYJKaFLEvasVRoM1lDlvkxVDzpoIl5DIjCYRl2RSruTYmFJHQzpqMB/Omv42YbDTVpkLPvpxgo9d/glklDYOtho2W1pP6DtDlQquwWMveAqXwnOPiCRUfuLoGyO5C7pPfJalMgwQ91Jc3sfuukFkLmaxvJnh7cK8ti6lgLtYzJ9SQo5pmFt/Gbc1o0kJFadSl/izAnZ8v3O3dJf1HVlCWCMgHHE3XKN941QY9lyQMu/P5T0Ab727miAqc3SYUODI628MhPI+2Wh/gK5IIqkdXNU7Rf3KwPasRDj+ZJmn1lZZabcwTuwgu5uQW0Z7twn96NATBDWVMf0MRKe/srvmk39WcclVG4iM/P24PYGpwusqrz8kniFPwJ2MZlQkVXQNgRx7LjMq+sz56snPMENxFtWGZT47QrI5zsrh51LXUd29IWcsieigfOVVxHKWumFDBz4vN73VM3gzGfQsZewfKRttL9ePXck2BCE1IiNqXW/ggXdTzmeHLcoBsIJoV0DiLPHK7sTP4FvysRvDlyWQjNBB7gAt8LJkVFbPhccY5dm8NzzK7FXyvxZ7Ofr9oDNenGZFZB0Z8x/9k9K479Eq1m+3x+5Gysylb4WpEaqYHi0Xys+kJ35dOZcqS2PV32pBNBDJ+xbNd6HgxDvGhLD987cN7PH9vpMFeqY0Slex8dpRXxBFNG4LBScO+ZYSSu1LXwwgNTqDM7uDm0U/goBvujb6bs9t8z0JdUYSe3ouV/C7J1UExQYW2+pixx/lG6mHLujkjyHRPQd73u/GKvAlGH34bXkxXMsFF4xdq2Div83wXCvkAxIfgdMHYtKdUSPuVAvEPzRWm68HgapPb60+e50+frzCnL1rKRD7HR+WDLIcZZ8bddDofWrA3tzHiDj3PW1o97Esyq3Q3gWq6kvIirkYppU+AbeAVXw5pzvIPM9C3J7w7wHd2ii3B6DSdKaY7Ok4APhg3SEKoZmp59AB687fo1Swk348d6NYsyhzEd+fwFWh+xPndEicjJa6DCqpZGcaHV8mfMYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01ERuE8t39X6H9JpZZ7TJqqA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1047"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01KUuHdW56yP4ZbKgQHMR6a3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "beschädigte Lieferung Karton Transportschaden melden Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1368,
+        "output_tokens": 212,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1167.2,
+      "prompt_sha256": "61ec218092fa962cf65c89a90cc63cfaeb8b73da364a0166a423ff2cdfcf3972"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSqQgKEAgUGAI4AUIIdGhpbmtpbmcSDF0N6WbDQYPQ4JE4QBoMkgL8WnwEAlX++hdfIjALZ/5puPtQmgbXu6zsHCOn66hFV4uoMkGU7Zy044ksUVFjnLq57MGyuQAi0/c2K50qxgdoElGRLjx9b+xyT9+MLbr+yis+FWoFFTp0W9uxnXQ7ql5k5IMwwlZFL+jMVMYQxxkpZBhMMr93dJb1S94lWG0PGUiYjs2IWRLG8hXjg945VVH6w1qoUgg/L0imcDvUnLuXimp+7jF2Nr39k1+ka+YqHPPlxuatUtQWqDx1bK7vO//5XQvIAKIQK0yCh4CXjXa5GkuxiVwjq9BsOkr4HOO6OFhzjPc0CJbzlHqQtg3ti31XlRxmzBc3yIC5P2PIbfg/PW0UmLvdolxQ0nkSLfetC5U/jnI7v8gWB0skKgQdZknA24Z4Evx5gKF4chJJrd3yaKognVNyv+vXP6fg3vZIXqzgtXs0qsUOu7EZAkp7mgLPYuWiSUYERa4JkyfDOYsvvz3FWzy5cS1YEAKP/bMqPXJJZrxlAjROTMsesMy9TBr+MHm7qvDKw/C0yTZ/HfOKtRRtcR5bj1/rC/PyzXPCBkQKelNkTdOt0+di9o5rouEv2hmeARqoyxdNhcaVcgxt/wunw2xzIKOp4DIT51yl9KXCXyFaSOK7ifD3W8QbKwTebPBS/TiJjWTz4GRzgrh1RfihRSS+RkVkPeNuw93CKrv4OjydqrvRN7ozyVPKzBsauFE1JYjPAz1q7cJ0/07CfjWPmZsNWow8jdWt3M1lmZSvOuoCYKlXEU77f29F6dqA6cOV7dybYGBxfmu0isLF6Qia1cJL+hKocIuor9zgpz8L8WsGhsZhGvu+TsUUJ6ftn25TxbwFrnF59KT+qtrHLghV18JJWHngyxfJQ6F+cWCNISNiVgq6fgbFoXBtMpRetOyeQGlFmCJB/fxxYpfRxRfrYp0U7WYV1mJGVBW5WDI3rRMxA5hYq9dL0KTFLttnQ9sswkoJTiZDB1CRPAwKIQCFC+JVSa9YMHnZjYU2avLVWxOvW1mpUWxzQzZh7+ERzPhL4MyAuFQVszpeU0Tb02UGUXMqKyyhnnubHFwOz6/UP85LI9w9guvgFsHHcojzj75jTzrKEXA3up9f3Nb8IC+Z+7LVBMc8JJazAFwi0HK1oVseJmHq6T16M4+XBwsXh5/z1R9DnWbzxyb1if0ABqhTVMLkZwAURvhW0sI4ntAQJiXCcLYQDSLViKTDWF3rxmQgHjNlcUrTjupZq6IyisH8ePSI3JCNROJVwxxMEvGX+V3cY4qN/lzaiToawDaq0XUrmbndmukYX957W1G8rpHZobaSP+JXDebuZn++D618Un7NkMVuLEHSrdcwxMr0AOoIKdV+7FKudrCVdQBh91DP6nAYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Bescheid geben. Es tut uns leid, dass der Karton zu Ihrer Bestellung #1047 nass und aufgerissen bei Ihnen angekommen ist.\\n\\nSie müssen den Schaden nicht sofort melden, aber wir empfehlen Folgendes, falls Sie später etwas zurücksenden möchten:\\n\\n1. Bitte machen Sie jetzt Fotos vom beschädigten Karton, von den Schäden und von den Bergstiefeln (inklusive Etikett/Seriennummer), und bewahren Sie diese Fotos auf.\\n2. Heben Sie den Karton und die Verpackung möglichst auf.\\n3. Wenn Sie die Stiefel zurücksenden möchten, schreiben Sie uns einfach kurz zurück. Ein Rücksendeetikett stellen wir nach Prüfung durch unser Service-Team bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n\\nFalls Sie vorher noch Fragen zu den Stiefeln haben, melden Sie sich gerne.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2152,
+        "output_tokens": 595,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3245.2,
+      "prompt_sha256": "f9432399b2973f9d2e7e596a3da820e01b0892952034b68d7350b55263f9900d"
+    }
+  ]
+}

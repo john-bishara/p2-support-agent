@@ -1,0 +1,132 @@
+{
+  "message_id": "hv-075",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 113,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1086.9,
+    "prompt_sha256": "398def47b21d194412bddf4b166b99e2b7733d6743661840eb9b4a0b1271c8a8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 82,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1164.3,
+    "prompt_sha256": "3a61e53cd3a4953a318b95918a459a0b65bd2e8a3966dfaa243718dfe1c744f8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSuwYKEAgUGAI4AUIIdGhpbmtpbmcSDDhc6GDUlYdepCLxbhoMFYe2WcseTM65/gNNIjDcohgvGsKpsV4eCAfBkKG682c74W654Z6NDm5O7Hnu6dBAKT0EEWej8Lgfzgy4ZVcq2AUCiTgPQyZihAYQP5BUBCgrUj0Wo1c0H7hEkIffzVYd9WjmBU6kJ/Cx9haY75NuQGFBaZ3jip1120gR2OYsykGAkFWlLOf3Woh2jYS58rUGvVjz4sqXaKEsnKBxGAu+q0OG9cfRrogzMlfDnf2j8VeR4W4/ix691rENsHkfrgpidyoFy2Il5eKHJ+Db5Pb9d+QsoIUSyCLKdXE9HG4A+XjU7y+JcOofqEoAHEAdXOk2JEojSELUgDPtyn7slny/6S8F5c1N3susU0H5XRpCjMpseWOYWAh9Gngbuqk781fiJ06q1nlooZYLZzY5hW+1OUMncGO9uNohrA40tg1lzM1EJGQXtN8GDZpH9eJrWFO5HhrD6EU5ZkZf9EmbOlxIP5Dfpu2gj/g6mB2pq70Tq44/3UUuUH6kmvpvfZ9xQoGx4R+QH3KRKRd9/C/O1MFiUoTgHCHaRe8fLeel1zwQ4vjyOPM8cYKr6hMF9csWW/81sSYPT05aBsvuYyQt7v9e4DBRC8lYwG31OfJeXr6+TnWKwC91N7f2FiypK4G63T/LWdbByg9LgjLE8eqn3wVyKkL9HMv1zqvu0p9DAsc1wIrTIqA54zkdIlTV3DqKt3qTZ2uH0u/Ue29o11G8tr+Cgg0pwA8mUx8kkZsqErJ/7YM4/yIaWVG+abouec2PZViL1hlpk15VXNRWXIhwm9P0lBOwdgCdeUbx9PCP2fiObf2m9lEQGAN8ujohB/WPQsnLvDgcp/fXWjR18EajHKzjzUPMvGc1EzkrnkOk2EyEpaIOUFcTsIoTLdDfmwKF0qc/ntFCXgLosXxVthx9ij0/QANI0hReioanSGSXrk+xrY/GtJwGmhwEwenE4yvVBICUWtU/wim9twO84klsStdMLTYISofwZvOtcwNfvJ/RLc+Gcl3DYtVxKW0p9taikwCjY/fbsnAeG/s27jltHq3yuStb6wXynvA7LxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01VbJqZeYc5ia56dFGH6CcDt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1042"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01UZ1cDufhEQseAhMSgE1VhG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "damaged on arrival replacement return policy"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1345,
+        "output_tokens": 189,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1142.4,
+      "prompt_sha256": "273933517e5e1d93a4472c0d4b5ed0ba507dfad5838d0d9e6af47749546072db"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjwcKEAgUGAI4AUIIdGhpbmtpbmcSDBoe5Uvfg6V+0KFnbxoMWky6swBvP53Odw53IjCh3KpjTAwnIspbPXKy7hW6aZxTdQi5PBufbJpIRr6AuAQYDBilLgIO72Dp9ykOfpAqrAa8dHTT0Q5z585CuXawh4BnK4cWyyW5piWGg9BeWR6RzyPgyzG3b6MaAXM+w+4k8N6mb7hlOsXVk+rTu4RbkfrCkUCVrYwE67dib4bYIFqXCVduOXuSQ8bQmaXa0iFTLBWh2xRbjl0qvhYyoiYwfRzgao3IJ3TRegdL5g7De5RCaqvX15twn0huwLG7m8GuEPgjQTx1gLsqc2LD6YkGg5IRGAt0dSAzz9CvKpDgy+SgMnZBULkKqRqjEvAEUhcoOiStKiUOW6r+F7nkNXFbP42f4TtvoKjMToILRbD5DgeIsci02yHkytPMq06zFQoQUUyRwlke3JSDOpC0s2+QaOPya8obECnlfEGO4WVjRawI3jUbAvqH2/Cy2omptiV6ADKnsSA4dfTN0n3eQmTwmdNh3dXCbSs/kJ6eccDQjDU6Ko7gEiZrvieBsLfDmzEhCxsYqrbmZf2gqKEDoChCBH+B9KmH7u4SyFVm4w+rCmG8dBMy+69+KJpxNyYtkN/3xN9edKj0V0lYS3xkSI9/VWC5Ew+TwbL+/0cjOXKAGrCYufDhJDN+TNEL7ydSY9RIU8WR6DIfGSRFjkpL0fNQrrePePtCv0LVqp96S5OEFStQZey/ABZyUEEFfTFD7Hp3TwFOnyo4SXq1SvsnKqWqkH5wDNyU7gXNu1ck2mKCZ5FZyQ0zYsvigzE2vUohPdMwMZdPAZMufohcnNwf4yk6IQADoejqLM+sDLIHX6eiM/ypKSwqgPhqedeOjnB+oDqGuQA6aTGG4RBRdPMTseqEx7TAbVN1ZU4fFP+FlZfcen9D0t5mcy3BNtXZ8v4pNmdxE6gqXu1sQFQuBoH/6O0mTGGxm/Cw1gV/oQttXFTJZt5d9BwtbbDjv0Ly01Td7FHcqPopIrj8A1Ga5/NbuDsqL9XmVdHlG/vBemsswBFT/vbR/sRq9ydb0pM2PYf5wVbZzemHq2uv1tdqBIoczF4zGfngjjsJ5zVmL7ErFluiNRbyTDhwm7cE7rMTDh3m/CO92BKmhGGlMMbmGBFiXychHD/GBPY/RGQw/iv8Qy1yB8liZ9wDmSS0E+WuU22SWRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01QMZH71C1xsS57PqDwUgbHs",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "transport damage defective item replacement spare parts"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2071,
+        "output_tokens": 136,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1153.1,
+      "prompt_sha256": "636ca649f0422f0c0beb678555781441203e05d506636711838a484bc557dc6c"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know, and please don't worry about getting back to us. I'm sorry to hear that the box of your order #1042 (Benzinkocher Expedition) arrived crushed and that the pump housing is dented.\\n\\nTo start the review, could you please send us a few photos of the damaged box and the stove, including the dented pump housing? Once we have them, our service team will check your request. Depending on their assessment, we will then let you know whether a replacement pump or a new stove is possible, and we will send you a return label if a return is needed. Returns within Germany are free of charge for you.\\n\\nThank you for your patience.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1042\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2307,
+        "output_tokens": 617,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3169.5,
+      "prompt_sha256": "41a39d9090548c6e3f10438568d05757dba2c59c969ed9dfd23e81ab08079b04"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer is asked to send photos of the damaged box and the stove, including the dented pump housing\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Service team will check the customer's request once the photos arrive\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Shop will let the customer know whether a replacement pump or a new stove is possible\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will send a return label if a return is needed\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request. Returns within Germany are free of charge for you.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}]}",
+    "usage": {
+      "input_tokens": 1248,
+      "output_tokens": 611,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2694.0,
+    "prompt_sha256": "a2207052bf8939b18e5cd3f1da3b45590040f29e823a3b032af40ff796bc0136"
+  }
+}

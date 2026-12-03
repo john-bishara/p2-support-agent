@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-166",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 279,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 430.5,
+    "prompt_sha256": "9f0b8aaf2f5b23cb36fe965ad0861f2aaa0c4f8550bca4b449a9af4abb4b45b4"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 525,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 521.1,
+    "prompt_sha256": "f9f47cf94487ed9f014418797299351022d0bb4a53d45fa56346d245d4c62369"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir haben Ihre Bestellung #1020 (Familienzelt Weite 4P, 199,00 EUR, Versand kostenfrei) geprüft. Die Lieferung ist laut Sendungsverfolgung am 18.11.2026 erfolgt.\\n\\nRückgaben sind innerhalb von 30 Tagen nach Zustellung möglich, sofern die Ware unbenutzt und vollständig ist. Da das Zelt nur ausgepackt und nicht aufgebaut wurde, können wir die Rücksendung grundsätzlich annehmen. Unser Service-Team prüft den Artikel nach Eingang der Rücksendung.\\n\\nDas Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n\\nDie Erstattung des Kaufpreises erfolgt auf Ihr ursprüngliches Zahlungsmittel, sobald die Rücksendung geprüft wurde. Eine automatische Auszahlung findet nicht statt; jede Erstattung wird von einem Mitarbeiter freigegeben.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1020\"}, {\"type\": \"refund_request\", \"order_id\": \"1020\", \"amount_eur\": 199.0}]}",
+    "usage": {
+      "input_tokens": 1463,
+      "output_tokens": 1025,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4667.8,
+    "prompt_sha256": "9b5c5f5103e3624ac588cd4cd579ffcc01ff0dee3420a25f2663028188a5f163"
+  }
+}

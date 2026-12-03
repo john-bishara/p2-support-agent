@@ -1,0 +1,110 @@
+{
+  "message_id": "hv-054",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 543.5,
+    "prompt_sha256": "209795386f46b6ee26b83543335c878738df51504f2e0fe8cb7a54b8719a5a84"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 534.5,
+    "prompt_sha256": "cd6c430dc1c1918535a21c47b0e619107dc8969356229a960fb71a0e66229b1f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSrQcKEAgUGAI4AUIIdGhpbmtpbmcSDNf48EK5C6lb90QugxoMdeBwZ01e7sQDp9iDIjDFPYItCb9T1GekTLB2TEtB4+UPOZOkdRxkxSVLBx736vCjJvnCOx1XMttTZQYYzMYqygZNRT/YHrw09I+AyqZBpciCmRZMffGLLPJ4KLIKmnjPrDMASmQ25qJ1yU15S8/0sNlCVYVE2CDcW2jBvTPgyGjcq/HJW3aEBA0Yv0ILG/KWlHusLkc1QNiTA2/7mybDnpuWS8OPXd0HdYlBt+4AyPzQbyjDEXkwU7bRsPT/iEJGmdWsB/XGTdGKwmJM1acZmnTWi2zFZsC3BXd5mg6LM/OLytoABr8bdUWH+Ha0tppocnHdnL1u4KtrTWu3we/BtoTd8bCyK4ZCabSF1COLS1T6s4p8Eno0hDcbXjUpbjnnme83ipQvKg01YDgadyDbhloDhLk0D0rMdHeQ7nMj1nsfg/qNh8NZz0kL80DsmyYfMVILQsLSs2ZE9q2PoMS70XpQVfF+rx5/e18K6UEMIkWjpTcDvVo1stvMJR9lgtLYnwHWE9C5G+3L+SJxq7JmiusjoGaWiNzdTobOUXGxGfPcBg1wJAI+Yu0WeApaXjdAImWzm3MVGCRbw8ZSuoiPzJOJDQQ/gA+lm3wii09WctnFNRXqL0B9VrgsDJ5lwgg87ZTlx+26FJLxVf0zQVjFQC9NFQce9YQJ0i649mWOPN2JZ77lNWpkMrJO/thlPePu7uDheynCEalb3iFlGQHL4LoZypupHhy624RaHU34Yv82jm3bgTc9xIw+ITJAPkaZrNe4Dornz4sqy2UudbO8C9GdGNWuhWWIdAjNCzkMfwyGbSIbFlOr6qyCub+3c0Tx/s8UehHrqqey3XJXyGqdhJZneirXhPKYCtb5/FDVFE1OZAIC+nIwMnbqDM2XQAA7u+o5YTToTpand8RcSkz0+qC7zqB7ezZID0v+8uHm01WjJCizllSZscZfcWjBjK3Mw3ht4l0SFFZzoneZ7xrhm0r4aOSIW3Ws+WOuiSgcL8W0hQUJq/nEP2+ffZZ9veYabNN/7piF45gOp677STu3e3BG7a5SgZnxs1M26wUd6Ehw2m8v565R69cAlr5y3Zrhbk8W0sIO+O9hyx/JBCZldp95xxXpxEzL/q1v2RkVoU/PvOnd/4kbTr7R3l1Nay5nWawfLzPUvDg3dhXubmWq5JbV7Q+0b49n29Z7MjjKHd7ajnp5BB/mFMs3lhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JUWromsFzDJGnR2YWEqQyk",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1006"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01RVcvVwHFE2pYew3xBgF8HY",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1006"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01AmNhHLXFrRkstHe2pLZfpM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return without return label, returned parcel received, refund policy"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 279,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1487.6,
+      "prompt_sha256": "1c2a98a59424958cd4ce820862153956a8bbad9ce7d26bebe9c7666ae2ccde2c"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019CTFfGonXJpaN8ZpUtFCW1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer says they returned two steel water bottles (order 1006, EUR 60) by normal parcel about two weeks ago without a return label. No return is recorded in the system (order shows only the outbound delivery on 2026-10-15). Needs a person to check for receipt and approve any refund."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2351,
+        "output_tokens": 540,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3389.1,
+      "prompt_sha256": "211bc95b53e00e050ab001a41869f6a09dc676625b3c32e3decf1af30b0452eb"
+    }
+  ]
+}

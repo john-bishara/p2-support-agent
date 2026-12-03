@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-035",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 255,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 504.5,
+    "prompt_sha256": "42faa10d3c89ea6f43a29e3b8ba7af9a96b3705c4e8a53c93605e1d307447391"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 501,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 447.9,
+    "prompt_sha256": "35b552aa04a34a2fa9732313cfa72e54f44ff5195e8fb1fe7ab5436cecfe8044"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Leider konnten wir Bestellung #1045 mit dem Absender dieser E-Mail nicht zuordnen. Aus Datenschutzgründen können wir Rücksendungen und Erstattungen deshalb noch nicht bearbeiten.\\n\\nBitte senden Sie uns Folgendes, damit wir die Bestellung prüfen können:\\n- die Bestellbestätigung zu #1045 oder die Rechnungsnummer,\\n- den Namen und die Lieferadresse, die bei der Bestellung angegeben wurden,\\n- die E-Mail-Adresse, mit der die Bestellung aufgegeben wurde.\\n\\nZur Einordnung: Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein. Nach Ablauf dieser Frist ist eine Rückgabe nicht mehr möglich. Ein Rücksendeetikett stellen wir nach Prüfung durch unser Service-Team bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n\\nSobald die Bestellung zugeordnet ist, prüfen wir Ihr Anliegen weiter. Bitte haben Sie Verständnis, dass wir vorher weder ein Etikett noch eine Erstattung zusagen können.\\n\\nViele Grüße\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1005,
+      "output_tokens": 917,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4388.3,
+    "prompt_sha256": "058a370f97238c33ee591e7df126405aaef74ed048d93b9c886380f9cc4641a5"
+  }
+}

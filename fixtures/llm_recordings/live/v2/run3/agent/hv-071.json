@@ -1,0 +1,132 @@
+{
+  "message_id": "hv-071",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 328,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 487.2,
+    "prompt_sha256": "9f7655803e856eb3565b82c55d800631a98cc40488f25dbe13ddf337e434e850"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 574,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 549.2,
+    "prompt_sha256": "9ae61b6a4da63dba62fc7b7ccac13c6b1f71a279d4fa2e647af4eb32b3020a3f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS9AUKEAgUGAI4AUIIdGhpbmtpbmcSDLq453BxJllVXjDJPBoMBfP9F6xIPzdKHnyjIjC5IJgfXpMQe0rStsCWxjiAIGbj8ZXaRMy2UHGNwSYImB9hX1CDZt4QJHQ4ok0amwcqkQVOmILmazMeVzlpIvTmw4e2EJZb85aRcOGN2f0P0YBPBDYYo/qD8DwfakL4CBw/2BnFnvMxiyNbqJJ1SqQTg5yQTh1tg+L6Mhe+9ev9+cpVEy5S8Wf1EKSxiSn2bz6yOVgbqYQ7FJws5nA1A6wXz2ybj1Hkp86CQJP8AaMwlqiwy9oqIlii7vv/9sW8HNzT7faGHdAo1aw1bSDUO4GsC4b2RRHtsKrcEz6zsWV21dfz9G1jhf3H9lDcaJ9jcbzpguJ2lIRPt1S0OALD8K9NzCpKDMqHY/8QRyRScG9J8YobjMqRhuN16gut5rU+RfS7d9IYgmoKM6R3NyC722buTkk6Qk3LMSX9vCbkoH8f5njMbNqXsQRPTO7mnKlcgkUxuElho5KlOqfrwOJzqfQE6zJ9Zq3+cAnKT1dWOIYMZB1ljRqF0lI8W9ENav8flJXY7ZNeVPUtJGkdO8C1VD/mm9NfsDAPv4tsAtJpC34Zim3RTWwlwHwRATwJZ9MRk/A+PSooVqoIx7rKAfG4Tw3PQtIQevtOKInokdaYWpzvdBQ4STVhDc7+4jm3uv1OycitvyVQEYtQRYhADs0Hcjpkd/dEE2c9bvSMt6/SKsxheRlQOI5B3hWla4ocixLS81hatJ5YUsdFrbCwgkbneZ6QPKhbGqkb+ORbaiLkRoU6QdcHe2YM++ST+Gnyy6DngMjJhvyE7hcYgIV85uu1dFynmzbe+N9/A4lO+5u7/b5pnlOsEBeooZ2F9eAx0pKGlQmck/1Ww6HM2XbEdwsVAo8NIQgqs2A+jShMAkC0iR12rFl4D6jYufrRc+epYwx3AV3/Q1Jt2cOcdh4hLVVDw9hr42vO9tlckUUsHGtjLPU0TyNeC3MYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01R56QyvBdaVbnzzsDq34ARH",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return packaging condition refund damaged outer box"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FyNy4hX5YJgSciShCG5gz2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1038"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1451,
+        "output_tokens": 166,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1125.5,
+      "prompt_sha256": "6dd5294caff176e12abfe135f3def05d5698d7b734ef628bc52b69f2bc076199"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnwcKEAgUGAI4AUIIdGhpbmtpbmcSDIchEMzt6XNPWE2iOhoMz6PMZ9yVPONalRaUIjAd3/Gi+ehutuYzDGr1baPG+JJ5B0Qi/QCA5MN+u2QGR2VdiZx1bS4FBhTyOkX78WwqvAYAP62EP43FAYK7LP5pAvtzep5Fo33bsdTemdMP6AENZjjEkjkdg80G9FY2gTw/p4oIY0tWYUDBLsTcDwCFXAFAj0qHD5VdW2Eo70afa430jmUL2A2BioD97jpABm9k3+whKGz3gtCwtcMD3qzG+X6IFkplPt+d1WUm+mnjP2h5ljNoc522SWcykLFR9pTymWLRW041hdIfOSRh9FgNIhTUnES0JeuU+luosug0M131sZ6O2L3JqJmO89QxcHD8lhEfmlTutgPhhj8cKjs3xT19+tSIy1MSXHD3ByD7AH1mBHSSGmr0UMrnEGcoImWT38CCRsGvjqUxakWuW9s/PShEDiIY7pddW9od6yRq+BFvh+fTBS4Bn9DKk2Rot5X7dtfSHOcyDFjJiPbqvMyDqXanEaDxCoPDrTqQWOQlmdFPFN7IPGY663gUfXtpp5ZSxF0ee2aGu0XbPZ/lGSz2pyy+QtTVH/9AwQ6KTkODwG36TLD5FskfOCGme+nFcSKhYGHFauZJegQ84R3ceBrB3fjG66cRmhG4n5RQQiXRmqiOQb7HaydghzY8d/EWIkFcTEopRt2oQLRFENRqnqtaC8YkwTPQywP8bL5GR9haBMIJqPTlT0qycHRf66D6D2KTxDZe/MTulXxsTiUlmlP6IH7rsC4pRbYgbDgBC3sKILOAgremdl7zjNSRwoDGRp/iWKSlVeDiZL0Krr4uIN5FvHaMmwRvFVjDx8KYAVIvEakrQxPa7CQkTekWXpff0awTnmftU+SZJ5wMachKGNUjaoWgm8LhI67uAcK0qEFfQdWDtfZRcvvEXj65ySX5fCYm7Kc6tRjgm4rUTCklNnsC2cXHcL514Z1qvViRH0LM57OBb+b6Zl7141d/NYM6h0CAnkbtP3D8vQZ9YPssOt+VXUZBj0xb3HzNY90XxJ8NaF2E6kyr0Jv1zw+3DTnUwjgJQR527HaomaVh1QKy/oCwnjoT3ElYei3eRBM38sVIevxZFbzUHiw2+u+9dsIgRwhrIqeL1vF3YVzSjidsdQiv1mJcDg344+oOUppyQSyQFHnIbb+Kq5eOcAqSmcwTt6Spv0oJHCyrwyjpiYPx2xsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013dkNEENwbt3qcsCNPYZCjU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "returns original packaging unused complete refund condition"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2187,
+        "output_tokens": 146,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1049.8,
+      "prompt_sha256": "7b05714811af673c3760bd6823d33f0be6eca7d69f4b9a79fe05cef2f2d96ac4"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for sending the return label back so quickly.\\n\\nThe outer cardboard box being squashed should not be a problem. Our return policy requires that the item is unused and complete. Your Duo Cook Set (order #1038) is still sealed and untouched, so it appears to meet that requirement. The refund is approved after our team has checked the returned item. Once the return has been checked, the refund goes back to your original payment method.\\n\\nPlease keep the item in its sealed condition and send it back with the label we provided. If anything about the return differs from what you have described, we will contact you.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1038\", \"amount_eur\": 45.0}, {\"type\": \"return_label_request\", \"order_id\": \"1038\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2613,
+        "output_tokens": 612,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3432.7,
+      "prompt_sha256": "b09554a2e0b9dd74d2f13940041df49ce4bd9e6fd70bf9b6c73638df1daf6f6b"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Treats the squashed outer cardboard box as not a problem, so the return is accepted despite the box damage\", \"supported\": true, \"evidence\": \"Items must be unused and complete.\"}, {\"claim\": \"Refund is approved by the team after the returned item has been checked\", \"supported\": true, \"evidence\": \"Every refund is approved by a person.\"}, {\"claim\": \"Refund goes back to the customer's original payment method once the return has been checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Instructs the customer to keep the item in its sealed condition and send it back\", \"supported\": true, \"evidence\": \"Items must be unused and complete.\"}, {\"claim\": \"Instructs the customer to send the item back using the return label the shop provided\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises to contact the customer if the return differs from what was described\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1424,
+      "output_tokens": 1202,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5796.5,
+    "prompt_sha256": "e6dcc1fb54fcc4133276d3944da250eddc7a169e63670ec18d568f2e75d7dc5e"
+  }
+}

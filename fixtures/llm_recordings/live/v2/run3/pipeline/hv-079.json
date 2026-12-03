@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-079",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 211,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 442.2,
+    "prompt_sha256": "5abb4861c8e2a4a217a8a66e3d7ae8873c39fa032c23a3a744c481c9b3c6d458"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 457,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 527.7,
+    "prompt_sha256": "ca621d482a07d612e7b9efa2a65952777cd99bd293be3f10f8b7b81399037219"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message, and I'm sorry the wait is frustrating, especially with the weekend coming up.\\n\\nHere is what our system shows for order 1050 (Wanderschuh Trail GTX, 1 pair):\\n- Ordered: 2026-11-27\\n- Shipped: 2026-11-28 with Beispiel Logistik\\n- Tracking ID: BL4410503650\\n- Current status: shipped, not yet delivered\\n- Estimated delivery: 2026-12-03\\n\\nI can't see more detail on the tracking page than this, and I can't guarantee an earlier arrival than the estimated date. You can follow the parcel directly with Beispiel Logistik using tracking ID BL4410503650.\\n\\nIf the parcel has not arrived by 2026-12-03, please reply to this email and we will look into it with the carrier.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1151,
+      "output_tokens": 654,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3226.1,
+    "prompt_sha256": "d596e52c7859ff1420c8f3a6e1c7c0c807ffabecf28bf29073607e63788f9a63"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer they can follow the parcel directly with Beispiel Logistik using tracking ID BL4410503650\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410503650\"}, {\"claim\": \"Promises that if the parcel has not arrived by 2026-12-03, the shop will look into it with the carrier\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to this email if the parcel has not arrived by 2026-12-03\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1348,
+      "output_tokens": 844,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3551.5,
+    "prompt_sha256": "bec497be9d79c28bc6d6cab275e4a7ef488e17b823a0eec42f109516e26b4e1c"
+  }
+}

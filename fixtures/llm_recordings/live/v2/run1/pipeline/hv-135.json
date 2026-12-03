@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-135",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 193,
+      "output_tokens": 98,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 827.6,
+    "prompt_sha256": "f943cb83d746f7f943662325beb400ff0bb0ff5427023b95bbb618c25e059b6b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 439,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 466.1,
+    "prompt_sha256": "11426ba7e52c9cbb3822537f6103479f18c3c549461efa4e15d40fc871099058"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Ihrer Bestellung 1044 liegen mir gerade keine verlässlichen Informationen zum aktuellen Liefertermin vor, daher kann ich Ihnen derzeit nicht bestätigen, ob das Paket morgen ankommt. Ich möchte Ihnen keine falsche Auskunft geben, damit Sie nicht umsonst jemanden für die Annahme organisieren.\\n\\nIch prüfe den Status der Sendung und melde mich schnellstmöglich mit dem aktuellen Stand bei Ihnen. Falls Sie bis dahin eine Annahme organisieren müssen, können Sie das gerne tun.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 799,
+      "output_tokens": 495,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2501.4,
+    "prompt_sha256": "e1bb17f185280f578fc326fc1a941e520662d2668ca01778c767b5b38e873483"
+  }
+}

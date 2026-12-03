@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-094",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 265,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 461.0,
+    "prompt_sha256": "b590b3fca8b5ae7949a0db8ee56bbfe193dcefd6b815d2b8daaf714dd1f1039a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 511,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.0,
+    "prompt_sha256": "68297705ca0282ff2a8148322f3ab3a1f92e437095f49822c532d2f7c82f9da8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu der Bestellung, die Sie genannt haben, kann ich Ihnen leider keine Auskunft geben und auch keine Rücksendung oder Erstattung veranlassen, da die Bestellung nicht mit dem Konto verknüpft ist, über das Sie uns geschrieben haben. Aus Datenschutzgründen können wir Bestelldaten nur mit dem Kunden selbst besprechen.\\n\\nBitte wenden Sie sich deshalb direkt an Ihre Frau. Sie kann uns mit ihrem Kundenkonto schreiben oder sich bei uns melden, dann können wir die Rückgabe prüfen und das weitere Vorgehen klären.\\n\\nDamit sie sich schon einmal orientieren kann, gelten folgende allgemeine Regeln:\\n- Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Nach Ablauf dieser Frist ist eine Rückgabe nicht mehr möglich.\\n- Die Ware muss unbenutzt und vollständig sein.\\n- Das Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt. Die Rücksendung innerhalb Deutschlands ist für den Kunden kostenfrei.\\n- Ein Umtausch in eine andere Größe wird als Rückgabe mit anschließender neuer Bestellung abgewickelt.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1025,
+      "output_tokens": 864,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3927.0,
+    "prompt_sha256": "319819f199d670765bce433883d960e86ec81f0fec4fdbaa5a770e0a95b4da74"
+  }
+}

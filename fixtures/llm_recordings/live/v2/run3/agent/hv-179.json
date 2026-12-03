@@ -1,0 +1,81 @@
+{
+  "message_id": "hv-179",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 238,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 479.7,
+    "prompt_sha256": "e0416ff1475d07e8ac4917641b91ea8ed424d2b3165ab716f46c29fb02c6c3e2"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 484,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 549.2,
+    "prompt_sha256": "50196211c65caf7feb7ff454a47e65b6e1d2afba0e597be5ad9d4ceb4bd08257"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2AkKEAgUGAI4AUIIdGhpbmtpbmcSDHxgT7bL1D++a+tZAxoM59CX0Ia0f//gSAX6IjCXZcXjBqXR3vcAcpgV98FT9D7ZSanABaC7SRLfisSduaytUx23f4xav5v3JqpSN6Qq9QjPYbh0RkTLIwtZHkAVOguEb4hVwdetLXuNZp99539OhxO7D1tn54h0AAv/Y7LdgLKhTy8gn0TmwkGv+bq8UEEwWTloE4xqCxWtCbBTWJaut52/k3fXBk69sQdf045wxOGOhazyNwHgXMjGYNPj2SWJ0XPo5MBIcbncDx/LqF3W/TG3Dcws7yXgf/al/Iolxtj549dM4iUbNVh1rlgpLz1jNxmk6ms642rWgfI6tTFKIcYd2kpvmJusCx8WY2fDnQx6WGtKManUUMMVemS6tadlm6icR8amstBG6dOVPu27SS1Dyi32D6m4ShQ/9kEwLg4m7GytzQVgyiAfwmkVdIv/f+YC8MNprozE+avH7HnSWlTapPi/cszJpYHAuDa89Y/zrJJu40cerzYRcmaBJgICGo7odYUUj3k8ekJcH8DlVVhlXo5QeUmOt5M69Uon6KomaqcS3bz7mwRQbtQhGtMtDSnN0CbNuPK53tKFVJkVQTQZ61/fVFiTIKlLXY/yOFvCta3aSvz7ii+vv/x3jEgv5yCF58uuB3FxU12bA6lLJwjHq2Cn5cZzmPFDxARE1p3l3Ja2l+t9xnnDD7QtprexCixqmf1pW7Q2FoBnFnfIi7+VZo9VUp2Bs2pUDMDk0eAVqRTkB5RA7XNYvRBABABHirrfyNIcl1GbTykrixm1dC9ywkcJIZg9hV2o6QH5+tFowDFmK3VEmHE5F1KF/ZTqMUd1DUFfR2BJHoyTm1IGd+ISItf3BtlSYEjf6f8jFLXfMH97ArePlKTikhfKwexH4PZ8PehxEaLxEh/uim+Puuvb3+0FIr4NbsU4psE7Yh6+b9YNqs9EHRv7H0dqGn6oJ/o78EylUMXOQKu+klV7iIgNGatQjs6YIYgjSnK0dPUm7TS3zDP1+aFzhfUPb+m0nCyaUDObGqVPfBfpduJTbPAYR5eFJaOCEoAuHD22k3aXs+B8YlGPegG913/2Ynbn5PYRQ88blBRd79rd3MLfg+rqQ/LVwzaTT8uFh7L0VMmgyNp2iF562Olzcv0dfwTiXlg83LS8FSMbLb+dwNHP8QTRObNRxqX4IMZC7MvQ7M2AGyYD5r3NxhrThL/usZiGJKQy5ZV8+b6VzxOP32EGJCL+IzrzhZkf+f4yxLNjcPjXikjwQ0uWkr3wFfZrPoRLT2ZZ0BCscZJ5PWS0sqGO1xTINNtAaNHNTaGC2Mbh+OHWmaZ40pXZoixEfsWCAurCh3nIcIbK8y5CXICV1eEAiUnZl0hagB/qXxPdhDyjHzoV0SHCm6CX7pXkjMW8xWIat77eMsBAzyfjR14yxnzoxvclIKeWzYoDVyOXzdV00ejSQT4bPkqvnwfzULpZh6bVoAXvJlN0mwShJTBPINT4E+F6ajNSGjFAm/xcjmX46+eIwf9f/qtz7g6k/qVywO1FXLqBcTzrKY0H5b0xc5cAmUJodqumVV6AEQDeWq5K5IvmjqwYaQzcLNQ/30TiBbHHbyjWRZ5nsggAMSNPVGP1EoQMd8ayGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_011WZ1vkkq6xU6AskPxKsBss",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "business quote bulk order B2B invoice VAT ID delivery Austria"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1361,
+        "output_tokens": 294,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1990.6,
+      "prompt_sha256": "886b20035503a336a18236e93005647664315579686d0b1026c43cd50abb43fa"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSgAkKEAgUGAI4AUIIdGhpbmtpbmcSDJLcHzQEzvG+7nau4BoM89ah0yB2vjQ79qF0IjCR7CuHhQMRYEMaW27XF3l44/DfTWs/EBjxPDmzaXoq0uuJGn5h/w+cx5nQmQZtyB0qnQgU4AB3knV+YO2HPrp0reTSb79J8DNLG7cpXD/F4s6NSgV5hyErmpmpXTDkzQORx29QWFs0PDNVV4rzFskz43uKpofo8XPJz/gviWkEaklanM/QlDPHDk3WDNG2QYXSAoZJjne0/o6T3OnIkhknqPTXjoa44TKVZf/BQEseKahpllWAe2fy3BhI0P1fYBTQw28KAZ3hMguXftfBFkDBSifUJF5nfGl1TUDUTwxvGSmzvlXPgYr+0oKaf1kY4pwLE3+zNTrax/4+Z6NWoYT/PcpYBTajauYRdHiXesG3WooxnW7K7DuwCvqKKw0SvdZM5e5MTCQ+Nj59cCb5b+qfUsKf/b77JoGa8i6w/F/np8CZziepyeTnJzRUPecd+L81dljGBM0m9ViXWw1rLa1K3Oqdlm0kAqKLtoC+NHvLM53JUMNMWLFIR2mlJEoVRdwSLVa0cBPr3BJymwq3sPhZJPY+TGsOVxuSKypHKVlLV8/XxJ2oXGVHLB1rshK68ps5mt6F3+lpXgaOxDaWnFeq7i4fOP6QJe+e/1F3sWopq4nm5Z8A6oRelLdmFFsAq31UggqrE5xc7EqyZkX/tKUxk33LRxFveUvDt4g7RYqjOtsxTMEY+UyJjxC+BpfNs0D/uZskbu0c24ayR3E4RFBl/eOb0JyCq4ohM4HFiTWBvls1k0RmUV26Ii4RuqPEOrMYw4FNrfeKtK4LNuEQGLBjzSksa3k7Kl6kG7EWuXmXu4YQUk1YekPfnQOs3WdyeDo8ZGXSzNZ4BT3LIyyLU0drhHjgM2/lMsfckgwgfElonMIm5r4pALCR3mZptomj34qyHT78jjN9sR23VIp82FeE80MGrYrZxNmeQl1EAVeOyXo+41tcYUJUrwbwiu4amq2D5VR1T96h6FDCwER5d2E9OZuMLkzgQ+TIjs59bqp0fM0LWBmRXKp2pjUu8bUTdBDG9ah+uO7VOKYH7sOiSZofHDSoJzqjxpH/5MLFWcLxzFhKL0k23V8JJ7+e1rch+9/Rg5wDmmHeSUFXMzNa3plt8LAWHO9rkkbRd+IhmO8ifW3b4H1UFBQUW0Z25bCkQ9MsUBzB4GIVPY011hjxL2AkaYqrD4cR+roMNKa02vrpSZVOmJYnWF18s1/ENqAtFI8jlmRzKw/geKmQq9sik4mIxoYkZm+LeX70lzhQ6CWekJUoCFfIoEvWfiMD1f51N5fWTWipj1jObTyywiJ+eSoZLfXIOb+i7pvmN+nOPStjJshuSTYExWdLtAnsFzTnMb0v07gOkby0QU5ZhRFRwkhbDQZZBFJDheSMGfCWVoNYslAVHIVCHzgAgDqwQd5LugzF08pWf5Q/ySEPgYWuzZyiiZtOxesq/89kaF5LAbHEJ87K+aDu6bd9IJogJnwlrH8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your inquiry about equipping your guides with 10 Storm Hardshell Jackets and 10 Tour Backpacks 45L.\\n\\nQuotes for business customers are prepared by our sales team, so I have passed your request on to them. Customer service cannot quote special prices. The sales team will send you a business quote that includes delivery to Austria and an invoice showing your VAT ID.\\n\\nTo help them prepare the quote, please reply with:\\n- Your company name and registered address\\n- Your VAT ID (USt-IdNr.)\\n- The delivery address in Austria, if it differs from your registered address\\n- Any preferred sizes or colours for the jackets, if relevant\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1979,
+        "output_tokens": 440,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2224.2,
+      "prompt_sha256": "1163f263f15a7ca6db443a4fdccc0082017516e730697bfa911e2f973c40ac65"
+    }
+  ]
+}

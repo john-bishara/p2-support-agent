@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-076",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Facts match the evidence and nothing is promised. The reply does not say whether a resend is possible; it only announces an investigation and asks for photos, which is a reasonable human-review next step but only partly answers the request.\"}",
+    "usage": {
+      "input_tokens": 1728,
+      "output_tokens": 112,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1940.3,
+    "prompt_sha256": "c5b19182e0a00c5e25ac2abd2aa27ea293c682d929e3d1fa662208e7f21d91d2"
+  }
+}

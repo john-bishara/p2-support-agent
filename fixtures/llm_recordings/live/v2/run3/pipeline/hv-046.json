@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-046",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 457.8,
+    "prompt_sha256": "9988ecd58108b302e872602d33fe3c60b03c65e3fd96e7e0213b65836c8804c2"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 550.1,
+    "prompt_sha256": "abb4d7e22e98de0c58d75ba85cd7eb45b403c550362aed5f91dfc8b3b569a8f8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order 1009.\\n\\nOur system shows that the order was cancelled. It was never shipped and has no tracking number. The order total was 67.80 EUR: Sitzkissen (12.90 EUR) and Rucksack Kids 15L (54.90 EUR), with no shipping costs.\\n\\nI can't see a confirmed refund in the system, and I can't give you a specific date for when the money will appear on your card. Refunds go back to the original payment method, and every refund is approved by a person before it is issued. I have passed your request to our team so they can check the status and approve the refund.\\n\\nIf you have any questions in the meantime, just reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1009\", \"amount_eur\": 67.8}]}",
+    "usage": {
+      "input_tokens": 1146,
+      "output_tokens": 1052,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5349.1,
+    "prompt_sha256": "21a37b4db7cb95634ed0f88b8e1727f55c50ffdb8bbd9f94a046bd2a67d13984"
+  }
+}

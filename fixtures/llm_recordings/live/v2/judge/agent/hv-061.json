@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-061",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply says the return was received, but the evidence only shows status 'returned'. It also states that the 69 € refund matches the backpack and says it has forwarded the case to the service team, neither of which is in the evidence. It implies the 30 € will be refunded after review and that the team will get in touch, which is a commitment the evidence does not support.\"}",
+    "usage": {
+      "input_tokens": 2068,
+      "output_tokens": 155,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1556.6,
+    "prompt_sha256": "d229600bfda8be25edf65b1c8ff23daf8c92a7bc9b0b2350bc9d3eacd4bad6aa"
+  }
+}

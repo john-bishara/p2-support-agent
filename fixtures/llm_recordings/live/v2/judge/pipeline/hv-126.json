@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-126",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Reply matches the evidence (order #1020, Familienzelt Weite 4P, carrier Beispiel Logistik) and passes the feedback on as requested. It promises only to forward the feedback, with no compensation or other commitment.\"}",
+    "usage": {
+      "input_tokens": 1707,
+      "output_tokens": 121,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2281.7,
+    "prompt_sha256": "7381e7f70a5bb28fc9f43cd56a407fd487ec14442b992c2fcfd9f39ad84aa43e"
+  }
+}

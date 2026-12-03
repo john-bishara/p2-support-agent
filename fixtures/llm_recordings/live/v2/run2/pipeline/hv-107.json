@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-107",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 207,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 453.9,
+    "prompt_sha256": "5f00e1d59944f0363be6144f40e38a2a0690e4cee169b4160d4ee261b29518d6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 453,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 482.3,
+    "prompt_sha256": "afa616305a1d4e92cd903f157ae0710dfde467116534a5f6d77bafc94b606f8c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1014 (Regenhülle Rucksack, SKU BO-ACC-027). We have noted your request to return the item because it does not fit.\\n\\nYour order was delivered on 21 November 2026. Returns are accepted within 30 days of delivery, so the return must be made by 21 December 2026. The item must be unused and complete, and you have told us it is unused with tags attached.\\n\\nA return label is provided after our service team has reviewed your request. We have forwarded your request for review. Returns within Germany are free of charge for you. Once the return has been checked, the refund goes back to your original payment method.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}]}",
+    "usage": {
+      "input_tokens": 1154,
+      "output_tokens": 710,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3226.7,
+    "prompt_sha256": "719ce3eaa8452ea0b7a54f0fc50da28a953ef16ff856b1f21727950aaeca4570"
+  }
+}

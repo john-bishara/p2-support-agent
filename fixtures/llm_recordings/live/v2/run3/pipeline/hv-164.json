@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-164",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 336,
+      "output_tokens": 52,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 788.6,
+    "prompt_sha256": "ae44d2d7dcb6f8c1840944a579666d8bf65868533b7b3901b977304b5bd652f0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 582,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 778.1,
+    "prompt_sha256": "1896f0b790200107a056401ddf254a9503fb9dc8601a17d42f5d7c16aa113dda"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. I can't confirm a direct swap of the aluminium poles for the carbon ones through our returns process. Our policy covers returns, and refunds go back to the original payment method after the returned item has been checked.\\n\\nHere is what I can offer:\\n\\n1. Return of the aluminium poles (order #1053, delivered 2026-11-28): Items can be returned within 30 days of delivery if they are unused and complete. Since the poles are still sealed, they meet this condition. Our service team reviews each return request, and once it is approved you will receive a return label. Returns within Germany are free of charge for you.\\n2. Carbon poles: Once the aluminium poles have been returned, you can order the carbon poles separately. I'm not able to quote a price difference for an exchange here, so please check the current price in our shop.\\n\\nIf you'd still like us to consider an exchange, please tell us in your reply and our service team will look at your request. Please note that the 30-day return window still applies.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1053\"}]}",
+    "usage": {
+      "input_tokens": 1417,
+      "output_tokens": 1149,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6331.5,
+    "prompt_sha256": "f2256d9332e8d7499e0e4002421164d8b67a8a170c950595c2d81f128ead64b5"
+  }
+}

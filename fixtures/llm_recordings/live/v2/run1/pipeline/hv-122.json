@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-122",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 458.9,
+    "prompt_sha256": "0fcc88f4b54973cf27c7936c06c80d60650b9e936e095e377a6bfd645239d2ec"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 468.8,
+    "prompt_sha256": "f07b9b4bff6e73845c438af3ed8638c2e403449f637976d965210f81e1d3d2bc"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1049.\\n\\nDer Gaskocher Mini wurde am 19.10.2026 zugestellt. Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Voraussetzung ist, dass die Ware unbenutzt und vollständig ist. Da Sie den Kocher bereits einmal ausprobiert haben, prüfen wir nach Eingang der Rücksendung, ob diese Voraussetzung erfüllt ist. Eine Erstattung können wir erst nach dieser Prüfung zusagen.\\n\\nIhre Rücksendung haben wir an unser Team weitergeleitet. Sobald die Anfrage freigegeben ist, senden wir Ihnen das Rückgabeetikett für den Versand über Beispiel Logistik.\\n\\nFalls Sie vorab Fragen haben, schreiben Sie uns gern.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1049\"}]}",
+    "usage": {
+      "input_tokens": 1290,
+      "output_tokens": 1252,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6016.5,
+    "prompt_sha256": "3a1e6a8b508e27d076e3c0b035a8f140ed549a6525a795da2c296d6693a1d11b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer may return items within 30 days after delivery\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben.\"}, {\"claim\": \"Shop will check after receiving the return whether the goods are unused and complete\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Return request has been forwarded to the team\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will send the return shipping label once the request is approved\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer sends the return via Beispiel Logistik\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1541,
+      "output_tokens": 968,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4297.4,
+    "prompt_sha256": "c60fe61cae345987164a3e7f6b787bb30bf05b00a29d848ef35ea7a932a4b7a9"
+  }
+}

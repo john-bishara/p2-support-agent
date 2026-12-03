@@ -1,0 +1,127 @@
+{
+  "message_id": "hv-012",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 136,
+      "output_tokens": 77,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 720.1,
+    "prompt_sha256": "343779367478a433a566cd24fa8767fb51faaf8d2504147cc2f8869b70dbf7ec"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 382,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 507.0,
+    "prompt_sha256": "70c3c8feb66f535568c2479cdd81abcffcef47f169b4097d5e85e62b86ade9e6"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0wUKEAgUGAI4AUIIdGhpbmtpbmcSDCBkCZ6xywjOsMdX1hoMc0Eu5o4RgTFer4jpIjC/LWtwIiY4PIwDUU+EtCNZYfzvEBcj32u7y+Ln/mSPqtdtMjkPTe7x6LmWbcvo6bMq8ASknRNXJGorlTG+2v24aEgqwLqOsno2E/Uqz10FatZX8qnUIAwBUX6RPIUU1pT5wzNrvP3SMt0N4291FqVtRhLoNdNiQfHgM3Vml2jOfxU8eHjTIEbTD/R+/RaFE6/bmHrJkFHu+HjCSB+UILmNfmXuDDaRl2rL+JRvGXaHPl6Zw6QjxNleuuEQnMBSEajea17RXj/UqiFUnO6Iv49nDAMEfCzRrwcbuFrykjIFoxzavzCTXo/jwNZ/+6ygv0pjRzgY7VN2rzMVOoDineJG2hTuztQOC5Iqn/YAnw0MQ8hEMiiSj0eObzTYIoAIulNMM+svrWyTYJzn7GUS6bOXykuIF2ovbrOZLtGAQ9dZ9ToSCvyZDDECMj/U9lhqpFPpseS+QbX+lCnI2y7/2VlmaU9oMLTG0+ZPaknirEKQ8S/9kBSTYQ2JbEfJHwIf/dCU8sHVgBkQ6HCdMDAH+9a21kJsMx9BkTh98Y/J6se+0aOqdcPCryUsVJlv8ehJ6j1PlV37/JIfPJ2dhl2s3baNUJ5yRS+T3KzeHvMfRMzOk+r5AULQL/qdFn+K4GFyaLjqiSSwaiRZiP3HxJVcTBJDmlHqaiCTeSdzyLr67ELTJX3/E5py5f8Psbius/9PY89nUVWXIEyni05Clizpm/Nz9XOpt3rcEZWkIfO9P3iPj6Gjjm7Sc9UMboHp1hbHyxT54fmsM8Rdi9kVtl/LT+iVMAa86z92YBjtIKsbLL61IA97aJwYpR4tk3j+T4r4kiyJO+Z9zG7CNVOVnEFNK9HHi1CXND1RuhOAg4KXa3cZdBcbKQWsY/8lQoyQ3RPjqlXWlsUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01ERs3RMaXHbysvCC7kWbzqY",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01DYtq1JRoFvGTFnjYqbpna4",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1259,
+        "output_tokens": 139,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1141.4,
+      "prompt_sha256": "4fe8437b4eded2f487d7c73af2adc93835187a5c8c02c6833a3bb189e0db59b0"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01QwPYjFLEx1WNb5yXkjU7by",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1779,
+        "output_tokens": 50,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 606.8,
+      "prompt_sha256": "33862a8e801a9828dc8c230cf32b48ad15f45ff2a1575c11a8cb00034661b682"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjAcKEAgUGAI4AUIIdGhpbmtpbmcSDKVo6S21a6poCqTAthoM44s8dAmLc5bHL6AjIjBljaYyAsN7aX01DOXLF45WlU5YbcaCNAglaTr1gUGH4lUEIdqB2J4g5CCHJP+wGnIqqQaXK9QiAo/AOpOm3r4MxbRn7K1vvvERKeUrjJPmaN/qgYkJy20YRhzP0WUGpk1mMD5ze1bNUk77XfPWv2tpNzcpL/LKS6TlOIv3v9cUn2aIHSVgs5mdxYKVvBEkAtTm/1bn/LQNgvC7evVqddpxwEHdwUMb+HzrWCcV4m+UdGSkydT6rvmC+fm/ckUXuVIH8b6Y7lNzQbCi1Vq+T38RkQBjtb/LTAwQjc6drR+3iQZqbdqTXcXf9r/unXO/hFgNhWGvVFGGcG/13A5Dyp6aACOJwFiyw6DaEjX+ozpWvnYjrI7pyCLsOIJMuT+ceLjrKeIIkIm3bv7UwKN+1FMfih4bo97uuJ7rI+tcJh/5ftW8sNt/VOAYQmI3uU+rIEpcU7GcOn+ad8fTOrpuR8l7R86yH0Lpekw6QLYQBfkOuHrw+R1F3Q/IwGZPn/5tl9q4oDAIpUKwJEvK+GA/P14GF+lwIl53oxLxOopUHdMw/oLCsiwp44BIAiGRWIwCY38qrn8flxy6d6M9azmyGiJoHMe8OHc6491Le/7C1yt7mI8SH78jkJIToZM6JfXCn7wj8qXGPye+132ylqUNAH+lpzZEd7vz9dv5cjRiWT0fYdtXBhfyG5kKkezslGlv2fPQZw6D2z0WsvVzvVEP04nZOiTLvFLH5YKCOwHD4Nj3lrwj9zvC2uQOt0ZywNEGiESbjeiCVGAJyWvU/4S5aHlaHzw8UZFuRuw3af0Xd6CXWp+ekm1jpaa1JXREOlKvgoD1X5FKhBgSAI053XhI9+OGbKUPPgbdXX2KKCPB2gRxtZWh2cDdhKZ7hQN/RKB8xYG8A6X2gId0jNeNzrwktGimbHQJmxC0xut0G+ojRnHxEi4XDo4SpMD4kNU7J9xlxh6JiLVGJ4mXZ3sjSyZCu9ZyZdZUMcoIMl9ZW9RhkeV7/C85Ea197xIaQk6TRzD7xom+uhguBSaK0ccvoj02tkAt2Jy9wjmccCB2EnlAwkJ6ReU1yPIFlJJglc0Xb0Ksy+CEqxUuY9GKb2oacyo1gkNZJv5xk8hyBrT4IsGiMckD7nY+WkxfnizYSkVnbRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1052 (2x Campinglaterne) wurde am 28.11.2026 versandt. Der Versanddienstleister ist Beispiel Logistik, die Sendungsnummer lautet BL4410523676. Der voraussichtliche Liefertermin ist der 02.12.2026.\\n\\nDen aktuellen Status können Sie jederzeit mit der Sendungsnummer bei Beispiel Logistik verfolgen. Sollte die Sendung bis zum genannten Termin nicht angekommen sein, melden Sie sich gern bei uns, dann prüfen wir den Vorgang für Sie.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2066,
+        "output_tokens": 391,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1993.6,
+      "prompt_sha256": "365eadd69bff1476da5b1fa8a88f174dc08153b6b0e0502464500817e12b42c2"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can track the current shipment status at Beispiel Logistik using the tracking number BL4410523676\", \"supported\": true, \"evidence\": \"tracking_id: BL4410523676\"}, {\"claim\": \"If the parcel has not arrived by the estimated date (02.12.2026), the shop will check the case for the customer\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1299,
+      "output_tokens": 811,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3882.9,
+    "prompt_sha256": "7cc67e3c56eef0d5a18277dfad93e7a0919cb667774942b80047b1e8db4f9e02"
+  }
+}

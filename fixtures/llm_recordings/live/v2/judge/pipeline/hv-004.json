@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-004",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The refund of 22,90 € is promised although the evidence does not say whether shipping is refunded or that a refund amount is guaranteed, and the policy shows no refund terms. The line 'Etikett sollte noch angebracht sein' is also not in the policy, which only requires the item to be unused and complete.\"}",
+    "usage": {
+      "input_tokens": 1802,
+      "output_tokens": 147,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1347.4,
+    "prompt_sha256": "2e373f7fcc4719d51c55558e29b7763e3164e7aa9ed54c11e2984debfc5ae951"
+  }
+}

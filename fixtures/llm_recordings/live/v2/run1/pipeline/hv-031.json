@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-031",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 425.5,
+    "prompt_sha256": "c7a8c701463afc31d3ddd1884dbd5190383e8fd859f99e3f3650d94ff2a0b959"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 470.7,
+    "prompt_sha256": "a92a79e419328c2621c6021094b3db95f068d4cbd846d56fea8b8a6abd12ce31"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order #1015. I understand you'd like to keep the Ultralight Sleeping Mat and return the First Aid Kit (25.90 EUR), which is still unopened.\\n\\nWe can arrange a return label for the First Aid Kit. Once the returned item has been checked, we will refund 25.90 EUR to your original payment method. Refunds are approved by our team after the check, so we will confirm the refund with you once it has been processed. The Sleeping Mat stays with your order and is not affected by this return.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1015\"}, {\"type\": \"refund_request\", \"order_id\": \"1015\", \"amount_eur\": 25.9}]}",
+    "usage": {
+      "input_tokens": 1268,
+      "output_tokens": 774,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4102.3,
+    "prompt_sha256": "5be3cc0589169ba89227ce5506f208896ca0473358f782dbe61964e247536cfa"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Arrange a return label for the First Aid Kit\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Refund 25.90 EUR for the First Aid Kit to the original payment method once the returned item has been checked\", \"supported\": true, \"evidence\": \"items: name: Erste-Hilfe-Set\\nitems: qty: 1\\nitems: unit_price_eur: 25.9\\n[search_policy]\\ndoc: en/refunds.md\\nsection: Process\\ntext: ## Process\\nRefunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Confirm the refund with the customer once it has been processed\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The Sleeping Mat stays with the order and is not affected by this return\", \"supported\": true, \"evidence\": \"items: sku: BO-MAT-015\\nitems: name: Isomatte Ultraleicht\\nitems: qty: 1\\nitems: unit_price_eur: 64.9\"}]}",
+    "usage": {
+      "input_tokens": 1310,
+      "output_tokens": 1361,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6150.4,
+    "prompt_sha256": "8b84307e684e7cb2bae8f608d370b6c785d1a7b20c10c615d502c6b112fb6efa"
+  }
+}

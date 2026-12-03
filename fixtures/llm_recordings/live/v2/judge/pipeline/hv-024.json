@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-024",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply says a return label has been requested and will be sent once the return is approved, but the evidence contains no label process or approval step before shipping. It also gives no concrete instructions for sending the tent back and no refund timeline.\"}",
+    "usage": {
+      "input_tokens": 1502,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1258.9,
+    "prompt_sha256": "b4a470388b41ea5abfb56334f261b31e0e15b9cd18f340e07aa908eb943b9cdf"
+  }
+}

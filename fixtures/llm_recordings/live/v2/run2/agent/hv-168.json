@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-168",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 240,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 440.1,
+    "prompt_sha256": "091d51b8c64fdc70e887d111c45d4e0e9750a4ed9035681de14964ea00157812"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 486,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 483.4,
+    "prompt_sha256": "573ade38e1103f14e2e44380d16c15ec4e9c89f7daad3dec320a1b6cef69fc1b"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzQUKEAgUGAI4AUIIdGhpbmtpbmcSDMb+HHknlqsRK7qQYRoMYb8y2cJf49r7PGMeIjDTB32kqyVY+B+2LOqLZAR+gFr4gNVAJgkbZn5CUHXOYHx9rqHdedt45qyPpQnOB+cq6gRWYG3FmLgA9UwDlb3y7XQpUtdX7xmL8F6C3pYABso5aNbG5MiybQs+5AsZgyD1KFQitRAtULT7beJSwIDvAQHZXWlNuX+C4nTPqvruLHoaoUHylAolFOEWShRdPLFqoTyoQxUTl/ilDnEOO2OMnaoKrdC/5XOagig/Yv1KfojOZ2yVpSUIyHfHHzvWf2xFIoYw5+tvhjDnchX3FOmNqC1U6LvM6XBpBdK45D/JnfG4q+rbkokfOCd02mTIBbSoxN7YiZQmA0xTNBZE+qjHI1C5DRYJgDRkmyPjuNuPrSca7UycjyJUjf665xH43sX/6utB1WNHMKniOUGTs02tPnGnj2E6EI/DTfM+4mdLG4DPaVgbLrwm6MxcQ44u7C/8GHMXsSMeF7ExRd68YKDByS28LtqzMNG5baOBCLHT0bjvea2URfBO/IC172N7Vxz0RJ5hZK98KeUVKFDXHD7ydfrhZZQYoKsRnt/i3eHxRs7Ysu0m7Aga1lYUoLpzmqGsVJt5l4uQSzzuSybxyJ2QqHfCXT5MqAI6z4VLQgd7FK5DqICbIRKWsJplwOiv49//QsqveEBuGriDqeQ5kOOAmlrknnlKVS1CxCrPlJtfYXq//S3rM2FHdR2IJMYwtul3SU5gIuOruy/rSBlzX1UCooQWF13OhAbl8MHrhBY5zXYh6rJ3SMXieF4T4fotzsNmswW9/GUHKgEURow7GfhjFxbfisrMrpA4bwm4wPAvzAkZIumnXlLJ5FaDq8M9gYZzQvEKIio34rQ6ls+y+Klkck/pSN+FrDOkL4aG+PD3gpn4Kqd9FlNRzCni6yAYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Mo9qwR3AZ9aE9rRRCB4PXM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1004"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_016sfxFdaabBrAa3okQMkPCx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Gutschrift Kochset",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1363,
+        "output_tokens": 186,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1006.0,
+      "prompt_sha256": "9b2316078c0027321ec2ee0f42d463142c5fdf30fdb189593b71aefcc44d2442"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS/wgKEAgUGAI4AUIIdGhpbmtpbmcSDOJ5mHonM9i2c4kyeRoMEb7q95qGZy0cNvZkIjCvrzDOquGC3m8WP0kvFrlObYOhzKXiaUuG2C4yzFrj/lRd9hTHVsBjS+pjrCee6/gqnAhGzFki1qn3Hgtm2rkYW/rzJgBx6yiOljYa4+dH4JjQFNy1uazg8sz1D6MxdrKlmCm8d4WQiGBzTG+5K+kUZ9Yo8nT9JoQdviKomEZ4B7kXE5Nrn+4AqUIJxGziJfziH1JvuL0cUsJqs+r1kOuMtjyqzADbbc4kyfDyvNhNywH9F4Ox7anrfipHlvsXJ4Ev4yRM8k5gqXrvetHluaZTOdkvIkt9vpIbxggsDfxucoEjNn+oM/s7pMeL9VM3ThHTtjfbOsxzdraolQhjG6alDhB/4fN6p6ZZHl84uT+DP802VIJ0dAjJY0BXqlwQYyzL1Uef9Bu5fIEC4v/6yhaj3pq7cIqV6VVuzrIGNs6UMiWFNh6LSt62sZqqOZAPlLzbc1lfXXLPb6tL2ukCMlbqMbEauDwA2J92OMJO5uA1B3uZiTEVSAsGbj13KYkBiL3vLOyzXgr67+89rNqP9B48uIaM7AnrNerqeU6bcA2sANdrmHjHeo3mwPiMO0IsmSzIqmKIPKA5GbwWUV4m5sgGP6vwVQW2////Kzd3pMPQFqDuCvA1Mw0BnaxKwENflZq7uZn9NQx7MSdpV890aRYUbV92pgjy5gejAA5Wuiok+O3AhTsWREEPQvPc2vQ1zVFzsg/Bv3XyRWmPBABPAhpPyTuAgGZOTJqlzcGSf8Y0Nn4j+0n76ZuYfXqlyD4hltFRiLg7Bih1CGPEzZLZNNteEHuvrr0PrEnMBLgAwVra2VeCQmcusrPVMyFl5qkU/XBat5fFAm55TnnRO4/6GVy2ZiEwIf8n4/TkHwfoV0tfqk5V+ctTLA9CiD26BUba1I1m3iXr9JgARlfoUJYxaGnL+tWvV1KLk8+Gu3/ACOhiDXwvQp2uldeoUqaDHEC2rAHeQZ5UVZMHyG+GVb1I7YRB8hQgC96JCJoOzeU1H77gJXA2MnwflHAs56ruP/og/LPzhIbR4pXLAjD84qQ5WDml4Up2vVquSuVhByDj6U7TZkdrfcyyB/Gfv6xFM5K7OPX2BysGU4+eOeOcfm3cKi9YTbGlQaw2544OMGQeUeiVEREbMkJ1uCxE66Reg2XL/0e7lslnmYuHByi/k9KCbnY9zuJ45WEJwBRIpMfl7UYg9z3eDUbGK1JWUn18DTQokLz9dp/NRz/+5N1Kk02itMrYFWOnHTvzZPJXajedcV7GtiX8TOemvXeau/71X0SSWY9UzGfjIHJH59GAKGSuMW1VIcaZz83QDbRI/PACAkBdVPVJKJsVb/pixd837WhKKlQoopy3luLe3XuoCjA9rNI47YnYdB5L7/vf8e0NoaamjrxHTb7f7XVsllazPbAzBbl63VCs4tdq4HSAcxi9SsEG6POsj9/4/q7U4h9cs2viQ5I59nVFIl22yvdUDhZY9BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015rnjVPsfSy3CajwahavdLx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Erstattung Gutschrift Rücksendung Geschäftskunden B2B Kosten",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2142,
+        "output_tokens": 277,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1639.2,
+      "prompt_sha256": "1e08903cd7a278917e856a610ca3f1e8f6f9d49b3dbd411e4625eca4d145a6c7"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Anfrage zu Bestellung #1004.\\n\\nDie Rückgabe der beiden Kochsets (Kochset Duo, SKU BO-STOVE-019, 2 Stück à 45,00 €, insgesamt 90,00 €) ist grundsätzlich möglich. Die Rückgabefrist beträgt 30 Tage nach Zustellung; die Lieferung erfolgte am 9. Oktober 2026, die Rückgabe ist also bis einschließlich 8. November 2026 möglich. Die Ware muss unbenutzt und vollständig sein.\\n\\nDer Schlafsack (Daune -5, 79,00 €) ist von dieser Anfrage nicht betroffen und bleibt bei Ihnen, sofern Sie ihn nicht ebenfalls zurückgeben möchten.\\n\\nSobald die Kochsets bei uns eingegangen und geprüft sind, erfolgt die Erstattung auf das ursprüngliche Zahlungsmittel. Eine Gutschrift im Shop ist nicht vorgesehen; jede Erstattung wird nach Prüfung von unserem Team freigegeben. Die Rücksendung der Kochsets können Sie über ein Rücksendeetikett abwickeln, das wir Ihnen nach Freigabe zur Verfügung stellen.\\n\\nBei Fragen melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1004\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2813,
+        "output_tokens": 1089,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4936.2,
+      "prompt_sha256": "80b768fb09a7cc9789ac5258d476fd283854ad590f83374354f11861f73b94cb"
+    }
+  ]
+}

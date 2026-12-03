@@ -1,0 +1,112 @@
+{
+  "message_id": "hv-119",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 165,
+      "output_tokens": 124,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 957.1,
+    "prompt_sha256": "edb385e09a1f84e4d63119158c0f7d97bacc5a8960cf8b9b5f4774feb64e18f5"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 411,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 523.1,
+    "prompt_sha256": "5c71f81b25b201b08bcb09d33dedea42371a012249609f9c3292b4f2162852b9"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_014sMiEHe2FXnBfQkdLCNffP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "payment methods invoice bank transfer card"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 60,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 648.1,
+      "prompt_sha256": "1386fe86b0d3d1fbf65d6e4dfd123f9951d55d15c7d391e7589f1eff24907747"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS+wUKEAgUGAI4AUIIdGhpbmtpbmcSDNnU2N/1t4sC3g4wGxoMI9DOsWWdHqTW+M3iIjDCVAhBPgSGzpQe8cCwoUEuY8NVnDhVgs4ze40Qs3BkOpky9TVuB8hUfv80syQWySIqmAUcwQbPW4FdruZJfZisxp2seNIEXVfdTjMRAjeJruSbqzaF2vVzTk9flZ655VDy+ehNGeRef5FU8WuLAPPHNx1xmmqRzbtlXVPFj6NJPlbaCImpzFMRinx7bcdbquMVhDWHNG9qMeO1mhSRHfslxK4DkhJiNQEUGJ//cmkELdYwD0qLAILKiQJpDrFhxvLlBj6xdYXEsUKfHpuH0+2YJ8/lBOQpOs8qJqdUBrW3vqFAkyfOZ0X5BNs9USuXk3eQMyIjlwII48Snd3zGVAY6XrGWMeDfohvJrSvnVFcTuITmgZ1sseZ6pC2ZaUH7pgyIPrVI3Cktgub5npRAZCM/ZYRZOjzq5LtY+JMl1Zu4heBWwl7g32CTGTAvqFfegmYVup3Jqq+TI0y7AS4plQx/HYB7WKPuYyI/pbiBa6wrvYLoXEzSwz6WDsHwtoa+VJt2FWkAq94e3C1YBpG8XTHXxkLcxyZ5tnyTm3fju2DFyiJDKyVq/1navPlhYwLWLQ2UPCKEvJ9IiyZhGAkQICFNVpiNT+kqyjwLWqSoaYbKF0+FFUc3G9XXJDSSqrxMkRdkhrr+HrOUI4cV3/PwFB8KfkYY8eAxOqUHwiOwvLjuyLyjhJX+W+/gXpqv0qz3pXQIHhthehIvmDbYyC5d+Jwy6SiH0XwIzrxhGXRmfRo7a9luAeafLKh6uuQxnHu07pd9RxSvDheamxJRmJ1FSayXnO0FU6t5VqvRRoQve8zXGLXmltji8mw1pTKRNlfh3kMfGEgW9gj2bEzLTzX+1GWN9pdqDxBVReIj46oqO9ZAjt/kugJ4jFJpPt9drSA3JuwcwHjhvkAWRmbSZKwYADa791pZ91RE2bfET8PPuL0xa2PEsyNVfcxuiNvpGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017gPbUx68d38ghqve2cifzc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "accepted payment options checkout"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1444,
+        "output_tokens": 107,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 884.8,
+      "prompt_sha256": "396fda7a9fa528cd671546356f0fdbfcb3c9e8eec7bed4be0b5d36cc38d3c055"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8wcKEAgUGAI4AUIIdGhpbmtpbmcSDDwAJ3GuyMyZorfYHRoMhoYUZLopkX4Qr2g1IjAV90KVmPAuVSdeZ9zuZWi2N+0eZsOO64JRFbKPnEVpzCxc+DBslLkZqkNSEc/P6MsqkAf9UAYsZNcec9SDRWADfN0SAAqURw+hA1jmUKydchAlDMfbLHVtrvkPD9bc8eK11WVk+4pDuDrsl8hYmRR5YSFKep5jRxu9uMiRZYE/QxM3WREne+cFP6J+r5eroKe5MnMODqdeJs037Xeym2YjVlovd0tU/dY+oemaIJ0vYG8mkqz7//ucC0Zy63F+hgEJlDA1NftIxR6pjawShg0EwL8JvnTXif7gRmnWTPZF8HUjVPifGOKN3P7UbbL4BL9GyBN0RRHcO925XjIo7Xy4La8+rIJmFpS8Ctx3k2XfYR1EzDxjUwTc8ZkXkg4e5e9y+MkDYBev2WCchulsTwhm+OZ5lX5M9vlVz/FBtgZbPI8vXPqSbePMAHv+LMjYOAnNXm/xOfshbElpmrGgrKOU5LFUmNrVVs1vrzIkqv2TMa1dakHJH8/+i0h508dvwt96zJ5wYcZbq6r8ggMNpNdYeBTJwl2uS4KztPkzxrbCCg7ryg3LWazejPOigGrToU0ZsiIxRlx/hL4nWMX6Vqhp2e5GpA74jpco1+LYscEUibTHnFhbIjhifTMx8bXPNHMoXVLBTsiNuVTXHdyuAF/jxuV+R1Y26G0ZE+01H/u8m9lcuFeStnowu0G1ywf/Gcsn/ujb8Td8P4eojznhzKpkWAiWM69TL6b81VDyDxYlBku7fswGFhCvzUmaLtnqH05gmIb4wC06qne3+83TU5u+xEQ4Z2BJnjCyyaXSB298zbE1JU1StHB1NABj4iM9yJq58mwsB7tdpFP8WBLKQKVipz3JQyd0jUjieNsx9mbzNB1PbZ+SSiIH9NAcL4YS1Yxj/WXN4sz7E+hu1wOH6uUBB2R1TEQRtGiRwqSNMf10+b+U1iCbjNPDwmwFSbuEhNqiVxQNQFAs3cP4iCpk6OCO1r8SoaL+AMvN7h6Ki3h1t88d28QWBAnv0XKfRZ1xtymh4gN7L1qkBfcWedpzW6cs6xY1HiNwrJ88uS83EU0RSWnLUi6J+sBzrmnrbqUqm0CyXuyrsjqPBkHpIl9dNjr+EYCfz127M8QVjfpYDMxgjyQUay5IgaNg4/l2z/OcIbUkpuwHAROwL2rnR0/a9h4rWSSXEqhk9dkmF90rn+7tsjiF8xAK2ROV0JPXMXU9yNqyMfFv+e/Fk/75g/+xRIFwSJQmphb64D6CUp6WPU+JrGTUgFPyjTMP4vYAt52YzZOyeicYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LQJpCye3KpLcnq4fb28cXe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether invoice or bank transfer payment is available at checkout, or only card. Policy search returned no payment-method information, so this cannot be answered from the tools."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1646,
+        "output_tokens": 217,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1172.4,
+      "prompt_sha256": "5969afeb15e80c8dd234a185d5c9d4652fe73401406cea72a126172451d7f032"
+    }
+  ]
+}

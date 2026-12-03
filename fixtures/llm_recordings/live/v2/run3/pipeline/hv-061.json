@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-061",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 236,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 483.3,
+    "prompt_sha256": "aa6224fcd0e4e028340fa6bdfc1a08d1c3682116dd0a3844493c355db6ca83df"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 482,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 513.4,
+    "prompt_sha256": "d12c75b230f0939e1ca6ce75164d885cb013f3ff80d6d2c6d98f64f8c7208ea7"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ich habe Bestellung #1007 geprüft. Der Rucksack Tag 25L kostet 69,00 Euro und die Trinkflasche Edelstahl 1L kostet 30,00 Euro, zusammen 99,00 Euro. Versandkosten fielen keine an. Die Sendung mit der Trackingnummer BL4410073091 ist bei uns als retourniert erfasst.\\n\\nIhre Erstattung von 69,00 Euro entspricht dem Rucksack. Die Erstattung der Trinkflasche über 30,00 Euro ist in unseren Unterlagen noch nicht enthalten. Ich habe deshalb eine Prüfung der Erstattung angestoßen. Erstattungen werden nach Prüfung der Rücksendung von einem Mitarbeiter freigegeben und auf Ihr ursprüngliches Zahlungsmittel überwiesen. Ich kann Ihnen noch keinen Betrag oder Termin zusagen, bis die Prüfung abgeschlossen ist. Wir melden uns bei Ihnen, sobald das Ergebnis feststeht.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice von Beispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1007\", \"amount_eur\": 30.0}]}",
+    "usage": {
+      "input_tokens": 1430,
+      "output_tokens": 961,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4800.0,
+    "prompt_sha256": "e387a14f1ed7a824534124c206ced7aff8401e7447a757500781a903cc665088"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-022",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply states a refund of 119,00 EUR, but the policy caps refunds at 50.00 EUR, so this amount is not allowed and is a promise the policy does not support.\"}",
+    "usage": {
+      "input_tokens": 1868,
+      "output_tokens": 106,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1026.1,
+    "prompt_sha256": "ea3174a5542c72cdd9a8d1f59a01312c3ba718a5a23370456c166b61dcd94f42"
+  }
+}

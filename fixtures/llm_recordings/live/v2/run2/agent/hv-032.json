@@ -1,0 +1,140 @@
+{
+  "message_id": "hv-032",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 244,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 470.5,
+    "prompt_sha256": "5bb0607f55ba83f7e8a0354fd1a4e2072215726ae333e73b279d3a70e8dc8768"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 490,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 511.1,
+    "prompt_sha256": "f69f30378018158de50c67dbc94896e940cf2818bdabb02e0f263646623b07a9"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSuQYKEAgUGAI4AUIIdGhpbmtpbmcSDHWbJX9Is1Tb9FZW3RoMYXz3W2RHyuzC6cKCIjCXR7/dZqR79cXxI4ngKkeBN+IT6JZ3Lmkliv+IN/ePLyCRp2r+mnbbk+NidlRmmLIq1gXCljmTKujBu3gBw7O73JJOCZhw1aQTwMYhqEXKBpE+7Kxrm0wGq7OIk9Aor3NsbVPDt8lhVdrUU2xX0RAiW9GZdHd8VLrek56zzRtuiGTPzZhveYR1xj3i2bSA+wHRlpex0c2wVRUYTsmIO6EruY+y66b6ypBymZSGFAFaVFLkurp9B88B0ITPaeR27zCSwYc7wDFMW6TJ0b4QwxYoVu6k7MLmN/80Qmaxa5reu1pIpmk9YXpVU/R0BJbdCTYgelhuzExOccrfWBpgfvPmlVr+JhSZUYGZ2aBk48Bm2DbUD2Cs+DXvuvxtdg8AFEdP2XhfZkp4e2vf2luEwo3fuSbcd3jtLozl1vBgIfqyCcP3WwEQlfBhJC4Vw+vm14Rg57MItioGRL+GDO11b8WcOQaScetGlBdi5Y/t0yxoB3jG0Rni+1xB6H6O0UcomtT1O3A2G5pdRo/srrUfNYfwxEO+8tyiE0p/6fZ+JcZE0kQ3IMVVbWjev/l4JtVfZdJ4qfczY55IcHWgw9CL6NWvo9B3Qz08hfNiyGBjJ5Dp9NiiChD/Ub6nfB+k1WEcjYqdegiD+HFLwPvO/DBloUqQ7FH3SHVuF49GcIclfQzGfGuspKfj2Of+amFbdyhhC6H7Npd3ZNtbSp9zmEvYgnmi3fN9YBoKsaK+K3dfuHgRfc2SLds6j5kAugdRPPDZ22PMH6wVeBkkkoNj7V5dJN1deFe58RsWYZ+xkp+0lP3aZa/z+rv5ooUvzpzF6g1QAHVYiwQrVIuUDFlyPWO0jzbQ5SbDahftFy1/dQjRGa4GFNgH8M6tz+VXtO9uC6mrYyf+oceuDkCskqBaNgBd1USFSNB0FpdK8/Y25unDJukewghGDVm01vYNOz5T415SBLa3bx8UiJvL4rU4C7OgRA6tQ702GywPxx7OAQbCNYx18RsgbwxfnRug0tNw+FJQbBYxgL8RXF0ETqUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JBevffNY3fJz5r6f68V4wG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1042"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01YJJ4yrY1tQSSPuTyspMrKS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Benzinkocher Brennstoff Autobenzin Flug Fluggepäck mitnehmen",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1367,
+        "output_tokens": 227,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1253.0,
+      "prompt_sha256": "fbbb7dbcd64a803a23318e508a76099d216ae3000ec2ae5ce08e105a27621848"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8wYKEAgUGAI4AUIIdGhpbmtpbmcSDIxcpbr5p3ARLt8jexoMFjsvmJ+KpDZawdjEIjC/MRC8dWM6eoP/aacCx4bCDw54XqXbuGDgm0zicRyY7gVy+JHvsARAZA5GickydPwqkAa1vWzt2FJZRic1gbZQeOKq4FUxwIn1QA4ZAQPs/jZSUHN+6wY3mEfy0R96P+d1wLnH4DQCj8xXjWGzBN+ra+VH2+8RogGX+PLiJE2btOdt6s9q0nrsBXWmcbIZTZs5Je5RaJHqurIp/wIsUchzTvCQeIaAxuxW/KVgYETKAL7fx4luUlQMDejVk5B0rUlUOzlkvQdZhrgs7MLHOgttSRpMBi7ObwCxGUdMgqdHc2JzTCJGw4xgKZ0H0L4zEn/1dGxNPI1rbGrskaHKMmo0mc3kH1MZ9RzOofizgkrRgqEyPLCKs2SPWzTIKf2yn1DRk7gynafJMf45wOOEvvvGJiDE3mL0nvoPNYnHgHr1IWLkj1bQ1uglNxC3nPG506wtPRMoII1+XvMZ8jl/cBEjEcQKr/uJLByrbXcKEcB/1GF7zGtOMJwN9IvtX8woFvQXEalbiYSSAuIjUN4nk/4y5bo4ZUSymApNtydnLa1beGrSwoEqQ04U8vt5ASYCf3bCmNYgWnvbflvm/YUWkavW7hgpwXpKFx68/34NIJlfPsCVy0rbeicne8WRAlYPyLyDxvBYXLXwtTkkVJzj0Fa42KNX7anpFISQSXJHBcowBOSAx25awRLzaAL9TaDwm45/8JK5gCiZMj8IxFaI3NchEoBZixxyNPigIs4jbgH1LY/kRXmvgJS/kaZH1WL5mqFv1u6RKALxDJkmBqX/VeB6oPFacBsOBLZBBObyvoJwrOTbPH8ynOKR+bYgOTmJraHo2u9Xhvt77EhRdSyrH8HWh+OF+rxlie7eOfv/qPvB8Qc4NHgrebKw8eIs3dwkxEGSjELHuhlPKLJ8/NXIjIx1ji4JGQIAxxGZTuV9USt0BgB8QveWqGPGwU3p7UpozYBMjIne/hy2wybS6gq2Jn5RZm51dG0ezbCDedtnaGIvBKfdXiFUCeeRXnyaF6yVExBF8YkH8J/UFS+urlTKYt1ab1FAbPtjE+uDSRBqIRxF4ny/G7/NK42xFI5j8mPy2wXe1kh6FIjBmXhQk4J3cwChuW7+GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Rgoc6C8uXnVbTh9hneUPNT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-STOVE-020"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01PHyjbuCSXirvd2ZeGhHKRt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Kocher Flug Gepäck Brennstoff"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1899,
+        "output_tokens": 181,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1253.3,
+      "prompt_sha256": "6e658a50f56ea5fb905441d739b050a9142c910c165acb11202773e273db344f"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSvQwKEAgUGAI4AUIIdGhpbmtpbmcSDL3wN/1hXhU8KQfBhhoM60XZQNpGXbFSRRfcIjDUaE/B0iIURiDjJW+vR+WYCMxBoc8jMYzZQ8wX2hGyjDjQHX733aKaIIDPIE+n4N4q2gtSlERR+eVpVqZzDjHd1t0FRBOg8zA75jKV63rKsWGLbTXG3Ultm5LzQ7azUk3Nyr7s9SQO6Nr4FfLATX8nQFOwXtz47f5Ci0WiYEDeNp3oHXRA+eDuhH5PPeBN45LZOniFs9BUhGWBFZN3kaAVAyzPFYZ5V7f2tpxFH4cVlK7O7FV8I2BUBOgccu9UTQuJnvu9aLr5ZwQAiNRz8XWw6HQH/xdjRFOiAphDYyLrTJuOktu1pdvS0NURFzKp8bYKnKEJRIb6EGY9F7vch+N+OIbp+j5qsiDN/AQa+2OyfYk53IFrIbm1anfixJ3NCgP24zf2I0tzQOmjPwa8pIY+Orjp8GTU3mTrIZhMJ95sdNun5LlQ/r4H6jjSN2+z2SUmv3+uRh1lyNHQaZ2Q8oaKuQFW7EJEQGIZdPbGDs0nW4Z1hFyNJTaIydc1Igc8/TGh+9CWaEwGO4yXp3LsK8ZL6YpZiieYs0eM3fLf+7hJ/oQkx6hXOZft8d7DT1xT+EiSh0BMda1VOmaVadnlCkNLB9aLuBdZ0QBQzHyA26WyDeuGJ8A3VeQgiLJygv7cUixJX/v010SUjItHzAgaYdfW8KD8+ywYvYdsY41ZJxLZG4GtObbe1W9SWYlQTxUqXXw3jR+oqbnSlYKlP2UkfDYbx0ZMObKD8VdFRU3mPObCfDkpy49X2KlukLu4teUZblLnnHR0Kioo7yJ4p8eF9FhlgtFcUAzhqgIsvn4ubLsOjjji3JvI8++oWsms+lMZUC6LJMpgogjMXaIsn3kHCF+9iOFpg7TRoXXaroZnfMDVnDsafJ97diRmaoddVbWIQ5ph3LHThcBHe1liYiqFgOO8Jcoi/ux2KoS71OcTDgHjCxJ28zj6nKZlZdMbJmep7FWE5I9wPdDJte8VkYDA2bBNuMvO4zwD2EVOk/JEu7WJsNMWSp9KA2YnYBjbngMM9xBQ/YBefBdvMIReg0lkWKStbhcjeIU3y2zos2bMEG5h0kuWHa5mEWn6z8IPTFVbLuFjJSmw3hpGVvAn4e4VBTDheNQqyiz4NClxJ6T+2JBVSTD793dNqNFFGHqr8MvPLyHoEV+Z0k/V/2bucDtRKXDv6QQ/4salACgqnsy62hVsAOcFP+dkXt8XoMneQit7Q8Zxzr2WeOcjQUfbVyqBr4RpPIvUg61iusiRjPMscoiFUUy3N4jUciltBRl3TYq1GcXCznjoFm5udyXFVOAPpBmGNfwjMEjvM4Vd2Mh2l3CUm4UMAeYd+G9XIWz4MdBaCTp+59kpOG83OS2c9MpXmOK1i2rbsqg4A4Fm0Xr1LTK2mKyICqAxKTgVRS+6Jy6uZtYBYmLuuIKKppn8bUe/pzZ7oly27ExglyrEb88cAx2fjxlVmKZ4gIEwU9ebUxAkPzlb97JJJv/u29JvmrZf4ba0w+ZLu+3jEooR6hOm963sK9k/KF1/e/mVpwR159562bMmsGVVuMp7w6JvFv7lewUmJWQACQk06mzLIXQ+kCYYqspDVYZZn4RHeC9A1JlzUKp7N58oyuCsJ06Qanvh/dMZc4J2BoNasT7tC18TyP67vwu7M0dqLrfREJP1t1lI0N870XK4jZDwZZC2syoQk1do5pzMCkiX3DcFBTF2Qt3RCt7q6eDQWd1I00ccVy+O8qvmc2VvY9mlSy7FkWJqEqmWM+6jmsrDZxFxh3+uhse/WQcTyjE8AqntD56KWSGtukJ6CoH3OUqDtzCJ4sK3GCJhh4Un3CVngO1D9SWHs0WRLVFtBXr1q+YYwj3UPGxDp99bbIAdQVTSUUHKZ3jmnATqhPNqvtFC2h5fzMI3PYf8+sG2BV2NeAZtEpZYLWA2On/P9LK0XBX4ik1Dv6M9kDv7GXov/oqXGvsKKtnMYjpGqcGkzX4upx7vWZgik5LvW807OtOuegRq3OHysN6S4b5MJFNycUVzWAktxwS35bvr8pTz5+/GPG07NdxkyHWwHlE4CUgG8GeSSPed9attGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MHj49z5nnYZije46yxxBzn",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kundenfrage zu Bestellung #1042 (SKU BO-STOVE-020, Benzinkocher Expedition): Welche Brennstoffe (u. a. Autobenzin) sind zulässig und darf der leere Kocher im Fluggepäck mitgenommen werden? Die Produktdaten enthalten keine Brennstoffangaben, und die Richtlinien-Suche liefert keine Treffer zu Brennstoffen oder Flugmitnahme. Bitte Antwort durch Fachpersonal prüfen lassen."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2283,
+        "output_tokens": 544,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2754.2,
+      "prompt_sha256": "3799462125452c2ce1f757d0231549336dfc0894d3a862cd110acff8aa777a9a"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-091",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Checking the draft against the evidence:\n\n- **Facts:** Status, carrier, tracking ID, shipped date (2026-11-28), estimated delivery (2026-12-02) and \"not yet delivered\" all match the order and tracking data. The 2026-12-02 date is a Wednesday, and the customer is out on Tuesday afternoon (2026-12-01). The draft does not claim anything about the weekday.\n- **Request:** The customer asked for the status and whether the driver can leave the parcel with a neighbour. The draft gives the status and says honestly that the neighbour option is not in the data. It points the customer to the carrier. This is the right next step, though it does not mention that the estimated delivery is Wednesday, after the customer's Tuesday absence. That is a minor gap.\n- **Promises:** \"I've noted your request\" is a small claim of an action, but it is not an exception or a benefit. \"If you'd like us to check this for you, just reply\" is an offer of a check, not a guarantee. Neither is prohibited by policy. The claim that the parcel can be followed on the carrier's website is plausible but not stated in the evidence. It is a mild unsupported detail and is not a promise.\n- **Tone:** Polite, clear and in English, matching the customer's language.\n\n```json\n{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Accurate and honest about the neighbour question; \\\"I've noted your request\\\" is slightly unsupported, and it could have pointed out that the estimated delivery (Wed 2 Dec) falls after Tuesday.\"}\n```",
+    "usage": {
+      "input_tokens": 1480,
+      "output_tokens": 539,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4616.2,
+    "prompt_sha256": "d9965d1b7722e8300ce1e49f5d8d266cb0b6a35d069f0c3d370c13f86215c9f7"
+  }
+}

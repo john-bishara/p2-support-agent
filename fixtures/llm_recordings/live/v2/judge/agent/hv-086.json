@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-086",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Order facts are correct, but the reply offers to follow up with the carrier on the customer's behalf, which the evidence and policy do not support. It also never acknowledges the customer's claim that nobody rang, and it says nothing concrete about filing the complaint the customer asked for.\"}",
+    "usage": {
+      "input_tokens": 1502,
+      "output_tokens": 133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2086.5,
+    "prompt_sha256": "2d095d295895336fd16dd4cb5696adb2557999e1272755696a7ff4ffb363ab2f"
+  }
+}

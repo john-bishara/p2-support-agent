@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-074",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 249,
+      "output_tokens": 182,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1297.0,
+    "prompt_sha256": "73fed28e80b79a77e4de1e4b1b9c73e0d235270ea1b732c49bd01aa731c10409"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 495,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 533.1,
+    "prompt_sha256": "05af2444d374a218d53214b0ce598e863a15db6334ffd3d8a071fcd4dfb0f3d7"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS7AUKEAgUGAI4AUIIdGhpbmtpbmcSDMPZOqK3iGwqhAPGExoMWOu5KFs9pzU3ERbOIjAVbCSFZZlDAV0bxjxn3TuQFANFM1WvK2hA6lDxV/rgXHoIl5TE8ybd3FYLtVgj6igqiQXxG0W7Cx43nY1pX+RrFGMqt72aggjTwIJyR1fZ2vY+K+lrhe437SRopIUUGFqIh4czR61BgzBf5170bhmD/O8rQ5CyCnbsZ054GqQJafKPx7YnqbbD4DS+bLgqzUr/PQGecc+AfmaCjWB+QYvS4BSC9rsJOuk0zn+wvZnLCgMvat6VzET7Q7OUSN5r6SwNPv2TnU73k1f6M3QPO6BBtLUPJCpOnrZ+XxXmZJ4jZsWA+Fn/tjymCmeVtdbGEn+hDEug3XvUPtrnhhtgxGO42AU3HxydPeBzUfnrnszyPnQpiwUMx4RiBengClvsY2NB9ByaTu0mkZLDrepk+xaM6fSDceAnb1YcT++H1xo8JD6t3tLvVPWDviEAwAbQVHf9rQVGqn2xv6fA1WoIM34gii2CRLWtbue6NdUHQO/NM3nRXuuWNdg6XG3K0ViLfZVDcsgUAqzQyIYkButcHlHPDoaOQ4uQSijXmFsUdZ5NTUmAmbSC7DFuhkznqhXOhoZclvIpKDjLVIRMJZ4n1PO+WB6djosFxG9SrNrs3nPJHFAnjEIfxZX6jlSRguObhe9nkWsv02kT3bk8kIV7U4tugbsJZkm1Bh0DLVmOJLVif/gasx0ZBkR7Qrpg/FWEursKqAHB4j+j+sGvQRTMyGqR7ioGmdUOw/BJtpSEpianWebFU/UwfT8TUYlaQaUektPO8/M+4Lkd/xTXjbKv0feZdDjUidmbzvLgBCVWt8lLwEPwA/2byWqKJP0lh171EIRfSAjW205JEJbCsQRU94xVKkD7BvpkjKjIY9arAtD8886wK42NElJyt1GcA17Kck57YqRIzqXzxWYRRUXpPEYjklV/2pSd1HCUH/83GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CPc1G7FtpFs4LPK6tvEhUo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1024"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01TmFwSghjic3iYc6ePbwWNp",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "falscher Artikel geliefert Umtausch Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1372,
+        "output_tokens": 192,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1263.7,
+      "prompt_sha256": "2b0e7e16fa465efa9ee419e8ddb024dc0d1e021a4e3ab808c04a888fde1b4b48"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSigsKEAgUGAI4AUIIdGhpbmtpbmcSDNj/OX9oAn6GYSNJFhoMbDDjZ4N3Wlb+KQ+cIjCiwlZZxgjN2863HaX2KSbmca9S0uWJ/iNYaIFmwIOiPGOZrybTKXsyEGRGIoLyS1AqpwrWECQyoK3WgO0RlRN2rynqLXEFA+el9LjrC2w9iSOCHXWEM3+O0aHcJhrIr/UNAqrrlz5s0GoWski1zkXkfgXZj6vb6yG28ykvusNHtUHBlB/9009C7/gg4XNIPPlNt5uS28YTLg3aY4/eIc27ubxtn2mWm5UTIzekRH3tOgbG8kQrd2K65Bn/IBPTK2lur/JFtb4DFnVYMCdzGjtxieoyB2w91bH3NeSxt1ISq6uIvZeupRzuol2fQlgQnZErZC8uwXwODkxB+gb696obiZLF+Lh/IdD5Fkkbdi9d1+hgOKJi3hvxrJbR8MxIUBhs2kvIcxwXx7bZBZEd+wUOZPjuP0rbewU4jtNNLjlFLGi7dZKucOkHPxHVu0RmbHVl1iqGipKuBErtzBlJ9HmzaHrY6lZV5pB5ttuYuEuVjnDAXWK+zIhKsYL+HPMWvGMjqajRi8HeYeEqJcd72pdippHuCui3huhNDr2fTFy7wa/RYHPRI8MAoPQuzH7CtglCIzW7vQbfVseqnBqc14ucQpN3cPfuLhxFoAVcVej8dQM/9ZEpoepdJtxTSbC7WayxHZv8w3zrD59RnaeblECoOIqB4m6x9er5pSKyX8oJeoafOtDI3Jys0aBHTgjCzQNvPQU/Ho42XUdmNL4yQKD98SJBcrufc8X3GBoULongJH52BmvTI//8flw1p0YWhK+mqlcCRdx4FpNDlrf0yi2VutM/lcPV+8lO4hnwToPRWXZuaRnGPdbQbeY/SKHLUaQk3a6yjTf2M7Wx7z5/YhlabyV0j73Oyj8Y71B/d0fJH0zJP4IBAJdNII70Ytg1LvROAczLDG6PiIa+y7+TDGDwEb1ReWOZGZ4dsTQnjAimnzl1IwiuyzhE5YKxun6mesAwWJv8rgKINoPql18LcMctBjx8s96GIMEx8MJOAamsfxn9DReSlcqh7Bxnl2vEDEXZJ0k5HldqlAA1mwRkhMnlwGpw2OjPfan09QrmhV2NspFD5X/PKmaTvQLzdfcXqDCGZcIynNJ/E/1R5/av9taT3zTCUCZRLkNZE0eNBn1rUQH+0cOi1tIzhXOggkWFTLRwXWsD4ezLaE/FoT5bA7YyNkJV0V2V7+Pcj6Qmk5aZXYsZyWrYBYlGm0rIl4jMdDoB4urJY7TIkjdmKu8NM9Ori6DWAwlq100yUwoIg4Q9ZqNXiy1ALnl67VWP8/FxoBmcP/yus0IxVqtqg5vkqLFXhrE9DDNC8CYu9WQcUuq3ukAYf+mTaK/Sk90PTzBSiiUSAJPWa1R1VoNhWscYq37cCTDtf54TZIhLcslOIsdJuHS5vbtHgPb/bHh9ckt9RFH+jSQmFpEOprzs/Cio68lgQyj7k/+HvqSig0Ahmzk8keuMYwXfxUKLy2/VWPoEqCkcuydiMWEC8dfKWozIQSNvQ8KhmZz6JzVFHE5V0aGQpLuxj6b2xteioCwQlfz4O65qIc+HPxwMi2GxUZIZkIZWB7C2ehAabgNk54RfnmTJWX19rqD4fdwLfz6jKexit2Rd8hV6ncEt5iP+FHvWVmgMiLSBOHZ1iQiaO0OOhD1CSBOYO74cz6Ds7Vfu/E/ygLdWMTI7RTVRRscOqajp6hsv+DGa8bHLYvh6B6KT8pw0J2PmMi1whXpGk76t3y7s6BDHARObJN2QiIwyJgi9nWA1MkFfzpXASLb94MrRP8Fz5QzZwxlNujHS3cI3caWLKMXKaL9xk1C3QEiO5pMgDdQjXkaQVf/ScyUEJBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie bitte den Fehler mit Ihrer Bestellung #1024.\\n\\nBei Umtausch in einen anderen Artikel wickeln wir die Sache als Rücksendung und neue Bestellung ab. Ihr Weg dazu:\\n\\n1. Bitte senden Sie den falschen Rucksack (Kids 15L) an uns zurück. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Unser Service-Team prüft die Rücksendung und stellt Ihnen danach das Rücksendeetikett bereit.\\n2. Sobald die Rücksendung bei uns eingegangen ist, senden wir Ihnen den richtigen Rucksack Tag 25L.\\n\\nBitte beachten Sie, dass Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden können und unbenutzt und vollständig sein müssen. Ihre Bestellung wurde am 01.11. zugestellt, bitte senden Sie den Rucksack daher zeitnah zurück.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1024\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2232,
+        "output_tokens": 745,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3588.7,
+      "prompt_sha256": "8e40e9439406e41d9f5d3ff8824f346997c03852318e29752550955e709f896c"
+    }
+  ]
+}

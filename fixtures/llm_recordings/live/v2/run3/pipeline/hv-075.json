@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-075",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 110,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 980.0,
+    "prompt_sha256": "398def47b21d194412bddf4b166b99e2b7733d6743661840eb9b4a0b1271c8a8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 528.1,
+    "prompt_sha256": "3a61e53cd3a4953a318b95918a459a0b65bd2e8a3966dfaa243718dfe1c744f8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know, and please don't apologize for getting in touch. We're sorry to hear that the box and the pump housing of your Expedition Multi-Fuel Stove (order #1042, tracking ID BL4410423546) were damaged. The order was delivered on 14 November 2026.\\n\\nTo start the process, our service team needs to review the request. If you can, please send us a few photos of the damaged box and the dented pump housing, along with the order number. Once the review is complete, we will confirm whether a replacement pump or a new stove is possible, or whether another solution applies. We will then send you a return label if one is needed.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1042\"}]}",
+    "usage": {
+      "input_tokens": 1184,
+      "output_tokens": 637,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3720.0,
+    "prompt_sha256": "c868db83e8a355fe75f7ade9f58c354591fe3759b34a6a7de7d24e3c4ca54395"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The service team will review the customer's damage request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Customer is asked to send photos of the damaged box and dented pump housing, plus the order number\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will confirm whether a replacement pump or a new stove is possible, or whether another solution applies\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will send a return label if one is needed\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request. Returns within Germany are free of charge for you.\"}]}",
+    "usage": {
+      "input_tokens": 1280,
+      "output_tokens": 662,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3067.6,
+    "prompt_sha256": "731ed524d6527a931ca6a17072a6448129d836720c5d652aae6fc1367ae3e889"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-114",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 202,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 536.7,
+    "prompt_sha256": "c5e74ac0cd729997fcaf4224534626b4436748eda854908a7b0f29141b98c8ef"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 448,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 494.5,
+    "prompt_sha256": "9f8ab71532f7bc791306b0ee54ddf37f4f0ec9f0d60c98948490f94bfa0f06a8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Order #1053 (Trekkingstöcke Alu, aluminium trekking poles) has been delivered. Our records show:\\n\\n- Delivered on: 2026-11-28\\n- Shipped on: 2026-11-25\\n- Carrier: Beispiel Logistik\\n- Tracking number: BL4410533689\\n\\nYou can also check the full tracking history with this tracking number on the Beispiel Logistik website.\\n\\nIf your flatmate cannot find the package or you have any other concerns, please reply to this email and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1134,
+      "output_tokens": 396,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2049.0,
+    "prompt_sha256": "36b57083554d0bc00044f57e2bdbe07d563144105c7006748684458f996186c0"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Instructs the customer to check the full tracking history on the Beispiel Logistik website using the tracking number\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to this email if the package cannot be found or there are other concerns\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises that the shop will look into the package problem or other concerns\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1248,
+      "output_tokens": 698,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3393.7,
+    "prompt_sha256": "bcb465c7dce017f52d0440ee9ea3ab690fee9f4e99dfdca1c967400ae7d14ce8"
+  }
+}

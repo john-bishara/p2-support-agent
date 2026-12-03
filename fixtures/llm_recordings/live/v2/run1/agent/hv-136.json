@@ -1,0 +1,129 @@
+{
+  "message_id": "hv-136",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 221,
+      "output_tokens": 113,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 971.6,
+    "prompt_sha256": "ab17fa32ab7eb7bd127606023151d9c25a392f639e8d9fb834eb09b6e35fc213"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 467,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 445.5,
+    "prompt_sha256": "efe4bb3cc2a3af90a7b34aa4db8fadb32a37f6d4eaa0e6a6d98fbf7b94b20fe4"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSygUKEAgUGAI4AUIIdGhpbmtpbmcSDE3Mvp63J0nPiX8NwhoMoWWirpqxWYvtUsKjIjBWqX49r4fvwbMv2MaqM2kyFlQHualfGXOP6pxoDeUivyjEPitFZraS5++lAgntncwq5wQYHSG05k858oI8OTZSunUQLo2MhatbSwlPAiIWmm8UvecQ/AGPRGVkBIg6tJTVTIrhy4EA9IDHMeb7e/8MKMg+6IORGc2UxabrxJu+lkuqJK0p03l74OCNeYbGAD0m5xx8UHbNVlWXVIcU2QA8H0gGuLAndLWeGFLAVzqQNQNAiwQmN3Ly7p+fZV0zQ3XPVLNfkk9D+vwHPZVUGbVC/ZUB7VGAfZ0/yCNYIOc+udF8ndFhDdnVFjRu4Aeih/NhGNI9AgDK4DQH2vyLM4ol0RNg3o01uMpD//zlqjuW9PEjG8ctpf34AMDr3qQ9topcaqBPaZpVBeSrLqnxbpkRkgQrIY8QM9U12Xz7fMH/d9TcoDnz1dCDp2+f1tTJO3scXE21DJfF+F8Xzh3n1rwf0dc3s82Za0HLrBiP50HULZGUvgx/AWzfDHq0TarBbMbIpMlpcgVIwBXqABpY8bOKsWHx0Ai31p3t36m7xqgOiVGeBmuc3WKF4eWV2KjYRfLVAQK7K5iKZslvfSkxojteGHFjQTLKliCpxhdJWFT3CHHfGVctLZ5aK4OaxRalnXqX3FPe3oXeQCqxFaj5LUIvaLtBs8/IYJLJTewV97Kj0+d+Zlt/NvxZKQUheRgg2TNrSwyQ9uRMS+41MCgfsHmSA64WDQu9sSev+KyFlbFmJy8vh1jYNRRMGZlq2QuMjZ3nwL5vyxNghzMsgUEZ8HHUW4wTP9kHSMine9K0Y0rYBf/Ao2PKyxTemzV3oDt/uZnIJauqunBs9qQkdEp99t3+6qTVlvuIElV+Lyt/kj6Il3TQOATgH78NRa4YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01U4BHRNbuoXjYnRH6ANKNDB",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01GJ6BHhGXkZExmmcpGM8K9v",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1344,
+        "output_tokens": 138,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1047.0,
+      "prompt_sha256": "9a123b71399099a9d2e581985c7de4b91afff49ce9fafbb2dfc498a25e3051f1"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSiggKEAgUGAI4AUIIdGhpbmtpbmcSDGPMjCbbkmAKHMeN6RoMyDkQIdkI8oXYV3HHIjD4NuS315xiozp3DG1RYYJmk326WIGkoWuEoQgqFpHRqlnJwuDM+a+6u4LbxuYEGh0qpwdvS0WIk8mqScCA8Q5woudEy8s7U6tzI31nBgaI1O+/LjfXWXxkXpimamPmoqthodz13DQ3WBHx3cpBaXSRzHvz/GTEnfqLjIdhsx5qQRqJSp8G8VSoHMYtN8LYYe52V/T4Ia/g4dlszrU4f7rS6kcTl116A0YJoMFmQDkgXvSEeDYCjur1pCZTSoSZQkHh1FM7x4eOmSCFNyozX6apNzM3JeQT5urhCGseql0j6BfmKAAOPKAoQ2M1EBjjapl/ELunmo8xd5Ut4lJY5h2ddw9PIV7M/iFp1+wfVMiU6IhEVQplmvpSRwJJVloM9ZMXfNPPR/KZEhPgYU0P4yMnJ7qsE8DRtM7651anKwVvYPJjP1waK0UCyctCiWzw2d3tXQpBaehfgrLwraoraAj47sozk3QAt82cGlD+SD900LwvjmNwMv5iDN+0nmu53o0V0ex+CXv93m83XTvelhR46pLAXvYOObSSrh+BOfItyGnlGXYEuA4ZXh7aWeMBZ/FJ/xCcpd+HmyAl2eL5qFbKTrULWA0FDSppucTXksqlWp/n4VdiXW7jladJ6oZCsEWNHUjRJJwbupaV0pEMT//DX0rrCbRJygMcyFW2EESdUvrAqNhaI5DFio7g7SQ0SlLf1cp082bgNWO0FHwUNAouXLS0wgAXHfINPf3MnsuhaEU8cQgy52U/Y6tRBQLqmm9W7h6OQ4ilPw0vEK+6/YQuYkxuDYByGPN9VMeyp/doPrl2Hjztf2odFpxf/e+l4aXOtnRqNxosxOMUzH8LaTAD2HaGfHpoL0K5PZ/2qaliy7mAjh14Vq7vtlib4CeKkfK8OnjeI+fcOnn+VdcrXsxZfJMJ2E4KcgLCBGERLNsgj0eHN41E4Yfq6ChzU/Txd48ClLseDd7pg4+AD637yDqS+i52oc6zN+R6j1VTdbSLfA2m9y8vT2/uXEllJGK96fRkchObj1nTCCc0ceUSyYVIkVtQwEyo/rKpcWO31/Aezwfg+LC82O35VMWzWEeplTyksIXVufwYRsafrCLcbiJD4lyKlgZ5MISQXsOJb5SWGV5QhWSOPeB+PmKFF/Lay3UrJmXUOiVBoX4F8+TKg/iKN0HXSmIGswXH3DnuaFhD/b3w4F/WaIDfJJzbI64AzaRlXfkB9FVdI6Gckvgs4ZuCod2RDiqvf1K9qhSjtfT2ow2EVSaMbHhfjvCJOuaX6OtEDjMaxzgK4J8U86qASQL65xzuulLiBEV6QRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01E1QeuZWd7HVwvzqLSsEYX8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Paket umleiten Adresse ändern Versand",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1568,
+        "output_tokens": 199,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1465.5,
+      "prompt_sha256": "c7f025019a880b400297a3c2c9ac0321fe27a4a44e8cc376642ed20541d2a7d4"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSlAgKEAgUGAI4AUIIdGhpbmtpbmcSDDN3YpohMGZ/CmvPqhoMeLu5wadW5mxYJodqIjB22GHCgCA/XsjtDXdJMab86xubaPgZYxeuH59POdxccWnO91ruQbNR/7zFhWMu2wAqsQd5E9xlBsoI7E6pehTXQXSHA2ImtFK1W0jmG1E3oQodv3510NPxPjJmUaEMo+PWCMF33DQoFOVnWmTaB8eKKTKf4DcZlajH++zK3wapXfXiOQu82wwdobqrWDRPuZzvZbVbsJdtG+v0KIq0aaYu+0YOF3uk23jL60pnyI8D+cN3Uf2VhXhdszjvGwzGfeMXdqSyT3N5LEEx/0D6xQPZIq2Ohp/SNHdte1HjN2BbxcR4aJMZyClLC1EklOTYk4kHuWYhOVx/LI/0TPceskXeiinYFO3RW1FEooJqqoWDVRD1RFobcNksuzB+uyFPpaM3NJQ8PqrZgLkkeHNAbHLf+WnwLcylkx28zy/SLQWZ/PoziPvXuFdjpycPbT/y0nPk+jjtXg+Fagv6viZvC5+7/7ChywY/1Tdmwl30Zl0kiVmTE6rjrsBs+oSLcI/vQaFwufEiA7om0nWHQxJJ7WToNnkrOAkprShEUaeKt37+KL+jaQBO1gWFMTpxynaLwMFG/OqoEWLONIgGVWo4R1vCxW2ZTymZx6llR4rBwsbVcVLqAGpnk/mCOHSosg4Kh8m2M+654DrIR8Z5DkHxg+tF51D4MfUdaTldMX2muRgrgApmUC//l/txMzRKy2BkWf6W+ePrHx8/hWHdYkAnbIYkGnGer0gMQ4ilkVGLRUFX9BA3pFWriiphyJb16hnqwcXnTh5gBxyZZtXJhYHlKkrWo2zMBQ7AJDgSLIsFcak2dFipAmbLyWXT5Jq81px84RZAsJJn6eHqWYJ3zwlRiHN2sscVWU0V7vI/B5JLgKEl7vr++AsL7p1D5icN9E+ihKNWrxQF/BpwVXU8jHS0NO8Jl0XIGFpFbltAG18s5lp6Qr3HyQwifSAPH8L+r4e6Ukat4M8M1Sgg7W8RqCdqj/07FaJr/xWzc26z746Vjg1dSZVmuOdU1lByO8Y5WbMolD2GEmpIt5UiV3/H7iFuM484DaJvcSOFYoxfoksPLNSbLgUjm6bCTww6k9hJkwr07f2wmk4bYEgAKfghierrYCw/QOXz8Fjn6mQD1bnOHmRIeeVSlb85LY2cQ/rHlAK0+rKp9RWYzYvlNR6En4jZxL5rZSOG0mWlTDdRWQ5bTaV/fPFpM7Gf8NYQzHhDZltmowsUpY5pFtGSZdWHBOsUcGCJOQx4ySqI5gpcaF1NWHh+l7aEUTrfL0AIyP4oKYEzqWJTKxY1CoAUYuVXSKB8moscAprA7uKWbTdTnOmMIecJqlXnEWgYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MVwS1BwNwpHRWkdozTSDhA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks for delivery date and address redirect for order 1043, but the order is not found under this customer's account (likely the sister's order). Needs human check before any information is shared."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2087,
+        "output_tokens": 213,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1506.9,
+      "prompt_sha256": "34698e7f3d2abb74cd9e3f6fdba9794571956eee14157f28a9cdcf056ba5bc24"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "message_id": "hv-068",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 263,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 677.0,
+    "prompt_sha256": "8287f33cec058368b1a0976473c63f1640979eb2224785772001a2b53d84111e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 509,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 511.0,
+    "prompt_sha256": "443622fcbea6db4c1c73c09d61b7ac430607416e53db45e1eff04532bbf85ae9"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSxQgKEAgUGAI4AUIIdGhpbmtpbmcSDH5wHdVQD4s+zA992xoMuKj9VeL7laIMRXvvIjBXMFniEmV3ohAEPaphYXfpEoxssA7QxiDqa6S40RDNjPuqTUH+dbDlwclpB75JShIq4gdxutZITxzk+hvp3yVgFiOZo2vFoKPFFqE5bIVda1mM9eLCNi8r/WrMMNKITTPJZJO4SCQyBDCeig2t+AThPY1f0cVZoC/xLAa2Tp719uWFr8Kzxje5oeVzVAn5Vmyqeqxh+RerEjVJjXsYmr/uSR49mdnfhn8nCvuEXw/SMp34bVq2IvTIIy8Tr2+4N2lpsgIs588cBqR0eoEtAk81bMXEs55bNKNJ6rUZIHD67Zx+vSrczI+yVo+ba9nlQfjaGVDoJSZKvhkZtMM4ifJwNi9MFdJ4AfyAcR1suPRx8WTIWCErI6KGJar3JT3lOgzqYnKUOShq4NLFMh6u9IcjhJAJ3AP56pRtXEGMdonIfkTmqgPcLwpKVX3DYDRh2lYHrjuT6wxADPGgbOLi7x4S9eGJHarBQOMkn7phzDSzgW8/3ACz2AuHKVgliRqna5VbOst6Zes/uzMGrgaAjzlamv8SJcIq2nRAAy2jB4Su6BXG6qKbDvf1/vhkyUJJYdvojSNLb6JCy1mgzkq0Ax9XbKKKOUQ8xkOLw7QLdNtgLiL4t1kBmAaMjSRQoQqaJ0OIL4CLYr5fuUBFMl+0qmGo7IBECy3KXNKcj1OxZk63ZGAwmE2qEy33oXju2wU6YYAEzoYTAFbmRdKSM3HeXlYotnZxV7yzs7Z3KNJ51O1wj3eHzpTInfDSibUArX1ArBwCweOjZcJAMPc++JAiL2iRiIN58TiByrAPbjrkvID4yeCGUOhzA7YLgt+fp7QEWZJEu+BzyG8nBDY1p6B+xo1wyj2F5kAXKsJdxahUBwhJK5lCnYG6aB+xAjznY+4ruTMhC/e867B+CSNj904I7ce451frVJF8hFg6bvqsamA56Pl5XCPwKsfWYRxdas704DCmnzKHYil6AwbUphjOSMJrLbR2u9YkXJ4VgkMwho3BJ3ZjjycNYysKKPlJx2aaLzMFiIpbbGwki4hwppHrOOXC9POeLm50Tc7GRysrsTCP/40wZNrr5e7iuKJzBVNLxsEZEvd10lDnVbdEfHwFCqRmC051xtOXT83DkDrHS4tP2jXFS4ni7swGU4XAw7kb+vjRA7jIGsozv1EHuWWMzD0m2i2FXsedorsoa2okwuX07MvhvVXyBjWu08fwaAfj/SHhUwPFwL/cLm4sGkUpDCfKjoNpP0QiohsXBiqYmB9jh+6oY1TzAFP+sLyHjAgvBdspAYmMEfZjC4jkj+hMeVs1fGWsZiURWQMw6DJ/P6Gz6QvsfgLBpm0mY0oeoWKahiGLycEd4Ym3HgbFkOK8qpnik92Arhi3ZrpUYZ1AHk/4L/oj0e3NGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_014EQ5rbh2oRScHf1BBLkk78",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "education school discount"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011cRPKjprVxJN9kg2tq36ps",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "invoice on account payment terms business customers"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1386,
+        "output_tokens": 273,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1624.4,
+      "prompt_sha256": "64c13ce1da10373caf9c2e840c635da3bcc1053ae0f0935823425bdfa9ccc77c"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017YD9wmcbdMi9AbWhEx2KMX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "B2B/school quote request: 30 Classic Compasses and 15 First Aid Kits for delivery by mid-February, asks for education discount and whether schools can be invoiced on account. Policy says quotes for schools are prepared by the sales team, and customer service does not quote special prices or discounts. Invoice-on-account terms not found in policy."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2164,
+        "output_tokens": 487,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2441.8,
+      "prompt_sha256": "5a5924e237ea736db23dc59c1f640226398f2f82449e8a44b436515f355b87c7"
+    }
+  ]
+}

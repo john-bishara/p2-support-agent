@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-051",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 168,
+      "output_tokens": 43,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 706.0,
+    "prompt_sha256": "b244bc48e6c415fb25bc22bc6a434f56cba391e258a2afa40141feb0a6ae678a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 414,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 500.2,
+    "prompt_sha256": "8d4d21d71384abb9fd18a28aa256ed3707f1ac0b399d4f902c61f0eb7c67247f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. We have received your request to delete your customer account and the personal data we hold about you. Your last order was #1025, which was delivered.\\n\\nA member of our customer service team will review the request and process it. We will confirm by email once the deletion is complete. Please note that we may need to keep certain order and invoice records for legal and accounting reasons, and we will tell you if any data has to be retained.\\n\\nIf you have any questions in the meantime, please reply to this message.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1097,
+      "output_tokens": 383,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2236.3,
+    "prompt_sha256": "36517daef12dc0279cd6f6a3092c2008a5068cd1af9d4592262cacdc5a9a269b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"A member of the customer service team will review the deletion request and process it\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The customer will be confirmed by email once the account and personal data deletion is complete\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The customer will be told if any data has to be retained\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The customer is instructed to reply to this message if they have questions\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1253,
+      "output_tokens": 487,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2335.8,
+    "prompt_sha256": "79a948a994511b6fc2d4399646f63bb5c6e0290930454f778183618d2a95fdee"
+  }
+}

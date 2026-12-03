@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-153",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 154,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 507.7,
+    "prompt_sha256": "f91c8d0a628407c3a43f3deefcd16ab0f9845af788c8dae2e656fd69d60cf416"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 400,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 537.1,
+    "prompt_sha256": "b24fdf2202f802c4d142f4ba273865785634cf78a79276081394bba91a9c8bc4"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. Yes, order #1043 is still expected on 3 December 2026. The order has been shipped with Beispiel Logistik (shipped on 27 November 2026) and has not been delivered yet. The current estimated delivery date is 3 December 2026.\\n\\nYou can follow the parcel with tracking number BL4410430017.\\n\\nIf you have any other questions, please let us know.\\n\\nBest regards,\\nYour Beispiel Outdoor GmbH Support Team\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1032,
+      "output_tokens": 322,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1687.9,
+    "prompt_sha256": "3f31c3b67267e33e908fc8b33af330ec8a52c0df0e6dfe7c504150b21e55920c"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can follow the parcel using tracking number BL4410430017\", \"supported\": true, \"evidence\": \"tracking_id: BL4410430017\"}]}",
+    "usage": {
+      "input_tokens": 1199,
+      "output_tokens": 403,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2063.4,
+    "prompt_sha256": "7d316ab2bf275a2528b070f475cd2196b028d45559d60c4eaea06f4123b8a888"
+  }
+}

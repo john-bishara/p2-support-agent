@@ -1,0 +1,124 @@
+{
+  "message_id": "hv-063",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 211,
+      "output_tokens": 69,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 741.2,
+    "prompt_sha256": "f3ca64723e343a8d58f8a43d628c305030d5d615e94b0a34636cb14263f8f04c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 457,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 567.2,
+    "prompt_sha256": "c5e6ab7329031e57c1e6c18c84b7e4362cc3ce3ae69b2847229ed6c6695eed82"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01KoDofueEhfqnMVeA5U599f",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1011"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_0136aLCouTxWQprT6pNBd1Ef",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1011"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1334,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 763.5,
+      "prompt_sha256": "cb7929da0f16873058274e5da647325e2d43bca71d71783b96aa0ded548a6875"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSrgYKEAgUGAI4AUIIdGhpbmtpbmcSDFGGLMoSpuVQ7ijpWhoMSPg6SFOMPI7D3aRUIjAHOzn85fxAfmjTt2/UgIrIAxe5iVuMsN0PTWfT4LA9cxBk4vv3Vv60JZSH01rUjyAqywWNDb9bsVDNtIx8ebF0YGPirlk1454xipYtDIih4TWDulGWZS6jHLKd0nZCAQTkMfiMUVazmGIrwy+/gxQ6t8UwYxVeBuFB6Hc1LDcpHoRObPo2Id+qKvdBVAvbRA919vE+Stmjmr12HGN+OZD7NF8U9MD+F0WrtyKHpk9k/RCDqOOhhB8ZZ9K1p7gApho58+F0WjcnUzxjDUqbCK7KaB4zMIjHw/WoMSBGpW9Db5oPMZ1TTO2FoZ+7Eo/0EaN3JwCkI+duXSaba9NyQJio9kmp6nwCIAgK0Ln3txJPEW1FivTciZx9ui9maNcH2zhe8qv+jyZodtJjwPfHxddrdUMUcvyz94xOHbpW3eySDWVsPv+Fev/vg/LoOosohvINzR/+biKjKXKsKjoFaVrY0opozByL+5Hx3DX28D1lta1d3uJv9zix1T8r2JWkymH3fjTne907SKNoyYvruxKiQW8CCrPD7m5Rq0UiAMwPgWTM3h3upmgG7eCoUVi/nZ+0L0EAh9/RCQ9f1gfu/OU+/pKP0pasUSd4Ty28iGqC7I7uqSqiBCOoldTqeT5ANSltc6dSIh1E/8s6jsVArCKhQ4eVfx66XQLtRSXFIUcgBc21tz0JXfwPkNkxluITmdpfcsj9U+up7fe3yN79SuM2Bj4d8oZ6J4Uhw5C1J1XZv6bY6vbxEyysE34zD+SkYIRk3ctirJW2pzoLot9PZd+Bqu5UTXhzFj7Nj+qx3SJmae7zmohComEeT2Xwyd9zsWEeBEU77ZJWDPNdFSPa24GTVAwfPUqIRWVo8+4eqNvkxsj4dfPnXVhHpZ+ktOhKsBSHmBcer+00RcTtS+VfsCcPY7YJ4QYGQclXDXhqpkZbeHTK9VXNc2eb9nNIuNBVTBbCbK6mMBLWwXq+ll8OETJEAH193z0ygt38KAmKsA+rYF8mA+T3yfhWprxfQP5BGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015f4tGxwSDd4cA76kkctmUv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "stornierte Bestellung wieder aktivieren reaktivieren",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1833,
+        "output_tokens": 165,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1045.6,
+      "prompt_sha256": "fad4cb45f35430fae7c74a053c3ac3befe0940676c85772b19d83c1b8ac2fc82"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSiQoKEAgUGAI4AUIIdGhpbmtpbmcSDBsjoem/dOB3d4GQnBoM8N9Qmbs/I1OA6V4CIjAzXd957g/yFSqqFuDEZw03nlsCsxA8QGtIWtaU0KCyYxtyT/Dh5u6VPixeSd9pguwqpgmYHE/lwDHjwKNelxMw7ilAgj90pmkriMXw+rMlEPHI5YySH5421iIBIWW//3vUqbww92+/vqml7In8vFqn2WoOPX6Tzm9UdUAGYDdjFNGdr3bilnx/CnSOJQ8/OFPTufL4XoQxWP8mW0Bqr1xK7e01APxEbEUeWeUUKQayFJ3mvxVZTzlU+y4VpO/x70+mArqTOG9x2xJ1FkR9UyIsCG+sBziByLhymCOFIWeaYQEzvCwiRG00Qo+zJ1T6XDJDkwrzDaSlPv7h8uWcKwOm4Y57OPRzWWuSiYzs222cGULh6Zx8sUEl2G+TdH4rggTU1ppxbRIly4PU4MKKC8wfQjcuu4dwFp6aFd6yzztRYcL0zxkmiQrMpH8g1UZwkl5fMhkpI6L5k9tmitsBgLhFmSU1cSPOXsXNcnNeEYj21zrbgFqPgTYrrKZ8o1iC/x+5jWq01L8U/GNiSRTKEJVhql+cyoFJTWP+zGQdzWCc/u8yRz6vjNyU48mOUiEt32e9mly1YEYMYeqWcK3zfxv6jHKfFtLu+kEuE+yWaJtClpXeyJhHEREanabm3huIO9D5SgWPogkSup4Uh6uPTYsVkQjVFaImIYs5pCyy5J5o1LAzVQx0m9l1+0uBxnEDjaFa1m4Nes36iDejbQt8UDj523Rhfwt8apTiGv5hK4/ioWO1uXAScRRiAYsC4GkfmiuHhzs5HwEv5zRRH2W2wftyEh40QLjLxODIkrLVALQXWLJ9C2efLFaEdA8WWaLMQLN5tk6H00C8UqOwbaZSjRp6zgGliEPp7KLa79j0aqFLFBEnQdQ+rnDWeNyZaLz4dgR7Z6tkZDOzo4vBIXCS7rBu+1fmVLT1iL2PoZTGw2xCxITyg6uZiZIgbYe8o3wHE838z+FQ1s66ES4t68grpLbzHHLqB/eFWqiGvGVRvgVmLlCoPs4aBvjyMC7SbDssQDH5uLx7TXqGqqMqkHJqJcWAxohvw87YxBKcmdg7OfOj9uXXAPDBOZabs8zrqsWWSPumM0dTQPyMROKig2L87SOtmYS5+2NV/JVrvNSDtd/h0aIc/oWf93FLY4y+r4T7J4d1OnQifG65a+jype6U0ZFYVZQvPhfX4/4Kr496OglF4wS2QAD5/iRH/MwYOqQ3cBYCeVFWEE8xvOGZ4H+aFEPJg7KiMHP26QXd5VvMx6DTUzFFzqjZliYweAX6j8OcnjpBEvjUcxZw8PYrqnT6CqF5Vnh4uLvOJGz3t1+MNngVxvCgMDvJpHA/CkPaHNT567oKosZxuAtd/AiNhbnLvkPwYzkQBQNYtMFVlDu5YbHmITKFkZUHXfwxUQwQ0UDFf6tCQUV24BceEV5XhgW9izf7Bq+hgFSrhMXLCYGV7rJW+UGhP9cfAFQ8JYWbgOWUIlgsiVJNU5huW3rGwZujRiubvwmEYFxKc7sG+juts7UoatSAEVXu2vwSOkC0j77IHow6fj6GT8Q3smjsfSbx+HFJcPbjpQJ8BH3EivlQYpsuyQkqTjZSEr1wdPs164MsBVewuwn87DzhxS8t8pJLaYOdSmd2mqFSQYX8VbDPD5Ff4/bzFoAU1QyWIRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Ljqxq3W1JFMy9cVhKWdpUP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kunde fragt, warum Bestellung 1011 (BO-POLE-016 Trekkingstöcke Carbon, BO-STOVE-019 Kochset Duo, Gesamt 104,90 EUR) storniert ist, und ob sie wieder aktiviert werden kann. Die Tools zeigen Status 'cancelled', kein Versand, keine Tracking-ID, aber keinen Stornierungsgrund; in den Richtlinien finden sich keine Vorgaben zur Reaktivierung. Bitte Stornierungsgrund prüfen und Kunden direkt antworten."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2099,
+        "output_tokens": 453,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2413.4,
+      "prompt_sha256": "f19770c0f5df3940ed014ea159b3a7d547beae2a08b367a8a4034947884b1e8c"
+    }
+  ]
+}

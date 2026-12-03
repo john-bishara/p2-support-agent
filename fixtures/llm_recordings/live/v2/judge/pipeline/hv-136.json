@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-136",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"The reply says order 1043 is not linked to the customer's account, but the evidence contains no order or account data, so this claim is unsupported. The advice to have the orderer contact the shop is reasonable and the tone is fine, but the reply only partly resolves the request.\"}",
+    "usage": {
+      "input_tokens": 1459,
+      "output_tokens": 128,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2221.8,
+    "prompt_sha256": "23b25bacac1fa6ca6db6586da44a1a082908e43f75df279442acc0281129bd9a"
+  }
+}

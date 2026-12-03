@@ -1,0 +1,153 @@
+{
+  "message_id": "hv-142",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 209,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 487.5,
+    "prompt_sha256": "c956a4aadc7e0b3d850058f061e18ecc95db848d56aa58f151b3e2a5a172ba26"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 455,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 465.1,
+    "prompt_sha256": "d56d18063a993fd01cf1a824e7d6f9eb46f98155eafee329c68098bcb6bfc12b"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSvgUKEAgUGAI4AUIIdGhpbmtpbmcSDBcNMW7azitgoGfe3xoMjMKXwRw0h7aY/SdsIjAHdOusfNMNUCBv3YAnLm0ltLquSQTrnzV5Pv1pfnhz/c3jN6KOyzdasMBEXWxpGhUq2wSm5guwB5QxsSFKjv/brEdrfbzYaH/jESEzXfmyRS2YwaTEg/h88R+RoNzvivN8dHUNmtDnMXvNIB82nWUC3n7xechhfoCSBrjl9sj0jbd9KmZxl4TmAMKI+uS/Dtr6D+xnM4Yb+04gsZ+eWiZ3nKarjwCz3fUmeY4IAlugysLNnqgQsTfPtOMlZ/ntekE08EMNf1zrAUlgAdTJFrIqTiDFxiraz3xx1gOmiPny9NzKTB1BziYpbCYHoXWll55VFQuMAcfvL+A4b4dw7VaK+kWfyY1vES3wES+dZhBOCZHkUL8F7d1NLsTrCutDuREXG+mLUGS9r0ihaJCtXuYDw4guDcDbzzNjj4hqFpz9v5IGUYaY8T0LUOPafMi+LLCarh1UWXyf6kf1Y4OK7r4FwcZOaEyIL8TXU7lp81aroHU7jtKsfJYro6KIyLEQMT8S5wu/dp51IF3mo9f4Jv1/RVlYVCQ2HF6njlI9slc/oGI5khzU6sNP9l3udToPuOwionxIXryq1IK/sMNpzQAXoqMGrFRDgQlpYl2iFDkjWoOCjXJWeXvRya6HCsQTKj+cKR8cPwOgRA9i69ljGUkJQeVvQnBWYpwQ0RjA7u6ev8DmO52XXfQdefLXV/6v01xW9EZ11j0hquPiwL4+lzJ+wq4jPkCVe9jpV3dTdY9EB4AfXneTd03xXZNfwL3LfezSHRQBCWmtaQu/UsQ04mLDecmq37GwqHOVjdazC6VC4K5QPp6gx89pQi3apWU3KVOAo8+NlloJ2zVjtWumjV+bpKx3VHaIK+G3tAASb6QYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015RD5ME7wkCV6VzpMyw3Kpt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Kk5Sv8UgqgZFsPrDu91j4M",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1332,
+        "output_tokens": 133,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1123.8,
+      "prompt_sha256": "7ceb9672b88b42af99b4b71ef811eaa0cfdf90e886164396fdf5daf30bfa66d8"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnwYKEAgUGAI4AUIIdGhpbmtpbmcSDMf7cHXEDit5KWZjmxoM1UxigKbBSMnFdF3KIjBs5t0bN3Naf9y/26ITA5tcLFhuabffFarTg3EMZpRSQ0uWFh2ZdJIGExhtfgMjzToqvAXUsDmsaLrcjx0tXfszFF5OPdRnKlSBfjquMQrTh2wott3CLcFxrkTaSU7W50KeLKRRy4XZIyyxkrGUvAAX1qgj1B1tt3KPqhdMG/YDWn6v+Lt4CaVZW8zHTBT6/hEtkr52X60OzBTOiN9nSytNq+ldDFFCHjcW5Tk4kBmH+if1nrYHaA1BfTUz0dDR3ElI1pmMkhszL6u0jgupl6rPGKJ31shh48bYHp20GQ+12TtL2kluesP5BdH0tksvRusG0J1aL4hFq4suU1dMYi8HmUQu3w6mDjKDSDwCCRFUgerJwlH6AUANlCR8pwHF6dn5WOAZa4blU9kUIYHmpWKjIfOUTwUNYjpq2fGP1bLqbp14r5hgMeu8THMr8WIZXm1evxICYxvf3kBlWBJmCynrULyUVUjMr0r5na+zWHZ+TcwP/rmGYLdt/3K1yfQjvFkLOTLTTPHZV0L4KpJiyiqINRFvJmD7OcrLDriwrL3juRqx0EuJ434Qdl7aoKOfz/Czh30j454j+KrIVoZ5McCs5Y4bjjPCULZt9wgIOUdY5UOfzAZ/0KAeGTaJrp1RUEb+LyD2ArRdFUoyKTNWnVpHWRPCTiCnxfRVJcMpilfHXWbdVlWgKgRXJcSvYZsrT4bGydPTJVa/jDFvv4pW1SWycIZztp45fJVWVs+OWrzLGD+wvSmglQXjgvzhH5ob0GDZL0SUddGtcvHToT2oxPEn5nOOjxjCwfJi68hhAWqSay2GObvUbC0i9Kjilj9vr3bHNynR5oiESG93grgjb4S44Ct+R260FTgwm7JTXJ72h0vNhnltiOSlSpvIdAc1eoHexPKekPrFpcMkW51Bs7SbzkvgxR+XpMAIuDLrSw/xWZADstb8FpwS7+/c45dWRleCW1P6mQ/D7wo76da4gDdED6anqZrl1AbnbBfnsLjJGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AS98oKHa44MF1tu1HQw1DD",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Adressklärung erforderlich Sendung Paketzentrum",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1852,
+        "output_tokens": 128,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 961.6,
+      "prompt_sha256": "74202098eddf1c4eebb47a4326fb4f78d0c8fd3c4bf50902c1c8aec80ff7ad14"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS3AcKEAgUGAI4AUIIdGhpbmtpbmcSDMOgMv19flTzCXeNaxoM1eNXF5LRA6JIvRXbIjBOMxmsgRHyuoSYlXG2r+wz+i4wR/J3QJGpHNMIbxm/ZfAW3YTClYOoHP9G/ggUCMsq+QYYzZx9K4P//jW1pKgrflVv+GWs5DHJpsbAly+t3u2/UgjDXd5jkZ71MY/YX2ndcbiObqV2SJhSGEe4uUxYh1lJHX2xOqur6a2beeBNYp+MGhhFYEgdrXFtuk9jISDa3u9w3mopAvZKVo3sTgbsaYU1foqQckRAOEq30IZiTpTVoe3eS53xxT1uosWy1tZBTqklmC4Ws/CByrY7HX2qNaaDY8m+QTTYvKgz0almU/WLv+p+OypnVMsr5lO2rIC+g0vXfv44QKRMa9Tnq7vvRpxS8w1ZOK5fzGHcVlebRkK8m7x1d8xDQl2TizENtbXfhijTAF6Y6y/4G3bWEXD9IE/6fgyKl8IqGHRDoKikDx6jGr6yzccFKDyEqLPaKxJBqhGoX8Nlf0OQxJQ0Y8DgovPMpXJZqJw7PiC/VmJETVnpEpS8AmAYF9XKDYMu+wO1D/yAcnbHnq6J51LA3CVhsoxgdFDdZUiJgjss8BTnwQJPRQ9cmdTFI7X+shik/ujORqptwg07r0+DyXHJbBBAY0CMPCDRGg7N3ff3M4GbP6Gm41jatuQXgs1SWhsABfcuDfRDqC1LVp+smHshJuh90IJdHikCKjB/GEVydxo88m6KgYLDtmKL9Wyk7Lpq0Bm7jHnfHWXi0GK+rf7nK3/u1xeghTf39hJiRZ3W+6qZPVdqwFLWQ5V5YV2/SLqUAE5/PE2qq4BGi8aSJDZRLvAkcPAGpplw7gaPj9yKvzC3Ql6Z/CewpCrhl6gj/323xwMyDNFNiUCoo18AV1AKgNJM+hyq5F/zu3hD5DQrZsFvq2xN+jh+BPDF8POLImq+cm1FCfkEVLxzwgakZyO/D3FMnkz48XEAZhQiIxVIEBdBZibPteaXPHd0LS2aGyp034stPFEmn27rPkj2Mv7GzswwALDjtoMnSLe1soSe0HCvrxNssfpRjE8Q1nQG0R9DNeGrEkNMbRGAFoIQL8wPg+gAKCYhMwzmTmgz3Pjy2F3UNb9b3J/bwkTQPcmT6aGajKB5f+IEUDtZ243V6DQ9OK/uuhCwVBe6TtQ02AF38SVEoYD9bJXRQWRrS6JLiQtCgr7rgpwRfolaSOp/kAtlIyilZZKnKWkSz/TEM/6gqlHeiS8HHACNOYaHysjyh9yTU6Q15Jgwq5S8BhtLSgJy4XumDFhM0Sxsd9/yYh1uGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0167dMdNFtvijd9FNnUkWqhc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Zustellung Adresse Klärung Versanddienstleister"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1991,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1261.7,
+      "prompt_sha256": "5dc948ba776667630857feb8099320b7eaaddc65daba931e067e75736ecc55ca"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01WFu64kHx6jkrZp8Aqi241h",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks what to do about order 1050 (tracking BL4410503650, Beispiel Logistik) showing \"Adressklärung erforderlich\" at the parcel center. No policy document covers address clarification; the tool data does not show the cause, so a human needs to check with the carrier."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2323,
+        "output_tokens": 143,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 959.3,
+      "prompt_sha256": "81d4e5862fc8aeb42129b47251d75ec27d32dab81ae80d3218dfec154f89b4e6"
+    }
+  ]
+}

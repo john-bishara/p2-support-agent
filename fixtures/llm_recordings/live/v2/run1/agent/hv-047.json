@@ -1,0 +1,94 @@
+{
+  "message_id": "hv-047",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 376,
+      "output_tokens": 68,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 913.6,
+    "prompt_sha256": "38ba8ba5d5f189f84db8c9ec7618be378c2f6ada55db422210575ea52d15f806"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 622,
+      "output_tokens": 56,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 761.7,
+    "prompt_sha256": "9a4bdcb2067147756747ab759783ed5ca35d0f64eee41b77e193dca0ce0777a2"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_019Ku6RvevSLXRxTSkbK7zG8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1002"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01YKK7JroHMq1MvqawdtYTxu",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Stornierung Erstattung Zahlungseingang Dauer"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1499,
+        "output_tokens": 116,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 896.5,
+      "prompt_sha256": "8df50e2d01fc8228931e37da8b1bcbc71b59dd29924685c25c49aeeb1b85d62c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSigsKEAgUGAI4AUIIdGhpbmtpbmcSDKrFg+cic0xMvE/wMBoM5GiMqaT/KxKQroUhIjCv1aED7C+vlyd2Gyuqh2kvynohin5h1p94ikoMmkh0hPyLBHtjOkI/F+Lvaf46eLUqpwqFu8C/O1LFP6Gyu5IMU6Ay8CKjgyhW2Dc7RXOgDMeLQEa0iCpoONBw8rTzK6Omh9CT0nzHWVuvKHvC7yedH5luHPrlR/QUSPISwAtWZCKZLgEgZxE88OaOF2k4VLE5S9V5im6Br1wfGMAChDmX9OLOluFSY82V+gBONqxO0mg/b9q1yc1zAQVc6x2EgddbcTOqrqR8SsC33IPGys2K/uZvoY6vNvpx1ZnE15AewilugVNsEbMr5Y0a+IFIhtAQQRChCKlFvEiTwFvNda+AfCYPqsa5vAqMy0/jbOx1FAsEJnHyUlxZg6dwv45ydSiknl3uYrmcp45b8tyymJ6bzWRS4REhLboXwfAxvIzfBcJpOIlWeCFkAT8CqvrsJ7//Lu0OLgXoA8kHsnAom5jB46tO1JIvBKKFRh0h+Gj3DTIUmUztk2OGdMPLD1uruI1F+RdYcKytu42uMD7JbqajnqFwIUdW+ixbhd9z5gOU81EelBtmTdBxjYGy7TMGmR0RSmwyL3A4w76XzHKiNS+oYG5mwJsFdEicMjSu2oTJl6lKlrh2YRfrE3+5zMxh/I4mT8iUYvHnvVv7uSWYwN/KMc9kr3KQmpS3Z69UU/hZumagS4qEB93CF3yX3eLbKakgN8natGiKn9fIiqcWWjir77valdKsA5kHM+Q/WOaZygoXvyXYP0DfT1WEKwoQ3izCpNdZGgovgnfsre/3Gh7eUQfPhJwQ6e5JVXIJWzHbMibYSsuFInifpvQLsemDjIbLHs9YTcIIoGeqQqye1yBELDYLOfiAZa9UjyPgjHCaFnR/7EYe+rPnq8sxhnHih+uilnGIsMWBMFQoZh2eJ2RKBrrqy8Kvy7g4GUbOzo8l3MnwlgI3pwl7QBbmd8lOX720n483wEhfHtxsn3QCBausfbQpv6IJTQVjlmoVgxWhgr71uGwoz15TxMks+Md08tdbBPiEhbLwqlDIV3dzTtR1lNDdDNbgblX+YiR5ZAhLlLKjoSTGvgEfur2FW9ZBXYqykzXci/R6/7VFyQViBKi2btkIh3ztEik+HTDH7OqUjVU2N0MqeT8SrVNjL29k7m1KmmwH6u+qEUsGRyMwc09IOWPPvhPGIwsnBg5wtgArDcd3elY6vQR+m+da0eEgeCfqOyUyqIam7xI+vswBHth+2EHXLYMLVkyt3uu5nkXFpqp4Q1EddTahLt2xiEVo9DctPNnBo0Tgx6geLDCp0//O8fifWFRrZDyIh9jP8LojcnyZ7+z017X4re0d6KTJRHGYPh1sHfBMbTbtak7kVn8bgEtOyTvS3Ih2SJNVPwn288vnEYnA4iue1WjgpFEv4xfT1L7mNVvCVT+F020C4+A8fPmMAHyVF8gVFBSTZMagvtO7fc8hKVXBuhr4G8JbUbL4eEjpcz/a74MMALlcj8xxeiJp9ScDsxA1rnrO99rVAmX9JEtJOlkyVvGX+xhwOt76c4RrvgpHI+MPMpAeyRpamN4dNlCF/35aVtent+bsniuPU9VN6J93Mrx6L1jmKJsPviZiutRvaq+Ao3ETKo1fZ5jULv7RjPVTt2cB0Rr8H8nDk7P9GgXaUe9zmiPB2/siR2T7RKH0RSV+eac8wSAJ2YG4KsEyzzveDECN0nhIHc2AG2b0a/9miQ9amRoo6+AC+LApnjUsEW3G+S363MbGnfz4cIqCc+j1KLcRmJEXWiTOraNJS1L48UUfOfQJlH+GQVYZS/eOU+W7nuD0LePRrIXGLi4cYdY2iBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MjZbN74ZyHmdZH8bDaaWi4",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kundin fragt nach ausstehender Erstattung von 139,00 € zu stornierter Bestellung 1002 (Status cancelled, nicht versandt). Erstattung über 50 € benötigt Freigabe durch Teamleitung; Zahlungsstatus ist aus den Tools nicht ersichtlich."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2161,
+        "output_tokens": 439,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2578.5,
+      "prompt_sha256": "3500f44d829445b618a086667aedcd40b03ef8ace136618ba53f8c551acc8a3a"
+    }
+  ]
+}

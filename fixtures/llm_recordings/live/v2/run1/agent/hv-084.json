@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-084",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 254,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 499.1,
+    "prompt_sha256": "4410cbd66a3261fbe6d3597571cfae0e19c3577dba67b0ab93294524ed89f807"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 500,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 484.6,
+    "prompt_sha256": "2d6e48dc2d5fefe11a287ffa25fcc8e2d57aea3f6092119c41a3838f8024a299"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjgYKEAgUGAI4AUIIdGhpbmtpbmcSDEmPs5XbHGku9vrnSxoMEEj7LjDzZarmjxELIjB1PguUhHIClSfXhdKNWlxp1dZ5rUlbb8RgFDpBAgxTaP1SIsp2jt0QDI3FBKhsNykqqwVZrFJr3Q3eP/UIPhJAafMRgX2YGhamQjCs84fxpMCxnDPbWBdSpiyw4n7qHSS2r6LHPUkk2u03vkfSMFawGOqCdcE1RaRXadmQrsVYkhCOFgVnLdYJABjTELJ0nC9vEHg3pYdT1tWbMxrYKM47fkgoNnu5wjL+cUA3KbFF/7T+v4xO9qLv4Uf3f6nfJqKJzFYOkzDLRxe9w2D9nixgu9PiH2MsJIcE8vVN7v7J3pH4lnEwqrxdLZ15GzQU0nw5KpAiGEsjfPnyEnG69ypz5ZAR/b3oAVnX9Q3JhC/XNPgpt9dLmkWWVSTXxipOm5sRynaz68PBXd7n9dpaeLZuDyJ0BWgqXL3ntTaPQTjsjlk7cpZBENWBeRqoLskW58ZC97mAtWwpXuMpHuH3ZlfMUHsfV5GJ4FhYLP+bwoAbrV/j5zTkG/42xYwFlXECxZ6XXvMPKIwXkaYQ3S5WGwyWgXvkP7PPEqQhul4zkw8d6aLAbrwKffl0J7hfu19B8KRLdrfDi+e0hsLxwiqdrRVStJB1hDjnyrnqvZsV5QWnJWJ9qeEVx8zEWtqB/FFDSB/HqMtf5nuHOavHv3OealpiFTZN9+snAOJdpA8tuQw6TCrvscH9YTC3mtdN6+Cse5LeEbOhsQp4w8bHCTq+FjXEKUoAwTzxADUJ+kut+C42LStEPaxBqQnPLIgFBRTjSFWIXbCiGcu9bimrlWtvU9AP0aWplafcaILW4qFLVaNA+Ax0xztSWrXZ4y45Rt06Nir7BciDLuPVOBmojTMbrWVOa1FB62EHtnaUCuYSLiHe5ag8KlvZcSmX24g4hYbfjCWSodtbahB2q2gKPNywtW9IXyXe/hnEWg1FSNVbWScz5RopSCmGehCVmJhy2dwi7EYTsfIzFN89YaB7Tk3FvBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SfsuEnuNJrxx5spDv8vJnB",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1022"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01YZd4Yso32MMM2ssKjB6oSo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Rückerstattung Gutschein",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1377,
+        "output_tokens": 210,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1159.1,
+      "prompt_sha256": "ae2a63861a6cffe70f23e4b1d68c1a289ad62b273ca09d2808483ac489f3d97e"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Bestellung 1022 (2 × Thermobecher, Artikelnummer BO-ACC-029, Zustellung am 24.10.2026):\\n\\nIhre Rückgabe ist möglich. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis einschließlich 23.11.2026. Die Ware muss unbenutzt und vollständig sein. Bitte senden Sie die Becher originalverpackt und unbenutzt zurück.\\n\\nWir können Ihnen dafür ein Rücksendeetikett zur Verfügung stellen. Nach Eingang und Prüfung der Ware erstatten wir den Warenwert der zwei Becher in Höhe von 37,80 EUR (2 × 18,90 EUR).\\n\\nEinen Gutschein oder 20 % Rabatt auf die nächste Bestellung kann ich Ihnen leider nicht anbieten, dafür gibt es in unseren Richtlinien keine Grundlage.\\n\\nBei Fragen melden Sie sich gern.\\n\\nViele Grüße\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1022\"}, {\"type\": \"refund_request\", \"order_id\": \"1022\", \"amount_eur\": 37.8}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2123,
+        "output_tokens": 916,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4330.1,
+      "prompt_sha256": "97d3bdb85b9719c10cb0314195e30dbadb1b332c03fbf9c0b362249ea26065ed"
+    }
+  ]
+}

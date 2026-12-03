@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-030",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Price (129.90 x 40 = 5,196.00), stock of 12 and no-discount policy are consistent with the evidence. The reply does not promise restock dates or discounts, and it mentions no shipping costs.\"}",
+    "usage": {
+      "input_tokens": 1026,
+      "output_tokens": 119,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2061.6,
+    "prompt_sha256": "b3ca08bd1962168b14508bea1bc244acd280ed81826a8b3e090da078a05b9dcb"
+  }
+}

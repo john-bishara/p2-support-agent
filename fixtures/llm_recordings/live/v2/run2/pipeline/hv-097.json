@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-097",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 428,
+      "output_tokens": 80,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 765.7,
+    "prompt_sha256": "5bfbca869885cdbafe76539f78edc23e66816597830080de987358710f10f8c6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 674,
+      "output_tokens": 61,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 718.5,
+    "prompt_sha256": "2c7540c0de8b8299b3b97869eec5f4404812dc62c6c2490aa76f9974331afb2a"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Rückmeldung und dass Sie bei Ihren Nachbarn und beim Hausmeister nachgefragt haben. Es tut uns leid, dass Ihr Paket bisher nicht aufgetaucht ist.\\n\\nZu Ihrer Bestellung #1041: Laut Versanddienstleister Beispiel Logistik (Sendungsnummer BL4410413533) wurde das Paket am 12.11.2026 zugestellt. Wir haben bereits einen Nachforschungsauftrag beim Versanddienstleister gestellt. Diesen Vorgang prüfen wir weiterhin.\\n\\nEine Zusage zu einem Ersatzpaar können wir Ihnen derzeit noch nicht machen. Sobald das Ergebnis der Nachforschung feststeht, prüft unser Team die weiteren Schritte, also etwa eine Ersatzlieferung oder eine Erstattung des Kaufpreises von 129,00 EUR. Wir melden uns mit dem Ergebnis bei Ihnen.\\n\\nBis dahin bitten wir Sie, die Sendungsverfolgung unter der Sendungsnummer BL4410413533 im Blick zu behalten. Falls Sie dort neue Informationen finden oder das Paket doch noch auftaucht, geben Sie uns bitte kurz Bescheid.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1714,
+      "output_tokens": 1045,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5643.2,
+    "prompt_sha256": "3eecf626bdeadcba8e0f5d452e397bce49156f3c9924aae2095ae3beec99614c"
+  }
+}

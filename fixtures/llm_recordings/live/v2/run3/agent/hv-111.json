@@ -1,0 +1,106 @@
+{
+  "message_id": "hv-111",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 156,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1038.0,
+    "prompt_sha256": "860c43a822239cc416dd1b1bac2a983b668f632f0ca69e75275f551c66210bb8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 402,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 503.0,
+    "prompt_sha256": "abc7f172d28d6073d663c763e1893ceba37125af290cbde3fe63298e7fe59b86"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSlggKEAgUGAI4AUIIdGhpbmtpbmcSDOxgu9qhKhFUfCoaxBoMSlEWA/RApUGj3rnOIjCLT1/U9QFKbFwSyVZUpAPJPQBJRzEvUQxubd8KhgDXAWVhaT7toX2KtR7d31jow3AqswebBzsXNYkHAclme7Qlu2BwJMCh0AWzUSbBOYoI8HGzH5W6pKjdIFPQqIYJvgD4hImc8muLuB432CAEIdnCX0Wh6XPG0WxnTRscJ08JYx+cKMcLa4IOACOEpbK5tUJ+oaRP/kvDE64uGoXk4lUr3B8tb9qUFUXTg1C64ATgA7d3h9HkNUAnniEYY+O3p2CNgYoSufW2jdDfTof37xIBf8oZBiLKYZmfjRkFaBg5tg+M5kojzyB4LP+MF8/rLD5FAWoFAX2imlAudgefCbx9n92Lq++Zc4v/Kg67FLqZquRYSBvHYkM07sbAeThIELna6TMLnUPw6xNYQeCnp+MWUn0NKUCZGr1uB9JoKmdzZjRskbh3y6lO6mzKVHWgjHjpxo50PJYhQVyhkAVJC5X11djX+V1UcqiYcqtrltbAp8wCUywmbUXl7eFbhry2roTYzJ6fAGpLnvQ3IqK0KwD7SxYNODKv6PsgPgAKK8CoCsSX8Mjv+t8cgB5LpbRymHezUMSUm97lcFwen33kSeM8pPoPSHICVaSZmkpSVaE2E8Go1SYps1yM5k+yJkAgTvthWcVeIf5EMnqljeTbIb1QkrPhnpOrwGDUAA4d/1tL4GQSdfnGf2HIDGEz0a7MeLENDM4ycD4S8im31i7eGMwO9AWNCy9XY5uUfes3R0tFrKMwf8brlvRCZxWWYDcsOayXRVJOyVzeKjQeBnhKuiTH7IWLB+DQAglYhLkRuGB1vFzsFi12wy/ddcyWqZdnoQ5wejbNcXWeyPmMf/oq+ImsuzzUU9+mKPWc+CTIHopUio6awsCKHSlT90ISgyy9GHnyjRur4rZZ3Q0ajx4kN31YeNzN4SUdEX2Mq8SjApelYh7hEYGyyha5jH0qxROKOsIS2VcxQlZIjmcI8L5szC8VRAiBsz9H6d5r5ajFoO6pNrV7mlphUOz5+JQGAiZegjscqL9v1nGMGAvx3buBu7VPzNwqD0HummgzXLZx4fR5HkK+3Zbfucgl+W7WiSGJtI5qMLbLqgzZqkWXSswKAF5j+TEBM6QYzFBNFbazlDHEQg8g5Oel1QpVT1+bbfb4rzSuNILE0Nu4VakhAv3c0TR3ym8B64mo4s0B7IgRpDD5QJsJb+mzV1QgvXtN6yyvBzKdkxEkSPcxJo4K/XPPjy4a3I4RXe/vkGPpZ98nzn3Z2Zhvz4F8YvvmQ+E/vDuWOz7M8SdDnb44m2ePCcFN+p+c19TUrUadxaqtdU5dcvg1tYmpGjq/ERgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NhMKDSdfK6g79YZyy35vrx",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Familienzelt Weite 4P Gewicht",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1279,
+        "output_tokens": 257,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1492.1,
+      "prompt_sha256": "a4f6e5f545d59893dd4f44fb8ce05bc7830ab86144288adead5d2d43e2135ce4"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS3wYKEAgUGAI4AUIIdGhpbmtpbmcSDD4EZbKgQRgx+0uTMRoMYKQzFSmfvkSSYkaZIjBC7KmDfBlMWVxgYxSRRxCnJzY0hgPc0NEER9PI8Kv4dYAnX+QMlTF2bGr5tAv3o5Yq/AWgULvY60cq45iXHaLCB3fUIAgSrxRktDNpq5m5GQcdVCNoaec9U8TTom4tHadaPGTMCw5wDbbyqtROMfQgS/FslbIlAulIo8jPyJsQ7DvjtWlp7BVQREzJ0OyNc7KRXyKy5M+V5y/BnfadLX8EViaGLS3Ns/9Bbl9OyoZaAiOWxEOHiHkl6bNdfzqRbyJUAPkw8rk7wht87lod29S/ps9aZsZ24AvSkGKbTOz62t4NEppAYei9nOYCTYiJlqHRJtUCJUSQVAnjUFe1AqwXm1NdwAFuRgwRQNSoyE28q07Ki/J7W/QINnojkjkE9bYOxtFt/fkZRqwPdCG/KH/HaWBv9pUBeR12Mazv1pIMaoYN1YhJeaLImLxC7yXshiojWm2w2foPAApmDnJc8Riusn/NCEju1SBBBJQHkzVDGF3yOtRO2zo4y3vbLVhtTUnhgOsDncEC0//GcgiPtpH5do0PAGag2ncK2hUin6wNh9yDNRuR0NzkIP1Y/nKsyh3qJ3s9BS2UzRuUlUVAhl7fZjJDMSVc3cLQhxeXMXnVAbKSLV064sL2RE2N3NX9bmzHHOhKgUIvx5NCgeWFZfa/i/J01oSPRqSaj+yJ4X4VLLYN87olZl+rxNOwZ+HqC9ZH8L1TRdVAeuoqupg57Pv11klujAjvpGJzFeyGZyu2jsFc79hofq/fmAgdBNb2LAxOD+u+OZfosjc+RlkIl6nrsjr6aR9GZoVgfclvio9FqO6JqcQSjwMKBQ2H+hk52dAtgIL2tysIfjOPaCxe6Iht0nhLaeVHZZdRoKw9f8M+muz84bBg+ZffyPpkIAqz4a6KoGJknSP2w3uy9XaEjmQNSlsnLxTd+rhaqQozBDff/0S2W+7OSBJOPJGGN06Ev7MjHtZXxZkF4prv+Wa21Er3wDudnhcs36ruLS6C1QP58NIudhaTede+jGFY4DQbZjhFruaUb33bbYTfoBRVY+Kw4MN+hG4B9jzGcnz6KRSU/nk7zLAXHa58wLZWjw4fhBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DXSRrnArkQPK8pdxNHEtkC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Weite 4P Zelt"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1547,
+        "output_tokens": 123,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1003.4,
+      "prompt_sha256": "be10322105bfd73eed4d3f9ef409c38cf6c03964ea1b8c4d79fa2de4a55eaa48"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Leider konnte ich das Produkt \\\"Familienzelt Weite 4P\\\" in unserem System nicht eindeutig finden, daher kann ich Ihnen das genaue Gewicht derzeit nicht verlässlich nennen. Könnten Sie uns bitte die Artikelnummer (SKU) oder den Link zum Produkt in unserem Shop senden? Dann prüfen wir die Gewichtsangabe umgehend und melden uns bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1681,
+        "output_tokens": 254,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1459.2,
+      "prompt_sha256": "cf148ccf0a9c553e0d16649bd562e6439149416a1adc2505c56e01c1609e1282"
+    }
+  ]
+}

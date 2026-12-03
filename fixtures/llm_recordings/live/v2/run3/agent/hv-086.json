@@ -1,0 +1,132 @@
+{
+  "message_id": "hv-086",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 217,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 467.7,
+    "prompt_sha256": "04e3b3e23f4261b7633f83163401b3e977a9c7cb5b05c1ce5b86644d1442c871"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 463,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 717.2,
+    "prompt_sha256": "12e7b36f6cc6e03c7ec4a5deb84fb1c6c2969cad27d7a7dfdf9c02720398174a"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS6gUKEAgUGAI4AUIIdGhpbmtpbmcSDGIaejXMTXh9EJTl0xoMKMpKWH+GGGxQes4KIjCpBJCunK5cjpG5r8y3oBJ9wOZTQX1PzohC2I9TqvEC/G5HKGc1CD3JCCPo09cAi+8qhwWRn8vK1Um4Tuwy9Ro9WD6hK+paH+x/ucVBePWdXB1IFMRl9tV7OekCP23YHWkcov+8Het/aBMThmp4ls7YIVZ8/gqk0XHcJuf+p1+73OA4JPPLhKm+uDAvl924RGsCCvYIqyuAyzcGEjd9h9dSdMUmLYJE+T7LjyhDN5UWyVZREFhn19bqcSwEQPSMeSqm1JBCyr8EU3QxktoSE0GIn9TSl6nJKI0/OEZ365S/keTNFANO0mM2xa/6ahEu8J9p5Fkp7MRUXs6uIJjjbCWgxfUucgIU77okRJ0mBvUtPqmMvsJONmHp3viTcXeyEm/Km8FbZ+i7TMP0X9cOSu5ZCJ5UZOrNP4GyhyuYV9JAccl+G+9MmnjUqw60U8ckNsGZejf8ftyVVDO3fBg7mQWHBUepWbhREhBmN6NjxiYvhpzluzuk7mXIUR8HD7yP+A+Mar5ixkKiRMhsCXCstPYq6YaIK0kl8z45nSSHZ2O/PZzwHpxiROAnurINIeOSGKLAfEcm6gVX+BueZlaR3smGV2cQmJ5K3n25VxW5AJ/gxH6WChWRWUW/A1Qbr4TVEYbXeCFJR86oLH70o0IFdihZ9+Vxx/Vw05Mt8VuuWCGaM21Ct17gog2kcuQHU+zPk9qhYmeoc4FN5rBBtXoxopKweblqDoM+mPc+6Sj5Bh0+yWHIBqfW17cV1mX5VjGKs0I/UtcBuJsgvWU/gdAaUlRO4VtVX59fqTasgT0rlJ2d5MkelegbhMSUzIeuiaWnkbZDxpMpkiL1s92rWWE2PNRhEZpSNgSKNI03BXDFCkrZQz8RkN3Hp/SA1kvc9+B7j8uleM1pwrpalHii052fZ0LcnHaFZfQrb5ZV1hgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NyYSN4bo38bwurk6fQ59FF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01LbkKy9g3HttFyUBHYnPMLt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1340,
+        "output_tokens": 151,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 955.6,
+      "prompt_sha256": "5b5a913740c4821a95707d52ac6a17e56206506cdb0ec496a757d72ab4e4bb84"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmwcKEAgUGAI4AUIIdGhpbmtpbmcSDBI2OfrgEvr0ZkdgIxoM+Ix6vE/KBBqYN+gNIjDMsGNCaZHrrTqnEYePu4m5efFo2gAMsNcAsl5q9YkXAHR7NECRoOsXaof3bd9342gquAbZSWGLxUnrqtfJLtHN6i+6s9ibwz3Hdqdf/zvMVcVs3iIqBQTJ38rB+2mBZpuKMc9+VGbPHEoxjmyDo13KtfFxjo3t0z3t4FwMiShoY8KqpbA7YH/reE8S4BpadfE/ln/ZTuRywPk5QZ19tf7McFtWTeCGwbIYSj9fM7fIAK1744lzYTLW9RNw4t0+mVchFswAZ3LZhg6ommzqb6GP9EIAZo82dzh1/gxegNzeA3oOGuHDmvE3DiBDWZkTzMx1hQnY2LSKHMGpBYwBzhSp5FbKoZs7T6k6N36vrS4tLEXhnFBN3xdrzwo5twYdJgu6GhrA9v8s4hvmrxD/IgF+6n5NrQ2HYqsRtZ7cdeHf5gitIcOWSNsKZ12IXCLIKU16AYlIsLYX8VthUUHINaW9xfo4YzO67v0wRBve8U1hql3iJFxrfuoGRJMBCKwtY3luy/Z+qbturyZq6U6z4aAZ/aYY/g8cHAhXaxl0+Cn3f2JxOWN/BlMnwI+TKhnWQGbsIsLD7sGSyGKOgGYyPbe4ENHR+TrF6t+OQvcTtzTKCGPhgS9+2Ql3c0/5QaTAvbiY5ZIP5eK4d+gPfVLQ3+XVj4KaqnTXUlgysQ20VtyVzdiP+T1NIQ9XnenPjlsX1SizZIu621ERLTmXDfdbBst7PTBLmHwKqt3AVWT0clo7HVwNOSMm4CQc+UpECFLS8UAr353N5ii59aOx6KiFAXKZdwrXcNP+G0vwYZHbOY6YgCT4DoHttPm/ddhPmoBH5FkFW7h/7WwVOTpj+5mnAJk09ZO0l8uTmiiRqftrwN9AjlY9JfBlq9wuN5Vhd3/8K6GmGjjZJ2eWIcwL0XrseDQ7ohApF9fSauyEzbJvXyP4nB/tFWwUJSUTx0rjwHxdhipEIk/KclyHKJXiSYTvZKiOoAPyyximVRg4IqHLDloOvUfrANXChcn/3o37FN82/cZh7ggab6o2ooRkkRLYg2JhHa6JJ98D3hl3oO3fVVFdTiIn9pjrQFH2eg0r1VktTZMZb4uBZcxeQCkK0UdigP6xTrLtajwSLqHRlW028JPF+bhIOhi/RAItWrnuEbQpCCWyVXUrtNTqBO8rSBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XeXvv2hjtYvxpPT6EVNvzR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "failed delivery notice pickup parcel depot carrier"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1872,
+        "output_tokens": 154,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1084.2,
+      "prompt_sha256": "fd106309604aace435447dd580324f3cd0dbda95aee01aea53ffc03d2aecd144"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmwgKEAgUGAI4AUIIdGhpbmtpbmcSDO+HBTdceVu9iOhPNRoMyYgWrVPYP4KMp4V3IjBHICjf0jloIGA4B0V0zsJsMdQTy4QrQ69wT6btG/OA4HIT6u6g+LpWbWDfefMNd/8quAcs+43tVa/rHMCymOMVvqPqhsKds5sV4U+gueiYks5NRnge9USFf4J/kuohzBr/JadkZbm/oswirX0ByaiWZU3fORTI4EwkrvlNN0vN1Egmjo9wHT/1tOWC2Y1K2lgPTF57jzaMXvUkem68wkxWEFWuBtNNOnPwQQ9kPaYGAsSb09eDT0XdLu8mrJmDSFR8ZbO12czhWCjgx+/WZkmk+KIFYi37jFefV8FSA0QlG3DBIBcCtGoC/h1uDEga14iu8IRX5VIUhxOmZJAb1JkYhnPxAR9CU7nCXiIioKJeeh+HskxMN0tIXHIFOQ0TSO/DGghXbJ3UGLuSD2k4vO6rlR1idurhyxy1iJrS5nHC2JaHCIn1sWDrLE2nRsvfrzkWVSJCu8RG+Di2xT9fwQ5TBGDeXn16bTwTy5I4XUWJ6Ux0rM8O9gPuVVEzwKRXSKLG6Mtbd/CqXBNIE+F8SQv2hfST6SxqLkiGZt/j8lm32WQFfrKIzCiu7lJC17ed2B7qurwMjEMrX9bRkll9D2BYwfcMfyo8WIwNr/WhSPd6QlUYGR17/35vzV2UTFe+yDqyOOnlW0WXq+Xp8w9sU6dHBMuYZMDOIu3C6mQHEMInFhS8WT5b035BvefEjeS8HC8NcYhVyDtWKPunyxSmKb4s8XMBJkJoVR1Ub8xDX/t6B09DWXDR2xrlszfJT9VvaAC2VmywgCS720gMUug45MxRjCoMvjA2Xxsv9Vc8SB4s8vGYz5F/RnVhfsRuRsetTC5otiGzWgNu9u6r3JwHFr7nCcVbiqq0FXHVHDcZ3LCrJ1/wv/Yypf7PHqPUVIzRpvC+7Yt04QB9I8xIuqJb0twCPwqxxwqOU8IhRlKGaPu7tAWCv460mQA+C3HmiL3yxHLj119MphTu5Ovb1EwI1NZaKzW+NSb6lz4Jk0tqjcDny4uyELzLZ2bFx/d+oviGFilrPPaCuIwDJ5JlTAkrWjHFYAD1+c36TH0qU0eLBqHkQb8EnXFQrj3bUBdP1c8dfBhhxF8EGCGebVklEBXWcj2dgRkptk7+QACJ0+gzE8MFjgusTmXeHt8PzEGtEDZkOV07/nTiaHdnabVMlR+O2T68xzizpVkFCCx6p3n+aplvvIcZDmUQSQ9i4W4DSueG2ORR2eNlkF/cswqMP0BblHzo57ekL3pTtwvzS0f2Sp4UvGmKofDcevdzYM27+/iSpuCoLzIN5MbRgQY61Y3O9J7pA079Vo3TcNLVU1yMR5F3Z643GScnJ52B9zOOGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch, and sorry for the trouble with order #1037.\\n\\nI can see the order: it was shipped with Beispiel Logistik on 29 November 2026 under tracking ID BL4410373481, and the estimated delivery date is 3 December 2026. The system does not show a delivery yet, so the failed-delivery card is the first record we have of the attempt.\\n\\nI'm not able to file a complaint with the carrier on your behalf from here. What you can do:\\n- Use the pickup instructions on the card, or enter tracking ID BL4410373481 on the Beispiel Logistik website to see the latest status and the pickup options.\\n- If the parcel is still not clear or you have trouble collecting it, reply to this email and our team will look into it further with the carrier.\\n\\nThanks for your patience, and please let us know if anything else comes up.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2293,
+        "output_tokens": 460,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2704.2,
+      "prompt_sha256": "c867a9fc72108848feb220d2055bc1ee087988efc6ed26e58a7197edec93afa5"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Customer can use the pickup instructions on the failed-delivery card\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Customer can enter tracking ID BL4410373481 on the Beispiel Logistik website to see the latest status and pickup options\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Customer can reply to the email and the team will look into the parcel further with the carrier\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1342,
+      "output_tokens": 779,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3677.8,
+    "prompt_sha256": "0c5b444d5398671a21a4b1ab10ccce94efab6d1d42916c72a0be1788f157e888"
+  }
+}

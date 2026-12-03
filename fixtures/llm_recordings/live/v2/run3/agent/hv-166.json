@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-166",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 279,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 515.8,
+    "prompt_sha256": "9f0b8aaf2f5b23cb36fe965ad0861f2aaa0c4f8550bca4b449a9af4abb4b45b4"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 525,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 549.4,
+    "prompt_sha256": "f9f47cf94487ed9f014418797299351022d0bb4a53d45fa56346d245d4c62369"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS1gUKEAgUGAI4AUIIdGhpbmtpbmcSDFjp/96unHOMoB/gbBoMn/bxVGZo1BEUXOJoIjCWv1C3G0vLu6mi1Drbf50pst1y4UT06Iuw/w70S8JtKT0OVnJd7qlRV77Av/0ddLMq8wSTGSJdSYQOkPWjvdSg+yVmFdz/3iWRu+MEx3egs/kxlpTP4+bRWSm++pqmdr1kTXPD37mj8WP2+jZeSAlHXEq0nXVQ3UX+hY5zoH7vrPC9afmpA2n5h+BW7Wjjqeoqcaav3tiTev5UqElEmebHAVsgPR7E80FnAJWMtGbbVrWaXz7QuRe07iCeASPsfceIsxti4/vi21WZGlU+SFD8sMofp6Un5MkOap5T66/87/vuQMNZAbxe0gi0i6yzFc388XjPqJ5Dvg1+kD4HI1+dBQM31pLkDO5lzJot25nvVcX3zfMsJWgQA0G2n090HtsWxicFYd7TIrbb9aB4pKwuL3AJdJf0H/eWfsQY8lzvR742Jw6wBK2bOMuFRKkrIZwCdVxM62Kph56a2TfRTngZYF4TI7SFShds57HO95FSXUBAK9wMcx4Ch8FGDhI8ic7A+nrT5BFFcEGsMPnagvP+rCDmz89mbNOAKN5nObGSEAbXjDetTCAOKG2UhQ2Ic+mxYC/8O+4YIo46SZE3SwiJn43JTRPdUweUheVh33640wR1iUvigUDF8a3ygmX50VDyDjCE53nyyrWlgOe/xRaGQKyVHKmy5MOKCZSwUhUMcoXcq3fL7SzjzwpwpTl4sI8TmeNIwfahbxOzV3tZh3sP2MiwLbhoV1XNv1lAE1jFJ2ncE+kE0bbi2XAUkoY6nOTVEVzwldnss7g+ufiHx4GTPQJdFEMHb7zWaRWjYY+nIoNOvnJLjc7vhsMDSjsqlgDPhxPCNG1a3lNlJHQhRiG5XWdvFuNgaIrk8TL9up4cviCM1SU6Wc2c73ZvhZihA5IJcI7VZ+wYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012ikg47QKCebZyzkz96ee5e",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1020"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FAvKzPphWQmNR6ak7bDGQp",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Widerruf Frist Erstattung Zelt beschädigt",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1402,
+        "output_tokens": 190,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1176.5,
+      "prompt_sha256": "c76ceb0f567079aef529acb5ac98b72755f622e37f1530d872367f266b16423c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8QcKEAgUGAI4AUIIdGhpbmtpbmcSDCeadS+gsHSOiBgaeBoMxYWTaXV9cbnJyHE2IjBR5r2neSRbBixzgQgDp4zPaZl4zYa6HlrKprPsTdxn7eOlf9krYT+S8w5bDKjVpTkqjgdj1Mhwzn0ZM1EbgJUroErTjhS60DXD/nObmWiPbt3UFqhxt70+Koo9029XFnVJLseeIc2j5MII9L3QhcyHVqglanW6Ifo+Y/+Ucep/sWjN2fsVCw6Nx6t5b6vzS1oMAlNP3WQq2i8JXDCxD74DDbmFdHIFYWt4Jp3wr8/u64W4o9O7xveYWx35fxs1gdN9j4ibbv/XF/hkTu8ps+UOJVvpOMGAnI72P1RXfULBpyFgdF/WMzpFGf/gmKsNxRmKptvQmrSA3oFdfVb1hzgGBY8bsmOwP/ZzI7GOoT/qBKLzO03sd7jwCjefSdFacAmpR6kh1MnOrky3i/638MJLnat/cQY6qiNhyN7JoxDL6FnLc8Cy3KKgs+GzETu8QrAo5sTDeB9/rPCe1HCnMoQ5ocKb8SGNq0/GdOukBlnwTuHuo31UToWo0wN79RkfdPDigGucMdnPgikEQpvj/UuGLNiRmao2gQTnGIu1rMxNNxLsxGLJCV1KGpouxa7ZJ81InW3Isk5u+MS53HYybrgZlR0388InMJQEkuKgVEdLmpcmR27lYmfNfLxEgfuakBpdxvkJmBnYLWatL2c2VLuLpsSKmhMXCxPh/8dS5Vvck7jByRaMYPdT/z2rtqwH7qKMcsfO6pOgIR6Hs+Q/k1hckWDGDMip6ltdWlmM+Zt3WOvGzZNQHXDNgB1DJeB458IpsSoG6MgR5Y7/fq2KgnHReg8JitoJNzIvSBbd6SMoEXIeb8Tc3IVSNa6rcLGZRuMFx0SxdsydlFyyE/t7eoqMzdBH2swQ5Zq56J9C4GQ5KMNtaTKW1EV+iVUvIPkA5npV5/quUmBGtvEl2NIzsKGCA69S6MM3L31V3kX343pQuSVZ2i3RayPTiJM4Nl8jAzt/b2oB19YJMB6pNq9Q4d1q2v0jp1LAjffpoZU2rKwV1Uziy/NKCShtAkjzlCD3UOWk+xDtwa3i+qGSkHbEYo8jrq2D3Sg5fvnEymjqYv271v0l2Y14z95PPEW3BydNEZtCccQB5pRR6z83pRl6+tpbgVLsmliUpyzn52zdIuwFgHd+ZSgtlz7DLWSKltYOcWifyr6kN2gRHAxsMpaMCSaouY2rKSi4hNN6sBScyUGsKYe8YfhRnrNsayc2TIMdwdH2sZS0cgVXISh7zKLqTkDoQI86OA0caCpibzuW4C3HogT3G0k4zxPHQFIuTb0xN7L0GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_011oGNcXXM6e4eVg4bDjwzQ6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Widerrufsfrist 14 Tage Rückgabe Bedingungen Zustand Ware",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2287,
+        "output_tokens": 228,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1506.5,
+      "prompt_sha256": "b8a20b508d57c62b009128d35d562dc1ff36d31c0b55f91da041423921d5d801"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung 1020 (Familienzelt Weite 4P, BO-TENT-001). Wir haben Ihre Anfrage erhalten: Sie möchten das Zelt komplett zurückgeben, statt auf eine Ersatzstange zu warten.\\n\\nDas ist grundsätzlich möglich. Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Ihre Bestellung wurde am 18.11.2026 zugestellt. Die Ware muss unbenutzt und vollständig sein. Da das Zelt nur ausgepackt und nicht aufgebaut wurde, sollte dies passen.\\n\\nNach der Prüfung der Rücksendung durch unser Service-Team erstatten wir den Kaufpreis auf Ihr ursprüngliche Zahlungsmittel. Das Rücksendeetikett stellen wir Ihnen nach Prüfung durch unser Service-Team bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n\\nBitte haben Sie noch etwas Geduld, bis unser Team Ihre Anfrage bearbeitet hat. Sollten Sie Fragen haben, melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1020\"}, {\"type\": \"refund_request\", \"order_id\": \"1020\", \"amount_eur\": 199.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2763,
+        "output_tokens": 870,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4081.8,
+      "prompt_sha256": "929fc72b08ca712be876b76a07b5c6f6f70717136bae36c3b19cbc8a5c3656b6"
+    }
+  ]
+}

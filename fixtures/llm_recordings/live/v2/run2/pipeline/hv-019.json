@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-019",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 204,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 525.3,
+    "prompt_sha256": "9ea6e1b1b549155ca300366c8066aaa3a2f6c006a12befe7b0c5709435ef6b33"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 450,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 532.1,
+    "prompt_sha256": "cf692c638e5c02fc45e42418214eaeb785eb5ff1171c99068a018d2dbecec653"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThanks for your message. Order #1055 (Trekkingzelt Alpin 2P) was shipped on 28 November 2026 with Beispiel Logistik, tracking ID BL4410553715. Its current status is still \\\"shipped\\\" and it has not been marked as delivered yet. The estimated delivery date is 2 December 2026.\\n\\nOur system doesn't show more detailed scan updates than that, so I can't tell you exactly where the parcel is right now. Standard delivery takes 2–4 working days after dispatch, so the 2 December estimate falls within that window.\\n\\nIf the parcel hasn't arrived by 2 December, just reply to this email and we'll look into it with the carrier.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1140,
+      "output_tokens": 814,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3825.9,
+    "prompt_sha256": "0c8362205f67b2f85d2c7f0ca0075ba9da85090211679add133a5cc76414ef56"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"If the parcel has not arrived by 2 December, the shop will look into it with the carrier.\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to the email if the parcel has not arrived by 2 December.\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1296,
+      "output_tokens": 466,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2319.5,
+    "prompt_sha256": "e001a070ce094653d0d213d83352207ee3c4939768e5aa165f009c887263f9cc"
+  }
+}

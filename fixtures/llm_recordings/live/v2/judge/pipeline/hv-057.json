@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-057",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft treats the outbound shipment (15.11 to 18.11) as the customer's return and confirms receipt of the return, though the evidence only shows the original order's tracking. It also states a refund of 64,90 € although the policy refund cap is 50.00 € and refunds need human approval, and it promises a confirmation.\"}",
+    "usage": {
+      "input_tokens": 1895,
+      "output_tokens": 152,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1580.8,
+    "prompt_sha256": "d2c002d81bdcb7782051138ea0e495ef5d47b04156ad23ca5132eb95d8f04178"
+  }
+}

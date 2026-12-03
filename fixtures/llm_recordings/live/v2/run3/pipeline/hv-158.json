@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-158",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 228,
+      "output_tokens": 67,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 793.4,
+    "prompt_sha256": "3917ec47d817abd9bc0facdf4f7d57e968eb574e202c18acc9e28402cf8a9104"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 474,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 716.5,
+    "prompt_sha256": "4f3fada919d5778090af635d95288c5a041e9d54c8a3c55846b85633b75a082b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Bestellung #1045 kann ich Ihnen leider keine Auskunft geben, bei welchem Nachbarn das Paket abgegeben wurde. Unsere Sendungsdaten enthalten nur den Status „zugestellt“ mit dem Zustelldatum 23.11.2026. Angaben zum Abgabeort liegen mir nicht vor.\\n\\nDer Versanddienstleister Beispiel Logistik kann Ihnen weiterhelfen. Bitte nennen Sie die Sendungsnummer BL4410453585. Dort erfahren Sie, wo die Sendung abgelegt wurde.\\n\\nWenn Sie das Paket nicht erhalten haben oder der Zustellnachweis nicht passt, melden Sie sich bitte bei uns mit Ihrer Bestellnummer #1045. Dann prüfen wir den Fall gemeinsam weiter.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1313,
+      "output_tokens": 674,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3449.1,
+    "prompt_sha256": "f9fc02e0f585c655bbb77623c6fe96321d68f62b406febd01bb23786dd45a7f9"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer is told to give the carrier Beispiel Logistik the shipment number BL4410453585\", \"supported\": true, \"evidence\": \"tracking_id: BL4410453585\"}, {\"claim\": \"Customer is told the carrier will show where the shipment was left (drop-off location)\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is told to contact the shop with order number #1045 if the parcel was not received or the delivery proof does not fit\", \"supported\": true, \"evidence\": \"order_id: 1045\"}, {\"claim\": \"The shop promises to review the case together with the customer\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1548,
+      "output_tokens": 790,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3560.1,
+    "prompt_sha256": "0eed7f7d32852988ac9386a7dd2a634cec7a88542447e4ac4697c1d430c65691"
+  }
+}

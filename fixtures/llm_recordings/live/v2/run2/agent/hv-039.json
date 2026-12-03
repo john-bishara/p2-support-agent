@@ -1,0 +1,121 @@
+{
+  "message_id": "hv-039",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 196,
+      "output_tokens": 82,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 947.0,
+    "prompt_sha256": "4dfbae9ecf902f6f7753460bcc277be053583fd52ba11de38ad0f6c4ce16ca87"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 442,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 494.0,
+    "prompt_sha256": "af411ea0c5a52a3e75f1e2c945d921ba233365ea3e9c566f2b072ff22bfb78a6"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS6AUKEAgUGAI4AUIIdGhpbmtpbmcSDIZSaJumxaMNG2OWhBoMAmZo7HNcjc01yCk8IjB3A4xR7ofvs0jY+EGrvlHHm14sWINGVWL3856vd8fVnJhBbfUwl2bHdIRGgARPFr4qhQV6ngGnmwKmMnriwscY9u1YzAgggcuV4Tm5j14mJOXooutdMuZXtvWEDBYdx2+TiDsxResJgICQwe67hUb3CGoH0VR9SKMgcd9Gf355p+c/l247jSjc0Tpni6bsG4A2mocENl1ge5D1+Yj2FuF8/jgrhroDXPnnALETXPaOeoRbUobddY5wZ+/XIIPZLL1TT3wneH6XrQJJUbuclz3OdzZ3nrCHgGPEbM/cJOjrioue/dcMqXyzs7L5k+np41a+O0pYnFc2irb4O7j4wXhabryEtlqClrejH/aBUK/r73n7fsZWuwvgRFed2LjTUQxxJBU2Aprf0XbkL+8+GySKyRBPHnSaVqZ97/g5qQpKv1CpI5JaJVGXTGA0KPWltixRJaBnFXanwBwWe8QyiydysulgNgoGn0Q6rEf+Bose08spgaJY544hJ/Truz25qcznhcsDZXplYmdyH8Doqnp0uQVvOEKbHNzt+Hk0kt833pDMViRRXzsfdUs492A8EzzEsjHZG7sUUqF363qtkqktLap+MgfPPV9GO+4BIhwmDb9ZDtHCqv3bDns4ZJB8wu//QZUVS+BWxZpHgLLq6Iz9nzhGq4dU/Z14/3ajspU/VNKgj8l1K+erR3PsetFCpycPLgzDrB8Nv0QtmP3PmtfYZnv/ZXF/dMuxZcCDOtKsOARGogucloGtj3cuBnGR+QWDhpjpc7crDDw6u9on/LYcPFzLUZkt4Ox3qAaor8MW6pR9QAoPD0WW2bSwdkC7d9I7qKs0eeSfDJC5013hhMTJvV07oStnh03ToeGGQ0Y1ppzjO5gAbuwELr213pTZqACWpJPLns1NCXdoS9DkqHM3PeWsFPZD9roYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LYLxPov2adChNd75RFYse2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1024"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011iqhgbGqJmynVkbNjeckTo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "invoice with VAT receipt request"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1319,
+        "output_tokens": 161,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1217.2,
+      "prompt_sha256": "060fa728d3197e5241d021449cbbeaaf2662f1cb95c82a21fad79629a98b8df1"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS4QgKEAgUGAI4AUIIdGhpbmtpbmcSDHrRK8PCNhEgM5YaIRoMOhYpfxTQpPMqfXeeIjDFzcsIB7NAt66EppFD/CCKY7Wn+ILT4JCBuqRMpls3s7tVW4L7hFsJnTwyt7oy9qwq/gc/3lD5WEeLwZOC409/oAY32rbUCCF1W81O+NJlw19YMgTyyrlRVnXwrC5bdCyfxWo+Pdq67v9pw6yvqmrVRJ54qGIzQJdnPGoQzuvozKkAst+6xAnHsTFXwmQSEbuXj84Ri3TR722khKkD/e4CwcekJk2Plv7STVadk62x4ounjGPNMWx1SeAk7WACxaH3LxTd3Cp5A/L+WsewjdAfr2JEnljletLtFEObKcqagtgNUp6G4ygZnUDmpuqdxrCI3A7LBQqjGHEG7owhDUu4zcDc0aafkxc7Qk9PuDhJWVGECarksD3cZb+QC5ni+v/0s8T+xwUimKORV8ZWzaFLB8b/JAMe+hnd1JoC3n669BKRCkE3msXq23CarbT+v1AyPLJV3WTQt/z6ybC7dw1Ya2PxENX6UghsOc5teCr11MuQ0TP0Cy7NJAl6Vx+08uCivn7wKyXeHQyGFz/HWfjrXMP+IJRw76gNCTcux3rjDQcM4ZTfLa2KyTwjAPRKSkVbhQK2oUMQdVoWpDc+EOZ3LzzQ9xsYh8IZAS/cQsc5/92IAB/O5uHUsN0pNpWSNrEQejxSTpkkRnVNEOq4ZP08LgV8o9vndN5PpnstzMssCgGV7YObubgo8IVCOjT5PEg8F2TplIhO2hdTj4Smtloyj5RedSz4BgrV16dIL7JT0asP4ZQ5t3ejQSHFh1oFC3reU6kxqixr+Q7MmQ0c/mnQkcpItb+8HiztJD2kFQK6rLNh+JAj4g19KdkD/o5scJWAn0JVcs2hpYyXALmm9NbbFTixxw69AtC3TV/Xinebp5zk+SF0YH4etQlIihPdzPvh/mje4TwwDa/WjqePWBtXjaWXh9LVrTNPKC671eR/Jeil1xWT+iNd1RvICN9EfJpW6ZnrcBVRwiKe8YFqJNpPez7czFY26NSDZ5Sqmqcq8b4G2KDA1mXOcMsO2fvad3bk6kAqnNdIqyYvDHtpE/m68psG0/fCJwMWsFcZqN92DcFlOjitCyFyeFuu1GLTnbTsc1K9pvDoCJXByy+cMXlrRf4vkoZZSvM1eXmukXdcFnGnDys84mKsifL5DYnR31Pgteafo0vALkmcA570TjzGioEC5sgLwxpbfEEgqN1+K0BhSnzQu/EknrcRN+S11KrVpkxRzAWS99SN3MOaW2NJet3nhcgvdNTsim70GW0IfVlACvmc+O2Z3E+3AqEn6JmNh6UfrqiV8hJv/a2U1MDLEZiIAGRy8/VL/MZE32cmWYA00YSX2fOcmfxJAabiJPr5F3QoQS/TU4jN0Qt9O3rfukgAEcpP3GwFKG19rmnWH3/HpufHyRh6uA46n7YspTZWhWTqu+XfKWOvgUSICT6CXxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PYGvuJ2WpywGKXTRVnW1bi",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rechnung MwSt Rechnungsdaten Firma"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1960,
+        "output_tokens": 234,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1528.9,
+      "prompt_sha256": "f8a78b928292bdd6f8b884d227898031c09cc7f09a965f509040c3e40b028830"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1024 (2x Rucksack Tag 25L / Day Backpack, order total EUR 138.00, free shipping, delivered).\\n\\nI have noted your request for an invoice with VAT shown for your expense claim. Our team will check the invoice details and send you a proper VAT invoice for this order. If your employer needs specific billing details on the invoice, such as the company name, billing address or a VAT ID, please send them to us in your reply.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2205,
+        "output_tokens": 542,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3229.0,
+      "prompt_sha256": "24684dff2720458013d4724038821d8306acf67f1180aa687703a688ff7f64ac"
+    }
+  ]
+}

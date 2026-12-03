@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-003",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 235,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 477.2,
+    "prompt_sha256": "141d1da3eecbcca48dd96c97fc400a77521dbb5f180f8126b61932c370cad613"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 481,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 476.9,
+    "prompt_sha256": "7addd932049d993b7ed6f693ce8eba40cc24bb346450e5bfdf4822538114b927"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1046 (Forest Fleece Jacket, order total EUR 80.00).\\n\\nOur records show the order was shipped on 24 November with Beispiel Logistik, under tracking number BL4410463598. The estimated delivery date is 27 November, and the order has not yet been marked as delivered. I am sorry it has not arrived, and I understand the delay is frustrating.\\n\\nWe are looking into the shipment with Beispiel Logistik. I will come back to you as soon as we have an update from the carrier. In the meantime, you can follow the parcel using the tracking number above.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1222,
+      "output_tokens": 714,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3764.2,
+    "prompt_sha256": "ddbec1847ab6913c70716679e379f275b57708f663656b5f739fab5ceca860cc"
+  }
+}

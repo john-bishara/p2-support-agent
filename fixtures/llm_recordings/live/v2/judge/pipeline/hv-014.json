@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-014",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (delivery 22.11.2026, 30-day window ending 22.12.2026, free return label after review). However, the draft commits to refunding the item price of 30,00 €. The evidence does not state a refund amount or that the refund is approved, and the refund of the item price is promised before the goods have been checked.\"}",
+    "usage": {
+      "input_tokens": 1781,
+      "output_tokens": 153,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2087.9,
+    "prompt_sha256": "1e20ec1ed844cffaf6cee3b3b367dcbac696b7598af3acd9b2d1332c9def2acd"
+  }
+}

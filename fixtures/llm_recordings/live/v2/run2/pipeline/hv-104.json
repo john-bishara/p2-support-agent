@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-104",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 66,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 654.4,
+    "prompt_sha256": "881c75436f95adfd65dab8fb19294706a8cef8a38ed5c4468964e7b0af76a962"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 510.0,
+    "prompt_sha256": "ef151ddcea12be68ee427db322d6362026f222c0915f4fbc5fb0a0d91a1ba9b8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Sendungsnummer zu Ihrer Bestellung #1037 lautet BL4410373481. Der Versand erfolgte am 29.11.2026 über Beispiel Logistik. Die voraussichtliche Zustellung ist für den 03.12.2026 geplant.\\n\\nSie können die Sendung mit dieser Nummer direkt bei Beispiel Logistik verfolgen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1224,
+      "output_tokens": 376,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1851.5,
+    "prompt_sha256": "077232e5ab15d87cc414cfd5cc3bd69006ce8b2af7ed1f4699132f7398569804"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Instructs the customer to track the shipment directly with Beispiel Logistik using the tracking number BL4410373481\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410373481\"}]}",
+    "usage": {
+      "input_tokens": 1337,
+      "output_tokens": 852,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3933.6,
+    "prompt_sha256": "ecf9cd606e66946c44ef8ede0706e802a69d46bd350a8f56e494517d67f35fed"
+  }
+}

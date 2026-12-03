@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-106",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 119,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1014.5,
+    "prompt_sha256": "0adc5b6976f8d0a98865c045cdf9c6e7b9ae7d2cc6460feab3f73d336df84c1c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 458.0,
+    "prompt_sha256": "ad300298db2bcbd5e848777145d07e522e43f02cdd8595c1cd0ac133882275b9"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Verständnis, dass Sie enttäuscht sind. Es tut uns leid, dass die Isomatte Ultraleicht aus Ihrer Bestellung #1015 Sie und Ihren Partner nachts stört.\\n\\nLeider kann ich Ihnen anhand der mir vorliegenden Informationen nicht sicher sagen, ob das Knistern bei diesem Modell normal ist. Damit unser Team das Problem prüfen kann, würden wir uns über ein paar Angaben freuen:\\n- Tritt das Geräusch nur beim Liegen oder auch beim Aufpumpen bzw. Zusammenrollen auf?\\n- Ist die Matte oberflächlich beschädigt oder ist ein Loch oder ein Ventilproblem erkennbar?\\n- Haben Sie die Matte bereits benutzt?\\n\\nZu Ihrer Bestellung: Die Lieferung wurde am 21.11.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis einschließlich 21.12.2026. Die Ware muss unbenutzt und vollständig sein. Wenn Sie die Matte zurückschicken möchten, melden Sie sich bitte kurz bei uns, dann schicken wir Ihnen die weiteren Schritte. Eine Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice von Beispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1378,
+      "output_tokens": 1081,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5649.5,
+    "prompt_sha256": "4a488d9928e794c6334d478ccec62fd6ef68d6ad2df5f12bc99bbcc21ee1c94f"
+  }
+}

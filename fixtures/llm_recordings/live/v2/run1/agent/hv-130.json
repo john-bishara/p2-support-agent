@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-130",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 118,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 864.4,
+    "prompt_sha256": "5b0cedb1a3e8eb400ee17a6181057e638998fb6ad7fc921b5b024d6bce1d800c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 492.6,
+    "prompt_sha256": "42fbda1303373c3619cb276dec0d3b5cad3a0482f493ed9ef23f94d0998df47c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01EjmxKfNbc74djAgpxg6EvA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1039"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_016EN4cqkXyb1r1HsKHPkvkA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1039"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1337,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 723.0,
+      "prompt_sha256": "fa17dab6be8f78193201330028fc35f583561c06153cd6858f844681bb3caba7"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nja, die Bestellung 1039 enthält Trekkingstöcke Carbon (1 Stück, Artikelnummer BO-POLE-016). Laut unseren Daten wurde das Paket am 27.11.2026 zugestellt. Der Versand erfolgte am 24.11.2026 mit Beispiel Logistik, Sendungsnummer BL4410393507.\\n\\nFalls Ihre Nachbarin das Paket für Sie angenommen hat, sollte es also bei ihr sein. Sollten Sie es nicht finden oder Fragen zur Lieferung haben, melden Sie sich gerne bei uns.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1834,
+        "output_tokens": 278,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1502.4,
+      "prompt_sha256": "50ce9a1c88cee288a0c50fd3037a656e9cd21aec0609e4942d4cab9c59dbb032"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Invites the customer to contact the shop if the package cannot be found or if there are delivery questions (instruction to get in touch with the shop)\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1079,
+      "output_tokens": 463,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2461.1,
+    "prompt_sha256": "b554404f19127ea874af7f4cd5fa7e22c278fa2aa5ffb2ccadad64188c71fe8e"
+  }
+}

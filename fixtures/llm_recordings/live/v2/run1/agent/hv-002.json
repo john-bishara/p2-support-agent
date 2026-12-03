@@ -1,0 +1,87 @@
+{
+  "message_id": "hv-002",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 188,
+      "output_tokens": 65,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 784.3,
+    "prompt_sha256": "ea886a96f88ba65a8825af86068c0258f656ca60695e20e07ffa4158551eab87"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 434,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 507.0,
+    "prompt_sha256": "521cd40e857aceb42ff54ecdf4103d072637156f41a2dff3294dfcd783f870fe"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSnAUKEAgUGAI4AUIIdGhpbmtpbmcSDA5xZhPS5knqeFuQcRoMqazHaSGr6ECl1x7YIjDnSXgYu0GyzWbb5eoTrA5STc3fxz/jg0TEsbqI7nYURZNbcf/nmX0NpTJA50DLWwgquQT3R23WVzvW44POqJ7x78MOXlvGyzFj0+dva0GhlEbNoRjCcb8/psEk83Zwkdx9c+F9aWdxYgEEn7zxfjm33jCA5gcXP3fhZa5tSR8bFEVvaS38En6bn1Uba3EgKpNUOK3xYwgIuaLyhAuknRYVUCJOJHJ+sFIOHsUEja8Fa9oa0oms+4HZi6N188aG4S+A82s8OyyA49uJLoO7Es2ibdA+jUbvU/jBzJlYeLVlyZRHK86KNJNCq2kJHyW00963rtSRi5SznjcxBluCOghScXo9Fw066QQ2OnyNEydzpFRK2jCdxZ/OVJM4EMKbzTLsQkwwp0qBqt4M4M8k6ywB1eWkh2VVjrE14HWqCT/W0OzJp20wvq/icLQ4bUZWGBxgckGcvMcJLNXLDdmfLyMdChejzo0I7ICf4isKc18j3L1J3PcITcHDn/5R0k7/u6Oa8wateYA+HOH6ou9SxnJgPPDmsyMSzdMTj3OFvfRRlWkrTWtndrfW9JcT9zf0a61UQSzg7J9uG/Btt9hD0FCPvKJYgLBe48uwDJCAv2e5eKD8m9Vrz4agaJ4GBGxyf38TEw/OZGf9b5fyjWBfgE6VvI2HbmrKgDEEKX82OCPtkb8tKiX0k8V0SdKfXTOi3WfzJOBR3ZrNWu/BbJcuyKXXwn9sN/MTfWgUSTT2I9s6Un+EV1fpJYYTPofSXBxdkTpqM8f7u73vvFAbKQgQNpu64s28pIxhxMWzGuH0Zo1QnFR/AcPr7Gr16IhhqxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01A3kiJo5s3RBjHCuKNZ2zxa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01JJo2od4qvVDpqcVPUdnm3c",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1311,
+        "output_tokens": 121,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 802.1,
+      "prompt_sha256": "309c494037b62e792933409c7da04bab9b1086f0660ee6c0ce5a2551e9970617"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Your Tour Backpack 45L (order #1044) has been shipped with Beispiel Logistik (tracking ID BL4410443572). The estimated delivery date is 2 December 2026. It has not been marked as delivered yet.\\n\\nPlease note that this is the carrier's estimate, so we cannot guarantee the exact day of arrival. If you need the backpack before your trip on the 5th, you can follow the parcel with the tracking ID above. If anything changes or the parcel does not arrive as expected, please reply to this email and we will look into it for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1816,
+        "output_tokens": 246,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1502.9,
+      "prompt_sha256": "f746ae52739c3137fa6520aef3ded416870dacf876c0cf11eb6523479f3f83fc"
+    }
+  ]
+}

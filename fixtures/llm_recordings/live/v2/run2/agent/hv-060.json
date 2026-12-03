@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-060",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 198,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 565.2,
+    "prompt_sha256": "c4661f0989239874b95ff804448024b15991be3fc644b9f0de1fe1d57796a696"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 444,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 477.4,
+    "prompt_sha256": "8e98f8bafa4c07aca3f353f76bfbf921f7637c04329e09af29b45e73bfca72c8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSmQYKEAgUGAI4AUIIdGhpbmtpbmcSDPhbEep5jrixoLlwuhoMuwxYPMMwu+cTJ/WQIjDkTwjy8Op84XN8oVzCOz2mKxdCm6AtKYgyEvnI6Ol3FopyaGXG2zfJg5vUAxc3A3IqtgUKjWwxhMtk0ycHGUMlQEN4sRnYnTnpfo9dWo6eqmzS/VO+u5XkXyhKNPg0KrBQa1TR2zxbpYbothouqAgW/TLxC2RFkxSpB6BIN+FaeuPG/KhNUEMtDd8zV6qcINE/GnzFcvMTGDpU5MWYAfbOLMte5xRZnsBIa/5uc32Ca0/YGlEvt7EXa9gLnChqalKtSx4CJ5CHuO76RksRT/rOkrFlKT1wn1Bj+4/Ao1XsiSbOdJD7yGWnrxhI7uH9NDkxruiBp6IUrxxHRCFdHExVKBUrNr4xhNKivhoHkFY4bTUeZUc/iZ/BKZOjF5a9zLarkR1iceUch1K4w9fSrQn+c9RBqGuLasYCz9IH/VIFImWH61ecURHmKk0ShB2zdW48DbOX22/yG1lxGvR7vM6lSd/ya03LIObgCuA8zio27BQS5H29pmWw/u/xIxcrS9JzmToXrhKr4PMQxinV2fAeF1h4/6HVCwz1EuzKMY9XWxdRKLQnctRXUl2dWRP+eEKyF9iBKw9qlvbPjw20gezWVWk00Sc/CBnzihXIVcN9gOrAZLm5HKOOzDJO9tBWrhjVaJH1bukEn4dGajINECdWgefZRdSH8UXPNeQDNcyrQ6Ycr2IHHlRWzuXgC+uhkxfSGh0KzokgSXhMvvSVxpiYIgIZVovqElV7LIwaHfCFzqtKbPwhxPJ+FluyYixAp3+sbFVlADYDMaAItQVbj52dvOMrbMpzvjNG0OOzyCJG6T+7xfMUK5BpiZV7Ci/g1FE4NdiQ2olYKdonWYaa2qXVTnHrBnvTQ/e7L6DkULp5JE0/LCu61ZPGORC5CPAdgu6e6iUD5/NNAIshtfICOFSOwSIXgpswxjTrzBk27GmPglBbjdRRKQv74D+1MHDzhbOdz0VzDTP3SNGJ2FqgvL7lqdkCwzPsJPUvGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01RUWgpYM46riifX3Nh21db9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1018"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01HrhWx9XGNZrZEPGaWPeSnY",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "refund timing after return received"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1321,
+        "output_tokens": 172,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 986.2,
+      "prompt_sha256": "f25e6090f77beb1f15f31bb985cfc757fc44045016740016c84bf3c90a7c1875"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1AgKEAgUGAI4AUIIdGhpbmtpbmcSDEqNsF/Tg9S6F/SsVxoMC6PuFBVR6F38sLQ4IjAafV+Mo3+g989iyZbxDCoXcn/XW710PuyX5c5lmZ15O6SMvdFOO8hzIEAwV2SQMt4q8QfudoURwNRT38WCtICPvzWLg8ZG2T9F0TuDzoXp4EyAFQbdaKSBNPdypCnFXr2e5oQ6iK3ea0umd/avuZaH4Ne38ebpcqxUnjjVE66wCD/OINaUdh4nMcmo/pMnF18NPCSkA4cfEgXjXziJjtDiB2ZZciWgdo2djNGVICvX/8xqD28ZLnwnLZJeTT9asXjXQDN2NYojE9IlEKBye2+HxpL+Bhc46qR1N3qPtw/O8/8IMcsUg9KKWM5rLsH4dWmy5XCGwaS1i8CZ09qwY0AHM9vtyat0Swsn0BzYn/FdBb7hF66QAiUhJNuZ8DRqnPuDPViUoDxo7wfC76X28e1KyK+QtPfDbh9xMoRPrbNn0wu0bokptfJPP8+KymkT5KLNTkDwMSh1XUmWcBcGxG5omLcSvN3NHi5uKB+zAJHk0uwlrqXXb6X9GsRN+f27h4qrQfAtxgEPgUuICb4FuAoSowPhF9VKdnyVJZfTHHIloQEHSa3slL5j+HH/38YxUEC9xDIzg8wBrHjjHc1eYE9vWNyM5Wl/x5r66PFRVvXFagrM/DlIlopggD9xUNmrJhpLO8h/SFr/5R4RxuWKMEs86jNfMwEPvbSk/HgN3zsMqE+hBt/bTEkp3J+UqjE4q6IwZYq3jhz7BmIGVhf5guIOkUtcPHBruX23yvuA99F44dvnNDjnqYPJ7XXhGZHpE3a83FjshoDoLrj4AA8vz8zegUimM7xnTZsWEvRanyZkiz0QjsKDNZcSbO95WDGWvU7dNT4ZqbRwBrU1Ne5ACDm2yXO4oMP1ixMnST8MBoRsD2Y2BpADj//oV2Kk7nSjiqH63RPWPherCFYWKM03/lp/+wmvfF9Cg2fdzcmVlqFbkjVkE3xFVVraiWapu9/wCFs98uFoX1fQlAqQZtPm+Y4s3C4zrnLXpRGGkVipOvJigx5paZGwcOa18I1et9A/bXVAbtFmRQoXyvOGWUcA9V/ByQ+zh+0KElTaZgKou90uFc5DA6rV/1gPCTOjj3wGHFbL6671VuOzeczcsdCo6XMh5OHScgpTRcOpsYs1swEuNdxK9B54gRFUAp9dRWx+bh0I+jx6h4gCyeM3huHvpgPMWCwpfVcSkFt+02lTyu0fGI3friuK5f0bmhYCaIoHawvJ789Mmi2rEuKE8VHBb7OBYCEjcfswT9J/VZkVwF0uDJdEm95nWW/Ly15mVrskn+InbyT4G7AJK0CskrFGIy6c/u4RibgHFamNX8GhVHRaSgOlWj6Gu4iPsV0zHNRxRA3MIQ45sbNBUlkr/jZPiKevIqMgSjgq2tjv9he5EzaOnrEf/PvOZagWwsYdr3iDL9XxoRWmGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018nEW3phuduh9Q8SrZCFpy6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "refund processing time days original payment method",
+            "lang": "en"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2043,
+        "output_tokens": 214,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1439.5,
+      "prompt_sha256": "b0b8d52aa8e0e38f58efa6a242166de4e8ccc3c53ee6b927ae0f14ccad4298e5"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch about order 1018. I can see that the Kompass Klassik (SKU BO-ACC-026) is marked as returned in our system, and the order total of €19.80 is the amount eligible for refund.\\n\\nRefunds are sent back to the original payment method once the returned item has been checked. Every refund is reviewed and approved by a member of our team before it is issued, so I am not able to give you an exact arrival date for the money. Once the refund has been approved, it will be processed to your original payment method. Your bank's processing time will then determine when the amount appears on your statement.\\n\\nIf you have any further questions, just reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1018\", \"amount_eur\": 19.8}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2547,
+        "output_tokens": 297,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1745.6,
+      "prompt_sha256": "4cd7dce63b8bc3f80361e3725d707cf5ca28474fbca6ad72f703501df3016f45"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The order total of €19.80 is the amount eligible for refund\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Refunds will be sent back to the original payment method after the returned item has been checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Once approved, the refund will be processed to the original payment method\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked. Nothing is paid out automatically. Every refund is approved by a person.\"}]}",
+    "usage": {
+      "input_tokens": 1443,
+      "output_tokens": 1017,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6542.3,
+    "prompt_sha256": "e2f224e7aca3ffa3ed6550e026b8f71ab0c6e5a0397f35953f19d3edf7694111"
+  }
+}

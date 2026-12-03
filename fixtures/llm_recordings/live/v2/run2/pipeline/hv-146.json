@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-146",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 188,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 472.9,
+    "prompt_sha256": "ef18efe2169649e47aa4e0c8b7e9331bbb92baedb4022d0fa09cd8552c3261bc"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 434,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 523.2,
+    "prompt_sha256": "c447ff3f92603fdecf309a4bda1ca0c9223dd5470fb484db69b32a045b3187c2"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message and for letting us know about the missing lid. I'm sorry the Duo Cook Set (order #1038) arrived incomplete.\\n\\nI can see that order #1038 was delivered on 2026-11-28 with tracking ID BL4410383494. I have passed your request on to our service team, who will review it and tell you how we can resolve the missing lid. I can't confirm yet whether a replacement lid can be sent, so I won't promise that until the review is complete.\\n\\nTo help the review, please reply with a photo of the large pot and the rest of the set, and let us know whether the lid was in the packaging when you opened it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1112,
+      "output_tokens": 672,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3738.8,
+    "prompt_sha256": "8d73fae155a6e204b50b394f91e75a1277423e269ae70705508be88baa05872f"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The request has been passed on to the service team, who will review it\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"The shop will tell the customer how the missing lid can be resolved\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is instructed to reply with a photo of the large pot and the rest of the set, and to say whether the lid was in the packaging\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1279,
+      "output_tokens": 592,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2895.1,
+    "prompt_sha256": "dff6f8d737a2f9117f9b817f461516d5c2239e88eee0b35617b85194ebf41495"
+  }
+}

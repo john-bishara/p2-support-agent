@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-174",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply says the evidence has no care guidance, yet it gives its own drying advice (avoid radiators, air dry, stuff with newspaper), which is not in the evidence. It also refers to care instructions enclosed with the boots, which the evidence does not mention. The impregnation question is left to the service team, so the request is only partly resolved.\"}",
+    "usage": {
+      "input_tokens": 1831,
+      "output_tokens": 157,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1951.9,
+    "prompt_sha256": "2e443ccc0e11cb9b8d1e9476799a1c47861b693354573fac0f5caa3dedb2804d"
+  }
+}

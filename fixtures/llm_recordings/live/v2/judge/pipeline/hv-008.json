@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-008",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "Check dates: 2026-12-03. What weekday is it? 2026-12-01 is a Tuesday (Jan 1, 2026 is Thursday; Dec 1, 2026: day-of-year 335, (335-1)=334 days after Jan 1; 334 mod 7 = 5; Thursday+5 = Tuesday). So Dec 3 is Thursday, Dec 4 is Friday. Correct.\n\nThe customer said \"ab Freitag früh unterwegs\", and the reply says \"Freitag, den 04.12.2026\", which is consistent with the calendar. \"Ihr Termin am Freitag\" is a slight inference but fine.\n\nOther facts: handed over on 28.11.2026 matches shipped_at. Tracking ID matches. The estimated delivery is 03.12. The reply says it cannot be guaranteed, which is appropriate. \"Bei Beispiel Logistik\" for the tracking status is fine.\n\nNo invented promises. The tone is fine. The request is resolved: it answers that the estimated delivery is before Friday, with a caveat.\n\n<br>\n\n{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"\"}",
+    "usage": {
+      "input_tokens": 1818,
+      "output_tokens": 408,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3431.0,
+    "prompt_sha256": "40e94f974c4c161e24397dd6a1c1900a21162ebb6bab46b5c364c589a4d9ae61"
+  }
+}

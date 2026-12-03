@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-025",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence: delivery on 2026-11-16, 30-day window, free returns within Germany, EUR 80.00, SKU BO-JACK-007. The reply does not promise the label or a refund amount, and it does not commit to a date.\"}",
+    "usage": {
+      "input_tokens": 1527,
+      "output_tokens": 130,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2040.8,
+    "prompt_sha256": "3bdcd10fa6d1e8c4a8de59ae4d95e801c87a4112df92ce7b9371f8e65314a3c5"
+  }
+}

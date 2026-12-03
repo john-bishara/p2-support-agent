@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-042",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 125,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1017.0,
+    "prompt_sha256": "e8ce69beb83739b097f6499f355220ee646819b96359c73514b6c922068b2aba"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 538.1,
+    "prompt_sha256": "b011d4dbc839ca8dfb6da4a373b2a9e3d26c3965513685ae79588935de131d02"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entschuldigen für den Ärger. Ein Flackern auf der mittleren Stufe ist nicht das, was Sie von einer Campinglaterne erwarten dürfen. Einen allgemeinen Trick kann ich Ihnen dazu leider nicht nennen. Es kann aber durchaus ein Defekt sein.\\n\\nIhre Bestellung #1003 wurde am 23.10.2026 zugestellt. Rückgaben sind innerhalb von 30 Tagen nach Zustellung möglich, sofern die Ware unbenutzt und vollständig ist. Wenn Sie die Laterne zurücksenden möchten, schicken wir Ihnen gerne ein Rücksendeetikett zu. Bitte melden Sie sich dafür kurz bei uns.\\n\\nDamit wir den Fall richtig einordnen können, würde uns interessieren, seit wann genau das Flackern auftritt und ob es nur auf der mittleren Stufe passiert oder auch auf den anderen Stufen. Gerne können Sie uns auch Fotos oder ein kurzes Video schicken.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1003\"}]}",
+    "usage": {
+      "input_tokens": 1338,
+      "output_tokens": 1138,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5994.2,
+    "prompt_sha256": "ca93ca5a12a80e83d2b646ee9793c25025856395e94b11ef51563552111706c3"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Returns are possible within 30 days of delivery if the goods are unused and complete\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\"}, {\"claim\": \"The shop will send the customer a return shipping label\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should contact the shop to request the return label\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer may send photos or a short video of the flickering lamp to the shop\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1586,
+      "output_tokens": 1064,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6493.4,
+    "prompt_sha256": "e78769e79a8427464e85fde465e5cdb4cced687ccc96acd8050e7e76f1b9a870"
+  }
+}

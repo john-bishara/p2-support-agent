@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-114",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 202,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 476.0,
+    "prompt_sha256": "c5e74ac0cd729997fcaf4224534626b4436748eda854908a7b0f29141b98c8ef"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 448,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 460.5,
+    "prompt_sha256": "9f8ab71532f7bc791306b0ee54ddf37f4f0ec9f0d60c98948490f94bfa0f06a8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Order #1053 (Trekkingstöcke Alu, aluminium trekking poles, SKU BO-POLE-017) has been delivered. According to our records, it was delivered on 2026-11-28 by our carrier Beispiel Logistik. It was shipped on 2026-11-25.\\n\\nThe tracking ID is BL4410533689, in case you want to check the delivery details with the carrier.\\n\\nIf you cannot find the parcel or have any other concerns about the delivery, please reply to this email and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1134,
+      "output_tokens": 396,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2003.2,
+    "prompt_sha256": "36b57083554d0bc00044f57e2bdbe07d563144105c7006748684458f996186c0"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Promises that customer service will look into the delivery problem if the customer cannot find the parcel or has other concerns\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to this email to report a missing parcel or other delivery concerns\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Tells the customer they can check the delivery details with the carrier using the tracking ID\", \"supported\": true, \"evidence\": \"tracking_id: BL4410533689\"}]}",
+    "usage": {
+      "input_tokens": 1247,
+      "output_tokens": 625,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3012.6,
+    "prompt_sha256": "8d2d3d217c30b5b06ad91ec1d1ceeb73d01cac57590dc129d22d0c3baa6e6897"
+  }
+}

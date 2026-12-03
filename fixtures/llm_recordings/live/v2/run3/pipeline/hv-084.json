@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-084",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 254,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 452.2,
+    "prompt_sha256": "4410cbd66a3261fbe6d3597571cfae0e19c3577dba67b0ab93294524ed89f807"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 500,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 482.7,
+    "prompt_sha256": "2d6e48dc2d5fefe11a287ffa25fcc8e2d57aea3f6092119c41a3838f8024a299"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Bestellung 1022 wurde am 24.10.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis einschließlich 23.11.2026. Die Ware muss unbenutzt und vollständig sein.\\n\\nZur Rückgabe der zwei Thermobecher (Artikelnummer BO-ACC-029): Wir können Ihnen dafür ein Rücksendeetikett zur Verfügung stellen. Bitte bestätigen Sie uns, dass wir das Etikett für Bestellung 1022 erstellen sollen. Nach Prüfung der Rücksendung erstatten wir den Kaufpreis der Becher (2 x 18,90 EUR) auf Ihr ursprüngliches Zahlungsmittel. Eine Erstattung erfolgt erst nach der Prüfung durch unser Team.\\n\\nWenn Sie die Becher in einer anderen Farbe möchten, senden Sie die Becher zurück und bestellen Sie die gewünschte Farbe neu.\\n\\nEinen Gutschein oder einen Rabatt von 20 % auf Ihre nächste Bestellung können wir leider nicht anbieten.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1022\"}, {\"type\": \"refund_request\", \"order_id\": \"1022\", \"amount_eur\": 37.8}]}",
+    "usage": {
+      "input_tokens": 1368,
+      "output_tokens": 1128,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5705.0,
+    "prompt_sha256": "66089b1fde79b6537def701428c8faf9e4ddd45f576c075d4f174f8f0354abf1"
+  }
+}

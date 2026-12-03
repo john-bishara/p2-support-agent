@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-012",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence: delivery 15.11.2026, 30-day window ending 15.12.2026, free return within Germany, label provided after review, price 149.00 EUR. The reply does not promise a refund, only forwards the request for review, which fits the 50 EUR refund cap.\"}",
+    "usage": {
+      "input_tokens": 1700,
+      "output_tokens": 142,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2378.8,
+    "prompt_sha256": "046bd823142c618e167bfda0aab4177e24e959e281ee26821983bce6b662d01a"
+  }
+}

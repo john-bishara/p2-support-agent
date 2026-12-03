@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-012",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Facts match the evidence (delivery 15.11.2026, 30-day window ends 15.12.2026, free return label after review, refund to original payment method after inspection). The draft does not promise a refund amount and does not mention that the refund exceeds 50 € and needs supervisor approval, but 'Teammitglied' is not wrong.\"}",
+    "usage": {
+      "input_tokens": 2017,
+      "output_tokens": 153,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1882.9,
+    "prompt_sha256": "6e576d4da7c35e3a51b05732092af85540dc321b5ff232b9d189ca96301d63fa"
+  }
+}

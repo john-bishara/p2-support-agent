@@ -1,0 +1,130 @@
+{
+  "message_id": "hv-144",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 412,
+      "output_tokens": 128,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1063.0,
+    "prompt_sha256": "a804b337cc13ff495c6da1aa61e83b730580f56a7fcc94995e6f64d2d1cd3e53"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 658,
+      "output_tokens": 73,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 789.0,
+    "prompt_sha256": "1585927f0f11f136e09c654b0e488a7cbea16e724733fe8d1b68ef2d36731cfd"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS3QUKEAgUGAI4AUIIdGhpbmtpbmcSDG+zMpILCAquZmeIohoMyCwG+voDcJsZeDp9IjD0JB/XcWM3DfB02CYv4UxJe+3eNDOG6OhplziLj4NjGKLv6GXmTmBmJ2mURJ9CDg4q+gRuhoT8qdFFiBpCejU1PHIcwyZCtYu4FcSlucttYYVhW8yC8fd8WAc8QcfxDouYOvndli4csq63asm1h0rvsPlloTFKZ5FC+3wAdvh9FiAEYsJ3A+4Qewy1lAC6AHFd87lM2v3RYus8Xdpnekk8JN/uMMSM7jImP+70HM2OPUZA+YpevFkl0n+9IotHxbTPDB0R8QBI8W0Qz3zUHO3oXsgks6x9Uu3L26+DX5GQtdpOUZArqCTty1+s/JbgMFq9z0kq06xCHSW2toHqy0vl9nm6nnfWj7PMyxR/2Ed1i9V7REvjzByjRXqk82GBTlOsj9fmVvY9l4ilDUcs3DJNEC4R3WB6oJBdZ7k4wwGGrPVxTMttYrvsyYcOSvbz8r42bT1qrQ4InlpzRKLChJ9lOP2VnDNwa1+Ev0YgWyYi1V11teTOX9SNfFabi+Pq8RpRl2vdfnZ6STHeNAHESzhbhhub2VNkM3uGaAxzF7fxoPKDSdh486wl0GjNBk0KDdKMBaDDvvbeODdMmx/wbxTQMSZ8lgog62BJMgo9ZS2K7E4OLXlf0xsmX+/8bUDWfgwDUOH0KhKF5POqQAL4XxUqnCiwZy6YLgmKusj5KgfSsMSghukT44pe1wUBXhYzU0U6FT9wq0ylUmiAHaewOv12ieqr6fepzxkQmDOXKW+k2vYdEwtZW06CtpFQtynsx2yPPdwyOrSYV/jg9L4RuyY/hsWhSsZIeOGqvDnoduRtIqEw7ABC8117m966LmpTslbYtupRgBpOwala8LqY1FBMhE8EaZx86fM3J3qF9enMyDRfHtSuRjqtwwObz+IQO9W5iNVcdwmPSMrnaSogGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0129vkdNGJYvozHXiA3fPbWX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01LiXrM4zUpnWjvABctrJbF8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "beschädigte Ware Transportschaden Ersatz",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1535,
+        "output_tokens": 184,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2789.4,
+      "prompt_sha256": "6b01ded5cefe2b933139b834fa824bad443d8d1382c23cd81163e120d8222047"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSigcKEAgUGAI4AUIIdGhpbmtpbmcSDB0W0Xva3WSR7MHjfRoMfLzBq7LuYDY3Q4REIjDw92QRGbKlgQ3YcISlxwtsqMdYA2VI1Fg4YnUgQKfokHq+vcjGCIHr4uDxT8ILOwAqpwZJfChsGzCp7xa9Lzi2QlZFaktKfnHO98O4Jr6EOztbkZ0hdGPdMfyWLb9Nm1CM3esHk8jbG5sKhkM1pqqDBk1x7HcCc44/2k1dQ34czLrKPgEOxU+fqpaqFmlY94YHE328A3AQSPxtBEjvRSo2FsGDZAZm+iNM6Ak9hNCVA8oGR8aJ5YnUVrO2MU2RAe2DNsQNEzT5QwHlf2CNYxUi2nXL7dhjXbz0k/Qwt4LSv0Dwdhl06jobMd0qieLq+z3g0oPrK4TBFpBrQId0TSnAzyDMAGQv2Zr1BQQ7HOajrtAweImuWvFQR8iIcU5no7H7xbw+d1gX7uk4ls6qvBeuTQsqTkWilxCbvNNzIjIam40MzsUvd+qnKWRWs7ez2XWNno9oSAspS8iKZgE3ELGVj7oF/NpIp+hP1mRXodGTQ81Tc5y0CE2WTdlZ9/o/ub9DeToI/mJKYxtaXkPlNdwqrLuwRTSkUCZvdkLCqXv5TZ5GQHm2ohCKp9nmyq4sA76pWQOR3gSG4CtXL3JzyG+VNgii+aQQb0XDixyZnEgrWPSzbSAuOw+NvQiwf5qZZhyhfEYAFmbZEqRl/QauOTrNnpfyFVi4tV5cwNHCySlTD74i38BpoH1/6K0cFrRG/GJyXVETKJ+L1Bp410+P24j2kK37LwUEbmFCWXqcSU/ZDQ6AtbuBUZwIwmNCZAJlDQxU23UWuWTdBw+MtKLduS5sM2Ca2zWvrRc3AyjQ/Hjw4fPK4impB9nPZGGMbtjhl4+jbIBJ0Kmui0naC0+USsXVpp7GvGg/JS3pcgqjhF8hQDsg6cLsIyufvvGT2AF/dT46W99b+YSk7k/eD92eAQypnfvPGAmnbMWRP51xac7VXzTNVhg1tTwNnduXgxa1l6JZD42J4CDyRrZeKQUVbxRqY09kZWr7bWWMa8+ba1g4oyeEQlrSai5/T1xNxXPY9HgNzwxaKlnlhUEk5gaIJ10zf54hnXOAN21MBbksOqRkOHOENrr7tdn8WDo9V7RTp2mTD4bqp1/oinfIiMwH1ozvdYIhKKAHCQ5LS3/HcTtP/xomOkTC17Ufm6AYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01HXpFJTGp2ZiMtnK9vXCvVv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Reklamation defekter Artikel Ersatzlieferung beschädigt angekommen",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2161,
+        "output_tokens": 179,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2750.4,
+      "prompt_sha256": "c1d4a510725e53840cd76bec71ef36d04531e61633e17a542bf2aa82d0631fd1"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS+wgKEAgUGAI4AUIIdGhpbmtpbmcSDFxVW9AExKIs8gDd3xoMTUfaN9oxso825YOgIjCJvjz9jvR3boz4ESXrTajw2zTKfAQca1llcYUXm3s2ouUAtu5SzqR9fhnzBldqT3MqmAhIRmDZ98Zxb6OjJ5aoJn5g84s72BBXMwII5v6LUc/eFyeNpLLPi9FvQJQWs1KFH1TXVnpPPJEewzm/xdmD1l136g2bTwWcBiTZWwM2lZ0p2K7P80ZDaAYL6uMjPueq4rzGiOObE/j/8VoVUtBbTRblrIlddtMKPQmAbvFHQxbrcaIg8Fh5RtyjRGeVzDUIwjKOl4jI4h8GBQowrEQClfTzo7Vr91prav5ZSTABujV4bX6NuIoqB+wGT4LYJL/m8yLouxwwBTc2tFVLXmknTf8R7xYyqXIwl/q7fmjXQnqwP15dJaJ9NFN2kvV0KoCYDENlWz4CqptOxjZOTm/azZJB8RQTD/gYpdqID0t09q7as8/v5dVoZzUT2oHsiviZibEnDUhduULzAGCYSDK+FZUcGcL65dMS8JWKGIATKNNOlr5PyrryhWT+bttGFmJJKkjmkEmI2hBtNgEZMircpTf2cb4HqHaTrcV1YMCClvJbQfse6sE8QxjHbUtRXY24k60xaddZ83YOBgxKkBYC20MzGT2bY6gpQi1DXmUqcuZFWCgyO7baubZlFRJHqXNFRwHYw7gUZOVVX57V1YtsdE2FPnloHv/Iq6qBGFhMaLoTL4iTLom360LUUUg+AOy/VlwhCe9iM74gO611gcKeSbYYR6GWurFbjZlIIL5gsxL3F4eCWKr4KhNxN5cZtDeqoQ70seUUM2OAHY+A0id65yL3RoEWZfPZ+5JrHjGbYLAINbbb2GD78mLFU3XNIuqbLnmd21zGysfjNDBzPvky0j7HIzLgzqeALoKJqfKrcVA7silcorAmlkANOCDAdetrDULGEQHD/6li8Oji9PugZvWBIvNFbkNhZGZZ1AnCtXxDz3Nn0EUccK7oUsf0exIm+ezYL+0zP61UP/DQEBaqrF5caSew/i/9e94bUpUKObGi38XiHEeUqmATlOtj48NFpXSZ+2vj7yjgVY2rp+pkeqWUI7TlUGBxIVHqAwuzKOzZmwBCFYpCTv0Gw3eV5UN5BfAUgkJcnMalFeHynecN1gEnzZCuYG9Cig+mVy8G82o3A/nFdmELKDhvi6a3k9e3w0UZeHpyt/3rYt5fz9ntUzbNnrWBfKmmuUa5wU+91XbirSoyyOhMHklbcVRU5lvlm+ZUe0e75NDa3kfAc5bQeba08GCZO5NNz1LSx3OVDGLnNUroRNrYT5G/R9pHENFiv1qCW/GbMA05QpSd6RvyxExCJ+VrTxoQP6HPs4npkDdlV3cqMs7XLZC4aXkUKTVFsi21h87KaDHcWPNx8V4r46/WZhBF9UOoTFn2SQqdyb+xDbTeP9atqulS9lsqpjyeMF4jdPkNAGxUGnFGb5ouAte4V3GrWhzGm7bu2I2e9M03dMmqXsrDrozNGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LM7B1TXFLFwsamFGwmmKRQ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kunde (Bestellung #1037, Kompass Klassik, BO-ACC-026) meldet Glasbruch und eingedrückten Karton nach Abholung in der Filiale und bittet um Ersatzlieferung. Die Richtlinienrecherche fand keine Regelung zu Transportschäden oder Ersatzlieferungen, daher kann ich keine verbindliche Antwort entwerfen. Bitte Schadensabwicklung mit Beispiel Logistik (Sendungsnummer BL4410373481) und Ersatz prüfen."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2498,
+        "output_tokens": 387,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3560.8,
+      "prompt_sha256": "e5bc5543874c53924aa1ef9687f0ec099da0442f53839ee2917eb3ed2e1c74b4"
+    }
+  ]
+}

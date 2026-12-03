@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-115",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 80,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 831.8,
+    "prompt_sha256": "4a1660838bcdab27a7c50232ebb569142104731d8600b64815c4935542b4e2ac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 406.0,
+    "prompt_sha256": "ff01552f9ecc0fef04b80b20145cb9aedf044e839d022a4f6f1dd8065467f903"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know. Unfortunately, we cannot change the delivery address for order #1054. Once a parcel has been shipped, the delivery address can no longer be changed, and order #1054 was shipped on 2026-11-29 with tracking ID BL4410543702 via Beispiel Logistik.\\n\\nThe estimated delivery date is 2026-12-04. We are sorry for the inconvenience. Please keep this in mind when the parcel arrives, and let us know if you have any other questions.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1138,
+      "output_tokens": 611,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3104.7,
+    "prompt_sha256": "f1230847428c7ed0442ead63931dc188d192f409d0e523b343984d543a009720"
+  },
+  "claims": {
+    "raw": "{\"claims\": []}",
+    "usage": {
+      "input_tokens": 1235,
+      "output_tokens": 401,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2194.9,
+    "prompt_sha256": "325f3ac1bf5cc31cf473f95918c8141d897807aa66582762fd9688bd73c45ddd"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "message_id": "hv-054",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 520.2,
+    "prompt_sha256": "209795386f46b6ee26b83543335c878738df51504f2e0fe8cb7a54b8719a5a84"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 484.9,
+    "prompt_sha256": "cd6c430dc1c1918535a21c47b0e619107dc8969356229a960fb71a0e66229b1f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0QYKEAgUGAI4AUIIdGhpbmtpbmcSDAfdOqhkKlEkmCxypRoM6PsldU9hPs5v6TOEIjDzy0StOkSZN53jmtYCe1UL+Hxk6GjMnfze488fs2Qh3DKI+l4bhehdUuJdiuGy+Koq7gVDQTLlBD3UEDz0/b1/QXhjR5Y4NkDqGF7kJHWEq2o7ymTn1a/kxUBLdrcpwlbFGWsKQZceHips1UKUEvuGkKyfsxgoWUEvyw3DGfC5AxGp6r4ZjMf5CH2Rc3b2DSvW0qx7mlTrWoasO+2IhjtcJJCmH0KppKPt+RsFJU49+3rIq7QfxNZOafWENxV6TJ2F7fXzPO6e3WwWbUSLFciRwoCozXqAiCq9iOljk//Qh5WEv0yEn118xA2mW+o9dkJwad8qUDMWRcElR89BHGFHdNIj2JfdF/Gs1ndqO564ehPbUUwA7kVEouRnmkt5TS8WlxfhltcupKtsW9xfB2w1yZDJTSoiIh0wxuCA7i3i2GKyJLoyXKlw93u74uMcyE8YZ2x3xcN7dj5Z7nzOtDT0KRRvjFJBZe0zoOQH+fSJg8jfAxYexVe06W/bdicf3c2TXl0M9vUnqDu1Yv+jLN+le5H0qvIfjUWSLOBUTH/mZf0aNvueCTjKcXBt29Nz6VgRU8cMbQBBW2qT8905eXJ4P1ccGzBs7lUFTO1VgjiYx4ohkRgocGQ5Aqi3xppHhwFR6OdH6MRpGkHYlj68lRMC8HJcloHuxZvujhRBKekgZloSn/z8smXEHIc6Cm5LzcslwAN6W90ADpkMHxDYuNTZRiBpgHlBtwKUNF5wUqwmIYDm6KYZ+PAw3BgIYjxtJFwVtqeSG9nen/5hJRxQseMHWOj/BO45cDgq4dOSd4Wt+SPNW0F+WE+6ErpDvE/AdyGG78vhkZEd1xb1Mt9GBUbuzTTvJhQKKV0049IziPS+3DpcrbeZ038V5DkdusQslTsIKkWz8RyHT2/lnoN02FejwO30IQNqr7bjy2uytuhth4NpKu/bLp3cf/tfTD4xt/7cah/9d3cXwXhgkuV/CdYyErV81oI9RGYERL9PmnQGWGjHmFjTJm0u5wLTB5KXAYdbUDTS032kpLClM0lbU3jbMCekhXSi0JwNW2ejchtXjEUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01K1Eui3F3nhtXU4pvYZpp15",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1006"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01XuwWLtVLapkNLcvcreHp5W",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1006"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01QgKsTACqCobdSBRDJn2HQF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return without return label refund received parcel"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 238,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1272.7,
+      "prompt_sha256": "1c2a98a59424958cd4ce820862153956a8bbad9ce7d26bebe9c7666ae2ccde2c"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01628e1KZ2eyZybHHfC773am",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return parcel sent without label proof of postage",
+            "lang": "en"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2310,
+        "output_tokens": 396,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2321.8,
+      "prompt_sha256": "20389b3047a301cdd66673fe6a4c2fd08bf6e9c466d5050fbeb5654129552e4b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSugYKEAgUGAI4AUIIdGhpbmtpbmcSDEvNRLIgcwHS5sGcoBoMBxOLyvbNxmiKjdTuIjDJN2z7tzVl7YufDf8c7WJfW8j2a4h4MsHLy4ESIlGqIF8GRRL5YglwRRXM+GZ/OQkq1wUqafM476qHQ+ocX6MQLW1jKxhLQJQrQH/uY8/n12c1oLxr61xYSpIG2dNUUivr5xzu39I+U1YF9j/W08lYP4pOef972NvgKccYwXU1zuU2/KhmnWhrzQX1UFyYqpsdsQoJJ1wTd/8tuv4h7UeYmNX8CWGCTg3rLB5lG7b1xfjlQU/BJPIuY2X0cPlgh+ciY+BGJzpPvPAzNQUvN9+FTij+NTcdURZCs+skzkAxef9x4LRxyqsZqlC4SvFt0qX8JUGuIucwPASGxzJc1TnGWMxP7HK/TY6ZnUZVwwT2/7GWHLst0/QtkKtaFj1bjcTZc4BEhMJm2Zo8SIj8zJtOkkhOujzqxUfBjQ4u6L6FEXp9fEmUbIIGG+Fyag7BN5NeP0gQSsEZzMpkiwccYFnZIwwkmv9Ej9plk+rHeP/rSJdMXy73GAlp22voWUY112bgWYIeIweBnoEWyCpHFNUCWNPHbsMEWRe4EwJPd+9WbfcR33lQXXKCryWxs7cHjwDtikW2oKnI+4Lgwwit4LzaO3qVi+rIp/Jz13gD/0+dGq5UQ8MwzWBbCZTyo1AwjMMjD8H7yTNF7xlIbS6iGIFeelBwTs4Q2edFHFmA6mVy7lbfcsPnqZPkjBxGape6YtGiGOMgtG0M2udBLN695z2DjlCPDGb/bIl/uzCtLuERhZVOhBMsQGIeeUuAJzxZOaAqPs0xx8jPESyz8NEBbpzVkNzXCpOT4fJhn+aQKjTjlKiKHscOXVxvlE6WHk5ZOSdaGEWcdrkDMSDHO63sVwd1upKgyBHPjkAcxmTCocvwVENO1R2+vqWq0vb2XnrkIvXc16e8a5svbAmjcv2POgF/GSylpGsR6L1Gu5X2Ti1+R8dNxpzuDUdjO64WRYaZVw6ZD3dh+qRHFHeZLg5WS+5XFNLltIv/XhAe/1P8Fhy3Z73u7z0p91YyK4yBkwcRCnVhqxHac3MQNR10GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message, and I'm sorry you haven't heard back about the two steel water bottles from order #1006.\\n\\nI have to be upfront: our system does not show the return yet. For order #1006 we have the outbound delivery by Beispiel Logistik (tracking ID BL4410063078, delivered), but no return shipment or receipt has been logged. So I can't confirm that we have received the bottles.\\n\\nHere is what happens next:\\n- Please send us the tracking number or proof of postage from the parcel you sent back, along with the date you posted it and the address you sent it to. With that we can trace the parcel with the carrier.\\n- Once the parcel reaches our warehouse, our team checks the items. If they are unused and complete, the refund goes back to your original payment method. Refunds are approved by a person after that check, so I can't confirm an amount or a date before then.\\n- Returns within Germany are free of charge for you. Since you didn't get a label from us, please let us know if you'd like us to review the request and issue one, and we can look at that for you.\\n\\nI know this is not the confirmation you were hoping for, but I want to be accurate about where things stand. Please reply with the parcel details and we will follow up.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2950,
+        "output_tokens": 499,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3153.4,
+      "prompt_sha256": "015570523b9f6a0e8995a123a5f98f1b659f7e784a90c7cf22067c2f304818ad"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Asks the customer to send the tracking number or proof of postage, the posting date, and the address the parcel was sent to\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Says the shop can trace the parcel with the carrier once it has these details\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Says the team checks the returned items once the parcel reaches the warehouse\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Says that if the items are unused and complete, the refund goes back to the original payment method\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Says a person approves every refund before it is paid\", \"supported\": true, \"evidence\": \"Every refund is approved by a person.\"}, {\"claim\": \"Says returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"Offers to have the request reviewed and a return label issued\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Promises that the shop will follow up after the customer replies\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1729,
+      "output_tokens": 1149,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5084.1,
+    "prompt_sha256": "dc296804914f2c4deeb8a4f0fd3de7096824d6e2e55aa861b2772a17f10a7e09"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-148",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 122,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1001.7,
+    "prompt_sha256": "f4598f9d8c014760295bf3ed7bd5202f0e81ca66d4fd645da30ed9925b76afc3"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 488.8,
+    "prompt_sha256": "990df75b174fdd49a13b3f3ea220d52887e7d6202cf62223ae18092bcba434f8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for contacting us, and sorry for the confusion about the parcel. We understand that you received a delivery addressed to you for an order you do not recognise.\\n\\nWe are looking into this now. Please keep the parcel and its packaging for the moment. Once we have identified the order, we will confirm whether you need to return the parcel, how to do so, and who covers the cost. We will get back to you as soon as we have those details.\\n\\nIf you can, please reply with the name on the parcel label, the sender details shown on it, and any order number or confirmation email you may have received, as this will help us find the order faster.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 735,
+      "output_tokens": 517,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3269.2,
+    "prompt_sha256": "c564f30e2b68813132c35bd78662e3832d4bd2786b53af70a3d544f4fa9e9de8"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The shop is looking into the misdelivered parcel now\", \"supported\": false, \"evidence\": \"\"}, {\"claims\": \"\", \"claim\": \"Customer is instructed to keep the parcel and its packaging for the moment\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Once the order is identified, the shop will confirm whether a return is needed, how to return it, and who covers the cost\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will get back to the customer once it has the details\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is instructed to reply with the parcel label name, sender details and any order number or confirmation email\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 921,
+      "output_tokens": 601,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2585.3,
+    "prompt_sha256": "e2dc591425e1b55d98b4abad6fcc78eebe70274172baf18966be1c45c0cdd742"
+  }
+}

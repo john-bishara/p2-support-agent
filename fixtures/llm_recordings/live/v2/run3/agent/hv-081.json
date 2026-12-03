@@ -1,0 +1,88 @@
+{
+  "message_id": "hv-081",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 218,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 508.0,
+    "prompt_sha256": "2a61462fa23b88c2fd06cb2b7c7e7c1f4dad78114f32fab33c132feede603338"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 464,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 877.8,
+    "prompt_sha256": "43cb41a3182214ed159cdce78c14e95de4c64ee3f1d1a99fda41f189ea4df9a7"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSvwgKEAgUGAI4AUIIdGhpbmtpbmcSDACGmVXA27CqFEgO4xoMoD75D80V6g/4KyBKIjDPoVXsmfI5RlZEKG0wSZd8Z9gHLaINpxiRvUWXAFhUjZUZxWlUHq/1cbrp8NiE5a8q3AfQDL95YDmgbNXSYvN8aM/EW2hYtNPTC7xoM1buMaahF2ht/6LBEuQCxwJJWihs0C2aUitG1YBwIFg+xOWyxXQeT0Xmkf3fIQ1S9CCIWQz9RSvUyVoFuVDnhnEt691IGLUdPYjWeLFDCLT/lVMFT4fvAL0h/XrwL9QT+dHWonhGMhiROz7I64QbK1pJyAchP1FOh96KDyZQmtRDO5NBrqRPr3kxjRkyc0TTNOZII9H254WLMLDOh+oEzP8uY3a5X1Zmfgd7lUhuGKTgy0o+AG2lsnvj9WgIe63jejFj7fdZnnxqZ2PrKJAP/QffExNts9sDKcCvMsHzByFcKYSChRfgiUrlFmmTiPeU/7WM4S3nTosaiqZ/Ct055VynKW2F/bySAegPhUqkhPGDyKvENX1gfzG3J0qMVGrKeAUFVZ4Ou4PvFLwWR7ouqXCgKBNoRmeEJT5vHo8nPOOtp01kV96MqIiUsvZ+pTCf3DEjrjzXWnXthKjcXXyzPO/Aws8VJKRJ3qCU8jtXdguzDFQ0bArllRVghvp+3xwRy4h1sHnioUOyPOn1XZFk9b0J+IYvsiFYVsAZ34jkrQE3N/6S4Cx1QEWyyafc87ZxOyWhSB4krBr6zZUnFH5gEXOjfELjE/Y5fd9oTudBHyac7BaVS1p+s1mE6Cowpc2kmf3xJiISKXJlNDaUSu3S5JGDwkrbORX8DRsQ7xo5d2E7mECSckAg+IlKQoipvvDus5YtP6HmBuSQ6rKD/0UJ6CDK7OVLR1moOPhwjkndrNte3nAq6QCUnZQ47nec9OXuYMHST+VnN5MvodPYdIg0Q6fED53Bkj2Nt1kgywDlft38iixNE2Q47x208P5nFnI6OMqAR5OGkFlsuF4UvMXeBg6PHuFaN+fG4nukmuZcsn+b+6lvi+JQOVLy6oBs6dFrGhC4pn1MtikA6kOmzVzNRGSTCfZUp1Kduib0jGHtcH84gV8p9ho5Cc3dPQS/XGDbhlgLxOtIxrMTEelwPVgWfHMDrUCQCn6ua6WH3IP6Sxd4MTR69Ou4xowmiI7NHphM3vutBXuMNfrKjgskIl4D4imd4AHkbBab/h6JID26NKSpwhQl/52OLxQ/KwDLD//ZM2vdVGCRspXf7Ib89E4GzY5xauKXBJEnZSc/fIcF+3oARJBoIS2cITR7yO2y7EHSPtAy3X7IuCuqYLvV+BVdxsYCARCKJkRy7s/9iCWeuOZJzFjXCzPwTjnL8u2G+uXtC2UJs0MI5vPv+VYdyA9k7Y/RYclveO/ooOLc5kNWN5GmYxQrwXFlPQbRzscV3wlbH4jhGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0135u51mFroEeq2ZBkUEvBeK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Bergstiefel Fels Steigeisen Kipphebelbindung Riemensteigeisen Größe"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1341,
+        "output_tokens": 260,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1587.2,
+      "prompt_sha256": "66361156a4042029ef1c9d4325ddcdf491b000ea82d7b294f3600887745ed3cf"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmAcKEAgUGAI4AUIIdGhpbmtpbmcSDF+aKNt/k2pC++WXixoMbRV8N92WyWiTk+sGIjC0eHlC+E0nfAMTuOo7HGQPDdot5haao+4htQK1I+F4+NqptWBn0O3rjgSZhjbog0cqtQbEFXj/aZ5iz38rXw1RoxongfzM45XC0zYKZsyKYcbOe9M5EdAg/DLsFcTulSMW02o+XVfXXrifxwpVWIcoNazLor3usjXR15CI8tmqF2/qH/r+z9C5raSbMdw3r9w1IeZIB+ppkvuU8axnxUp2dgq8LHhqpklNa7X+vmDAeEIkXEbB2n0klVsPFGRIAFDJwSk2rv98T6ZqqasvRBVyMXPuWj9hgkiAv1Q7uoZYrffV3dAUB7xxi6BveqWwuUNAjV3CYMsUP3mLHcQMoC5lY8bNT2gRwjAq+pdIu0QfhxfODgoHZzkGZgp6x379xV6Gof8snQyCxGPj7eFxmS59hzW7c0tnjC89evTECw+eZV5aGV4b3t3/3PJx3+mVx4y06Z0wXPq2Dfq2d7SXlE/VeuxpZwyn0e9mfzhuWhVhZqk+f80ukYyQn49p+nH82+7fWCtT5WEIRBqNA70LO6jtnHz+bGydsWaAylHnFg5FRSHQg9ohrfmBW2Om8vY8nlj532rlwdhVhJwK9D+cJ6tBL0GQgIzakGVau7FXRfTTVUMFeMyBe2CagInUSegWRCKVr5kSQP4SPi/k9pJO0EmH8dO0TFfDCTupn4UQq6ci3LAIsmTitq5UgKLGZDp584UoUvItbCkS+HSnK/DSuC+CNxYZBiW3KXHNzooL0kG1NSOpBUpXpIkhvscEsQe/lTJMhGt80Cw5UhZIA+r4ufvquZDJxeVtsnZA/yGHYHd1phYlMbFGfuW0lRkPQD329lUpAUdXAC7WqToSQtXAJcELMffr1+njIjhycQ3fVCVg2sOoiJB1ujAWf4NuuhjdfBe64tDb4qimD8uSUVHO5CYKDOrt6o4W6przisWhTMIRsolRUzq57TxiNACGaWckyNZkoUXR7pq7RKM2/twnEeSScguT2paoLHl48Oku2PrLnKigmeBujR6KNwl/C6ClaXJnWnvPbzwcc6oDmI3M/RKzX34cuM5Z6mz4uYPCBdwva0Z+8+5ZUMLFRUZ4tOTUntGR9tXSwx2WyDp3kd1WW764/SGNg89VND8AQ3bzOqc15aiLKGqz4XnpgOsu71tXW4uubCAS86KG6xgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NxytJsWm6pdrLJ6Qgjwxxh",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether the Bergstiefel Fels is compatible with crampons with tilt-lever (Kipphebel) binding vs. strap-on crampons, and whether the boot runs large or small. No SKU or order was provided, and the policy search returned no product specifications, so the answer cannot be verified from the tools. Needs a human to check product specs/sizing."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1702,
+        "output_tokens": 250,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1727.9,
+      "prompt_sha256": "50b441a5592c44915250f17769b20b6de6a08a331eebf318ed290d8fdba4c2e7"
+    }
+  ]
+}

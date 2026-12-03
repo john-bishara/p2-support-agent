@@ -1,0 +1,88 @@
+{
+  "message_id": "hv-080",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 210,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 518.0,
+    "prompt_sha256": "f8239dd04b8f3024f67956f9e33848b82b50b95fcb41a4b393e0071eefc65003"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 456,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 508.0,
+    "prompt_sha256": "f32a6bed48ab92a958c7b42a9bc92982e08d79f09278a2ec57c1368d2655215c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjQgKEAgUGAI4AUIIdGhpbmtpbmcSDGDDS8pyXShoiuJhiRoMUAYLOs9UoIleuXkZIjB4oq89SrAe1EBcXhEod5lvRoUmyjf7CdcrjuRZD/GPg8uZz9FyLi8pAecQIidqV3cqqgd94kimXISiV93LjNkzRTavxFOmEJDIr0+KCIv9CcA7ufkm5xDllQYZJx8W8kHh3btH+p056gZzoZaJ+fme7hJpnmk/FHlP1+giANO9MDQCA7d++8QhDp/zHy2PnyaHisCRmEuv7HfVJRa93uMC7B1czmV134gw8BHM716spGu0wOcJSzKz/uUqSbluNO5YYedt/nNA5bHk/EV6k2emPAoICukrg4m8ReL2otv0jRnKm4kL+tsSBlQ8Pt1hwO2OEUTW7L96iS7PzBkto8G8O9hM0VZY76pX7BsNqrSX56kjiUk/iBVTm9MS+Gg7dvs0uqaPUKiCOWJeJS4WLB+CNrXv2gVS11gTPS9EPUyActp4GD8uq+gHl6ZFaM4rtD42uyG6ZPNKOnefyAhTb0aFT5iOcnsmHoUD2MFj2WH4X7WaY3sT92b821rCk2GPl9ulrqAUSI9n9O9VN39QRTa86W67zP8s3KjJDbF72IHZhbiVkeWDSckxzIltl7bkR7FItp1zmsxuZ4FQVxPTE2Tw4rzS6dkjxvzEk0XhrTwEAhiZes10Sx02FCLOgUimGB9C98Lt9GoNpOF+Z5Xp6FNzl0CO3OHdn7My9QqvmZLkQtMQg4aDCI+Zy/Z4RpySyzUMZKDnsJMJrUyM34WVYYQaHkkCH4cRoXeio6LiruggboIl8qZhcdwzzKuvNSUGDWfFulL5AxesZcUfI03sYVd+JaPFeMvzrDQTOOumeIGw+qnE4YzQrBbLkXwpOnv1jKr6dYCAJJwaF7mN7RjLUYPMZ+MfaiDWQXKbCjaOn4zgMgwLioyec3y97uDkAm8vhOnh1o3Oce+QKcyDzGox3h6zDCpWgq9GUFlaQsqFpVKdTGE4rW2vH0mHdCQmq2uGrE6F3EcIrBiz0luB8VTFsfoNLAvAtbfuxiHy5o4xYbWZVH/Yq5lHBsa5FLHJTBWGRfV2TjW8Re5nEUgmuUyHi3ALKhQBVn2Cjur8C4yokDxwZXHX0yz6JiWDidBSHW1cEA6YL8MTYbXHWBdAUonr10IcJAKXaCJbW0ZKtFRqdPZ88vz/SiPcFByVDG9XGSUJCVJVLNf7jCuIrY4i9C0H6V8MVG4m0G58FrlOsGLSScEh+QIK8kp9lJ4fgohQHG4oici7NyINK5RJOssz1mFjaTV8D7rLv/w+n9jZf/QpF2PaO9xahEzaZabjha3TrHBc4rgeu1Epngt8ahJz55W+F+5SwRqFG44HqwmZwta5vxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012ogaAY5PUyUL1acUbw5hDf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Down -5 Winter -15 sleeping bag temperature rating pack size"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1333,
+        "output_tokens": 234,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1389.1,
+      "prompt_sha256": "c214a164c0aa0ceaaa43e9133f8bb6d2f41cccdad83a5e2edbcc5182ff03ebad"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MALupbTCq6dtR4984hBxdz",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Product advice request: customer asks whether Down -5 or Winter -15 sleeping bag suits a hut trip at about -8 C (sleeps cold) and pack size. No SKUs or product specs were found via policy search, and I have no product lookup by name, so I cannot answer from tools."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1645,
+        "output_tokens": 427,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2416.1,
+      "prompt_sha256": "a8a1491a8a5952510ea8c16a860994db532da5a6f318437900edb6bbc29e17ff"
+    }
+  ]
+}

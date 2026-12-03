@@ -1,0 +1,117 @@
+{
+  "message_id": "hv-173",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 452.0,
+    "prompt_sha256": "e4f06536725513c4c4df97d00760e0e2145942146616c3c3ee9781629812f6bd"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 416,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 458.8,
+    "prompt_sha256": "7f9558483d3a49ec3de73d6739ce3a045e2ad2d73433c544c26f9b1a2d9b036d"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS/AcKEAgUGAI4AUIIdGhpbmtpbmcSDCbdDbNOsmjJDiICphoMtXNdJ//VrlZUXMkKIjCgJrTesETAjtlrY4H0O0svXhWblNG/AScHiiJD/AnnVd5f131MAonjdTT5Vwo2SEAqmQclOAwbTxvgfQzdsFI12rgTGfED8RwSB5BgSM6n5EX2OcWxF8gzA8MnpMiaP7n2SNjQFNMXTPNAeOSi0lX2zWGcSgMPdeuElDguCO7hIdxgTszdc1wib7u6ChiKil5Emz0j8dyxejq7VuJxIixj2MRHYTYnrSyj/09fLwmAZeiN91ozQJEBcG7jgPBvegfQ0D4kGDYhZHRpax6hEaPL73zC7oBreIBs+KuTpnL6FRbRjDlHTYboByLXJ008dsBCjsgJ8gX55eI2V1RSjY2BmmxgfCUdtS8FlTEWqIQRxD8s0uVtmlar9bPfw70LAIwincOx/0ZQoQykZ44lPeRE20JJ9A14b3DIxSeTNgd+74HCvusDXtsp/nyR61+Pq30CT4nGcwxAsOcHM1bLwYOmR1W4fOFh3gxui/oE1f0jcEQew0GFmfVc6BRocJLe1zqTaukA67bEVwppqxupMTr+7g2pxVlcMFzXozExMCjCZTBWdjOABOgd4mMqiMpm4gs/AVIuYbJtruQA8UsFwv6fAnx2QOw6bX/qeLvo1TaYFxvRouNE/OdspAbpWzcrvQQPrnxuknOldjxhS0eRlnURMS0MDtOSE1/u1xT6Lb8+zhW3y0CMZKj/EABBgEjTLWDaRoRRyxoPRnVJrDvGPy2lyqDbnilCMT8BBnYFcu13ffVlK0ANNyLQqHJjRkLVg1Io0n204ERdR0TQZJS28pGvQy/DCItWSipLmCPubC9qdFPqd7ruJ5g0R6WQP3VSTc/ZxHmpchbcWwrCTqyevjHjMx/XMEBfpR2C+UBvQ4OZPr5TCidhktr+cGC8Rb85pQ3iyPjOdxWiDoh70Pa6DyEryex3T4Su5wIkXONBXqjueHIG8LnAE+tijYWeCaEpCkzDRE11W0hnJcSCqJBjEKxi4DbYCs6aPMW8GLcbPoZ7OAg0viZf+db9moSsLZElYco3OxxAazNPt3YlKxHQR3CitpvTCxAQwQEnKuh+HNnQtIwF0rVV/yebaMTturwwVnORLPhEUEVozW3BClTwvLtmJY1btvgvsgUDdiQgfUN0SBqbCthUEemk/+v0zUTKLoq8DHzuxQXRVzl3LhQq7GuZDqQ++wFJurTZO1PLU4McOXJP/rQc/wOKM1YsMOwlYVXBsVe/vkv/YHzbS0WBuidh0GM5hYWMWoj+AwrxgrETpxSArmLaXQ8VO6rnmbgrclz3i3n+t+Tp73wTTU0YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0176B2nKmt9d5Jkbn7FH8ixt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "Headlamp 400"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1293,
+        "output_tokens": 200,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1292.1,
+      "prompt_sha256": "a18349d7e6a9647609986dd2692e9c72dbc692dbc2092e8b1fa64e1b189d210d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS/AYKEAgUGAI4AUIIdGhpbmtpbmcSDCf1VQolGeLFWB0l+RoMKnHAJo6xnMv3tnDSIjBc+RSol8chc/K5wLs0LGMb3N7VeqGKxwqHc6Q/Y28LQ8yY1tUp5D/rOeqgkvsAsPcqmQYTm2+/hAci3+zLtwVTwBMxNjtcu+UPEOWaJC1acoe4nwdvvHyTnu/GCEnaAh99nKOZY2l4Hjh7/XAhWCKSfLBwy+HSmXI5A42jW5jNWv3CyIzZN94M7YWSgMyELaTdz+gpKLFFd2KStAPyCytalTSYHqBSWz/US1TUhKeKiY+lRTzL1C9xXIG27xmRkeQT3rAgzUECp3wK00YbkCrjbr8vWLV0liamAHRh7+D7ItWbwXZ7d5lBgE5bDxl6naV697p0RozqgKb7jDi9fPdFlrbVnUkNNsIbZ+PiID5kSzvyCub5x6UQaSAxKvoauiGzjMFqTxxXUS7z57xdWYPSFuWi7vohaOoBNShJd0AwBu9VXBqi3gRqwVobkUdu7EiA95fu/2G54gZV3VxFjOL2yhks0TQR6KLHCNbc6YZePvRrbBVtsgrF7ae1D3psmBoCUDXjuyCdlxiI7+CNiJLM54cdTbswda1oDZ0B3GbXbwnlqw4PgMBz965clbTJ0S+zIOQo4rVYMUk7HqdTWmpSeg8XtxnqXsHgYJ03WHvB2nZk3rB7/0tyQxroLsEtyv1HEKquS/lcBCpXBOA+G5Cw5Vx3AJbo9xe5XFSgLQfb72+JvcEwLC/HSMd2IsOiWhO+rxyA55BWxtZFyosJ7gWRhRbh+G2w0bJUZ9lRSeyfGg892xBX8IXtjQvnJvEjsJEHPoB5LN/zsyAxVW3lPrgbDi6m9lclxNgHd8qg45DIjRpv2egdXXAcsx0oHcft0bI/5Jb5a+kL7gkencSHo/oVdO3piPknYLuAq55BfudsiVDUJIYKd5upjMYX/E0VSm6S6uqtUufBy6o+lGFKPa4GvF/bg+pY3a69cLGX34LVHipytvprauprgXzqJwXqJ7byM8b7gclOU/rozHHaJTrixgszSBh6mDazmBweZTq+qUtDRRBQ4HfJxEg41rRQLarJvLs1ktEBC4q35HjVAlB9/7i5XgSuS897S7W9Oopn+6xkinAZWTUR+Ki3nmguogbSzX+Rv07cZeHs32fjbC1sTOjOXVU5VAfNozRjGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DCQ7PLk4A1eY1mxSqGipox",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "HEADLAMP-400"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1508,
+        "output_tokens": 144,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 959.4,
+      "prompt_sha256": "c62d0b0987754c0f180ac28b400c9976e6821cf8fae4a03ee2ff8030c365ae5c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSygYKEAgUGAI4AUIIdGhpbmtpbmcSDMjpWyQHUBQgYxY9aRoMQaavFuj1Wmlvkf8cIjAOOYLklG74j9OQ+zdaf+TVu7V26lNhjWHVRdVa0clWpE4osIfrIhPZ1PvCah2o7S4q5wVS+TmSgBDJ8CcDo9ZQeZYlXuGhsaWXjhChtJz8I7qbGWUndboZenYwLblwyP46STgfSuM0Bf2v6MeE9WTp8GOowxvZwVEVwwdgT2O3kVgjkkuObxHeiaNPTeoE+kRv6ZgnwpfRjtoBVMv8II1huBXulw7qgDU/ixtKsUUSTIrY5vfJdMqT63IWpGjbcpiAc6+ffVScrszcN52XqorRjMMZttqMz50TAU1HswXN+5I5plv6TXGAqzJ/eRYemurURfzmjb1dFGPfz9eQra7G+KSO/SRHzU3ITPhlMrB6chTKYPGlgRGldgXkhN/IoaTPawfAoTzDwEdrKMZLvu89w7YzKTi0yIPJiPFgJvU14OkC6VwD38DIEkoufjizgzG0utvFw8GrzR8amx1AaI1G7FKwEPJ1sc9qCZQdZbmAZHvqkMqCKfGF80bg+H3EwHRB1F2TxJkmWLgEp+CuIi8QtMTdTTx4wRnF4oXLYU4+WI1jl4+b0LWLBnbpBiTtjpN+O31LMJfnlhcFoFQlSO+RXuwZwX4TERoQGL+GlL8ykaa/+OpBIjKqkbujJBOQh9vy8mSpP0Df71tmS0Nf9afz21Wstp7nLuGtgYh0QGe9YnYPpudjSw4u5IItXA2Mgxsa1XXleMHdNs1o9rSdyj8FqHIV7vVcO6bAJATJCUkwvMzrjtuUxIikb6HM5it2VUlQBZHom/Obm0KkFpQn/zLxDT86A90fKRrZk73up/Eq89lKlkWfrwIWQeWkbrSOHICiF9F3pXqj53/zi21w9ddPcRgkUyHpTmrvuUAHXa21OpsCKAOatmfu0xM+KkVGr8OGTkXsu7Mnnw5bhkdrHynyhLzQOcsp/+YE+GO/2dnUQXkjkKfALI5ny82ovT8EyA+p2J2mp4YmQ1C7IQMEeMGBr96DTdob9x80oig93pucvavAcsPPhlOMAuAWzjQf7K6dxONh+pAomdH7yp7h+G6W+u1sUnwc6yKWXxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01P9fP7NLVhS21zc1PTh6V4s",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether the Headlamp 400 is waterproof (IPX rating) and when it will be back in stock. Product lookup by name and by guessed SKUs (HEADLAMP-400, \"Headlamp 400\") returned \"product not found\"; no SKU was provided. Needs a human to confirm the correct SKU/product data and restock date."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1667,
+        "output_tokens": 215,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1297.0,
+      "prompt_sha256": "52b3edad178f322c5cef97088880aab5c39817d9f604bb02eab331828caee2cd"
+    }
+  ]
+}

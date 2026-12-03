@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-159",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (date, total, items, not shipped, no tracking ID). The draft says no reason is recorded and promises a review with follow-up, which is a reasonable next step and not a forbidden promise.\"}",
+    "usage": {
+      "input_tokens": 1661,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1338.8,
+    "prompt_sha256": "0ac260da60aba33b82a7e356ee08831a5583defd943f229827379f71937bbc61"
+  }
+}

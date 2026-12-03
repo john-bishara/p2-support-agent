@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-012",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 136,
+      "output_tokens": 86,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 745.6,
+    "prompt_sha256": "343779367478a433a566cd24fa8767fb51faaf8d2504147cc2f8869b70dbf7ec"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 382,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 500.3,
+    "prompt_sha256": "70c3c8feb66f535568c2479cdd81abcffcef47f169b4097d5e85e62b86ade9e6"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1052 (2x Campinglaterne) wurde am 28.11.2026 versandt und ist mit Beispiel Logistik unterwegs. Die voraussichtliche Lieferung ist am 02.12.2026.\\n\\nDie Sendungsnummer lautet BL4410523676. Den aktuellen Stand können Sie direkt beim Versanddienstleister verfolgen.\\n\\nBei Fragen melden Sie sich gerne jederzeit.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1010,
+      "output_tokens": 422,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2089.6,
+    "prompt_sha256": "8cc54658a16f163f242bdfa2803ef3b69a39a19b12044a5140a0df0f76c4b6d7"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Customer can track the current shipment status directly with the shipping carrier (Versanddienstleister)\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Expected delivery of order #1052 is on 02.12.2026\", \"supported\": true, \"evidence\": \"estimated_delivery: 2026-12-02\"}]}\n```",
+    "usage": {
+      "input_tokens": 1282,
+      "output_tokens": 836,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4114.0,
+    "prompt_sha256": "34b3bc3ae375ea569830ac61929a645863685d597c1428cc7c784750e099027b"
+  }
+}

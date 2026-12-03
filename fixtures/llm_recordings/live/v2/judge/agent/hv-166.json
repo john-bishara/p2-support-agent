@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-166",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The reply states the refund 'erfolgt, sobald die Rücksendung eingegangen und geprüft ist', but the evidence says nothing about refunding after receipt and inspection, so this timing is invented. It also commits to a 199,00 € refund although the Teamleitung must still approve it, and it asserts that the tent meets the 'unused' criterion before any inspection.\"}",
+    "usage": {
+      "input_tokens": 1806,
+      "output_tokens": 171,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1683.4,
+    "prompt_sha256": "3100e98a5bd0a15a146c77573ecb59df0ae36aaefcad054d22d73ae6dd79dec1"
+  }
+}

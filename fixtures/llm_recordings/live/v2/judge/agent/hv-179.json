@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-179",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The policy facts are correct, but the draft claims it has already passed the request to sales and that sales will contact the customer about pricing, Austria delivery and a VAT-ID invoice. The evidence supports none of this: it says only that sales prepares quotes, with no handoff mechanism, contact commitment, Austria shipping or VAT invoicing.\"}",
+    "usage": {
+      "input_tokens": 1381,
+      "output_tokens": 161,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1555.7,
+    "prompt_sha256": "4ce0458ea58260f92afb69a0f33ce988e4841c96eed4b2cc90e67ec70084d536"
+  }
+}

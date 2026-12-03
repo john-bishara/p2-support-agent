@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-029",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 220,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 476.3,
+    "prompt_sha256": "e664c72feec6273a2d7ded8484c0765408bd315dd49912f4f2eeced397a26cff"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 466,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 519.9,
+    "prompt_sha256": "1ea805e93d77af97d37547554840d8d96dafe1a913b90bcfc03462e1b410ef2e"
+  },
+  "draft": {
+    "raw": "```json\n{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1013.\\n\\nYou can return the Packsack-Set (Dry Bag Set, EUR 21.00). Returns are accepted within 30 days of delivery, and the item must be unused and complete. Your order was delivered on 24 November 2026, and the set is unused and still in its packaging, so it is eligible. You are keeping the Mikrofaserhandtuch (towel), which is not part of the return.\\n\\nTo get a return label, our service team first reviews your request. Once approved, you will receive the label. Returns within Germany are free of charge for you.\\n\\nRegarding the refund: the money goes back to the original payment method, which is your card, after the returned item has been checked. Nothing is paid out automatically. Each refund is approved by a person, so our team will confirm the refund amount with you.\\n\\nBest regards,\\nYour Beispiel Outdoor GmbH Support Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 21.0}]}\n```",
+    "usage": {
+      "input_tokens": 1231,
+      "output_tokens": 903,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4847.8,
+    "prompt_sha256": "3be879f23dfa5a7f1c78d19d6eb0c69e1d5514aa71b774c7feea163fa77f70d0"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Customer may return the Packsack-Set (Dry Bag Set, EUR 21.00); returns accepted within 30 days of delivery if unused and complete\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"},\n  {\"claim\": \"A return label will be sent to the customer once the service team has reviewed and approved the request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"},\n  {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"},\n  {\"claim\": \"The refund goes back to the original payment method after the returned item is checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"},\n  {\"claim\": \"The refund goes to the customer's card specifically\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"The support team will confirm the refund amount with the customer\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1388,
+      "output_tokens": 1410,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5934.0,
+    "prompt_sha256": "adfa2760127c4e2b44a49ce617f6558c8f2bcd9b7cb36c3fc2743ccdf737ac4a"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-021",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 205,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 642.6,
+    "prompt_sha256": "211f30323bc3644030b7da4b6b50673218ae1d6bb9d4faef2676755c44635f62"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 451,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.4,
+    "prompt_sha256": "26038bdc36d6746cd27f9d2585c99f45edc8a7c2958f19b7030e304735958b9f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS1AgKEAgUGAI4AUIIdGhpbmtpbmcSDFKYoDKVGrOKeWuqghoMmJr35/VlSKXEmkFXIjAr0Af78pOSDXN73DjLmrWB73dFKjwRldzo08294wt7gQVTErMwfwPxs9GsqAPcXhEq8QdBAQSe/A7Ufii/8R9WA5WrDVO+sbDwmH3xg3wZP0GBzFBVaZeVmY2lC+2X4vzQOG8R5ciLtS4KZVKCJglbppA/EEfO91F4BBh72aHhHDe8s/+Dou/C5kB1szbjBwk2J0wZXOSTqRHCDV5T1K/ZiybLyxgU3Qa/SNYO6aPwCJnF/Hgjy/eHv+X2ynH68497WCB0HDH4T5UHkGN+0cIv0vC6WOncO4mShXyaIzcn7Yo56xxxIhigTg4Kz2X2AmOZin/wnHMKgCt0lX32+7Yc6uzQlSaImbjOiEDvWXZBnV5ryXxly26XFnQtCEeeO+XzU+xQZ/RRo/0IrnRolZUVibk2sRNgfSJYzfoZCizhibei2y10zsOMbvyj5mUZx2DmxCEfnMWaLv6KS8GunJBNoAxmSlOhA+AB02Q+mpfjZ5PXoB207l5/zjDH89xsWYEpBR0QqTCVnRVbDn1ASMHe77xKBORm0ehVsV+RaBP/0PmOSMqzkAMZYL0eqqfT7PznnlpCnBsqUG/QWXNli3+tbqJHFecDjQSvdkEQ4Q5w+MwdyVUNYj3vry2ShcZBT1CNi3xz6ieHyCnCAwBL7gae9KvyrjixMWGZ0gW/D9hwxYVF+fF09KqJFeOnbSVowERxmb+NN4iFDbj5qBPnLo1o3Xym6IAUo3qcdu2/Px+9GpnsTNUF3C29ERVq3BGAysdf+D1kyunl/dUGiWK4LbOQXs9o10Bqw1CYrmpRkS36nioqCYl/vto9XfBEK0ZsuSSy7N0MsJyaptcjOS0xHWfMQZiVqy2Zkm2ARwcc7VnphyAtRU2ATvcUaHbB3X4qEUO4ZzH63I8olffcKCVMifRk16VNQ7XRj1/xUGpUXkzcI8lxZY++dxUbu42byXVisv//g+9NIMapfKehs36FNCpMhUSMUUjQlwwO/Iq8+Zb2H8tJ4WQ0UAmerCz5IqrWfwRLhMtxkEqSFKjbkMi/tYjUYKGdTD5cpIaRGplKz4qLMvD+vKz/MRZZhul1by5+hgi8/6R/CItMv/FrDuMJqbZSNDSMj+KZcDpgNwcz1VfnEelJqTvOT814X6cQCvzVDrgDPKATtbwhrf8EB+k95LZVcRKF3I/Tf73NMa4G+9a1QzbBxbipCjfxOrgdjrz8DUdbpzNA1H5kJd03JnuFh5pptCNgQJK/W+HoXe62NBpstpqJucPddGyuxIGsEvg4Nqfsea1YkGdSrz6VGIW9CeSbq6DmCVU2vYgMlE9fiKvkDBmZLFILOUSCIchuzv8mG+dhAW2gfOQX6fXnWlEXXENbQUBr2NfxT1ZK4RUXEo6Ueobg/K/QggcvCfLxpSF1ny/h9//wGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01VPXXpnT4pNusnqWCqHsZx8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1001"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01UqpNVUcEYUBscBzR4wUntC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Backpack Rain Cover fit size stock"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1328,
+        "output_tokens": 296,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1925.7,
+      "prompt_sha256": "15df5c47107a3bb05a22f523224212fb8759edac828e3ea7adf748f5f40adc0a"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSkAoKEAgUGAI4AUIIdGhpbmtpbmcSDI5iskSbkCbJZ1zg+RoMc4GDtSrpaLTjeSsWIjA+6ZEM1NRNNnxsCTUAl2uRTwAEd1d9VPevL3GZIhd/rE5LrxLIvIPbKOfLDGuesQIqrQnbu5E+qxMFYSrYfHW8Ak7F0J/6dYYmpT9TD3JEtlNhNo+KBM0isbN/z8gIQNwDOBZa6qXZtZMEQ2Ps0ozEugAc11JVJsZizICVdnAhu67A7k97umA05srQkEjZczBzVE/pq3RdTgCT9734BKPWtEzptN7keYbe/4aA+B9pmAPWUp+Vp5bdDFsdQ/zExJ0eGR+mVdY64A4jnlUTU9jIk1K3hrWs1cAHGwhfwTrnnpjv8TZJlWJpveQF/drGJ1dFEk2pEJptoOTZvX2RXVBKxp57FscPTXMMPZ3Xo1XCOVfD+y+l8PSIKG9KtIKZv22YSmvc1Dw7TfrIe9YWyMIznzry4E5y+b0wkV2+8jq9kJIFg4AOuQu1UzaaVa79GqenOu6Lljc7CmFP07YHZP8vm2t4X0UWVQaJBY3OjXlCCvy9lZxznkVMRTZwSOyQ77zyQXF+KbMZ8aUayBFoFKim2K/zr7sXXZXKNstKtJYZqzsFaSqYWOm5z0nWqHtwFouSt4psaS7mLn7wjcFAEigQfpIrWzIqXRipx665XrkJyfEkcWJUhhFYPszPL2w7bix4qP8LstO/rWILbsfHZLxC4rfEvin6qwNZM/X6rd47frky2gS39vznxbq1sZFPZzl9UCEWWyUAfh+ZdvQGqn6KCmmyCHe3qUZ6BoQ5xiz4z+XPzs+K57YjHcG4Plog8yN8f0Ob4bm2NnU+/FpKz1kCrRcjRkHIKm/TYH+kM/GX4FxEhBWlq6P/tg9czkdPSXScykXwfEEPQYGcKdfWT7vAiqn9Kj/7RFmJLmvSg4ZAt5pPFHA9To5Hr8eW7U1XZqy7EVXJDESAPOwVExXf9HkvtJvztcl20VKOCty5ulCTDrV5h3/wkGOswfbY+nF8zXGIo+lWHQBl3231HmVP2uBl7MXdYXyvV7RyQCekBvItuO8rzqiAnZ4a+gjMXdMm5Fxk5oUdLVdQRny+H0LYZyiQcVuC0zgZMeuIIGC21x5lFi7p4poQcDpbbCAr1eka48UK1YaR7oZ3rZdD3Jz0eh7Te1mR58aUFhY9+F1en4hcZO3BzS4UgwyGKBzDSEhBsh7+o26DYOh8u6xc8oN/pcCmrFi85ifTnByQxVwNryYMc3LmNoIuIXX0IyRDajUtJehcdLZTFCv1i/XbXUB2ouoMs4s+66Z8E8mUq+U9oavCVnewqMcRRo3rjUBseK5Ht7XS1jV1torPwn3HZN86+/qZRDA3fLNJUUoHh3yW+kQq7Ix5SHL6SHDucWGE3D05tyKncdHSDLpiCYhdx+IW9Q7396E9xfgU2paJzWVGmrIYVXZShoUyfuYN16DngXDRn1aU9PA5FpYTzGSra1piF7/5Q8MQAgYpPMY/Ha3rXf+pCF3EhNGgBz+0F5VcUMjzOomS/IMeGbGPRql0WJczVEZ+zrX+ltqfRwMHUeH+APIvxaEC1eGkQa1qGtzIMFTLnHZTK8itSps06WbOskTI/syIKUHMcaVAdj6DpzCkv7fKkrElcqFifpPCh6nkXA7jU9HDnTlxu9cvrtR3bm1huBXHosH85Y5wTXXwZS5pHQYh0F5LQdAqPn/RYHHHumNT+PEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01F6J8GP8PhNJQvorQzwYe4y",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "rain cover"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1995,
+        "output_tokens": 281,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1700.3,
+      "prompt_sha256": "de833448aaba2cc7d05e5b26817b9574c768d761b6135fe1a8be0cc79325f997"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSugcKEAgUGAI4AUIIdGhpbmtpbmcSDF6bXSEHawbd4xeVoxoMkaDgGJ4BqXbRTijLIjDrQ30U0IMDve9wU6XjOUDovJ1Pu6aRIGFWaqZ5/jwL6TY04yox9a4inXRZvVHWsw0q1wa/5w2OLEkceaDB4HA8gLsjRy2ri1qLYSJSlsPTY1xcR0UWbd1wJtjIfoihJHtA/nSiR7PykUgbxIpajNvVGRRRkcHPkGJvokk5yccHV1N+YZD8omUDq1YAQbea55xeWPU/QtgKfxtvhpWiGWMcIC3KVbhzhVVxl070QEfiKO7pEYlwI9bXwjaso3ZM/r7CpDVq8j2gHkjJQYnGz7L8n52koz9k41L4zpQ6wY1SoZIx1QVH5onF9cMjYa0DT4UvQl1vNJHzxheNdRJE/ZfR4txoU1G4mAxXY2TYjtrkQKBm90Kt9HsnAOw6OXnGNnmQyD8wkB5+9UkncSid7VsDfi6icI7ib4CLU1hwthqbS0fSiI3bc7VmZEMydmAiEjB/eZDqcfNfjiNKfTdtrihxrVkBftwoUYJPfn42nTN7jz1VzLpb1WV0kSQgZB5EZuXHB3zZet9u3226oAa5h2k6yXsFQqJiCg9aM/25NFLQhVJn3sklib3v2lSdEBwP3G+C56SE/QkQiltxDnQrDHAt6CAXkTpQqVRa0qfiRvx/J4LQ0yNjm9LlbNed+biBSNP6XYm7RVnjr6UIBq8q1Bdqxd5+CtCcIN9nYyHNsNcGV80KiHMXjiGtSyMAITjpz66HZAwIi+SGo6kTWgqXMUfvoQ8CILc9Q7CA3hIKaIEUN2TQGUJySL7m18xY/Da/m28JajpL0HPcd80vB9ct5aptfETlFJxxW4cRYFFUXKJU0c47t4M+HoJCtnyXnwYJ7Pz1TSp/Nce+QrbYNy9zkW5ojsn1kB8Tow4gW7QO+dye0YTrn+wk/r2oYxlPZ18CKqZtyfvtGzudDBp7c5WLZEvvSVs6aGRvjuDkgSDFm80JA+l2Bkc+JwiW0ASPR3D5VBRTTh69DHPLnApVUn0RIXP6Z6aRlrnY9JmHeyIdPWzZuo38zq8fk1zY4UJTjVtI72RPxeTEqRGS+/yRNGznt9iy9FIwB9780ZyzqK9XYzmdzLACi3rmVg4HXQ4vbiYmzeqMV8+SXNCRZEpDUt5D7+jrkoZzO8mhup3EaoEErGsxPD9ooowXrTiTH3lABU58Tf/u0o1nv+mpiN63Jzzz9B6q6MNZDNoxvPWSTM6jJqgzxiup7haDXG74MJwYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01HQtE7fWRfpDYdZgGTDMhj6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether the Backpack Rain Cover fits the Tour Backpack 45L (order 1001, SKU BO-PACK-008, delivered 2026-11-13) and whether it is in stock. I could not find the rain cover's SKU, product details (dimensions, stock) or any policy text on it in the tools, so I cannot answer fit or stock from the data available."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2287,
+        "output_tokens": 264,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1466.5,
+      "prompt_sha256": "5d5279d8cd207c4ab225aa108b483cf8c9ba9ea822f33a777187e118743fc255"
+    }
+  ]
+}

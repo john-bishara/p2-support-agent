@@ -1,0 +1,130 @@
+{
+  "message_id": "hv-122",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 475.6,
+    "prompt_sha256": "0fcc88f4b54973cf27c7936c06c80d60650b9e936e095e377a6bfd645239d2ec"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 436.8,
+    "prompt_sha256": "f07b9b4bff6e73845c438af3ed8638c2e403449f637976d965210f81e1d3d2bc"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSkAYKEAgUGAI4AUIIdGhpbmtpbmcSDCpoUtf0UjFNc64TZRoMayixAgIPnDPrr42oIjDqND2+Gfihg6GC6kJF26FcwFxrQ02RUThvE59batpbesd37ZT3XzPcRHET4MTc1EkqrQV3pt3Q39CNvRvUano3Czz2LaO4Mp6b/Rvv/zNeTOcrQBkAK9mjSK0fiP+p8oys8wnjcOI+Ssq6gWJSMPbAFX35GS/Mx9ZNcBTZPjRNG+kl89ybgMG+6mVJ45mytTjyC7Igh8IKGOCejCzotVUmzNrONXzqH6Axh4IKTZbcEtoGcYIwEnb+NXPIDYqB3dq6Pu3F2ADfgujl7Z9wZJbBnnjfboSNHLDdcCaWCVef3ncjRcNf5jEN+JN2GF9YDdO/BgdN70rCfU8O3YjYs6wq4hXjLrYvGbjDAEy+G3qJF+y4rEABWRoCz9aQg41kFXiXj1GrhBKanIj9/SBpcZqTEbhxdJdx+nIe1VsYZFf/qlfKPjFUo7cr+FZS6HDNv+BidCfEnFjY8Z/iuTPRKeY6YQO/QvSGzr5d/OXrwQ0OKVPa/U1l+UG1JTpPA3u0nFJDqlgAdAYFiVdjrgncT7+ZvDIczcFpzuoDO0/WUwkNCF4VdTUPV79uTz3/ht2SoL9KNOa8sTPE9Hbaudggd2ywUWrK1leh3XMz9UFuSeLhc3sR4MqZYlhwwCwifbDASxKh/HNKnBPnKeywH4nFyyiaRiCHFg3h/IMMZ4Cmvk56QRL0gRznhvH2IQ2/hJSnYiXF88LA38HAo93t9vr3L7sFuiwAte2jZw38Xbihwaknuc5kptRnXY3WI25FPPJKkxzscH7GgLCmdooyxMOnC+ybQiEHQTIJFYAIwYQDY3Rj1Py61GVtppxbmXteLLbF6bMnAb4k+AH+GWSkQzdNd/E3lgPQVFt6rtn8GKZHfXvRGHn8cXLtJ1FPa6+RuKyBtfIkFEq1nq7Wk8NnJs+fV6biZ91KUxQr3qJ3sXtUCnfkSkYlNuYX75HvQzTnQiyw1LvLRZIZehmFoEHXSQEOpPlZGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GLSCxQNsVZuEm1PHk1opjb",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1049"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01HteTNa7i7kMdmeY75SHWxf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerrufsrecht Frist Rücksendung Etikett",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1342,
+        "output_tokens": 207,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1195.8,
+      "prompt_sha256": "895ffa409f20db18d1378f07b1dd92aa1a0ab03346da578102586bf06017ed5d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8wYKEAgUGAI4AUIIdGhpbmtpbmcSDFWn3sRoPrXrsEgaWBoMlQommkcwsp7SV1eSIjCgWdmtTPtJ/JImXgygIf49YkKnnEutMI37k9HUo972Sz3uyhOKRYPIuhbXxfpyeWYqkAYB2Yj/1c6GLKKODZlkfU1FeecP5QbXhzgaVe4p/Z2qOdx6kx08Fsbf737wTeruqpxDxXOzG8KoHyCS2GhlQ2cMBQy6IRqtBva3UQagk0rOeltoyBTt1Tpb0fWu4iUKE7IiKxN6tBKwndSasQD+H9B5UBiT4orcHL+sah1kyOK5oPGkCKMHJjZbeldlAPTvaD/EU0AWfWlbupGzj7Yivh7wvZT/nE+IPkTIBhRwPDe6GVSYdWsKcYBrw7S7OLJ5jKoBLRoXjbX88iEfvXBxZlVcxy0TRVOcRIXGsRvVVEEwbbDCaL8t1oFbLLTc8W23gKyTGthwSK08G1KIGAJqRtHPdw95S5X7NcBfZwPmRgB9GDvgk2uEcT4LM81M5U/34z00v2IaeVtWL6t2dyXvIHJlDRhmjLcd9y3nRtppszEmlU0iniupzoUd+wAw0XULvMcyNWoPaR0MCRzjMX+7HZdFXp+r4LpbpQfhRghMfoFgZsOxWh78DNWa9BEcu6Ikd7Skl64AO85i+eOhc62E5g7n/3YxPugpbNhqW1wpN0SAmPVU7ey0c2mk7Srqzz26Y0w4HYgOCtiIjtz0XoYr0BvZvtKo54iHejiQUMc/V7J0oJOrgHxmYkp9X+kHqW0IaUogcBc7jTh1k0NgDSD3tJ0te7Iv/31hAEcJJXLFx75EAdQXe6PFBcfqA1aAF7mkgRI4kK6gd7rB2cHFOMOmDgBhuudrnnvomvW/VZSofy/eAfU3p2G9ldvm0MoWJ1lE99htfK1fWS7F9ncldu5KDwmlgGlT94gvNUHYqb+cgWMc1rhc/AcLwDZmjk6AWKKJxkW1x43g9owLnOAOs7XFGOg3xu/NF7aiBZanwGZVG8rxBEvwl6Xc6yvGFtIjPwCiawZwhXmXIcTquy6LoPSJXq3RP5/nNmA9Qw4bMb2g+M7Y74cn9URqbqXWJCYFqk6O+FTmOmUCIZcxhzj9BGRq4Xz3TEOmTdevbc1+BscICF9f6+VqzaQzAg6x5W2HpNExaGRePTUPdDXfzMfhg3AMhRQTGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CQudgH69PdgaWw4mSzizFd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Erhalt Widerruf benutzt Ware",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2210,
+        "output_tokens": 173,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1137.8,
+      "prompt_sha256": "08e92a8157591f5b350a601abce1a218d7baabe597278bd96ee2beb3ee5c7b57"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NqT88ZN2TqoiYKZwvQAMn2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Return request for order 1049 (Gaskocher Mini, delivered 2026-10-19). Customer used the item once; policy requires unused, complete goods. Label is issued only after service-team review. Needs human check of condition and return eligibility."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2745,
+        "output_tokens": 454,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2766.9,
+      "prompt_sha256": "0b73c1b2a9aa04e2af2e9bff731f6ecf8d722c2dad4e99e758b457c7b31132b3"
+    }
+  ]
+}

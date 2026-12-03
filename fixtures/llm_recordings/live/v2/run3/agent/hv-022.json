@@ -1,0 +1,88 @@
+{
+  "message_id": "hv-022",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 579.6,
+    "prompt_sha256": "494301bd5f654b604a1e565bb74fab98c2c9d4d07889c00a349a50cf89ebaf26"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 451.7,
+    "prompt_sha256": "e64fdd57ee545a23b7f64508fae79a63b06e21d5b90a9c14c25b7198845bf427"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSgwoKEAgUGAI4AUIIdGhpbmtpbmcSDBS8l1i03AyMBvSMThoMEZJIpxcKXs5uv7PkIjBKyIOiStAMSbK2SjEKA9N1363IBrvienQc0n7C30QsgPAUlWqUBpBVBYrT1v8RamwqoAlZLNrzFwr9BSMHfm2S21eetcbKQx+q4pO4fCiqhudMs3OXGCwCIFx2bk3wHbju9tW6gVCMdI9qKwsVJO/SjAWBc6BBM87kCZbM79WJudfgBAQELh9ZHGNyhz2WmctuGFyg2uC3uK48G6YBb8WL2WNKocoAkrNkCxUdg7/UYK/2AMKeh5NPk1cpM5cB1fmLxKbaxatLePeJKJ2soK1vWUUmnL0l7OEx3YGoslNInJ3gMxtsOT8xm9swKCFFJiRMb+PNMD0bsdANLOuWYEPkaAtJoitiq4ZgAjxhcdypkO4JrFYOemV64njbb8G36HLEyHVgrNkHFPKorsm9uQN1PDFigfb/d/+u9tYNcKRLyP1yk23Dz94SpO/LXzPAqJQNbCU1OF5k1SskYZSLn2qDqUnRP/90+FFF5A4Nu/1kCtl14+92KblyxR49gE3BENpb0dTVGoMlCDzba9VRP6PbAmw1QH2ldFTsbiCAnCWaW/yFKt+e4WjEDfpnfcyx8gYIIWpbvkxlQZ7vLqs11Re8mx+2NPIUnWE1zA7qtIjbmpWE2p7vsgaXqUtHBPm6Zq2oO3Kos2B4F7l/6Fvp8MBP7irCJiKjdydCEDvuha0SbYS6GzAkUuUPZuVIzaI1lVdASe3KOzHjjhT3yiaggrfKL12t+AzwmXsncf7geWAq3XA4PdZVajJZW+ScNmK8vsv5S9Xx4T3XX3fLwxCWJFlZD29TRKieOIrwbEQeu44KlUU/HhtgtOgAqPqoAQ/HPUqkczBL4PboLun07Ksoo+PgrY10kBuHljQgW9TAJXkvKWE0xgMW6rgpWMaFI3hbwLR+d+qpOjopsZkfEhH9EgbtKB0tZiw46r9sQk8xfXmOz5BCdQWwZRZKZxgDyaOqAQboERl68EHj4i4EiYQVuIN8G2yUOo/uJt2swtc09+z8+qhBZGPFLUxg7mRzNGO0g94QrcX9ueqijsDK+YDTJqPN2TNj/Umy3jC1zWpButi+nf79pl9YveD4W4RROnzHzEM6J+lKpv/PHppx5jnXy1dgYMloSAryLL9ZezffpF+1fux0y7K76R7hdrduFtS180H304yEyNY4hDRnKzsqaCprUdXNXbThovbaJpJMPNhKVUfm0qVDVk0efjKkg8IkoASePC5JyyZQLFtGRdchIL7n4I5iXLYSR+3pYIMLbC9Bs4iXDO0Pe8ThxJfYcbsbX7WNShnLSnPsGihMqcHkoTS80h9skU5aZskd3ODDVl/meEdiec2LGigLzcwwstYTRPK3wRMN0RYHNGyobvqpy1zStps6iYp7YAiwWkgrG6k21rblgbfFtpcmAs/zyaNfpdcUEB/fpnpnUs076PVDDd2lBrVIqZJQsPkWHkiHMNzLNs4X1+ff0Rn1Xm23q1JNyOa49GroJyGhyYpjM8N3dhOJgqFmheiERYiziSH0HiExz1VacsasB17WKQTAtSNS46J4G+W3dbo/WCe213s8uu1qklOXZV7SSEX4P3IK3kjGav/hZ6qRjYEfgPyOJZB/ZoO8hXl2Bed5ucF0hCuAKebcHP7GyCBYv9AQt7MoRokUQo1jEBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015QYsP5BMhXqJxVENH9VKpJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Stirnlampe 400"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1348,
+        "output_tokens": 303,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1669.0,
+      "prompt_sha256": "ec8d56833301872091d58c9e5859db42dc3d7891c7cae345243caff1ca2b6572"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwQYKEAgUGAI4AUIIdGhpbmtpbmcSDFqooTajKTAARD5rlhoMJG4k/ExgFRTKhNAQIjBsGJ8HEGB65vdgjijnV5FiIDY2NFzrO7aJKDxMvY9cfZH3Q7Cj5x4czL6cLo8odggq3gUQvN63ixIaQA6col4raxvjYWtcfw3678OoYWyBfH/RLl0CUp+vTtg9Mc/6QZ6wIn0Rtr9/Q8ipU2uwaElb04SsaB6cr//i2aFc/HVfQv3tFDjH+mSqP9Admi7KIwCAPo0k0z8RiYyK6zeA8xnmYr9Y8UdU5CoTKu8uC4eSTse41DMIrWHr7BBIB0kMARZ7qCHts55QeiIpeIHJpOUqpNO56jlt8xuUDzzPpf5J8GMMiAdUw9aq7AzuV0L4Cq8fmvl7HngzslvKTlRWFjpL5cKBA5iamqZqd1ojicqdqpK11vLjbqJ6gtux2idsAh4gzyQWiXD49gAkHrPhHwvd7CO3DvahbiGkqnOZbOrKKP0DP2MFJYCGIp1mBD9QkzKDN6479J/Utt5N4PADGVa16wblJ2Xuo8PAc83WUcLDYZbpUce6Agw8fUSCn4znP9dAuND5zs2Ayj4EUF0Ff4asX81gbJEKIsW1W5VMGk22SDCWySKYWZ20/rLQ83L5E1785GWXMv8pApMpKGPHB0/dBpx0psVvHWsGO2AXoGlNj//AMjtHwplvv/QPjTNVCYYERApkl60A7es7cm5JsHE0sM7WH1bir16WSq+V43eXHz9667GJr7BJiccQMANJ+SFYCuyy/Gd6LHytRRW6bCy6QpcpMK95DkTvWgaWQQyMifG1cY83pGvzf/GaBQXgEgELWsWBIJBDAtbaozFMphzKWK6e90JZseHJl03U2tgO91HzOTbjXk6dMR6Z73DX25oKzz9KHF6xszXYk6v0y75Tg76aYGfKOF4TX6cLuEYKVh9/cn8l3wwN9EzMhiSrXmokOLoPXgOvUjDtS4XHGzOsZ+ii+JOWleV+rGTX6VGU7VHdbamVJA2Ez8WO1zecBRHe43du+wul5LCL0NBmrAOYs/Gk595VxCerRPiRHERDbLcTTMaq41DXrp4JS0+nk6ofSNDIPxjGdVC1i5K8yjBO/RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01HnQNDXvZshADGAbnUJLLLv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks when product \"Stirnlampe 400\" will be back in stock and whether it has a rechargeable battery or uses batteries. No SKU was provided and product lookup is by SKU only; a policy search for \"Stirnlampe 400\" returned nothing. Needs a human to identify the SKU and check restock date and power specs."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1662,
+        "output_tokens": 208,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1440.7,
+      "prompt_sha256": "2cd777229ae9607fd33a316b2ae9126a47d9861a6bb96739cb5d9918f4bcc60a"
+    }
+  ]
+}

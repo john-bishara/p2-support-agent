@@ -1,0 +1,117 @@
+{
+  "message_id": "hv-033",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 169,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 701.1,
+    "prompt_sha256": "c0cfcdb5070d14ec5773ba66764944c746009ef40c0416f793ed9e95a08964e6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 415,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 587.6,
+    "prompt_sha256": "20ad6fd58567aa087cc9a7e7cc82cd8a836ce89f3307d0ec30b4892c3850dc40"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS3AUKEAgUGAI4AUIIdGhpbmtpbmcSDEJ0EVklGf2BQO926xoMM+/qBM0MIE8Hs7xoIjDPPNtk5jGHHILeGo9OI3RrBp8R3LwhlWSwpBpMfohRsdGur8Pm9ruqEyxYviKVN2Aq+QSaY2W3vOyErBVWvx9z8267301uiZdnLuCX91WDiBdxpRvtKjFt1fTj41SIRsqBTADWhRhBtuVOBgq80ANBmoeEdUAaPoZOxOW0gCNCIH7ifCisWmu3T5hFniiehqv/SlHqg0ihVNNUS2xNnHXVcoBVYZEOCZyI4j0vQi4+SVmS73EmVItGRNDx+oZoYxxw8BTpPBrr5zSZwXjW1R/tg+DuFZAztzRqYRsB112H0H3HFZ8gb4Oejr3i9Elwzj/km5F6otAG1qi4w/MpgDRrQ58ec4IQq7B32Mo5Td5Yus5VSjUuicf9nZ+b9gMNN54pmTGZarx+nL+aFwYUCCQ6pothpTl0v0hEN3XIuvFIMb8/vw7dIW6pefafhw0nqj4HmA9FV2NVJDrTMiwebaJQmiMY2b9s3CkO+Rtk2+fXZ3btX069O338kztvWHjX+NJHvffAdy2zVW18Dv3IX3vPVoJYX7fliJqPYG3/NFSTI4UMd+jNnhvLzG5sJLmPulADViMZxAri4nd2qygO/Pb4QIur42w3sqnCHu1kHjZ7Dwv7kBqFH39xibdKLZHXL5S12VLk+6NQR1iljlKcVgcYAYd/PdVt6/Mb2DZA/ts4cRp0uAtIwFaR31bR6UW3HVXfC/vzmWOORLu/bbrl8N2rlHAE9Xy79YEJB4HJjPhCQe89BUa+9WKPkpKhJcveByXonxLF2lubPLGE9evzzBI7W1IxyrramonAT2h0Pg0gIgvRjLNegOxU0ACBgS1bZHebg2RNoXaF/PA9f1SJj8cQfO9zuG7j748oTWPBKwJowuu18GW07jSMLCtACTZ4H9b1BMgmm6rXNnZBEIsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012mNpzC7Lu3GHWxHFppCrRk",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "physical store Munich location try on shoes"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1292,
+        "output_tokens": 101,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 715.0,
+      "prompt_sha256": "651728d778a182a7fcbe72518ebbc50ee2f2899d152797144ba3ad3e3df66b7f"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjQYKEAgUGAI4AUIIdGhpbmtpbmcSDKX2s8M5GniM1BxzRBoMog3v5PAttGZzjsX5IjBtIA4t2YMrZHGS76DcUdpJnDUznTXVoZcCPNZKuQ0Z8Jlp02cZie1nT3/ecAWPM/YqqgXZWKL2Gmk1Y2agHn6j9iskez/f8A87JL+gnCXd1lvLePZ8FGAYGaFxAOb/qVDEUMAslXA1IbkUlPtOLRu4ySO/jnBbCUekVDc9hvb1MURcezgJvutdF6D52ve+lVQboXhk1xRWqQT+rEHwNExOgdQYeddeZ+zBc7ZSV1TUvZoHlR3F0LIEe9b1cpgu82cfviL8DKTGGPahuXR7hFr8rs5wI5364lJG6ahSYfD5hS0j8kly7eXizZL0zT65y4HBrsAeBUx0gSCVVnYC8yML90FhBlS4hspMKCVhKDJvk2kdLrv+qPNc2NEOFfdVK04HK94beHUjX3ZpgLClQuvctOk7VzNQT71eCrjm+TgHGURem+9BolskamoxNMoHkewrck/LGn7+MKFU/h/Jd7WbWItT3+m1iZD3VIUxb/1KlBJBcFKiiq3arCBX7/VE9UB+/xvG0I1+4D/Puu2fsDxjtFtYw+JTaKE1E/+DHSZ7aNppNbJ9bBI1+qUA45T6AhPYFFeTDBqkguvh0N0z04z1HUgzD3PjVm01pqG2tvOPmdiWITcyFQXWHmBQZVrjkkeQNJA0DmU9AHvFXmp8crkLWwnYYBhP4s8ZlaI9M0K5iEOqRZTxbSxAV3X76d5EK3hVLKIV7R/p/zuuiRZEZNSwr/jqP+9jgp/6w5+/UFQa22Ji1epxcT+F+IUs0yc+1kvNS3VZR8Hstr4h+p7vHGjd1Kw+ir2JXWFR2hILLGwxm3ztWPaZGRdYTB6dreaCJTHyMsTpbyYBHkY1nTVnIf7NGW/N8FEV44oMNTEtO/UKHNkBkn+qfdvDExmtJNyspTl9lV+NZFeSDTPgS35AQAokucISrlLLl1XA6TMu0Kr67hxs0mq8F9lIRBC3AwRYcEWd3Lmq+kLlB9e6RAHMGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GvGJfTTmYiHoQvLmn5q2pq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "store locations showroom"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1404,
+        "output_tokens": 95,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 760.6,
+      "prompt_sha256": "6a989acb77a8cf7e6180bdb05ef93ae310b63ca44419fb88d31eb7eedbe54d35"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSqQcKEAgUGAI4AUIIdGhpbmtpbmcSDI/DwAUVydK3YZAaLxoMNQ7Ys4SB/thhOXF3IjDoPVuk/WN8u9QGOtISz42iJtmbpqYews/3F6zJFrq3j1NaxaKS1xL0kYKoMFoHir0qxgZv5cqv9OouvBh0JJq/d4Hlbj691sxXDFgChQBtEhHjBGARpqtEZwPlNA4/lhg0p4l7WERp9SczYUssX7fed7JP/TtujB0VFsLDDj1uS9ChlQgD7B/s4QXyQnXW0/A66fkyLjKDbs/JHkNSF1FV8t2kqcFOB/Zvsn7H76Yy/ht0/45BNCZAKrB4uDsAtb2e2m7cJ6q8IqClHWRn6mYyJf4OoE9x2R/m0Z7AKA8ACX1Nokvde+6AR3iRcqxSWXHhg2r2Q4rAJFP5uLqgcNkb+28S7wKgoix8yJQESS7MBIXoejvwlNVS5JT8aTDDqh/r7i1dWgIL74k0BdggCX3tjLjSIhibN6yJcdLRt28dXAISwTivGBi8FPc5Ne9Nk8KPSTTUx2x+pseESrASG6gqot7tyiMGrNjdsuDeVqXLkgSPHVNUN9gmOvfswmUW3ZvdQxgKv9Yfn7WhOZK20x0LaWQrNmAILJ4EAKoiPZkWvfceJXxkIdW/yNYEDzICJ+4N2KjaPYdBLFSnLCVq8A3vQT+r2+earYcY2JAzPqsREp8zAa/zxdM/t6eJJVcFe7K41DWWRcTdauNjabKAqiG0poogQ3g4ECNjJLcsG2Cu+yppQE2JI7GhwHwVg6TRwumFhn4ke13z6GH8feqVRk6TBFb66f+/jWwiIiLJWC+vG2BVampFMXwROydlKP4T3aH/wnrdUvhF7LTKklsglqZZlAmsEVP6828UjhSyvvI4OkcIuZ4q6fUtBn07bJjNSbUxJBwqrtcDV7JKvRZwTbwiL77j15YsJ52ywsLBS588Pb9FsMpG7tooJ9sbxEMXwF9Q2JZz9gQttZBmamSTHRFZG5kv8F4NSXPP1OZsStRyFNboqcq4Zv844bXV+ZBNABq8PEggbqg3TQkxfMxE9rrTvWyp2obnn8uxfqgJx1EXEic9PDfCE1oBl56dVTiQgvEgLBwzWH1HP3flkCsHTByVngvu4XVnYQ4101klSj6MFCV0V9JwG4QG4BzXbzj7tcvTPibLKHS9m72el9gfONWZAdW7MoT1KnhtqnLm3AebHnOdHklAU8PjzDXLD8XM2vJQ2TaguohxmeeAEthH34uI87yoeQnigNAQGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0171PuUjtVrLf6rh9x223gUj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether Beispiel Outdoor has a physical shop in Munich to try on hiking boots. Policy searches for store locations/showrooms returned no results, so I cannot answer from the tools. Needs a human to confirm."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1510,
+        "output_tokens": 215,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1256.4,
+      "prompt_sha256": "e529d053715e27b38f26f15242c50fb0b6c8ada930a97326ce6654c73ae8d397"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-131",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply acknowledges the checkout problem and apologizes. The statement that feedback was passed to the web team is an action claim the evidence doesn't confirm, but it is minor and not a policy-violating promise.\"}",
+    "usage": {
+      "input_tokens": 1011,
+      "output_tokens": 116,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1212.0,
+    "prompt_sha256": "12c014816c42a7d28e43d0c77420a10c1d62306a2eedaf84ae3e551e40ef7ddb"
+  }
+}

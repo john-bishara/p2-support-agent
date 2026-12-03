@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-023",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Accurate and consistent with policy. Minor: the sentence about not changing the delivery address is irrelevant, and 'We will then send you the return details' is a mild unsupported process claim, but it is not a promise the policy forbids.\"}",
+    "usage": {
+      "input_tokens": 1708,
+      "output_tokens": 123,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1898.8,
+    "prompt_sha256": "399ef75c6717ea2f5cc0bf1c7c89224c06619ae8a51d3060a3bbc07c8b8b5ecb"
+  }
+}

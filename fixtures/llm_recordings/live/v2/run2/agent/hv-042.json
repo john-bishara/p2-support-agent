@@ -1,0 +1,151 @@
+{
+  "message_id": "hv-042",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 137,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 961.3,
+    "prompt_sha256": "e8ce69beb83739b097f6499f355220ee646819b96359c73514b6c922068b2aba"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 500.2,
+    "prompt_sha256": "b011d4dbc839ca8dfb6da4a373b2a9e3d26c3965513685ae79588935de131d02"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS8gYKEAgUGAI4AUIIdGhpbmtpbmcSDHMCwLVev+8zE689hhoMPtWqxeXVU+lFZrneIjBENsNJ228xLry+aSDNEQucbSuBQx7jgRw+jq/S1pKJsU5Q+BAwhmVLeVzCBCLc+qkqjwZ5ITbo2F65aj3OC6iKYyEfOAyXVX+GFNpd5eU7ppIsnEACV6q0uefZDVaKzAUQMR8+dW7F25/gIye275ch9lQ6EAmpCVZtVq3wH1f4uyAQk7lZK4Q58bpsA7Pl25iR4yxvUXw9ra26mHNUN4T0atFFK/vCqKhDCrIeUlkokMBpO2dds7zQBmKRmyVsxPo9F8itw8dpncQXcgYMVzpQC4E+esT3+jrVgnpF37JTcRmBh+23k0j9yB/uymSsnBeoHjsW78Q6A+iBmZuE7M2RdnW1YJ/PoJkrsFY0iWvv4Y4ZoBpKWz7Jf821FHFPi42excEhJiADEkz36eMu1KkeewKJedqcQMA6D4V2ICYfSSyR95lEFUazDQ4c1xq+bvIph9fkdlHdCrmwwBDFimdU7XPr0xGRyThuepyPOfkRUIEO0kAbNbEr8N7/Y/vFA19espbBcR7uRDVpsUdkyx/s+S6y6Ivk98j4AJMewFItbE3CRFdisXyVu6vPztSV/BTcpnrSFqfSuTXz1vfyCan56GzE4hJshoOEGwEbAJT1nLKDc81iVl238BqCgIH+OFQdo742jSXqS9cJzBOLRJS3xNVhJev7m5A1TVgtZcfnY8+1rYnojlmQQ5qo17XqSPeqp4nAZfCSeh/leuXBkjWwyV/Bfl32wuVBEo6Cij/mIHHkyySIME1T2DckSxKxrEVe8TotbaLxZvAsg/BwUOrgoD7ARmXO2N2VaERgFdE+hzyvMgWhhpjPycHU7IKA51WHvoSOpdl+hx5vDLacbV2Yzlm8xwIzWad73mnV+RuIBUve4RNA1L+K6Hzc3a6c7k4gJ9L3QQD6gC2k8N+S2vd8cGsiNnk9taDS9RHBLFGg1RWjTWsxSo1EXExwgwJ5n3UqMecyvUVu1jMZODIQIA88MAW1MGg+Mnmg/wlkmhuuVFTw3Qa2Ce1gTlvOvAOCAcCfLIfA4c6aI3uFiu1a13DDtbK4wYm/zUBzH8gDMsPtjK470B5xJonpgJGYffc6zVl0CHJsWjPx2eFlRHajbfYO26kYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019FmF3q1h63aS5S6QGk98Da",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1003"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Ki6kq2HfpvrWL7uNfcNT12",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Gewährleistung Defekt Reklamation Campinglaterne flackert",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1379,
+        "output_tokens": 241,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1473.0,
+      "prompt_sha256": "b2fc9df6ccfd46b370745d61b8f6fcdba5c577fecde852e73073a0a1b829992d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS4AYKEAgUGAI4AUIIdGhpbmtpbmcSDMlyPXJZfGingIFyXxoMjZ0YCjLSHxzjLLmWIjCOhXM29ZnZJD6A6Ke7qh88b7AcgSDZsSS2H51Had3M6awwR8bb7PThZtT6wZeOYD4q/QVlXdErXqfZiiOHK9EkM13IowdOqgjJPW+i3cT/PLF7vABNMlIp+Mx6NQeBKRN4/UFE+U+IpjHPVseQoG6mGFRqEL1aTkLIz948H1EoKDj3G8slfp9A1Us5zNTD6jsO5/jKlL5gDXHKmI4eRTFLjJP/OBnaWw1t9P1S2J5lTt8Ej6nnCXFLpXnxuqe+3QN1grOYMQCokqxFLWKbz0sumlCc3LMhVBwLmoU0YfUQlXXJtdUx+aF0okrPkhcYBLez1u5cpQs++dioJWKFuFB5I9+v56JARkgPaw1j2ocYTs+B8B5gBI3CYbeZsr0LYFaOgRAY9Sx07Zgi0rMSoAil+NRNM2a2JJqCoWQWxAQeZ8cw/elBCYd3+wTxQZB/B9teLn4uiMoa2xU4lauz9iRwZGrG2M6YdkkSLFrf8JT3BVodM5ZuShXyxlEVlrrYCbMk8mnhgSJ0HIA8fS1jhpZmQ8r9d+BCNya/B2p1gywGJIhStAXfTsGBxsLQnAnHMgjnoEt+D49ER63DUy7INxoyIF//9VBbdf1lbf+976TAkXcygjp/HhsgW1EVy4l7pZRdRjdh527Drgb0w93kur9BARuQA9Rw8MmR4v0WB8if6bvQKke2lE6UUwcy2vLNDYxfXCPI7wF/9eBVyiiDm2mitiaURdbSH6Gv0Wdoktkojhr81Ea56drQbWf4ZxX8ksLHw0uxXEeX0vUZCDjxx7548eidspxLORF0fAAcIi/kG6po0e2RkOL2bISRYQKRPUOIkUonIgdaksRrVPOqRsFlulXtyyxleNJrztNX0PiooU5shMKiZKghOcm14OdFsizN6MLdvQ01GIiU7w1cPpMr9hn6CAp+UVuXgRafsEoxFS/lj+pMBoT0bTgQiZEyudk6YivnitykVINQuM8wcucZrHhNhEWDFUwjwfhH4ihFRTCBdWY5w83AMGnBWzFimEW+HOr9uTsoB+08Aclgwzdu7yYWegRaa8F0mEqP8IfWECpzKRg35bdpKI3OXmAcl8YYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PppnPEZzmfESkGDoNjS5gR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Garantie Gewährleistung Rückgabe Frist"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1921,
+        "output_tokens": 136,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1017.4,
+      "prompt_sha256": "0b8844a2b8c87401189f4ce46bfe792f653183cc9fd394f0e74d24b0a9ab91bb"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS0gcKEAgUGAI4AUIIdGhpbmtpbmcSDBwoPphJyD+nBHfmERoMM5+fbVbQWiiXgrXMIjD5NOtqkww1rxcUpdCYEMdqED67Flo4WeQ3XnBKiD9VTkI2E/bbulSHykhn4tBbv6Mq7wZhacO/vuOQBuXprUv8wzaNp/ogSmvFtEAG1MmhrUnWsh08w8Uxrh7jHodFT26oF4KZnG4eMnZr1Dc/kLnzy7z+XJTGWFQymm4VfOQPnJnqMAJIqq4MInZEocO9pzETehE4wx8h+YYlFrislpNTvlOxb3T2m8xKkEWJRDBZqyYf5EewmfiC0+YwTgcFkGbdqNEo3sSExNdTHjeOsiLTI1PhV1EYytYjs+v/ieDZqhzwjC6m+EYdVNPWBOTfUDnzwIw7Z1+8zZMTQV3JOaUu4xD3XHAPLnk+kdcsBDckGn55eCk/XrAVVkB5dHi9P6xEzsmvBrIG0CsHy4jvnxKOpByUHFwMD2ZvNng4vzgRUdYrcWpmF0cneIRSpIvVonhb1HmsXQS6SFdAUvPt7T1kfRGhulsVTxjvZXl3TP8DN2rRLiaXzwV6xrxZGyb0BwWnA0E+2zFacoRXS0ApwLbo0NODOg8APnTMz062asRgTsTzJigzsYSab9lBku8//26froQZgv0Z6IW3BHvExL1l7WnWaYmQNF3vmewXrNkRrO5MYhXQytGIVLgQKE4r9nxkcHumj9EHQi7i6YMeXibfSz0IwufhPn+Z2vg/X0gTyFXycfYrJLEvInQkIze59l2qKGRNkAQAdaZymNiYVEOZY6Dg1S9MZJ5iO24RhahuEWoEgAFz3sdjKxYklUKgDO4qtreNNphALOyBTYuEtqkZCDCu54BaSRcpHf/TAiJOPafcp3xAMh4Q+9X9U7Iv4+TKOvWZ+VoXTI7VhW6h7VDAgkSHpaQL6CYZmh5+Ivms4Fq/V+r8uHTvFhuz+ED1/X5+aizQUL6xxQSqVOhbuGYcu2qYiuUuKiHR038r5M4XLeWPWjEKfjXpu9csZhCiyMfAojMUnnta8YTrKT78my8mLP+/eGmO0fQ9UUZQRvmJPuTl6fXUm4kbk0umZkCKeEDVVis9RovyUtqXLx07XEtvLQ1kD5A2w9XSGbahPHFUssn5Fo/+n3DSDHPPyX4tNdv2FodCEs1kiCJEzhG1tAyALMl5fdrSwt2qV6JhHlpp7kroRZ68KdIHvJHkrauUVkfjanqtHgyviwo/BVXE0gvmtsdmUylE8S034UbH+rkbMU92Hc/byEmVPEZHVQn/bTg3D+fIyGyJ68KheGdx21agWpYYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KrxUBw2T8FdgbU3Pzs9cmC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-LAMP-028"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2305,
+        "output_tokens": 165,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1204.7,
+      "prompt_sha256": "267bd3e75cc820ddbd9fa28a5308ea674bb920b4d3a50e11084dcd5ebfbdf16f"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSkQsKEAgUGAI4AUIIdGhpbmtpbmcSDPP/AHgx3XUnB9u4pxoMgQjq/4tOJkHrJIL2IjDTSpvOPA3ZdulCAmgYfUAxcv9M+BHOMzfeCUSUvYfyW4DArmwLyTS+oQQN9LZ2i2MqrgrPLpNvg6FvtMEdnEYEVNhVYvM8HFok8545Daxdtxb1xMx3CBseRtLrU4ap+l6i+NvTET6dWpo25ModMNroc470JBO8X/O1nISQC458ttMQ/fy4km3ZbAO4onTmcFw8i5kbaEVWP0htWPrOL7bWDy1J1V8tCvyqaTyVHoD8QLFPljl8XfNz40EjCYxkX4WJLEuAzDnNgLBSG0e40LXdSHQ15q28sfnZhiCL4Q3FFv/eSFQR2j3Fw71iZOP+dZl7OA4mfU0FYS6IEEB0PN4awERr9mIyfJuvNR7DIOoCZ/olK05qAKDABZ/bLr02YSKxqLN1mhCb60bO4jEHY5NABUOy1lJGWQEcK0W9bCZF7i9NScShzLqE2vZJpNq4wt7jH/QVJDctWq9nZWv2PRW3BpWy411cfHi1B6StXldJKriFLO8AwGXoffQnUhFvNSnzJ6EKHV9LVuF2E2GYMpps97CHEUEYYatIP1PLnZ9s7D7f0DbCWQ0u/bgl4spglSoZscEdPJ/nsybnSJy4356CubR0uD1hvJXQa7vakiNN/IJ2QjUskXpzCNI93hDrZYyCe+SzTfscAluTNm89SF37nsl2F6T5tfCbUazf1RhZNT1YGCjsBFYKtki7ea29rJDw7uBLi0sNF6fldx+dQ2XJ7tWIPpbBTmzqOXlpNOrILl2LxouAumTzUgtLhCdrBgFiHefD9RI4G81EZ4HsWd8yHESOp0vTGxkJtAm04nuHcODrPKX1I6/Vsa8bMbeN61HUqMCef4JbKdifU7ai/TwQA4FL+8P4l+yjRgvAlNFOIBtKTiTyTOs5AWerP+Jl1FoqMhAyK/ULUVsuz3B0/IthBDsB7gTtbGwS+5BOS7VajLsPK5mVRT/cllzvVeyaa1iG7NzuI9FDqrAMwUx+OOiK75AkOKBVvA+0LqHE0ld5ZxG1MhXffHE+v+c5loS1v68Gy6FjzjJlLCzO8wjIx16ZXxBLiz6oeH1H8M1EJXfQWbrIU0j6Dr2Vr6W9M80C4WxkfWE0Y+w6HBXNHvyjkEDVKmNsCIHno0+G5J25OwkZR6ZXNrhhgLOvJdy58yPITM6IhQtJwcz2PUIJk5GOu1GYNATR3wsD35Us/SferfIzvjhhPHrNDCRmb6BSrpm1j97DBHEy7cxmwqRb/G6VBe1ZNHZy9QdjmwFa0LNuHQAom7s4fe5PmFUpY048CrUofgdpg62w04Pdfad9Vu383xDO0pHpn8y45qt7laazXnj2dsZ2ruY3L6ELfQ3sHE9pZFMoxwWU3zF07iO8NpOTHe8HymqdmPFG9bHtKWmKpOkMgEa3MDMBLCJASZcL9OqtnRoo9pQ1ZtaPqNAmmEG3qeORQksTx6k87Kye2pYLjDP/AwE3OdW4Qe5MsDET5IIvakvwzQSMvwIBVnPmb9f0/vNG5Ir2imh8urwPzoB8/QeFgpvDlaB8u1LooMk8IDP7QWomese5DAqtleSG96EuPdCb/4TqBap7U7mkkpMOHh7CYCJkOLIZ1WrSHdc9KvnTbdlgDcHsCru56Ito6OarxJnD5h181/jY/+tRSIrUNWaBRvSdia98rT+Pgzp4I4ms2oK0oLutfq2fxghgKrIbRYfkV8uimHfis3iwlda5t+j02tZiY/zDL3IA2LyPQ80ZS87+lmDsYMSJOoZIlqJICztdg27ogo0WzrZ9W/JCF991hCHff1oyc38+p6eln7t4OtbAkcRdQ14BXyBrL55sB9vX3e0JyMYAxBli/hBGU1oA0mkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entschuldigen für die Unannehmlichkeiten mit der Laterne aus Bestellung #1003.\\n\\nEin flackerndes Licht auf der mittleren Stufe ist nicht normal. Einen bekannten Trick habe ich in unseren Unterlagen nicht gefunden, deshalb möchten wir den Fall genauer prüfen. Bitte teilen Sie uns Folgendes mit:\\n\\n1. Tritt das Flackern nur auf der mittleren Stufe auf oder auch auf den anderen Stufen?\\n2. Wie lange lief die Laterne, bevor es begann, und wurde sie zwischendurch aufgeladen?\\n3. Flackert sie auch direkt nach einer vollständigen Ladung?\\n4. Bitte senden Sie uns ein kurzes Video, auf dem das Flackern zu sehen ist.\\n\\nSobald wir Ihre Angaben haben, prüfen wir, ob es sich um einen Defekt handelt, und besprechen mit Ihnen die nächsten Schritte.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2589,
+        "output_tokens": 683,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3857.8,
+      "prompt_sha256": "a8c47469fc6b3111fb677dd10b4fadf384cdacc4b0ddd71d0475e27679012ef1"
+    }
+  ]
+}

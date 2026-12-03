@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-167",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 466.4,
+    "prompt_sha256": "65bc60d279f8f2deb55e179f11313fa658974d2fa489f1dfa28747e0e53907d8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 511.6,
+    "prompt_sha256": "45f0bca70cfb7f2164310e73b96789b4b5a0aa3647c6ca6f4b7f22d49b3ba43c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQStwYKEAgUGAI4AUIIdGhpbmtpbmcSDDP24osH6yODC/6yMhoMFL+lWlwBh46IppyFIjAWuLcUouMYJ6N8TFw8R7y48d8KN3HQFhzzLvqoe7oOib0ScnYRnuDpJQONzcIyL7kq1AVaTWKbh+q/g5InmP/nsQ87x+q62s9XhZeG9MILCqVTv0talQ5X/b61775bcJseIS8ADeMnBG0i+K80ark87Bir/N9C7rYKs5IgKiwsNuJQCy6hmNxp9WfuG+TSnDR2Ij+6flBKPg0CEP3cbc+gMZ32XinWvztKTELA0zGk0mZY3G+IjGfdYVxP5Aebsw49MJ61bUinpMMkVZTm9dIMhbCoh5DXOMj1i7UysWG30JYdd4JgCBnDcrzPMoIJxsSrQu1Ow5zo8lP6palSEL1HqpJCxRnb1xcVOd96Xm2WT/NXnCuO1yG5rb1Rt//L4/Qu0nUYGjYaBtJCoicR1TxWxJILx+Zj4JZANQplnh/J+PGkbSz3PBXexjhnK0SH10zWWb5Of4AUyarm9GbNlYTBBqj3Sp8TE5iyDCeHds2bGdNXXdoUV1JThYuaJuYui3XImMwGTb3JRnW7brrzsL8zrAX6gaQKz+tJCX91msbnTj7hgn9bKPnp6urAyQmtkh4x9F7LfMsDnSFnDok/8V0knwmWQ0O001warIo2qzCXaOREolyoxFqBpL9TzGH7tilhMIf+M9F+F1Tsh+Nqdlb5kAN5y9cGGgfa8DyeZHTe/AWgDxSoXsN5TxyagbQhp9VDmreIoyVXqENHDAa13KkipiTzgNPE7O2OcTVYWm1SOxNrtVa2bv5q20huyOCS5auTHk8015YxfuKRfBp/1IPHldGvr3wRwFyT4zTuJVEEfKiOsHgUJkQP83mSASt/wxs/7L35LKPrT4LpvdB8LpJITfAWaq5WPXfSJVkdCDVqqhIL2XTw+W0KA1uO1I6FGw+XIbLdXwE6EBi3CXdpCl6YqvTilAlXGYlXCsfjdGvN5IR7RhYLPKBqyBh4OujQQxd/KFlKtSBMhgd8UufWWdcysMGt9aYr1csiEsxltqRP+JqP3yzcTE/87xaywGjR1UPXLRsGoa5wGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01ETb3jkwuAJxkeKaAA4tRuc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1015"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01P3RHQCaruzt2mFYdXswQJw",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy change of mind return window unused items refund"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1313,
+        "output_tokens": 186,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1070.6,
+      "prompt_sha256": "d1de974a146ae343e6d9620ae0c7cc498e42ceac96821740ae140482c7d55ce2"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1015.\\n\\nAccording to our return policy, you can return items within 30 days of delivery, provided they are unused and complete. Order #1015 was delivered on 21 November 2026. Your sleeping mat (Isomatte Ultraleicht) and first aid kit (Erste-Hilfe-Set) are both listed on this order.\\n\\nOur service team reviews each return request before a return label is issued. We have passed your request on, and once it is approved you will receive the return label by email. Returns within Germany are free of charge for you. Once the returned items have been checked, the refund goes back to your original payment method.\\n\\nPlease keep both items unused and complete, with all original packaging and accessories, until you send them back.\\n\\nKind regards,\\nYour Beispiel Outdoor GmbH Support Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1015\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2107,
+        "output_tokens": 587,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3151.2,
+      "prompt_sha256": "5c5324a1dd3dd889430a53825deaf5216b72873dc2bbda7ae0776480c78391b3"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can return items within 30 days of delivery\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Customer must keep both items unused and complete until sending them back\", \"supported\": true, \"evidence\": \"Items must be unused and complete.\"}, {\"claim\": \"Customer must keep the original packaging and accessories until sending the items back\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Return label will be issued once the service team has approved the request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Return label will be sent to the customer by email\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"Refund goes back to the original payment method after the returned items are checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}]}",
+    "usage": {
+      "input_tokens": 1271,
+      "output_tokens": 1431,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6267.0,
+    "prompt_sha256": "365703308972701ba826463008f430dfc41641da312dfaeb28b5e14a48b4a3fa"
+  }
+}

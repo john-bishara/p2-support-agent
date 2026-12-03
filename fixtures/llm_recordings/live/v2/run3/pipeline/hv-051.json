@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-051",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 168,
+      "output_tokens": 50,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 649.0,
+    "prompt_sha256": "b244bc48e6c415fb25bc22bc6a434f56cba391e258a2afa40141feb0a6ae678a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 414,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.5,
+    "prompt_sha256": "8d4d21d71384abb9fd18a28aa256ed3707f1ac0b399d4f902c61f0eb7c67247f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. We have received your request to delete your customer account and the personal data we hold about you. We have noted that your last order was #1025.\\n\\nOur team will review and process the request. We will confirm by email once it has been completed.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1097,
+      "output_tokens": 481,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2788.3,
+    "prompt_sha256": "36517daef12dc0279cd6f6a3092c2008a5068cd1af9d4592262cacdc5a9a269b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Will review and process the customer's request to delete their account and personal data\", \"supported\": false, \"evidence\": \"\"}, {\"claims\": [], \"claim\": \"Will confirm by email once the deletion has been completed\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1179,
+      "output_tokens": 224,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1307.9,
+    "prompt_sha256": "b2e7f0fa88acc7d5660d0a110455d05ac113637233dff1679354cdef52c775f1"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "message_id": "hv-128",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 319,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 445.3,
+    "prompt_sha256": "a30ebfdbe74328fdd124f13ffcdcd1b3a66d4a2a8b8f14f754e438c1d12fbe4e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 565,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 479.8,
+    "prompt_sha256": "79dcff84e76fa3e7bac1e995028fd8df43b224356654b2acab612413a7241506"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSqwYKEAgUGAI4AUIIdGhpbmtpbmcSDAy0Bw+l/hsFbTbNUhoMa40+ktaixBref/6pIjCFrQOgtUyWt1GUjwHkyUZyBdW7EGgUXZrcil42N4XYbac9hOsQJAI0T+B0e3oBbKYqyAU8xRhRqyog38DlEVoEahC0sEhx505T0ba39n6H9sLo4DqtvAkVv3PUwJrtr6SBUzkpqvuzsYKHAesi+qwteVdPaEczOY0G8ZMAtAj1N+RJ4W1geXUjnNP/vIa48RswMqUdV7DXIs0QpxrxERnP84zmk7RcKiFyVV9EUoPUSz6DIM/6rS9AeZngFB6XZw2K3cUUvAxl1HK9RmZTpKmwLbTEHfhS2IIxjQPCktFCfCrlVF317jx8oq2cqdJu4wJRDg6qNu/hSsBOLcoY3yWUJailEQ4vAIINewhP6rRg17C7PgwCMoFw+9EfI7bXYtwiaTCaXCS+gIIjzdKa0LrQHIVX+u1CJXwri4qjisuJXbQeSh4J1fSYvqOxSqdgYHgyAaPZZEoNDZP4CTb0/nOpVtT0qqBrLvM3QmcBBkiID23D+FCB18GIVlM8vfZhI97HI7rgNenAppYQ5pdD1J12AvcoDCSBz/2kUL9IbW6qArejtZV5bYFzPAah/qQJDL3yHoWkoZgzcFhpku+43fQqC6pyqVq5uOI0wWTf2O+XhsWsvNLP2T6bxcrosVmFqFMp0TMMVzB7+QaaAWn8/XOdFkLtTFilFdNyLNYfKfCqdT/uN1L4ojxj3r1gj7qL3UFmLDJPnbxrx3rvpk9bUxULsKMPZdejyIeMQ5T28xGcF/QeupZQB080JQS2zLICpH3QzSPSHp+TAS5NGOi1p926q1LPKxckeZY0x8H6Py270Z61Dh2ho69P5U/HIbpJT73mcC3Ue42UEbRQG3XTgx0joLtATg/kiUZwod2ScyL9R3O375yVw+3xdUNBNtOXbRBuotQZJp94drViM4giBlg/VAb/fRFDYh2eRzw9jOF4dcOgOgqPEe9+50KbMd9omdF8AWEG+XRJ4sOWDObvk2GoVXJL0W2L56WvOBAsNhi5jhnUkNKZhgPJ2AqAGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012pknUb77mhrSsy1JdYys9n",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1046"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1442,
+        "output_tokens": 124,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 954.2,
+      "prompt_sha256": "90774318fbbf3fbb8ef36184da5c6977e652891fd06ff802d31b458c687e3fbc"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01Bb1GcDxgjzo2dMqd8FdNVV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-JACK-007"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1805,
+        "output_tokens": 55,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 588.4,
+      "prompt_sha256": "0ffea7896b3034e913d6b58dae4ea328e1d4a4f114e89d8e9e478f278e814fc7"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01YTbqhcpSsyBw8YYKCNhxi1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether fleece jacket BO-JACK-007 (order 1046) is warm enough alone at about 0 degrees. Product data has no temperature rating or layering guidance, so this cannot be answered from the tools. Order was delivered late and customer thanks us for chasing it; no complaint or refund request."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2006,
+        "output_tokens": 478,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2673.3,
+      "prompt_sha256": "b1109a693e79d9239b56d8c8fbf4c31e8616d81b71b6014975c2f43708233e13"
+    }
+  ]
+}

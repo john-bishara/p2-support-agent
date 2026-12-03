@@ -1,0 +1,129 @@
+{
+  "message_id": "hv-076",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 45,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 706.4,
+    "prompt_sha256": "874ec9b4272ff692c86884bda1e8b9ceb46d654cc2117974314abba4123d6ce7"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.4,
+    "prompt_sha256": "f9d2c4536237fd92c60eba5533400da9858b84e254f0d7805d9347cf35fb5a07"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS+wUKEAgUGAI4AUIIdGhpbmtpbmcSDJ1t+UP74Um5xjX8VxoM4qn4wtOMHU3CEDWpIjB+nk8WqbT8wfUmBA5LoZokmMZ/wJiUwroMQthxTnVk8Tj2pPaf6ZXdqjDoaqoUfqIqmAX0LWVZ6/Doh1nvX3r+eqJfJ6e0jJtaTFpHi7yVuwto/jIwgQnNxT3FWqnRLagkr4hHPP/lMkSg2Yr4bX3feMaNdO4+IO9euoy+EgmHqLu/IsmfEEMJtHMbsJZLAoS0+Jk/nhnCGzoi2o1Ay4QKruv6xdIInSBPz66qjtBdmdC9xSTBQv6THhUwtnQPySDx5+aHYdyUYFmHZ3jt1D7e8LEzTb7SEBldPzqE4QcEH10SQZqfddX1z7PCPAIBehKzN4FHzxxCqwHK/5tGCW6OoHhuOcoUx0HLbjcsMj1orBXJWIlhQKdoxh8llUD/IPv+ij5gE6eSdbyGcXBf7LIuRgM0ZUxBqPPKEN6DckXtWN5l2TZyq+BqtCgRg7VwRo2ae00w0yfp8Nd1d3TbHrPwKmwpM9MkToN4hOMe7FcjYiPdXdEFRtBkqQTVdwAIk+/Gbe3pVEbCxP7RuJP/uScMZC1ztN85TDairwMdMMPI14kRebfuH5EWFVJOSpCbzOlHHm219knYDjeOqR4TY6/gNJuhYkGYf+NnvBsYV4noufizVUzcn9VPx3956OXAZrTU/7PrQ0WSPOi3XUlZ7Xq40t+nhHKSqYoqUfNt3L6suN2Ad7BE64a13WfkBBfF/N3YsA0megE0yf7TdvM2R8ds14rlTE+7UZLQVrGSZAvLFRlkEsQOU/vNVkeJPvb7WN/l+nQGaPX9Y2y3+GTdu0o8nfMDeoj677d5YiYg7EfqeWC07TcaEqgxryJjofDBT/15M+gvExvx5vz1XLafgljM9BdBT0z1ZAyM3xRrEO1pe90JTBwu6MmMKPHgPrnu7eDfR8P8bueq9vd//8z1rcnlqH8cnkWOyRcq9jtZ85NF0Sp42nPnPJpp1zmlGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MuQAK1ZGRUkajVe2YdwMLD",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1057"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01XSUUMBimA3XD12iocV6pb9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1057"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1348,
+        "output_tokens": 154,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 977.1,
+      "prompt_sha256": "771d86397d9bf3427b1d9881ce8643607342f4c0fa0cfa250cdb993dd09c1d28"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS9QYKEAgUGAI4AUIIdGhpbmtpbmcSDDQ1BMHrGW289KDG4RoMmHQwXKBMQ/kf+MlKIjCNzvHVxF6YG9oeN/U5CIi98Z+pw3T4PuEgpn+pJaBrhTU4f36ZT0mhtWPJ94M4DXgqkgaIdp/MMiM7AlHO7HfMDlca7JIXMSOwWD5Vg6QG8O0XpG3l2RQVoxYqwXAPdE4HkDmH1MGDFmB123/uYxaQd74L7909KkP67iTRu9Bl7/7+sqSsaR3Rah+P6oquPMSKgHwYEbRwSGXcD5McN6yJa45nIXPQuAZ6uim8kSOMpqUhJWr+IUlaaXPmGRUcu7OWZUll/xgP7b4BBDp8WHCD91LeIJ68lVTzvEJSL6QnuJeyfJqQaq6c7bWxVOMVpFYyV0fxqysn6Xj2kaU7PprAOE4LjjajqTH4jME9xCM7cBucjBe/hg1mAMO3GJJ67dkWvyeHaScnduYpr1A1uQPXWwVqDhauXr/hVpbhn9aBQNFlDZfk4mNkAjIZrOaiIZq8g0xHXJwLjbl0ArtGFilD0NiqiuPJRiRfjFKrGUXEGEBrU6BXgryZqfM0YNqnFTYdtz68a/u1l/EDFUKUuVFzFHNBwCb3zizi+tFQjCozqbqeWqyk5lGzoVHoryIlxfOvu2GjlqUAmpZqixnbn7F+nkn8AAbzRpH84JHt1d81hwmM2p8aPmkMQWochZkIx06LXIPHYChtpybB7e6wYPa9K8ipklav218rbK7jhdWekO4gqH0x+YWIBSiaKgVmjUdDdqXQWzTu/xt8AjVhZbK/qH6lkrfPt0x3/q57c/gMJSUqI7Ne2s0mNlxjdMr7Vdkmk1xWD60pKZ2wKT6yfj9f8X12uNow1EvsvgBBmMdJxFFQJF+TXxyfWtHD1F+CBpe+cGhfi7KA1CX2xf68MCpjduUVGBiVRXu7D2QxLhxVLh5WA+oAVbbJxfLgpJoQq/8RKVchO98sdGq5NVdcfIU2c/RZReVBfuH386vVm7u8bljMXUB3aL3QrKdwSTqg+2K1L/oFwK1IhalFOacaGk0tjl/WlQjI1uyjTBUcck7sE1uMBNXwN56R2l8ysY3E3TTj+ASF0K4yy0IqD6HcMyhbl+YXM7QPswXECI83fHL+psw7SAePYY+pWG1Y+qBKkVFWeemoS8IrT1dC4c/7/3loWVFoCOYYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LTQ1w2bj6EM4Q3V4zuS8pt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "fehlender Artikel im Paket nachliefern Reklamation",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1949,
+        "output_tokens": 163,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1149.1,
+      "prompt_sha256": "5672707be3d0d64f3809c8c0f590a92a43cbe0a05a8328bcdc6a2730d3fa7574"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1QkKEAgUGAI4AUIIdGhpbmtpbmcSDPtAyBgzqQ1BlvRq8RoMgz4tweQ/R8RwcjoqIjAg23lJqGzBPV0pxsffbc2SFuEYCdhDDmzy1rAByB10MUzNXs6cVJEXWQnZG0uzBb4q8gjUgBxa1oU4+eKlUqcZED/9bV/P+tNRdG5JomT6KfYm8jXg54xzQ72QfhziCjmrDXFhxe1yzgYgmTsTFl/NmRLBpN8a4w7d7PZ8TiasHRL/652sY22SZN83mw/uFUS+IuGhynjW4QSEhZoLZQyc6ciU4reOPBgWX6AdqVc/N32caARExgz6sDlY3/7C4S5gZAWmWftI6vBljMR6j+qZFFO0GlPdcAIYlaxs5ftBBHtaGSbkck/nyDbdq6/+Bmsw7rJLrAu5l3vg8KQTgqk39+pB3KtU5vGglwIHyJ82EvkKVin8T8ep5ydbBFJeh+5+f/vnhQlZITmUnhKVdCULq2Xs+vDgFSQIbQybcX4+IXZ6dIj5O7Ii+i9ETdDNy6VYC6shX2umt8aELK8bLeeL92PQJPbYf4/6q5osUeBzniRh94DMtv30GABp0QO1v3U+Lk/f3UYsyWQ9zm0TyRo5ySQuY1rRilP8k+xMEBxNEUne8Dwxne5nn+PjgkjNnVz5kM7g0DNGtLuBAaA3g3WOoBLz0mElbBBWZhTk42CxdX/7wtGgx8NgrSEnXnIgQE02MizVbAihV+q9Vr8mRsfDlu8Hq9N+P1Kw+g8/biYr/48ZtBp6ZAClXeezirq4tzj8/CzAzOQP3PpXljKaksTCi8BqMnQ4OSSSE5YL9DLXaI9MVfQP6g9spQ1jb+4E7+mhV2zAcrwDCMXvdIIXCCYCLffLdl1+74QUfOs/TUw8eKnW/7r6QtFQPWBIPszwBqj57xg89nMXwL/1z8Vma4HN9U9rXCAyvV+fDYuEb87mF8xiFDThdp6rwP5/Hn8otnNbShiB7q3VpdxFzihMK0XfMFIFZhMz/zEM79wwH/K0F4Ny/Od3g+h3+GiBY42e670Kh9qLIcu1Szm0vaPcxS7NVpBlLfTT0VZGt+AxFSbO/HLiPIrTD3YkA/oWA11b0pJlLZsobpjo5quZLN1yeM/4xmvUddXLnoDGM50a+siyzl2HmNqu1yTbOHTdExpuxVaJOHZ4dny7vjcf5vgw8kLJzzfbAc0CZ56PbyEgPfgRSO5zYH1BzJOkk4yp4/RwzPF7Lt3h+sOsA1wb+VXU5IzacDtGGuF/qm+ObQxrbhFejuPIroySivmDDjj7YSF9vkpw0CXpxPWNmbi+n1wcOdcAhi32CzQIaAjSupj9aNup5jE99zBQh+hsXMDOaoewByxKVgUFykRu86YdMLG7ioDT/7j6AEbLRAHXczTzZ4H7Nblw3Zrc7+vuu/WOQFOSqrB3VqpphzmV+Awoy3/1w9G2lj3jmOuzXSTM9t9Hc/Ig5yDfW+JLxbFtyCr8Uo71eARepgxZwPibZZdSzwHfUe+fg5tX62JG80G+C+0bv5RhIYQ8rhZKpNUCpkZIyUi0GNCa0tEdx6v2aA1lZGRs/8ADiGpTE+9ocpxJJyqZ3KxG8QSSomfz+N4t0xBiZIffNDS/NpS1UXF6YeySMwtjrDjWu8+VCAUPoDujM47KVbz1H1amsIrgGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XGjNvFa29M7KYtUfHmTNPJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Order 1057 (delivered 2026-11-13, tracking BL4410573741) lists Campinglaterne BO-LAMP-028 (32.90 EUR) but customer reports it was missing from the package; only the Hardshelljacke arrived. No policy found on missing-item reshipment or refund; needs human review of carrier claim/reshipment."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2270,
+        "output_tokens": 344,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2054.4,
+      "prompt_sha256": "bdac26b211fba50130744da2ad2face166f240644dc52f7f6c15d880ad8a3d1f"
+    }
+  ]
+}

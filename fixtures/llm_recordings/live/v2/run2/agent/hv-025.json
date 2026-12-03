@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-025",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 391,
+      "output_tokens": 59,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 697.2,
+    "prompt_sha256": "85e1184df3b801c16397e8adbd8bd55eb0209b23308a8fc04214ead0fab21fd4"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 637,
+      "output_tokens": 164,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1162.1,
+    "prompt_sha256": "d29cb2ca8f3e58fe59a9076a499a7ba546e0fd0074d4600d03e85f11dc14c904"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS4gUKEAgUGAI4AUIIdGhpbmtpbmcSDF/DOG835nFQWJsHVhoMtR/bC79y0AEh7q1bIjBfKavhBegdo/RnQYuZQ75QJaPMpIbcxT29zc3S+MW96Uc376XblHuRZv6M25zS8Tcq/wSR4iaP8FG6aOPIkp0gq8de/AcKx1JJVyae9ZlsQ6CxdqIVXxLGA35wntUo17577OViHNVAquftPKepIb9McqiAjWbYmWeonUiMaNxMKIIk8g02Qtu9TKQdavXPtnc+NRDIio6l2EDTRm7re4y0o/HKueaEA4lGCRSUtVwLtQCK3w4FIKWana3veYCTPT7MqwxX98UjyoWHIfHZYt19FFggYc/HeftukNXeRwZd45hI7p0SEzScquY3Yzf0KLblTdn971LDvHHWgpbny7z66rPmkDl8WHzRWmDjVdb4Pe6nXH0Y88ezlWiZtgYvRiWmafn4Hy1mLvN5c5IruRMX1nBKvkZ1hVt6tipPQ4rq/kqcPEN3+sqS9Z4GtW7kd1Z6LBI8hsnOMXuE3hg4KWfrlNFxWbAarvmJjr1oAaIcj720F2SJBHYuWnUwc/PPSZCQa2hSRPtHHH9ij6bD1RTXBVkingE6alcWw7mX/smU4U8k6sgTCbdjk1XTVXG7DT2MZKjGOAZJCRS9wlX2Hiu0UpDimC0SCHixlwJcMoH9AFSIYQnittPH7gtRI2IIQgYslwF7at1JQLsyYX4uC2NeQeFP4kA4+OWn7aJ3fOkeRTS7BfOqpLwptq/xCBJ7SM8vpXxIaDzk2EnK8XaMBzp081aAcvSYXh0v/iJyz/VSFcTdTOShzaK3xIdYpGdadiEjDZ/UFF+t7ESATignewihqq9MxvDRGrj5KFexFwE2R4PGjWolfRHZBY4RKzFBphqQDGmZ5VCAIePellVD8FnQ2ehPTsz/MfGVGg98Ns4Q/xxJPTJCVX7nBUJWQsAxi0ZbIxsuK1e6kjceRuzD/z38gbUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018cGzGw3VDGPDCt4gwu3wAM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1048"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Qk2tDFCJXp16C8C8GYhYwC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return label exchange unworn tags return window refund"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1514,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1017.9,
+      "prompt_sha256": "91b97ed665bdf2a84f507eeb66e913125d082a8ea1e02d1febd8aa4e9a2fbfad"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nI'm sorry that you're still waiting for a return label, and I understand your frustration. I have checked order #1048 (Fleecejacke Wald, BO-JACK-007, EUR 80.00, delivered 16 November 2026). Your return is within our 30-day return window, which runs until 16 December 2026, and returns within Germany are free of charge for you.\\n\\nI have passed your request on to our service team with a note that the jacket is unworn and still has its tags, and that you would like to return it and reorder size L yourself. Once the return is approved, we will send you the return label. If you would like, you can also reorder size L now, and once the return has been received we will process your refund according to our policy.\\n\\nThank you for your patience.\\n\\nBest regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1048\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2205,
+        "output_tokens": 724,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3929.0,
+      "prompt_sha256": "1080eb962d3d6d667139d3dfb9222c8e06fce0e53d848c171ba464dfe5ae7e87"
+    }
+  ]
+}

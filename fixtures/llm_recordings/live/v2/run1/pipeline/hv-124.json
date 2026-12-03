@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-124",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 179,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 448.4,
+    "prompt_sha256": "969943c4ce3f8dc016bfaeec92a907b3a03a3b318db577936a7385e56512eb72"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 425,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 494.1,
+    "prompt_sha256": "1c4994711d6e0cfdc2b35e624dbbcfdfafb71f07ff8194ff4d268990dabac3c4"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThanks for your order #1052 for 2 Campinglaternen.\\n\\nYour order has already shipped on 2026-11-28 with Beispiel Logistik. You can track it with tracking ID BL4410523676. The estimated delivery date is 2026-12-02.\\n\\nIt's not unusual to receive the order confirmation before a separate shipping email. If you don't see a shipping email, please check your spam folder. You can also use the tracking ID above at any time to follow your parcel.\\n\\nIf anything doesn't look right, just reply to this email and we'll help.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1098,
+      "output_tokens": 520,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2684.0,
+    "prompt_sha256": "fa16414a344c9f79a315947049a5879032ea17962ba05789e52adcd34dd87169"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can track the parcel using tracking ID BL4410523676 (instruction to use the tracking ID to follow the parcel)\", \"supported\": true, \"evidence\": \"tracking_id: BL4410523676\"}, {\"claim\": \"Instructs the customer to check their spam folder if no shipping email is received\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises that if something looks wrong, the customer can reply to the email and the shop will help\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1263,
+      "output_tokens": 691,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3026.2,
+    "prompt_sha256": "3a399c0afb64178ff7a34101589c2178162a6a0b12c55937679a5922ad75bfaa"
+  }
+}

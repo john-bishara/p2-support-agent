@@ -1,0 +1,132 @@
+{
+  "message_id": "hv-071",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 328,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 631.6,
+    "prompt_sha256": "9f7655803e856eb3565b82c55d800631a98cc40488f25dbe13ddf337e434e850"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 574,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 574.6,
+    "prompt_sha256": "9ae61b6a4da63dba62fc7b7ccac13c6b1f71a279d4fa2e647af4eb32b3020a3f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSiAYKEAgUGAI4AUIIdGhpbmtpbmcSDHB5cjDPR3ksMZEp2BoMyorkozEQKu9Q7WCQIjDQM9QilchtrdEz4fYIhPm01mzQr+Ug8ipw94zvEo5Uf7lBS7drkBCr24Y2RcllLWYqpQU2tXNsptndU5YDY2JcQ5/lkHwii4Djl4ZYdUICNjvzCXg1VazHCAuCIsSRjl/aEZVkXXPNg5FIsveOWLMfPGONoLlxnNKAAykEAeW23OyaUShvyIYHUSyCkTxmZN/tGZmmpU9l9Sxz8lYKpwLKFPrb9PkoRSKjYX+6RnruJbNmUwAcZpQxCctnj70TX2pGD2l5o/UIl45G0wQUjCl9znSsLBArulZzyZudY7vjEHDEwcoGyQTzp4302n00Te9uG2XdO5YkwztX8cRI94Z5I3SXp07vu38FSqmHhLdNVEUM8Dcd4BON3vQbVcY8aq8f8udoAZye2NY0aK8uKXVePnJtG4SgMy6xNl9O8jAVS49tVWFca3ajdA8BRbq4U3R2GffLl3wpGFLg0SqYnY75FKJ0tFR4GRfED1FfLiJ9z974NI+UlzGKNQ3BwRpLEk3cH+o/t1I82w09JhrAUL5LDDLlcB47iQZyUOJuj943z/rMLxmzgOYq69enEghEiEMzMnBoJ4EzWXauJPrZxJB4lY9I7cgIV5Mrp560GZ+95Zo16C6QKc4gSy1l/2wmLGnET9X2hmzQV9uizdCG0USe1Vny7ymcS/0Tm5RRVPmkppPiBQ2MwJJ5Il7F8JZioH2llxaJIeCrkYn24zkLufLAg6Yrg25lY9pjNwHR8ueyy+Hn5DTh9615HlNTFrUwTwp63QsSc2EapbGJ3xntNQo1bA0vnsZtamEZpN2bTZCa9ZXdqJ1b3SOXHEhgz8szkuJJpNtqMC5xVaDnqH9WJAg22YUG236EGqdQPRpEBw2iFVT3oiauwCO+NeMtAxRoPg/sYZhH+5vevnGdtRgr5TkEZv84sQmnqlbjV8E4NBaDT5Fk7sCn4A0XRl1aNl1eAgKi4pexR1hVGhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01WtRwQy4mJJmciDZ9YeYKMm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return packaging damaged outer box refund condition"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01WYoef8fE8X7VQju65CExQa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1038"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1451,
+        "output_tokens": 170,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1159.0,
+      "prompt_sha256": "6dd5294caff176e12abfe135f3def05d5698d7b734ef628bc52b69f2bc076199"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSoAkKEAgUGAI4AUIIdGhpbmtpbmcSDFRAaFHe4yS/uiTtsBoMdIHnF9SrPjt1SDurIjDk0kR2vl/74IUbY0STzlALz/gu5gAv9vwqZ5pSVSdTMvhIQdzDG/PUtKn7Gqkmju4qvQjvoRybRKOIVzJndzqF7W7LDz3/pkUYbmc4T+hXd0Y+sNRz1Jp3Kmaad/lOiQqznFGYbkotfal/h9KOxjYxQ6N9LgFkull4wkBkLSyEMjYoE/XhuSZzYENRCAyt2/HqSVCBuhQH4EWS0eAiappsLz0/6xYkYDd6W3XF41pypi5t4s4JL4vX9I0NWZ4J5a6ajM/sUya+NcLgifyEbkc+7W7HeDIEOqLNIcGopcLPE/oNgE/j6RPjgZPUMZXt3PHR9aYxJ8hdeMkIMwgG92j9swXx4I1tnmc3NqxMmTuahGpVkyN8azbfl1bqScecBpvSThc78+vPJrvxNv74g8KDLh5NiYXc+OAPiDSNkBJEf/5hclQqjNhBQKCjvIvpiJrmAq5ZPXDSjhBCvuPJoUVGABBccmP7zsKGhhk1nd9AcRoMdbB+FimHsrm5174zGViuSz9hOtpO6B11vZTnkYIdyz7hk3zuZhvoT8AcNmKX6Ncg80q7pVkneDZB0gtd53Qxv/ojLNJKats/aNp85BObo4fT/6aJleZFR1ZJld9S+092ImeCa+s2cNqmBaFEDHf+cc3W1AMaenbyQ5YATBveHtweMvV8Fxf0f0odBR9DswN1dS2h9gnCn7QRRIMeqlox1Vd9JpHEF4NeaAKx+sMM9bEjT0p2++D+lHHVszHnVS//ZxzfMAZec+Z2yio2chJqDJgL0RYUQcfdtszl1BKZ3XmewK5SInhO3BCvlzhDf64P1QMjPYIiVb/aBtFeioNyWV+fiJ6vWG2eYSCDM11JPGnWo84kA89adAtZI+CRGXdLHIy93mmdIb4FzKJcRkU5BWJjMWxhUSFFi6YR+LDZWvggU/09332NnL1mUoT+PtzmEyntMGqQA7hfLZICTyxVS9avkPh4E3xi7VT6k0C+0CAo5nz5lrYbEf7SLny1OTkxgtVtr5gS6rRcGE/Zh8UaxKjs9HLl8oFiakbPg+D1GxKzJ5MTXQ4mhPigP/KCHeTjmFBe0o3iM6a2JmP4uSfrvDtOk9KFoMq6/cbWZsegL/2Km1mKpybPMYXSUsnl7igaEKwjWRK64M12VCe3WZarJ/Pag6PGg+BtQFDtMlqFRb73kOWMnpQ6rPoLpq0zgUzU3GXT4B05EVGbz4h7ZN5nwlJFhQ2MTFH0w1A5n/kHhpDVCDm2t5QuiyYA3QouhIgRqqN/cCUxdljE84djH2IF3yV8OxinGXTttG+1o3pmOfy+aiIsFOoprEvnHtsZGbFI61nwCamjSGJUmGUq159KxD8Sz3AvzB6v62E61Muwlj1sOgrb6BwFflAkIjQzokGWffOHg+vM69SOvr4L0ANqmUY+UXLr3T0hast+BvAPFxgfCq7qAdwrx3HRgJTQs7IA5rtzwickivXM2wt0oaiacGRM1WijGOo8EKis+5SZylVnD1X9/UK/yrat5+k+5RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_011vaEz3eQYikVdrr64W5kDR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "original packaging returns unused complete"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2191,
+        "output_tokens": 223,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1480.0,
+      "prompt_sha256": "d6ced14f96b29e19e2a735fabf92b5024643805fe458bab58c43d3eb780fb0fc"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message, and for letting us know about the squashed outer box.\\n\\nThe damage to the outer cardboard box does not change your return, as long as the Duo Cook Set itself is unused and complete. Our return policy requires items to be unused and complete, and it does not set a condition for the outer shipping box. Since you tell us the cook set is untouched and still sealed, it should meet that requirement.\\n\\nWhen the parcel reaches our returns team, it will be checked. After that check, the refund goes back to your original payment method. Please keep the return within the 30-day return window from delivery, which you already have the label for.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1038\", \"amount_eur\": 45.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2674,
+        "output_tokens": 648,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3448.4,
+      "prompt_sha256": "5eff8166d42a8b266aa00fa224d94b8d85ec47e32a059ca3271158d917cb5a4c"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The damage to the outer shipping box does not affect the return; the return is accepted as long as the Duo Cook Set is unused and complete\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"The returned parcel will be checked by the returns team\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"The refund will be paid back to the customer's original payment method\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Instructs the customer to make the return within the 30-day return window from delivery\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery.\"}]}",
+    "usage": {
+      "input_tokens": 1415,
+      "output_tokens": 1093,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5132.0,
+    "prompt_sha256": "a246efa463d706397451826bd3118138201bba8496f41298a3f95613a84473d1"
+  }
+}

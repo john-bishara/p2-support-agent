@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-152",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 85,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 808.8,
+    "prompt_sha256": "85ebce35464a5524b65b3ba52dd8381a244493c9323c28cf2dcc10dc70929c31"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 494.8,
+    "prompt_sha256": "6ab3ab0523e50bc0d3e1d4cde0866cbde4240efdb5a3ab9abade94775b02f06b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1043.\\n\\nLeider kann die Lieferadresse nach dem Versand nicht mehr geändert werden. Ihre Bestellung (Trekkingzelt Alpin 2P) wurde am 27.11.2026 versandt. Die Sendungsnummer lautet BL4410430017, der voraussichtliche Liefertermin ist der 03.12.2026.\\n\\nWir bitten um Ihr Verständnis. Falls Sie am Liefertag nicht zuhause sind, können Sie den aktuellen Status der Sendung über Ihre Sendungsnummer bei Beispiel Logistik verfolgen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1170,
+      "output_tokens": 649,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3007.3,
+    "prompt_sha256": "34da956b559bedc0337c1004cfbe24a6564d40d835b4b2e4a871f8da0904ab7e"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer they can follow the shipment status using the tracking number with Beispiel Logistik (instruction to the customer)\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410430017\"}]}",
+    "usage": {
+      "input_tokens": 1371,
+      "output_tokens": 590,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2814.3,
+    "prompt_sha256": "cc0232d0d307547be72898bd850c6f20ebd8aa020c93010aa972f9005b98aa84"
+  }
+}

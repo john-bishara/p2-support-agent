@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-111",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 156,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 521.3,
+    "prompt_sha256": "860c43a822239cc416dd1b1bac2a983b668f632f0ca69e75275f551c66210bb8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 402,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 513.4,
+    "prompt_sha256": "abc7f172d28d6073d663c763e1893ceba37125af290cbde3fe63298e7fe59b86"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Zum Gewicht des Familienzeltes Weite 4P liegen mir leider keine verlässlichen Angaben vor, und ich möchte Ihnen keine ungenauen Zahlen nennen. Ich kann das Gewicht für Sie prüfen lassen und melde mich dann bei Ihnen. Alternativ finden Sie die Produktangaben auf der Produktseite des Zeltes.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 766,
+      "output_tokens": 368,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2598.0,
+    "prompt_sha256": "eda8c19adec370d8842d706c3fdcd903b93662b0cdc8d838045eb6b725be7018"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Will have the weight of the Weite 4P tent checked and get back to the customer\", \"supported\": false, \"evidence\": \"\"}, {\"claims\": [], \"claim\": \"Points the customer to the product page for the tent's product details\", \"supported\": false, \"evidence\": \"\"}]}\n```\n\nCorrection: the JSON above is malformed because I nested a stray \"claims\" key inside the second entry. The correct answer is:\n\n```json\n{\"claims\": [{\"claim\": \"Will have the weight of the Weite 4P tent checked and get back to the customer\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Points the customer to the product page for the tent's product details\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 1067,
+      "output_tokens": 446,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2202.4,
+    "prompt_sha256": "f9a20166ef7b3c9f9a8d792642a0f4558a876ab45e95e566a774e3eb137fb182"
+  }
+}

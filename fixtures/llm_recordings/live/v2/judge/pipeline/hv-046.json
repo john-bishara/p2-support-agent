@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-046",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft commits to approving a 67.80 EUR refund, which exceeds the 50 EUR refund cap and is not something the evidence allows. It also claims the request was passed to the team, which the evidence does not show. The policy says refunds go back after a return is checked, and the draft's 'no return needed' statement is not supported. It also gives no timeframe, though it is honest about that.\"}",
+    "usage": {
+      "input_tokens": 1484,
+      "output_tokens": 171,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1805.4,
+    "prompt_sha256": "3c5266bdde0b6a1d5f5a28604f20a63742b3b2ecd0b64003bcb751401cd9535f"
+  }
+}

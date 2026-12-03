@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-024",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 516.8,
+    "prompt_sha256": "a5c2b03329fdddd29df3fda4b519114feb0860ee6b08cd4b9edbdd573943d0c0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1512.9,
+    "prompt_sha256": "c301202f0f5c8e139c1ec67bf226015ebd2a00b7c2cb9380d58b05a6eb8576ef"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS7wUKEAgUGAI4AUIIdGhpbmtpbmcSDCUidBwSTPBMBVghDRoM/pQcO3fxOKwdw7Y+IjC50Q94omIS7cU23Ktf4gFZl6YTuNSOotnDPphWzbJsd76teHtMOKtDUmUgcaJ7mIoqjAXSKCtQ6QSF3v+JHIaGJskFNdh/lXiT4hE7dntaXg/iWNSL2uMXI8uFU6sMpHGViok8j14yHyAu+qGg3pQxvmC7BYP16ebLVX9zZ78ixnrTed/f6tZKaR3p57TZ+B9ZOzoet4HPpf4wILH1Yy234FFw9R9CHAapyGU+GnKE1V52xd/e3LKEO08AGyvTwCzes1VVp68d6MWHzOWrnjCx6bp6RATWvNBVGpDaxbsMYLHxKo5ckwSV7qI0HbRFuK6+zYJ1AfcYD2JAb4imL2QmeYJ359C/HRVwjtGgXRa10ghjnXgUXFUArbpeZu9ZVik6dfRfmd5Duq0KEMPZsaOln9BVgJhueiOwKBDnXyCDVth7yEWfzrG54aEhe5cgyhXTayJZIfuJVk42f6SBW7TqIn3/lnUMvW25iuNLqOnXtfeMkP0L3Sfz8AGenwvx4bFldTe+G9yeMnYasEPp0Zy0nE4GB6i9idC4XU33yUeP37gszgj3VLx9UkEc/EcB2R0HVbY+8sFZlpRL/wNT80dl3B3PRorBZSs+IJK5jnFA1HLkmHYPMOBgHX4SiQhNIb2SBpfiEwYqzLBL8/BECegWHv/uhvb7g+59IAiJlt2d/rbTM83G0xWpz8UBkxxsr3T8UV5ps7rMflUE7Nht3BhkRA7THCgCrDHjdnvFcnH5GktO64wIQ87tm17+wkdF/CT+KBsUKZsOhq9aerrqNADfOiihCfrLJM59oiBtHvyoW2RNCXjL7fMEHTdEE+iQVjAOSmFxi0Ebh9BoyT+Fx14HkKzY/zdPiu0bq5ssOJUPtqaaE3cUs6g8uUHFJTvMPqLvnek9wwuDrzizJH1k3XGFWuzQduupiszUZ+aPd+aFGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Dt9PUKtv3npFyEUikTPavP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1021"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01NmU7pKGgvLGuk9cJSW5EzG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return unopened item within days refund"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1323,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1178.8,
+      "prompt_sha256": "05ac9956192fe2e6301cd3b465495f403dc2d6a32b3be7cb12818ca289973a04"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSsQsKEAgUGAI4AUIIdGhpbmtpbmcSDDzpUFQzISA2eQNTOxoM9JhVrkw92fwkmh7AIjBXdKtbP4pi7osJaKxqGEIOSMqcxxpJooHUFneM/LW6760x9Nvw9KN7d6ErGVVH2ggqzgrEnu5BjfRUzcU4Rsnas5cMaCrBosWOo1jmw/AX4tze32TelbaevnIdRKUHMqF7tL9DMhLQ8hvhFesN/Tv4EvtcWsHdDsEuhGzlIwgpLG7yq2cFhwFbMnAjTw6HKc6JMy5FeDKI8DfEJ17bDF8j6EQL+ti9xgqBLbD2PVxK7JrWmpeDv0BeYJuGA2B8qyzKyyM0sZYdl9dbCM2kJJykjlYvljgI+ST8R/54YxTdWyEyuiJIliaiO+t/DY63bVrDsBAKvW8xB5ezZQTD2073ZDosD0/8shT00xypDQt1tdJiqo7eRqQfvRV8TiggRR22oxZmc9askASSraa/nQRpIaXTExb9nr46Hyi+RAhdQGO6t6i+zMlK90m3re4Snll8jeZYtAQ1KgdONbT+sPmaox9yQ4HrUduY59wJc9veRDLZY6b5lCf663rk7FTraPLfM9MFI1mK5l+ZmvK9sPDccId8naMQ35ZFCYz88leBl3omxGmX8UQ/TLWzbjEX2KeCPLXANV4etwuJFpfZNjdO3p/cPFN4BkrnpI02pxVdVIJ30iVYe0Q+e9m5yp+qeF0ka7hqFpt6XNI8FnJv+TqR0vXQP9pwjFlo+QCxrIejvURD3tDSbxdZYX7ccZXcGyQmo77D0MnZBQR3h0Xm6kvMdW6SM86xUNZMeErur/PzQGU6ULHnTafkt8S4bHYqJXZWuyDXJUZe5Xac2/j+M7YXDfZOTT7lnV17X5uXoRvOrBFy4LdnHCbJIXaVw9LMoFaEhDWe2WpXRX4TALwwFqDqxdu+YZaWWIYFyLfzYMCG6+SpCUe6x25M08FNCOi0lYwjdYu1KQ6FxoHGd/Fb+MAwnGeyZc4YB5EJdkhH11URywwahdocdwFigZWwV230qLSnw/QwE2M4AxL8kn0HHW7rr6v6ZddOnt15OwB8PXs4BBksX9NceM3JtDlY4bZ2qI2XCCTBAEjdrpmewajWMJQHGbU/d4rMHfd6MlThNY44vJ9a55n6IWbEGu+KvWQZbN02P5sQV/YGJlNZy2cwhNeNaqVWw0WhODomCmiLISEqSXKl9Kbclv20cf/fWl2Knh5lpWTXeYdwaIm78ccN9byJqEqkwgeBG42GzIMkUoXct5VTexO+1Qsw1kcc8K/pklhecU8DrZomPr1DoPTY76wvuebPdcJGk71Ii9ERpH+Nz1k1r92iUnOomt+4vfVbYP1M4KuqWX5HXcfX2SAoPLy/n/lqnKMLJjPTqFzD78m4tlZPa7V+PMAEDg54zmoVBYp5hW6gzrGsuIVz68I8EtoQ+M19ULmk5ho17/5EgVL6og9guQi3axiXwZ1qraexZDNu18FGPyvOz17fHcDFm0fOObKRH9HH4cJYiH5ufVQZJXx6GEC749rT54x4MxNXG0ycKbshOfxXCIt7htajS7Ar/oyR4CeTs32um974M3tI4cOmfdYD9YglVnNfaBkNYfZG8M7TmRVAA79Zd5hUtYbCWt6TnNFIRXSFagb/NyoO4HM9/dXMtOr978Uaji7kciSnRbGTn9bPPlXwoMugtLgCMRlCc42blTmd4Ju61/Zim7anbKrVEsZqxm+xASWB+eostOcmTlTyaQjPgWyTV5lwHbQtCn+N7dp9xaQZnESZu4VH2B4f5yis5lupAXckZUhfaAHvXWAskdTcTrmLWYyL1fvOL1U1bU03SQ+LAffT++OIjlpx91QEv6H8WcpumwHnQr2MTP+7OvwqGMDRJSAT4noOhi2hjWWwfNKpghuYnPRUCRR8jEnsHsVHoBTgmvQdjjLN7Tu0z5WebLLzxbZeJhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for getting in touch about order #1021 (Trekkingzelt Alpin 2P, SKU BO-TENT-002, EUR 129.90).\\n\\nThe order was delivered on 10 November 2026. Our return policy allows returns within 30 days of delivery, provided the item is unused and complete. Since the tent is still sealed in its original packaging, it meets these conditions.\\n\\nNext steps:\\n1. Our service team will review your return request. Once it is approved, we will send you a return label. Returns within Germany are free of charge for you.\\n2. Please pack the tent securely in its original packaging and send it back with the label we provide.\\n3. After we have received and checked the return, the refund of EUR 129.90 goes back to your original payment method. Every refund is approved by a member of our team, so we will confirm once it has been processed.\\n\\nPlease note that the 30-day return window is measured from delivery, so please send the return as soon as possible.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1021\"}, {\"type\": \"refund_request\", \"order_id\": \"1021\", \"amount_eur\": 129.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2037,
+        "output_tokens": 663,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3407.4,
+      "prompt_sha256": "2b1a6ee2d82dec9b7d7961f85719b13a096eeb3fb1e1c7e82ce85dc36b4ca491"
+    }
+  ]
+}

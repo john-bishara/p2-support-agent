@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-168",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 240,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 461.5,
+    "prompt_sha256": "091d51b8c64fdc70e887d111c45d4e0e9750a4ed9035681de14964ea00157812"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 486,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 468.5,
+    "prompt_sha256": "573ade38e1103f14e2e44380d16c15ec4e9c89f7daad3dec320a1b6cef69fc1b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Bestellung #1004. Die Lieferung wurde am 09.10.2026 zugestellt.\\n\\nSie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Für Ihre Bestellung bedeutet das: Die Rückgabe ist bis einschließlich 08.11.2026 möglich. Voraussetzung ist, dass die Ware unbenutzt und vollständig ist.\\n\\nZu den beiden Kochsets Duo (SKU BO-STOVE-019, je 45,00 €): Bei einer Rückgabe der beiden Artikel erstatten wir 90,00 € (2 × 45,00 €), nach Prüfung der Ware. Die Versandkosten fallen bei dieser Bestellung nicht an (0,00 €), daher werden sie auch nicht erstattet. Der Schlafsack Daune -5 ist von der Rückgabe nicht betroffen und bleibt bei Ihnen.\\n\\nSobald wir Ihre Anfrage geprüft haben, senden wir Ihnen das Rücksendeetikett und die weiteren Schritte zu. Bitte senden Sie die Kochsets vollständig und unbenutzt zurück.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1004\"}, {\"type\": \"refund_request\", \"order_id\": \"1004\", \"amount_eur\": 90.0}]}",
+    "usage": {
+      "input_tokens": 1385,
+      "output_tokens": 1159,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5593.9,
+    "prompt_sha256": "ad5d4e0f9b15cbb1bb2fb52a4183413c4b686705503d8458fed6711281fe998f"
+  }
+}

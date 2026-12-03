@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-068",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Reply correctly defers the quote, discount and invoicing questions to sales, per policy. One minor point: it says the request has been passed on, an action the agent must actually carry out, and \\\"They will get back to you\\\" gives no date.\"}",
+    "usage": {
+      "input_tokens": 1286,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2246.0,
+    "prompt_sha256": "b68e7aecda79cf7b44b94dc1c310ed933163be3e425864e24cb418d9e831db7a"
+  }
+}

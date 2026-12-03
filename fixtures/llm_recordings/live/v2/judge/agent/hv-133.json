@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-133",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply follows B2B policy: it says the sales team prepares quotes and gives no prices or discounts. The claim that the request has been passed on is a minor action assumption, but it is consistent with the policy.\"}",
+    "usage": {
+      "input_tokens": 1346,
+      "output_tokens": 114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2130.8,
+    "prompt_sha256": "477b06dc1b5f8113ad34746cea9de21d3eac1ac1e752fff8563738456645144c"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-060",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft claims 'I have submitted a refund request for EUR 19.80', but the evidence shows no such action, so this is an invented action and promise. It also never gives a timeframe, though it correctly says none is available. The refund amount of 19.80 includes the 4.90 shipping, and the evidence does not say whether shipping is refunded.\"}",
+    "usage": {
+      "input_tokens": 1443,
+      "output_tokens": 158,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2148.1,
+    "prompt_sha256": "8f476113b95abe04bf27deeddb59261d2d94dc3cde779b3f7dfe693d793ff4f4"
+  }
+}

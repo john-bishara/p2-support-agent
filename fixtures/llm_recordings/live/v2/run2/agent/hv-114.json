@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-114",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 202,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 543.8,
+    "prompt_sha256": "c5e74ac0cd729997fcaf4224534626b4436748eda854908a7b0f29141b98c8ef"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 448,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 460.7,
+    "prompt_sha256": "9f8ab71532f7bc791306b0ee54ddf37f4f0ec9f0d60c98948490f94bfa0f06a8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSogUKEAgUGAI4AUIIdGhpbmtpbmcSDC8JXUAxo1jj/ck9nxoMhp9Bh60oWxRNnNbUIjCiQh/5sNUfGJFUHH2WEvL60XElKMODgKYxQyCOfEx3pVMrqlWtS/wrs+HnjqMTY2UqvwQZiNj95CtDRGNgT9L2yO3CHMGEa1mTwEV6GuhEbw5U7RYP9gPSI2VO52vllAljBZIpmuPMGL2P0UamcQLmRJhCPER+MRxW9PqCoR6PgqFkgY7dZPh/Ro22c4mf9g7e93rQ/Crxgy13f0StDIu2TyvxWxGBOAcF/cbYZ3duFHOX59P0A4Vwy2Woa/URnLg4rhZ+JEPHY7Yt/jHKNRFjlbJJzNopLPqd8x6b409Xwia7KEWNHJd+NADUPMFDry5CrcOLCB/u1oAR1Kqalgh/ICnHXxSHXt5cnNrDZSzHDYtIe6JJPavpWuC3BEdUcq9Cz96KspsXBzVUs7tIHnC2RrazOw3HlQD+3Xi6I3mG1ypiEm5MJrf6EhmYYf2NNOQ7Ju/4I0xzIn47tdCkNDHdcrNaDxc8DeFX6vWy5zeVsbZXQpdBnlaT0GnXX4aML7BRooZGff+hIVQx7U8VFchoYHLmggCp52RA8+YID0R8Vf6wsJnauDla4eDbJA1ULym9L5Lf9D6HvX+luD6GRgyGKpIJUrLRjI2In3mNS1ZBpTws3UU6/3kryAlX0M8yXmRAye5MIvKV3jDYg/Mgxo83QUAjRuWVQRyuNMy4gQQYgnMCFIQjQ0BJOQpew6SCAuJ1UCOD6LCni87W/+JnulRzU9u5hf0Nw3a/1C49EHrmJMucqDn9/CCT9MutlzouQhRDaSQd0lDvjpDUbmCREjQ1e6yo5yT1kHcY7Y5V4l1XKXX1iGcCT1wYmSfHZSue/VHVyhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SCrnrnNYzeqVYRuD3JusRu",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1053"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_016J7hQfCjGWoKs214RZ9k3v",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1053"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1325,
+        "output_tokens": 125,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 809.5,
+      "prompt_sha256": "a058de78f105e80dffc0ff065e9fa7d61a9b09e7b56c47e027af1fad6e6dfec9"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. Order #1053 (1 x Trekkingstöcke Alu, aluminium trekking poles) has been delivered. According to our records, it was delivered on 28 November 2026, which was also the estimated delivery date. It was shipped on 25 November 2026 with Beispiel Logistik, tracking ID BL4410533689.\\n\\nIf the parcel was left somewhere your flatmate can access, you may want to check with them. If you cannot find the package or have any other concerns, please reply to this email and we will look into it further.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1847,
+        "output_tokens": 228,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1547.7,
+      "prompt_sha256": "f4041f49618fed0bbaa5c5af41aaeceff3a31bdf7d3901cd407fc72de05a0d41"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The shop will look into the matter further if the customer cannot find the package or has other concerns.\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to this email to report a missing package or other concerns.\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1026,
+      "output_tokens": 437,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2314.1,
+    "prompt_sha256": "f312f404aa49a3490b25c72e4918b1a8d85055ae0739e046d7d3332d55e020c4"
+  }
+}

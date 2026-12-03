@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-126",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 260,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 505.8,
+    "prompt_sha256": "aa414f658befcda5115c83af618693b21521773ce5d55867d98c955f3356d741"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 506,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 480.5,
+    "prompt_sha256": "44d96e9600996121ab28e231829595edfea0cb33d403e5becec310927818b583"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Rückmeldung zu Ihrer Bestellung #1020 (Familienzelt Weite 4P). Es tut uns leid, dass das Paket so viel Verpackungsmaterial und Plastikfolie enthielt. Gerade weil Nachhaltigkeit für uns wichtig ist, ärgert uns das ebenso. Wir leiten Ihr Feedback an unsere Logistik weiter, damit die Verpackung überprüft werden kann.\\n\\nVielen Dank, dass Sie uns darauf aufmerksam gemacht haben.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1384,
+      "output_tokens": 782,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3812.8,
+    "prompt_sha256": "ad8a5c0689b12846b7cdfbf67b63a250faf4cdad74c6cd4993311498dd255b84"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Forwards the customer's packaging feedback to the logistics team\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Promises that the packaging will be reviewed\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1422,
+      "output_tokens": 354,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1910.7,
+    "prompt_sha256": "d26a5057ff64716bf8a604c14e12724ce9b90440dbbff81188564f2fb95e50b9"
+  }
+}

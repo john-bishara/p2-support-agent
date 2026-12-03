@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-064",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 211,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1513.9,
+    "prompt_sha256": "61f98d96e5b3fbc753936bbba2e3875e1a4d15d2e86c30ffb7ef1e12dd8b4ffb"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 584.3,
+    "prompt_sha256": "3d645503f3df210b02fa06b861108779cb9091451f91c3d7f97af4246bdae50b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch, and I'm sorry for the trouble with order 1016 being cancelled.\\n\\nUnfortunately, I can't waive the shipping fee. Shipping within Germany is €4.90 per order, and shipping is free for orders of €50.00 or more. So for free shipping, your order would need to total at least €50.00.\\n\\nIf you have any other questions about placing the order again, just let us know.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1103,
+      "output_tokens": 663,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3443.8,
+    "prompt_sha256": "e8ee84fa7beaa64a61040ef9416340e3243b8ecfc15fa22cbafd218022a50612"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "message_id": "hv-067",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 318,
+      "output_tokens": 88,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 842.1,
+    "prompt_sha256": "e39d29d730298b88756ac119ebec415d0e2808f52bd137a00202030c3184bcae"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 564,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 511.8,
+    "prompt_sha256": "aaec5fd5492ad596030064ab766f91efc19048025d694cd8e134fd928541e0c0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSpQYKEAgUGAI4AUIIdGhpbmtpbmcSDLO8zFwIG81CvT0QehoMxR3VnFpyYAGfKepEIjDBdvEAXzJsaPYfEzavIJMRrJFVy36KXtbD092IU2nGCuFgKkIZur0Rf7LBuC2GlxkqwgX77BFqAjSZvt3UDImHYqUltC+E5FzbtC6WoF2oaXDl5Jztk0zY/n6/hTsdEDNXNO82hNXB9mwL8DYV/Y6bbwvQG/f2qE9vJgmCSyovHA3QaC/XswoK1AhnGfhFCUqvLIG6YNIKrWiU1DgmLUOGK/+oqTmamP7W+8jSGB2nU/rVolXWc7zvVH9GNqUcVPWJfw72U6yLifyjZd8boqD6YQKxxImgFxf1+szD6u3bqyZY4cKrZuM7wu33g8b7/3gAt5kmnTo8WEE3ILaogoa+sDFvzfDl77UeAYg7u0dorhESQCMGfq3NRPHBHc6z7N/I8eB+NznHzhx+e7qqryluVeikaTkYzhkTgEmpY7O3JmnGT62BU/42ksEYGLN2xqHaZjf3Rd900Vk3/OJjz/QnzWktdm8MkgVDa1hjOSpS7vpjygixxoSbTk2efnQw0FMwVWy01NH9oCaEG4a3ujJht5peJjOXKc2SuSJb3JPv2UBlJDjWycCxlBeRoOFgRYwQviizwbNZqKnqHrC6OewWhOmMrJYZCJCc0u69/x66nt+eYBFU0zv8lxCCpHx3KAXrX2l7iSYc4p8TQIcEpsD/3t0gzqrGgUXDUf5oUzc8kZAoCuOg9phZS6WMJF7dZZpNdKz7ShCvxsRnS0+GucocKiUhzYLgz2HvaFzLoQuFfRGiGlt4WOoX2F9UFBuaUpnbLdohr5RzT2Cj0+Es9huywHNkuYV6dG+S2dEwU75xCIT2x9sVGHN0jhP6XwdiFiOGkXp1GleaobtltvkQtGQxpJAefIpiQ6GNonP6O1JZ6PBlrjBG7tIp7GjMrIBF1UI6xouwpScsQfRnKw1lFylm3QkKzy0gSfVoYYcAMEU5XMpIwBIniHoJBikC0N3dPzLV0Rvc7vybi1X+hn+iE5biFmtUvVDtknZX1S0+hgoMXLh8Bzh9GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01D1UUZ5Vz8UHZ2Hdv5Zy79Y",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1441,
+        "output_tokens": 136,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 885.5,
+      "prompt_sha256": "00872626d13cfae4c2365dccc8861331974798254b55bcfc742173cdf1140e77"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01DRQ1oJMTVqD7Hvs4Rk6KGc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-PACK-008"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1817,
+        "output_tokens": 55,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 571.9,
+      "prompt_sha256": "e342391ed380fb80ad432520e33a4e772a32599d7cfae62d526451154c724e19"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjQoKEAgUGAI4AUIIdGhpbmtpbmcSDNw4qVLa9BTNLpbKNhoMOpodl6eDAh2+NzeDIjD+3B/bWXfWJFqTwbkjMiKpvPtEpcbpyuOJDxOAcloQ3P7I3RVHzex71mMF5Xvn68gqqgnhk17otiQTZTfltqy+u3Fsh+r2axPkKoWrCCorvB9uUzYmEsTJBcFspjBWjiiMYRPZMrRijV2LDkh0GsoKfq2mJtZLYuiAqqzjFB9ZRyhN3G3S3uk4tjaVFyCYzjkRdrGumfPkCNKinRe24IpKfo3Ez1MjqGLVjZObxKisGyzN06SgTOmTUp3/VzZ+2cVRXEIfeTM8t7+6pbC031mi4Sxat8LWRVHaLu3kMvtYYrfyaI080mso13fFYUAd88m6bEz57qu4W4K049cTQ171h2iD4iPeTEMYO4PZ2t5lFD9f1gZNaGJNFWeSB3LTtpkWNxCG1AvfBMROzxWD9J1YDjmToZ802C7IWfHyhwN6wRlSCJAos6mDTIoRzZOz7tnHxmdcdbXn4098evZZ5CWUJishRipStYKyj3XOiRqyhIZmSwJlP8VN5M/toX+4DyKk+CSQau1nNB/EMovU9v89oegBtvfi26yDfjR8w1CJ2NhWllC5sxqYI4Vd4RkbPsZVynE1X7C+Xz31c6S56xYVR8TtnJScFXYm7oBx2B4uRZmpcsFiBvCj2FRYmWT+REZ6cq6mP7l3LC0UG8aofPbiC3R0Ka+GYhRd63Hp9nUVKFU7ZBdroIgQy8btJcpji7BhYV87B5yy7DqLNcXMVZicMCK7//W1mznVfaFARLGiVaXAMVQIV9S6egzSomf82YHjltATnwhOBB56fJeelX8OS/x1ahtFIKxUwlmHaw5Y0FY3ArWwWokUr7b0ON2w496K5CVSuDsSQWpBZFx9uzQKZ8nZM+YYQAyPhTyCD78RiZmWi1bC/3fRA6cGgdmOToZFOpsb8Klu/Zou19MeGJNfqpxuPXSZlvrl04Xvvua5OeBoewNQazDV3RJWnZ1k7cT+Q5NErLz0+R160EpIN3ujRx4g+Th/P2YPlCn83JvfHipsOvIAn5JgGWE8XEMvWIUurYY+30rmIt9n5+35lmXfDtrzeGALYAG2DXCyQ76vRsTZJuctnoCpDVZkWCbMbJjDxHZ87XwWPVzdOVGo1298eknMEXuTD2N6IsKCMJGZHwaHrv8Xc3dkbdsj35x3gtQYvNefPKVW6BGPLGXBqkwsE1EAJ6pqdZXYORJHgrjD3NlfWWPduWYUJgTSaRJ1KE18MGqHAy3DaaiNGULDZTTELgCsvoIfNvWhzmQSSq8BIZ5zC93Yftm9fek9fTWEO0ghrag29crOA1PWFQvGxxG5nXBCPpnN1HlS34KVENpozrFBC6kf42SCcRU+UswjsbLSR9PITy8dkQ/1jmv1WD76iwuCwtbFASf9NXyfde+gujryDV7i5qS+g2+MBHeJh30BMOLD21kRXEUlyCf25mfULqLbAov5W13akkXHcc2hMZuPHCMHIzEd1lfigygU5vi+WO9y0pNGGPPOVHx+Dqv0udKB13maa8aQI+xFF058mOTnbGgontPTHar1FO/RBwrHLUU4m9NTgXWG6fmzpkOwQpFgvPVyUtvt1ORCv7rDXf+Xb53a1DvbD+W5aZyPGXFPwV9B+d86OFvHiS4TzivX1SeSx3nOnZKlzLUX7Jk+w4YtWcfWe8i0wl6R1yoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Vq8KinQa2htasCsGfrm1rU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Tour Backpack 45L hip belt pocket cabin luggage dimensions"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2006,
+        "output_tokens": 281,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1701.9,
+      "prompt_sha256": "046a0ef54649713b1b5310a0118d8bd2c1f26ef448f9861ca81768a28ad9c505"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSywsKEAgUGAI4AUIIdGhpbmtpbmcSDE63WLCw3nd17wkuNBoMY9FQQTSGSKV60DslIjBbo9hnz0YPRvavbqY/lRrZc03/9zw7lDVaRBXzZTSSlDlFvgyHttdVDJ9QOcCGT/Iq6ArrXraGLlvDZu9NSzK3Z1AkfyZvjeRfuWrLqwWZBTZ6HZi3LbJMVZBpM39MkBT9a9KjUGGwX4b/jox5zPLwzMjZr+5scrqIS9dZ6U6qThVU9CqKyCr8C7SxQGDznZU5P7ez4IRu+FexTKf/PieTsJ4AFi4QTVpL+na8RkELr52/oTCZKnDQsRjMaX8qYJ7ZNDd5FpK/HeQKEvKifnT8TyG9SqcEE1uMHOPtf3T6LJG5VcMwp8ootxuil2QhTvVN7l2HfUgqFvTGT1jT/+BxvcNSvXeZDyd77SIS8zfIwnQ9uAkAJYmeDFBdaIoudqgo6pxMp6KROSU4Ki4x7wyQxLoJLOLZ7HyxE/kjquzLvLoOAXjce3SmlWYfv37yXkB4zAeumFrWa4QHVsMG23UTqgNAXuwZejXGmubhH6Bb7Mo+a+EUyY9B2Exz80v89+KxCTdGn8pgjGirIZsXzw47hz318pBb6tbx863k55/XNn9czymWTdH+WHk6KL5rZWWLNaoIa29qNLI+mDoDqPTfbN2UerjJAstQan3o2Hhg8BH6gsJHDpCWc3dvuFSNm+uyJX3+OSwIYpvOHWAla5Hrwu0l4vVxzkSS3TW9qz7x7crkcjUcIIZ6hAn9u0twcp/snLOjRAeYP+yYhOvdAphkZg/PmAqvVdOIxqM1Mnle4BsIJ9P7auPY8ReIdtmA+HTrLvZuZuxIRz7NaGsEobgXMec9OIiVoin1+iuZ4yMzO7Plw0ND3ZTqHFLgnaLGOisAMzrjBHkXY5aqztPhjeg+YsDLdJo8k0App1uHJPMeL4K3OW+tRoHkw8LVHf28QMOPVg/dgiFKv2AP09aQtGiq7LLwZXNZOJ07+UE0ZWu3pYfHlQaCxD9Nf6EqFVcPouWgmJ2qXxriJB5u3dJk83gioHcrGMa1gQmF/R33mx+1gohQvVu3PCFdmuWXpq4QvvW4Ciyjb0yi1pUYGUTYGOTWh0lwrh2zVxYkpbByr4X4uqo6nvArQcdHcqRvbXZV4p1hWJkTSLcGsMRWAvHx8flv/VvlS4d693zZwG8GNp21agQUiEoBfvibVA37cLtr57Cu/hXzvYWh3z93uwjHlBomDNT35dLtXCkzraVzqqHBFCTfEnjzbiw7mZSojONCdWunrFq0lEPG/BFQE9QIV46L0ex8MgntgprmdiUE1pUvti3fUUODRFD9Oobzrbmw/s89gvqJx0N08cofl7gi7s+Ymr+MBGxR2MfkGsFQ9HzD0Zxy6fd5RLn0c4b1TJMf3jZXTeJeNSGgl+S1dGG6fSm7RL4pnbDwEFgq6MccNQsvsA3xH5veGe12bZNYOWpuiqN1sN1iEVCxpAyoYm4Nm0hvohJ7GjPiGRXwYFYovPLkr29p8bb4VBk4uMpuOuFNdmCVUq4UhSStQ/eaB0u7gCToBk/MbDPS3yt2ZYZdxwH/eGxdw9gF5Pt7uv3EjCUrypmOKTzglxYVGqw8aZW/65dosIHrW8ieg5e8jOmTQ08+ilC3kIN7lluGo/IfmDkjmHvkajuEzxlVI30oRmBQB9zg4MTl9Jb5kNfqLr8CdSl6m5ul9WOydBARxbkeSo7N3B9PsItJ9u1C0zsPKEvn5gSvT+eV02gzCHyM2LJdu8up504zesUF8cfyImyUZuNf58l79b//e6AIs/GKlsFFo/QQ/ni3TXdGUjby55CjuWoAkLeKGPm5Zntl91gIr197f/2BFGs8Ex0R45Tr3mSCH6x0GVc0UOkBkht/5DR+dXOL0liSQRFIAYr2A0uMz9YkvEpH13o45SuEUAohrt0JDFM9t+2pjpCasdFh2gsQvYbyy2SuZCP18Ctj2QZkGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01D65XV15DJ9tLKbuMteLJ9f",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether Tour Backpack 45L (SKU BO-PACK-008) has a hip belt pocket and whether it fits as cabin luggage. Product record has no pocket or dimension data, and policy search returned nothing. Needs product team or human answer."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2298,
+        "output_tokens": 398,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2220.1,
+      "prompt_sha256": "6ef9ca01b72c82f069e5058a1f61025934b1d8dadf9bf9b72502dc0a164e2e4a"
+    }
+  ]
+}

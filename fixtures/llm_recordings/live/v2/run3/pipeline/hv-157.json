@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-157",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 192,
+      "output_tokens": 87,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 813.9,
+    "prompt_sha256": "99868bbbc743d6a0aee75bdf608959617e4acaab625c5157e39b25b7f32ee972"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 438,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 548.8,
+    "prompt_sha256": "ff10813f81ec4c19c8473e61ac05eb57f8b26c45de9111e18b91befc1a278e6a"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. I can confirm the delivery details for order #1020 (Familienzelt Weite 4P, SKU BO-TENT-001, 1 unit):\\n\\n- Delivered on: 18 November 2026\\n- Status: delivered\\n- Carrier: Beispiel Logistik\\n- Tracking ID: BL4410203260\\n- Shipped on: 15 November 2026\\n- Order placed on: 14 November 2026\\n\\nIf your insurer needs a formal document, please let us know and we will follow up with the details you need.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1118,
+      "output_tokens": 460,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2472.9,
+    "prompt_sha256": "596dd2bf786f40907470bfcdf8daaf198029fba6e886b7d045a342b71223374b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop promises to follow up with a formal document or details the customer's insurer needs\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1247,
+      "output_tokens": 355,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2356.5,
+    "prompt_sha256": "a35848413f4ef92c064781dd855066c2078101ff97ddd11d8858409d4c0df177"
+  }
+}

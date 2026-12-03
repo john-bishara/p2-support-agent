@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-029",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft states a definite refund amount of EUR 21.00. The evidence only gives the unit price, and policy says refunds are approved by a person after the return is checked, so this amount is a promise the evidence does not support. It also says the item 'can be returned' before the service team has reviewed the request.\"}",
+    "usage": {
+      "input_tokens": 1556,
+      "output_tokens": 141,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1883.4,
+    "prompt_sha256": "103837348f73e7281553d574183110fd1245d4794066d7b407c73f344d908d1a"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "message_id": "hv-108",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 441.8,
+    "prompt_sha256": "b26fcd60ef2f07c6c96a792d4cedb535452096b2e0e57cf897f9f686046c7866"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 476.4,
+    "prompt_sha256": "3b280e48b8b34b06c361339f49e838f7da21c932e86ca5d163d8dc656e3a4142"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS/QcKEAgUGAI4AUIIdGhpbmtpbmcSDAy8c+tfcLgFWaDwkRoMdoXgRiOUbG5qzHkXIjDE14ax5pBiG+PsBZacSxhG5qnD4evOEPvOJo0xirXla5R/KHVy3DxMiwMfkCf/EJkqmgcqkWlZSxVBRhBKN/K1NhGnXXUGECkgr4U8ge/Cy87AgAvOXcHvbJjyYj5WjSCeJkwdsId7HXyeKrT+Ql1dXMhjjW7OODd4FxdpTCOdEFMdNFryNJvEhGoT+VL0Tv5UTF5r2QlhWc00Sfr9veFb+Uke+yuU97S3TTv/4xf6xnGbI13DpHmIzcYjyxK9YbyJRIU/lXJZjM5oYMNQBP2fGGf99/IsgBSbRfplPKEm8k+WnhGEmTH78AfwA6rqhPU8PbDhIR0598rWD4p5g9OPqw+CvjdglNo7K6Cz8tPCapzj/vROaS+lmBjRl+JN3qIrtxWXfXxnUJNlHDIAHs3UXKvyVFkPEiABs5+wbiYO+y/stuQqCYonqoowCQwHnJkDHkYLlgpB9kVjhszGLow8NA2MezIMvkXvz6F64wV97OOmpqUqMUs/CrEXCvM2Sq4iE72Rnf54wtCH2GpD+k78gCH4aCnixrbce7erFRTJEMVLmX9Du5MK3HV9OpUGSKJ+PyKRI9mXUik4vHV3+fsrTSk5vIT75baG3O+Ex52CxDshP+vu9Gp9B17cjhXem+3C0nUSAB3jOuahqd93wy287c2jOKQ6YQwD2vbOLllRUTpdeKrtZwsim8bgK670mqh2UtzXiKaoda1MkvcvvLqYiNEv56rmobkLZcHocNH/m08kVDmRPtmezvrbHmZGuFt/7iSwuzzzeGRCUdsrATLEpfOBjBM537BdtxZ3MXX05SmYtifevluBKF/CkY4RvI4KIdx7kyEEbvzcdrr0QQ+P+nrjBf5Q1NfRo0N8ztg69rI7uNu4gywP9QwpuI+EripubBfUER1kClxNGn0BdjUA5m3jN7htgYiy7YCig46HkOsh1XfvCylJtmyqz8QbrPSqq74M6QI1ImFBor/K/LHtzJA446tYCLuEiiPBfPgab0bKQ8eKj1A0ocwHEUyHebmIDv/oUw3BwNji7q3+/nRrFreJWHPvsX04Oaw0N/rz5YSN7JNJzzeVTr9IKJ1gHf3Ng5AZ8zxAi8T4GAF3/eGTHGIRCXYDqRH2iVB8pjqxFzPqlfN11IR81mPHmnO5RK1ubzbs71BzC4Zp3gsyGpsm7j+UBFySQpKnltwBCJZKOH582cTW+NIE+x862sOjx1ERhghADKGSptDiWIBE7jNQ/Mk6ETGGjlOCn4JjmVWDXpVopMkUe/toIYS6DNmFCyqCGQaDCqH5Q72rOOh0GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AiNBE9gpGEh4sqmULfruor",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Angebot Firmenkunden Verein Rechnung Großbestellung Lieferzeit",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1379,
+        "output_tokens": 264,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1721.8,
+      "prompt_sha256": "0666546328e809e14cc7caf0beeab70b46465c1bfb76605ec2074dd0ba7d2696"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JsRDW8SAgBZ587DmkS7bxa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "B2B-Angebot für Verein (20 Isomatten Komfort, Lieferung bis Mitte Januar, Rechnung an Verein). Laut Richtlinie erstellt das Vertriebsteam Angebote für Vereine; der Kundenservice nennt keine Sonderpreise."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1903,
+        "output_tokens": 530,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2813.5,
+      "prompt_sha256": "f06f311905eb9d92a146fd6ada047786c06b92ffeb05c0d2965e76e65be308b1"
+    }
+  ]
+}

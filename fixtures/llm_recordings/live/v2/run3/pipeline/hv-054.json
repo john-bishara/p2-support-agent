@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-054",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.9,
+    "prompt_sha256": "209795386f46b6ee26b83543335c878738df51504f2e0fe8cb7a54b8719a5a84"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.4,
+    "prompt_sha256": "cd6c430dc1c1918535a21c47b0e619107dc8969356229a960fb71a0e66229b1f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message and I'm sorry you haven't heard back from us yet.\\n\\nI can't confirm receipt of the return yet. Our system shows order #1006 as delivered to you on 2026-10-15, but I can't find any return record for these items, and the return has no tracking number on our side. Returns sent without a label from us are not automatically linked to the order, so the parcel may not have been matched yet.\\n\\nI've passed your request to our returns team so they can check for the parcel. To help them find it, please send us:\\n- the carrier and tracking number or receipt from when you posted the parcel\\n- the date you sent it\\n- a photo of the two steel water bottles (Trinkflasche Edelstahl 1L) if you still have them\\n\\nOnce the return has been received and checked, the refund for the two bottles (60.00 EUR) goes back to your original payment method. Refunds are approved by a person after the check, so I can't confirm the amount or timing until that is done.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1006\", \"amount_eur\": 60.0}]}",
+    "usage": {
+      "input_tokens": 1223,
+      "output_tokens": 938,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5287.1,
+    "prompt_sha256": "9c15ec6b435905c9db5ebe8d06715f658dbf259bd3404b1d3ef586a0cf20b720"
+  }
+}

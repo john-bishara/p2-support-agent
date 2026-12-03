@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-112",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"Order facts are correct, but 'We are looking into the failed delivery attempt with Beispiel Logistik' promises an action the evidence does not support (no tracking data shows a failed attempt, and no such investigation is documented). The reply also gives no concrete next step, such as contacting the carrier, and it does not say that the failed-attempt status is missing from our tracking data.\"}",
+    "usage": {
+      "input_tokens": 1648,
+      "output_tokens": 168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2006.9,
+    "prompt_sha256": "246a2336da9895ac8f3d8c98464cc5c529afd5a70f724a9b5243bba8f3c2a499"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-173",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 547.1,
+    "prompt_sha256": "e4f06536725513c4c4df97d00760e0e2145942146616c3c3ee9781629812f6bd"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 416,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 519.4,
+    "prompt_sha256": "7f9558483d3a49ec3de73d6739ce3a045e2ad2d73433c544c26f9b1a2d9b036d"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about the Headlamp 400. I don't have the product specifications or restock information available right now, so I can't confirm its IPX rating or a return-to-stock date. I don't want to give you incorrect details. A member of our team will check the product information and get back to you with the IPX rating and the expected availability.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 698,
+      "output_tokens": 295,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1921.9,
+    "prompt_sha256": "c1d906b251e27ecc16c14523acb9a0088e068feb85ce8048a490722dafc8ff1e"
+  }
+}

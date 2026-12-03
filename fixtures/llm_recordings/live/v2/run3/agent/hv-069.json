@@ -1,0 +1,113 @@
+{
+  "message_id": "hv-069",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 258,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 486.0,
+    "prompt_sha256": "a74d1226ab0a950934083f79b511149bef105da2ca958d2ac4db36a1b44284d0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 504,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 452.5,
+    "prompt_sha256": "985687295baf230ff04150fd0c837674d6736866522738e8888e25702264a8c2"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSsAcKEAgUGAI4AUIIdGhpbmtpbmcSDApERN8XsxNd0iZlDBoMWDWG4lQmEm9LAhe0IjAxte8yyMv6P9yce5jxuuAPRWxj1oEzYsAXcsm7qR1uD9T2PBFYG9ER6cMo96pu1rIqzQYposgXkmzWLuwy+jWACibTOSGFilM7pdDcr/zi5X0UzA5WHHQOrfL8V5eBxo0LSg3n6k+F68Fae4zZLTLvnvifK9vlEj2CC1oRV6EigqOV8XWVrc3LSYVe/uUBGrw5rFpitR4rterwFcCfAmvx5arSIXVs7qnn+JihZxRUjiNsNEG+xzzrqAl/07zVeXw4kNApN6tJjIHB8QQOG7JkZk9yzb0XAlAddR/sEXXx/iyMeA/aCHUz6kieQhTuQxqWh2idWoF94b9cW6m8J6wbUmxiTKbO0y2AuU5zg48VK+T7NH+Xs1W04wlqG+8B/0w6Nm8PGAoV9e8a9B5lwEPQ763fXnULwrPZmR9iPLZc1FFBtiDYvG6e/JCBqeAKNBQOOurDCpe7/Wo0u1mGN2FsATPZxeGTko3KBfsO2aOn3Y3eT5cmK8fadu6GGDXBa9pdvj+XyBrqViIyNKStmzukuYi6DUv2ecAvWrtrxt2SYEv1oW3VC7Bi7oRLT8EWM5r0ssA+sfdJE9yXX/EJrdqmfZg1Zh0AKnu44QL2rbg/kYGDlQj7TUO6SCT1qtmPuPok3AAxQiVU2uJQn9tVS3sQU+kwVseCdeXbxnaLkjpN7Eipx6DMSHVveU2t8ZE1GJ2Sg/k31TsZO1dsZJqROIS/t4ox4NNVKHfTAu4VccSx9fU5iI5AGHf1xrbLlwU0g5cXzO0kIFAOQ6ne+3P4e+NoMbQWRwq8Wcj3EXFz/2WhfCaUqcGSZY8SOzUqWQkriDxVogiTCe4RryHl3JyrUioRpT5nN/G7O1wB4D3zV+jPpFE9sYMVv2ZgvW7YKSNZQCT1AFru78BD1sFt4FdSyUsRlclweamFK7GyWRA+qYl5QVMoO+0SCLjRepPpfpm0BQDExMU4wN7Yg0dF/QGocjteVrpa3WRTd8SZh6BKxxjT+986sLTfypDP0LfhAYHwBe0oyf9aTv+0XN1QZfSa6ba8oo1GL0PN8d4eQagrJFr1SWkgeQ0a187j9Ba1iyLyuGK2Uez/GeEYBvEVbehX91sX1oYo8GI37imNqIbnNtCV3g0FL1WjVui3jeB4JhWocKB2jgnRq71Lk4dzFRUQaP5segSrBg635QYCicpgB+pvfRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01M7ra3in7Za8jCcrXthEbpf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Thermobecher Logo Bedruckung Individualisierung Großbestellung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1381,
+        "output_tokens": 227,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1371.5,
+      "prompt_sha256": "f8e733536d7bbaf637251315983f095437d13704494ae8c17d7f7625c0cd6bb4"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01XjASALHNf9wCMenKdhsfXQ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "custom logo printing bulk order"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1619,
+        "output_tokens": 57,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 562.4,
+      "prompt_sha256": "f6267893ec88185cc4acd2e7c79e3c5577357c31f826230fa56088af7822fd78"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KLBWw4idmZr1upoGqnkbnD",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Custom quote request: 80 insulated tumblers with customer logo, delivery by 15.01. No policy or product data for logo printing/custom orders was found in the tools, so pricing and feasibility cannot be confirmed. Needs a human for quote."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1936,
+        "output_tokens": 518,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2704.7,
+      "prompt_sha256": "42d1cfedba6e4d21bebf9be7db5682b1adbe6c8b4f3f52f4a64accc79e7dde03"
+    }
+  ]
+}

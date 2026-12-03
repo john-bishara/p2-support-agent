@@ -1,0 +1,122 @@
+{
+  "message_id": "hv-160",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 161,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 448.8,
+    "prompt_sha256": "6e16c1784d72ffc55ab2eba8ac12969d347377998f1f7b71dce8e88754ea3357"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 407,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 614.7,
+    "prompt_sha256": "90a4db2a57d89129a6c5aad1d415d472a811a1542525e1c2ce62ffbdaf708b72"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_015zM77yieaUoQyX9VADniHf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1059"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_017stZQ7cxDEsFVKY9wKdCxg",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1059"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1284,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 745.3,
+      "prompt_sha256": "42188f2201d178d5e439821460f0987bada21f3eb5f7b7b7bb02b4b8683283f6"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSlAkKEAgUGAI4AUIIdGhpbmtpbmcSDEaYaktNZVotWJ2G1hoMHLJOxHDyJczrrrPwIjBDsX11swbnqEty4m1KAWULwBZy+6YEcb83oZVqHAFcbUZvIpTpN3WhxefJQJk8LpQqsQhUG0Qd8rtsv6nbtRvOFJQkBrxBkkfxdcdLRbthfsw5dgi+cyZlNPIQDNgjPqU6I55JFKNNzIRyZLKSm5xRY1MSWbhGXJ/W+SbUY9sltZ5gbvhsoBk1qhaRAaMjfpbpQrLZJLMzJnE300ugK/nvsPgvV+jyfY31nhVKAMNvQ/DPpGjr3DVCtWQUTIB1+g3uwrbuIlz28qlJrccrE1R8Fb0sQXb0Gvfvj7dAMuxwTPNxHgNKCGismDwI92BConzrPwysUWL0JmQK4vsAC3TAHAsFDGdPpA7plMeabXM1gmKmIhSD8zngvGid+Og31lDrEt/9SP1Q/wuF927v27eH+BdbdsX6UUf4froyo+jinGgkQ0HyimhrJ2XkqYAaAG0MNkmrLkRvjK8wMLSGugKGy4WRHHgiEFMCruy8Md3G4pgeOLJc0fTPuBT51Xn45YUvur+jYoR7I1NsewE35VH4CWO8kK/bl4UR1eQZ+rRdF1MGEtTwKkBYEVVB0MgwAIJcqQ1yae85W6536LaPGSJZK5x5TWYr6Ct6KumngwKmerGLs521ZrVzRnVUNOWBihFCMgkB1HY1Oz9N43BblRjuTjQ52L+bYE0hGEDKrlRS9o6LRYrHAYfvc0/sJIHF2OSrVlIByS4/aJY3Jy1o+n7po4v81lTVJYddG3e9LAlTMc0c0LukQQELSjE2gqthYI+oy1uRVK87KyryuzmCFe7b492ssapWsy3qrpZoiJ8ACFKjQn7c21yBBjY0eG3kM34kte5bzwfcJ88ZbVLd/si5bxxT2iZ+WqBFeLTfdDZ9vSGvHM9EWNOCc2LlGjZ6gsEjzWFPD3hLgbDG/GY62qQ/r51CzMOu+8jE7hzySyEzJVGEj9eNfSUho7W3xi4RHpLxKeFcSr5eK+q4f42ZfmuPR5mHCqE607s1XyoICqqANnDrHnuHWecyPXi1EeLYi1LU+d/n5HOF955UarnDJW4m/xH/O/KHkc98AHTdikwQMs9oUtq8r5BMjIRfCgj2sbATRWYROY/PYvQjxWkHW13eK58Ik7DTiVln4jG7jES5SLckNPHmFaTamfjWS5iLzAa0VWe6Yogcfmyn4VZLM3kXOuw6IBUxvGy2kRr78VauRfleRhuxxsoV7PR/gv06lPsT1Jlfd5pMqT50hKI9nGNO6B28OciiLO+eySKIJJFel2jSlCmUb590NKWD1yG1RT48agRToruk9vD/VOFnd9vdDZEyg6oZc4RVDKcihWfWM9z9LPszWBo4bwJfOWYt7A/GIBH8OoPvwkFnuGadVSRs6Lq208F/W99HytUYWuB5XWnHDIlhNHWT2DBVyLFb2evzumV5Oq7UqmROw1CNJAJdpAHcXTlnnMOpZQ26x1kN1Y3VUvdgS1Zo/tS7SmyxV7j730eMfy+EYmN79x74VekuNvyJ7hgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01EF37iDESsMfhEP7oU3qBoc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "cancelled order refund"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1786,
+        "output_tokens": 242,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1636.2,
+      "prompt_sha256": "d8f1dd48130fc48b63ca3a14b85586a9ebe4947fa3c605e6f07ae82eb14b07ce"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch about order #1059. I checked the order and it has been cancelled. It was never shipped, so there is no tracking number and no delivery is on its way.\\n\\nIf you still expected this order, or if you have already paid for it and want to know where the refund stands, please reply to this email and our team will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2285,
+        "output_tokens": 160,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1321.7,
+      "prompt_sha256": "45db87ef0980ecf54093f33e20ec8c9a579275896b4a39108b5a2714a1b0a476"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Our team will look into the customer's order or refund question after they reply to this email\", \"supported\": false, \"evidence\": \"\"}, {\"claims\": \"\", \"claim\": \"Instructs the customer to reply to this email to raise the issue\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 1192,
+      "output_tokens": 482,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2526.1,
+    "prompt_sha256": "e3be0d41acc1ca69e14f7982168ac47316ef853d0e53e10cf8f9c2b3d02fc0ba"
+  }
+}

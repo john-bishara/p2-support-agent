@@ -1,0 +1,116 @@
+{
+  "message_id": "hv-106",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 162,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1214.7,
+    "prompt_sha256": "0adc5b6976f8d0a98865c045cdf9c6e7b9ae7d2cc6460feab3f73d336df84c1c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 465.9,
+    "prompt_sha256": "ad300298db2bcbd5e848777145d07e522e43f02cdd8595c1cd0ac133882275b9"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS1QYKEAgUGAI4AUIIdGhpbmtpbmcSDPGo3Bk7onNAmuXUlBoMDos+mJlk5j4vZjM2IjABY99Q5HdSaFuhajB2C+rrKPzDHAi4d1RkyLrIlw6KFnI+rnukg7qyyMvIDC6OVcAq8gX7XV8250KvZbJj55ioMcvDwUKoNawyi/yYcuKEFeQ/QGRFfkOcrL+ZryflemIzWTSSy8bx1lIsy7bNOpvOXEQLQrgK5TDDXbI9lAot8Snq+ANkjV7ruVXShIqr+q7LrgkICozqY2R9jrhrB1iQSsWtwOkYWIuIBjcmpkbwM94Thd7tyb29caduS5VVUFfEjmMbFkJCs4xGQy5hQQc7eFYWFHfSVlDdcV4XB6HF0LE7Avj6YRDuIo2hnKuxCgiXa64IX/Xmz+1A7shRpGKa7dI971kyPm+lAYqTQTBM+JPOGW2FVk2aBQUWN7kT/1dVcfgMtNid0ymOagql+ZRMGQ2SP8IwXJKaOQv+sfU7s41JYP7FTDuf6t21WCmtry7Oq2C2Vyi3pSP6397OGxCrKVWseb6hloZVOsBYJu5hC6+6fdyyV4Kx7aJn8xd6/AgHHo6VZZQw7segmBQ0nDo7uKlo8758HRNxXWFUyW1J2hadlMwkX61nh86xukCUqpkIraXC7pine1kFqTruN5H4yrZB83YVjeao1cr2ETe3A09gVTDE29ttfncj7zDLCS+QvNoNvHN5gjdlIpL+GKLDnHcP5p9nvqyPCG8CAgC9sRH/fbjoNKqlYU1gBL+hWbLFWT9apSsUVByglxXeMygjtljWjOypxU1hAxXZPgUFcJYahm1M0lmBhgPxA7VLeib50tuFoEbxg+uiwQFNaPD8fCTA7UVfY1o/Lzzx5zpHFJEzK4BaLFH3DZYHqQ/DL1QmZtkI2gfoRSGV7gN9M6UCPcuagHlAEpXnlbi0Lb0t8aTPmzuh/xRHhZe4JzsDIMO6BrWBTCTL45QRaV/y23MIuSKtc7YDf7yKNZjJOUZ9W9b/adCKL0stGhcZlzOlsjxfgv6j4sVD+4b/8hodpmOYQrufXT94VCQ1xE3N+DzW67J93RMyWvabbEiaLh2qCfJwlRscYkWVnmtanYfkkhPt6uyJts5XXeOIVET3hkz1ByjZjVs+GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FjkS6f9bBXJXR7Jz3W7LSR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1015"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1357,
+        "output_tokens": 138,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 942.0,
+      "prompt_sha256": "eef65246199781433271e5aac5204c44471b4eb1fa3c409fc2185f5631ace4ed"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01PnT72at2Jxa4RNEjNAL1yQ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-MAT-015"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_0167ZyCJ6Ng5J2fkFYi3zN2P",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Isomatte knistert Geräusche Reklamation Rückgabe"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1796,
+        "output_tokens": 123,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 852.7,
+      "prompt_sha256": "0487531656f0291de7c1086b34589a7fa5b0359e16c2ada7a82ef0cec91342bb"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nes tut mir leid, dass die Isomatte Ultraleicht (Bestellung #1015) Sie und Ihren Partner nachts stört. Ich verstehe, dass Sie enttäuscht sind.\\n\\nIn unseren Produktinformationen zur Isomatte Ultraleicht (380 g) finde ich leider keine Angaben zu Geräuschen beim Liegen, daher kann ich Ihnen nicht verbindlich sagen, ob ein Knistern bei diesem Modell normal ist. Ich gebe Ihre Rückmeldung an unser Team weiter, damit es das Verhalten prüft.\\n\\nIhre Möglichkeiten:\\n- Rückgabe: Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Ihre Bestellung wurde am 21.11.2026 zugestellt, die Frist läuft also bis zum 21.12.2026. Wenn Sie die Matte zurücksenden möchten, sagen Sie mir kurz Bescheid, dann veranlassen wir das Rücksendeetikett.\\n- Umtausch: Ein Umtausch in eine andere Größe ist als Rückgabe und neue Bestellung möglich.\\n\\nSchreiben Sie mir gern, welche Variante Sie bevorzugen.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2358,
+        "output_tokens": 925,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4787.5,
+      "prompt_sha256": "fa317628ff5bf1cd25f9815bc41e0586c17b1a7145a0ac0fb7d892a839a6f0f3"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-158",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence (delivered 23.11.2026, tracking ID BL4410453585). The reply says the recipient is not visible in the data and refers the customer to the carrier. It makes no promise beyond a further review.\"}",
+    "usage": {
+      "input_tokens": 1725,
+      "output_tokens": 121,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1997.6,
+    "prompt_sha256": "8d72445509b563d7d537f0e24e7b98e184f5130f4c5fb1fea1db18b0b65a83a9"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-017",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 478,
+      "output_tokens": 105,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 956.8,
+    "prompt_sha256": "74147ce34e8963d657e9894a6102de1c5490c87b25ce50c798cbc621fd5e1459"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 724,
+      "output_tokens": 195,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1499.1,
+    "prompt_sha256": "ea65baf482dc71275ca4624a20a2e83a8dc29336eae4690402b00a3b89c3984b"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSrQYKEAgUGAI4AUIIdGhpbmtpbmcSDJxNY4/M+UJf0Gtr9xoMhcz3Gbybgv4wGV/0IjAEt4QshlF06ipvtQCrkMeXjM+Y8jsS8GCkMQGEYuCP1BZobdMxYo5GIv290pnEjogqygXAsFPa26CEk5QuATpwGUjgZXuQDRu//CEcz8MO8W+5z6cGEDHAq45jpPc2ag1f13GMxX4u7YPvm2k7VlyUkXMombetjYatGcgvszB5Uc5qLWm3pX7x8o973fCe7/cStEWacWwxXrCupobf0Dx+7vMvD+6F/n0N+hUyAebAxMLXFvi7AbtyotMmjaZbMd4SOtttQbcDgzz6pQNppLJiscbswnDIC/nCEy8aK5aFQqCpGcQMPf/lBMcfRWh6qWLkH6bfrx9uQd2bbTZcJP8hUj3EPS+95nowp620daBGYpl+BZp2NlHtsNRa1+80OTvdFljtpPX7c9OEbBOxnaeRxNie6//nuLrGKuUwCZEZxJIUYoHnO2dPVH1r83Ujv9l8WQ396/5EG/jjoPSLbfR2fHi478v11vXdXBG9xZMDm2IyURuBoijg55M4uOvqiIiC3IFDqggZeZB+NpAfK0f29KyBVN4IOh+cPg4mwKhU7xexTmGeSWXRlwgQeOnu5jWUygs6D7uZPjh/OY6+XyRDf4uZKF4priKxUGYhDklDcT6TGyZwDHoGCPxGaB7Fnh8OUrys7kcY9+4E6+/S2727HZDKjGSz/5KeetHNHAXepg7S5CsHlvQH3Xrsoa1qHOv/rKQPljpeHdIlN5c0+RfVKTAqmPfPq/3kocJkQrnINnqsw/J/8piQMh3J5colv6qWB3sok3eea3AI1gDM0k77UsklheuKOzIklOe+x0o2CICuBgCI9mlKUN/d/27vQLSpUGWq6+CdeP1EgCMmyR82vlyf4fFb08DVhEJncZJmaZo1rDLzKyB03DrKxWubhaaIJssA1AOdVKBPsvre1Qc4ExakVs1LY7U2L4GmSs8Kl1uxHhYAJ6tPYQq6Hu7vFvV7ajv3Fi3xPJY3eSwpIP8YHM7g/yhUm9UOg8ulA015xQ0iGd2E67EKmTBOoqkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FAXHLQLwCUTqxwAhGDaxpD",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1035"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011R4tHKewsgKFc2QvHEVko3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1035"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1601,
+        "output_tokens": 181,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1046.2,
+      "prompt_sha256": "c1a6d1abd26e123e264bd7721c430959e53a6b2a06569ca33ef2d77f42cce5a6"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nes tut uns sehr leid, dass Ihr Schlafsack (Bestellung #1035) erst am 29.11.2026 bei Ihnen angekommen ist, statt wie angekündigt am 25.11.2026. Dass Sie sich für Ihren Trip vor Ort einen Schlafsack leihen mussten, ist sehr ärgerlich, und wir verstehen Ihren Unmut. Unsere Antwort vom 27.11.2026, die Sendung sei in den nächsten Tagen zu erwarten, hätte Ihnen die Lage ehrlicher beschreiben müssen.\\n\\nWie von Ihnen gewünscht, geben wir Ihre Beschwerde über die verspätete Zustellung an unseren Versanddienstleister Beispiel Logistik weiter (Sendungsnummer BL4410353455).\\n\\nSie behalten den Schlafsack, daher ist für Sie keine Rücksendung nötig. Falls Sie zu den Mehrkosten für die Leihausrüstung Fragen haben, melden Sie sich bitte bei uns, dann prüfen wir Ihr Anliegen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2180,
+        "output_tokens": 793,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3796.2,
+      "prompt_sha256": "05e6a336198a5931a8ddbb80b912621e54d0c2d9a76819622951c8d9cf99bcbc"
+    }
+  ]
+}

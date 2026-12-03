@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-135",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"The reply is accurate: it says delivery is expected on 02.12, not tomorrow, and it does not confirm the customer's assumed date. 'Dann prüfen wir die Möglichkeiten' is vague and does not promise anything specific.\"}",
+    "usage": {
+      "input_tokens": 1271,
+      "output_tokens": 124,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2296.4,
+    "prompt_sha256": "debea37aff90462a03c176ee3a8d97c2a3a8dd7536c8294de87dbdfaa8de1255"
+  }
+}

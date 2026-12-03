@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-074",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 1, \"tone_ok\": 1, \"notes\": \"The draft promises that the correct Tag 25L will be shipped once the review is done. The evidence and policy cover only returns and exchanges handled as a return plus a new order, so this replacement shipment is not backed by them.\"}",
+    "usage": {
+      "input_tokens": 1615,
+      "output_tokens": 118,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1242.5,
+    "prompt_sha256": "fb77432bd330309ddc1fb548aae9d3559cceae7fe686d71b575bdcc75861aa76"
+  }
+}

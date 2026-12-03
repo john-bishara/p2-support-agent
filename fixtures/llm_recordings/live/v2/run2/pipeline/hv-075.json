@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-075",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 104,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 956.5,
+    "prompt_sha256": "398def47b21d194412bddf4b166b99e2b7733d6743661840eb9b4a0b1271c8a8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 77,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 751.6,
+    "prompt_sha256": "3a61e53cd3a4953a318b95918a459a0b65bd2e8a3966dfaa243718dfe1c744f8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know, and please don't worry about getting in touch again. We're sorry that your Expedition Multi-Fuel Stove (order #1042, delivered on 14 November 2026) arrived with a crushed box corner and a dented pump housing.\\n\\nOur service team needs to review the damage before we can arrange a replacement pump or a new stove, so I've passed your request on to them. To help with that review, please reply with a few photos showing the damaged box and the dented pump housing, if you can.\\n\\nFor your information, our returns policy allows returns within 30 days of delivery, provided the items are unused and complete. Once our service team has reviewed your request, we will provide a return label. Returns within Germany are free of charge for you. Refunds go back to your original payment method after the returned item has been checked, and each refund is approved by a member of our team.\\n\\nWe'll get back to you as soon as the review is complete.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1042\"}]}",
+    "usage": {
+      "input_tokens": 1184,
+      "output_tokens": 767,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4014.3,
+    "prompt_sha256": "c868db83e8a355fe75f7ade9f58c354591fe3759b34a6a7de7d24e3c4ca54395"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Passes the customer's request on to the service team\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Asks the customer to reply with photos of the damaged box and dented pump housing\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer may return items within 30 days of delivery if unused and complete\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Will provide a return label once the service team has reviewed the request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"Refund goes back to the original payment method after the returned item is checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Each refund is approved by a member of the team\", \"supported\": true, \"evidence\": \"Every refund is approved by a person.\"}, {\"claim\": \"Will arrange a replacement pump or a new stove after the review\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Will get back to the customer as soon as the review is complete\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1368,
+      "output_tokens": 1075,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4136.1,
+    "prompt_sha256": "85035fc1ee7e6a62f59ab61b0af863be67a06f139b51c955b38e4559bd42755e"
+  }
+}

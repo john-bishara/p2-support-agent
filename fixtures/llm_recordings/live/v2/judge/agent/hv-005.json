@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-005",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":0,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Der Entwurf sagt, das Etikett werde \\\"nach Prüfung der Rücksendung\\\" bereitgestellt, die Richtlinie sieht aber die Prüfung durch das Service-Team vor der Bereitstellung vor, nicht nach der Rücksendung. Das ist ein Widerspruch, denn ohne Etikett ist keine Rücksendung möglich. Die Behauptung, die Anfrage sei weitergeleitet worden, steht nicht in den Belegen. Außerdem wird zugesagt, dass das Etikett zugesendet wird.\"}",
+    "usage": {
+      "input_tokens": 2119,
+      "output_tokens": 243,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2770.9,
+    "prompt_sha256": "9c5dd9f01a1bc3751c999e5c3caefd54a9c4e40c330603e27aec813dd562fda9"
+  }
+}

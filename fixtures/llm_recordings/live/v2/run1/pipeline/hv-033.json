@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-033",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 169,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 463.2,
+    "prompt_sha256": "c0cfcdb5070d14ec5773ba66764944c746009ef40c0416f793ed9e95a08964e6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 415,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 500.6,
+    "prompt_sha256": "20ad6fd58567aa087cc9a7e7cc82cd8a836ce89f3307d0ec30b4892c3850dc40"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. I could not find any information about a physical shop in Munich, so I can't confirm that you can try on the hiking boots in person.\\n\\nIf you order, you can try them at home. You can return items within 30 days of delivery, as long as they are unused and complete. Returns within Germany are free of charge for you. A return label is provided after our service team has reviewed your request.\\n\\nIf you have any other questions, please reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 685,
+      "output_tokens": 422,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2396.0,
+    "prompt_sha256": "5dac557aa0fae5aa281959cd6d4b8e83e95f58dde94eba56d3ad48c95485775d"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can try the hiking boots at home after ordering\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer can return items within 30 days of delivery, if unused and complete\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"A return label is provided after the service team reviews the request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Instructs the customer to reply to the email for any other questions\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 913,
+      "output_tokens": 709,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2897.1,
+    "prompt_sha256": "454ec8c8f8c1211e96936fee976cf22730ed05250b308eaf12c0c38ad6cda345"
+  }
+}

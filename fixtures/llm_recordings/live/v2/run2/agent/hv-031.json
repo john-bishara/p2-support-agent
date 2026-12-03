@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-031",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 458.1,
+    "prompt_sha256": "c7a8c701463afc31d3ddd1884dbd5190383e8fd859f99e3f3650d94ff2a0b959"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 630.6,
+    "prompt_sha256": "a92a79e419328c2621c6021094b3db95f068d4cbd846d56fea8b8a6abd12ce31"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS3AUKEAgUGAI4AUIIdGhpbmtpbmcSDCpohLpsqLfuunVIkhoMYT67Gjv0mcvT0DilIjBiGsjAsaeTAQDWzmryIO0YpBw3benoEdZjJrCrFPgkSkKX6MlcXOnytm4dvAlbA6sq+QTqxd7awvYZq0j1PmIHrqw3u6T6gzF+1l9XOWQPR4YkRHqAgHlInm2eQSRxg+ajc1jepy8hj0p4+0J2XCvEZcqLi1Cw6u+pccrX3x+wRPkk924wmel5PmD4s8I6xm1cUBUdrnW4Jc9g1xlTf/ms1FEDFEf+Xwozps2M7S3KyPCuhpv+TI7u7WMireTeUqOjR3PQwtOTzgF28b8IjN92xXcmPbikYp0742NRhAAYulfUt6FzjCGBzvUisuC78vsrQxsJ5s3q/m0E4fcU46tnw79jThjikylPH+QKcktOy74tlT7kET0m6Rm5HZfuz62bAc7T6zGOjmXm8BG7Tp2LJs7gcpAdXtnBVYe0Og+qP0t3GWnQMwAwQpA8URbeFgsWnU1hwfU3ukyGawPQ4rFnZYnOBpVYqraGig7SVcwQx1zx6LwMHepJwtSxvua6Hi2RXnyNrqOZN+usmAaIsksRRYXuLXS5ydUmABM28YLIyiwpvpu+a612Fsh0fkJJdhYU4JO41GuWnRYW0BbsyO6BKThk+W1Z/fsgFm9uQDTOwKS5BVTpKE3mh6x013SZ8QQOlLqikEvZmdkYF9Nz3CMytbGYZFJ04I97I1NAB85WCVGDEsPGfi+sWUvGidDvxOzDR3kTpGaFJE+lxltL8l8cS+ZspkQ1sqPYVrHwa3taFvpdkiSzRhwWrs5ih+U6Vko3P33qQiInT03DDabixG+GTIMcPwXcCW8ZDvjgYtdGS3boSbr8mGcjPPfHmBNcKordqWus8TjvIQVdAl9NypEv4rGPCdhhHEoN+2m1MM0xn9xT5vGA7gvew2uhgycf16eSfeRFXWEr8ITwauoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0176CiToHfi38yURWaf3s8GN",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1015"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FbZSN2hHiyFojKobuj7oQn",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return partial order refund unopened item"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1357,
+        "output_tokens": 150,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 958.9,
+      "prompt_sha256": "6fa936bc38b14039ba19c67707e9026ccb0bdc6ff348fe3dc4cf83ed8f2a593a"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8QkKEAgUGAI4AUIIdGhpbmtpbmcSDDtApDJpNknE4JKSRBoMArpY7hRUKAgiTMprIjBkYIrYvRciZCBz5gpPuXs+UdtDMJI0ZEDxIe7M2LgGxxRRt/Opm+B+z06DquRr8DEqjgnWndkUYL8UzVf+qww4BJJq/JcTERfrXGPVhIEntS6oM7WDdolxOHACBzpNLPYQr5VfavS2zQnmYrO9FuDRDO7UKpu4N+f56NpbECVITn68SNkmeSAdaLI2lEs7h7Uhswp9aOsQGZSL2OAcXBfiq5rbhzJtBhHzvy1pQihOpKy3n3ua24CWkbKyHoh1mcFNugUelV1ClBvAnw2sDF2ePcS3P1yxXPtK1sREvCdJWjyhKX26qeBjTJlaTLHc+Yv+nIca6m4JHjcIlKAPQ6EFq/A7D5MfKtDvkBu/AAff5wZrOkCz9AKZd1ID605ozUsBj0kXhshMVQPXeQETVI3Vie2if+l64QKXWDLezQVQNxpuClymkLTXXS3VtOgeCS+rupWj2cqtopaYJ5KgGr4D4Gs/WITDHQ5M3DIvz9Nd4SZjCT9S3ITVOwnRHPNq2r68K5krTlK+0kNeSHWrruavfiRVzCjSvYPfS3Nxo7Gs6cE7lbbeODTUJswTm/Vn1BwPbGl8x2BlMUeI4VXdTVx9LB6Nfzp7m6LIO9+XvyBtN32NZK/0Bnz/Fx6N4a5OiwaNjo7A1MR7aHYRO1pzNa2dCg5ZkQabVNrXt4eNZRS58RP9ZgTICpOzZSkS5gY6CX7NnJl3sIEcs4TYNHQMFLyeAdfnMpamwF86fkOZG8PxiLlR85kOF8jqk6K+9yCFrC+t8UsmFvk9phY5aDbSJ/ZJDOLuns8M5MZZrqFztbR/WdyvFpHlY3h9GdDgD1RjZQ/1ILKfSBK1lKhO/1D3wXa8mjPKbLB0pCEl3t3TMa/lMdIYO2eBHVuvV5Vb5Md6is8o8h268k1w8sUNgA4ORDB0EmBno4dAXbMtkSuQnX7bL8A1W1N5iuTixqQ2sWZTaG+IqKABNy2vvDg1LqAJlBS41kUzx9FFuJyfjdTxLszUXAOx8QYjtlzwxvn16PlQv8YowVlo4YeVBuqEkhHd2kMbzL3MsPaxr350XabyLQVOrY9mPPnmRIdZ3IFfDUuOF0846gWsFdrZdygFDyqmThl1bmCw9kWTeqA9BUsGIDJvcmU2n38O2xS3rjK0thBjJHjmkRgM4e6/Nu2qWJs2fR5BqSG8NnJNLkYV6q7JwR8rfuKe1Bd4t9fzNIlb1Mz4YtCln3mUwGxNbfNc0bLbgG7WaObNIKaMX0b6/Kbz2pSHXSlQ7TmpD9AX1Gu7aB7y6EipRsebE2KeBvL/hQQXxVsZpP6fADVdO0SVm7qWrpN2KnOlKwPuk736onNg1GPwCrVdn9zH3D5pFWPBPPnwCcRG5Icw6ObhIREFXidKE8hYJB0AbqRCHu2zQYtD4vT9wwO+j8asnuDVmHquLlkvukyefF/N79uCjeqxbrJ3Ouqn2UW9RFIczc7W/arY3VhggqHBIZ3ANX3GkhmT9yDjOxUFo9tsNW/bJPj/bXtUhgKRfnexORgrYPoghuM9OUrRUheETreA7E4OlXKF6LVWblYGYaaE07LPfVh1ya0OcIh1yWmdXpLnpeS0dyI6D2QxOMG+1YhtIQeD/VEKohXHwg6AFRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order #1015.\\n\\nYou can return the First Aid Kit (Erste-Hilfe-Set, 25.90 EUR) and keep the Ultralight Sleeping Mat. Returns are accepted within 30 days of delivery, and the item must be unused and complete. Your order was delivered on 21 November 2026. Since the kit is unopened, it should qualify.\\n\\nOnce the return has been received and checked, we will refund 25.90 EUR to your original payment method. Refunds are approved by a person after the return is checked, so the amount will not be paid out automatically. The shipping cost was 0.00 EUR, so no shipping amount is deducted.\\n\\nWe will send you the return label for this item. Please pack the First Aid Kit securely, keep it unopened, and include the order number #1015 with the parcel.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1015\"}, {\"type\": \"refund_request\", \"order_id\": \"1015\", \"amount_eur\": 25.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2108,
+        "output_tokens": 581,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2947.0,
+      "prompt_sha256": "aa02c73e1b36af8191005ae5c97a39b38f217cbf6c44d8b6a1a6941e8d70ee0f"
+    }
+  ]
+}

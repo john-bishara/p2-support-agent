@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-132",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 246,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 444.3,
+    "prompt_sha256": "6d03d89ce0471ed74175cada4a0e194d28e47d2a7ac0c95384c122fbea35109e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 492,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 599.9,
+    "prompt_sha256": "d3fccbfa697f0c65c960c45ba344d2c7699db1fc3379cb00b080a09f9e0685b2"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSmAYKEAgUGAI4AUIIdGhpbmtpbmcSDNEtn0HO8rcP9qokUBoMWDefgGE+Dx+M5GgAIjBAHKnPaZK0FZi/8+XhrsutqGKwal+LkC5m37IyWPO1YdD+TDT5Ur7gdIqLzdhmMLgqtQUO2ptDhrKO1yZO1HUKRHvRXCTYx/xr+EBJcQdgaI8XuEy6Whf6YrTKlD+Oy4LkembU1SYpZZlXyWOQQxP8L0iCBWKuEtufhvFY36l8cfNIFCWbJmMOTZfgbq6IAzJwvAel58+eDujrgkGaczg6Y7x+LLB3zzIfWHI29lRRQubvVtQ0FJjHXkykajlcZ+Sj3Rx+85m5GXhH1Nrss6ivw8MZwZVYbQUCRPxmtOcwwVA+9Eiv9gTd0jcCni/rE3HkrtEYomm07JNrovOOgaKhzGJ6oKe4doyY+8JTXr9KL5NWXPXTClTR334U7WMPvo4IKFajYh3g2HW8qlr9wsv1KPZH0PgbPjWDntHHOj27iSA6dV+mLy0bIBlinlFswWXb6L+95OJ+WPPmtsRKAoV9QlOVvDTW3SiyxHfJ3GFw2WVSBffLzfrsar+kPpg/1N9j/v08kT9fM5bbIw8RpcLbH6PzdfXtzyB8AG3Z9fhHLDdt7SP91WnFaiFe1rkLjp/KrhSWeUHX+IbddESD6sgFGT0Kzr+0oWx4ivjTMwJIu0jp+Q+8E5eqvDVe0ZlA7uYPIT67capsXNvJ5A0qUcYJ30ehuXGIeM3ZEyF3ME1F37gb4NhM/TyGTmQmt72lVCSxp/4ozADPubuttYVpDROowqs/U4nCxKinxvSrbGKs4Gc9HrpM3EQra4e+XVUjR18OwMeHCSglt+avAlHGXK4uCDOGeZtdY/5xjSWfAkR962niMnVe1tf5b5n8DxsHE79YL/gOcOEgREOYsmBz6XM+fkx57Smo20TAhSSgeFStAA5miEZI3jmmILJIYpZgKNPRccO/vJxWSc/wcZWOBfUZxrJHn70F8rw1KeOWKb/ttmuQkrAo0vEnbLt6txr8ZMLg5Oow/c5klJXw8IYeEb1Mm5nHzSTtDPEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0186p6QEoA1mJYEAtRex3x16",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1057"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01N2ubuLuBYVpnuLBdCHH5Si",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Teilrückgabe Rückgabe einzelner Artikel Erstattung Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1369,
+        "output_tokens": 217,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1169.3,
+      "prompt_sha256": "d7501e65aa56a3720ef2552f0c3f9144dbac9cd97e5236c652c1eb745fd44faa"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjQsKEAgUGAI4AUIIdGhpbmtpbmcSDEoM3xRLJddwecws1hoMjwpj9xXrlrbqkEgSIjCakVU8Kh9eDVG8l3o6Ri7MkAPh/jZA3BmfUQ7n/SvFWujizak/B+iBA4qEiwsFtpkqqgqwoGLa9srpitLY8pdsgdJNptR4wMgqg0AsEp96gs0KYq4TsOmHDO43lNHtBVgMrGn+YHyxZZQdV/etdPM1kLVnwjs4BJf2w0Z8rrskw/EaktVPN0gMkpJArhgdH2MBuU9TSewk8ztAsxGTdvGS91oFjL4tuC7F1QpLhipqDNnV6H4eyWCUIyaIgQX45efUtpqowfAvaK+1DBAORkrOheyEVwDV/06aL/rd1k0rGfyzHfto5lj5cCxdt/aJsuMrQqhMKPYXW70LmUIFHtcUuevB6gg30ZEjVWK0mveLeZwav9r63dVE36hN8MOi+7grbxl07Bu+07ZNlylYy4JmyxrgIzXmah0vODQ2KTwUGCip/VSQRlzFmx5WtI/ekrmVIM1ZjOhpvLkPwQu2QUbZGk5C7fpe/ByaLg0XBuYnf/LXQn6VHRCwZGIT53F7DaLjKW0b+Dks3IJU8EiKGeS6sfSL5jxLYTbqW3tW5r1/AHqSoINStgIktC9HET1WVpMEcd7EmtznWXBEVEN8NuUrHAlakBFpohuh5iw8qtSXM9wAjeQiXUEQ7BhKgitQ+FlAp4W+7Kdc4hGaQfhUjzXlcR2ec49vfoJiggNN0JAxJX8s+KsjHxg35NnGmaOv7fS/Xf1CnTZRUAMT+psc5GmAzUORj5/+XWpyhBEbqp0jCJVawixfBdyFAq0IQ2EYGdPJyYkRCHe7llFEfIAcVFRYrOUmZNhUM92oJutQTI1UCVhULP1Bx7KpEtMxF7FEVQOnvpIWjL49BaMLpH8GWAviDUhc4o4AMb3VvG8JrC9vXa4hTcmUWkF1bTUuhuuLdYDn/dYQ4ivqPtrOAYRXOmC3fGJzqvJygyPMFO7DPihYgxxImiUmpPi28Rs1k6r+eDz6vQLd4vkIEZdmUo5A5fbmhoNGT+KVXEE9UhrAzB0gi7DW8+dG8bpk/K/tPoIgFj7RHSkNfimcmhkV9rvGSXfSpVuSZXA+ybbgyi44iA8mhp3eEYV5QsYg7eKtAc/pjIUqPGINmPKu4c017bl4fqnUeUwczJEqLbY4ReEuq9nCM1BTJH7+TAzTUT1wwoQp30AicIyzPptl4CfABgEBTJBRrHGgN9JeB7wTGGhhvSpIAxgFP5GEagX5x18B2EflxdH3bc63DycDyuqjVzB3d7eidAW00wFM3pC8Y70s3V/wzpEzD3CMyECA88G4jDI7dgR0xnaSERVHiKxENQCm9c4MBi/58IkXelArUEvv0sfqHUcKKBh1nYRV8AJddBloUqTif1dJ0FOJgT8IxOCFbgcAFTLddHd/nqgcYKO3cR85m1PfRyFWzP4jdyqJLT/EY4qbWz2l5VM74wFoUFnLCitaANBDBC/Kw1WRt5BRsXKCHj60vyjh2ctMTP4ATVZfjF4LEUDZ0hS4xUNIekLYL3a3SFV1BeXxzBkNxnBAjiJzMWmqKtEiYVsXNhgM81n2XG9E2cdw1/+yPAOyf//QwvGwkETTYa43sMIXxRB/9N+fmb9fAEGw8lrciirG9/H7RwsY017ZIIyJPEF9GIeOd1huo9gU89y4GE774uPramVdjkSaRMTWZs7zqM5M/imViWhmDWOkbtP2ANcpMinWgQd6FAayB/w90WtEbVq2OtEuc0mxW3xBMVJAoDjAMcs1gBvT/ZTdA5jwwqNMFmUAahrBPAf2Z7YhJZ2w6Or6AGKfkFGbom3134WKwxZxWztoqI8SEBjYvpvbYL3LqAOXEUXEgwZffjJ14f1uZSuBNBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Bestellung 1057 können wir die Rückgabe der Hardshelljacke Sturm (SKU BO-JACK-006, 119,00 €) bearbeiten. Die Campinglaterne (BO-LAMP-028) bleibt bei Ihnen.\\n\\nDie Rückgabe ist innerhalb von 30 Tagen nach Zustellung möglich. Die Ware muss unbenutzt und vollständig sein. Ihre Angaben, dass die Jacke ungetragen ist und die Etiketten noch dran sind, passen dazu. Wir prüfen die Rücksendung, sobald sie bei uns eingegangen ist. Danach wird die Erstattung von 119,00 € auf Ihr ursprüngliches Zahlungsmittel veranlasst. Die Erstattung wird von einem Mitarbeiter freigegeben, daher kann es etwas dauern.\\n\\nWir senden Ihnen das Rücksendeetikett für die Jacke zu. Bitte verpacken Sie die Jacke mit allen Etiketten und senden Sie sie zurück.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1057\"}, {\"type\": \"refund_request\", \"order_id\": \"1057\", \"amount_eur\": 119.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2351,
+        "output_tokens": 756,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3408.4,
+      "prompt_sha256": "d792ab47e1c4e1a373e92a31fe55653da995f33bc02f07f492384b77e41f99f3"
+    }
+  ]
+}

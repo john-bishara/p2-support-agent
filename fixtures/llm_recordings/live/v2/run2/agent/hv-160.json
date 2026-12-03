@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-160",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 161,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 597.4,
+    "prompt_sha256": "6e16c1784d72ffc55ab2eba8ac12969d347377998f1f7b71dce8e88754ea3357"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 407,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 497.1,
+    "prompt_sha256": "90a4db2a57d89129a6c5aad1d415d472a811a1542525e1c2ce62ffbdaf708b72"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_016ZJ4TaNHRvXpCESPP5Gour",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1059"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011zucVhRnGz7LAei5y2mCeS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1059"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1284,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 735.5,
+      "prompt_sha256": "42188f2201d178d5e439821460f0987bada21f3eb5f7b7b7bb02b4b8683283f6"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSiAgKEAgUGAI4AUIIdGhpbmtpbmcSDKitt+LmKrlUpn1wORoMkriyAgykcaqEXyw0IjBx6Jvi5lVj25as32f3/a0WRcyOI7jb2Qwz8JxVqFdGmXDqf8IvRBCkgnm4Ne/I3PgqpQc2VDPPO7TrgW+uY0IjsxCnnXfwj+MemkJVtWpz9d6Jh/jyhJlnBo5xK/SfNUlHqNd8fBK8epkyeWH9N8tDte/5p659nJ4CQkbgz7WvVK6kOKA8QgJ1944Axt3Es9vPKGKGN6/ksoVeM+/Q6qmgwNNjaRIussinxwuXTbxtdR8YC67H61D/wYgypE3urxmq3ZoknYAo/IydmyH9z76RPaICMNStKFV4QHsevUuKN/+VYhVIiW8fLNgx02kWNbdL8HS/QdsSRV+ybAp+ctJwzlPnBDZucUOhuoyoJcSYKGhufraqUkhMIRdfcUItDxOpxCTuLBEgqZhC7dYDF/yEhDRnPOaLuczKrq2XGSMVx6eLWMeAOmvkf3vNazYu5Jy9twJkDeMlyw0TGLf2o9Bim2KisIfhVyqKnBr+FwAGCPZzLbiLFif4XbMWG7Mih7lutwks8XP0HrsZ1QgNsY4OzTAQE0gcG9Y5nfletvKF54I8m7TqwC/hpEvsVMIKKX87C0wlYNX7Syo6mxnRuwVk9fdZRynWKtINiSFYJJolfBUxlElSx33F09OUE4hpn8yMc8ypog/5WSaVUL3KFXlrQEPjbSlPc8vDrrrd0GCg2Nzn3zK/UWCR9TO3dhYsnWW4J3/9iJAtckQ7BigbObmIJtp9GIHZ/W17VA9+qaubola0dfngZ01n02/nz1UT79FWyZ2kOvcIOLvV/E6xielMaLj8DPAg1ZRKnV9TlzH0sCbCdft9HZc44CfKULde1x4oo16zhukiTm6h1BFkv1Lbw00dVZY0sZta9PM3eIpauQeELKvJqRR85nwC2tIjAVN17JlZ1rBYQuHdiC6IEMlYv/C3I3AM6AXFrtzJ3Pvpbr1S+tBaGYx4ecBprE4V30lR1yzLOCbjPxUAa2+Ammx4p8KnDIb2bv0FQZK9ETyIUhzTIqi15JwlA9n0ZmAVulJiAm1JvjFhB7GZELSzF2yl9HAJQAD9sQGN1hlkmvd864Ob8PnwT5hSkbzpbSWdTVvX72yWrdGar9fgSF7ugsi1z+pbVUQm2hQGFGJkMbFQpQEFIY1dC6F59KyQrPge2+ORQVpcEZdJeM93sT2YFaBNfMZWvSQoPhH8FTQAg+h0lQwdhv8ftVI9LOqz4+YUJqS6XjTTnMmdTS45Iaw606/qtyKbAv26Dz5osUAhHPpHDiOLy+xnfhbJ7rTrrF0A+Qe2y1Nn6YTx5f1pymbkk61KG73Br+yJr04YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order #1059. I checked the order, and it was cancelled. It was never shipped, so there is no tracking number and no delivery is on its way.\\n\\nThe order contained a Trinkflasche Edelstahl 1L and a Kochset Duo, with a total of EUR 75.00. If you still want these items, please reply to this email and we will help you place a new order.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1786,
+        "output_tokens": 318,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1950.9,
+      "prompt_sha256": "8be8a7013600c2a01d5a8badd5a2e028f743e41b95b04dd5fc51db4348a4c909"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"If the customer replies, the shop will help them place a new order for the same items\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to the email if they still want the items\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 987,
+      "output_tokens": 397,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2276.0,
+    "prompt_sha256": "f29225a928b02616000a8ea4bf7c2bf001f119a3482d476bf7b0f2de036c5555"
+  }
+}

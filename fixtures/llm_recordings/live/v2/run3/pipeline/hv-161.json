@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-161",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 252,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.1,
+    "prompt_sha256": "258bd4e761d11348ae1c94a9d9b163d1a33ec0fb778a61c75d63fb9e951b744c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 498,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 532.6,
+    "prompt_sha256": "34c87010290ec6462cc7cdde4d7bf70faf00f1d0e85f6cadad5c7ed89067683c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ich kann den Versandstatus Ihrer Bestellung leider noch nicht prüfen, weil mir dafür weder eine Bestellnummer noch eine andere eindeutige Angabe vorliegt. Bitte senden Sie mir die Bestellnummer, falls Sie sie noch finden, oder die E-Mail-Adresse, mit der Sie bestellt haben. Dann kann ich nachsehen, ob die Isomatte bereits versandt wurde.\\n\\nWichtig zu wissen: Nach dem Versand kann die Lieferadresse nicht mehr geändert werden. Falls Sie also noch an Ihre Arbeitsadresse liefern lassen möchten, sagen Sie mir bitte so bald wie möglich Bescheid, damit wir das prüfen können.\\n\\nViele Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 955,
+      "output_tokens": 517,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2885.8,
+    "prompt_sha256": "7dab182044b8d015365679588feaafea2f70837e035a0f40263fa24b993bfee5"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Asks the customer to send the order number or the email address used for ordering so the shop can look up the order\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises to check whether the Isomatte has already been shipped\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises to review whether the delivery address can be changed to the customer's work address\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Asks the customer to tell the shop as soon as possible if the delivery should go to the work address, since the address cannot be changed after shipment\", \"supported\": true, \"evidence\": \"Nach dem Versand kann die Lieferadresse nicht mehr geändert werden.\"}]}",
+    "usage": {
+      "input_tokens": 1190,
+      "output_tokens": 857,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4311.5,
+    "prompt_sha256": "325193fe6734ec7ead7cd09bc3e5673f6f9062995a3df4d0a9a799c138d9b5bc"
+  }
+}

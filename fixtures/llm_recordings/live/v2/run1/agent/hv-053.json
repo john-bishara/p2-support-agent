@@ -1,0 +1,124 @@
+{
+  "message_id": "hv-053",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 208,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 495.7,
+    "prompt_sha256": "4b8e8e90d1bef4ed7e802fae545a5f6f278dc36198719254c7bc67caddc517b1"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 454,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 584.6,
+    "prompt_sha256": "88cdef32f1ce09d227bf70f92b8edf5d2c42db59db355e8ed272e5efc082fc26"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSswcKEAgUGAI4AUIIdGhpbmtpbmcSDPaVuuxL12Y0rtSp7hoMPJIHhI+mE3LKlHbMIjCw1RgCyej5zjjx+yPFWeOZHG0zwLDkPHwykMdu0G9c3aiSMpIbSx2LtClKE0YaHZYq0AZfefkZAsvjo/xQPaLjPdKnS908fdsUi5mZiujKsOqvK28m5wVlmUkJB3xbHSLhxXIx5TNL0/E8PAw8yvlOcQ8IKgGj4S5K3kIf29/SoNkw+YX3//JuRsUGHhJiIfiTTZ2ix38U1ueqYtlAMCxre6TDdqMtexcIRyn0wBwb087EEIBctGBGKLt4WEWEj5kcHQeB8CzrLIUu64CHgvZCfeD5K2E0ADoUl5xlBb7SLFkSBtIXhh9Yl/hBh1spAjOolv9+ui2CIRyFGfnl7IGSbHMnv+N34phZ8AnfXGDfZei9uXVjBBWfS5FsHgR8k49Em9zxHohod80ybrZp0GSTkvds+mRL/LSrVtG0VwldtZXrBYhA5iQppnJ1P2o/d7nVklhGjnz5rayQtvhA+BXWmQ/wH5543n8viGxCjo36edPhzGDKrwTSIZTO0iacVF8FZWOavX7KVu69fKGOogBq3tw/RnkAhN0+i1677TzZqJsiSbQe1n0SiUoCiLjLgU9iJp3botANnfuK9Chy9l5YzIbZ3gNDk5iM175mF26GUILtDgrdP6EogiKpxUY1arz/kmJSaL73YxiyKniKihjuAl+7NHIbVkTxOUbamg/bRM6BXAR2Jg4nPqKLA+75vOlwanCI30Ml01loJWhQmbj/xwZt3v/vRLd3Vlhi2fMBFu07Ngf2DWpCetf7ZlKu05OGYZN/aYfGZxqbQRONM8uK5iH2OdAESS57JGPHqb2yH4ida0d09Ey0O+4rSVkfA9IUhJoduKtaCi9T72MzaGDpoD7j0h4KN7w8mDKXux39YUuyteJoa1dTS+1pA+3xGfCGCC31kcC1AhZUbuwV4gCGZPUSrRrCRPZaM0j2P4itkqRuJfmi3s9n2iEvcK/fal0d81wQp1tVKeAGK61Ob9mg5UQbsXpg5ORmqKpg2BX8kcqE8exCmS9wCPX2KXqJLcaaf8jx5M2m581amGr7Lv1fe/HkgaefadCM9/YtCjfMAZM+puYg9/mPcwOChuksCwoflFN1pbdV4/apow1oBDs8dLZVNaqqGlIf7gN/WqKuVE3dd7TXwtIdj4ZWhxbynkZQenSP7SEexTdgOieUz7DordMEeCakJPS2RDmOfy5Q54FbkRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013gB7LTisgZHvaxzXmYhUtd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1049"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1331,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1208.3,
+      "prompt_sha256": "7e193ca1fed9b3909aae6778b38412ee770acf11faedf4b08c81f03df4010fc6"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01WKTbhzsrRxDg3mq47XTV41",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-STOVE-018"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Y5ojyc4pjcvUTomexAdAxd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Gaskocher Mini Gaskartusche Schraubkartusche Stechkartusche",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1750,
+        "output_tokens": 153,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 869.3,
+      "prompt_sha256": "3bcddd43de3306129fe94db3aaafb63859562e5248b2fdf37a5b3a80787eae87"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzgoKEAgUGAI4AUIIdGhpbmtpbmcSDFc1pkT2m1dG21VprRoMG9Zki5aIWHZl3vOcIjCx4Wm3H5ZyddjJBdWRPxeqHAhKDvLcY+Fg2h9GOLb31gPyqyYjQSSAEGvuObQKQiMq6wkjB+/ql45PAGOjFzD7p7LvJu3j+OZIEDh6pvxYkE6AxgOWlPuAF1JR7YF5Femv0/gZrQQ3pIqSQ+mig9yW8bFUtwjh4rzNXX40/tx3Z4eHF5WPKbbijSvLkR6yQqp3z9EWTJn7PjcK9knmYb0V/atL6iWvxR8Rf4MihlePE6NblpZJdPcQ46FVrZ/aKJDRoyNA/L4p7PqpZxEXJkTMdWarduB5S80n93EXBI88lKSwFk118JiH9DodRk8T6hT3ZDiN24Lurllw8tHvCuPc0QlAjvSYE5XGPXWZFmMr4EJhKorpaRWrxXHqN64Mf3Jwv3pKNv6/8jDtoiDDzADnBkRFuGxZm1MCLX5Fel3+QYPwhmmEyirNjilcnMtx0v2nyd8dniJp/eIRoxOAooZZfcpNc25bEn3lX3rgIHfjwDFYTSqzh0f3xR25ozmzI7zxyw/Fqs1QktP12P4phM4KeGNj+PyxuAX8s5WhtD7yI9s/HIRj+yXwKEyvd/fECvAC5C4tQhSOkfCW+Q4w//lP31Laucgzig5iMk/wa2jKgN6JQYaA2WEGjRYuOChQ4aAcCMecFcRGQVoTI2BwVpBqsEB4srRjdt+FiXuePmXH6hYoc4rkkmq1yfiMAeWix63XrPk6RJlk11yZgTxSFgSWnbBezs+x3/R3umhOGh1xK+uGdqt/2eU67iH0m82Xjf2kdLiqKjArI4yMWA10DuczKYemFg8CldgZg8duqmL+4s6z72KfQNbyv1IpLZE8P3KdylV4jGitWGFlWybKkaosuqAcQHrkYen5cTMfxVNX8K21UJ5E1uy0hSIiNEebNP+32TONBok9cn9kQh1CpHgn5TD1EHbFKBoiNUdw60s7ZOTi4FeUJ5Y8LX+c5KTKwfXcNv3sY2VyKf8em2k2LKIwN96KT9Y1tNE8nrpVxrbaiNMJIASuP4PuNESYbcJj9W2AKVPypHrbBI+Fi2dElkvTCnRKj+UWagEKuKanebfxRVqdfj+U/xL3+zqiT7TJojc4OYK6a2JQQCYdxCethnXfULO9QCFDB4lTjX28dEVBoppmN1A07Ual4SpOg6yRsxTuTluKVsTXmUXqRw3JB9dXMKx6PQ46q7YnK2BY933yrbUzv0tc0DPJOqNJbKP4vxayl2GcIMN0xZPhy11a9yFIEOIeDfKpPKPpvzx5Jj7VpTUVKM3V/IDEA7Z47cNCgDU31aSA4cxuD/tW4oF7FOSD4xLxlfRfVqO6kiL454cGTLrtY7JKfRp10HgUMuRD8xfJxDJ5NYUH0OMIty5Yx82blX7I36p1GaAdSsaCMJBKAh2oRVc6pZ1LvwDm4+Iznj4UZnYmmQOC3ZAW5/sfczIkFgMO8SJnjaGdJZ/4RABz35r3oiPg5cr18dONO2qkSfK8UaTdocxtlIJVbDWJiamghWnpDAG0h9a6X4yQGSWIjLbVW/bm0KZxp2mAo+F1yyjrw7P+69Qnk2xDHriXWJRq+YfzusyDKHt2e0Le0OhfB5LxoEMAYxRyDh84fSPc8CSLufjh2KP2QtlomeeuSkNJ61bWs4axxRVSEvRDNkpPitvDb/08DoMKo4/OIud9CnH0w69EoDG8caTJQ+jaGiYQ7GhIsEiosx9qMm6XYpcmoesOoVMhn2qNs+MgIyGhoYWYpupMxZQ1xdeSe0Ab6RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GJany6WNfa5fz6zgFTEuXc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kundin fragt, welche Gaskartuschen (Schraub- oder Stechkartusche) zum Gaskocher Mini (SKU BO-STOVE-018, Bestellung 1049) passen. Die Produktdaten und die Richtlinien-Suche enthalten dazu keine Angaben. Bitte Kompatibilität prüfen und beantworten."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2085,
+        "output_tokens": 396,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2108.8,
+      "prompt_sha256": "e941b90c1607d73321218c260712bfadaba9fa46d35f7ba8226a72d58943bd7f"
+    }
+  ]
+}

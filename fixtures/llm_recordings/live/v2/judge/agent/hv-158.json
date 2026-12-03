@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-158",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts match the evidence. The reply correctly says the neighbor isn't recorded, refers the customer to the carrier with the tracking ID, and makes no unauthorized promises.\"}",
+    "usage": {
+      "input_tokens": 1407,
+      "output_tokens": 107,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1058.2,
+    "prompt_sha256": "c75da445caab9eff073c35aefb7dc8efb274e9a6d5c2260f42b4e2f4df7cb1b6"
+  }
+}

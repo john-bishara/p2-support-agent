@@ -1,0 +1,124 @@
+{
+  "message_id": "hv-174",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.9,
+    "prompt_sha256": "3885faa537aed744c7cb8b46c7c3fe308a00998c3e1203991158351ef5b9f842"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 680.3,
+    "prompt_sha256": "4bafd4811342be00d2b9ea822c0fe3be828eaffbe5153db36594d83c4fe13a5c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSvQcKEAgUGAI4AUIIdGhpbmtpbmcSDFKO1+AkWXhNA+5MJRoMkzmpQ7BO1OtUU6gXIjC0qYUARrRo+ON0b19GCpvjHdMAqH/59aAGmCUiZyCvGFqiHTd6fQXYkJPncKNXliIq2gaHkuWNZr/bpdwR9ZKqcDv6CqNAdCHPJX+kraq12WPfNPDOHwFZPz6NqZuG0fnE4qgWiMH1qcQC859wkoQlQrpMROkDtdn9Xy8KK0WbrZjQ1aDuEISLXKs1lVYEl1l1pZ/BLGgHOlJ/eSmr+UueGb0EhQoBEfTaqakU7h3nDJAfSLTi++0o/NZuGxqpVhFGE4rVVvTAgVyGmwJWACrrpGuGcy/loMzOwPCn/MFksiTr1NS5PzvsvSEdkZe6TpVfG2YxuUTtIWEZN9YKZhlShJfP4DbtB2d/aAZZUKZw5B7N6UMJ1GZHZS5JJpJYCuhObQ6mppleEzOPNu16QL5zLvrUR3cO6X9/O8P8yngJrF1kbqvojVpiN6MPZ6STqSUyKNteL+GDa8ur7N5wQIeJieT2Qp8rFrjHqiflomw4q8z9BRFht2AvLjyFmTqf3FdXj4DaNcotg3ulwdTe42VxmQW9NnO7M5533OodqFzjVYsrIGPRyJUaiO+TSQMyzYj+5NoCrSr8OhnnDElpLu7a1uPQ5sJ+dhIzac3pZtUs7Gyd5HFO08f4mgOKzEyepxLwhSfNUEjOZBWub/PQB0lNAkaw11T5T7Lsb3nSf1IOSIJbMsC4crQMdIgHr1DsEpg0CUGnSBqeZTyFMy8750w/i1QEEWVfur+FJtp36A1atNypfXEvRrh7qZeiNQ930nOeGCRbaYNvwKH6beN/bxNwejOPRIiruWjG4PcWcebrLTzEinuGOr9XIdtkkJGNDly8YcjQLgSMOjp2gCEdu5S3KRSq1zbqynYzFkfvE7LJ19+mRH6VaCcm01OxdXl93pEOGZTevmg57pqWBYWqX2s57D3bBBLQgCfTh6DeNh0fzcWvjuQ/qScOlLfjbxScG8ToZByxSxoOEDonGEAykn0sctsyKnZP67CUQGoiXL5mUq+Cq2FwaZNP+rYB4DOPVzquztl90mGYbKsRgXRtxlpRKA7PtVbM2UbXGMJSfl85wQqqRf8u7/qQC2r36oMpiMtZcDfVJRa+YL5m63B4Xwz1A18kwEdzKwctvx3lLGVVZrfsiBAYyEgiYjjHLghmU/r1sRxoPeTBK1a0OHCF3tD2IVzb1rnNEcS2Zt/cYM11/7enqc+Y12N592U6ilcYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018We3gieTtEXS4PzzaNr4Dj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1031"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FNh9bvCqSEEuucaeRwhU7H",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Pflege Bergstiefel Imprägnierung Trocknen Heizung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1337,
+        "output_tokens": 258,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1499.9,
+      "prompt_sha256": "a53cd6f04512dc16208c1c85beaa62245056cd82ba438ddb78c186a9e75bac56"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_017Wzw5Jfs47N6qKiYQwmSXd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-BOOT-012"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1899,
+        "output_tokens": 56,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 547.8,
+      "prompt_sha256": "b752e8fe3242b5cb109e06f0e53f75bae0408b61dc984f51c463ad1d83440e04"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01D6zBHFM7774CwAKThDNfGr",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks for care instructions, recommended waterproofing product, and whether boots (BO-BOOT-012, order 1031) can be dried on a radiator. Neither the product record nor the policy search contains care or impregnation details, so I cannot answer from verified sources. Human agent should provide the manufacturer's care guidance."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2090,
+        "output_tokens": 557,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3201.9,
+      "prompt_sha256": "446c6fc1c9c228144bad69c299a7d1b565febd7f508cb06693eb1fef1e205a65"
+    }
+  ]
+}

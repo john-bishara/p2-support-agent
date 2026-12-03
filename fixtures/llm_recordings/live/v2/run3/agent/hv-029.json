@@ -1,0 +1,132 @@
+{
+  "message_id": "hv-029",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 220,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 473.1,
+    "prompt_sha256": "e664c72feec6273a2d7ded8484c0765408bd315dd49912f4f2eeced397a26cff"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 466,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.9,
+    "prompt_sha256": "1ea805e93d77af97d37547554840d8d96dafe1a913b90bcfc03462e1b410ef2e"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS5gUKEAgUGAI4AUIIdGhpbmtpbmcSDFKvxItEPYvPnpq5fRoMJLqrxclov6OcgLldIjDkoNlgCFuUnaX8NqG3zAzx6m1N2qi2zEwPwAVzEaEOBJV8MyjIBnt4tK4zTkQHKA4qgwV5bFzTVqoVfkzMeTi4Q4wnrwAwEkE6EsajXafyy7yZisjz+wGfTwS5jHYTWK6urjDMuFp0Kh9AjB3k9/6aWSyL/6k5a+Jdi/CSt16MJFafrB0bTmzsKtp7f5uMx4vzYHIpOzUjbXIjTuOvo158/uMEChZwbOjFpJFU79/KXjmHn3xvcNkOU/IB+RRccAJ0WoTHRj0QMnOFcvf7BqW9zQ5qg0kJ2LKqHs+U+Cdgah6aN5EiwQx2E10ueVd787zd+RaX+fnBkmh+QsUKtH+TTjAM/uxeukYKNOpf043erTmmW+yAhhfO/llJAKAooZvSs1i1qiFkONWcU/lLu5rv7w7DszNxJ9TdJCoDu1GSZWeedx6zcU87PpNMtWSYfoMm6WsvQ4/bGjzS6gVLAX2ZAx93NuytHot3+8S0EsH510gxQ27j31cM9uWEYWMw9XjL3p7PTpFYbxajAN+ev+jfSe5/WZXcMcEuylqr1jrabg5lXIzICw/c6DiKqWcvTzctYyJ6dLuZghwFe/+8HZkQQQlmG4lgBSNSxoruZ0QHIQp3EoX5cfz2shnQNWSIsO2hOlKLx6/hsFhJSBbojAcJqYQlVvnjdRNLlbswJN/JnUIad6oD5ze1XnxCjrycXMIlIvVfeCo9dvHcZ7xDE47do/dHz56SDp2UGBuX+PilmKufWMC3Hjadw2GQfK0i/akWs1t9be5QYvtqr5FjDv/D92JtBiBjb+fzSWZwWSwj3d+6bsesJpQ2nLd3OEJTCU4DooU7wvXGeSC6nshICevPe5DqLtQssNlrfbn3K8ktg2HHAO/WRb64PpFEyvIalfRjIkeN8qzdio0jVAFPh46km2DwryAmGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013oVdf8gjZ5hUvfopqEpHUH",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1013"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_019C18YszRe631Lcpjh2coEM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return partial order refund return label original payment method"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 161,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1092.3,
+      "prompt_sha256": "d3a3927516a474b5d68ba04b1d0b6d7264725115486a56df5c664b941629bf0a"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmAkKEAgUGAI4AUIIdGhpbmtpbmcSDLwhR8hAil9PbiBqWxoMYAX9ujCQm0DO+JxRIjDCV+2VYcoH0QUVQ9YWqf8KSI2pDbn0xyxgKy2jfLsubSe2+PKAOrfJp4zhiz/3zaMqtQgAzTegjsqjI6A3ebsZ+VmJBOehfYatwj937FRirMzp5lNYH2JBMFS0dlrAPY2f9zCKNC7EYgZtheJkP0PLJRxXwg3O+2WlMpQsjh4IGpyCvNdUxBfao9yHUfe4rCCJN2cps+LoXjumUtr+S4M55quWX8Y7AAubPOdvfSkHBwfEwTamZrmLUr0YIuX7ReYwWvpL6bt7PPZABeLZOTon4CJ00yjSpLHwkAkeyMeqKYus+KV6FEGR3VYhD+mDVoY9Bxfdo6KJZ0ys1D6ekab3HOFylYs06gLFZso12mM4rIowhwyc4nTwmEHYMJjdKLYbU6YjX8AsWILqgeRIvPNRITfZa8k1KJ68HMcMgiPHangC6BlbaxavLGGBOcQb/0XwIkKFf6pkcjHEVSREUvBkMVBB7cQqEr4R3tcEDIA67Aqcr8mtt3EUWFtPDIuD0jGbiElgPl9OfoyrNGuEWegJvjvh0c4EodE3DDm5AwDvLChFYMhpJtY1M45QNv56o/nGNEOFTU/ZtLzQGPBiN3DbUNKkNYjTrPjcI1SiQBjiL7YHAaoQoEi33D6Jd68iX4keq5PWpHb7R1HVW0lgI7xPdPg08amFfvAWHM4rOf2g1/gd3fjREeamb3dQ3BkscZ2uV11ZKP9m36Z6I8/Axdz4nprQ049go/HcaCU0Pk/olBWOiISShdUgcmZLcU8XZMw3H6VeYU1coNUTLRKrDncLb/VHZpH8bB3gxr+iNKR9X+5fqDlc9k4fd76cSDy9sMGz6we9bmjOgcbK9jzd4MZZLJiJWR5R0w+OmIrxtGk73qhjiDv9qzXI58oWGkVdTgUTqJe3ay9P+F/Al1y/K8IGXDEQ6I3oywD1dyIOkXdI9iL5D7bZbIJrsj0BGoKz1CoUhLDX+9RqkNzSMyjq5jggMjnwtoCzQaIxPAqcAiexw7v7J7L7a6CVR/EWMwVQo4pKt0dxjsExI+OE4NiVTcK3mZjFlFbVHugWz5nL7nxfNc2il6l5hQWG3ub1s5m2Rz73smSg/sdlbrwa9k4ImXSkWAzip0i5OIi4rrz2VyLBvcgIEFpSF+HLzprBOlUVR5k0JGF2JgOAUgowpC4WaoTgUiV+uX7vDxZyVFRYN6u7ZJJq5Nm8479EoAxNtBWlci/DHFBY5LwWZ62aFpfraRHpPhVkX8Zdosl8dSFn27wAiW2xKMrX9NKx2gPeOP2I0M2ZfQ3hThTy/WCFdM0hTl54YkQ1V92Wo8lkTA9o9KmR8f7re3saeLXr5w+jp4KAp7bNfSeSFGWDt1cCWrOdYb76PRoZzN2dxJ3IMGJfW6wjlFYmmpxcTPT/EAGpFqLJ2sBHOedfdZWMyAcJid+7Mb989lXaIDZJKzw30kEUz3FHFT+TdtF3rz0Pm6B0qrYFB6fY5QwCFHhdZM6Cp8eVYyHywVe7JyWE3rEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015Qf7bSLm7TfvJGkZHfVo4Q",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return period days unused original packaging shipping costs refunded"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2085,
+        "output_tokens": 256,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1621.5,
+      "prompt_sha256": "70fd9063ff299571da330a8aa91f231328cd98460608555f421dc65212e10bf7"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmgsKEAgUGAI4AUIIdGhpbmtpbmcSDGnNhsnYJnGAdrUwbhoMq2wXkZMxjBkJoBGeIjDReDmIzlGRHdkuAYrBlyeALradVVnDqV2d7OnyYjFWzvb1KPhjQGgp70Vzhl/RFtkqtwrr4il+X3kNSW5aM4zkfwPmwM4vpIsI0BrRahEQ4hcJZuIjKEZDC1XbfRqgXIQzqZMD52ok5JZXyOl59r0m2BuR8UF30jzcQaKv9fTMdEi/BGz6g2h1V6YmcRBJVHcUNpxZyMKVzTaEMQwk7x2duEQTIq31no5isWKJVdQzCLimOWtFmnxflTkFfIpUMls3PcZO5+cx28yfPM+8ApwG7BDfJls7aHQoWgon5Y6gBRqD7gZyI288cObBGWMcrVR7tNp82mY2rWL5lZ9fv43YCp+u9pSMFoL/Awcttjn2XbAIcpnqLkILk32lqI+qguwpMGdGSXV7VBcnn723hYm98FkqovjD32bFiKKNdORswJYGOsAJDO+FT1nPvZXQAjfx8i+5il34tw1/QNDHU4UPLZhE0IxtGyYVd6Zkc3YPAPh95Vf8ixitjM/2KjwFmCKCGc5Ma1a2CplyM1zqh1Nz45d3AnBJbs/IVOSrl4K0Ds7byY9rHeWb0BQ1MzDEXFdgZ4dMJ3pSMQjsEq8IgPy2oer6i4y+N6CyFIj3iXngfaEHgzYmEuX1bEtGUbmCWamaROBifMisoTIKJ+2/vdqQAUNklbX72/d59e8AbJJWz6Q8m9j+Q+Xm68Hh5EzeEU2fDTuJtTGOC9Sanl/iTvPXlnIpQ9PZu001Nrf8g4Q8XbKzVY77pqLwuyXy+jvt5VrMw/S1FsBOKOhv1vwvcovyp50vofIWf6IJRPRuapm6wqCxFSWL46FWafedf90tEutolFE38VCH/PPar55ljHjxnWtriRmh5LYECu9rxRiD5onP7PInUM2hDqVGlJIPo5YAIrnxuwCX/CWpuFCru0Q7tO6X78HqNeMNSDJc8XxahfvKKUSwTaaj9J6A+FT1GnGgVVdb74BAgSyHDx3lq61CG6RSe4sJpSSr1+pDed8hVf9Kd0zfr2OxrQfE5LA7LhIHihcSGD13Q5M9JZs/OYgErMDnzGpykiF9n/suEvaNuukQj1hx+vXiWyqSu/ATSfysw+2bic2S3KZuddlQQ19jmYvblUMpV2wV6/wpGJI4kLf6fvbDGLUUjQ8BRm4YpBdYIJc7n4/gXqBKTAjwm/OtHSPhGPuTLKQ8sKv1qcdrMQFyefY2jdOiVxFvrHjLZ1tTSqZL1w99H0FiABwUP+rCu98gl/re2x/rZkrh6VB//jGwhEOpbDLkteCu8YeW2YZlW5/JsEk/w6+hcBF2WtPYa4YIhl06rzN+Jc3m9yo/w2ESSvT0YTSwX7FIDrxpW7i/7WNHpHqaoWvRDuSMWfn/gsUP7m/SWZWpilHP8RR6ZkQCGAJg+rZUJ5f2n2owb/AkeNl/uZUNiADeSTWU3DVnW8FhAvqOx6noPGHlqA+WbP1cf0PNtZSX78Zm9LpaIp9j2KIU1zmCXI+X5SD9eIsoa5NyUgrxTnDggA/4gVga2maCh8ftw4vWPCtAYIhStIju0DS33FqyvErfDZXxzTsx2PPGaNVL2Sfg5Ib3868VlKP//Lj3XBq22Pnb8k9m9FMEkOhjvox9buebxRcn6Kg+dwPL9qVvU/c9K/zrTcmfdPke/JMXjHLL4w6SfPeOUYBfA2DcFT56pdVmsTdjyLhoApXo7Sbd7c3mapGj04NuebBTWMcSTIcnoKGKelsmkQubolJ4r6DZwyPGCU4Mx62pbTZxTzK6ADF9aqtCluWHPOVI1FSbGWMGBrj73/mMAxMPk6+QF5ln/FKADa3NgYLDsyU669lrgQk0V03VhyrH7cLdkJOwQxvG0t8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1013.\\n\\nThe order lists the item as \\\"Packsack-Set\\\" (SKU BO-ACC-025), which I understand to be the Dry Bag Set you want to return. Your towel (Mikrofaserhandtuch) stays with you, as you planned.\\n\\nReturn label: Our service team reviews each return request first, and the return label is sent once that review is done. Returns within Germany are free of charge for you.\\n\\nRefund: After the returned item has been checked, the refund goes back to the original payment method. For this item the price is EUR 21.00. Please note that refunds are approved by our team after the check, so the final amount will be confirmed then.\\n\\nReturn window: Items can be returned within 30 days of delivery, and they must be unused and complete. Your order was delivered on 24 November 2026. The bag is unused and still in its plastic packaging, so it meets these conditions.\\n\\nPlease reply to this email to confirm the item, and our service team will then send you the return label.\\n\\nKind regards,\\nBeispiel Outdoor GmbH customer service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 21.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2607,
+        "output_tokens": 689,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3598.8,
+      "prompt_sha256": "82a92fdfca9d8aea372eb8edfac2df81492fe3c1245cdf906ecce6b00abb3ce7"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"A return label will be sent once the service team has reviewed the return request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"The refund goes back to the original payment method after the returned item is checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"The refund for the item is EUR 21.00\", \"supported\": true, \"evidence\": \"unit_price_eur: 21.0\"}, {\"claim\": \"Every refund is approved by a person, so the final amount will be confirmed after the check\", \"supported\": true, \"evidence\": \"Every refund is approved by a person.\"}, {\"claim\": \"Items can be returned within 30 days of delivery\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Customer must reply to the email to confirm the item before the service team sends the return label\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1558,
+      "output_tokens": 1255,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5296.1,
+    "prompt_sha256": "31c0c5b0fae14367d4d298419ed481fec26a79d386d3727b840ad5927bf0a2cb"
+  }
+}

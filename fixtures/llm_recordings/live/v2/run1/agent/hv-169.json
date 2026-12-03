@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-169",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 197,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 608.4,
+    "prompt_sha256": "f13271d8c282da8e56e3181b17b3a23b2cbdd0098d757db42cedb2632e5da8c7"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 443,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 470.0,
+    "prompt_sha256": "99d0a38488923bdf7ff0c091e817d126ece0066889e0946b56165a802677809c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS9gcKEAgUGAI4AUIIdGhpbmtpbmcSDExmyzNXpvrPUJ7VEhoMB5+2YMP8mN703XKpIjCBUqgpZNRudg8ssBoVsmDpXGMwKIoulXSd3PgfDm4hAXo2k+pm9uLfREdPCKX5Ag8qkwdByAi/tR6unJsA2NiZqZQIVG4bi9ButfgLF30TJF8DURenRgMcfPSqr7TIITzN1lZLWCYR8pL/kvgoP9Kzlurl21odA/91leZwAsdudnXM6ni8EcPMEJvrf49ptTVwva6Yg5SZTVEe7x5eCwUzUeEjBMrtFBIOs6kBEwGUk1AiQPJtl08pSHGnfM/2nUR4Kc44ug9x0nVSV59tEJHJRQgcf9y9QdUow2SzWRWCX3xzXl9K1T6FU9uOvbuRtfbCUnw1F9nQM5Hm6CmXo86YkDDDQg24IfpfRQIj2Zg0SL7Tv3uOelCq2j2+kYEbKwd9nLgVuhHGFY3gSsxXgB+UZIaWGGTPpEpFRNdp9xFaCsPSHtSzbyA1cwJ9bLDIhOteTe2mRXlMnwyJ2mMxiiKD0EVq3VuqGDuiHk66IWS1NDriS9IEphBDZUWKA3sOJHf9lJAojvoLTqQM4WVVllhWjZCJRpAYZwz0RHbR9esg6K8XOOEKbxGfPT+tWwaewwfc4czI5+AscVv2Ffi5arBd6UrXxNC0pcbASswTrOsH1GRFPeVNG9GYGb8pjI85BSTFzWWcww06iRsKYiAOaoTkm8I20OZgi65VA1Sdh5kvQ3OwXS5TLK0p/dF34q7tHfnua3y15dZ0yGvD65c6ZzKOcb952V7W2RXhSgaq6KXw+2T1Zspp3H6bo/w7EiM3NkoAD9sc3e9eWZBHU4nB6YA5IbLc0sj3t0Xg78rFSUBPV/JD/oW3fFsSI/AfCNwtLn/RvKOffiEqm9EbfSa3R0IbFAcIRTcRzfno8CPs2T/z9HpaXVO6f9f5B4OOp5SCwekLmvnzzhUeCWcN99gu2hYyEgYEaTpi/yfaHh6K8LbJGz93tNtzdgHNbjLIRKnXYl86nhGURn6t4DMvUFVNklaI4ckai6doYxJv0/O1eKqCbLS/mfqQQHaoJtZy+Xjte5i7ybM64NsCkkCkx5Y/3PupoF+KJETq0tK/jbqftIZ1brlvNZ5UynuvP/g8LaM1fIxwVuOlF6m117cyQNS1YnMNbQfd6f2RtOpbQ38Z4M7yr7dLlVzqjWoly5QApE0keoiwpgFYR4ibIHRdBqghbsqbyE3cd7lCRwv5LUTNJnTA8xripVdVpwJ//1WWUJtiTcGSrpZ1AfE/ulU1tRWZDx1zTYrpjjlcWsasMdf7JgrnxIWqWFrXzJ0+Ze5yIQaRFlsXqXh2nA8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01TJGRe3vxKn2CQoPAwMkyHR",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Trail GTX Rock Mountain Boot wide feet width sizing true to size"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1320,
+        "output_tokens": 232,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1369.8,
+      "prompt_sha256": "de1e9d02659d604dea7f1a3801402a83c0746c99ac1e7f44a4da4c1e05453d59"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS4AYKEAgUGAI4AUIIdGhpbmtpbmcSDAxRfzi9p6xMwKRU3xoMaNBwi05DqIz3E/UsIjCOkIY17T70P/zNL3oqI79iNzylcWuAF5umKplOgHzW4uECB8I7UWGgf56AGk205ZQq/QWGOgKDbS4ZGGhMmMOohiGpbsq6MiDJym5ZNkUpKxotQ0zoTWUxy+FtX6s8QghuclhtbBhltiXVrc8/cb6SY+MTyISHpwdJ7xTkIs3qKJW0d9mfC50vFH6tgo8oDvPlcdRsYKe1FhfcG0J4dSdkCQanm4Q9QPD5gbeaONdxoum7we7d9IOwfuv2NI3WT2U4uDaHiQc+HOylKedcvLKPRpji6ZvgpBRhIZTViyXKb/K0P+t9FhhBQr6ZIMWx9wIJqgBBzG0EJs2Nt/3WiYuQyE3T7LilyWH/OdXN0PPvjyj7d/djiPa1NzjAPyRmhtOC2ljbvgkdoT0asr1HFUvQ3ALorwptQad5ISsZSSrUePmnTe2k7HGpL130B69pkWsyZOPcheLNnjFRyfnf3zZOjyRZXxUdnlBb5yuaFEAnfr1TKkWb00gQs/bnKNbR9ygGb48IS2sywcIfdUOy6SlDWyJIMlT8nPHOtpzsvqA7RqFG+4s38FQGc5tCLjbg40mwi3D0NWxJN18R/CUi2s9SLGN3KlMM/tWY4GGfYHsExx9BwoBV1EXv0YlTvelmpVgxyzlvmJ1BnA11JI2uhn90SGtDkrBkYsaGfr4XIyF1Y2gtRj1Y6TOTX5rYEiREOL0DX4zCODVgd+etYzMoxMOyFjBr7Wv0H+kM3dMG8oqPVS07BlkpqyOMsfIOd0rrEAQqTecvMg2sTJ5Nas/rncwA/RlM3KbR+6LOeKenGmzZ9QVvKdkI6NclH0NIMYurSCef5mK1uCqZcTgKT2qu7nQgUdA3hCCpAT4ROXe7WfrQee3JJtMOjjLl6Wec8D5EsKcwvSOyC6Xj2tvOwfYO/TizrT4pnqRFV3E99uzS3KWsqXULiwijXl+HZvOZujaTWvsx/SMXE2YIQc+DillZsFWNLVa18/WZjtJAWYRqRiUFpYIv6gb827QyYVe5wt0WDwUluP7/9u9a869/CqZhh4iSqNquTRhA5WSlFSKGesiFE3k4EkVApcs72S8IHCjIdNkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GtWiMQYAS2rhkZ3mNGztgS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Trail GTX"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01TQp2Vc4YrR2F1yTSwo2tTW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rock Mountain Boot"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1809,
+        "output_tokens": 178,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1043.7,
+      "prompt_sha256": "dfd8f8722ffd843fa45c94093c58db5720b98833537df603fec1ed96f4cf1cf0"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0116ZoQoYYNDhwFRUq4RyNbT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Product fit question: customer asks which boot (Trail GTX vs Rock Mountain Boot) suits wide feet and whether they run true to size. No product, sizing, or width information for these models was found in the tools (product lookup needs SKUs; policy searches for both names returned nothing). Needs a human with product knowledge."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2057,
+        "output_tokens": 490,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2530.9,
+      "prompt_sha256": "5057a7622319b073870aa2c994ff437d6ecda190fe35cd64ed5c63f2bdab8b7b"
+    }
+  ]
+}

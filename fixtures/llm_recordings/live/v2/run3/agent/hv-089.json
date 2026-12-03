@@ -1,0 +1,111 @@
+{
+  "message_id": "hv-089",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 90,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 771.7,
+    "prompt_sha256": "04d10e4729b76c9b3f8af07928e5886ea7742c5142f274dd283fc046719a4f92"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 468.2,
+    "prompt_sha256": "ce82d26136efde3281beab6c325fff75d68034ad14a99093b6753d8ede362acb"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS4wYKEAgUGAI4AUIIdGhpbmtpbmcSDMtUdWYXr4Y1/Vjl5xoMWs6AHE8R37mym69/IjBCt3E1uehD7nGehkafaMHjrWjeh5vAylyf3UDMHgtmY4C2HDr9GcIYQBUf6aU+2fQqgAbU3InYnYE3R61RpsYcaAfgc1pbZH+LVFjyMt4m5l3gYelAE+ZrpMa4t5LyIHREYGhDVUc8Duy+RMHJV4qq2NOEL0ekI0JMx6Yc9n9yq1LAAK3G+Vg1sjWbvajsnlJeFxSRaxA8yNzqF5Fv6rk35hccA4Jh6xx3RF5X7GGXMXfkl/QkmApJd1URPV6Boo30aCVDYHJAhOGgcjOx+A/DnlzWAlCjQQUZO/S+pAfgvOcAlt/XKma1n/CWZYJXHz0ESlKn/dixEXDnvFL/whzBWse1bQe0NuO8x8lSIylQBkAguK1e8D/JR/3SOh/96rg6kLIs5Y0vNW3X/nBr8ZedU7EMAhRaU4mniFTjRmXt70Yfz0AcxIIVtGInvzlfxkQ8KeI4zSgry+QoAKVlzcoDUX39u4iFpnedkqcvu+L3FPDOShNTluyTHjQLbVAWnYyftobtTxl03Xarmxu9asK4SZAGfsDjKHqrmuzQnvBfDnUBT1OItiPvGM96ywdKJC+SQ/fWZdl1Nmw+8JOFGa8tbfst/rMUYMAFv6lPW1FwB0ED+DDvRe8EdAbjS5FHsXWjNpK1es+mBp+7nli4uGUdOp/zl1b2Vi73gh+nFP1VWxbW5X70efJeNCkXJyEXnHoqZ5yJpagmwgNfKNrgtQ5JdH5Lr3C2O4bQxe/vzSJM2N0hKy2N+yi0Uq0Jc/1uRBWw5xDW7M+UZXnxvz4R545EOnbUlpUm5/7IqXkqh43ySBJijfjLUZZFpM2lLUZkjotZXOllCbZ70IAiJvmjml0ml0oP9F8y4G3zAhb7bSx8OCctJ2wy7kmPstySB5chQ1eokq2qgmy5IDL/yTeIT177z5QwYIG00/aPgS61+ghRcnx28pS7cRwhqKfX4JdDnTRtoqVzTm1l9uXKi+hBxyvcJMXHNVOF6odCO/+lqLJ1TXyPpgy00CmqHfwU5WeL+KG702Jo9SR/b7NxCCdz1OkMZsAMU2HT3oS15uHmxSQMPb6LmLT3ENgr9OVm2NpCrR9vqjsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DGvTqA94CuQwugbENJJFrt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_017Bu3CCtF3VPySPxPysWbMs",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Abholstation Paketshop Lieferung Versand",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01XWttssPSay5CK6reVkfkJh",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 284,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1691.7,
+      "prompt_sha256": "9f54398432ae2c9f54ac979718dc38b59eb20a77f6d718da4019a9cfafc9d1a0"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_011mrVuTPTg7sZjno5HdiqpU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kunde fragt, ob Bestellung 1054 (versendet, Tracking BL4410543702) an eine Abholstation geliefert werden kann. Die Richtlinie sagt nur, dass die Lieferadresse nach dem Versand nicht mehr geändert werden kann. Zu Abholstationen gibt es keine Information in den Tools. Bitte Carrier-Optionen prüfen."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2347,
+        "output_tokens": 584,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3186.7,
+      "prompt_sha256": "27846b837441d824ad5467dccb9deb6e4d4a2778219b150cf287b2a6d9b56ea9"
+    }
+  ]
+}

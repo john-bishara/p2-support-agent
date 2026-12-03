@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-074",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 249,
+      "output_tokens": 234,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1674.7,
+    "prompt_sha256": "73fed28e80b79a77e4de1e4b1b9c73e0d235270ea1b732c49bd01aa731c10409"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 495,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 799.2,
+    "prompt_sha256": "05af2444d374a218d53214b0ce598e863a15db6334ffd3d8a071fcd4dfb0f3d7"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie bitte den Fehler bei Ihrer Bestellung #1024. Laut unseren Unterlagen wurden zwei Rucksäcke Tag 25L (Artikelnummer BO-PACK-009) geliefert, am 01.11.2026 zugestellt. Dass einer davon der Kids 15L ist, tut uns leid.\\n\\nSie können den falschen Rucksack gern zurücksenden. Ein Umtausch wird bei uns als Rückgabe mit anschließender neuer Bestellung abgewickelt. Wir senden Ihnen dafür ein Rücksendeetikett zu. Bitte beachten Sie, dass Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden können. Die Ware muss unbenutzt und vollständig sein.\\n\\nSobald wir den zurückgesendeten Rucksack erhalten haben, kümmern wir uns um den Tag 25L als Ersatz. Bei Rückfragen melden Sie sich gern jederzeit.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1024\"}]}",
+    "usage": {
+      "input_tokens": 1352,
+      "output_tokens": 1044,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5278.8,
+    "prompt_sha256": "61a6cf86b34c65adc06aef1b72914d79f6a0de0a07bcdbdd84b7c234fd00740f"
+  }
+}

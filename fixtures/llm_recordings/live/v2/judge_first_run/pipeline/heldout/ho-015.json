@@ -1,0 +1,17 @@
+{
+  "message_id": "ho-015",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Facts are accurate and the team lead approval is correctly noted, but the reply doesn't state the 30-day return window, which the evidence provides; the customer's question about eligibility is left unanswered.\"}",
+    "usage": {
+      "input_tokens": 1425,
+      "output_tokens": 112,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1040.5,
+    "prompt_sha256": "5e8e661a981efb17fdf69b9a68301f955b4211efe9e5ae4d87cebbb8af4aa78c"
+  }
+}

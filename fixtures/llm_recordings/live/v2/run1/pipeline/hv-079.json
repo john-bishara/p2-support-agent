@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-079",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 211,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 493.8,
+    "prompt_sha256": "5abb4861c8e2a4a217a8a66e3d7ae8873c39fa032c23a3a744c481c9b3c6d458"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 457,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 450.1,
+    "prompt_sha256": "ca621d482a07d612e7b9efa2a65952777cd99bd293be3f10f8b7b81399037219"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message, and I'm sorry for the trouble. I understand the delay is frustrating, especially with the weekend coming up.\\n\\nHere is what our system shows for order 1050 (Trail GTX boots, 1 pair):\\n- Ordered: 27 November 2026\\n- Shipped: 28 November 2026 with Beispiel Logistik\\n- Tracking ID: BL4410503650\\n- Current status: shipped, not yet delivered\\n- Estimated delivery: 3 December 2026\\n\\nI can't confirm a more exact delivery time than the estimated date above, and I can't promise it will arrive by this weekend. Our system does not show a more detailed scan history than the status above. For live updates, you can enter the tracking ID BL4410503650 on the Beispiel Logistik tracking page. The carrier can tell you the latest scan and the expected delivery window.\\n\\nIf the parcel has not arrived by 3 December 2026, please reply to this email with your order number and we will look into it further.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1151,
+      "output_tokens": 710,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3670.3,
+    "prompt_sha256": "d596e52c7859ff1420c8f3a6e1c7c0c807ffabecf28bf29073607e63788f9a63"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer to enter tracking ID BL4410503650 on the Beispiel Logistik tracking page for live updates\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Says the shop will look into the parcel further if it has not arrived by 3 December 2026\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Tells the customer to reply to the email with their order number if the parcel has not arrived by 3 December 2026\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1399,
+      "output_tokens": 1245,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5751.2,
+    "prompt_sha256": "c4893a7156815e30628b9b46acbe074c520ee868e98dd2ec8cd9f8c37a31d2c4"
+  }
+}

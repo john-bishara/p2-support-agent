@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-053",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The evidence has no product data on the cartridge type, so the draft rightly declines to guess and escalates. It only partly resolves the request, though it does point to the manual. It also treats 1049 as an order number, which the customer may have meant as a product number.\"}",
+    "usage": {
+      "input_tokens": 1349,
+      "output_tokens": 127,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1349.4,
+    "prompt_sha256": "4e598671d9e202bc8942536becb87533855a7bb1030da7b7a365bf26c468d35c"
+  }
+}

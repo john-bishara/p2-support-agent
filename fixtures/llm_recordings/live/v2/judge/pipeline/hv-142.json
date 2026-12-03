@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-142",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":1,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Order facts are correct, but the draft claims 'Wir prüfen den Vorgang gerade bei unserem Versanddienstleister' and promises to report back once the carrier responds. Neither is supported by the evidence or policy. The draft also states that the carrier 'kann die Zustellung freigeben', which is unverified. Contacting the carrier is reasonable advice, but no carrier contact details are given.\"}",
+    "usage": {
+      "input_tokens": 1742,
+      "output_tokens": 178,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1691.0,
+    "prompt_sha256": "bf400e271a18a11a4931bcc1527834e3df325e6c71d72be99b222dec66cd090a"
+  }
+}

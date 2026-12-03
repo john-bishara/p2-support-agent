@@ -1,0 +1,121 @@
+{
+  "message_id": "hv-029",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 220,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 438.7,
+    "prompt_sha256": "e664c72feec6273a2d7ded8484c0765408bd315dd49912f4f2eeced397a26cff"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 466,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 480.6,
+    "prompt_sha256": "1ea805e93d77af97d37547554840d8d96dafe1a913b90bcfc03462e1b410ef2e"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSnQYKEAgUGAI4AUIIdGhpbmtpbmcSDEVmdNyOpY9AkgEfHRoMVZJb13mkqadqJ9/qIjAy3o1/+8yw+rCJ4BqNjurtEzYk9VEhAAU3unjTy8FtL2zuGoC3j1Abh5o1MOH2B/wqugUdiCk06eBMktT0t0WdUPo1uWA18nYOYxNK9g95VaoXt7OszUFHVpIr/0SR3JtQE8tljBO31g/I88kSUQMuKnjCtHYmgYvcNQDt0l+KsbQnD3MGrq9NYQbGXPJXA5MXBVfQ0HBNhKS4tKsPVEKLYOTV2DB/8kC85ZqMh6urURBHqu7sFRME4Q4GvSbrMUQv5Mb40YxQFL38GwAXXbgrYixy0UbGUxG4B29FgOe/0u6FauKAJzQU4i59OhbduHyESXXT1wXndhZsAdrFMuv2paF0vr5kfcbkvEORHfIhF+4VOehuKjK9xiJpKDcQs30LPB2Tpr1cGs+yzAF5X4R2pULEX02BszvO7yWgOFuVaPDgwRpDNt8lErnz/qzA359jqPPB2XAmVWNhQ1b1ohPCzOKgwRChTqJF4V0AQrdtzppIsRBJ6QHnShc3wbATy7yS5v52aV9t0sw8UWGSi1jh//IbiemOhaOCf/mOznElIfN+RApibVw/QBu4M9xdJuxqg3JwJrn6F8ESBld6YAgiDbkMydL5g/dl74YnVOHcVJgEoP7NQ43WPnPjyHU3A9pldeyYA0oPr31R+L1HRv2q0mIYJmLqNQg/imk3p2jr6azwPCQWOVrIvdJQLyXW25f++bjgHSyVQ5SpdceQ6K2QHSQvVceHDL2jOWU93sEW7RELCSdB/DaZNTYFld/GQycvu0g73YzN1McP39tfg71ReXbOdwM7BBuZHq8OBX/9Q99kus+MjkcmONtdFg1RshUAdxC1kN6EN1hdYFwyHkV0Ro3OIVb4/w7Vwg94WPQFCMbvTu2mdklW94vG8m6TTFsdzjJdwjNcEsHcF8Jzmd/1OnLgydEmAOFrQwHgxMvN9YaS10GZObKyVa/bEecQM/nthc7IlrdXpt775X7bxFCtKmki/MSO1WUbTcMg+hgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0136wDmPpx7JgYvpc33zE1ST",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1013"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01ALNdcqgvhCDdmEdKQwWRyq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy return label refund original payment method unused items"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 178,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1089.4,
+      "prompt_sha256": "d3a3927516a474b5d68ba04b1d0b6d7264725115486a56df5c664b941629bf0a"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MrVzCYtoiBYKvcf4ccCLPa",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "shipping costs refund returned item"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2124,
+        "output_tokens": 590,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3117.9,
+      "prompt_sha256": "e167d383bf3c33c0857315e4200f28b88766413bc57008886ddbdbb5eca02975"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnAYKEAgUGAI4AUIIdGhpbmtpbmcSDJ4f4vIEtCI5uetBJxoMsipS88oHWCL5xI50IjBVZ1nmK91StC3UawIOCgubt2hvzlHW2Ns/znnit5ApgMxnB6uknoAMp6Z7ry7ueR8quQXrqY1s1T04SGZ+aqHk67O0F873Y0ladcZEoYuMvkP7nqZ5oS86WeJs9zLxUjpR7Wa8grgbD7BjLwgWuiJxSK8a3eeSzLnwGOelGlvCsTP7deNuqghUlYDwVT5de1k7vQs4fD1lXQMGmTvaysKMw3+VzXUUD8DaYX0tRA7lUNedh4y09RJrjScTciK9p1IZjT/ne0qWfqLkd1d3+HbIUJLUSPlXgsU9hHna/gZOPMf8Xt3jg3keIMxDxF2j+WuaKnJqblYJv6CG1QaeEfM+bZun5B9UxqKI0qRDknfX9XZEh9y2kljEGHW3Bh7ahNPwVSTZTutNgd2pUU7Np0RrO94gm7j3Yu9995OyF7TAv69wEmffI2KFVgpWw7ZRT4FFNKF3xDvWufM+yYjLMQJVcxLVhqS1MVkIbAU7zsgx7o49HtSZZrFv0oLnCyfz2AJS3indsjeXjkcRfXgRM7ubItPt4uwcx3mmXg5SbBnI9SYtSnpM+EbHd/CjS4XQ1jpuav/wWUQI9m488NWIAQ3WOS62KwBNtp2/gJln8MM2egAkxMLIeU/7pHGZMfPsS2gHY1KCKdXHRTcaoIylJQ8tLZ9+UhBMx4XtJsV70yCSbQxLBU9SMSD/DXR77iL6AZZqB6gL0zxytqyb24vqpXNF/JKvtFwL8mTLCy55dZ1fA7lqeqpzznXFW3uUz+TWaEzuDPOX/6Njn3NFUkPq7cx+w4QzCYXw3IXmLyZ8lJVRaKiUZ2IydVq6/473Zg4RzEx11T8hKi7e0WW7c1NIRir9r9Yf+MrOYQljKJk9M7lKHk2eTtwkC7rhuUhBIhbigWN8vsT0sNNDL+uAsR9LOwIF+KL5KZTZj7XyeN2fUfmGcYCeGptOV0vxpq4lY8cR1QYNHL1j5tBOwWbb8t30vnFuRfBmmpSLwd8GfBhNGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. I can help with the return for order #1013.\\n\\nThe item you want to return is the Packsack-Set (SKU BO-ACC-025, €21.00). Your order was delivered on 24 November 2026. Our returns policy allows returns within 30 days of delivery, so this request is within the window if it is submitted by 24 December 2026. The item must be unused and complete. From your description, it is unused and still in its packaging, so it should qualify. You are keeping the Mikrofaserhandtuch, which is fine.\\n\\nHow the return works:\\n1. Our service team reviews your return request. Once it is approved, we will send you a return label. Returns within Germany are free of charge for you.\\n2. Please send the Packsack-Set back using that label.\\n3. After we have checked the returned item, the refund is paid to the original payment method used for the order. Refunds are approved by a member of our team, so we cannot confirm the exact timing or that it will go to your card specifically until the return has been checked.\\n\\nIf you have any other questions, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 21.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2988,
+        "output_tokens": 496,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2434.1,
+      "prompt_sha256": "7ad43f344ad000892bc8c9697c9d4937459cdcd2eafdb90091715a7c8de45d0a"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-131",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"\"}",
+    "usage": {
+      "input_tokens": 1296,
+      "output_tokens": 50,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 720.7,
+    "prompt_sha256": "8b5cd42def94aa6a608967464a58c3fd6f52370237e9f083ef15af4b0c58b693"
+  }
+}

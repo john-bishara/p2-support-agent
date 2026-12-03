@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-161",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The reply says the order number is also on the invoice and in the customer account under Orders, but the evidence contains nothing about invoices or a customer account. It also asks for the order number although the customer gave the work email address, which could be used to look up the order.\"}",
+    "usage": {
+      "input_tokens": 1046,
+      "output_tokens": 123,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1294.2,
+    "prompt_sha256": "9654fea60f7e2d18a8f1563ddd7ecfcfd5a671ddeac0330047336fb5a9fc3ce6"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-095",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 193,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 447.6,
+    "prompt_sha256": "1b8b6623d1f643b6726eb980ee31a8f47a5c6a758361cc861c500b026399e8e5"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 439,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 509.6,
+    "prompt_sha256": "891ca9ec9357fe55b7e98af93af70b8864c38e1177ef4c2c0612497390b75acd"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThanks for getting in touch about your Forest Fleece Jacket (order #1027).\\n\\nI'm sorry, but I can't confirm the washing or tumble-drying instructions for this jacket. Our documentation available to me doesn't include care details for this product. To be safe, please check the care label sewn into the jacket, which lists the approved washing temperature and drying method for this specific item.\\n\\nIf you can't find the label or have questions about it, reply to this email and a member of our team will look into it for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1151,
+      "output_tokens": 465,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2594.1,
+    "prompt_sha256": "d4a31e6980d52f08b81beb43a0e51ae1cf5db6a3167c892207f58db840992b1b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"A member of the team will look into the customer's question about the care label if they can't find it\", \"supported\": false, \"evidence\": \"\"}, {\"claims\": [], \"note\": \"placeholder removed\"}]}\n\nCorrection: the JSON above is malformed. Here is the complete answer:\n\n{\"claims\": [{\"claim\": \"A member of the team will look into the customer's question about the care label if they can't find it\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to check the care label sewn into the jacket for washing temperature and drying method\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to the email if they can't find the label or have questions\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1260,
+      "output_tokens": 613,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3017.6,
+    "prompt_sha256": "dc385f07ca5c4683e2433d4fd0d10e7f7bff5e71661235aef28a2fb082a53496"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "message_id": "hv-159",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 120,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1718.8,
+    "prompt_sha256": "86c81efa10334de6dfad922248b9146e714d8be6fc2be3cea84b7bb514190c66"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 416,
+      "output_tokens": 68,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 822.5,
+    "prompt_sha256": "e9bd425ea385bec56cb49567872cfed84cc0170492e81c696d86c34840d08153"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01W4LYemgrCBYsfq3fM68iNo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1009"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011TMwD2bfXLmu2yDpYmRZ2q",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1009"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1293,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1531.0,
+      "prompt_sha256": "da5aacd860396f46c06202d14da681771e7f512aec71cb97060bd96e6a094ef8"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjwwKEAgUGAI4AUIIdGhpbmtpbmcSDD2xu+kn3hAHZg+0pRoM9LxwZiZu4AfJC9xDIjAzID6HYlAt5BZPaWcmV1cTNWhtIvAVAKzC4S9LBCLg/++c1nzeAaeZxUPMRtpthDYqrAuGvziwh7yn0NE9T2e07mK2vSMkDD8xa63YSnFbe6b1h5JSQEM871G1xaZYg1n8/bQJOlyF3yGsfXqf3fRFXKCMrThZxVVcrGWgnkb9WxHFVSW+4sHZDEc0JksbAbAil0yFz8uJC3KEtGLYz1B1q1DhHM43aJIa0gDV6HR21OFeXM2QVqiJXuzNb1c39rtVzir6206QvA8Hd2mahI9lTrQ54sMKE8suEAKX52p9as/NpSATB1lPJCXZ0L5JTDxdbyGdLhjygn74DPITqq5F+TyoE9AYY5ee9p4uylcwicHb91vr5Y+29MAwT/3XGA11NDBSG3yAslEuaXDZ7GxBzqjP7cxp4zHJXRo4NYolThDgWAKZeyeMLkR97zcH5DEh2Ig09fMG/rS9FhODhesRZoHdCqBAZp1egunC+5LcFKZnW079xwKpQMOBH9hm8gvG9MFdhkZYra+H6VoIlINSEBym2Iqi3P05m6V7FnuRuinxhOMilmY3/jmODFf/JjB3htqagqFusG3obg+vWU6udLcJPyOa90FgQA9RdDh8+6xhaVFojbgX43vFk/P4onHH6AeJEwLxiW028F0q50YDnXKo3ZgNQ+fPj6rmMMBZuvlnyfQmPDlSqWo67fU+dQJCwFrHXcsoguhwAfAHgjfWcOy+Mpa/2Zk4/s3rf2LvUtmQ/fGE1zB9OMqLjGpblAfl6/LM7SA4NbaJVF+XhPBwQakHcMlcoIxZpCQiNq61+2qnNrMiOL06950MQcydzFqz6PJnWIyv4krQRTJez5c+mK/h22WSVd/P/TOyithlf6taYu8Dn4lbLZO3bXRjtEv4J+wxMFTHN9EA16ElhGLoLhYcRCBrfVyzB75d3Q7nlSRi+sgtlmNWdIHeS/k+c1ZxdFqX5vHqhtNGF9YNYBZenwJneGB0mftkaROoNq9LXjMqUgsE9n6edfhiv5JbkYTzRRtX+Qpw09qx0wdapWXuJp+rJrWEpRGChmr50CfrxxUUhy+f7R9v1mKWnDaNp16ILYQj4UY3+2MjwHRfoFyjC2nzaNEeIfEdP42jOemKD4Nf7LjxotY4OJY6lDtIsai4lNQt/i7+NYY1JuaD8+Ohgh4dTB3k9+txpSnXK6ak+G28QqlVxgs61GaK0ZGTCBCjQsQgzcihPed1mIwNZTQJXMNlnPGIJqvUcVHOMxd4+ejsCEoqPuqQ5xzvlhcA1M30AaTGCOlTQuIS1zdOpu6PZwFbI9tneqQ9GgjdCLNWxauN/cdKNvfUzvFbAYHUMRLZlqsP7ccxED9HCGlwW33SmRM+vVn5CmVgi13YxKP5DvAkivGwNQN6Y2A5LboqLC+nVEX3pIcXUL0HL+/uWinRscTiSqdj0yJ62UXXMs0B8MnH7u23GPiuxc10yTwp+l8axqQjmb9EnznsuzZGawqmI9cpEyOCo1rmMelZHrVFrGepuXpj1iGhE2XeqxBgbZzYlgRqO7C8qMKTl4zy6WHJwen/H6002JKULhYKT6FDDL9Pf8no86cO7EZ+RLp6sf7tvZoTi8jDDVVlXH4BGBsEaH7R8FMmRaUh6GRiiuCPwDdzqrWjsmiJU9lFArMzTWakDDzIXDVdSWjw2fCHn8VDBVPSgoTEKJhSKIM8IYUChY9csuWr62TuPLNqIHU6zt+e2qpKFgBKVAuY0+p6Ab9OiL+/saGM1j9RICR22K1NrCgX3Iw+YLau5MggCkmdc+pZ7SKLppnmkuI0TFuyE0zh7euNwEmHn7vI4UJ/yvx96cpFICDSFwCDf5KUN69VWH3VrLSJJ8fwaBKuZ0bke2vXRfLnIEv29wHQ96xm/tNIfPRz/BULtDrPlMBPmfk6GrrM4CnePgeonVGYDmxwYxh/ZEqQGB7cjanv1FerpCeiU1W06FBnylA2+7vMlWf2Fx+irWxpCBrjmzjvzP2mHLIYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012d1ZtT5WTVB9ig5WdAo5zo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kunde fragt, warum Bestellung 1009 storniert wurde, und gibt an, die Stornierung nicht veranlasst zu haben. Die Bestelldaten zeigen Status \"cancelled\" ohne Stornierungsgrund, Versand und Tracking sind leer (nicht versendet). Der Grund ist mit den verfügbaren Tools nicht ermittelbar; bitte Stornierungsursache und Kontakt zum Kunden prüfen."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1789,
+        "output_tokens": 513,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4322.9,
+      "prompt_sha256": "32b1506de03df758e1f424a987e6fa76e76befe268c0c385df701ac3675a7cef"
+    }
+  ]
+}

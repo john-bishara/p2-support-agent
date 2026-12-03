@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-084",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 254,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 463.3,
+    "prompt_sha256": "4410cbd66a3261fbe6d3597571cfae0e19c3577dba67b0ab93294524ed89f807"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 500,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 424.2,
+    "prompt_sha256": "2d6e48dc2d5fefe11a287ffa25fcc8e2d57aea3f6092119c41a3838f8024a299"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Ihrer Bestellung 1022 kann ich Ihnen Folgendes mitteilen:\\n\\nDie Bestellung wurde am 24.10.2026 zugestellt. Ihre Rückgabefrist beträgt 30 Tage nach Zustellung, Sie können die zwei Thermobecher (Artikel BO-ACC-029) also noch zurückgeben. Bitte senden Sie die Becher unbenutzt und vollständig zurück. Wir schicken Ihnen dafür gern ein Rücksendeetikett zu, das wir nach Prüfung Ihrer Anfrage freigeben.\\n\\nSobald die Rücksendung bei uns eingegangen und geprüft ist, erstatten wir den Kaufpreis der zwei Becher in Höhe von 37,80 € auf das ursprüngliche Zahlungsmittel. Die Versandkosten von 4,90 € sind davon nicht umfasst.\\n\\nEinen Gutschein oder einen Rabatt auf Ihre nächste Bestellung kann ich Ihnen leider nicht anbieten. Bei Fragen melden Sie sich gern jederzeit.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1022\"}]}",
+    "usage": {
+      "input_tokens": 1368,
+      "output_tokens": 987,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4616.7,
+    "prompt_sha256": "66089b1fde79b6537def701428c8faf9e4ddd45f576c075d4f174f8f0354abf1"
+  }
+}

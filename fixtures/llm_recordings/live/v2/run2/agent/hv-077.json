@@ -1,0 +1,146 @@
+{
+  "message_id": "hv-077",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 469.7,
+    "prompt_sha256": "c80a86b405b8f327510d98eb632499fd5572388d3c29830c9a5cf42bdabf0652"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 465.0,
+    "prompt_sha256": "c1d413bbc08bfe1daaaa63da9b9b13f990d82980f3aa8601e0da96323bfc5f13"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS+wUKEAgUGAI4AUIIdGhpbmtpbmcSDGYHVu6TTZa0OBXk2BoMHxaJwb7qkYy/Jzt5IjDBWuEKB5ebqvouXayFV0B/T1YowVogRh0TCxm1fRfnL5phUosULrsku+jEOXdSD74qmAU6JmxeDkR3yCMb47j4GK/I8cz04pbPZMH5wNg2oA9mpWPgp3G8AW6uerSgN2MO5GZWTivtWRJA+yJ9HIb85vvP2V7PjoaoNLsJr1YTpOQxcAwnt9le6FpQfaU6QTcaTP94L1v3Gebyn9aFU0P3VtxPippxN0SMrcXACH6le4IRqvqrNz45FUgEP0ypKwFgQF6oZ4YtDLfZ/WIgnPilfvI4Ofh7ZdhoOq70RbN1Y9tPDlWKg3VJIAHqLqj6Lq9LEIHGZrouGp+CB3uWZfOCh+MjGRd7hdX8iBcerJDgYG3Xqlhmz6vN6JTmqj6lYpYY3U5sWUeSRWgxl1V6ZaoVuJFSvdcz3/AWTAIRh71yekuNPUYZjRNVo7BTHSkA7R4Jfv3ieiC4OoL1p/s2TMzhhlEpYrBckh6BOj4D/mCYScbsw0ZnJooNyknkRXeEV/eN+WuyAPklZNV40UbMxLG6XskqYz+CCdC8sSI5pmAoNYIhY5sANu9XjBdEY2Hbl++t91ezuaiakf4x51vs+zE/QGbewPdfakwkBfYftRgAgIKhFZyeck7HYBN584xbwEwJenxv0JBCQx0KylvZ705uIACnAT2NB9HU1rDf9GD2W+m5Pb60QqG9C/w7hju/vTUbkOHAwqamYihur7GxBMhukUdqRXSGhOurHnOnbFj73UKMQZOJN0mfbZ9KsdRB4/XWNvkbEIdtIvwu2JQ0/l77A3oMxRDG0oONreq0/X/XyzHsI252C3JbsEbDaR6I0MFPGYZEUVB9fKM2eeQ+/iCkV9KHDWPn1duvcSlsIZODGbhoe+shqqveKUvageen2ly4rnGqQm68gG17NOKqf+dv6OUzfcVxj1KNSrSmyNQH1dXITYxSeqcoL7W0GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01MdeucFEDMSbShKnFCmT4Gk",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1055"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01PESKtrMwEBh2L9cMHr2BpN",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1055"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1313,
+        "output_tokens": 153,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1017.5,
+      "prompt_sha256": "00e51d6c6a9ff08aa7a3e97eda6ac4986e504d151ba9a21fa4c59eff211c9d5b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSgQYKEAgUGAI4AUIIdGhpbmtpbmcSDMi/D/YKZ7Pv3a6/3BoMA1hJblVvqh0+rdCUIjCl/pGeEGwbBVyTPYvB5I0vF/S1gW3TCY877pFu+RAlRYQFNYSHdgtsxQGMEFaHr80qngXDASSdT6F9jDrU3XaGRD0XP5zFCnpgptEbpIADJ+y7RGTr+N71RwBCDojcbghniskiI13B7VTz3+WzZmCWIAGz9YpXO3NhLy37rcyjMJELME5tEOcLnXkC3wgd6Re7dzkzyVG2xi1/KfiOkUktymEizPy3Q7rOO4yzvDUxieIFXQ+Fcy0jpVFS3S7sQC0jqxKqlZAIMBRZhaq44RU0Nb//cfZA8eDZxx8BUODEhrd7uODiA6G9QynsYc3Jx25UloS/0aHWdgbmvwYTI8REhuGNvc+3LLfCij5kFNx2FuADRW5n/oWuAwLsP2A3ADL2e4BaGe/HDP19Q2jz4Wff0GR8eOa48c/XAFM3dhIpojRp+jgtrBV5Yf5OUpe2WTzJVtW43IhgQpcUYa7PZjvVk28R5WC7WaKRPJQWYuDUXe0dqfxiUAtizAr5FAW77DWDknvTQhA3GRUgfQn5PFtey1lH60rEnUN8dK6eM1SS+kSUDcDurL+musMypp0Dp+ZJqc0TAqI62D8zCMhVuGJNA9I4P2dkqEUhUkRbBDDOhDK+1vgCncAzjEPHNkxo04eCh5qUzELQMeNM4Kp89gVIAT4s9QLxlKz4Et8lGio841hfxVU59r13AlVfrGiMqiJkADg5SuT0nMpLBLIMdTS6TVnrS/YGifQToQq/k4OL94VWAk8rUjHBkZVs9WfErf2rNt8cFhhF9GTfvnOrqz45OaGgMsb1hvweBU8/RGtv9hTajlj0SoGomejXGaJLMvq9AFDxT19wiJDn4ip34BmqlIvfCwICy5P3WirMLUyE7gONOEaWG79FwYHveYspu7xNBVddJFjkw+vnngJLpOSrkSb/7+xJeTM/UsRuFH6ImyETXKnJhKWzN1w4FsrRitqxGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NvAFyrNFtfF6Tt3xpKjD8Y",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "change pickup point parcel shop redirect shipment"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1854,
+        "output_tokens": 97,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1005.1,
+      "prompt_sha256": "70e5f320ff7ed8323031e17bf41bbf8bf040c821c36d1d43413cb5453612858f"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013GiRFnx1jQWxk4qcCSJCGe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "pickup point change carrier Beispiel Logistik",
+            "lang": "en"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2030,
+        "output_tokens": 439,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2604.2,
+      "prompt_sha256": "28add452d4b66b87001eb9625d4e7da9f970fae7ed4b13655adf5a38d4a68f36"
+    },
+    {
+      "content": [
+        {
+          "text": "```json\n{\"reply\": \"Hello [NAME],\\n\\nThank you for getting in touch about order #1055 (Trekkingzelt Alpin 2P). I understand the parcel now shows a parcel shop about 25 km away, and that this is difficult without a car.\\n\\nUnfortunately, our shipping policy does not allow changes to the delivery address once a parcel has been shipped. Order #1055 was shipped on 2026-11-28 with Beispiel Logistik (tracking ID BL4410553715), so we are not able to redirect it to a different pickup point from our side.\\n\\nThe current estimated delivery date is 2026-12-02. Please keep an eye on the tracking ID above for updates.\\n\\nIf you have any questions or need further help, just reply to this email and we will be happy to assist.\\n\\nKind regards,\\nBeispiel Outdoor GmbH customer support\", \"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2649,
+        "output_tokens": 303,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1711.1,
+      "prompt_sha256": "7031577dcfb7496018a34b123bc12466fec2eb54d0a9eecf3844b9df9c3abf9b"
+    }
+  ]
+}

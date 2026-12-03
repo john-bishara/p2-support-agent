@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-165",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 168,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 456.6,
+    "prompt_sha256": "bde0bb121e4264df41bf4c1beaa1f1c9576950bc589211d97456683f48f3ee59"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 414,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 512.1,
+    "prompt_sha256": "57742a4efecd6f4ed953cc7436c4f0e9981e04c5ec96864a27221d5e9105611d"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS7QUKEAgUGAI4AUIIdGhpbmtpbmcSDEfQdlO/4DUxcXhBfRoMIetpOMOeT+4fRp50IjAS2rlo6AxK0tL92pj5key+IaPS1OmqIfM7xNuwsbRPC8fEM0IDVYu1rpW9jNRXl8sqigWqrqxQx+9tjJiYugsOQSSj4iyqbYqE2smuFaqzMPYhYHWuMdfBXTioLZWfz9tda5I6DkAAWMdaSJlJDU4Bq81lMJ1ZKgAFqcOE8pJpCNq5bX0nk9v7qjSScAoYboDwQTEQOTc8TJfvYtsoLO3/t0HdW9pkuV+sifIVl4ihRLE6wmrd7Ikd+1qqT6QlZoLAZ8SZzleNl4lIV4xv2TBWQ/6oHiRLAWf+bymwb9kIKHnqtn4Jmh3EqYOMA4+pfzV04kEx3y966lxWDG6YXu3GSFwPrCWaWoB80HsTKbSPkUuhRpOimkJZmMMqlW9HbI/iix3gN6DrG4uH6ldEe2zTtlBAptD5Xq0uo+rPVlj6oF94Kzf4rMOb4pfe4wcKgodS3J8urimQesumCkYhy82wo8tmwvOaObKoplTBT9Fu0boguykB5uDKmqexiOWxjFeBOL7/h0Q1TDfhQQ3SKRLTkQU4e/4tQ8RFBlmhWY2BOfX4P5xvwC+DxakIqI04RkhaHHbqcAMhK7SlKXTh5hTtN6EfEEZcOihDfl1xzmZdAPOuH0s8CLzkq3+xFfeeMDyKhc5bRLpwuEr0LTheqIJWctK8ELL3jy0wZMH3f8CUb9SNG6Yxp+2aH+x3i1a2Daq+R3pJn7I7fUknW2HWcFkm0oHrNLh8ZqfXIwgzJYCO8SMP13z1rqB7KmoeIA/w+YGd1wk4JB8w7VvIbdHhJSNSLgaGQ/yo90IHSx0ih+of+bo3/NtBGxMY+AU1cVjAremAhVNEcIxyEMIB/ytWx8zwbmU+C1rjwhH15VZEi4hls9S0tl19ajvWNUgwkNp0h09+fDUbrZS//6YwCjT2Cg2JCVW+AzAgh8eT1xRObRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LrQrnqPd5CRtfkVahpDRnE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1013"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01RKNvv6kfZginjX4R7dj3oG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy unused items refund original payment method"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1291,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1092.5,
+      "prompt_sha256": "f5dc23b1897c3841fed18c55d9eeecd904ffa95ca7d9210eb75a6ec2b337c686"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. I can help with returning the Microfibre Towel (Mikrofaserhandtuch, SKU BO-ACC-022) from order 1013.\\n\\nOrder 1013 was delivered on 2026-11-24. Our policy allows returns within 30 days of delivery, provided the items are unused and complete, so this return is within the window if it is sent back by 2026-12-24. We will send you a return label for the towel.\\n\\nOnce the returned towel has been received and checked, the refund of €19.90 will go back to your original payment method. Refunds are approved by a member of our team after the return is checked, so the refund is not issued automatically.\\n\\nBest regards,\\nBeispiel Outdoor GmbH customer service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 19.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2069,
+        "output_tokens": 604,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3247.1,
+      "prompt_sha256": "36e6a92594d5bdbdd6b30a669ada6a67531c826b4a2da9bfae19c4bd20f184ee"
+    }
+  ]
+}

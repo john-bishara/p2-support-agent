@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-002",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 188,
+      "output_tokens": 72,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 618.9,
+    "prompt_sha256": "ea886a96f88ba65a8825af86068c0258f656ca60695e20e07ffa4158551eab87"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 434,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 497.9,
+    "prompt_sha256": "521cd40e857aceb42ff54ecdf4103d072637156f41a2dff3294dfcd783f870fe"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Your order #1044 (Rucksack Tour 45L) has shipped with Beispiel Logistik and is not yet delivered. The estimated delivery date is 2 December 2026. You can follow the shipment with tracking ID BL4410443572.\\n\\nPlease note that this is an estimate, so we cannot guarantee the exact arrival date. Standard delivery takes 2–4 working days after dispatch, and the order shipped on 28 November 2026. If the parcel has not arrived by the estimated date, please reply to this email and we will look into it for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1095,
+      "output_tokens": 448,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2218.6,
+    "prompt_sha256": "73256fb75807df12ca46983e9a443f9e600082b8e8ad816c3bb0c09194c23678"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can follow the shipment using tracking ID BL4410443572\", \"supported\": true, \"evidence\": \"tracking_id: BL4410443572\"}, {\"claim\": \"If the parcel has not arrived by the estimated date, the shop will look into it after the customer replies to the email\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1256,
+      "output_tokens": 640,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2899.4,
+    "prompt_sha256": "17efb80d72693cbf78caf50ce205118e626e32769ddb264d10507ee131195c89"
+  }
+}

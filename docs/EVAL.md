@@ -220,7 +220,13 @@ Command: `uv run --project api python -m support_agent.eval_v2` -> `docs/eval/v2
 - **Model-free result, already in the report:** the keyword rules alone reach escalation recall 0.51 (95% interval
   0.35–0.67) and precision 0.76 (0.58–0.92) here: they miss 18 of 37 escalations and raise 6 false alarms (ids in
   `v2.json`), against 5/5 on the old 30-ticket set.
-- **What the live run adds** (needs the owner's approval, spend cap $8): both flows 3 times with the model
+- **Live result (2026-12-03, $2.02 in total):** see [eval/v2.md](eval/v2.md). Pipeline mode: escalation recall
+  0.51 (keywords alone) → 1.00 (keywords or model check), precision 0.76 → 0.85; intent accuracy 0.89; ready to
+  approve 0.02. In run 1 the judge rates 49 of the claim check's 68 blocks and 28 of the default guards' 63 blocks
+  as correct drafts that were stopped. The model check and the labels are both Claude's, so read its perfect
+  recall with care.
+- **What the live run does** (owner-approved for this run with its own spend cap of $8, separate from the app's
+  cap; one switch, `SUPPORT_AGENT_SEMANTIC_CHECKS`, turns on both model checks): both flows 3 times with the model
   escalation check and the claim check on; escalation scored as keywords alone, model alone and both; a judge model
   (`claude-sonnet-5-5`) grading run 1's drafts and classifying every block as a real catch or a false block,
   including the blocks of the 2026-12-03 live run. Intervals: bootstrap over tickets, all 3 runs of a ticket kept

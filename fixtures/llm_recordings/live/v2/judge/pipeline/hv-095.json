@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-095",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"Honest that care info is missing from the evidence and points to the care label, but the customer's wash and tumble-dry questions stay unanswered, so the request is only partly resolved.\"}",
+    "usage": {
+      "input_tokens": 1406,
+      "output_tokens": 104,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1185.7,
+    "prompt_sha256": "ac374e2e49034bb8618dbfd7a2c51eb691a34eb779aa4a4c3c795720f89cc284"
+  }
+}

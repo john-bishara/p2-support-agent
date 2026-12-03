@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-137",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 0, \"resolves_request\": 1, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The evidence contains only policy lines and no order data. The draft says order 1050 could not be found 'under the account I have access to', which the evidence does not support, and it speculates about accounts and linking. Asking the son to contact the shop is a reasonable next step, but the draft cannot be verified against the evidence.\"}",
+    "usage": {
+      "input_tokens": 868,
+      "output_tokens": 146,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2037.9,
+    "prompt_sha256": "0aa06969b96f788a87c330f90d496fd3f3491e7d69785ac7c1a538eb226dedfe"
+  }
+}

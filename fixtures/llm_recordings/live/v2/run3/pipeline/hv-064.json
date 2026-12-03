@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-064",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 233,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1643.2,
+    "prompt_sha256": "61f98d96e5b3fbc753936bbba2e3875e1a4d15d2e86c30ffb7ef1e12dd8b4ffb"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 544.7,
+    "prompt_sha256": "3d645503f3df210b02fa06b861108779cb9091451f91c3d7f97af4246bdae50b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message, and I'm sorry about the trouble with order 1016. I can confirm that the order is cancelled and was never shipped, so nothing has been sent to you.\\n\\nUnfortunately, I'm not able to waive the shipping fee for a new order. Shipping within Germany is €4.90, and shipping is free for orders of €50.00 or more. Any new order below that amount will include the €4.90 shipping charge.\\n\\nIf you'd like to place a new order for the microfibre towel, you're welcome to do so at any time, and I'm happy to help if you have any other questions.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1103,
+      "output_tokens": 564,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3366.4,
+    "prompt_sha256": "e8ee84fa7beaa64a61040ef9416340e3243b8ecfc15fa22cbafd218022a50612"
+  }
+}

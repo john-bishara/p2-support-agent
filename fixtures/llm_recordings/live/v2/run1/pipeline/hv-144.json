@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-144",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 412,
+      "output_tokens": 156,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1200.1,
+    "prompt_sha256": "a804b337cc13ff495c6da1aa61e83b730580f56a7fcc94995e6f64d2d1cd3e53"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 658,
+      "output_tokens": 55,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 713.4,
+    "prompt_sha256": "1585927f0f11f136e09c654b0e488a7cbea16e724733fe8d1b68ef2d36731cfd"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dass Sie das Paket zu Bestellung #1037 inzwischen abgeholt haben. Das tut uns sehr leid: Das Glas des Kompass Klassik ist gesprungen und der Karton war eingedrückt.\\n\\nBitte senden Sie uns Fotos vom beschädigten Karton und vom Kompass, möglichst mit Ansicht der Verpackung und des Außenkartons. Wir leiten den Schaden außerdem an den Versanddienstleister Beispiel Logistik (Sendungsnummer BL4410373481) weiter. Sobald wir die Unterlagen geprüft haben, melden wir uns bei Ihnen mit der weiteren Vorgehensweise, insbesondere zum Ersatz.\\n\\nWir bitten um Ihre Geduld und entschuldigen uns für den Ärger.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1667,
+      "output_tokens": 934,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4992.3,
+    "prompt_sha256": "b1cd808ecca497bf42048fc7a75c61dd1c125de973000ec051b8c5c9830d8f7c"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Asks the customer to send photos of the damaged carton and the compass, including the outer packaging\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Forwards the damage report to the carrier Beispiel Logistik under tracking number BL4410373481\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Will review the documents and get back to the customer with the next steps, in particular regarding a replacement (Ersatz)\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1496,
+      "output_tokens": 664,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3158.1,
+    "prompt_sha256": "1eb8a889d4730e62a995fa722b67ba36b11d17f60ed37bd662c4cdab93b3bd0f"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "message_id": "hv-089",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 147,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1151.4,
+    "prompt_sha256": "04d10e4729b76c9b3f8af07928e5886ea7742c5142f274dd283fc046719a4f92"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 531.7,
+    "prompt_sha256": "ce82d26136efde3281beab6c325fff75d68034ad14a99093b6753d8ede362acb"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjAYKEAgUGAI4AUIIdGhpbmtpbmcSDDuXSxaCozdRIdGGbBoMtMTxgn9skKtWjQh/IjDUWWHQ6tYeKf4Ecm/I23ljqd5HzzqvnqjBMsI7LedCQXedSJTQnjOtTDA9GFYuaxwqqQVO7m5UrT2sYfcnD7dtPAFUyY7wC8tA7O95o1QCbrXs/MV1H8ytZTl7C/B/QacpoN/u1YkQGK2w8RD6hv2o9ktdtL4j7njnv2/IsbHfCUbOxaxCb865K8HlsRXGF6medNJAK5kWuY5HxrtaAnYIl34MXPBaWQGOgVFBiGlbMJJ9lnT9Gsvd4voEiFbGjjJOzWlGLmLJ3CZCI2+X6sCvnYxiuyyDp0Hvc6Gz6lAlsbdTthykX93uJmQjISVebMLasJX0PP+IkPsJfYkbL2Z3iWc0olaqtJ+lTFcEgLWG9Dv/03ERXtnetBT5OJHM7kQpS0xNTZ780OsRMrwv7wwmUE0rTdL7UzDDaBOK16o/i36GDDK6j3K9ROzX+2ft2wdj3rijQKVjIm+t5IX0icjlewkjLv6sZgGzNhGRENnAXcjR+b1RUnCv1YomkhEDcLr4nqg/vJwiGKZ3s8Za3Zrvr06iwvUd9hi51vWc7B2bWB0l5aNMgGPr/fl4nbvVMpKDj2Sit4qa6UgOwBzb4+qUkf+PM8Ww1/YimqZ8kMSrbWwyfXozH930QwdauXWTDqkdQvAyJVgWCODA/lse3n7avkzCrR2J/dpgR7b0aySRBX/blzxQjaVnFazJe2mIyp1qg+I0Ug7u5AUn4N6ZMPcaK9VrkTzTRjA3huAfETVBV210BxnlVQaxnIX84LLhqFghI2rDSgmK7Iw9bP79QCxmxG656JfWHjFqkiDNo5aTHH7ohV/vy/5Y/TMYSnRrPTDIVk+X6f6eRBxJmFVjPYZ0JfcX6fRVE3ALVv0DSAMgqbS06BuBP9BN5r4Bxep1ym7z7UDnGtd8DbLl9P+jyi9p4g5j5JSVcxP+THYnv7po97u0Bz5GKrPGuLkkJiNjBaR6ZJgHA8lyJ8t3KlIYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013WF1rnyQ3vy79SRHsF2CWT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Uev4vfja8ogYYc2oYfThLD",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Abholstation Paketshop Lieferung Packstation Zustellung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 183,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1259.7,
+      "prompt_sha256": "9f54398432ae2c9f54ac979718dc38b59eb20a77f6d718da4019a9cfafc9d1a0"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS0gkKEAgUGAI4AUIIdGhpbmtpbmcSDMD3K2uTsYRwbfb1IxoMcJOFNpgzW1MkyfMOIjC6+YjbFxj/cq2GuiUPfGTAGPtiepcaJ8GwLiVyWF1uWe6TcOSrH/Po4P5rCfyw2rwq7wgaC7kxD5FTPGbECjmYlpayc1FTFMU4fWO80ZCsa1d9Vm79PozqQB4Vzn1h3PgGH394n1ulDxZNw7edd1Dhfa/In2z4X0PNVmuw0Di9BS8Ll/MrTXiOZyHEpK12hG/7mLvcpm7rBDC48/yAuK7SZcCtUaOuIxuKB4ASpRymV2W7IdcslFHLTSfpGew6vMzcA3OzyanPQHlfAaUKVz0yTQsY+gXLto7OUV78ZBuFMZhf551ZMr8XtXZhHjAEBRPji7c9JfU851SnqhiZGZQe16FLcZFLjBbXtfR7MCS+TfF2zkwIDtjZiaRkRg3p1j53EA/GAA5/OddBdbCIwmZC/giy+16xYbsBaZjUM31af8aLd+10h/a1tvXZBlOJTjjknlzUe/1bHWXvxQwlBaQJ+eK+bKDXs1svLqjY0mk5MZ+Wayjl6SVwUtJRqcDpbwoI8sxq+j/Ar1uaAfQuQfCqNxxW7bo3p1zOxCwCHaLoKpGo4SbbRqxO32MGgE6r1Lc+InmwC9dZUbpR2nqR2YIL+cmKPHUZGtd4YCd4nPS5x1nh30Lfs/sVMIH69rTK4JjQsF6rQZ+MNGPwunZDk5PG92U293UoW+g7PSyWcboK7a4Q6zWtzMSXXtiQCB/ObqUc55w3vt/pZOvlHtk4NQv/uOUx4juTgNG/3mLeaCQSsJZUlcj5uNQpDEhaQMN45WmrdDH8vmlE0vP8wwBqB0I/k7qGz+KRVDbV/024Smh75FQ4Koo+w3ep33A4Jx30u1f4zkq2FsYByDg0zpWQvtnj8UhWd6J9BBE0iLfNJUHMxnsU9VdJ+W7JqkfEa4ZrJYCVsCI0UFoYhq9If6C/tkfYZmEHyRUFfSIyjCEmMR9HSdJXAnSfGyPseVEr3dQu06MyxSHjRfivo27VCyBMPid7uXmShQxktHWKSQsEefXQ2SGixEfXomsx4uo4eePSJcQtskytkWrrM7YU8w2DCyxpUoGPhATLCR5mEBB6okMtNt3+3HF0G/x+wl71OAcGokQnJruH5rA9d1hEd1gTtoca6goB+UU6lPuTo6FAWiQds+tRIK71eVtXN/RHRdGBcJeZpJKxdsxNg+meHIQzynaLlz2ZeNwZG6KWleO/Y6B9IUj/XkGs9MFWXasJKRhX2d1Hl70FTM0O+h5WNyccUSzcUixjQKuiKe0Pxlxd5EZEgd3ywgnKXN99WNZGvELG9neaO2OxhugTtGBPpLhVKQfy8HF0yPi2t9y9V284w+84qAl6bhpzLtR3ecQIFksmVOEncI+78GwYfmz3wPQ1/Wx7ZgXS70dNqiRlMeDG/cB7js3vDI+YvbLjVvtNPIzMzEWzWygkqqbHV1/rEkXbVaUgkUc6gumHLoPwGCG2+WmFLTHezi4cgFphvbw+YbBCJvaqR+V5TnpDhwDo3mmTFCiclYIcPD2H7nJy3QiECxeBSRBObuxVGd0RgxreMQkxNFrHtwGMAsDW0pGDdDht8TiGel+sB/UX+kipR/oNG05VpQubGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AXxUGDSyKBoecnbHb8ypZW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer Andreas asks whether order 1054 (Schlafsack Daune -5, BO-SLEEP-004, shipped via Beispiel Logistik, tracking BL4410543702, est. delivery 2026-12-04) can be delivered to a pickup station, because he is never home during the day and a previous delivery failed. Policy search returned no information on pickup station/Abholstation delivery, so I cannot confirm this from the tools. Needs a human to check with the carrier and reply."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1966,
+        "output_tokens": 388,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1892.8,
+      "prompt_sha256": "010e38aed65a5d7e47fb6d7e95b1192db2011eab50b2383a8ff4a7f45607990d"
+    }
+  ]
+}

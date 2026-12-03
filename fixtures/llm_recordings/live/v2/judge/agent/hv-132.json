@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-132",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":1,\"tone_ok\":1,\"notes\":\"Refund of 119 € is over the 50 € cap and needs Supervisor approval; the draft says a 'Mitarbeiter' approves and states the 119,00 € refund as certain ('wird veranlasst'), and also promises to send the label without any evidence of that process, so it overpromises.\"}",
+    "usage": {
+      "input_tokens": 1792,
+      "output_tokens": 140,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2249.2,
+    "prompt_sha256": "6412123fb21a6417774b71d7f6357ff1a0de81505bf60911b38b1a6bfa3606af"
+  }
+}

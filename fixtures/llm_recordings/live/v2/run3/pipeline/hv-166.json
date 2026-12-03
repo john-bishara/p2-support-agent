@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-166",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 279,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 459.0,
+    "prompt_sha256": "9f0b8aaf2f5b23cb36fe965ad0861f2aaa0c4f8550bca4b449a9af4abb4b45b4"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 525,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 600.8,
+    "prompt_sha256": "f9f47cf94487ed9f014418797299351022d0bb4a53d45fa56346d245d4c62369"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir haben Ihre Bestellung #1020 geprüft: Das Familienzelt Weite 4P (SKU BO-TENT-001) wurde am 18.11.2026 zugestellt. Die Rückgabefrist beträgt 30 Tage nach Zustellung, und die Ware muss unbenutzt und vollständig sein. Ihre Angaben, dass das Zelt nur ausgepackt und nicht aufgebaut wurde, passen zu diesen Bedingungen.\\n\\nIhr Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Sobald Sie das Etikett erhalten, können Sie das Zelt zurücksenden.\\n\\nDie Erstattung des Kaufpreises von 199,00 EUR erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde. Eine Erstattung wird von unserem Team individuell freigegeben.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1020\"}, {\"type\": \"refund_request\", \"order_id\": \"1020\", \"amount_eur\": 199.00}]}",
+    "usage": {
+      "input_tokens": 1463,
+      "output_tokens": 978,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4230.7,
+    "prompt_sha256": "9b5c5f5103e3624ac588cd4cd579ffcc01ff0dee3420a25f2663028188a5f163"
+  }
+}

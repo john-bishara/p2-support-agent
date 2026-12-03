@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-033",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"The draft correctly says it cannot confirm a Munich shop, since the evidence has no store information. Its offers of sizing help and 'return options' are mild and do not state any unsupported terms.\"}",
+    "usage": {
+      "input_tokens": 772,
+      "output_tokens": 110,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1176.3,
+    "prompt_sha256": "c32e4781cb62a355ac041439883cea81d257df5be6f7080be3aad2aef30717e6"
+  }
+}

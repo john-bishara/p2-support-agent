@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-037",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 307,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.6,
+    "prompt_sha256": "5618d1349ec868c42128e42d34c2d84a6c16b73cff8f6b5050d667671d1555c1"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 553,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 464.9,
+    "prompt_sha256": "6516d6416b2a92f2800e043237bb11e79b980800c7eeafcd7d6e76f3eb1657f4"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie mit den Bergstiefeln Fels (Bestellung #1023) zufrieden waren. Es freut uns sehr, dass die Bestellung laut unseren Daten am 01.11.2026 zugestellt wurde (Sendungsnummer BL4410233299, Beispiel Logistik).\\n\\nZu Ihrer Anfrage: Angebote für Vereine, Schulen und andere Geschäftskunden, inklusive Staffelpreisen und einer verbindlichen Lieferzeit für 15 Paar in verschiedenen Größen, erstellt unser Vertriebsteam für Geschäftskunden. Der Kundenservice kann dazu keine Sonderpreise nennen. Bitte wenden Sie sich mit Ihrer Größenaufstellung und der Angabe Ihres Vereins an dieses Team, dann erhalten Sie ein individuelles Angebot.\\n\\nAllgemein gilt bei uns eine Standardlieferzeit von 2 bis 4 Werktagen nach Versand. Die konkrete Lieferzeit für Ihre Bestellung nennt Ihnen das Vertriebsteam im Angebot.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1479,
+      "output_tokens": 952,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4428.0,
+    "prompt_sha256": "a13c8c32bfa10bc6b07091aa2c13f8670e7ad4af2d547e696058e3b9079e1a36"
+  }
+}

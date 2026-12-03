@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-005",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 244,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 491.9,
+    "prompt_sha256": "f4aded6742243f9f0423fce825672cab1d78365e5a30aa1a2bcbfceb19883266"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 490,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 508.1,
+    "prompt_sha256": "4785ac40b59de395c60ef2bf233b7d3a0c8f42e4cc8df240687259acd1de0551"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ein Umtausch in eine andere Größe wird bei uns als Rückgabe mit anschließender Neubestellung abgewickelt.\\n\\nZu Ihrer Bestellung 1032 (Hardshelljacke Sturm, Artikelnummer BO-JACK-006): Die Lieferung wurde am 25.11.2026 zugestellt. Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, also bis einschließlich 25.12.2026. Die Ware muss unbenutzt und vollständig sein. Nach Ablauf dieser Frist ist eine Rückgabe nicht mehr möglich. Ihre Angaben, dass die Jacke ungetragen und original verpackt ist, passen zu diesen Bedingungen.\\n\\nDas weitere Vorgehen:\\n1. Wir senden Ihnen ein Rücksendeetikett zu. Bitte geben Sie die Jacke zusammen mit allen Teilen der Originalverpackung zurück.\\n2. Bestellen Sie die Jacke anschließend in Größe M neu in unserem Shop.\\n\\nBitte melden Sie sich, falls Sie Fragen zum Ablauf haben.\\n\\nViele Grüße\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
+    "usage": {
+      "input_tokens": 1337,
+      "output_tokens": 895,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4356.1,
+    "prompt_sha256": "c87521ec48a57a6b9ed7d6d6f7dedee509f523b7db91dc571f050c8e0b0067f7"
+  }
+}

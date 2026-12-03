@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-005",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 244,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 464.9,
+    "prompt_sha256": "f4aded6742243f9f0423fce825672cab1d78365e5a30aa1a2bcbfceb19883266"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 490,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 493.5,
+    "prompt_sha256": "4785ac40b59de395c60ef2bf233b7d3a0c8f42e4cc8df240687259acd1de0551"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSogYKEAgUGAI4AUIIdGhpbmtpbmcSDEe6vDaGymBB2Q0d3RoM88GXmvhySS7wVmPNIjB6AHPk6Png8Jhj6H8TdBKSRKJs1IQx3hLft6dZaoncbDf3jnuRnrpOhOXwGv8LJO0qvwXDF/K2szvYzX/T8ictFuFsQxOU2kPLXMyEF2RL3anaFx+GB3DKg+3cbkwgaUOljb0aK/vEU6gojds5B2s2two5hDyPSvUtMEkKRdNf8hOR+itf1D3qfxO3QSCEaAgjmm5VfN5iT/rvbgdS6qC3DBtXXemH2IiakZnqI74xZm+xPttfxIzsAj5uI+3jZ0/KnxkOUW6nmCY7eeQqRwZzmYuncVgtOJILosQQHdsdKofn9Rm0tBJb7LKSVxMpE/5cZbLljfjQ3xIWJ3cWTXVxKnzROa2S8tTcBSREmfoeXEWhdBMGrIduF8mnn8Ei0w/qKeysRaYd/IYWdet+O73YM3f0gItklDNwOGTjiz+nS5dtAXRTIrjCJDaIcTZD6lJBK82ULjnj04cic+dqd8rgq8Cob2xGjCHqdM8rix9lxheDPr1zn0r9PNNIWDq628YfSEroSNp6W4r9qormj+OTfv8DKoYdGXHTY0wGKYd5vfaWIbHM8TlHeOYM4PFedNxDpxWSLhLs+aMqYqxLNvPNp41IaTqjct8Lm7WoF4q6M4ePqOh41guwBrbhf3Vp2p60fX9zfdkSyVOhCSJsZUbdZXL84jm5LccladV4NWt4VD1C1FstvqXUezr83P74XT5zParZXng0esHdj/UxFgsFoDyHf1SDSdVPDBEPoV9agvEF6HzPJF6WkdDsrLlfywSFFAaSw50WQkVK1jmOvS68sWzCvnUcAD3fCMhQHAh2dWKM4eZesiI7yj1IQwIlYTaZ0R1aOkqv5z2q7ySaDD7sPqmysFoUXeGLo/8YJvAfK2yj/kR1fg/NCIPDiP8EhdtHouvHr77LqaEy4HTe1uwQDJFtIAc/NQmB7zT9af/FEcDgJhkAv0Zdtc0uttbxr7bF5ilb/8Jo/tM/BgnWTFVJk9v38AxlrBE4kMAyb+rLvH4lGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XXt1YDYgWifNTCMEvRN89P",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1032"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_012b7GwKMoLd9YtE1BWT9qMA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Umtausch Größe Rücksendung Frist",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1367,
+        "output_tokens": 215,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1301.3,
+      "prompt_sha256": "9f1146fae75f3c11fbfa652b94f0900dea06a9dc684fad1adfd371273e30c51b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS6gYKEAgUGAI4AUIIdGhpbmtpbmcSDLdO5f//6jq2dGpEMxoMff61GoLXk0dBb0D0IjCfDBbrmnbtIPc7/AXsHj2McV0kcp2XawmRlFpOIXQ69SPGeY+imIWSudK7X86oGOIqhwa2S1wYri0t7Khli1Tqj/0tjk3t6+5t2Jm/4Urw6sc7UM6c17rxTl8HCkHKPkzL59Qfx/mVTHnuELnBb2vI7wVgr+d7WOADcUsLBzzBf++RjlkFx0H4ITOw0y49HB2foWVtZGfAZ5DpQQ9KULqOcznpk+/8eZfOQgLiNJx8UEPzei+QWr9x6oCPjKWL/FdtJE+CZk0grRRbzaVFI3owi5WmIB6J/KgY9AweDjShKi/DmZNi+8JVIFwdDo/b65JUC4ZJmVwCNHWhYG9bYBAF/vTwPuQ3mXM1z/Wu19eJ8sJuwJ5iiK2STkHjcZMqk7kLhSxhMJ4fFCEyr2rLo1w83W7SKpZlkZONJeuweowAa41D8cgsIWlr1KaT5xSKUXKkLvs+2mj/id+p6US3GK2Pb1jDxrXWdjuM1Ynk6wJRDJ7Ag2zUULnBkY+7LNbjkxACfOkIB31wLinQZZVmEIXHSXhjHC/pSnb7umpy8UHf1S4GoVKU+r049Y4eZF6FJ1w4DfCochDngDCRu5W5Y2O7MGaov6Wh/Euwuz8rTB28bqkX3ZXn0uhBSEx1tksYMymPGZE9P64YriFz/qsbo2+ncVLwr/Ee4/U4NY9KDNSrhvTYlLicBCfa5+s14iElpAC6DjAQvVvNK6uU1Pwss6QouQ6LqT+BvaRc7Jtc1wWm9TjnXDGeH31i5WV2ZaTmn5PzMPNAhT1lArOnGLQUS7jSbLBTsm4DzJxgGdDBPP37EXGtI9U47NXansqiDFmdAZj2w0nk05NhNK9Uaiih7xGUReTWrEa6GmEsg7r9mYswTxPpSScjoWHX7Rq6zr5kW8aQ0tkDiDxp9E3K4Mik3hr+DeGnaJD424xsTaSEKdWErJznkcOYTiPhjC9V7MvamDDk1mETyPN2MoVm1wwSg0jwR1zGVKbOxAR7vogitqvTYiyp4WJ8wbtNTBozqstsKSnRp/sWfGELa1qvWM9pPw174mrIp6Ps1qiGISmRtwidc0ZUTcKomqVSsZ9CKacCZCosz8FeWP15h9z8GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Wy2Fm4LNyPyVCuJA7HicZh",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Erhalt Rückgabe Bedingungen originalverpackt",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2245,
+        "output_tokens": 178,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1311.0,
+      "prompt_sha256": "9c91af6ea959c72619b316b4cd81563a3d6bbf4f964ccc6063d93a75efaee2b9"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSgQoKEAgUGAI4AUIIdGhpbmtpbmcSDKB5hzLuIUq4Be0DtBoMBKsbhheKQ2NrL2MuIjBIjZLEFzyznj9uwsZCJFHwulsgZ4wd1v6/mpfaNOi8AdB5NYYPe9+0UtIL7LPme9cqngl9xrU4PeXtklf6CDsJtwbrYHomJOfYTBDzmpUWQmKZT3zz2wO0x4ZgC4/D8Etgv4c/XY0rBOBnG8WfNHzOlqH/JTAG7a04DTot3yDL61EN99isxz66s1WG+CCYGq+aoH6gjjxV/HsgNorvbNx0UMCotMoy4quXHfzUkz6hfOViNP9qiPrwqBn/9cL7No9eh1m/ElNkLZFB7bkuJhij4g2OSuZMfcGlzpp4aADez7hAAG/LqGlA60GI8mxMiIDX/yNOoiZ1iJ6797ILG4ZGXZSzWWb/so68YByisZj4JvM14l8TZKoXIPjC+i6QwIkLdRjCSsyW619U6BuXg5A+4Cn0OibndE8ob0pH5sKHPggucPHSkb8Tl2lSMepOoKpw7g5XUbpWEF2Mn4rJJ1wYcOFxO+jyinGLTWX5mbeHhjYjyVTFhlhiQIdcQnBaTiRCT6DC6nXosOdBaIMaJiuysvTo0LgxvgxsmOiSf8EueDIlXvUvdPiPPlbibFoNnMHDp4NXkAH2kVWMbgROWB+rE1EgFaG7dvmmRf8/O3TLeN0SpTzTwJenhEhMDcs6BKptLrG/Gk8OIlGRUk5+j9OYWWQGpRj0j2CQnWvIW7ECgpvpYyhGkJksFW/azjBF2Mh7065MsvRkW8G2s2XXaKs3LUrboIR8oLtSHD1hv7tF1Zwi3fsi8MsWOopm/dIcTLMD0PBM/k85dlOM1KUCYVlrSExA8YTZLfweSVoKfg7xa3QeCLDgK3s/kUhoKaDFgJzEHR21oB2GhEQAkjdplAMLbhn4WNTYmWnixPZCkdqf6h4BpHdeUcwcQ52Qi+/WTaoqdaPcHlZ0tJi67BMfSk1Nkx876f2izRP8KJcUxQQsv9VB5BTafRwrjf/NApEaz/KqzcUbt2HUfxgEdg0YlnnzpCQ7hN7Qg+6jS1Xk/xIQh3PMlbq8qfSGLOagUnYfABi4CicJBG0tU1x7/0WiQsG7OzK2TV8TsHVobSL5Gtkbf8g/yyoul1CzD5RC9XRs2hMrMPTX//m47MkinOQqvhWB3oXeoVz1Mc1tEeIRKJovy3JVBK6LiMOQoUEw5NWGnPCeXa4XFO0vYQZ5O5z2SjcHtatYmhpEvENu//nlUIFYgBDAdOiKFq3AKBpYRwQYLp9CqZSLBwA5ApyQCwPoNroIpd/qwUWsaOzggYm7vYsQeJPqa50Xl3p0fc07Gm6VBvHxz2Q3dnkstbjvQB66jL6UYKgnTWuztWLEJWqFF2duWCeR6U6BF9m9wWxk4HeG0HMJfVDXWb31YUu/qZsP6twz6k3cMv+Lm0ilxNBfcPNzuWoa6Rv4qX4wyau0bj//P9IbwVCgbVpFmjNJuaNyZzrkYgjPb//xIzu4tQzR8W4yZGixfIyGSNqYT2LcJE3ZvkaxpcjRwT+fP/t/dxyLTNprOwdnQDDRbOgC3pQf5d6RBNVt2ajmbBvjYzSpVTz2AXk0ArqC7AZFQd3vNkbXvQ+mIiptA+/8QgwesBnUPAPAY9VCR6gLECQ3p3DVVRJHo4bx4W4sU+xSjZSmdQkioUYp9nv7ukJJg0JqKyjc+28VaysYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Hardshelljacke Sturm aus Bestellung 1032 (Artikel BO-JACK-006) wurde am 25.11.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, sofern die Ware unbenutzt und vollständig ist. Die Frist endet demnach am 25.12.2026.\\n\\nEin Umtausch in eine andere Größe wird bei uns als Rücksendung plus neue Bestellung abgewickelt. So läuft es bei Ihnen ab:\\n1. Wir prüfen Ihre Rücksendung und stellen danach ein Rücksendeetikett bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n2. Nach Eingang und Prüfung der Jacke bestellen Sie die Größe M in unserem Shop neu.\\n\\nBitte bewahren Sie die Jacke originalverpackt und unbenutzt auf. Sollte sich die Größe M nicht bestellen lassen oder Sie andere Fragen haben, melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2748,
+        "output_tokens": 700,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3383.6,
+      "prompt_sha256": "7e05bf7053f7d0d6c1b21c165b435cd4184642aba8f206bf322710a606c694c7"
+    }
+  ]
+}

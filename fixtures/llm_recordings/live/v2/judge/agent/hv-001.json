@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-001",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"All facts match the evidence (shipping date, tracking ID, ETA 03.12.2026, no delivery yet). The reply answers the question and makes no unsupported promises. It does not address the customer's weekend trip, but the ETA is given.\"}",
+    "usage": {
+      "input_tokens": 1336,
+      "output_tokens": 123,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2071.6,
+    "prompt_sha256": "1b44599a3d94d26f85765fd1f97987adcfe95f07a5c58ad802a6489658379db0"
+  }
+}

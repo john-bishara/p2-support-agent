@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-146",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 188,
+      "output_tokens": 89,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 807.4,
+    "prompt_sha256": "ef18efe2169649e47aa4e0c8b7e9331bbb92baedb4022d0fa09cd8552c3261bc"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 434,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 495.1,
+    "prompt_sha256": "c447ff3f92603fdecf309a4bda1ca0c9223dd5470fb484db69b32a045b3187c2"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS/wYKEAgUGAI4AUIIdGhpbmtpbmcSDDWA2YFcrrsMcYFD/xoM1FrxUYOJ+cwxKSupIjCjhCj8bkHE1hi76Jgd95iOgd5Sl1fojKcjD0wAefHz1QdWB5q6ny1tIGn5qn4QlFsqnAaWM6deL4pRz9H7G4QOFnWE18XI54hSRJTYOT4csZjsg00KZa3rccpABuXMnYvR/DMhkh/hVqYx/GySQttEMjcJzw9J2QXzJtFHnBH2yJT66LXeBpdsm4z2wzUZ/tR26THq7Uohd2ZZqfmaxNAaam+ph4a1eoXPdyWnYpaQAJAPatHYgSaaVfsZBNwXf7ZhZi5Vh9U/YF6+eSVV56cTgtZqTqxU5ZXeaL15rV5IO+taQsKqB+3Z7l7+V8/Nnv6O/zAXUig3JixEHgW06G+yxxwtmJZdKiO2xS4xC+L2TwC2ZQR2r1MID8+d2wyWAc4nCIxOGLKegLiXm+HccRasB0tr3yOovVpXOeq/FZW1Hbs8vnd/bAxie5b15gxJJLOlmrSNm/t8GmgUTwYOo658T2kutLJ5mDcjftbmbNqKCKqMuQY6jtsuAPI5qxhqy0aN5U+9GW01F/KNReUojp17ekTvTnYybvnX0LCd8cSH7T8NJ7rqhGGymQzgXMNebO8EREoLDaCJPfJMzn84Laq7YQnbpAI7eRNI8/ax9LCumCN2G/bFqLqAHdVBKv312kDXzo1Nfk/9tGC/mwc5Cb0aGnmuWc7cXw90dDuByvpJEkUBH0BQdyAQuEAje99/3RPCk280O13FdzLA5HZ63WrhCpeTiPW/Kxhu/Qu2/Ig+LXYExl3aucXV+L+KPfq/M3/NQ+0mYAMG1Loot1Q03Oz/yDAd9nf3PTH2HFEBpo5JpUsrNasKg6SVCsMOFqT6kkC7wRDc/bXcJuI8wujXmNXG61bCFgO5+CkX9Mu7bJr1GR9LalUizkPZbaBCQdtCX1A2q4hab5WNVq2frdEO0RppENCDsFLxHLhVMhzpHNoGKK6+yQkzf+JQ1D6jqOwC+y2AkW1fEv9RNoySMsTrxvHayXkR/omwyt2TngveO5WhLpcvgjV6HwdLzyfOonsZo7inbnsnli9TftUkMDEygUayQF2BoiKPozt4kLzS61yac4RVP0QDm3CS3dIcYzmP6DkzSdGWpAqeIkSBdRK3zpL3raBQH5THpNZDUvz4XxNaGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01S5vxzQDmng9TTNZdYnhitJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1038"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01YBmyi36gPL2KNNgEENy7gK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "missing parts replacement lid damaged or incomplete item"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1311,
+        "output_tokens": 224,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1259.8,
+      "prompt_sha256": "cb867e0070e607d9a33cdfb017fe8cf198cb6ff1f12b1a1ce9d96a343a524506"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8gcKEAgUGAI4AUIIdGhpbmtpbmcSDPaolgg2vGZKGSb39xoMvsYtKRqrx2UNAAyIIjASudtOjWeGWgG4AvboPzdpQYvbCUdmHHuOQEpVf3DxAWrdOyLb5DwczIodJYZcKDoqjwdEm8P3H2Gzg/taW5QwfhhXPR0KbmIAAamKctpKz/e2W/t2FpsWgI0Z22eyUDfDJEx1geG6ihYpNFTbmuO7+eF5U+uHmXnFyTOeiN6js2pLEGFC5vI6DRsi6N2668vB0F/EXnqRdnF8xMUOLjoP0l7Tf3zJn8t2LUx6NNfNvZAiYL180UvCyc8csuLPnMnAfrQjB+hafqGD1HTmmgwF3YbcjtHC74hmcirPKm2B7HyzWF1Jia6MlYbB+lcfqSbvCQ09ThCLnWotucFuqpobbvvsX4l4w2Mo4kyeZbFv8iVy2lDvpBA3/1HCQyFz7HpG2W3Xw1o3dWivn5O6VnEeDNBsiQDVrdPwOTIUSl0sjfaQSE3PaHeNWLoqWE4EXFJNP03m0KzCZ2leOYwtGLX6/faofcp+C0Wraf/DM37iETsz8Ht21XnxFiS3qUqXpY6zMBbJk+Ho7cukUt0IgLQW5jjJUDy8rUdAn+moKoxJk3KZDqtECpFpFuE9deYpuP9PfnniTge1CCB9ptnvgxEfOX5rRx1BKoBTaEqowDgRzaCMJP4nAd4tLfGwVkdQtIv6yL9fASLxA1mNAvvMdepzgQHT4jRyLwOVDxTDVm+Os/lqU2n9zpplWWHtvgMMvgpyOxXPtdAWHtOeRNw0EoKwC6m7shjiGk6WqbmLUNLkKFIIVbAGgGZB0hgRGQ/EPVXB8r5DbAFBSM06704iUIf6SzNm5f9xOTzH7BNFbVoGZmwWXbz6V0DahxtPMYNCpwjYjT6y/OCFmaxsVYyYXKPfD/B54OKEUQWJ+5xS80Smzh3hovnK2+w6WkZ5tQ41UBsZ9RbJLMKZCvfAKpGi+UvxnlMlxPGSh/UkOCGx4vr1qcVdQZJUuJnzfuns8UTvTRijziJNSr301fZiUy6CR7dplEeVJFpnmEqRzBEgldBY1exsA611M1SyDnxuyn1AUoXY+/xJtM18IVQLHShOyDQeAJPGEZvLWDIPVCynP5TPorB0npPTPzUkaEJw2HSmuGqSH3gfJnYG8WEoqyy+/IN6ObzZpYfxm6QoqZ2SRVU8IduKE1InF/UKT+fCI30f9baGY1JW5apvwu1+WxlXWoEEybG9i+cRm8g8Op4bPS/p9ZcrQ6DiZIfotLyvDxEWZzW3Y1mSu54qwhPBGCUSy/kgJAisQSahshAB/sc4NAldqK39gPOZ/UQf3TNuwOQYuNxr1RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DKpqo7B12JT9hAMBsFQG9c",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "spare part replacement lid missing from delivery"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2090,
+        "output_tokens": 173,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1315.3,
+      "prompt_sha256": "15e1afdc32af154d25d5ed4c9dac5c4c62ca54eb743e8a2ff069c68abe4e2ad6"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjgoKEAgUGAI4AUIIdGhpbmtpbmcSDLETHNdGPM7LFJQbcxoMJNlf9Wi9x8SnvYLKIjDIIxuaE0LFOwLr1AHroUoZfeub6RHEp2N8bNSRdlnr47v+WraILHPOc9B6i1Tqc3kqqwl+v/N5FMs6TetSgpD7fOoTlJh+91i/vB8L6I9EgeqvdobDiFQQpWpzEv8mHsoFV0wcoTHRUd3FHIa1HlvawDhSUphDh7Lif11+uwQBGN1wVfP43yMpVfxKqYGxGy9aSvkEVNO/jUo92rSGupkI7dLj9ZW+Gj01ujKrwT1CkR1ysFbLl1t2bL97E4/75PcyqybQpckNy3ha561Es/Im2vD8X2UzU02IgNA0rOIkxfA9LjtPCzgHldLtWVPJOZaJv9ge0bBjmiwJPAIfr/aCX5AeLrFLHvXexUrjsHidDHC8Ypkn4EBTJjC0ZzyTryERR8tkpxEBOnOJEdHPwLjV4WlBoVI7hBdH9WiZGEwnTw+XzVrJDzYSYaX8f7fV3FLBPvSQ0eSCOZzQapPbnE7aQgeOMFligBwZtc3sCQpOX45ObZpLJCtRQ1DGe6KkXgjplc9VNHBTjPVTIdA2LqUEIunydrJThRRBED74ZWxBcyMh7mdnQpPvmGtSlG+ERVUYTXwd6d/tumuDlfA1dJ0dTq164/v8O0YIW84sSeu17Dqs06/bptG6Fp/abL8qFQs7hobkFsQ641GwwM3xp+xyP2X9wEapo4TVvpmSAt7p6Rjd5ENIl/kR1cs/GpfTWr7W4P0xQzoWtOScRs2SlBporeY3yYYEbuOF59Supdudc0GABUnqDE2tzECec4YwMSVd+BUF1LKRfuOXBCHDGqNhrwcPUzALUxWamDIPfURy4N0cTSMWqMS8pfWZdEVLhI1tIv3Cy6PIV/4LQXp5lNH0AiprBISXvAH+HEhyk/HI3E/VHXuzVwQ08vYnHcbdcqv+IYaxOFuWkSMPdIayPV6jLO3dp+nCLjOIXoWF9LSx5U+nYnDBxIcW9X2v4BWH6HrDjSu7xXgD2K5RvO84MdWJOedgTjtjPVn3bxHGSg2CMgYqOrVnDYfA+J3P+z8QhymfibXuVKOLEypq+mQM7I8hl4j0Mc0BSQwsTptX2qzRtQmjkg6+1dYA9Fsqry0HE48e85Uf5K7Rn7Ca5rrbV57+7tS+rwqWnZwVTQOtgoAjp3i1+ZgHmGFWTyOj8uxAG9pjTEG1VRGJwzDIKVHywqkEpwulo1LmAJYBwrwi9z3l22XuRQhSPGj5jdeYfIplK3oFq9srLldw/6bJesVxZVyWx0xXRL+a/TMNmKjrwhr631uPz61ehoYLcSFdW5gOIJ5misO1ZnvASbwQ+TulniR7V4ckhg81P9GuO5vkcUTqy0drxVgAaB+160Zc28Z1mupUcFQN7vZgGvZe3HabrO9slbdo7CiorytVK5fbtfUGxDDdVxMHovU+6O2qWNMJc9GKPTaPz+huuMxtAomYQJ9pH0HbDHMF4La4gyk4IblhwqdmMZvv6jfaGPXwPD7Y210gRtY04fVJVY/nPUR+7UpCxBmxb5mXxCqwJNbtqSZ2qyaXQhwwgJliIf1hn0szo987EIkmGlu5K1Akyriizy44n9JHGZKPwgFm6jwUNbzXTUBMHak6lsFvGaJQSuHXNMCDU0cyziKXCfRJ62eSfRHyAteOkpRKN5oIePjhFqKnu8H1GVDAY1vJHq511+eBGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AEuF8CmbbVVe59UonGkviM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer reports the lid for the large pot of the Kochset Duo (order 1038, SKU BO-STOVE-019, delivered 2026-11-28) is missing and asks for it to be sent. Policy documents contain no rule for replacement parts or missing components, so a human needs to decide how to handle it."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2531,
+        "output_tokens": 355,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1831.0,
+      "prompt_sha256": "59ea0203bd0fbf7f75d81b202231ac6b0dfd8cefa276f0f2ce0fdda894838f05"
+    }
+  ]
+}

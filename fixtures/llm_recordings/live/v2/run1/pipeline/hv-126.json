@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-126",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 260,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 473.0,
+    "prompt_sha256": "aa414f658befcda5115c83af618693b21521773ce5d55867d98c955f3356d741"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 506,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 460.2,
+    "prompt_sha256": "44d96e9600996121ab28e231829595edfea0cb33d403e5becec310927818b583"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Rückmeldung zu Ihrer Bestellung #1020 (Familienzelt Weite 4P). Es tut uns leid, dass das Paket in einem so großen Karton mit viel Plastikfolie ankam. Gerade bei einem Outdoor-Anbieter, der auf Nachhaltigkeit setzt, ist das nicht der Anspruch, den wir an uns haben, und wir verstehen Ihren Ärger.\\n\\nWir geben Ihr Feedback an unsere Logistik und an unseren Versandpartner Beispiel Logistik weiter, damit Verpackungsgröße und Füllmaterial überprüft werden können.\\n\\nFalls Sie zu Ihrer Bestellung weitere Fragen haben, melden Sie sich gerne jederzeit.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1384,
+      "output_tokens": 658,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3293.8,
+    "prompt_sha256": "ad8a5c0689b12846b7cdfbf67b63a250faf4cdad74c6cd4993311498dd255b84"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Die Rückmeldung zur Verpackung wird an die Logistik und an den Versandpartner Beispiel Logistik weitergegeben, damit Verpackungsgröße und Füllmaterial überprüft werden.\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1506,
+      "output_tokens": 348,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1971.8,
+    "prompt_sha256": "0159f7861da924689f2e01cb9e83c1edb45459e7653c2013eb3ab573b25aace8"
+  }
+}

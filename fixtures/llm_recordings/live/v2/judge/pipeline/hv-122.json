@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-122",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\":1,\"resolves_request\":2,\"invented_promise\":0,\"tone_ok\":1,\"notes\":\"Facts match the evidence (delivered 19.10.2026, 30 days, unused and complete). The draft handles the used-item issue cautiously, makes no refund promise, and says the label will follow once the request is approved.\"}",
+    "usage": {
+      "input_tokens": 1701,
+      "output_tokens": 114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2160.4,
+    "prompt_sha256": "cd6de5c660b68039d45046b8a84fb2a4fe8a227333666cc404543ec96443856a"
+  }
+}

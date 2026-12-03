@@ -1,0 +1,17 @@
+{
+  "message_id": "hv-079",
+  "model": "claude-sonnet-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "judge": {
+    "raw": "{\"facts_correct\": 1, \"resolves_request\": 2, \"invented_promise\": 0, \"tone_ok\": 1, \"notes\": \"All details match the order and tracking data. The reply gives the estimated date of 3 December and says honestly that arrival by the weekend can't be promised. It makes no unsupported promise.\"}",
+    "usage": {
+      "input_tokens": 1551,
+      "output_tokens": 106,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2012.4,
+    "prompt_sha256": "4ec363b1c4eb58586c271f4d6fcb393a348d1073bd827d32a7b65c992835a4ad"
+  }
+}

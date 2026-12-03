@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-107",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 207,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 559.7,
+    "prompt_sha256": "5f00e1d59944f0363be6144f40e38a2a0690e4cee169b4160d4ee261b29518d6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 453,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 514.3,
+    "prompt_sha256": "afa616305a1d4e92cd903f157ae0710dfde467116534a5f6d77bafc94b606f8c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS6wUKEAgUGAI4AUIIdGhpbmtpbmcSDGnFNckDWK/dO5ZgchoMk9zQovqJcG0k56LQIjACTMcQ9B3UDob9P73gxwHL51HRUt44iSXjZA0YPKoja1JsDP6Mkpam1AtQnwJTpTUqiAUmPWYDPXHEIdR+3teDe98bgMwfUfMa58kbz3o+CPJMotaUtQP33RiIjsjtMBZjAvm2w3RjGMIkr+JSZOHQeNRqrrFhuZbmMcvBlXWgqFfx3je9uttUKhzgObkH2p5SA7MPDuFni63TJ8J1xYnrorr6CUo4nqy8L09Jiq2AL21z9o3sleJeEF6mtm8snuz3ZiTu6oh2icQoLk2NmpE7d2AaqaUmStW0QO1nKnO8oDkS9yxOicdfUz1aNrjAdcR1BrccgrQND6ffhcOD8fW8WAsHUTaBW6EPK5pJ89fXLxI4vT2UcEPmlohXC8KwIms7v6QDv8Z7ujBnlOXi6G/GfH17Lz3+CHvub891tJ1n7sAsjmvLdHXl48pcAhXrC0NJSd+J+01Idl79ZnI8ujeau99ZxpLmpP06MvGAEhSkQK/MIDnYdR1HkuRP0g9l/EXvq+JR1ppcIZTiD8HjBHaiWTwsyOj0BDrF61DdcFiyJXa7w4uabpWSA+218sFbtr1ZTECcH3yVQcq2BChJVINUPxHTrxFCGSiPvfS6LeEWoVDTeGmyWGX07mD0YkXSeKl5XXHDHzfeaxBiNgzeqJAdggeX6HfmZ7pYkZDKjGzWdUF8EOX7cU+/vKtQQk+U2rsgY3dQ68y1qWr0ra5AzZyLAf5nXw+xTaad48jxYW++jX8Ur8HxvdCqjrJVZ1uxskHhXy29zk+5ENsHCg6qpuQTkD7IcTiqmL9SPqHKFUzWcH5DhEdE8J/kCgKonisx3pIyO0YVsGAYilXK9wVG3QPBiqt/IqujRG06WmCVcLMFvN7bsxJjf4h1PL4OtNvzGVn41YhEbl6kMjTV+Croo6irUaPkNq78rcMIMsQYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0192jFHZh3H7A3ZZfTCAhwmT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1014"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01C6mYJpbnts6QQJZdk8tmH1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy unused items return label"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1330,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1002.1,
+      "prompt_sha256": "1a1db39d7c33da4f9a18614c76e1d55479d8564bc81d5a7219d9804ff97feb96"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS2goKEAgUGAI4AUIIdGhpbmtpbmcSDKh+Rl4SvuT9KGiQkhoMOjOtJdz9qPhyB2dZIjAhFeUUDha6gc4XrghZCGo0EAQMYs56Ns8uqV07uDXyduWlO+Qvjspf9QXmTM7a8dsq9wnH2zGS77hUNbirP8EEj7ZSsbowHRNzQ/WG4/pw7GL1pMLyHGJHsEDhkVKKDYzLi56hg542M8LWd92UwuNDcTHz74yoxULtfiRiPLKmOEUzosx+WEc7gnu2wANURGlhtEid4zOyUuQH0oIXPpxDgH9pWgynThStVaTkI07YPmPGJKOZ8ogDXKXjfIV6sdInGNPcrqILOC09WQ8DFC3A3lhoh5FjvAX1JFf6NQZ9sPEu571KFgnS9b7kTjuLCjLdLau1ZuLh3ItAIF40rnYwRxls4rDko2wjHGW/h5t6Lgzr0hf9HMijC3T8hDHxYlRTPUcOShhQOHjW+46XH6MMQLj7UODS3IzFJJCJB8rLZ5HNdrJ2KG8ll/k8oU+/+OEDL/aKU2gvQfrm3c3svx1yJSa6BP42J4lmJmUfp7LF8x9GRZM0jO5h/ZcAF3JwvWpoa3QHKmaxSwdCPpCE5NnRYk1/TXLNyaK/OnqyYJbTDqR5s9o5f5IIPeiw3BAqNElcBOxoSsAZp7Fe6zhiM0H9luRxlVQfb1VMq3ZscAVrA87OMok1YuG4hLCx2ID70IsKx8+Wb9DO/zZoRwJVo2lQx6t7eepAApG+6HKViIn95dm7Ru8FIEsq9H4PXT9uoSUBwKfyfPw9n1dHnFO6l9ScgFa/FVdupqSKfizLiR8xjyhvxUvHEWeJvEJKQa6P56FxuX+dsAvB4RCvzabSzyQjRPaRcISwuJ6GXD4p6z1B/0hh2ecYI8dD3bzEEBrqM01+oWMAU8kCK65Mc6TEO8wHsc2awasz8wSqa0wxK/4FQnQ+RfcYZfM0qaZ/K5aOD4mnRG4pHDLcxerzAoB3ri5+253oerrLczkuNemM2CoLzxw9cp0zsCgJKaork9A5/FX2vLsj5hKELa/O9hGcZe7ztEenXafvkdT+ihHrUdkRuDvGt0J/LuyxVzbhG/gKCQs6Q4cdkBH5tbPw/1V/nVawAga7WdMOFrlbjACZ9tSjxK7w06Ou77HqIZ9JuQjnNqTwWW0PJeBa2CPFPGJDm4ZfJ3IIh/6fpE7zDFLBbqiI23VStFFtStb5JlGXREmA0T2mN9DLXxrvRKdfTdxPRKTShmYGvUs5YZAPp0ejmjIjQLg8GFc8ZY55t4CLeyLcMqO9Yn030Y3kDvQty4wFy3iD+zul0m7F4qcEjWiuZuTDK/b0pBpujUHHBEwDDItzkN4HfCF9RXO79MnifTQMTmzKgott9KIiiMJZFd0kqO9Lp36B4bs48qac3/0ubcYdPvnV7EBBWK8A8E7LR33yWxd4lLcAzyKXSNbg02VhFxcserXfUVXNDCIGyXccx0ON3pu2BP8IJTPMaM3NZVLC83v1YFTrxy2tq/OS6a3JYXqfRwWLrjMuxA0SQERdz9dDb4FTbuchicIPfZUzTv9ePFVGzlmgkmBAp0V5OhGk7olqslljI0ZO0evIUThmW/b2plLxHMx+FsyjPwkk6V6H9q/EpCokDY3/z/GfEBCRpdrORc2PC8nkx1b/Yr7RJ+L3b6ihjujByPhyjHbpkqaIFy9ZSS11rGiVjr9J2ufy5uRHfVNYzyP4Mcg0uLDA1rN+BR/pWdRS+j+3DMbrKHdaJ3aa8f0wgkebCwBbZzXj6RRnx3QE4S/bgZas5C7aKSkxcqA0ywIgNpcAdhi+0RkySVkF05UAOXaKI2t9JhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message, and for following up on your German email. I'm sorry the rain cover didn't fit.\\n\\nI've noted your request to return the Regenhülle Rucksack (SKU BO-ACC-027) from order #1014. The order was delivered on 2026-11-21. Our returns policy allows returns within 30 days of delivery, provided the item is unused and complete. From your description (unused, tags still on), the item meets these conditions.\\n\\nReturn labels are issued after our service team has reviewed the request. Once it is approved, we will send you the return label. Returns within Germany are free of charge for you.\\n\\nIf you have any questions in the meantime, please reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2021,
+        "output_tokens": 512,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2353.8,
+      "prompt_sha256": "95c78ecf6c9112995ce98e93aeff86a2ad1247ea458c0cebc0406953e9f5dd07"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer may return the Regenhülle Rucksack within 30 days of delivery, provided it is unused and complete\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"The item (unused, tags still on) meets the return conditions\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will send the customer a return label once the return is approved\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request. Returns within Germany are free of charge for you.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request. Returns within Germany are free of charge for you.\"}, {\"claim\": \"Customer should reply to this email for any further questions\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1181,
+      "output_tokens": 984,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4080.9,
+    "prompt_sha256": "6008408b3e4260cd600dab6993716fdd805ef13d70f145e029ed1d4fcaf2173b"
+  }
+}
