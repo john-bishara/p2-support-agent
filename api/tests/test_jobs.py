@@ -346,3 +346,35 @@ def test_app_lifespan_worker_processes_a_stored_job(wa_settings: Settings) -> No
             time.sleep(0.1)
         assert jobs.get(job.id).status == "done"
         assert client.app.state.pipeline.db.get_message(message["id"])["status"] == "needs_human"
+
+
+def test_a_late_first_run_cannot_overwrite_the_reclaiming_run(tmp_path: Path) -> None:
+    """Run 1 is slow (over the lease), the lease hands the job to run 2, then run 1 finishes: its write must not
+    overwrite run 2's outcome, whether run 1 completes or fails."""
+    clock = Clock()
+    queue = JobQueue(Database(tmp_path / "q.sqlite3"), clock=clock)
+    job, _ = queue.enqueue("test", "m1", {"n": 1})
+    first = queue.claim()
+    assert first is not None and first.attempts == 1
+    clock.now += timedelta(minutes=11)
+    second = queue.claim()
+    assert second is not None and second.attempts == 2
+    assert queue.run(second, lambda _: {"run": 2}).status == "done"
+    queue.complete(first, {"run": 1})  # the late first run finishes
+    queue.fail(first, "RuntimeError", "late")
+    final = queue.get(job.id)
+    assert final.status == "done" and final.result == {"run": 2} and final.last_error is None
+
+
+def test_a_late_failure_does_not_reset_a_job_the_lease_handed_on(tmp_path: Path) -> None:
+    clock = Clock()
+    queue = JobQueue(Database(tmp_path / "q.sqlite3"), clock=clock)
+    queue.enqueue("test", "m1", {})
+    first = queue.claim()
+    clock.now += timedelta(minutes=11)
+    second = queue.claim()
+    assert first is not None and second is not None
+    queue.fail(first, "RuntimeError", "late")  # run 1 gives up while run 2 is still working
+    still = queue.get(second.id)
+    assert still.status == "processing" and still.attempts == 2
+    assert queue.run(second, lambda _: {"run": 2}).result == {"run": 2}

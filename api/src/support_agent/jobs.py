@@ -141,27 +141,42 @@ class JobQueue:
                                       f"updated_at = ? WHERE id = ? AND {ready}", (now_s, row["id"], now_s, stale_s))
                 return self.get(int(row["id"])) if cur.rowcount == 1 else None
 
-    def complete(self, job: Job, result: dict[str, Any]) -> None:
-        """Done: keep the key and the result, drop the stored message (it lives on in the message record)."""
-        self.db.execute("UPDATE jobs SET status = 'done', payload = '{}', result = ?, last_error = NULL, "
-                        "updated_at = ? WHERE id = ?",
-                        (json.dumps(result, ensure_ascii=False), _iso(self._clock()), job.id))
+    def complete(self, job: Job, result: dict[str, Any]) -> bool:
+        """Done: keep the key and the result, drop the stored message (it lives on in the message record). Only the
+        run that holds the claim may write (status processing, same attempt): a late run whose lease expired and
+        was handed on is ignored. Returns False for such a stale write."""
+        cur = self.db.execute("UPDATE jobs SET status = 'done', payload = '{}', result = ?, last_error = NULL, "
+                              "updated_at = ? WHERE id = ? AND status = 'processing' AND attempts = ?",
+                              (json.dumps(result, ensure_ascii=False), _iso(self._clock()), job.id, job.attempts))
+        if cur.rowcount != 1:
+            self._stale(job, "complete")
+            return False
         self.db.audit("job_done", {"job_id": job.id, "key": job.key, "attempts": job.attempts, **result})
+        return True
 
     def fail(self, job: Job, error_type: str, detail: str = "") -> str:
         """Record a handler error: retry later with exponential backoff, or give up after max_attempts. The audit log
-        gets the exception type only (a message can carry customer data); the job row keeps the detail."""
+        gets the exception type only (a message can carry customer data); the job row keeps the detail. Like
+        complete(), only the run holding the claim may write; returns "stale" otherwise."""
         now = self._clock()
         if job.attempts >= self.max_attempts:
             status, next_at = "failed", now
         else:
             status, next_at = "pending", now + timedelta(seconds=self.base_delay_s * 2 ** (job.attempts - 1))
         error = f"{error_type}: {detail}" if detail else error_type
-        self.db.execute("UPDATE jobs SET status = ?, last_error = ?, next_attempt_at = ?, updated_at = ? "
-                        "WHERE id = ?", (status, error[:500], _iso(next_at), _iso(now), job.id))
+        cur = self.db.execute("UPDATE jobs SET status = ?, last_error = ?, next_attempt_at = ?, updated_at = ? "
+                              "WHERE id = ? AND status = 'processing' AND attempts = ?",
+                              (status, error[:500], _iso(next_at), _iso(now), job.id, job.attempts))
+        if cur.rowcount != 1:  # a late run: the lease handed the job to another run, which owns it now
+            self._stale(job, "fail")
+            return "stale"
         self.db.audit("job_failed" if status == "failed" else "job_retry_scheduled",
                       {"job_id": job.id, "key": job.key, "attempts": job.attempts, "error": error_type})
         return status
+
+    def _stale(self, job: Job, write: str) -> None:
+        self.db.audit("job_stale_write_ignored", {"job_id": job.id, "key": job.key, "attempts": job.attempts,
+                                                  "write": write})
 
     def _give_up(self, job_id: int, key: str, attempts: int, reason: str) -> None:
         now = _iso(self._clock())
@@ -209,8 +224,8 @@ class JobQueue:
             try:
                 now = _iso(self._clock())
                 self.db.execute("UPDATE jobs SET status = 'pending', next_attempt_at = ?, updated_at = ?, "
-                                "last_error = ? WHERE id = ? AND status = 'processing'",
-                                (now, now, f"outcome not recorded ({type(exc).__name__})", job.id))
+                                "last_error = ? WHERE id = ? AND status = 'processing' AND attempts = ?",
+                                (now, now, f"outcome not recorded ({type(exc).__name__})", job.id, job.attempts))
             except Exception:
                 log.exception("job %s: release failed too; the lease will reclaim it", job.id)
 
