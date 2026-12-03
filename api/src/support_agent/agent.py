@@ -290,7 +290,7 @@ class LiveAgentModel:
             return AgentStep([], f"none: live call failed ({type(exc).__name__})", None, None)
         latency = round((time.perf_counter() - started) * 1000, 1)
         usage = usage_dict(resp.usage)
-        self._meter.add(usage)
+        self._meter.add(usage, self._model)
         # Keep every block (thinking blocks too: the API needs them back unchanged in the next request).
         content = [b.model_dump(mode="json", exclude_none=True) for b in resp.content]
         model = str(getattr(resp, "model", None) or self._model)

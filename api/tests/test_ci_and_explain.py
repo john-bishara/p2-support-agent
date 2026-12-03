@@ -20,7 +20,7 @@ def test_ci_runs_lint_types_and_the_offline_tests() -> None:
 
 def test_ci_runs_every_offline_eval_and_fails_on_changed_results() -> None:
     for command in ("support_agent.eval\n", "support_agent.eval --recordings claude-cli", "support_agent.comparison",
-                    "support_agent.eval_modes"):
+                    "support_agent.eval_modes", "support_agent.eval_v2"):
         assert f"python -m {command}" in CI, command
     assert "--live" not in CI  # CI never makes a paid call
     assert "git diff --exit-code -- docs/eval" in CI
@@ -39,7 +39,7 @@ def test_readme_shows_the_ci_badge() -> None:
 def test_explain_covers_every_main_module_in_five_lines() -> None:
     modules = ["pipeline.py", "agent.py", "llm.py", "costs.py", "grounding.py", "policy_guard.py", "escalation.py",
                "pii.py", "approvals.py", "mcp_actions.py", "auth.py", "intercom.py", "intercom_webhook.py", "app.py",
-               "eval.py", "eval_modes.py", "comparison.py"]
+               "eval.py", "eval_modes.py", "comparison.py", "semantic.py", "eval_v2.py"]
     sections = re.split(r"\n(?=\*\*[a-z_]+\.py\*\*)", EXPLAIN.split("## Ten interview questions")[0])
     for module in modules:
         section = next((s for s in sections if f"**{module}**" in s.splitlines()[0]), None)

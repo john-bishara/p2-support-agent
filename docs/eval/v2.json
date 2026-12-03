@@ -1,0 +1,119 @@
+{
+  "set": "heldout_v2",
+  "n": 180,
+  "runs": 3,
+  "model": "claude-haiku-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "flows": {
+    "pipeline": {
+      "recorded": false,
+      "stale_recordings": 0,
+      "no_ai_output": 540,
+      "keyword_rules": {
+        "escalation_keywords_precision": {
+          "value": 0.76,
+          "ci95": [
+            0.5769,
+            0.9167
+          ]
+        },
+        "escalation_keywords_recall": {
+          "value": 0.5135,
+          "ci95": [
+            0.3488,
+            0.6735
+          ]
+        }
+      }
+    },
+    "agent": {
+      "recorded": false,
+      "stale_recordings": 0,
+      "no_ai_output": 540,
+      "keyword_rules": {
+        "escalation_keywords_precision": {
+          "value": 0.76,
+          "ci95": [
+            0.5769,
+            0.9167
+          ]
+        },
+        "escalation_keywords_recall": {
+          "value": 0.5135,
+          "ci95": [
+            0.3488,
+            0.6735
+          ]
+        }
+      }
+    }
+  },
+  "first_run_blocks": {
+    "pipeline/heldout": {
+      "n": 0,
+      "real_catch": 0,
+      "false_block": 0,
+      "rows": []
+    },
+    "pipeline/inbox": {
+      "n": 0,
+      "real_catch": 0,
+      "false_block": 0,
+      "rows": []
+    },
+    "agent/heldout": {
+      "n": 0,
+      "real_catch": 0,
+      "false_block": 0,
+      "rows": []
+    },
+    "agent/inbox": {
+      "n": 0,
+      "real_catch": 0,
+      "false_block": 0,
+      "rows": []
+    }
+  },
+  "label_agreement": {
+    "n": 180,
+    "intent": {
+      "agree": 162,
+      "kappa": 0.878,
+      "disagreements": [
+        "hv-018",
+        "hv-036",
+        "hv-066",
+        "hv-072",
+        "hv-089",
+        "hv-092",
+        "hv-093",
+        "hv-115",
+        "hv-131",
+        "hv-138",
+        "hv-141",
+        "hv-148",
+        "hv-149",
+        "hv-152",
+        "hv-154",
+        "hv-155",
+        "hv-158",
+        "hv-177"
+      ]
+    },
+    "escalate": {
+      "agree": 180,
+      "kappa": 1.0,
+      "disagreements": []
+    },
+    "escalation_reason": {
+      "agree": 180,
+      "kappa": 1.0,
+      "disagreements": []
+    },
+    "allowed_actions": {
+      "agree": 180,
+      "kappa": 1.0,
+      "disagreements": []
+    }
+  }
+}
