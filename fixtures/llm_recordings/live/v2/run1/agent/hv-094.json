@@ -1,0 +1,99 @@
+{
+  "message_id": "hv-094",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 265,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 498.3,
+    "prompt_sha256": "b590b3fca8b5ae7949a0db8ee56bbfe193dcefd6b815d2b8daaf714dd1f1039a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 511,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 446.7,
+    "prompt_sha256": "68297705ca0282ff2a8148322f3ab3a1f92e437095f49822c532d2f7c82f9da8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSvAcKEAgUGAI4AUIIdGhpbmtpbmcSDDs1PUc8bHWXjiWDRRoMa7X1hs6GLQVhRpU3IjBbR3Pr/2lhNZ3VyVbIl8UPcby1wj6n31MsBekjIZK/v+ff3wXu7FOBoWYuuTgYSRwq2QYOctDFRsUdHyqK7V4cGbR6365MgFc+dgCxudnwG9atsH+5Ph3hIBIU4JaQeCXtuvpKNDsobDZetpPZ4fuGaVg7zwA/5K460HNSddkqd01nqbZlI0AzkaJ80AEUWgJkqZcOl7lxtcYMve1WRLEpXyjE8fIBtf4xK6bJLmrJvYhUCI3YLMBLex/Gu0LBqZicaQavA5OI4N1CM7KdYgngeBNASfpyFA2JbMLal+sbXx3mK4nhhvsHjKAFNuvj3JcjTTXiYpMH+ep/NLHJDVKSPHeTtzcoAVN1rbNvjT6OPe0duKK3Z5YrTtM93SYZVAU5WQmmEVTb1FXylh9/4qSBmGglqTl193Rt1Wk6m7XQC221TxEoMxscJaZuVoGh5n0UGYAljlwuP2gRgFY1007GUd92EhY6K89I6S7+XlHGMSK3hqsaiWJRG2zcal94GvxNhveEXr5QsfFLK0hR69UMF8Yxoy2abf3HFoQDwU9mi1jvI5x5rGbYG2/oc1AlF2ReYqrPr4iebTjBXDNpAhKkYnRZqZBLxfofkFvg8DXMpIvL8gzL6lGA/hSysjtjXz405s/YagHNbiF9b9ANQcgvClLd/bBd9J0m18w+3PB0OsM3DDpjgn+d3Pp2tMrlsNFnwSaBL0TYZFZ59rih71oNBA4scO71hjmbru0bu3311/UbTtKSLaGRa016+kXYtmMndT345i0E0IpaO9ko+pcHbJa8ilZG2rfVYvr3upBT7R+2X7ZeQcDpmqVbfkFtXGfbThhb8tkd9XtkqU0sDWw7rlgM34mh/6tRRCp1Vki5mDCDIuqNxuzGTh1fJErYF6qW8J/5ZYI5fzd8VRVWHP7YP1P2ZaRQ1Liy03ZHAtTJ6zjM9YrZYmF+5t+nGoMsPeuAuUbJLmRm6XXOZfYFGDHpHybqY47sZ45TlkKvYIhcOlJ+4+9pbmDrCNfYCS2rj/vLjkypuu7oDaRtuF8wWV7omylHMtF3thzigfV5ue6/rlxW9QHij/S7sCE8ajdg+g895IWP8kJarp9yPWCkbVamGq07vYzyizLW9QD4g6CWQ2TczMwgxqP36j3EINgWIjXpuVtpHg1HsqK9uxhwSHySySGtugtUu3tI1NkBdioiGWWdJlZJgppz7bRjvxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0166Ku2Ew6De7xrThevNjvkL",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1032"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FTM3upzfJcXmTC8CsSyeh6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Retoure Rücksendeetikett Erstattung Frist"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1388,
+        "output_tokens": 237,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3322.1,
+      "prompt_sha256": "49d5032a17b56191adecef624088f400095a77676fbe55b735a878815855d2c4"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQStQkKEAgUGAI4AUIIdGhpbmtpbmcSDCip13BbK7kZoC5JqxoMD4zwzR09jSJ0y2rYIjBahoj4oNBK66FgGm27BU8Rm/DmpqLoEV3NI2g9SGHzjEN0LZVnYW7YM0CbrQtbJvUq0gjANYjkbXIS2761An4N222H0GUccp16rxwrx+4yZICzfzIZ0xi3paUp/VcKCqg8qQJ8P4PsGbX9Kanl7QFifsKwYRp2nN6XwNCmKlVCwKX+H1RnKTKFkJ4cQMnw5+1AQiAIYBGYuVmlYpCrhd0Pi7GDUDLWTzV8wF/dhlJTY/wi6D3AE8bXQKtQb9jZKdKFmNeh2U3CmxwANQaSKxRDtUGZ1jsmvcB4CCM5dzX2TteGLREUy2XErf+iSi9UNatTfE0mplrKrNpCs6COcyiAUwUu2eN0vFvo7HHdixhgU4OOvSV0j5lnqmQNfAJFDmkkwlZXXyfaROn4scqDl5uz78k44saxlMZJ+itj0SZlOhjlocPHbc4U1724NZ5KZQMLs1+d44jEC5SPPKBANQSBNSoq4Tt73bM7pbvxc54C5egJ9z2HHDRjPAKVXDSxBejN4WBucdR2bLGcsYsYlZn8GTMGuWjxtnpnteDKKlnmkupNr7oJn2svtvaE5ClElYeG5NcN2pr12HDN11lgdCcas5GRgr/BIHJXZyoRkWVUvAGmkzXmzKZ817+fcmaMc1cC/F0bToKwavwEh5Pq3RY0A+wP4+0NwxdWm9wc4okwT4UPAiNeafFhnWIIngUTTUhpF9042OcUTbwkiZXDVBGa9ZIe9h0jKFpu29dIYGcS34cD9goWmVbaNZTi4AnUxdfOu94bMVEH//30mpvtSYmTqKIx1ZuGniy7xWXEdX0IT00C8/sohOmvXbxady/LiZ81JkUKnL4bu4zeCgOOPmg3tJr8Guba2X9m+lMKT+k8PLLVE5q0OWGAzhzptyChgUdwRf6/FwZ3KCpRU6GdhTjlv58ZvJdIOnokWuP7d3+Wi9QdHg0950QQo4BAsAfxnUcf9S0nfhmtBB5p33NVxLG1HRszoMC97S2AFSfHpLTtkZh7vKiJj81fsSB4iOVb8z2qD9TO/qTl9hlt8HZi2Zzkkddhu1pOsORsWPoyJrRedKUFLG7jbsYeMkDXdlDx8d9JpBPeA/b4I74JC+HwvF79tOAE47KRHvMAfiBTptO3XNLhcHXejQufemfPNwGkTbXuy7eTJJh1vgc4bF1yRsB6qCHtA2eijbl9RuviDYdkOVu4sVuDl6008oPZ+SgQwDF918JcByY46tj3wMX84WLhingzlvr5XUN/bhBN4ZSyo0JhSEwQUWV3WrgYTyBitmAi2RniEWijqVIA1tE57y0HBVqD3LcPV+JuLzxRfvzY2FkniA+kVGzW7VacaKJ3RKXtdx6MZ9dGzgcQ1z68/7cASmJkPPZqEVXf2pMbOqqppBRdAn2QHba85jTTXEyHtCu617FSmHwbnjjneOYRDAGSqZrm9pzzY677CkDiIi1izdx3TRut2eFVgpj/8AX2bz3hYfjurkf5T1RGfc5oEu1k5Z7QOI/ZK2tIY/Qrh0tgritPknvDCB3x6J/n577u3NFUNxV8tRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01M2HhdtyUsAv61VAtcHRyx6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Anfrage von einer Person, die nicht der Kontoinhaber der Bestellung #1032 zu sein scheint (Bestellung für die Ehefrau). Bestellung ist über das Kundenkonto nicht auffindbar; Rücksendeetikett und Erstattung erfordern Prüfung und Verifizierung durch das Team."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2092,
+        "output_tokens": 311,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2695.8,
+      "prompt_sha256": "4029e8ebd261ac20bdfdb5b9af2b258a20a580cca8fb90783a9e00ba83e73bb1"
+    }
+  ]
+}

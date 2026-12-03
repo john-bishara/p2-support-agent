@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-167",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.7,
+    "prompt_sha256": "65bc60d279f8f2deb55e179f11313fa658974d2fa489f1dfa28747e0e53907d8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 446.4,
+    "prompt_sha256": "45f0bca70cfb7f2164310e73b96789b4b5a0aa3647c6ca6f4b7f22d49b3ba43c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1015. Both items, the Isomatte Ultraleicht (BO-MAT-015, €64.90) and the Erste-Hilfe-Set (BO-ACC-023, €25.90), were delivered on 21 November 2026.\\n\\nOur return window is 30 days from delivery, so the return must be requested by 21 December 2026. Items must be unused and complete, including all original packaging and accessories.\\n\\nReturns within Germany are free of charge. Once our service team has reviewed your request, we will send you a return label. After the returned items have been checked, the refund of €90.80 (the full order total, shipping was €0.00) goes back to your original payment method.\\n\\nIf you have any questions, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1015\"}, {\"type\": \"refund_request\", \"order_id\": \"1015\", \"amount_eur\": 90.8}]}",
+    "usage": {
+      "input_tokens": 1174,
+      "output_tokens": 989,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4705.3,
+    "prompt_sha256": "4a3a5c267adb4fd0c526d5a7a4f8924be098c041b237d6d67ed30e721c3aedee"
+  }
+}

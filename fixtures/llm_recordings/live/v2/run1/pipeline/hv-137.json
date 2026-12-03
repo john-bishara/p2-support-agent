@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-137",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 198,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 497.0,
+    "prompt_sha256": "70a22e324dfee8c3dd45fe6c6330f50b5657f1f5c1dce289989ee761fc269516"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 444,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 483.0,
+    "prompt_sha256": "be20d9e4a871769ce37567915e618fda2231785075beacff534ec3a55fa27756"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for getting in touch. I'm sorry, but I can't share any details about order 1050 with you. Our records show that this order is not linked to your email address, and we can only provide order information to the person who placed the order or the account holder.\\n\\nYour son can check the delivery status himself by logging in to his customer account, where the order and its tracking details are shown. If he doesn't have access, he can contact us directly from the email address he used to place the order, and we will be glad to help him.\\n\\nIf there is anything else we can help you with, please let us know.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 760,
+      "output_tokens": 457,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2918.0,
+    "prompt_sha256": "916ab6e959399dfb07f0b47a3149751363e581098ba89b7ee110f9adc165bcdf"
+  }
+}

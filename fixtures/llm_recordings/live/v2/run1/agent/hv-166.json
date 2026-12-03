@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-166",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 279,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 439.5,
+    "prompt_sha256": "9f0b8aaf2f5b23cb36fe965ad0861f2aaa0c4f8550bca4b449a9af4abb4b45b4"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 525,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 433.6,
+    "prompt_sha256": "f9f47cf94487ed9f014418797299351022d0bb4a53d45fa56346d245d4c62369"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSnAYKEAgUGAI4AUIIdGhpbmtpbmcSDBMQZ8tTRDyOVxOnhRoM2TLXSSOwCEzc5UcUIjB9EVg+UaWT0B2fxvi9hjSEmk6nYV0JNMgB761xfV2phY/PYV0nXudB4ewIGTUhPc0quQXGKXQ6hyml2T1RwyRZvaW+aJTA6av8wMQWgOwMpxtIg33F1ZAYDRTzZO44Dhd0mJ8Ebbq6j01dSkkYRkxNv8lr4xzHhlfzrXlP1kbUn2kmZ7WRksePMHwvVJUIpuIkwVX4K9ll/OnuWpKfF4V1FMnRE+TryoCrPjXHw+F+0atXehUxBUwpASIxEEfX6AmbGwcghIRM321KMtE+40nBigDJFcwOely8vAc+B6KsaVKrN27wvqohZmtqnnIMg4+uno8We40NqekbtuvNzvt+nJSJANdNZmR9ReK+45XHj5hCVHQMm5pzZduVmBJJ8/XTiqScG/1eLGgMWhJOkI/3YEm+yeBf2+pVwbOxLAZP0gnsC2XWB/300lmDv8ApFpvrwk4oeqEdc1C14tJkGU11VYuGlNPj0edJC2MoewLnAvrQuFHPPNQJq+P471UGYjLy/W9VP2H8rSK8y13hxXU7FyEJFjfqGh/Kq2qJMobQCqw3DQU592vrS9SmLVQqVGzLeYJvax04OlkouoNCq0xD+cJc+4S65sVOzEwW8s/39Zx/02wolI1wytoiWH1hQfYvu2xgxtqlbVkQOddHu3qGZErQSInRJrSBGzFTrFAAzXWo9BXlUPWkiBmhXymJezYNPkTG4fssT6UQjlzNS/YhxhC+wSVrxqmbfBr5KMfHVifzRnoFIcR9D3JnANrg3oUSBJlR1JeZpAIKrPPIEVl87oKxidNXLdO977u6ugGr6JpdTJ8SMOfG0AXes5YShWlBRYsMAdYm/Z0pMnop3voVZrPvR5pO3kV58VysjUca6vkKL+tc1nc2SYCy3uerjUeNy0zPhy6rxNV0A1J98axtmJku220PUaXWahDTEFQYq2WzqgYn0A1WLqXrfV4q4+HOlXdm3E+CVGpUej5ShH4/ccWMf/hHHrWBoBUnGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JmnZLxcX4KjaN77yCBqPUq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1020"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01K3eoHyUkRKNA5yKtLGc7PC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Erstattung Rücksendeetikett beschädigt Ware",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1402,
+        "output_tokens": 219,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1290.0,
+      "prompt_sha256": "c76ceb0f567079aef529acb5ac98b72755f622e37f1530d872367f266b16423c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS/QoKEAgUGAI4AUIIdGhpbmtpbmcSDFI5AxiF74pOZETkpBoMmDBNaPUzAFOo+/2sIjDGLHBdr/BLXGqOE/xGiU7Ume0YTyDilxv3e+3WN6mhuCEKRjSNc8vmX0pub7ekS5gqmgodT0djVdtGaxC7QWRkVohLaACwMGIFi353STw0X0PnCCUHjE4XYC6QELWCpXEmZh871UHptVNxNs3lMcLxTfxfJdqX1Zpo7mnUw3c8RN0ssdu8LDJ47HSTVSflV1SZGscSzR8jeqr4HuqTvGPn+4rF6pcGraKClR9i8ta92005MGOYenga1n6nG9cHinKoUbzALqbyOHq3bmQ5Bvvt+SKi1wjY8+s7wUaQBSu8RaPk5ROTyRTODkD3sRT2ba/UCU3oNsW5YU9YTLKJq6HGc41l+3cjCaHcTE89lPbE8Lg8Q2Ri0YpMpx/JyAH9gI0pTpgm2J355A2H0jRHIjhx2nRNdWL945G3obLqnqNRmBSQzO55SP/RO3vVKFGiEelfP39by4WtFJC77FcSMe6dK7ijW6Do70MBsOS3dx9ewEJsnUyxLFkKciNb4+relBX7ev3mIE3yZmH12opwT/2jbDCengEEymvU8LhlFeHAps4G+6o44IQNqFVbmm0N2orEI6e4VKqEa1Jvof7T00nLUiXUJanSNWEir49FQp6Od6ogsJRMxxEA/wR+o3iHxnfC8TAI6q5DhbdqobMBlTVH2GBbLiBHsZLdS9ajp4pe2wRLXgZ973ciy6H7n+1MzXEUK7oFkadEjzbsR+/vgUx2cdkCD2+AM45aKxLixmnxl5vWmmjhPljyqA0PsW4rqPWTGBgCEP+QhlgG82tayhWgqCCb0QSb4p+QLzcDVxtmzYf767uB3XHeet7Bs/iDUGGm3aALEzNnsj7QHs4q/epVVSxzDUXCgRic+uqLkNx1VN9/SMaKOqGwQHzX74iRaCqkZugOd1WgPOtfjv67v9s+bTtdgVwEJRQPXoCsFoqXgTNpKyFU5V2mA0A32NV0pE81jITw58PvUff6Ap8sMS0jozYPMZbF5PiPf46PbO8St/5vf1CK+mMBWhaAoRXivR7hGAJqfG0FbU2TS1Pl0z8pptf8yJ0sftiVesk/3jxFeedS4KvkLuiS2e2opU1OuRAFf5w6EmRyMyUaAna/xx5I/2ZOTbIAEZVS/yn3peh4QDNaK1oeA+YEsq45DSjNEAXYfxe9oCwLpSkck3mx9zZIUmpK+cFgQ+H3F9uy6HZsZ8VlBNYLDozXHpQL0V5E6ATkQqbtIqNQhhIGswdqnP8ApHw3s35i4taq0Rk98mcHciC8YdGoHhU6+w5eJKDmN4HqRLjZhbc1hUEE6gep7VleH4e52cu2sDLm3jE+OKoNRkEKyl9bG9B7W0R2ZpR69Rr5fJ5KNlzbWfzUH9PXnb+ShwEb8DoigXZIwttJBk91x17NMV/GQw9SZaSbE/EcrxveeBZSQ6d6peAUUdG6/IIbCaMUY4hHRUYb0AjPwEJYIBVEKsqjLHXh0NCV6ZbaXEhne/4G5dh+YMn+tRtE5cGK+xQYQdUGoikGXSuk3s9Te4Tis7fZud+dXvkQzXySm5FSjNvN/VYIF0DbYxEaVUE+BQMbtEnnqGSlbNhel05L8Xc91KOnjNG+utHwh6rpT3cQKnDGHTPf0ONruNe0aXdmNvf3b/YdE9dFFKqa9dVH6P0/bNXcJnWDIXxI3pO2Q00WN+doOD86guO3Q0l6ak/kh1jI/az23eJmnyGDgbr4pZMv6PzVxjJTidRihGOaxUfe6zfpea+ojwSmwH58Pa5rMsz78mWmqSg5ZsQ0kXRinQeWG70vmAfsFKb6tT6OYBzrCdLMrMe3IupDW7ijGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie sich für die komplette Rückgabe des Familienzelts (Bestellung 1020) entschieden haben.\\n\\nZu Ihrer Anfrage: Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, sofern die Ware unbenutzt und vollständig ist. Ihre Bestellung wurde am 18.11.2026 zugestellt. Dass das Zelt nur ausgepackt und nicht aufgebaut wurde, entspricht diesem Kriterium.\\n\\nDas Rücksendeetikett stellt unser Service-Team nach einer Prüfung bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Die Erstattung des Kaufpreises von 199,00 € erfolgt, sobald die Rücksendung eingegangen und geprüft ist. Da der Betrag über 50,00 € liegt, muss die Erstattung zusätzlich von unserer Teamleitung freigegeben werden.\\n\\nUnser Team meldet sich bei Ihnen mit dem Rücksendeetikett. Bei Rückfragen erreichen Sie uns jederzeit.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1020\"}, {\"type\": \"refund_request\", \"order_id\": \"1020\", \"amount_eur\": 199.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2322,
+        "output_tokens": 794,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3605.0,
+      "prompt_sha256": "9bdeeb7878e833fa22e8bf19e6c2c014a3aaeff97d4b23df65f6bed5633d4042"
+    }
+  ]
+}

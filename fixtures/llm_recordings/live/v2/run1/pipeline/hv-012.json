@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-012",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 136,
+      "output_tokens": 92,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 784.6,
+    "prompt_sha256": "343779367478a433a566cd24fa8767fb51faaf8d2504147cc2f8869b70dbf7ec"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 382,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 468.5,
+    "prompt_sha256": "70c3c8feb66f535568c2479cdd81abcffcef47f169b4097d5e85e62b86ade9e6"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachfrage zur Bestellung #1052.\\n\\nIhre Bestellung wurde am 28.11.2026 mit Beispiel Logistik versendet. Die voraussichtliche Zustellung ist der 02.12.2026. Ihre Sendungsnummer lautet BL4410523676, damit können Sie den aktuellen Stand direkt beim Versanddienstleister verfolgen.\\n\\nBei Fragen melden Sie sich gerne jederzeit.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1010,
+      "output_tokens": 404,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1970.6,
+    "prompt_sha256": "8cc54658a16f163f242bdfa2803ef3b69a39a19b12044a5140a0df0f76c4b6d7"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer they can follow the current shipment status with the tracking number BL4410523676 at the shipping carrier (Beispiel Logistik).\", \"supported\": true, \"evidence\": \"tracking_id: BL4410523676\"}]}",
+    "usage": {
+      "input_tokens": 1273,
+      "output_tokens": 592,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2962.7,
+    "prompt_sha256": "3dd7d29ce8ab7802d14dd72dc627bd6fcad6261ef180c472ea65e6fd476ce4e0"
+  }
+}

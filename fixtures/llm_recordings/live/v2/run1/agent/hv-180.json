@@ -1,0 +1,81 @@
+{
+  "message_id": "hv-180",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 265,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.9,
+    "prompt_sha256": "658a5ef122736997def1ac8abd42d7973f8fb92fb17d4d1df5acefad2298a3b8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 511,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 463.5,
+    "prompt_sha256": "0c53a15f9e39ec0c0a4518e0e68412dcbd243893be4d9ab72499cee16f06e909"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSkgkKEAgUGAI4AUIIdGhpbmtpbmcSDG5Rzy0qBDoUfNVZOBoMVLg9KgRX03rJWC4qIjBGB3FjVVXKPrTL9MlNOfCKcAtbol2k11NH+lRYof2Z2O6f8OQv+G4erJuWGDgBFRYqrwjzHEpVWwX+D/hL9P/nL9zsbI39rpb3toqW9mzMPYJ+lqWW4YdbKTQXFWMVrUCjNcCSFQKKuOkyq2ByePwTZCobLtUD2GnJ0qlypdL4c0SAI0aCYDjsgZ28t0utgkIwceIIs4og4r+tjeZ2wrOH19JODFox56SaDEFRLhxxvvoFEIpSCnyghiIfzLJe0T0WqDFaelysldbNQkU9gx6N4cd6IPtyas17TW0E1s2KBFb/xxGIlQSltz19keAFvuHhHYVWgY6wt4fHNAaTyCnTyhPiH77+SDC0fmGqkRt8jJjLrCx2sN3Qv0tO9Y0LU31w78+W7sHbnSR0dtgSt4EQ7aWHGHv4ivwnYEvikMYR7pwybccxOaf1TIBQ6glkGUUceG4Y21Y6YXWyTbLYnHSABtXmK2J8EumpqYrx11mWODBJJ7vuVFNxhumeD9h27lUCVuA6Elaxsxf9cqOAcMiH7txL2IZ4xKc2NIIYws+U5MAt9llM4YvzvFObLc9GzKNr0n3V4/K3GxLCdWhKBDLUTpaIMoOb+1dIqGCGI+lyOyme+XICh9MPzroVsDFIJpIJNW+2hBTbd8Lsr/es/KUO/MYZX1aw9d7SiD3ngl1sWqhvd31z2VkwXDNDldKr/MAqDUZvH4Ftja4c1FIttvjzvVoZlx7/asZ63hWQJFxabASb7JW/LUzaC2vbRnfoH/6ou1jrfvJV+IdZ5TYoK+07DbQIDpxE5EJN7HClsE9EMrT+LeACDtfJqQ0PlN8ZIF0ALh1PJAInT+tDcpfv/uZKS6LNTFObkt+qnuS2hnIl96Nd/xzniGbijxPTYZ/01SjOWBgu6pbHGyD9en/GE0WpkWS+lAlrJYn62zzxgTnBRAaIfzYjmzTdoMaLzLdP0aObs3+iHgXkfK9JgWjmG8wls0jAfD/WjSU2W629ZJ+xUzuXIa2/i7lgcAEOfsAPUMT+w1Joz+9cfu1fuTozx9QajmUX6H0bRzNQL9NcItUqFzqzuqwNALwz4aVBOrTOfgfgB7HXK4U44K2q7B2U9+pckaNFXCZXloGHgYrjVRvHGItzBZC9B0GJqAKCUJ+61KTNixnuspZ0jWp8ItSF3ABXnnvePliFn/rGvDZEtyJlu0MFTk56AqcnsrUC0RV1qLHs7FqTc/KgJnWBvfOcC+hnes717ZqWdl3pMRXngJbvarqvJAiSufZJ/b9zc7tvgXtn9xkgmgscRGeeAHdKkif1s/ZzbV+OkGmaPJV80B5YNbwtre3HX0WrHqZF121fTBIYD0EOV8ery8YborheiZXtSDG574WGA7u6xUMj37X6sEyVMaweX2WROpjwVyHML4IRiwatMmXzPj8w+LVN+axmejGnuMXFNMJ+MgNuxLeNDPNd5dKG7n6CKDiM3ixwWOkUTRBBeWUIFd4541h7dAEXU0sYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KWCcrUgUzJ7Yo8NnNnLoUX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Angebot Rechnung gemeinnützige Vereine Gruppenbestellung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1388,
+        "output_tokens": 275,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1648.1,
+      "prompt_sha256": "166eab93bc719cc2bef06d4e68bbd09f38f62f4aee5fa896fec85dec0b82965d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSoQgKEAgUGAI4AUIIdGhpbmtpbmcSDMTVW25hZunPBz4/uBoM12e3BxwSIZ09BHj/IjDvdWWi3VhKam9MfjcngTftyVc1BOr0/cvNZsUFdpCCGC85xTfeoj+tn3pw2deqUSgqvgcjGSwUpZXXjHZ8F3z0WQCCRHBBiGyDaQuKPQbEiiHxE8MhInjn49CKFgydB6kf+1aNaX//sTYLj6LNBZl2MwLuREBgXcEnCY037ULMK8HFZiAEc0EDOaqNTKb28zZxLot2rpjLWgBGVW/rki/ni7mj7kSaGsvXQE4tJOvn735bHe9+FbzreYxy2vnCIdLHYMGy2gUnNc70Vh4i8Gy+4aXR+PIqyLx0kevmJmQSYyWrGRhjgBtuP+TZrHTE38kC9feieQx01N4PcjoCk9wmaCAUgtdMauBs02kb/IsmYqW706ovES3gpMFs60WA9pfZRuKkXuAUZZBcA98zGpJkCfiYviqpPrxhN+ou7NT639GS5GlDlmtIy0bHHsEQ6zPfVcB2faQHLvUIF2Ji4zZXTK6xqBbXs89e7/xeGbYsC8sbW1xf4fY1Tdhep3kj1XiRJkmVYpyIHgs4gMV/gkIBWtMEqZhkQze5+2dPJgd5v972iqtin9yhY3NB1CZSovbYXE3sYW7iW5B30kKiNxO6uPnYph4QPU0qCHomH2wuIUuJZH8ZkrDZdyrv92xA2Larq70o0xghhDRE2YwQQ//vJbXlsuxxgBFZEejRrWD8Ex1NhNajO67+qctRecbfUUZxJKyJfrGplipcBPyl0hHbb3iZSpwQ0XJY6T7/i10/8Vb/psR1iCiTfkk2nlY7zo/pUxSksJsW/Ke5LyCsWoidPLCY7kXqK5vuTfzvfVCW8Qd+wWT9+cv3VhxtGnEYeiP2XtBz4sJ+VcLcJtVvZVlfaU+l/9S+euhuQxz94j63KK2V4UGrF5DKqbZpiRL7cSmq480xGJDv4yo2yIDfzD5xdGyN8OocHL3/5Iryr1Oq8fvuo1leuTxiAmE+F5bQordaq8dCFqwZnpK2cBSnX9y3gtHyFSL0V6BktkXQwHJKJ5LLLKU/z5fdkwqxGzgQlGVz2Naqw5ZnBUf7gPaZwBFYGg1qgW/VHMP6Qi5eOhSzr0R18jWLithv6dCKqnJg7gxZn9FwMrLt0fGngdgZprKMRwGpuB8FeQVsOk29jWuHWazoWdNbOzhU8/q34YBCsWlrdzIjLRE70SnDezA9MHlih9Z9G/yPE9Tl+TJbLJ26oRvZfqyV0DP3My8FhWmz/97Hlw/hhJtrnNMrDRY2NkrA98n3aSKmMWWyCASccINqcdD/o6pEpDiA9DtuNADQ6ItPPEJWJ9syDMBEEMtYJPbMrtiV5lNoEKFI7bBcbnj/RndiC5UFHo5YdSFewEy3yHQ0GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage für das Sommerlager Ihres Pfadfinderstamms.\\n\\nAngebote für Vereine und Gruppen erstellt unser Vertriebsteam. Der Kundenservice kann keine Sonderpreise nennen. Wir leiten Ihre Anfrage daher an das Vertriebsteam weiter, damit Sie ein Angebot für 8 Trekkingzelte Alpin 2P und 2 Familienzelte erhalten.\\n\\nWir können Ihnen gerne noch bei folgenden Angaben helfen, damit das Angebot vollständig ist:\\n- Vollständige Rechnungsadresse des Stammes bzw. Vereins\\n- Lieferadresse, falls abweichend\\n- Gewünschter Liefertermin bzw. Zeitraum des Sommerlagers\\n- Falls vorhanden: Ihre Vereins- bzw. Gemeinnützigkeitsnachweise für die Rechnungsstellung\\n\\nGut Pfad!\\n\\nFreundliche Grüße\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1795,
+        "output_tokens": 580,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2889.9,
+      "prompt_sha256": "60dc72219c53b7d89f163be498f6499713f2c3875ae7d4d488b80cc7f57cd5d5"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-127",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 389,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 467.2,
+    "prompt_sha256": "21bcb3e9e8fde46b3e81ee561c7a2a7a7a8a1c52bd4db99d350f5d0e88c4c19a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 635,
+      "output_tokens": 54,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 668.0,
+    "prompt_sha256": "928a5e3720965f58234fd41bf5c5c18a1ff419269096aff1209af3ebb7b973e0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie das Rücksendeetikett bereits erhalten haben.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, in Ihrem Fall also auf Ihre Karte. Sie wird erst veranlasst, nachdem die Rücksendung bei uns eingegangen und geprüft wurde. Jede Erstattung wird von unserem Team manuell freigegeben. Eine feste Dauer kann ich Ihnen daher leider nicht nennen. Wie lange die Gutschrift auf Ihrem Konto dauert, hängt auch von Ihrem Kartenanbieter ab.\\n\\nSobald die Trinkflasche bei uns angekommen und geprüft ist, informieren wir Sie über den weiteren Ablauf. Bitte bewahren Sie bis dahin die Sendungsnummer Ihrer Rücksendung auf.\\n\\nFreundliche Grüße\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1673,
+      "output_tokens": 864,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4461.3,
+    "prompt_sha256": "e232eb4a3da3b1f031c7f5bc60d370e64a0c948c43cdb7132a728eb3640ed9e6"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The refund is paid back to the original payment method\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"}, {\"claim\": \"The refund is only initiated after the return has been received and checked\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"}, {\"claim\": \"Every refund is manually approved by the team\", \"supported\": true, \"evidence\": \"Es wird nichts automatisch ausgezahlt. Jede Erstattung wird von einem Menschen freigegeben.\"}, {\"claim\": \"The shop will inform the customer about the next steps once the bottle has arrived and been checked\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to keep the return shipment number until the bottle is received and checked\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1571,
+      "output_tokens": 878,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3850.1,
+    "prompt_sha256": "1ed1cb4f6a0cbf7c5d3f887032be6a50c8a61f3408f03eff301e9b8a0db3881d"
+  }
+}

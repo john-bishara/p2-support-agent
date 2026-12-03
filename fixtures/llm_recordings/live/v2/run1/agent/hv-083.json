@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-083",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 176,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1231.8,
+    "prompt_sha256": "91b4cb2f4a0dac04833f9120369ec9330bef72dd89fcf99b0b967e582527dfac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1387.7,
+    "prompt_sha256": "62a51d30b3caa135a9fa2eb839d7b852c0bf42c295811e98bc53395ae33362ff"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01JUZdk2nU53zJPTgYRMWtfH",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_017zTUtEG1AErKvdiLvd1ksq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1323,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 741.9,
+      "prompt_sha256": "7cb25ed5af3b4c5dcad9be0034729490755830dde8c733fd60947401f5bb6ff7"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSuAcKEAgUGAI4AUIIdGhpbmtpbmcSDOxpNa9VF1WQa/8PgxoMnk1JPz8OOfWr3/aWIjB7K0AtvU8OQ+kX0CurQTc9MWIfo/fsTvL6aqY1Yuo3Kcy1kqeWUtyK8VWGkd9dRMkq1QbSL9X44SBhMqktV7AWh/DFXfGQXez3aKfb+o1231RbeOPZ/6LZ1i+n6zhRfxV/+h+aHCBpbAGjzScv6C8OQ/qRzp5S/WKgw47VG2wfD6eACGGGGEf4njkOZq+VGdf0zHuMDE5RXbbSlq9+MGMpUQ8bgDH+UprO+EFsbbCMFZkYTXyFmRkXKliy8GzhhdreFSv4gR/E610JOMtL88EFa/J3NPqZgYYuzOqWEdsLCEl20/b26A+jRWQaPUo+RU6ldStrsrwkwAkJDJ/gSXWiq/TAPdmfIsA7odqeKat+s28iMa4l8P7j7M5D0m+JoXKpwwbUHw32fRJXUwu2Et0UN51bNxuMTbDU/TIvYM+Fc9rgvmQRgCpoiR2+XuYilJ2TCUXIyV5WrcG9elad/xD6NplhOlHHJcjpY31LBLM7pQHkwmrGqGVMjZT+dQuLFd+bg+iA7p6hF33Dys4W3SC9YuLPCRyV3wc4+5HOy5H0NlF95MfUFCDebEAxa8ttQR3GvLbeWivCLgFvqu85ErA77NiyZGvsoU6NyDzV6JuSC3tCl4SUYuVPt+eJ9aMlbVl2vqHHebA3xCekUf046YofmY63+an2FHL7vceGz8LEKFVGUWWQao1h4Mk7rG9JysjDsrUXF875FWgkXbu67u9W+V8Lt4XC73tJGkwxm5vBtVmEXjVrDrriSSbCBR1RD1AyB4luiWM8vTVZKNctqGUaUWVUZQdzhChS/ZzJmFAoIgtfDB1klmJeNzaWgDoYiiaQwdTmeOX0Zauf05NdTP+ljl8+ER5klIUdVEgfkc/bQYBrdVblB/nV5/532JjZLvYDwTZwvZdGQZqqVL7/25HdjeLnReo25P+ZSxT+VQIa7cUUXRZidFW7xMztLgalAvk9iTOqwMXQjT0XHM5CQhDYJeIOjV66dKKbQ2esvMDG3Eu+UGwayVyah2FxcZ0nlD6oES6cyQ3nRCipWlsiVO3g11Quo5ozEdMyd/gM+xqSPY+RcdQU/BtyXgD5+K8hhYhhiuN94LbSf5fKfOa5OmoINr+KFqvw7TdQwrB5wqrVZBeO3Ay0PgoTCYiSD354cjzgz79NDWET1CGHh6vswojPwc+PNV0GGqo/tyLdVIDJYX0aiwVa/rBsGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1052.\\n\\nOur system shows that order #1052 contains 2 Camping Lanterns (SKU BO-LAMP-028) in a single shipment. The order has one tracking ID, BL4410523676, with carrier Beispiel Logistik. The shipment was dispatched on 2026-11-28, and the estimated delivery date is 2026-12-02.\\n\\nOur records show one shipment for the whole order, so both lanterns should be in the same parcel. Our system does not record the number of physical packages, so please check the parcel when it arrives. If one lantern is missing, or if the tracking shows delivery without both items, reply to this email and we will look into it straight away.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1803,
+        "output_tokens": 397,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2266.1,
+      "prompt_sha256": "ebb52b58ec4db3e7efc713078f5bd586a94deac493c575c97356606c54085f67"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"If one lantern is missing or tracking shows delivery without both items, the shop will look into it straight away\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to this email if a lantern is missing or tracking shows delivery without both items\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to check the parcel when it arrives\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1063,
+      "output_tokens": 602,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2809.9,
+    "prompt_sha256": "54fb4914747ebe5c17e98c1c848d9c3082a9a3c75b5e3cff7b6e35269f74b59f"
+  }
+}

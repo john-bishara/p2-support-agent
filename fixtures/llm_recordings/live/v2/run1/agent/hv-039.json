@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-039",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 196,
+      "output_tokens": 69,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 792.2,
+    "prompt_sha256": "4dfbae9ecf902f6f7753460bcc277be053583fd52ba11de38ad0f6c4ce16ca87"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 442,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 509.5,
+    "prompt_sha256": "af411ea0c5a52a3e75f1e2c945d921ba233365ea3e9c566f2b072ff22bfb78a6"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQStAYKEAgUGAI4AUIIdGhpbmtpbmcSDGAcNYYtYxDkHGQS8hoMlinlanGqWgwZNMJlIjA1pp/Nvq9yIybNShj/bcl+xPGH//Kvr2Hqb9h+0B5zXP4UMdhWUm3uUjyldGCXUaQq0QVrUQBQJBe53r9ve54BosYryUiQCbZKtiWaSvB/264I4tp0dIcb5XQX77QtzikKas0YeISulpc05VINL0BSKVFcp7KnZQse351XcO56EFYZD8P0QA/uzlbitvYZSsyF8dfadE1qzASvzWzaz+GaXioeAzqpL/Z2WMETypbjdwysn56RYasrk9lG5NPcry4VqYUFcM7Q3/yQa2kYxXM3gI7TzOoDN9fp4YoF6hdwl8Iheyo0N8VA3EOjao4/1V/Sj/ZgULQ/ma0ifC2piWs8c1vgD4FzoTsUJqoGCe3As6FxyZO4VzW1lncn4wf4Z8MY00UR97Si56IX3MSRCXboYlVhueK9fE9VnUQEQYcymFQmaSrDDVhWC2nlygYGAAd+P5AHvrg4ibBXkQibCzjACY72gq4SzeX4jhgZUzTJtf1zEC0d64TQfeX9xUgkE2QhtdYW44dtKwpu5yBR7BGJhb+se1DEpRaY7ocd8uBvgoHCYwfGAUXYzGdwP4nkaoTtGtzXHQ8V+WtiAlEHDujfJLtPqHXIytbDDwnGtTgABzRG9KFMPG+NsZRCoErivtjbhPJ55D3LIKTGduZM8cvA14YDwpEeTSTAGdFV5dL2LWZTdq+GS1fAW1Lpmozz450NukyRqiuUjN0kQomU37k15YLXjBZOtBKTJMHaQ13nh/4P7n3tPOz+AgMUkLhly8KanVYvics68bFkb0h2Dr4zhaxpFijDA07Y2yIGS1x8cB/6YtIrfgTWXDVPoQ7SvxUfUmlfGUjiUNMorZY0sUsemYq2XCVWwKHxGmkQHVD9uoxREF2+shGn8y5HOpWNXq66cNRlnBgNYinAylLHCNZ7SadW4r+Fl50YCUnmsGmcssoUSmTS+xQFZsZ47SS1+suTn0GuBkEQHp/HdFKSUYcF70jW7R9b3aiL3wtvw6dQNwpAqQT9wNxzIKwRJT/FZ0lPyFg1GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019GPPX9KVk9hKE4jPu1P7dk",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1024"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01NETZYXPVtYndsU1rFCTFY2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "invoice with VAT for order"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1319,
+        "output_tokens": 180,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1098.9,
+      "prompt_sha256": "060fa728d3197e5241d021449cbbeaaf2662f1cb95c82a21fad79629a98b8df1"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQShAgKEAgUGAI4AUIIdGhpbmtpbmcSDA8MwzudkTTyFQfv7BoMkjBTNHyF7Hh270lEIjAc3sWod9tG2rnMOPDYFV23TCLlC0QGuGJrNf2OgNKJPgDUln0xv0O86shZfLRrbksqoQepAOe3dS4kbdvFoVlR0QiOBbK1apCLJUp7zGjcP6UD7D8dAcsst5XcnwS3XV1vYXpQcFCyBrY7quOKrj/d7G8napApH0wVD0uQ1j9vfSo9RzQc1AJXDGAMsAB32a3z18nX7SPpLVuHPcKyjGHrD4vFAxWFhjtYMp+omLq79CcoqJnpSZENL+/FdzmaxoNXYPGRjEYNtQXAKi9zwzPBEjYN0q8YCQYqXJXAdgCbYLEXo5zi46RN/JNbU/z0edwk1oGBRNW0XRJStXAIhM+ity2h1vSWHWr7ivZ4FbDdehqnXhgplfbpOmEcXVn7BdmzrLUwRqp7j7MXGwuUF8yXOvseMwIbVg/Cx9e9tzoS/NSbR9RsanOrNiPFCEXrdBxJHpSFclt4NPT3c+tRZAPN+InLiLP0pHoSAldmfFKRg/t6VVlDiKTvA7KbRvi47PoFV0/DSxpeb3EWjxMSVZ22QnMzr4u62W8rq2Rp83MtQ3sbspYgbZ2+lkvD0C4BxOB2ao8dlONlXjpbTVl/K7sGF7sqg31iS/YWXQIuKcI/QC9gKySB5nXUON5lPALsXlxDzzx2fgted7/P8gpe3+Oj67Lh0kU3p3/SNraTNKUiRdtn5iIhHQtPdvbMO4HshSc72UZFVX/qHt5/s2H+akEJ9MHWJVIOwdOcfCAax6769vyDJWhCtsFK0NoEocuxLr04AUkn1YKRM6bRuW3C05/vMglx7LsZ7ACgUHYMS4g4+ErSlxgp5CsqHYKluFefcwR/SNdgAWh/gIIiQLmAnff3HO2zGQ7De4OMb2YSKEKHTEIeBTNl09lCtHv400vn8a/PM/fSkBC2CLpqA6iQc5qEDoKj3ROP16bYYLkChPjerkmJIK2paUBHQviWepT0S6U0bpwtRenaRC6Ik9BG7RU1hIi/G6FUNG7pegvrbHv67CDmdhx96NfeYiSM4760cgSdkzVYV2jI3W3jrMkMvDseelaEgNsh30Jn6nzKQci8ou2z5EQfHUDstQPS/Kie60DmvwGZoeAj3gue6rS+CGFbxZ96BBtzKHbLV0XTPEscioJULoSBfTKxikqzEASusT/0/GltcxFavayi8Q30ArJZym3M60fuyWFwEqzXmuQXeBWpsnTgWCtj2ToNGcRxCif16U4DmVmzbYQw5aIBRA4u44XwGVFhh23llNmu+YYQSfVELV/Z4uz2efXoVSlmP3VmJLLmKOaBVRNGhQ78Bx9Oa6cQJBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JcYGj7JLy7TDXWyg8v1Ad6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rechnung Mehrwertsteuer Beleg invoice VAT receipt"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2052,
+        "output_tokens": 208,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1460.6,
+      "prompt_sha256": "fbde306ac1c743880ba28808cc363a679208246cc62d1ad04fd2f82697d0b290"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_015w6VDVwMiXoF7rGEwwK2Z3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer requests a proper invoice with VAT shown for order 1024 (2x Rucksack Tag 25L, total EUR 138.00, delivered 2026-11-01) for an expense claim. No invoice/VAT policy found in policy search and no invoice-generation tool available; needs human to issue the invoice."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2271,
+        "output_tokens": 154,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1065.5,
+      "prompt_sha256": "40b81630e60b9843a92cb05d2632a6812a5c4288b352ef8655b1bf46e64818c5"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "message_id": "hv-061",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 236,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 491.0,
+    "prompt_sha256": "aa6224fcd0e4e028340fa6bdfc1a08d1c3682116dd0a3844493c355db6ca83df"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 482,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 516.7,
+    "prompt_sha256": "d12c75b230f0939e1ca6ce75164d885cb013f3ff80d6d2c6d98f64f8c7208ea7"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSsgYKEAgUGAI4AUIIdGhpbmtpbmcSDFHHs21+KrL+wkdE1BoMeqFxraZsr8HtVImAIjBzwcZ/TsUo+p4AcpGJn8glJyAS82W+FnOBx8KqtvMQmXTx47tOXjH521v6iNAXacMqzwXKJa7pgyZQge59ZRlJ6w+p+G+DuRU0kkX4mNjpnWGF1Oqp4+yaW5y0jjqyVwOlTh8phP74ZbUJhjDDg9VWr6zpLnYBxgFQuzy/RNdjThl4UxnLjFqP2SnEbwQAr/hVmQgnsx3h3d5kP2As+kJqNJ7i05DEwJR6CDsaZDODZ3eOI1YCu9/DR1EOUuu4rQZcAyBObI55iJ78sMHCtk4bO9JXJB2p/AM1iYcJHg9MzXGN1PlxknUe+6eV17zRBpw7ozPEDPxXP6hBg9q9TYvKMCNOfRr4mhpG1wP8givWTo847cxWBpu1n8AwGFe4dreNdWE6p3Rd4NGsKbD0fYiimOWuJYMlTWKweVwewL7SnLThbJjv3KRC41u+pNrKdpUtmzYdQH9xpnsQxiN0NI/6g8UsvmzczIDYcynC7rI1vAsfCsa+WBQDuVoU25PIaO9Q3pUhm1a/EdYv+QcpTxrDBgamvAfOszs0p1j2LKwdE5VkEalS8BtPCnX8+jbuVeR9yh1lGMnXb25xCQBSPGSsvoHoFJeGFaCB43zxAki7h1hPJe+m99TKhtbLWsLyAtsl2CLeCTNkopzw8PYPoXOfx7+z0Ag7YNH1MJLnb7kjrip+zc/F3wnsHVEuVZkJKAz0vLwhuYIDQvKFeG2aK1ceZrKok1F/VZEfgF0d+pYx4lzE47RAEHaN+b9e0rz6c4GzFzRlQloKx1U8mW1stsFC+1CGFlceqq0HzuQekBfEWJ1mKo/oaJoPKssNoYN8FfPAru3GauuPaDi7DsBvz++yPVVbkxavDPA+ahg9fgmQeCHGUotRjAYzVBW2qmsecDmEPwfJT1jvOBNzZpfUNatwFGNpLkJyKG34/d5Wh85inAMV55Bu859Y+Sjc/6xaJoBX1ZGVeDBDLRU8n14Jgi6bO3Pu1341oicdMyupOar38Jci78vUWJX44uhgxPtg+rzo4xgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XfjnhJ51qrFeMwuGrAB53m",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1007"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1359,
+        "output_tokens": 132,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1453.1,
+      "prompt_sha256": "dded1cd948330fa099dde3cc9cbd496552843bb90b1ca63b3caa9046c1596166"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDG3D3fOm+ye0G+HXsRoM3yPUSoOYYOqnu9FeIjDf4a8SgvpOzAxYSwJBi5RbtAaJoCkScLe9F+SoINi9pPiTXw+GvHwOdcokfuChSmIq3QZeYUlYAyAt4Usoco4Zv/acn2+0xxRxrJ8jI1MkHBidb0mhcFgpsN9NT592o/v9Yf3gjdzrSbJH/XItbAt1/NG4/uKDi/76xSymN4d5dAOnCFPZzuae4gptTMGD2Y+/Y+lpmsY7e0PsYurbRvzjgBvdNiDkLZE+CV5Wqv+o81hZOcJEWvbkYYN0CoSEE1LxS5EiPp5BaLBWf7FTraM/kznWTyo4T51mZlpX11vLDx95tQcNi8iRWG/zxiHvWenfaSSe02pasXZP5QYD5Nz6flyAMMlMUjgRc0J6s8fQ6u/1ph2HhBLxGHtZPybdjqcTSl83YZ9fz+jTJCZ07RUUoDzjWwyQFd3dZDc/bXOR+GrCGKQTAnNzKLoUqR0inplPPjRlxhWJFHVZKH4ta5jORVjUEVg32WpuU9njubl92fDpCEcbiI89JjoXXNm8njU1pGDDU05FWHUCcHvR3+Vy9pt2aBgeX5MfuvalJCxMTwMpMoZ53Td+7TJ8SNZnVLgpDLMGjJimgHh6TxfsFxFLYZxrsZtmOSXUBnEHMVwqLP4QV+D8vSR3X4U12OfYS7trcmpG73W8XU5l9dZTc6gDHpRBjnXeIp+XY0S4jhxjfbH2Fz6B8PdMPEMCzLPieip5Q/t8zzt4s4hZsEiJW5LzrjPrhXek3cU2QsM3joXf/vgLFZsZ8Pw2usn+xFriXNsxibXRYz1R/6GNMd8EZHJ2r4cKRZ41/l5ARgkr5ygeQnqq0Tiqhd4JH+2dk9EPBPAOOI7aLBN1+VA4k8347pjHiGLI3peQGSW0gQe46LcJJRWtrvCCHMubcbiUJ3/iEpqEPKXhvVOAdf6etN/OrgKIujsn6t5R7ob1phGDIgmn5SB2xCFhCegbSpRR4Rf+A0kKMO+cU1Pk5+baawSLE/G3wRvn+lRpCzJVmyhdJSlzleONzFTfgD7mYfimUeUS+8cVNmzTy7p8oIN2xV4GUmtufJouC3cEhKu57fTSClBno3w6a1tEbwXga9TDwM5KBa++uKj9fwVVXjNAMQaPy7LzVKGfOlxPE7jDHp/p/mqrrjDNxTRizLyYm/t9VluoIZYoSJEDuP0LDdzuYcmC/o1N7DBAH8loCEGI6FZ4KxSv4ltvlhz4scWqwUyrKRRx9YoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JRKXePLLh4sbqyDiWVRBiw",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückerstattung Trinkflasche Retoure Erstattung Teilerstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1794,
+        "output_tokens": 217,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1536.7,
+      "prompt_sha256": "9aeff2fe7cada8e550d9da7c635f1e3b8de08a7f21237d48f074570a053e17cb"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017Wj1eq1Z9rDnRFAtSB9fAY",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Prüfung Zustand Artikel Erstattung Abzug",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2284,
+        "output_tokens": 412,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2655.1,
+      "prompt_sha256": "d26638df96564a2b59f5f3e0f324d797972dcf26e047b0cc8a81cbb50595700a"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSyggKEAgUGAI4AUIIdGhpbmtpbmcSDFkbfIaUJMPR/tbG+hoM+g2g6uS5euWZobLAIjAPh2QGoolMU4bi4NqaO+6KFKvPjpDd4f8QVLrdUPEfJPm5Z9RH4CAfISkR/fryL0Yq5wdFzn/t24LBX2HmflaOMAH5ljDd6iR7x1f6V4g/IvVcE/eYhuVjRK1FBxHM9qmrAfY8tqRTOp0DHcvuzCFRb9crZPQhZhJvVueM2DCJyxfoxCJ9CtaGqqUrlCSIJwXnZQh6uRSzFWb1ypOv3F+0XCpja9yUHy6urNhZUKCHkoWK7X/CpqOfXejCjSRzuCehMQLUmvsEqJmAo+gAw6IfuzElWEgppWdyK1kq/vff3CEmv7fx9IGnbq9nFmKGNjsnADSD5oxW4wEgCDgg1xaJwaJGlHPlYRV/P4fUVw71sVlKSZ0VqyY3ME3Cnz64ADJcqTez9//F5eZA5FWka3DwsMME83Wob1oG2FNQKxj+vgbCuR2jlHJM6nsRX94qTfcumqOZvB4tyYTvek6GRhus4aIBGTztNJE7g0foMt3fkeSYVOG+BQIY/5t80k0GH1dRZQDSMCd4f1ZDZnJBgVCl/oXyeLhAbVxHBZBhrceCwyQ1LLjShQ1oSBuv/YHu3EVLTA9GyiFTcUJHYbJhaWaEjk9MAOc+D0VwmDKP65xFU6fhfkr0ZbY4DKCG4VioAKNMDbsw0YEibK9wBP3WUmKCAEctvY0d/tDk6kXuOnUpafxE0q4c9UhFsfjqRJVML5RWRoWbMXI3tnR9X4npbN9aX0XJdKSCE8eYHlw48rvGmiPadfZaGN/tM+VihUme6yPLhg+uD/c8Xxt1qdI7Hg1G9xoIi7hS27SPENC/BlAa0sq+J+lh+3kTNzIQSQRcmtrnCB4Asb1eRvLo2YqlUS/t80jXOjDUdSMVMreDXUsw9Sd3jrOQBCkOf83UPvZHr6G6ZBtXTfndrLC2xrWsOW+kjog5hcMzw+azOJLfpS3v9wx4KLhJOHiUyja9wzb6FQk2+gQIwvLhqDjD8fjp2mGJyX23ZOzxR8i7CMrplONDybRW5k4lyrqeTZ6QDrJrWaJpPRcw8ogKIAxsK3cRWxSmjEugt5VXEFqolP/7YADP1iQHNZkB2GG/K13aT16x18N4OgmPakbM2LH/behG9n1woQkrEd4RPoQAIRo0N6e+BsJyS3+0ds3usvqKOkYtrDOAVlJOroWvogSRxdtK/1WvWOzZImmqgeojFjQxprX7yXvp9SDEebyt4OCLOxxsXHBT1F5bGw98wmpjp1t3tZnisMAIeJRL/eQu4VyrV3iXEdk8TuJFwFLNAlQch3C7KtPEiUgRBNQ+QUAGsZKGsdn9+lHJh1j611wmck8hB2vTsiMWJLudQbn0u6pu3aPQL5/H8dyUSolXHAFPEhuiA/sZB8/6AQEoUzVfrws9HEVLWd6nbBneIBK+ESkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Unannehmlichkeiten.\\n\\nIch habe Bestellung #1007 geprüft: Der Rucksack Tag 25L kostet 69,00 €, die Trinkflasche Edelstahl 1L kostet 30,00 €, die Versandkosten betrugen 0,00 €. Der Gesamtbetrag der Bestellung liegt also bei 99,00 €. Die Rücksendung wurde bei uns als erhalten und der Status der Bestellung als „zurückgesendet“ vermerkt.\\n\\nIhre Erstattung von 69,00 € entspricht dem Rucksack. Die fehlenden 30,00 € für die Trinkflasche habe ich an unser Service-Team zur Prüfung weitergeleitet. Ich kann Ihnen zum jetzigen Zeitpunkt noch nicht sagen, warum dieser Betrag noch nicht erstattet wurde, und möchte Ihnen keine falsche Auskunft geben. Sobald die Prüfung abgeschlossen ist, meldet sich unser Team bei Ihnen. Die Erstattung erfolgt auf Ihr ursprüngliches Zahlungsmittel.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1007\", \"amount_eur\": 30.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 3097,
+        "output_tokens": 692,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3533.4,
+      "prompt_sha256": "d041b554789cf7e36396dc3b6798f326f018ddd7372a492ac0124b88ce1e9b82"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-042",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1036.6,
+    "prompt_sha256": "e8ce69beb83739b097f6499f355220ee646819b96359c73514b6c922068b2aba"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 482.2,
+    "prompt_sha256": "b011d4dbc839ca8dfb6da4a373b2a9e3d26c3965513685ae79588935de131d02"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entgegenkommen, dass Sie uns das Flackern der Campinglaterne aus Bestellung #1003 melden.\\n\\nOb es sich um einen Defekt handelt, können wir anhand Ihrer Beschreibung leider noch nicht sicher sagen. Damit wir das besser einschätzen können, würden wir uns freuen, wenn Sie uns Folgendes mitteilen:\\n\\n- Ist das Flackern immer auf der mittleren Stufe oder auch auf den anderen Stufen zu beobachten?\\n- Tritt es dauerhaft auf oder nur zeitweise, etwa wenn die Laterne wärmer wird oder bewegt wurde?\\n- Welche Batterien bzw. welche Stromquelle verwenden Sie, und wurden diese frisch eingelegt?\\n- Flackert auch die zweite Laterne aus Ihrer Bestellung?\\n\\nSie haben die Ware am 23.10.2026 erhalten. Sollte sich herausstellen, dass ein Mangel vorliegt, und Sie möchten die Laterne zurückgeben, können Sie Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, sofern sie unbenutzt und vollständig sind. Bitte beachten Sie, dass eine Rückgabe nach Ablauf dieser Frist nicht mehr möglich ist. Wir prüfen Ihren Fall dann gern weiter.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1338,
+      "output_tokens": 1072,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5367.9,
+    "prompt_sha256": "ca93ca5a12a80e83d2b646ee9793c25025856395e94b11ef51563552111706c3"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can return the item within 30 days of delivery if it is unused and complete\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\"}, {\"claim\": \"The shop will review the case further (\\\"Wir prüfen Ihren Fall dann gern weiter\\\")\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1700,
+      "output_tokens": 902,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3958.7,
+    "prompt_sha256": "9f4ea643d60e30ab854b379178724f75bc1084d847993aa6ea5981e72f128210"
+  }
+}

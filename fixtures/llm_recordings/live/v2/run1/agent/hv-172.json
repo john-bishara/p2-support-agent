@@ -1,0 +1,134 @@
+{
+  "message_id": "hv-172",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 202,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 527.6,
+    "prompt_sha256": "120230ea71541438a1c212eca4c1c75847fff877bfb47dfc871527d939d19f01"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 448,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 555.4,
+    "prompt_sha256": "25bf23f4c2ceadd345266ca56d61d7ff4a1cac8e56ad25c46b13d3c1f4a23ac8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0wcKEAgUGAI4AUIIdGhpbmtpbmcSDFGNAMDrdTd1Vseh1BoMbnzzdQSs0tcfuuBWIjC/UIZirLA036R679UOB0U5SGTZSrVkBzQvk04moeEGvQDiK/2mWPpF4m0dH0lTe58q8AY4XUDyXvubNlDXaY9NiWUbRXBSdiLBscRIj9fagCJueuqL+ghngun0/2a6Bra0ecAXeTJeKQP7LZDOzMFyICXmR329nPXE5HvRoRJ4yVNCFmTw3NI38pKWvAo1dlToM5i6dwWQ7tKLfb13hk0aLCgHTQAwQsKBo7dHs1zE6DDBSVtwL5fBpBzU6+cdRKGGBHpUlFv0w9gmxO+3PmlSbGNbs9iUdlhTKYzZd/qEO79aaXZC9PmSXVNs2+gkNYs+3LXoQ8W1dtyC23lHSK3rT4ksBhfrTD+PdnMuMZbyIDd2z0Bm7SOD/vNdl9EVcNi5HwHzQzcqB62ak3xmutOaNrSB7uNP5/DRmV8LJHUuaQwZdxtHCria+SWo1M3JhC46PCQAcUNM4HcyZUkxyc+MbagZr0aaKPOvRZr5Lmyzy6KTHCFZo+ISLyWXOudf5y55BlUxdzt4w84vQaIfPlfgzpL9zT3heMidJWfWYBob94cC1+0oP+liZ2tPuDe+js0jiItkaTNMQHTpI6ebVgCWjukeu3ia1Fxo9ocmPG05xw982AxVufGMX5uDZMPc7uZUE0PYcAgdzBn9klRCRv4btCoEiovgcO5kYkYllIwaq13kFoMm8k6WjEuIDIPXx4NVRL4yVzVC8zrVW07tLonL1tJx4lx1+uamaEHbfQeCmhCgGgP9aOzAneb3qpX1feVLlCnR8iQMUYduSuly7Jwm39Jr0PEw+u9Elva+sfNMYJMGLSSwMnK+7VubPnTHcaMYe9maLXD1OSwij1Pq2O8+6FcfFv9SoX1QeC9HBw6B2qV7bb4XHHPijFsOp/plrfSbBCMwwU0Din5vrHP9JfvXuziPyV6pnovR6ZpSdFJex2FbUmO7JSpGb6Qv9zgS7urg/w2POdrwtgAVwJEhYT9eBG5/g3JtFpKupuakHAe4MtT9TM0TnPEuMJfUeBtRzgfL5U7zBYzPQhn36SoNiEAR+9Vu1nGF+C1TAyNPNwCzgEZxSvUTBe89tTTha4VU3Fs3ljhG44Z5V7BeArIGp2TaDsJ34gMqnW8uG8PZsi9fUqOm2BTEMcgyzjQ31k7mxrN15ahdm4LTKCWP4P6Y+w6njhwTlOYoQ53V92yZqb1t8LNDhYWSsJU7Ow2FFCH3ieOwuXiY35zPMa7BMhrKAUIl0R4OGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_014mfYxDBrkws5E1nxKULywt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1057"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_013usMa11kbdnsYxNLdcXZde",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Akku austauschen Campinglaterne Akkulaufzeit"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1325,
+        "output_tokens": 241,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1419.8,
+      "prompt_sha256": "adb885587d5032ac67145a06e28be0949f1204b7df6ee6825b5d7f63c2d5d6dd"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01ScqrWatm8VDn8PqsoszhEC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-LAMP-028"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01CiKQvh9tsJQ6NMzLbAkd16",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Campinglaterne Akku Ersatzakku"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1921,
+        "output_tokens": 117,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 815.2,
+      "prompt_sha256": "e3ba75d0b4c1c01ce5aff6de5598d2bd3c61bd39555bed498153fb419972dc1f"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSuQsKEAgUGAI4AUIIdGhpbmtpbmcSDFWYLEr4ihimUCWDgBoM1HTHA3F2vcF381f7IjBn1rASdydvEa5WcwDKRoh0rguYJciXI7ci0oL6MK8FVPTrGSJRUaJMcBqVCPrDgPwq1grGhsE4inzggIH5zbUD+qHd3mnL5prt66gCm6E9k26ZcLwmv0N7d9eS3fj3WtNCmNLsYLmKJPcALOTaW7BVbm2hgK26rvMz5X8U7V4IZgw3x1jxK2BI80v77ECxgx3Eg3aB9yTVRblr7Of7cp79E2v3z6t4DsUHPG45LnP5wTKAVs64pnfD66g2yZT656/t9qAjvzs/U8BhaUrrycKzwu+K2Yoq9IPEurTS/bxgZ2m2XsoE+hci0IqtjsE998m78BIpJfdKfi66pJJFB7tpGPK3r7ORGsBIGTmBo/RdmuM0S4sJRuwvABFyjnmJzz09DgbwUyF9bg9OfYi5XejNzh1timCS7ucqNN7XBuO7QDPqGoswMjhhQhdoPcQSYNFJTQZEbrQ6LJIWdirGuz2aEI6mXWqfHzEIM+xZ7kkMV1CIr3c/qFag/AgBfhCKAGHyv5GaWwEYWoMlJw03qPyYVqJK2xHBgMe74X5/HFD9+X8gO7IUfRBZ6ILAFCRUZ1z9MlBNvnbPpHSFgVXkMwkIC0Nip2/gpLEhpvQ3eb+NVo5uBBF05rg1xp3Y3gc6eV/BNdVECnSvgSVL9uDneFejYHh1FEkdhNMTf/Pb5iYI5No7KB4GZHJEF2qPUDOLze4mX3nuQqCmdEjQA2iqFQP9MCNeW/jaK1RyCH2h0j4l6XuJA+W+IJIJhr21Q8Wg88nt2ROTXjqOs6Zmlmr6smZNxyls5xeNNi8Q3dNuWdA7jiEwEhd4JrZyBdXxKoBlcE2kwx+rdGAj8t+J4YgK+FmsmDC6wxCRhixgMNk6lA+tKcyoElQ1OCx9qXsVRj8fj0eNN8aCwsUHXUPR2k8R7FyFEh35twvU1SkWSqutSZl2P368c2Ng3f4n/zPCJYMEoCm1WpW1n2sU/E4M1o1X/bceoR6MgY+ugMDdQjC9q/2incwxrs+XWByxHoUSs4TjyqNOeAd8qUC8zbxkiJAO1otVVoeWInS41HQMF8/QUyxJOizX747aUtqNo9cUUNz8n/MsG08CNJWPUzRpYCRVJeIGm9W0u2TIcSKg9fFFGtBu96lfrx0EfpqfxVJpl6PY8/ACc4hcdFFbB1VMBKt3FMOHsYILj1SygUuFvBBZEWwpHZWSVun6kCXVg+l4X+3jkhA155pYCkopAovbu5qSSmJRGYxFAjsPKhi7Om2iYTMPaz8SrfnF/0zBuPb4Xv6NZG7xCJWFpRCLzRwk+sQ8tclQjKWpJ/cObNPwvXaTMA1G5xwePeEciBJfvuquLvfTgmRRAwe0ydW0h07oX84IS+epwChRhnIHZXB5pFTs/GKNw/6epz3KAsKDTMAw4Pmm82SvxQEHP6ltp65BssqwOzGQOi2cUY4Zs611KRf5Vm/KwrCAjO75IqzusYyJX6AfwLtsygA/VmDQOdc/qtRpQxUHFvv4PeI3DuBpmALPua2A32eotCkgShzlHpjzbt6ASBk3mVpBgpTy4WdCg5/8d4XzfnrO2I6S4RK8UKaxCxoq09QCkXOdVECFYrL1jIq5lXRksKjWq239BWnBpLu7TJxKx5fxfMJLE5bzXJB6BYdLH0goas1BJPGUFyCgALS3TR9f96TPrMyLx2HpWtigpQXkoTmUwmSX1sldMoA7z2hudlMQ64ItYgTaOg9SoRzVUxkpGTV6XPeTXZW1t1WwfaZWeK5XbzJ8qt2ml8mAWM7HMvsd7bQBim79aRfUqeY35n4jAWH0qoROuytV1Fl24p7FLSEOkOGaI2cYB6AryFcZp/lqPAxO1TpCeLrHIyTKWnfS6VB9ak+sdKWVcq3+ML++D91UcMMyMzc1GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01J3ioHGxrb1vVBkgaT27XDA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether the battery of Campinglaterne (BO-LAMP-028, order 1057) can be replaced and how long one charge lasts. Neither the product record nor the policy search contains battery replacement or runtime information, so this cannot be answered from the tools."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2215,
+        "output_tokens": 400,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2098.7,
+      "prompt_sha256": "1f6a6ea7a65e0c4283943fde418e1214870958f4ec37378e894a9cab185167b0"
+    }
+  ]
+}

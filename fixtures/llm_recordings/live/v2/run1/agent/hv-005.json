@@ -1,0 +1,134 @@
+{
+  "message_id": "hv-005",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 244,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 624.5,
+    "prompt_sha256": "f4aded6742243f9f0423fce825672cab1d78365e5a30aa1a2bcbfceb19883266"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 490,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 476.6,
+    "prompt_sha256": "4785ac40b59de395c60ef2bf233b7d3a0c8f42e4cc8df240687259acd1de0551"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSiAYKEAgUGAI4AUIIdGhpbmtpbmcSDHWYh9W7KJ0tGArvFRoM0sye7ncwfcnBuBq1IjAnavJzx2UYROV7zjjogwy4Rfyi6yUs05kyDk/LemwTdXQnN1J0NvzGPlA4qpTlukYqpQWIOu+sTYL4anxYe/RnBkwrxOGl3jY5meWd0inKCvQZ4dbasu0QLZXvJOdpsYmEx10oc74N0JS7uRybgX+9POzv7Vb5UBtoPtcKONrtAeUr9WOxU56qk2qGiusKvUBjobYahny0KVbPuSEih0Nv+P/97Yzaolb2l5pssjaPs6Cn0oIDG+MbXVAo43P/NYpm4LMAswXZY1pdr2AEqUGj2Si/AaVCf5tZkoPxseSWcX4P/hCaB76X1VqYkpaO+hZmhGAWwsfTFktgmYWa5tFuMdB1iOWT2gJuazWSUir/9jOGqwSMvSGLpgwGcSTxE5o8yTIfvqht13hlBdoAomgjx5AnTHMnMBoWLBNzyiAw2Zn0hWvA9EQibiDxEnIJnbqHHwa7bbgYfokjUantOoFrAUNh9eKkrKOqPbbxNQ8NpOusRftIV31MT9X3ONmA38hXvzJ75ZoyZacDRR7oB/zR57o+DM3jA/w3fuTjy509dMmtMjpmsYSDrN/Na+0c3E5BuuAvFcmMhk+hUZD+ZP/TghFhikAFlv4ojAkyiH01l7MHkGiuGCaP4ooiBL4gThsM0NU05SVU8R77lHxBTmLc31OWCudkQ2ffOxyRI43PO6sogdW/o/9/ck1g1znaW6BvmwiatyuySXF/dfN92w4MbUarE2TozulhHgFS+UsQPlufitXhaoLovay1yGhkLa/3Gq4Oxt9aRbVdH1PoN7oXEJrQj+nC3Hfoo+PpL7OScVEFHDx4ZicrBOMUi9P86+q9tEXNYaH67/mZ0+kEfQr+GBt1ch+3Om74tuHJSEv54OLL/PkDIY7PhY4xULYbZwGRu/MwRmoqR4a2vkmIbNg+wVZQav+AGalW0mavMc/eZjw0x9ClbmqusRS4+UbFxvhHkI0k4NdaARgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Y89sbTfJ3t3jHDL1no2K2T",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1032"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01SLMufdMVDPvzUB77Lry4pt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Umtausch Größe Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1367,
+        "output_tokens": 196,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1163.6,
+      "prompt_sha256": "9f1146fae75f3c11fbfa652b94f0900dea06a9dc684fad1adfd371273e30c51b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8QcKEAgUGAI4AUIIdGhpbmtpbmcSDM5QtnJI8109OId9UxoM957G4NEOniDL8NFpIjA27K0/SIXq+yjMYB3Uct8NFLJZyDbUKutHdOTMXoxZJM1Bi5miXiBi9KWFulaSo8MqjgfIWThomIJQbbe2RyQ8j5P3Pn/y0PhmUgdJD2t4kxAUz16tR3nkBCN9ZXCQGja90k9sadEn9ID/iJUfsut+twUAMTIKJ3bC+OKys2FNAYH3sUpjR5IWHpspZKp3qEYsKCYnUdk+GBQBqtwjGvb6VFadO+2B0ABcmGxyaOoTx4pns/a3ZWLdw/ATaPPQs5U/aWCNRKinJ4XdM/XLp3CfWU+ixD9iXJXr7zY5hcAE9eAZU4EBVFWEkvSHD3OIteUrs6dtOiXpMA5ilH/cNdnKYx/OC6kyTdJQ1Rj7J4e8ZjY8H2OMDfRy7IumPOLBkK/kMh3uqc0m0Jp8gC1+EV/0vaTU2pBSSce1xG5o9jYixjAnWAq2juUOJfPe8H7yVg4iHrpYtxmG7B2Bh4s2IVRW03eDYZL++HNgpGUN8CHkmOlcfQqTj48uesWk9fJsAIqnTFdPhmI0niTGwucYJiz4YxMgNVVoqxbaLIEMR+/HdPJ/xPSx5pHQx3XJpLpHW5Qgz7ItO6ZpwYLrEU2XAmjKEDWdlonhAqg7PhK3C06yMgY/F+iCX0TZKvv7mdnlpZCuEG6OwLAkPSrVSvSEqHya2A2P6SA2NJZMa0pRho/E34w683H8UIPbzoQMOLy34pCNOi9THY4ZRm+3tehqx/78WkaoKiNwfgDBvF8QAWBhukhnHRUBI/Nr1g/a/8Hpho4TjzUXXVZ1/d0kL/7HXo0T4eOla6Ni9aurVXdkSWy4Pucq9Et6pAxcj1aji8mlTGHvjdnTIoeKzzLmWIxDZcCQYcPQOT+6Atv5kodU3OxH+WvuU6LlSGavUfxS1mR+W42ceRb8A3od++aNUMq58m4rWop4DV4L7JrDaO1Kj+m4ug9nQvdzCk3zqvC0sSlDzmm2Yi8mUvsPyuvuBsS/9p6SMPTDQ86jLnc1JimqW+dMQotlv6mQSEDRzxLZTwi6fAkDl/QBdc79QE4mpi3N3BgyJ7oCEXhDe3C8p6dTf47vZB1jq+u0NalsROG/Zc0dwke5M9DXNJDcbUSbL3js1PMpGXzwS1nVDwQRHqVu6MsE1W9kFgrr01zMRYs2HKBymFLKUwvbYvQGismckrzYXpUoUISSg8T9w/syw65uHrgF5tWrf9rk7iYQwftuIA73DGpJ1GLWKb1D0WABvIYbapie6KedAk3oglKwtyYh01LE5FhqQYscxo/Q/LR2dq5czfOhGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019ooY3aLGnzf1dquszznvHe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Erhalt Widerruf",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2226,
+        "output_tokens": 201,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1290.0,
+      "prompt_sha256": "ab4f590ffe7f8ebf58e9c9ea34a6fa30c71935f189ee06ef97eb6409f70dabeb"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSkAsKEAgUGAI4AUIIdGhpbmtpbmcSDK8AhmLa/aefS/LUcRoMOXud9c/mwSiclUTeIjDRcUfwsMe0EQ/UoU4zT3ARHQ5McDxTgv0CtQXS/kv/CqTPgdwz9rUMoYkSmAaodAoqrQoO/thjBAZYSlCOB9COvPFktmHricGew56jFiHmIP7O+6ZSuijfZ90wfM10+MXGUbOUhn3kv+8MQzMH/wkKXx5XjokKL4ssPZROOGruVEqWtbYJg+T29RGJ9gurM83YowMgC7+Dp6gohnuAZy5t1wsSeyf2NSxHiZjRFm4ZRpTEXoVpW/qweZINZ6pDieSRiOBkPhpP3QAYlMscSfI60/k8Cqa9kuud8nTpgn9qOsTW8yKO2ZTuLHrGpdyjPW0s4AGhEFchx3q7KttX65dDrHxBh6R14090/aOjPKuTM5PZsFL1iM58IoEFtYOPp4BbBHQtfeNQPcKlBk8G7y9Xx6H1fTrK2jBWJjIZFoY7SsYlNml1FfGrOmtiu7k2EcAhxPQG5Uy8XmsvpVswM5aVPIwEaO/xQR6MKP4dQ4RcREiTxfBjm2XrCWKEij5vjzjqaK0QlvWo/H19P8bs5PHSmyYZq5uUdWDBhlMU8KyV/PuW0OWXOVFiKJl2jcTix3eKiPNjUFA6yCTjFuxitSQmdWOibKSUIrhK6xE1yYxVTWIG9/SKC9qPwmIMGMu9bNci/Tko+dZA4k6qvKWKmd9oU0EHwe+VGtmWKRCyq5CIue0H18FnDMiIajQJHxY3JQfoj8ghgqPoJsGHy5gEd5uqD3mFXCB6n7VB8KdXuDab4zHVov9xPvQL17Snb2+MXM+wtcnuHqETylTW0QAFJW16mfotqR+H3x+fH2CmSNhHIOxp3vPZgF1A3d2a0hM3w6gETG726IPEg3s4TekEdUKuRFWtPJV38kQWOFXrW+5tITJldHp9sFWNlI9Grr7pu/0wSTuUanUkbcMVDI3qiExmz7cc4kS1kRtNKChwJirk2CK/iK7XBS/+azrCtY+8Rwchfay6Ax3MB7TIiYlYTx5j8Be8ihiA8/o7UfiNXBOK8Jw7F4DBOB9lAtQrdFGqx9oXKU9fVb5dTQwiF5x7lx7ZJ95eheVRuzWfzf1rZixG+Mby0KxDkY2lodRw5AebcQzcwSR7Xnv0qheJX8ddxEGqoxtm0Gq4BpDKIb2lZSOALu4UQSOpZ5saRTGey/Ia6X3N2hvdubZ21t3H1y1v91QZ+8to9KLs3YLfOx+Ywrre78HPJrr/gogwp6XdD3u3ljeprP5X1y1zKtmiT/VYA3bUMb1CvbP6/Fgq7g4UkqqJ8RvQcNWI5hkvU1YdMEl12t8S/Sao410EU4CgAYDL7+sD276MlfBMzJmNSpS6AAOHuKoxNhJMgPn0MGo+VBADNOdGf1431uW8Zi0ARytOnQiGF+c5eiY2Af4fcQlBmhAbegTfFAOgj0gro8+Uy2EJ95n7ffMWaNAHQVZ1ysU+qnwUzsgFRXu8YfJXBrjS/Yq9xLvM+ifBpv+rLDiJmgP6xz7MiSAyqbHDkAKpax2YHpAsg9ia+DtkLYzLnwbhJj5ta7V0881/OG88B63MzQIE420JaTA648bbTzUdIWIa2LHwtC7SPRxdZypxt8wnjnk5xxi92gVFzVwApcR4NNwMHq34CNXYZVXppTrqffA3+1jRR23eonIjMTQGldjxxQOYmJilcA7p44VbNothW7n74luVsq9oTrOgqjZxXcl4WvYxbM4K1l8z86aDMYVQV1VmI/D/49l/I061wt6x3Ma9Rna5jdYFA7BCbzNZDuOAdlh+Gkaswj1f6ic3aaLBO/H4qOmqir67giqL9ykQqd00v4Idnp78m7Gs2aV9IL1a8mIOanH4Thk0ONSr8dbwL4kKhxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Gerne helfen wir Ihnen beim Umtausch der Hardshelljacke Sturm aus Bestellung 1032.\\n\\nSo funktioniert der Umtausch bei uns: Wir wickeln einen Größentausch als Rücksendung und anschließende Neubestellung ab. Sie senden die Jacke zurück und bestellen die Größe M anschließend in unserem Shop neu.\\n\\nZur Rücksendung:\\n- Die Jacke wurde laut Sendungsverfolgung am 25.11.2026 zugestellt. Die Rückgabefrist beträgt 30 Tage nach Zustellung. Die Ware muss unbenutzt und vollständig sein. Ihre Angaben (ungetragen, original verpackt) passen dazu.\\n- Ein Rücksendeetikett stellt unser Service-Team nach Prüfung der Rücksendung bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n- Wir haben Ihre Anfrage an unser Service-Team weitergeleitet. Sobald das Etikett bereitsteht, erhalten Sie es von uns.\\n\\nBitte bestellen Sie die Größe M erst neu, wenn Sie die Jacke zurückgesendet haben oder der Umtausch bestätigt ist, damit alles sauber abgewickelt werden kann.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2788,
+        "output_tokens": 845,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3986.4,
+      "prompt_sha256": "8a6c1e876a2b88d895926a6b142d9dce9de0cff157e32fa73cda91c83fd494c2"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Helps the customer exchange the Hardshelljacke Sturm from order 1032 for another size\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"}, {\"claim\": \"Processes the size exchange as a return plus a new order\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"}, {\"claim\": \"Tells the customer to send the jacket back, which is allowed within the return window\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben.\"}, {\"claim\": \"Tells the customer to order size M anew in the shop after the exchange process\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"}, {\"claim\": \"Return window is 30 days after delivery\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben.\"}, {\"claim\": \"Tells the customer the returned goods must be unused and complete\", \"supported\": true, \"evidence\": \"Die Ware muss unbenutzt und vollständig sein.\"}, {\"claim\": \"The service team will provide a return shipping label after reviewing the return\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"Return shipping within Germany is free for the customer\", \"supported\": true, \"evidence\": \"Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\"}, {\"claim\": \"The customer's request has been forwarded to the service team\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The customer will receive the return label from the shop once it is ready\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"Tells the customer not to reorder size M until the jacket is returned or the exchange is confirmed\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1934,
+      "output_tokens": 1978,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 7909.9,
+    "prompt_sha256": "9af2d40491fbaa9ae511d49ec44ddd137c47e5ce5b1bfb04a8f5b4ce72451190"
+  }
+}

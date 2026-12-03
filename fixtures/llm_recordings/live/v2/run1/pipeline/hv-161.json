@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-161",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 252,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 502.2,
+    "prompt_sha256": "258bd4e761d11348ae1c94a9d9b163d1a33ec0fb778a61c75d63fb9e951b744c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 498,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 459.5,
+    "prompt_sha256": "34c87010290ec6462cc7cdde4d7bf70faf00f1d0e85f6cadad5c7ed89067683c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ohne Bestellnummer kann ich Ihre Bestellung leider nicht eindeutig finden und daher noch nicht sagen, ob die Isomatte bereits versandt wurde.\\n\\nBitte senden Sie mir Ihre Bestellnummer. Sie steht in der Bestellbestätigung, die eventuell im Spam-Ordner liegt. Falls Sie die Nummer nicht finden, nennen Sie mir bitte die E-Mail-Adresse und den Namen, mit denen Sie bestellt haben, sowie das ungefähre Bestelldatum. Dann prüfe ich den Status für Sie.\\n\\nBitte beachten Sie: Sobald eine Bestellung versandt wurde, kann die Lieferadresse nicht mehr geändert werden. Falls die Lieferung noch an Ihre Arbeitsadresse gehen soll, sollten Sie uns daher bitte möglichst bald Bescheid geben.\\n\\nViele Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 955,
+      "output_tokens": 990,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4541.7,
+    "prompt_sha256": "7dab182044b8d015365679588feaafea2f70837e035a0f40263fa24b993bfee5"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer should send the order number to the shop\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should provide email address, name and approximate order date if the order number cannot be found\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will check the order status once the customer provides the details\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should inform the shop as soon as possible if the delivery address should be changed\", \"supported\": true, \"evidence\": \"Nach dem Versand kann die Lieferadresse nicht mehr geändert werden.\"}]}",
+    "usage": {
+      "input_tokens": 1244,
+      "output_tokens": 835,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3906.2,
+    "prompt_sha256": "a4b6a10ccfc7eb601edad58a7d28c822a952e8a54d6ef743bfa7ec3637ea7ada"
+  }
+}

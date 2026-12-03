@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-080",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 210,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 459.0,
+    "prompt_sha256": "f8239dd04b8f3024f67956f9e33848b82b50b95fcb41a4b393e0071eefc65003"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 456,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 498.6,
+    "prompt_sha256": "f32a6bed48ab92a958c7b42a9bc92982e08d79f09278a2ec57c1368d2655215c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. I'm sorry, but I can't give you a reliable recommendation between the Down -5 and the Winter -15 right now. The information I have access to covers our return and refund policies, not the product specifications, so I can't confirm comfort ratings or pack sizes for either bag.\\n\\nA human team member will check the product details for you. In the meantime, the comfort and limit ratings on each product page are the best reference for a night at around -8 °C. If you tell us your sleeping setup (for example, a sleeping mat and whether you wear thermal layers), we can factor that into the recommendation.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 758,
+      "output_tokens": 426,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2684.9,
+    "prompt_sha256": "6287a7551c66b71686a01160d35a1f7e38e117f941f8047b867784fbbc77b5e4"
+  }
+}

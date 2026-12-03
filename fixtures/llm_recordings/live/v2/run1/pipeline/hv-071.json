@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-071",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 328,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 468.9,
+    "prompt_sha256": "9f7655803e856eb3565b82c55d800631a98cc40488f25dbe13ddf337e434e850"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 574,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 512.4,
+    "prompt_sha256": "9ae61b6a4da63dba62fc7b7ccac13c6b1f71a279d4fa2e647af4eb32b3020a3f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for letting us know about the box. Our returns policy requires items to be unused and complete. The cook set is sealed and untouched, so the squashed outer box should not affect your return in itself. Our service team will check the item's condition once it arrives at our warehouse and will confirm the refund after that.\\n\\nTo help the return go smoothly, please pack the cook set securely with the return label. If you can, place the damaged box inside a second box or padded envelope for extra protection during transport.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1411,
+      "output_tokens": 920,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5083.8,
+    "prompt_sha256": "4d2671bc317d7b72983db032aa53aeebdb5d2fe6f536ee1db6b2159d97e9ab80"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Service team will check the item's condition once it arrives at the warehouse\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will confirm the refund after the condition check\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The squashed outer box should not affect the return\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should pack the cook set with the return label\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request. Returns within Germany are free of charge for you.\"}, {\"claim\": \"Customer should pack the cook set securely\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should place the damaged box inside a second box or padded envelope for transport\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1243,
+      "output_tokens": 1172,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5017.4,
+    "prompt_sha256": "0e343b940008dd7b7a63f49faa591588c58bb266cc0c0308d36c8c4a532ea02d"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-107",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 207,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 452.6,
+    "prompt_sha256": "5f00e1d59944f0363be6144f40e38a2a0690e4cee169b4160d4ee261b29518d6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 453,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 458.6,
+    "prompt_sha256": "afa616305a1d4e92cd903f157ae0710dfde467116534a5f6d77bafc94b606f8c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1014. Your request for a return label has been forwarded to our service team for review. Once they have approved it, we will send you the return label. Returns within Germany are free of charge for you.\\n\\nPlease note the following:\\n- Returns are possible within 30 days of delivery. Your order was delivered on 2026-11-21, so the return window runs until 2026-12-21.\\n- The item must be unused and complete. Since you have described it as unused with tags attached, please keep it in that condition.\\n\\nOnce the returned item has been checked, the refund goes back to your original payment method. Every refund is approved by a person, so it is not paid out automatically.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}]}",
+    "usage": {
+      "input_tokens": 1154,
+      "output_tokens": 673,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3356.1,
+    "prompt_sha256": "719ce3eaa8452ea0b7a54f0fc50da28a953ef16ff856b1f21727950aaeca4570"
+  }
+}

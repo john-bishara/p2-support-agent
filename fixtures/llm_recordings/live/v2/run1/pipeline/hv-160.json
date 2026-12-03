@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-160",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 161,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 456.8,
+    "prompt_sha256": "6e16c1784d72ffc55ab2eba8ac12969d347377998f1f7b71dce8e88754ea3357"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 407,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 472.7,
+    "prompt_sha256": "90a4db2a57d89129a6c5aad1d415d472a811a1542525e1c2ce62ffbdaf708b72"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for reaching out, and I'm sorry you haven't heard from us sooner.\\n\\nOrder #1059 (placed on 2026-10-04) has been cancelled and was never shipped, so it is not on its way. There is no tracking number for it. The order contained:\\n- Trinkflasche Edelstahl 1L (1 x €30.00)\\n- Kochset Duo (1 x €45.00)\\n\\nThe order total was €75.00, including €0.00 shipping.\\n\\nWe have passed your order to our team to review the refund of €75.00. They will confirm the details with you. If you still want these items, we are happy to help you place a new order.\\n\\nKind regards,\\nBeispiel Outdoor GmbH customer support\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1059\", \"amount_eur\": 75.0}]}",
+    "usage": {
+      "input_tokens": 1060,
+      "output_tokens": 826,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4260.1,
+    "prompt_sha256": "a1c191a8c52feb50b9504901b1cb49cc4c5fc63316524333e8343a7f53f703e4"
+  }
+}

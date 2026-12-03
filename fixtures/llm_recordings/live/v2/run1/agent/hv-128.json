@@ -1,0 +1,112 @@
+{
+  "message_id": "hv-128",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 319,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 594.1,
+    "prompt_sha256": "a30ebfdbe74328fdd124f13ffcdcd1b3a66d4a2a8b8f14f754e438c1d12fbe4e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 565,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 513.6,
+    "prompt_sha256": "79dcff84e76fa3e7bac1e995028fd8df43b224356654b2acab612413a7241506"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0gYKEAgUGAI4AUIIdGhpbmtpbmcSDEZdEr8SarX/UN3+/xoM3IM6APapyVdrTnMjIjC4leaMbCCYesLdhdVkOldq7WzhIAUjoYMye9zdbSJwq6Dpb6C+3XinVwtOJzef3yYq7wXe0EFtOKc9VFb8rKa/yp4QU5wV+hKRzXjy0xivVUHRTk/SfAp5AFMB5YGiS/P8OvS0oTeatCxuftXBQ5Xv1c5q3M9XmQitd+CJcTUVIoorLT/SvRxm/yuJkGBTBRAcYCua2RM3lkYIZYo/4CjibNKctvMdjblrVQuV9OKTWnMnklmpxnt/b5rXOCt8C5KH9pUI2jWg+E7MexAc7dWiAyp+o7O3P5Bot1YY0hEwycB5762xLP1JHUCbvIwRqTqYsjtJaUAjxFuoVwwk+ZLRYR4dHAzUDUAfDHz7xG2wp6wiLEcJzYw7dyrP0fHSA/ikblZgpsj8ZPgEdg4JBE6x27XK8FPcHgrlXLdQidNa7Kx4HB7/JyDB8TszQh4HREcXCcLDd/BpxJ5Ukt/eMd75E5sPcp4kiriyJXKKS2YUPQ6/PWMJnzW3TI6FY38kMor6DE7SAq3It0C4dLlFPFJClpqk55Ny8VQV9ZR0iUrYPAaEHDzczLsr7NFWbmcgfewDZxlSomDXsmtGyc7UjvnSZAQGVoijLq9b6kNjj9zRsKHKNxQ888OSgpcLnzVLGSOJiZSvWI1eIeplkaWqsSs9ZQYTu446NKZEZdyrNQ2nCD14w1DN/UF7ZHLMQeVNdKlr1MUNXoivK5tWYBGKuDs399VLFpZq8JfqMoDO6WQWxfG9DiVH/XDj6VChQy5X6zCa+HSdQrBrFgawACUgjO7R0CvCrKETRmb3ogCnxXvXKwBN13SzQ4H676ZmwTCynSx5tN69xuV5AzyXS2JPHsBsQ49dL631rUWUXcJHPrYHDpVaahSL9kuTOy/mYWDf8Mefl4p3msb/t4GHxJBaEGKeHr1T98CKhSQy3qY5hOM6U07XGq7BQk7uiFW5yymMFu9Kxq01HCKwdmBxGAW9XS/uLuH6CUZ5rdV4LxdUxgFdXt/4rY6vvSKFHfE06T7G2ZbBvdnQ+gR4xOrb318jXpL1BDFsA/rH7EEJev3XRcuaCMVfGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KEifU126kxVkZwaauHP3jC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1046"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1442,
+        "output_tokens": 140,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 995.5,
+      "prompt_sha256": "90774318fbbf3fbb8ef36184da5c6977e652891fd06ff802d31b458c687e3fbc"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01N5Jmif4q52AfTejkpNohLw",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-JACK-007"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1821,
+        "output_tokens": 55,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 576.3,
+      "prompt_sha256": "eb53b250efad2efacaadd237f515254e6da1edd08fd4d203f3d72da135d7084d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS6BEKEAgUGAI4AUIIdGhpbmtpbmcSDE2SrBSUgpp6zpFOOBoMgFWx20BH++tWmtZUIjDtM3k6qKhHVpuEIu8ZK6RXa74JS6ptUTpCDSGC5F4hAjP9/NlhhapddDqYkWl3/2gqhRHDxbrUq6xHsxb5Cxdr6lnbXrVguKh6RfLpsh70DF9cKSR3DoNGPC/OtOr5P41KyE1Q7fkQ1DcvzAZgBxJOxdRpu6ErUSfLBrEpwTHRyHFk5bFqhC00FRpWhs/lG3mYs7WXSpps+8CxFfzHLZ7loFqeH0z3Pbsh8NA/00YxNAV+Lqc0VwnIh8PCPJw1mEU6j5LM1d/kms3t3bZuMt61sz+U1yIUi6/zzT/DaF3tJeUqCjDsWZ0J01i63ZPlTbIGe2BkKpAVfkMBNXjm9oUTiT045E40OYbKzfKR5udYwfwIzty0JE3xk1NKYdLoew1UwHgm8NGiuTFjnsCgyWX1yntqVaZsMMIcZn3Os6+EO3Gds+gelJhyjcuONRwgAVvqU/+1qHP36yHojSXPXcjZOy7WAfKcdnAXmYik9DB2tRB+wkUxAcYiXD8FuknwHYxbnllxGFFBgKM/7DAUG2SH4TM2lAl0zualXotGKGNWk8D2sBcYmC27xkhIikEBBWVHnY6V3MYlGEysfSl3365nX+jAlE6/uZxMmvu5LPnYahSvjOB2L6N05k/0Owrvr2FosvMN+x3JFTgavKBVPG8mWZmHEVJz89s0PRWp4NSXxAoflilLTjR02C5PXYIT9s/D4Tgt2J5QolxEEKyfrq7vWJiWYbEnrtqhmU2GWkqrsg7ehekxBMwlKJuU96Coyf50ttTGtWiiYy0Qxlj/qHcKNYOrhju7jjIcnauooW2DG8epFxtyvnMa6VRfW9VXPuPlIwaDJVbhFIaeYP8DrKr2LqLKhO8p8wIqptI1LJrk7wi0tj6j3ifH6VtX/X7f73gVVzgFirZ5bGMbicz6hjHipIL0Z3HuBI9p9l2Ibcd4fuoQwOXbrU9o3KCXPp0YzJYwKnOkG9t06y/oscvjLpkayzTALSr0pWLVj7GscZY603+iJD4c4WfuYNMzkRVk0274lrzFFMRxQGFWZpv0ovsYir9X2sHyAaPkQsIhai11nBWInoEmWAHyvNv9qsKaQiUI2WIb7sIbOVzOQTMWxqWRvwVR33+rseFfeSWVfG4svb7lH6NNPyRVkdmckU/m8eFviogOfE5RK3zmF4p5+zqiiiQTXIxGf3veYFee41elPTGJGT5J/5YNoJ52ke2rJ9lseMIc1sJfmbP032jhAlEM6vHct6BcTPa2vuok4jWEDV+mMO5isek7sd6g0W/gHMULv9ZkhFuyzBWpy04tug20n1x5wu6fc5iGaYstX/xpVXD4jVQxA78LIpJROs/BUV++0b/eQljRq+MIU5fUl7E5hr/ZSWRaQY/4TH1qFuXDrWtn2M5yZnXVsfrn2u4KZztRBCBGeA71c+HJijQsZEB5u7MnVCSpB7hRvQnOwpGG8d0vmOfxXYO/g57+Pfn0rkjEnNQzYjmy9r49ujIwxjsxiZmfaOvYGD465jmYd/yqU/HUxHAW8IIOWq1uhGnlA1RQmMoA9TjE3UL2SeeNWUxuyUZE3DwGBCfySMLZ+DkWJzyTEVF6UhFvvhLoTx3mCXEJvOCCUJJ6NVMehwFHC0pAnJIO8+EGY7rBuwk88GUs5jp1qN13DFUlf6TKhPP4FRLS7t8zC7C7xz4niEsbPmMnu9n0ZJZj3fqLO6dPjEnt5KDYw1FcTDF1odruLu4flnLCDbxDcWpM4ncj+SH8MxN6JNzy1UAxXDufMObDmgVoOxiiI5D2duQZgiKPKHZfLwfcfcnSSK4ZdyW1kjsZoo5VBHPVrVlYOkyxYXXQyyX1x48eMYSBCPFV6ChQxT1ifoAVar17mA8Dn6JLtLON4rbpjyInT9SwoKIRifQISRkdX3okxCLGSGRO4wL1sUcb6LEnfoJVYGgsn7eNGAgjWPwH7zasUGq4gJNqQ4dp/6nwGulY98KJuQ+I9BuCDcCeJdeAw0SiAxT0Gp4bRvGwzYpgKJyxKI4oo/1iDW+XTalwC2iJB41m2OUSfWv6oCeCeSf6qBLCqzLoHR9ckqnOW3wsROswtmgsYF6jLnEZxFLCP6SD8yYV7nn2CnAuH/QVnuFqBZeIfdrfrWEpNe4GB+dMtx0ksHdLYIcLFMDW5CcAtUqhWJR8dp2Ygo3Hgih4FJXqYlVjukJaJ6ybisKuWZYrFTinEqd3tBMkIVGHuUH5cTn594L0HCGqsnA7iXRUEumYwyRPdQxe5aqXB0AwarcBwVXePyuiFgPwtoiXV2QokWEtMZ47hRR66n6RfsR+1JY7qXtMv0NwSj9XMP3OiQlLcS9ctt6m8fIbnabZ4FGBXWLLsRgG2pPSY6eviRQIz/ghYAKwbhsCl27UOJJ4n69mV0TzOYEXzbyPDzFURLUsqeWiE6W2a0XhtRm1F30lBUhjs+FfTl6e4bUfDhbuntculoY3SBUO41/sxmCw1lnEc6/8xPG4tMkVbEZ2CvfVQ8lQ/YmHF0hYnjyUH+tMzIOBEdbTqaVrx97JSlvhyC2kJf4+cCtyeh6YZCK6OAX6fBqhxkbGDuyC6u4fUb2Agj1lI8FPfIAfYzVpLHUeHH8McBZZ7tAmyQuvZomwlwmC7ZSjEW62PLDM58mXz2iugmY/LrTv1PZQudREWHHGG/xYrxvMt2psIdaYdcX7zzDb/p7Fkvlmdx4cYKGpn8BEhII1UqkQR5h1wL9JuxgOGjnCMIGkcvxZDEybaT9xyH6RQ/LWdEMrtRQ5jB/44mlyKLXZwHuKxhXfEji4T8BGG0aVNhQm66OpKAxYigdFipRtuCj8Bn3YQPYFYNhgUgmfwkKwr9bjwMaCHyIUaKNnYxRwbs3z/JtM/3w2RPrIoNj/OK47aOKkeFTsUwXUw41btwdZw42Ui6MqGeoOeV1TanZJeTAHyjiZzXLUTJc/hl9X5dEvQGKpLvheCck4G/M8DlgpxlOts8a+1ZUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01P75AX7j84TakWvQSu73P5T",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether the Forest Fleece Jacket (BO-JACK-007) is warm enough alone at about 0 °C. The product record only says \"warm fleece jacket made of recycled polyester\" and has no temperature rating, so this cannot be answered from the tools."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2022,
+        "output_tokens": 659,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3507.4,
+      "prompt_sha256": "ee19cfe0f147daa141370f4ecc0b16b471f0e6ee4b021ae63ceb82a8a256f14c"
+    }
+  ]
+}

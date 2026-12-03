@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-095",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 193,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 472.6,
+    "prompt_sha256": "1b8b6623d1f643b6726eb980ee31a8f47a5c6a758361cc861c500b026399e8e5"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 439,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 485.6,
+    "prompt_sha256": "891ca9ec9357fe55b7e98af93af70b8864c38e1177ef4c2c0612497390b75acd"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nthank you for your message about order #1027 (Forest Fleece Jacket, Fleecejacke Wald).\\n\\nUnfortunately, I don't have washing or drying instructions for this jacket in the information available to me, so I can't confirm whether 30 °C or tumble drying is suitable. The care label sewn into the jacket lists the recommended washing temperature and whether tumble drying is allowed, so please follow those instructions. If the label is missing or unclear, reply to this email and a member of our team will check the care details for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1151,
+      "output_tokens": 684,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3492.8,
+    "prompt_sha256": "d4a31e6980d52f08b81beb43a0e51ae1cf5db6a3167c892207f58db840992b1b"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Tells the customer to follow the washing temperature and tumble-drying instructions on the care label sewn into the jacket\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Tells the customer to reply to this email if the care label is missing or unclear\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Promises that a team member will check the care details for the customer\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1272,
+      "output_tokens": 440,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2255.2,
+    "prompt_sha256": "539559b70fd2ea86453bb3343ab66167bd699b9e9f033704f5c6b7063c33f59a"
+  }
+}

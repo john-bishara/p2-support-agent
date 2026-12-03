@@ -1,0 +1,127 @@
+{
+  "message_id": "hv-031",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 462.0,
+    "prompt_sha256": "c7a8c701463afc31d3ddd1884dbd5190383e8fd859f99e3f3650d94ff2a0b959"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 473.0,
+    "prompt_sha256": "a92a79e419328c2621c6021094b3db95f068d4cbd846d56fea8b8a6abd12ce31"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2AUKEAgUGAI4AUIIdGhpbmtpbmcSDOT8yNuohZ3MFGKUYBoMyH5xT34Yo3ZXdj4MIjDANrmHQgEQtUulD9uOjLDVg0grxmR1l2l3SIRrR4FmeaCh4+zXZP0E4hk1CaeEak0q9QRSU9dAh01ti82lz+hqNwIQv+IgGea2CwgqoV8IDa3zAaY01F/BHklw8ordkolKdvdv7xg+t//CpD1y0BsWmMqCoX/7ln9QLkyFD7hVixz7hPu3xgWnafQD8xAaJW22YahkhbbHwtQCzc/wriZfZYhqwDBPoKq2W2DDTYXmW1QX11EewWkLH77YhNqnkKl2lLrucEKZMD6B6OrJ/9v+ZKeMTHsjlX0XS99UEIKq1pzC0kDSxiaeE52XCjf8g2c50H/NvlxLEJE+NEf60EWdjLiesTjAJGwQ9iOEHuh4yFJZOPGHLx+iwEjbtHzNflNyUphJx7sVnNIw3SHZwdOZqxVApKcwf/ZEP4d5FYCss+1IfYm2fDNBVHBpFAvMF7UuNCePRq8/YxVnqBrgNt0MI3d3+wxn4KaUYeFcNNvFiM45vhfrKmpVLgCzFfJld5WDCo0Mrn9wEG2mvMRIQjCSpVzVs6n1N4BX1iXBie5iOqZofJ2JiQr78DkCGmDG9XIrhvcm9LyxNvZ45GlD2OWBocsA4V5gbtH5hgLF9dCsItGqu8YDHF4eEqNWK2vNkfH4cfd32HteSUMPYktfldLSZ18h2JVvWNHSaQmBE1/UogKBOjgKsYxlPmx6rIdy9L1MVUO/6VwW9Zl6rUpDhoXHI+TiEcWStIAqDtji0CbvKITIH9yfwbzSshew1qml287pwUDcwR+IWDL6yHFSlenf8z7gFf3VU4BNwuZlxaGiFHg+x9ws6pOzQcZG3XrLxWBMaVbMEy7FCrOgUy98Rscd6KEE3awK0QAi1xtH0+yiQ3TeF9ZNpwzL0jWKQhwzo6KYzjEY8+e6tBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013e3wcHMUJdjunXj493RqbG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1015"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FzjFxovSfbx3nNTPj2SgXe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return partial order item refund unopened"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1357,
+        "output_tokens": 145,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1002.3,
+      "prompt_sha256": "6fa936bc38b14039ba19c67707e9026ccb0bdc6ff348fe3dc4cf83ed8f2a593a"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnwsKEAgUGAI4AUIIdGhpbmtpbmcSDOk/ywFF4Ib3Sj93FhoMj+VzXlnfpQrdttQaIjAShcNlgdbGX7/pgfSLdupNjlVn8wUuXd+zqcYodyIEzEsuaaBxSEv8DxZfihWVPa4qvApV8WmeSE6ado96QOPWKeNBl7I9XiP5b3aGO5+f8lZGij4CtuIzfghlOS7A3PCw74rjEKRHaY+dbj70L12WrQer8b/sfWNTIl9uPJPcjXgRmK3bVmn8lNYSPLrLpj1xqH6pTnjnkf7Wwt80qgNGQ8qTVDNbCUWbGEnfhxm5gZINXC+/prFj6YFjS19N9VqgF7nxM+2fOk/hsbfD8V1uuAPEbP1tFzsJ4+IZVhgIs3l8AjYt/TMe10NyOsPe7vR5NvE/BPW5Hv3/BFOgbMdXxTdfarNJCzdqJgzJsGO5KB9wuFVCwUk8rrm6LuzH5VHh3Wx8UK7Bt3LxaMdb7fTvxdBiQXJG40nQXrgk5hpRDPNaMFTo2CAaFcEaaKtkJUB4+jzjp6dMSEwVbNxR75R5YkWUJOUMZDIU002ekmxtmyH/ZAcXTS8grk6haJBEvuWCq9vGJW7n85pOEdUhc4IbbNW0BGZ8VTaRnUpzxh3dmDBtCTiOJUcsNYpJ4jqHBrrM8KfrzD61e0H248Nl5pigxqhwv7DadVGy6WXAbVfjdpgrGwSVCLE1lqI12T9w2JjSiYeT1dcDYpOWqPrXL4sc6DFaeHnuOcKrl3xhE55VBkQD0zZGu5y1NqU4uG2Z76yn40LOuIiwgh2UFSYF4w06b6NRala7wKlBK4Mchm4H8fApYsuOipVqOVRxFE50r4CgIVGFTTDY4Qtuhrsz3As2QCErAu/2eH/ge1Eywp7nQq5uQlvxE6gBz3C37krLjQu9z4oS3kSo7tl4oCGyITZLi5VGggatDSqbV6dCTcLE7AEAmYRYnmw7YG8W4lmHaYe/NS6fvkLsUgDXEexdmcGU39YZ+tN7BTzA5oXKUhGwh7i4QmcH9u6WiUlFk0z/+2wvcqNalurhD6mOk9npgObWxz8Dfn2Z6sU6+sMIy8faTf7a/cHZebDF/xr3h6Lxt3nlT6CfOSN2kDW42jDXuFpSS/Jav8tl49CsB6j/YWEo2ZduUari2yGRusR2KNexsWkLOJL4D817iKOIN7PW9wIyOfeDVGz4qNL25PvBUNYIWETcQX4AidFL5Ho8wwbO7DHlNLCZ/Sa+VLa6QYGBjmS3I/BzxdVL6dXh5y2M5v2wwodORVnX29Huk4jWmjbZXtB78iUzLFcFYms0ElhUNKZkTyo2Gfm5Kt5gdPY9LVnhnfX0onsepeHfR5ftYq8B35nTlvgx20qpBq9aLnUy4o6keT5RGqYuQN/CYPSFXdsh9oyjFo3EimPRABw6ecxCheGfjlShP7yoNpHWcNp4bksDEnMT8nFtGH+mGZamGcp8PUEx14OCGbzioceQcihr4QXyTpPgAZp2OEKJQyOUatsVmDkKBwAlDCn0GB4JBAV3uUp3CoFZcH0Jp92u/2wGLWiLHYtL/XTQRWO8PkTP1eeIpCTfSL/wd7bEi/gNnmJijcHmRA3n2229Q2kVWWZsk+3s056sceC4+1yNaIZ73K2QlrErTYJjM19t4IUokkYyN6tmZwshl+uk8oQUBWed5QemukDgZRGo8+1xyQn509/nDz7hj3CWNWfwC96AZBzV4SA0AgE0jb5+WDH3W2P6v/2ImjeJuRUJ8xIFDtiTgeASH9UjtYNZ/rmOopLglpLdnhSO2wAmgZjTfFuhp8ADwKg4dYPRkBkTyEeQrnWIIa7Y9TPExz2Zd5QVYMRsVUH0RenvaUo4hh09SqldaRg5EMgJp75oWvRvW8o3ThMcwlUAGyN1yllxoL/CwK/gW790UuYm4yvNS0UydKYCW/exABgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01E5bSx7qfPCxcxMBBHbRd35",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1015"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2103,
+        "output_tokens": 295,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1868.1,
+      "prompt_sha256": "8de8d6aa7a420a22767f3be5511566199b848c73a0d79f412cec6a9fc4076598"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. I'm glad to help with order #1015.\\n\\nYou can return the First Aid Kit (Erste-Hilfe-Set, 25.90 EUR) on its own, and keep the Ultralight Sleeping Mat. Returns are accepted within 30 days of delivery, and the items must be unused and complete. Your order was delivered on 21 November 2026, so please send the kit back within that 30-day window. Since the kit is unopened, it should meet the condition.\\n\\nOnce the return has been received and checked, we will refund 25.90 EUR to your original payment method. Refunds are approved by our team after the check, so please allow some time after the return arrives. The shipping cost of this order was 0.00 EUR, so no shipping amount is affected.\\n\\nWe will send you the return label and instructions separately. Please keep the kit in its original, unopened packaging.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1015\"}, {\"type\": \"refund_request\", \"order_id\": \"1015\", \"amount_eur\": 25.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2500,
+        "output_tokens": 398,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2052.3,
+      "prompt_sha256": "16cd7dcc1f3ba18873104936b786c7a4758dec39b0829ef222ca0b1ae10fd627"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer may return the First Aid Kit on its own and keep the Ultralight Sleeping Mat (partial return allowed)\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Returns are accepted within 30 days of delivery\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Customer should send the kit back within the 30-day window after delivery\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Shop will refund 25.90 EUR to the original payment method once the return is received and checked\", \"supported\": true, \"evidence\": \"items: name: Erste-Hilfe-Set\\nitems: qty: 1\\nitems: unit_price_eur: 25.9\\nRefunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Every refund is approved by a person after the check, so the customer should allow time after the return arrives\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\\nNothing is paid out automatically. Every refund is approved by a person.\"}, {\"claim\": \"Shop will send the return label and instructions separately\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer must keep the kit in its original, unopened packaging\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1404,
+      "output_tokens": 1396,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5444.1,
+    "prompt_sha256": "afe2b3c5d3222aadcbcdeee37279ba433620fb4f40f112338342e8bf83ed4dc3"
+  }
+}

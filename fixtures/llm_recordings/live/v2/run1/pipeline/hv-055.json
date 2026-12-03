@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-055",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 202,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1407.0,
+    "prompt_sha256": "9874a5a6bd1ce059d45bb8e2a854ccfb0842dc3d1776787cc9c8a21b0c926895"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 98,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 822.1,
+    "prompt_sha256": "5a456768c475550d1d8658f6111f3be16ecf6f5751cb43a615b7db947e396c14"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nI'm sorry to hear the zip on your Rucksack Tag 25L (order 1008) broke after such a short time. That's not the quality we want you to get for your order.\\n\\nHere is how we can handle it:\\n\\n1. Return label: Our service team reviews each return request and then provides a return label. Returns within Germany are free of charge for you. Once we've reviewed your request, we'll send the label to you.\\n2. Next steps: Please reply to this email to confirm you'd like to return the backpack. Our service team will then review the case and get back to you with the return label and any further details, including how the refund would be processed.\\n\\nIf you can, please also send a short description of the fault and a photo of the broken zip. This helps our team with the review.\\n\\nThank you for your patience, and I'm sorry again for the trouble.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1008\"}]}",
+    "usage": {
+      "input_tokens": 1132,
+      "output_tokens": 634,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3565.0,
+    "prompt_sha256": "fd3001e636c93d413641668df68c7c7385c9dc1dc01a1a3bec67392aeeb83ae7"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Service team reviews the return request and then provides a return label\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"},\n  {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"},\n  {\"claim\": \"The shop will send the return label to the customer once the request is reviewed\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"},\n  {\"claim\": \"Customer should reply to the email to confirm the return of the backpack\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Service team will get back with the return label and details on how the refund will be processed\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Customer should send a short description of the fault and a photo of the broken zip\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1350,
+      "output_tokens": 804,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3648.2,
+    "prompt_sha256": "98c78a00609c8368f275ce8251d750b4e3a0e9372185b64eab359e80b9aa8573"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-093",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 240,
+      "output_tokens": 118,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 933.3,
+    "prompt_sha256": "42788069018d599be189ac5c493431275773aa620a2d36616fbf867bb25eb4fc"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 486,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 899.2,
+    "prompt_sha256": "cbbf9ddcc9844d6655ac68c629f28cfde472c86a9be70d0dc2d343d3f0aad33f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Sendungsnummer, die Sie uns genannt haben, enthält eine Zeichenfolge, die nicht wie eine Sendungsnummer aussieht (\\\"[IBAN] 1050\\\"). Bitte prüfen Sie die Nummer in Ihrer Versandbestätigung und senden Sie uns diese genau so wie dort angegeben. Bitte nennen Sie uns zusätzlich Ihre Bestellnummer, damit wir Ihre Bestellung und den aktuellen Versandstatus prüfen können.\\n\\nUnsere Pakete werden über Beispiel Logistik versendet. Die Standardlieferzeit beträgt 2–4 Werktage nach Versand. Das voraussichtliche Lieferdatum finden Sie in Ihren Bestelldaten. Sobald wir Ihre Bestellnummer haben, teilen wir Ihnen mit, was wir zum Stand Ihrer Sendung finden.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 987,
+      "output_tokens": 801,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4093.0,
+    "prompt_sha256": "205a3774dd0fa0cd4ddbbaff1ca96793c7ceaccbccabd7b2b88fab457b978537"
+  }
+}

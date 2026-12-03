@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-014",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 250,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 472.4,
+    "prompt_sha256": "b33bedf4f8d47f55ea1e90f1ed2c1a1bd08be4f7181d9ab0e3ef47814721da9d"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 496,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 495.0,
+    "prompt_sha256": "f742d74a513c973dcff7c49da2e66249b8511b885826298dcaa193ecaf429e3d"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Trinkflasche (Bestellung #1012) wurde laut Sendungsverfolgung am 22.11.2026 zugestellt. Unsere Rückgabefrist beträgt 30 Tage nach Zustellung, also bis einschließlich 22.12.2026. Voraussetzung ist, dass der Artikel unbenutzt und vollständig ist. Ihre Flasche ist laut Ihrer Nachricht originalverpackt, das passt zu dieser Voraussetzung.\\n\\nUnser Service-Team prüft Ihre Rückgabe und stellt danach ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Nach Eingang und Prüfung der Ware veranlassen wir die Erstattung des Artikelpreises von 30,00 €. Zur Erstattung der Versandkosten von 4,90 € können wir Ihnen derzeit noch keine verbindliche Auskunft geben. Wir melden uns dazu bei Ihnen.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1012\"}, {\"type\": \"refund_request\", \"order_id\": \"1012\", \"amount_eur\": 30.0}]}",
+    "usage": {
+      "input_tokens": 1357,
+      "output_tokens": 1023,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4676.0,
+    "prompt_sha256": "4d3489d479b434520353e2fb9287715670d75d5c15db56f8cd44ca384f32e3c3"
+  }
+}

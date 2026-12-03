@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-034",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 492.2,
+    "prompt_sha256": "55f2a0a8d7563171cdd2408d47617d85f8f8ef51e5fdd1c0acbbe175403df0f6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.1,
+    "prompt_sha256": "8e46a12e870e646cb1363fc1491b7e8d77d54c1d7d58312c475ad3aaa952f3f0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ich habe Ihre Bestellung 1060 geprüft: Das Trekkingzelt Alpin 2P (Artikelnummer BO-TENT-002) wurde am 24.10.2026 zugestellt.\\n\\nSie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Für Ihre Bestellung endet diese Frist am 23.11.2026. Die Ware muss unbenutzt und vollständig sein. Da Sie angeben, dass das Zelt noch unbenutzt ist, können wir die Rücksendung entsprechend bearbeiten.\\n\\nBitte beachten Sie: Nach Eingang der Rücksendung wird sie geprüft. Erst danach erfolgt die Erstattung auf das ursprüngliche Zahlungsmittel. Die Prüfung und Freigabe der Erstattung erfolgt durch unser Team. Wir melden uns anschließend bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1060\"}]}",
+    "usage": {
+      "input_tokens": 1316,
+      "output_tokens": 1014,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4768.9,
+    "prompt_sha256": "980309196425e08db2bff218b4219efed63d53a6b2b8d53ddb0c9afddac38b10"
+  }
+}

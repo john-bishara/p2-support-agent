@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-034",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 598.9,
+    "prompt_sha256": "55f2a0a8d7563171cdd2408d47617d85f8f8ef51e5fdd1c0acbbe175403df0f6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 506.6,
+    "prompt_sha256": "8e46a12e870e646cb1363fc1491b7e8d77d54c1d7d58312c475ad3aaa952f3f0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS+QUKEAgUGAI4AUIIdGhpbmtpbmcSDH2yVylJloOgYsbJChoMl2205OkArIVa1PZzIjDEyT3mzr1jwCRpyMjciFThIdOnAybs+ezZ8obNgt8Zc4TlVVedsvu6c0RNR+gWcXAqlgVPJLznjNbl5ZTy+YZoP4zvbclOoh7YJOH3Okw+gYEXtZB8302nH6J5KKQCRLlTvZKu4d0uBn1JXsJkM1t/o41Fc6TzUrw8TDKBE98EwUJrPKxY0ERXVjG8jIixj0yaUYrGfFd0eixLx2ZAz2AR5xKk9iCsCJI707z6+UvXWi4cQ8BTOHi/cUdCSZNDzyFF78U/OKr0t0G0wbWTiDGroi+CLzZZa9PW9yw0S29p/rD00FTKNGK7JaFIFD6BluKjsZfsFNxrh7Zwh+sQqLXh22/PWrwRkyt2yeWEDIHNeHXDNU9m7Dck6M0sZKfVJ6ImURqlmMx9ICgrb04lTWjOhXC5If6vsvFN7R1c0wOhZVDlYFhXaYANaSXqB0iQWI0pxLBigJ5cm4Pv+aAs5JylhHGkOLrNc1J6bJH61SGGAafcM/h0T9HaJ+7Inp5o002C0t73v3Co+UERjkmzEVnpB0xT4d+fdJbwLYSMzyC9pOHSXG0h9rXGwm7e12/GBwj3wvSEbWMyv2SgaxsYt7p4+sXSzHEN4cK2WwYI4JtTWN+9k++DgtskJ7PJimjc/CHMW8KILOHIeVFaundWscTVO8jbChiffluSedQBB5zDqf/bAtmh4XbM+0PPhDVKyBSJP3hyqXWlYDbiCqtq3QlRXcBxztH7J3sCbFBsv9iehdqc+nF48nql9FFAlrjoLHp0DQIjrf+PHmbE48KwkKZyaeR81OC4GFtud2crP0FCgOufbGBC64O+kovxfa7qQ6PBg4wOW/KenBLn49fd63W8tbX5HEI0LnXNGlIQLXqVzmyHEfrtpw1MCDv70ryibbiXs9W7j1fVKKhVkvAszhc4CwYDokh0snirhS8LfHpBfkYy3OdGHjnnVRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01EbMfMEsh9tqosZzmTEz59D",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1060"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_0135cUf7uqGiMbCtQaiXYNen",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Rückversand",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1345,
+        "output_tokens": 188,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1127.0,
+      "prompt_sha256": "9ab5c69fde616c276e9b98710e03e75f7289b0e567cfd364993b5a1bdc8af69a"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Gerne unterstützen wir Sie bei der Rückgabe des Trekkingzelts Alpin 2P aus Bestellung 1060.\\n\\nIhre Bestellung wurde am 24.10.2026 zugestellt. Artikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, also bis einschließlich 23.11.2026. Die Ware muss unbenutzt und vollständig sein. Bitte senden Sie das Zelt mit allem Zubehör und möglichst in der Originalverpackung zurück.\\n\\nWir stellen Ihnen gerne ein Rücksendeetikett zur Verfügung. Sobald die Rücksendung bei uns eingegangen und geprüft ist, erstatten wir den Kaufpreis von 129,90 EUR.\\n\\nBei Fragen melden Sie sich gerne.\\n\\nFreundliche Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1060\"}]}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2078,
+        "output_tokens": 788,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3782.3,
+      "prompt_sha256": "6f2c64d8f885b0b170dbc318f899761e4eea5ed5495509363e718e29e51232c6"
+    }
+  ]
+}

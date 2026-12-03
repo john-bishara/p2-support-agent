@@ -1,0 +1,174 @@
+{
+  "message_id": "hv-098",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 199,
+      "output_tokens": 95,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 751.9,
+    "prompt_sha256": "ed5fa2a6f3a5a79a987a564b99271623274c3f1bba1f1a9ec712c11a56b1ef7b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 445,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 535.6,
+    "prompt_sha256": "c14ddf30ad95295b98007c94117a142513e73f6d213777bac1b6ae6660656c2e"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQStQYKEAgUGAI4AUIIdGhpbmtpbmcSDNEirsV+9jIS8gbNlRoMceg0t8JCF9qdjY6zIjB6Z5cK6AqJ8DNbdZGqcNKJn/Wzx0tU+9aJc8ADxtCXH75p+3IA7IVZULe1o8MhBe4q0gXvhY9f3Dw2qZS+YKEyrofcHAuIQ40z+22tj6O2aPQCvf79O08y50kIv08NsGTy1CLituRPMSDoi7t2fPePsSAPGJ+qrEjHnYWEF87or58vp+9e5Io2zdP8hyYgFiLMBNrfNu1gp21/ad3unoIGV3sdxnBpyqjq2jA4Wcttg82hgMZ1F8s1cQu5uXEzvtZXqmiqR911G5gR3YNfTUtuUA013knviA6/iDxIOKTYnGXX4P0UBP69QFX/n92mYEg9KhyOIdKbRAVaVaQA/NRDA7wrxAsSDjA3euB4V/bG3oT/L+QrPLx2P7fENUN918uuLFqQ/TrmIjY90AjHK1ExODBZstuynWlyLcc+RGtZnaQc7i5kF7MkFCkZsQvPkAw3STHVIrtfHjfih/LqNCu1RdHWQ+RzDkqJucKOOfvxUHahCmBHmgWYql91TN838rGKGOuDQNw9VXhzoh4jerdJ6sw0cxFN1CFpW64LbpWjQRq3Y8sM0j4H6j9KkfZzZYl0DMl0JWyds+jxcW1y/lmKy10uhcDfzL78+oQcYRyMVO5t/eM2o6GOURAODMj8zmEMNRZJzUjhr1J9s9cACpdFKnOBPjrlHkEFeTeYBaxyV9SaeXGfqoWbijMh1uDfhrZEhyiIZ2X76P3LCpDNHITAm+frZzvQM4K+agH1D4hIlgHk4vXdFDcvDfgzIcKijM33gTnxqki4P1nTR7akxwfl6KCdwRIzRI/IydAVKM5fEiN3ZKF4vun3tgiWLIBuW3j4ha7Hl8/HrbGib/peaB1no4lMXcYaSrs5oVTakQAwLGpBhcq/MyBKeLwaWCBEQyuEVMhJ8BGl6lH6ZQfTEZmelaNpQ/awjocXoCqOadHZx3nktJmzjdrz+d42PDl7IFbH1g2VInPjVHHRauLJZgDzwSdxtlqUD/L+sXUoZ7OHrH4HwKTgwL4u0tYiZrcg7+5+DXq+oRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01T84TonxaY8SMDyCf5UxnsT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1051"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1322,
+        "output_tokens": 129,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1298.8,
+      "prompt_sha256": "9a487926771cfe75e5545963bd585ad09f11d431011fd733367108021d91b723"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01HxaZHsWLk8pMtSHCM8XB9K",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-LAMP-024"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1670,
+        "output_tokens": 56,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1918.6,
+      "prompt_sha256": "4db28e02ff5f8708d9a94376a35b4d0f65f9d20e5add73df4cdba9f44c4b3e1c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS0QYKEAgUGAI4AUIIdGhpbmtpbmcSDCj5NaxqlPPDnGUgbxoMrf9XnG05S/RiNk2tIjD6mRs3kqiEFErtx0UAvmv95+ikYMWJ+9YN+FIo7jxQNAwpBZZcPDF1CCRG25rQbEQq7gXqseSqEOdPRoBvZV6zb2wfzjEEBQli8yy4LDGH+yV8G7R0CTpk1XQl6yU+ytUUbAGN6hJAP2fW6JZytFjiEtGGYY3xHiKItrWi5bEY2Js+JTLLwxGCSajjME/7Q3aNl1AqyghUmqidO3VNx8iHRr3yJlHcUCIwpfT5oRybYHiJjWmtc1e9Ii9fMduxo2G3gksdzpa7CyM+3dCxLxa+IT4SLhqP/uIsU020CUqC8iZK40nZI2dmK0vRevcFFG/1CITR6J97BhC+OmxG5h347otwLVGehqup6W3JLNa8Z34lDbKHtc0TjXKJpQD7GCq7Yay4Hs0ZbDSPeOJAzykOI5FtxPUy903cS0+ZvJXQ83uiRBLPbV9m61qw2HiBJZc8WEmm1WVXjWEr+edTehlebOS1D+4o6JGaLXzcDgwBvCZIjByuqmqRgr82tIWfq8+PpEtp6S66wzdg1NyAcJW+SO08p5iWAZlwfswJq7tIH76cs2IBKRdSJ+uhhzlGcdEz3T4k+tSlQGOccAJs4mIPw05iicZhVSFFLeYcNmfcyZndAXSByoc5C13sjORH4T8PET7iJ5eiyhryB61oIBEWhZP8CsQaHvR1aKSkmuMyrOX4aCRuZHIZAGu0EP4CJbd78UQbl6UD5r7dZ8d4RTE4D1EqMzRvP3SQP0IRDMlvzYVGWbkYgvsJ6JjzefHSIGjgKkxL1hzMDKXc3QWEEHXgOL0jGIrBQSnGjFf6FFB4kS+P4IMSDoC0aUv8D/GQsP/gdXVWlTprz/uSkdrSkor3Z77RPwje5lXAYkDsF5ecGBOuDcB7EZMez32ebiUtCGsCpCvT+UxthDwQ7AesbJDISauvzW8xLqtxBSWgCJdTMDAzueSPkdKpHwXjxLq5Zd508r58Fh2Xt6ZayrwH6YLfes+1WofUPIhkGtbQIh1SItCWZLjbr0bnRVKrbkPkEDHQpiB8JhEa2NcfLCDh896VNr+enGW50vePRYtmRmP7JtQYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01VdFusMgvQ3ZbszCHqQBPAy",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "order cancellation out of stock backorder"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1855,
+        "output_tokens": 118,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1614.7,
+      "prompt_sha256": "adbb1d6ce4f7b43126941fa21e45e30c0cfab8afca2b6d7553c3394a1f96f8c1"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSuQYKEAgUGAI4AUIIdGhpbmtpbmcSDCw9ZPa5DYhlFyxl0RoMxeCPj6w34go7C7GHIjCIhJH99M7dfMIK2ZvEAvC7/2Q6ma05PX31m199rjnZX0dMj0NceeRakRYOJtmRubAq1gVwS6RX89gmcSmCchCf0WGBWXDO705yTs7OVC087W1YUq0O0oGb6jA61SqyDY1RtC97X2z9vSfqorTHhCeUPL9KzrLKOwMQKaUmtI9ZC92RKGHW0PnT0/c/H5sHIpxhH6BXG3qdTUPBzwqE47c3C7So4tD929LAtWhSAoQdSXNx+3XDquiNXOOB0xQy8sgEuOdo7j4RiXPz2g9zUildkPnksLDV30x+s2Ad5WezlmA7Rz9k01zpLfR/9PaT5y/z1f1MJWj04LYe1ITuMbfgX1OdiQljr3PYxi3WPkl/gDnAjtUQ1ZY6TO33MOXXI+P7kX3aAAGwXEWgiTGcUU5F3Ugtc/D9vZr7uazns0L+SsOgcuN57quUxHrIUsLARGBmXrA/OQOGq+2Q+3F1W56w4uOQQrGdkZI0AncUTSguw9gG7CPM1C5r4Tk5b1cZOpJgbCIz8242Vj/t9GnbOw1zzHgtT1v1OQTt4CL2WBjpfaqqvOm95wUidBwuZ+FvVEl1gT5lHhukH+F6WwasaTv3sHBycx3VzBjiv9izaJ6skEYL0xVHkWZPxbiwOOOK3o7ckaS4Sj9ocpo11byE1LkXgBl1ujKTjt0KwZeqQG5yk0JiNz+TGd8X8gDpvGrWpAYZ57CYv56ax6khT0+Myc4ZxvtjDz3ExLGSr7Ui71IjtupNoAHAAToMqGdE6FfsG4TEIoyqw0pFmaVq1RKvxOIztHDIZ0lvPIASfmnRjMofQkul4wVpwkmp3170FnX7xtPu37NU8te5YAMwKbWTFe0xVAT/6LVBD0PFAEfkZn6fbb8KWK2UjyZaZlbN8UjYnIwMvyoC1kjwEr6G3Vgw9w+JRez98chlh64vN5APRuwIwhu3/9HI5jQPN7AdJFXzuxB+Rhk3l8ph9fQuCnSu0OJXutBFrnpS6Fou6UitMdwp65MPInvzSOfIUdl+QUUphkcZGRmJHDMbiLsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01UsSWdoADngFppkjvmhGt9N",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "cancel order before shipment"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2216,
+        "output_tokens": 98,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1572.1,
+      "prompt_sha256": "53a91c788524cf136dd159aacf29a5eae4dcb598cd0a9dd49c4e80fb95c873e7"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your order #1051 (Headlamp 400, SKU BO-LAMP-024, total €29.80 including €4.90 shipping).\\n\\nI checked your order and it has not shipped yet; its current status is \\\"processing.\\\" The headlamp is currently out of stock in our system, so we cannot confirm yet whether or when it will be dispatched. I don't have a restock date I can share with you.\\n\\nYou have two options:\\n\\n1. Keep the order: we will hold it and ship it as soon as the headlamp is available. Your order is not shipped yet, so there is nothing for you to do.\\n2. Cancel the order: just reply to this email and say so. A team member will then review and process the cancellation, and any refund goes back to your original payment method once it has been checked.\\n\\nIf you would like to keep the order, we will also let you know as soon as there is an update on availability.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2574,
+        "output_tokens": 590,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4229.7,
+      "prompt_sha256": "bc81bcc7fae1b85b7e46a09f92deaefc27b84135694695fba0db60d0a7aa0c25"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Hold the order and ship it as soon as the headlamp is back in stock (keep-order option)\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Inform the customer as soon as there is an update on availability\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer can cancel by replying to the email; a team member will review and process the cancellation\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Any refund goes back to the original payment method once it has been checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\\nNothing is paid out automatically. Every refund is approved by a person.\"}]}",
+    "usage": {
+      "input_tokens": 1559,
+      "output_tokens": 1049,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5346.2,
+    "prompt_sha256": "7bb6b44d80c41cd822c82167c7d35e875c214edd88334c62861f70ae84607d24"
+  }
+}

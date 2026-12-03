@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-002",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 188,
+      "output_tokens": 67,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 789.4,
+    "prompt_sha256": "ea886a96f88ba65a8825af86068c0258f656ca60695e20e07ffa4158551eab87"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 434,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 469.9,
+    "prompt_sha256": "521cd40e857aceb42ff54ecdf4103d072637156f41a2dff3294dfcd783f870fe"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Your Tour Backpack 45L (order #1044) has been shipped with Beispiel Logistik and is currently estimated to arrive on 2 December 2026. You can follow it with tracking ID BL4410443572.\\n\\nPlease note that this is an estimated date and not yet a confirmed delivery. Standard delivery takes 2–4 working days after dispatch. If the backpack has not arrived by the time you need it, let us know and we will look into it for you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1095,
+      "output_tokens": 524,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2842.8,
+    "prompt_sha256": "73256fb75807df12ca46983e9a443f9e600082b8e8ad816c3bb0c09194c23678"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer they can follow the shipment with tracking ID BL4410443572\", \"supported\": true, \"evidence\": \"tracking_id: BL4410443572\"}, {\"claim\": \"Promises that if the backpack has not arrived by the time needed, the shop will look into it for the customer\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1219,
+      "output_tokens": 589,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2590.7,
+    "prompt_sha256": "decc59863913d4746e8b59827e8c1f019f69f1a56cd82adf6d0834d5a75c0b12"
+  }
+}

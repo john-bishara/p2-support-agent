@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-100",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 211,
+      "output_tokens": 197,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1412.8,
+    "prompt_sha256": "5f7e2d6239ab21ac27a5ba1797a39b502c0f1c0fa5e088bb00208273cb8e6ab6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 457,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 550.5,
+    "prompt_sha256": "961f7368b0abc6f0ac87ac30efa6a7048f7c72dd3f43ce6b9adeff194d357298"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Bestellung #1055 (Trekkingzelt Alpin 2P) kann ich Folgendes mitteilen:\\n\\nDie Bestellung wurde am 28.11.2026 an Beispiel Logistik übergeben. Das voraussichtliche Lieferdatum ist der 02.12.2026. Eine Zustellung ist in unserem System bisher nicht bestätigt. Eine genaue Uhrzeit für die Zustellung kann ich Ihnen leider nicht nennen.\\n\\nDie Sendungsnummer lautet BL4410553715. Den aktuellen Stand sehen Sie auch direkt beim Paketdienst Beispiel Logistik mit dieser Nummer.\\n\\nSollte das Paket bis zum voraussichtlichen Lieferdatum nicht angekommen sein, melden Sie sich bitte bei uns, dann prüfen wir den Fall weiter.\\n\\nViele Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1264,
+      "output_tokens": 661,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3054.8,
+    "prompt_sha256": "a8ff952e5ce6563eae386cba756922cba3a9319a8db8e956cf8bc5b4759d6f0f"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer to check the current shipment status directly with the carrier Beispiel Logistik using the tracking number BL4410553715\", \"supported\": true, \"evidence\": \"tracking_id: BL4410553715\"}, {\"claim\": \"Promises that if the package has not arrived by the estimated delivery date, the shop will look into the case further\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to contact the shop if the package has not arrived by the estimated delivery date\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1524,
+      "output_tokens": 960,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3855.6,
+    "prompt_sha256": "06403b5e7c6a71ba593dd16743fef39c118744c3618c64abba26bd4255a45128"
+  }
+}

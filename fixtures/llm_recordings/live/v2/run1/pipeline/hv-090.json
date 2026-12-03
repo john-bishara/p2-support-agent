@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-090",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 298,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 922.7,
+    "prompt_sha256": "58e09486a4487422358cb8c7545cbd0cf8abc4ab7491d73f74bc08cf0e0dfd53"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 544,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.4,
+    "prompt_sha256": "83b41598097e9f7a04e950ce6b3ce6d08654fd4091ab9b123ce53b9889053d1f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message about order #1031 (Rock Mountain Boot, Bergstiefel Fels, SKU BO-BOOT-012), which was delivered on 15 November 2026.\\n\\nI'm sorry the boots are too small for you. I have passed your request for a return label and a refund to our service team. A return label is provided once our service team has reviewed the request. Returns within Germany are free of charge for you.\\n\\nRefunds go back to the original payment method after the return has been checked. Nothing is paid out automatically, and every refund is approved by a person. Once the return has been received and checked, we will let you know the outcome.\\n\\nIf you have any questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1031\"}, {\"type\": \"refund_request\", \"order_id\": \"1031\", \"amount_eur\": 149.0}]}",
+    "usage": {
+      "input_tokens": 1323,
+      "output_tokens": 629,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3007.2,
+    "prompt_sha256": "fbbc2b98e458dd8c141f43073f0cf2193ee8c9de7a208190e0d31bc1d41d2bb3"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Passes the customer's return label and refund request to the service team\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"A return label is provided once the service team has reviewed the request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"Refunds go back to the original payment method after the return has been checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"No refund is paid out automatically and every refund is approved by a person\", \"supported\": true, \"evidence\": \"Nothing is paid out automatically. Every refund is approved by a person.\"}, {\"claim\": \"The shop will inform the customer of the outcome once the return is received and checked\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to the email for any questions\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1279,
+      "output_tokens": 987,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4002.4,
+    "prompt_sha256": "cf1b5478532eaa3ae0778c2bac53a5665d995eac326a168fbbbb567ac86db96a"
+  }
+}

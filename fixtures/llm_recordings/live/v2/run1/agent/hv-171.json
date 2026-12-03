@@ -1,0 +1,116 @@
+{
+  "message_id": "hv-171",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 196,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.6,
+    "prompt_sha256": "b26b152f9628e976193ecaead12697d69aaeba9bc6a3dfb48558c3a553a0703a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 442,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 459.2,
+    "prompt_sha256": "c1229dc4ea839b69684cf0ad0488ca490548348df1e3fe3ebd55aa4a46e6d9ad"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSiwcKEAgUGAI4AUIIdGhpbmtpbmcSDMdjdGmM+TVYG7B08BoMONUAdKXxRsaQW9VyIjBMYcv7d/p3X3hMhVUsmE7snC4LfeDs0wtZdqEhs6uCNbarhCbOsEvzGqhY05B7UOwqqAZNG2cYUGd0Jp5ZOvC1XzE/lhx1+5z5f3D5IAWH+6MWsdesDX38oD9OeljTSiSboTRgEgBYz1mN/Hh/FGV20y//XE2c85Wlxwe1jZPET7TGDrjnPOVT/R0rdi/ts/NiMywLIr4vvrjshE4vaYJVN/Tgn+wzw0VgzZA9W14lWYxIBvOSR2oIL0VG6raQv+UzYhbNzQCmJ9wEX2fiy5XEcO2QQDdAY51fLK28vIJsaQB0RaBOq4kVOC/HsnXxQfPTVWQmHKw+uHS9b2cgR6GYazIFyrqWuuReX8JKuN4JLDZ6usskNTE5JFgXs+yLv1H97R68Yl2/XV3rafrg0p0Ls4iyei8+gh1I8FiEaWLrMwWnTjer7UCFEPfDOYB69f/eLCYY76ggKnQStyJrxVbyEAgEkjUA/Pu0U4baJHlnW1XAFOW5kKmATb/D4z/EKKWyVfvyHhAL30a+KlqPhGogKA7Ob2Bl5yfrOv0JpVQweoxcDP86JtcWQDhxy3bspR7dZ25W2B2ur/qm6378klnrOnygNJlXXt3C3gcwz2i4qxB/XHxVBvB2v2is6dIt1+xLG8SQzXeI2M+2W1YHStbjlLiBpIOchV/vdRmDLvsJ/PryHBCj6tNtXhV7mrw3wdLaQxJdQAG8vhG/ESck6T8HEQ6Qg8IFOg3Ehz2GCPbobNaJfdlxSU78Ca1/4T63Ru3HqRkNf4xd4LezCypOcmOxEGcYKhAPYrRFB+w4D57oy+QxOYwUJarm4fdQbYPy+jdJ6FmKxY9O2P7/sDI0VzYFuZJ6Buofq/DSB4UEDr43iF8ZIewI2X8FAURDJbkaQwdGtRhCz8QEYOeXiNngXd+NeOExEFqKFTfUVbHczNptF2VO73ANRVATcLTlguY9H2Llg/Ie7U+oT2eZq9qpFIFeHMC/9L44b9OOVa38Yepg2ujm3f5XwoIUJdm1U0JiJFwf4j4lWaYMwZNXu8jpzWwV9GAFWXPhUCfkFvByO6rMx87cIaGAjR99mcfCC4jJks/g/eUf6y85JkhK2xbJqH2y+v2dcPuGZhHGq+Ow/aySU5k0z922+A5dNtbNGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01F65VeTFdA2aJiMZV1khpDC",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1047"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1319,
+        "output_tokens": 158,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1311.0,
+      "prompt_sha256": "7670893e27ca353a73698d438a5969a877651dcf820620f90790db77a49674e1"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01KZL3WxGKotMmC6zNTr1rLE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-BOOT-012"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1723,
+        "output_tokens": 56,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 741.0,
+      "prompt_sha256": "0930186281cac73597ff203c3e30aa72b02e8236894edfeb5ce754f10e197f3f"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1047.\\n\\nThe Rock Mountain Boot (Bergstiefel Fels, SKU BO-BOOT-012) is listed in our catalogue as a crampon-compatible mountain boot. Our product data does not specify which crampon types it works with, so I cannot confirm whether strap-on or semi-automatic crampons are suitable. I would rather not guess, since the wrong crampon can affect safety on the mountain.\\n\\nFor a reliable answer, please check the boot's sole and compatibility details in the product documentation or ask the crampon manufacturer which binding system fits your boot's sole standard. If you tell us the crampon model you have in mind, we can forward your question to our team for a specific answer.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1914,
+        "output_tokens": 574,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3684.0,
+      "prompt_sha256": "e02182dc29bdbd163c9a13334601336e02885fca2e715d06b8d6928162aaf63e"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Offers to forward the customer's crampon-model question to the shop's team for a specific answer\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to check the boot's sole and compatibility details in the product documentation or ask the crampon manufacturer\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1114,
+      "output_tokens": 415,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2212.4,
+    "prompt_sha256": "5b970ca819bad6b5cf9928de963c06038b1ca9b987b6b9438fe0c66efd2ac2ad"
+  }
+}

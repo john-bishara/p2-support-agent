@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-116",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 486.2,
+    "prompt_sha256": "b08ec738841cf8227c5ea4dff457ac8b487352f0e3605a7be40230cd60ea7ad6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 522.8,
+    "prompt_sha256": "756f14ffba8da31b2db66f6b5247a61bafef808a2b2fc3b3f3f128a3fb61e6a7"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2AYKEAgUGAI4AUIIdGhpbmtpbmcSDLLAog2rbfhH/eLTdhoM6rPEDf2dhUF+NV/uIjAVphZqkIjF+EMWyCMNRx8jViMu3asTleBFQSa4wLG+Q3vtBfN+1cUvhkzUYB47jgMq9QXxBRK2F9SGxzjA/FCOGCqc/omvHkk3nW5uGd0xc7UNgUhczdh+y4rmDhzIn+41T3lSxB5p75So99Q3uklvvxmjW1a10JFQFDZqBZOnbQWLF8qQlf5lZt1lSbbvafR4SJBUz3UykOdao8VodlcqGj6Osuo2Yh45O9OD8MjtvRytdjF9lCyqCajUc3yefK9RN9cPKzPV5XeNlq7egBEGxwGntpyjzYo8QLSB6BWC+4LU8NkYvsnf06Hxx0EizVdb2JCc975+AhQ972S4a/lTPhYUPzhhoQbNR75MfI307kv77FXi0hT/iiR5BkcmuRxBjl5shNGvfCf527K/TSkT/2axr+0hWtNg01xOszCRseb3CTNGHOUHg9HFXbZ31ljGw0Qx9X8ZbKsYwOnd2xc0W5bopPdg64uPii8OUDelnikiKzTLH01hTgWZ4fIJgzjXgkLC8ceBuPXZUXDprhd47N0Z7qifpP+o2U46mGtuarLy+FXoV0lkxEPAthEiksZyvCUDjG/3OopJ1xhNYq5+qbsTKcztfLGrAUJLalPjnSjSnXApEOTAKqo6nGDT4LW2R+nGc/7WNKihfqSOJNumoCVFSqm8MX+gEdncmZvHr6F8Dd8jD2dMMspakj+RuTRyZPXGGyVccJoUJ0v2OttJI7WVuvc9djoeYRW+MpeOn5uPbhINkg2KkLl3HRQ72ZG+Hhda4AzUKxEVoxnuXVejsxcvoZv978zZ14/enxxs0w3kiQgyQoExBWb1egozkL7xNSar3tVG+GIzgtl/6qFy45FtFIOeMgNtD6yECY9KdejP8JHzlMV/1yu8WS4ngsEvw9T6cZt1gaf5nXkQl2JBin6JAvw1JSVuMJ+ZnleQof0P6uwKpGj2kegPM9Woqkqt9dBIhGBgPgG6vgMYC8+g8M5YYImi9/fsYwAiy0nXP42sOtwyQ5pxYVNCKotUngoofj9TbzRFxTvJOzfLb0qVJWlaQKs2pj4DLIPfSeqbVLYdZm1C938GGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AHNp8CterTUv1h4RmphXAc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1058"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01JEv1qmoBp7wHiuDyysi6hP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "partial refund for damaged or cosmetically defective item, keep item with discount"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 207,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1260.8,
+      "prompt_sha256": "b490cf1a96ffc39871d5538ceda8377782429a0fd86e304b4ea833b96a3a6481"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for letting us know about the colour mark on the Kids Backpack 15L (order #1058).\\n\\nUnfortunately, I can't offer a discount or a percentage reduction on the price. If you decide to keep the backpack, that isn't something I'm able to arrange.\\n\\nYour options are:\\n\\n1. Keep the backpack without any change to the price.\\n2. Return it for a refund. Returns are accepted within 30 days of delivery, and the item must be unused and complete. Your order was delivered on 3 November 2026. If you choose this option, please let us know and we will check the return details with you.\\n\\nIf you have any other questions, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2101,
+        "output_tokens": 662,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 4126.3,
+      "prompt_sha256": "60f3369c8893ad3be6bb1c8c7a3d63196dffd04f6450a33096d6636d2d1f1480"
+    }
+  ]
+}

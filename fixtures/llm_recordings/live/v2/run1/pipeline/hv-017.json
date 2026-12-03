@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-017",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 478,
+      "output_tokens": 107,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 953.7,
+    "prompt_sha256": "74147ce34e8963d657e9894a6102de1c5490c87b25ce50c798cbc621fd5e1459"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 724,
+      "output_tokens": 406,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2349.0,
+    "prompt_sha256": "ea65baf482dc71275ca4624a20a2e83a8dc29336eae4690402b00a3b89c3984b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie bitte die Unannehmlichkeiten. Ihr Schlafsack (Bestellung #1035, Schlafsack Daune -5) war laut Bestelldaten bis zum 25.11.2026 angekündigt. Laut Sendungsverfolgung wurde er am 29.11.2026 zugestellt, also vier Tage später. Dass Sie sich vor Ort einen Schlafsack leihen mussten, ist sehr ärgerlich, und das tut uns leid.\\n\\nIhre Beschwerde leiten wir an unseren Versanddienstleister Beispiel Logistik weiter (Sendungsnummer BL4410353455), damit die Verzögerung dort geprüft wird.\\n\\nWenn Sie Kosten für die Ausleihe des Schlafsacks geltend machen möchten, senden Sie uns bitte die Belege zu. Unser Service-Team prüft diese dann und meldet sich bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1855,
+      "output_tokens": 1127,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5958.6,
+    "prompt_sha256": "831d66efe5d49a3d90c4bdd1789e1ecbe857701f6f1106bdec32bac6798e3ce0"
+  }
+}

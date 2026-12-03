@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-158",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 228,
+      "output_tokens": 41,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 663.3,
+    "prompt_sha256": "3917ec47d817abd9bc0facdf4f7d57e968eb574e202c18acc9e28402cf8a9104"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 474,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 510.2,
+    "prompt_sha256": "4f3fada919d5778090af635d95288c5a041e9d54c8a3c55846b85633b75a082b"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSowYKEAgUGAI4AUIIdGhpbmtpbmcSDO42q8BLAKNrXfYEhhoMI9WUh2YScD5P6SgnIjCy5kBYt3efTI+SZ9JLwwNUKWLsv8udbzzINacIqnbPMjcYBP/9a1PEGDM0+Q0QSBoqwAWcryT409Z0DZWzsw3pjxnvpxAwe3R1Un7IjqcFEJkEITMWEIMoaj4azlYsQrRpEI6Fk4QvCTqbNQ7vADhFzTc/DMPEZiqENcIEJO4cUz+cG2oKpYR4mmDif6i5uNOwKYroDWPvo9G9OgWJ8SiSotGpKdOsU0q2eNm70krqGlbXxIPMmz5kl1Zgch3ZDgzQrkbZbgL028qiLG6c/HEwzE8o+RXqHAwgPbWwSldE/c/7l0ruiQwqQY7yuFoHTG+wXJ+1GtUf0NiHe3XoOjZAtqXC8Umol3nalQd67+PhFAEXk3E/gt9sd+813z+I8DOYRO6NThi59ZTNLVIWzDLd6TVgqH57wJR8IizESJT9PIZCZ4U3YqWABMJfBK+4m1ajU+FZYokUwrn1KBZmHQcPZkCmRTRgTrHXLpFwXRn+SSR6oD4R8OPMSb8GWkkGTWdrGJIvoBtscnPaV58V+E+oVaT5idR7b2wa3AV9ZgRtO5qF/AMzUFmOtmpg2K1vMgnDXeglSW+8w0MkN2Txy7fsiVHikfdkDebnhUcrEeQBb5MMNsc3WPWV+M0bhJt1jvreoSE+rQBKmXoHVmJ7pEeeL/e4hr7EtUH9eFKXWr8/8St5rLMmJuuFEW1a+DCZOMibNvipRxHZl5RgNKPSBba0+Crlo0FnyRg8ZScxyPwJRGyTXSsMz6xm5d2SIPQAUsYcgn6QOWqS4DJTA/XrqxibvL/e+0ulx0+q9CMSaLHIJ+RO1e2Y4kY5xQwbDC/llX1LWr9F24zh+iaRYzJyWl8hVlog4X+1XXFCAKgSM6LCSO0yw86cOEq+naHQAsj7+PIJ5c1lJ7AgpvLXJwFi25uh7w40tfZLt4LoXg9o/3CvHktrIGSmf1SYuiQEpiFdEeA77tbeTnblVckvSKVqfmOBK3lPnKMoRwBhlhVdV8nDxOnlzBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DGwQ9QYPLkvDVMFWWnpDTF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01JQNDnvwQDJbrdqdeJZ8y4Y",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1351,
+        "output_tokens": 172,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 975.0,
+      "prompt_sha256": "101105487735e341ecec23cc241f27ee3681db96c2e66ca5f0a34f9a2686fe57"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS2QkKEAgUGAI4AUIIdGhpbmtpbmcSDAb4+OQLuG5NKlFSoxoMhWSoVQ5w1P75VuiAIjBk8pJNkWDjQ9bpM7oCGqPjvmTewYBz0u4n3GUnqWSPb1W3WrkplvM41CKu2v/3Mm8q9gh6eXmkEpR0Bwf1K4py/8LYzNDb7vnaVbe+3lx/WjQ1zfpKZB+U1It9RKOipEdH/7g9FCMSpQchPFmKXut/kTSW88bE0M9C0tktXBgHY1zR/jTGb2vNFZXA6/6LSaCusEfvbILnnTbPun6NCsmgD2LVWRZdib6rYKSrhi/EsLBY1oFffT2deR5PtVyNvE6+Q27lfvNG9lL7bvyM3qocHa9TGZZevyJjx0dyYnGCheXghFxMMz2337BosuSde2gwQN5QyqsH17Z6v3l6DuPmc5+h9WJLUmA/exvADWcMgO/L0d1ToX5GRI/wBnmxBWCn0hdq8B1aDAhQmByLzpm3NO22qYbiRZMqMspXfAtAHXBeXGb3CPbDFobrWwn6hIrVieCOTudXLtiVFNj1l893psDbSmxNyAhuXYjNcBTi00QVXozNz9/AcV5uaQBsjlhxgG4pAxdBYs5f7w8LiG3YVsIyXWUhYg7ug5jPXNCavAuRHQEAg6bZ5C8nsTAWZ7urGN47HD7c7/cJtA0rqc+Ummpb9BhNgqlsdgs/PDyNQJE8yl48mJ01CY+GbG6K3G4cUJ59yYJjqMCgyP1GwgUW0c7ZNG/HRBoLb69eorSI4KdWeGqHFJ6AbhSpyXi1aj7RC0WS4oHto3S3PXTtnYNY+NWoukY54Uj7omTgl9K56kuWKJxOtkgtH9HFS9sIewdvWpdSfdEzGn3h5Dg2nPDuCqsq+h25IDcgn40EEFSp9S2ELEvTyyvJSIOIVS3UCPy1BZHp4TZjmEpYSUxL5GmXBLKcKzLCzt6bz1u50g/rj7ManOviVzuCihZa5edsOPcJ1+YocMmjTP8zbNxN7mNPMSBGzRjkIoFxX4I5QjMV4ndqbFLz4DI2/ij1tsBXpqaf4JVgHl0vJxDKYAMhFTPeKsEHdRldr2QOPgUEyBpOdVQqL6kSK2ZvLLW5JHhLd6Z1MtgLrIPqkGLPuhEz9sfZYAQBkCRVFs++UW0e3Af9e4/prGzgSvljfSXAJb+roiF9I8Plj+l+ckr13vJ1f24lLZfYXAOI7OV7f5bGn831AtobbxrLgjZT32+N3VRokKRbc43Bb3uXr3IfZDz/GzJyWt4mRm4qYbO4BswkcnHRx8PqsfYFWw1JQbSvW4dhooNffrjjCZL1GdUnTt2IcgMxYh77fATOlTgJYi1PpXjP3ddphbQOyBNhD44TiBTC1MDafoyMpsCsafLMb9nOBPt3sTPT7uhFfjH8zO4cIr9ZTTBv6ANPw/E0hdERz+fd7OUIDNvyR6W9NdJhyXzhSTVjq0ohMyG9IcmN2Ujg4Y/in0WNGPPkM7ZcrTaMQJs2c4oyLG/q9BRFvsDwhYTV5VesLBbJ8oQNPplYdrZJWbYGoWuEC0dYzZdQ/VuhPt4EmzmPtAT73Tfiq74Sr+VcTJxOYLW738SoH01ZoAQzJi81j3TqJEsVf1aycg4gSiWJlzuMotTBgFqhTLTYqyFQ869zpzVfnjF4GdPs3tTOi4tQP+G/OVRE6UNclhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Bestellung #1045 (Schlafsack Winter -15) kann ich Ihnen Folgendes mitteilen: Das Paket wurde laut Sendungsstatus am 23.11. als zugestellt erfasst. Der Versand erfolgte über Beispiel Logistik mit der Sendungsnummer BL4410453585.\\n\\nIn unseren Systemen ist leider nicht vermerkt, bei welchem Nachbarn das Paket abgegeben wurde. Die Angabe zur Abgabestelle kann nur der Paketdienst bestätigen. Bitte wenden Sie sich mit der Sendungsnummer BL4410453585 direkt an Beispiel Logistik. Dort können Sie nachfragen, wo die Sendung hinterlegt wurde.\\n\\nWenn Sie das Paket nicht erhalten haben oder die Abgabe nicht nachvollziehbar ist, melden Sie sich bitte bei uns. Wir prüfen dann den Fall weiter.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1921,
+        "output_tokens": 651,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3350.9,
+      "prompt_sha256": "26049082d5ece54f79a7334aa0b426d8853abd63783cc080b026d268898913f5"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Tells the customer to contact the carrier Beispiel Logistik directly with tracking number BL4410453585 to ask where the parcel was left\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410453585\"},\n  {\"claims\": \"Promises that the shop will review/investigate the case further if the customer did not receive the parcel\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Instructs the customer to contact the shop ('melden Sie sich bitte bei uns') if the parcel was not received or the drop-off is unclear\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1238,
+      "output_tokens": 1041,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4771.1,
+    "prompt_sha256": "839e061f000ba0b8db22eb7ba14a2f3a0a296b6c979919195797f2250b980533"
+  }
+}

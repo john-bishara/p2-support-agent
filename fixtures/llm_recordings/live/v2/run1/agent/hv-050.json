@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-050",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 252,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 504.0,
+    "prompt_sha256": "f2f9cc928c1ffd491d36479b8069109bc9ef07414c118945ed5a0d366df7c219"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 498,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 514.2,
+    "prompt_sha256": "9bd3665a2a1a0ded0fbc1a8ba14ee2ad60faf879e375e12eb47e76e384de347a"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSigcKEAgUGAI4AUIIdGhpbmtpbmcSDOUSeks4VqCZZklz2BoMi0wUD56y30GkZVQxIjD2wV1ZY8IF3i1N6tdhbX1Npr0BnolC3EoRAlPxauVuip3vDPPtiVIOIEXiQQtpRFMqpwYUTFgISe8hUgTTyXIAvSHhLwDf3zMROP1r4SC16o0YOTWd1em6+LEyHK6fv8/+B5BJcG5vU8KUYyS4xp4qyBXNSNeepthw/wJ6bzxVww8D1q9EZ2zpRfwjkNDVOZooqO6aRj/HYRfHSvvjJKV1fLVc7RdTQDi0b9/VGWB5chuY6zydESxRz7IQOdFn2tLDs2s3FlHjebLFsm15O446BbO2lW57AclmCbwoFLKQxB1bfBzbi9X1Ock11P2tlo48tPWmIvwtKri6syFCQyAUKQw9RTOcpi/zOwp5yEqyEW0cy3eK2wvBCS+yAG87+UfjmdT2iR49phEacQL67RQmbFkJosYP0zqz7Moe6ecOufZS/glfN0WTFS7C9+XjlfzDbtvXCXDFmIhl1LRSaFLu9KKqIKsyRINh4IUmGattUudxiVGjyOrHwk4AwMonVPIpn9LJ3XVIh6ifQ1CgKJbbWhv6p6iW8Qpzj2tMlHcqBw2jIuK0gMVZ6ceShY0M+xPTvnfxiNfJcRkdDLMECEmuMjgAZZAHtoLbkZv25P31VhfoRNMSuexU0539D3zkZGyVEfsEU1uNV0LT0QRRsLnN4KzOKzE7Q2sIGLdZFRYGPD6dU3BsJjPNuSMh9+ITbUGfz+eCNZUnURE5G9UHP72bCkEt6KwrjJpNp13/4zmgb4f65/TvrS6Ff2vcCQEsQ5D7LqMhzKPPmJAgEdlpM9iy1tmuRmO8oTUK+UpTx1fQ9w2AHgdktVSRkYxme1TcWnCiOPka9OPdxmk0p8QxOu8rAfyTGJF9a6fBj/DVXbuGgwJ0k4r6QIoVLkH4qby0GQ0pt+Fo0yi9E6rlF3vEzueh8nBD7zwazFZmkSQQNUi/mKnn7XMYWCOXDZY5wXIoXU0uKGRRhp/BU3MudGD1Awqhw+TwwGhYdEENaErA0zi1WUesSCBv/NSZg815Kz5+XfoqxHjqA9ZVWzL9xAJ6OWGY/EKPbt6UmeBsbI5ABtR2kbpprUMaS9V0AUYYAHvTHZ2G5aOQUNQ6Onl7NuHn2Mzd4ji8uD6nz2BNtLRg5kSAuQVPQazBtSiIr9cYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CjcfXYWGc9Rg1gXRtmyjZs",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1019"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01KGX5r8ebiBzokiFCq1PiLe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Reparaturset Isomatte Reparatur"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1375,
+        "output_tokens": 217,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1171.6,
+      "prompt_sha256": "39b53c57d64d82ff0eeaa455b539050f9c6eb485d46aa4d2ad6b7ae6e8fd3b6c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS4gYKEAgUGAI4AUIIdGhpbmtpbmcSDBSgk9VR/rTJ4JuUBBoMJA5GGklssTALQpJCIjBkdM+imNhgJ1av8txaRNmUPHDgJ2LWYCmDxxGEwl0tkGSxBqRY1DtQeFi7lcsT9s8q/wUdCgprG8UDJmmITDLa32s5kc7jmlE5FxG6vtwvUiJEjAONaNJ2CNJzbEWEM2cV2uuyqwNm+oBcCMQK/WFyIiAvED1LbgQuVuc8rz927ZjhMRXSbzb3o6XrnITx9WOV6yjQdql3G/mCiZw6t2x+ZLBT+d2l/vWal9x0Mk3qL4D/BqPninCLXSO7lq5b0hJlIz4C4V4+iwljbOTmHC/XMweB3lp87uOwDxUpVVimBsZPOm6n1egXnifHEWH5O2ivcwdCFTbe4oJ9TjZIUrCJNdJ8rXYLG8JSRzcju+AbFYDN1yuM5j3jc+IHE00GkFBJyphdjmhdkhfdh1GFvFG4WxYWUyx6f0VVQ5tuGWuNCv6jn4TKzDsRS0l4P7BKvPe+/69PWmpAdsOLRKTGdtRuSUkJw9tqeIKUfqkY/CKPBOCMkVjVFXG+jQ2Gy0+JCVaQPF5p5NQaGnAhjwko4w96FoFtzRfY4vdLJ3c6l4QEY+upRgWS1YsjKBai+rMqJ7z7ph0vy2e6SGXx1XmXAC+9hezzCDvD1/GZv1Iw+LQeM87sU1E1+acL4999y2OUvyTK8zjvJMe2JXVpV7zNtakrne/IqN1UfkAl6AuusvqupmGMvawER95VhwYhoZ5SJnuQtly7ESCpa5oX9eS6FS+uWiWN9ja/sxn1ro+xXaieJkF5J8eDGMe2rQAawW95oEJxcBdSDY3UVNCJtHPEPuE80HTh5OX1BT2+J/NAGc589jXmY2naAk6z0qpgAYEoD1zPDgpIec/d22qou1qP0RbqJH6r0Ztq5zwi+xYYbqnDHz2JzVSmZiMOdal+Aj+p1tlUozyavAh8dUp+s6Je/Z7FJTEpUH7jCEEEYotwTqk/bLO6fVYQzrsEmm0rmWZoJVfk6YhPipvm96GpuACqW9IMpQU2U2UoipNRMc2tegZnEFp8p97wuzD05F1jjnr98tB1WD1jkzwMtPaXyj9F9Y8aqA6qdaaF2sc3vbtzsQFwmKfTbcjDxCelcxD5cAhFuU1WOxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JHyAnk5RhbzoN2b4wAJ4Yj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-MAT-015"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1897,
+        "output_tokens": 119,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 908.5,
+      "prompt_sha256": "62d885636d1af4134c8f5518ea41bb896abe118e441dd13a1cbddd0168904fda"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS2AkKEAgUGAI4AUIIdGhpbmtpbmcSDAG63RbzVOlZOqRVnhoM1yTkEzDM1WEz7K6oIjCA7djAaRs8LMrtmUQEDfMnvo8kMe86PTKIM0/sdUsMHx2KBbPS//YcTHk+hWqFxv0q9QgSwu2cI23Aj7UWvs4ArZEkZlTLZwJ2fOGzY0s6gXWjx0dnqYGpiCDx+iGDHMgoBT83956jlx08e/2eh9j3tp5p1vCNQ2W0xprZ1CpBSSJ7uc4mQl8bddhflsitgJ57Du8OY4/5QduL+7LSlVBaN9dtPS8KNOf0JzvpgPNKDsCwUFDCityuotF9OFcjAKQPuMOMvC7ls9bfcdowUcWG8uIJeiKFnL0zrYxiZAxU6bNZJEc68O0elG/ShlP3K9A0WiLv3r+QnwKlzorGXgdWYG/KmF0IiSkXJbrGAyirmLtuxJBg7G8USOeoR2f0ygNlQCBHj5YqHChy3Q50OuimH8xC19ylqJq63D6/V/zPcfl8+euOlfSKJl9eiSIGNIeFOqKs3nA0mkoU5g6+MBHQe4YoiXpEiPU3U6JzCXeiW2J9K5nZWwvj0DSeRsH47cn/6iGe0td21MPfMckM321FiS7toQc02SSDeMzzQT4nct4L8lf8XsZxu4XzMZWl69TeRmGzcwwJJs/UnFbqRXClA2/uBlZWYSUQlKPp6S61/24hWZ40axdwJaHRHarM1diK0qM9yvGhWZW0qlWYbhGCj1QL46p0zUOqaUjnf6i1iBur1ttSPN2IjZacDv4ob7Zigll6/dTWpjXHZ2ReJGCzHsm2g77/2EX5LnSrAo9+gSjLGUgdCgCGu+14H6RGi2SwUTyZEk+4f01ttxTqrv7t/y1QrWBzV9nFUyKDdeMQPlOls8IQ6WtMXjkHi0nxntrVPZMOpasVH8ACJ/1JJXeLN0DwdH5jq20vY5FTnEkFvZofUtmyqRsq7Bnidf1aDBvWj9s3Mcr+BYEhj74wV6FMBFwZTb03rRYivAN7dqSxCVHukGV7AjtuLpJZXk6o20fAQ9/dX0RWxOOvDaHh1K7zsgCLCBOOhvHjYNB8xDsnp0MWOOYWUVIVyAWrX1nJo2ixLgrlgOIVEvmEne5Lv2XGUgFt/HVECbw/LckGG/TpcY4znWs7IXRCxpD5kFHMmA3IrBX4ETaojn1k4OozCCswX+4NFOuEGa4/qyLHeBDzDKM3UXWOtrooufq4OAOEAiFAZ3O6O9yAPlvQKSHQf/bYngWa5UCzjN79cE4A6TrPS0yadr2ykHxcLt2OxFuyllBxCj0pGZIr9U7FCDIlQF3dzFAy0PoOezhkGVTS9aqiJOhrci8l5pTfW2TLEfKe2nFXHRgyuTo3UQfTzGnyqoeui3YVKwHK0ubJ5u5Q5OPz29pcQK9MBCYOYMNclBqA/Np6tHlEFfTGABAhnlKRDH0/j98RmlkdduZO1vMTFayNkljnZpymRQZ8hoaIwJ2Ol8BFVKKJKJV271wFc7gcsfaoscvVkzFghb1DWI3XdnFb1scSmAH4EJ6sqHCauoZ0FUpHaU2PhNKkSmaz1HNFZrPkZoTogbKq7uLF4dbx95NsAGsq4caR4EkJDLQFwyiXkTavHCk4m4nn94v5kyDIi3DFVKJ50sjKF+EhpGO+3YmC1UmmCQZa8WirGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01QXUWofwbs4dAUsivMSv5CM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether Beispiel Outdoor sells or can recommend a repair kit for a puncture in an Isomatte Ultraleicht (SKU BO-MAT-015, order 1019, delivered 2026-09-27). Policy search returned no results and product data has no repair-kit information, so I cannot answer from the tools. Needs a human to confirm product availability or a recommendation."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2160,
+        "output_tokens": 359,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1998.5,
+      "prompt_sha256": "130c4ee2373632f8eb41d3301fc4dea8dea070d6993a13b51ec719e7ff168b91"
+    }
+  ]
+}

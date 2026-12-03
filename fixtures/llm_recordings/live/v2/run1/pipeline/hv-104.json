@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-104",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 66,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 654.8,
+    "prompt_sha256": "881c75436f95adfd65dab8fb19294706a8cef8a38ed5c4468964e7b0af76a962"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 474.1,
+    "prompt_sha256": "ef151ddcea12be68ee427db322d6362026f222c0915f4fbc5fb0a0d91a1ba9b8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Sendungsnummer zu Ihrer Bestellung #1037 lautet BL4410373481. Der Versand erfolgte am 29.11.2026 über Beispiel Logistik. Die voraussichtliche Zustellung ist am 03.12.2026. Die Sendung ist derzeit unterwegs und noch nicht zugestellt.\\n\\nSie können die Sendung mit der Nummer BL4410373481 bei Beispiel Logistik verfolgen. Falls die Versandbestätigung auch im Spam-Ordner nicht auftaucht, schauen Sie bitte dort nach.\\n\\nBei weiteren Fragen melden Sie sich gerne.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1224,
+      "output_tokens": 525,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2465.7,
+    "prompt_sha256": "077232e5ab15d87cc414cfd5cc3bd69006ce8b2af7ed1f4699132f7398569804"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Instructs the customer to track the shipment with tracking number BL4410373481 at Beispiel Logistik\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410373481\"}, {\"claim\": \"Instructs the customer to check the spam folder if the shipping confirmation does not appear there\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 1426,
+      "output_tokens": 839,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3588.9,
+    "prompt_sha256": "1468dc96222e8537aef415b91dd3a23c7118e719ca56641331a70b6615ad7cb0"
+  }
+}

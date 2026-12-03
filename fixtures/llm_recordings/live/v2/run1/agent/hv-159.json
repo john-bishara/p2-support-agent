@@ -1,0 +1,94 @@
+{
+  "message_id": "hv-159",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 138,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1467.7,
+    "prompt_sha256": "86c81efa10334de6dfad922248b9146e714d8be6fc2be3cea84b7bb514190c66"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 416,
+      "output_tokens": 68,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 792.1,
+    "prompt_sha256": "e9bd425ea385bec56cb49567872cfed84cc0170492e81c696d86c34840d08153"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01PDjt6jLopGGRD4ibPTX9jP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1009"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_012mjmjbhUjZXV8pZbQF6GD4",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1009"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1293,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1326.2,
+      "prompt_sha256": "da5aacd860396f46c06202d14da681771e7f512aec71cb97060bd96e6a094ef8"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS9wkKEAgUGAI4AUIIdGhpbmtpbmcSDAShF5yODBLVYiG8/hoMh1n085UfhGnO5ZbuIjD5/jW6j7oaFhUxaJyHLLc0leq5lkjreiCmMQ6j2k6AekGyZBooHP94bdWLPZMC2lwqlAl8YSfudOCnfP3sDS40EXlrKGD3aP5VYJ3LYdW/NUst0WJN3jYyhqB1crl42+CQbEFGTm5TQQ4JPCKwawPOLQLwgZuTKZ1K4mYT18OH2eypR1mZHp6tJSQt0E2PccV0KY5KGK85CQb0/Wh8gz0GMZq0ChrtGdQy/atOPwSZ73mVW3WOfnYuoW4LtenXP8ROCm9Lo49B/8JqXJrKsp9pHQROjiRGI0KuzoQBW7dDmcCwKk2IcTg/1btVXDvwHV5wZBQ8pOLu7uM/LRVLFPttp1j47rAtK29z+7G7ZmWMqtKagB8b/aHawOo+v0OkZOjAQNVNTOE3R8tPCpsY3MATNWOdaP4sYEDoU7OAE3qU3JMmRrVVZtIH6jKLX0JOHCBIN7FhDcavZv73X2gJGcKQt7gB5CXp5/W1ReoPYOzOsbiiYEH/ZTCYqVs5AlkdJLMD4nCajZL8xXi4WJWJnq0X1eV7Fzto2YiNtwm7QKrGpAvOh/VFhpywRO1JCH+PhBwGD3HZ6DuRjdp9Sq+SIsNvMCtgphBflrzXjL00b6vKLv4Lj//IT8mXU93k5LaatEcjOxUiRM83GlkTLPzQAHxSXdl6+uF7Nw02v7G/q+HSnNW6LgKzlUMgrUjiRaOu82D+X4c5zAkWzoqH/OeVPBc2ixPmE5pt9yk2i+xUZKqKskVYf04iyFgLNHLg5Vr5lowCdfTYakvV0Ga5eFeAHVOsfom3HzzyrxatV73DfUa85zRSga1+maAOeP58WZMlY8jhIDNL9auZjqlKA3mIR6KJXcWDUfNO/2A2TSMd5TxxFj7qyUTPlNtur3Se+E8Ho6Nsa83mjCIqvJv+DeVi6Z7dkyNvVgj0hUOG7HGjhzXhValAPbKBuWy5Bfjs29XkSAKVVml9cZoq5E2QXtlCzuH7X0BEVgkYAkyvJAFHjNnS6sjEvlNgfjCo34vDqC+gMlmUcfVud8k1kZlWJhCnRI54zSiPhsGY5dfsOx5HpI2U7tTpWZ95dtpYhvE0ytCMooLwKHx41S+7LH9blUcE0YGls3mYtoqe34qR8gdG7uzbcU2xZRrYsQ9i7D3VGhUzHa6gvHnGwuPNhsnoqQIlsNo4pywg5BwBRYHbKi+LOwgtDHScGRNHQVg+w9YJGrw8rOSxTw/rBf7JEqAIt5ZXrvKkI+bygzjkLJHGufvHKGwI6gp12TkhePkT17VRr8l/UmLkkJKrvfJUl9tT5IrWP/SUpjgDLjZPDzr4Spm4i/STqdnQiGCaRI+PUQNQ1pcGzZw8I/B6erds9BPw8P0Vhsm06tE6XpBt7Zpht35VXGFWkUU6vZmxdYXjjSxmSQgHWYQWI2IU68MrpyPNGhOJnLw4zUP6pvluVXj4cCRn0qbT34ZzyUO10UgXA9hKL/LPPU2eGtKPiSe4dywDQGr3qiHvvilCsOAHRcwLDa4wDz+TRL5aztbb6cRsJxmtdoMAypyMig449IQsoM8XPxjfmc++VxAXfM5InCPMnyQd7NeqhuGmO4PXFyvqlE1TEbn23mDzuS79Q6fbpRRkxbY2y+5p6bVRDqhMdBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016wgaMP4VqkR76Vwny7arEE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks why order 1009 is cancelled and says they did not cancel it. Order status is 'cancelled', not shipped, no tracking ID, total 67.80 EUR. The order data has no cancellation reason or actor, so I cannot answer why it was cancelled. Needs human investigation of the cancellation source and a reply to the customer."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1789,
+        "output_tokens": 381,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3302.6,
+      "prompt_sha256": "c1edc9f35e1ccf7eb614fc214e5128dd34cd1d62fd2bf7392fe6e43b3172e26f"
+    }
+  ]
+}

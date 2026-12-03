@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-029",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 220,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 442.7,
+    "prompt_sha256": "e664c72feec6273a2d7ded8484c0765408bd315dd49912f4f2eeced397a26cff"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 466,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 467.5,
+    "prompt_sha256": "1ea805e93d77af97d37547554840d8d96dafe1a913b90bcfc03462e1b410ef2e"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS9QUKEAgUGAI4AUIIdGhpbmtpbmcSDOTV4v+2IndcUKJz0xoMmpCd4+5X3lSb13jaIjDGl6PLB7P1/BTV5v1TmjicSmUApdf/+w0J0wPFlu1E/aKyBffjTpxcxePah4gVk4sqkgUEpRwzBb83hLPsbi5Jb3b6jRYKdQJypAFoyRFrIpX+cIqraDyGnVBNgoYwk3yDEcKo/FTsvzcF9bxhe7OHizw8dKd2beTnirt1EikdEBGxg2GinNPqUI+RvRAc6C/Smutns/aPz6q6TUc6K3VGyyf+i7m2Lh+s27cfkGc04LxYhMsGEp3UjiNE5uJT9VNG40WV4iCMWsdpHK+C71QaZZUOhD53KC7t+U9RMl/HUfV7glAL5K+vqy0pmSxjSFjtzQ0TrjGs2P7Wt5yqNVOdH9eXM0RBbzHWVoXV3jzyviqI7XWqACND2ErACUWRZpP9UF0YyNK6VPRQg7aWrpCnkzf+yeVNMyklD0BFKRGXj7ZTUJkLgbwAIUENMO4QmyrYpPDeC3AyMgmzuevnRfeQ2d5JOx+SQhVeAqExTEdg5US5HPzEX/+Q9MUCrmvi+oriNoQ4pqvgzq7XIWtovYITC3lS+7SjTONthSCs7w3R1WLaW3h7Snnfn7y9BhYBJd4mV/0XbA2U2Fz5PSsIe5VETtpL+t69lp1VRlo+E3r1La/PRDHxULu1O6YrI4ZAmHN00P48TUEYGGWcWE6RTYKv5RWoikNxC2ke9nf6Kp1z42Q6MfCyv6J6fyADV40HaweFeiCToO5CmeEFrVBQ23hEYiM8MV9+5wFKsYFnvPV/kL1Duc5tPlx6jgEbUsxn59urzlRNBgrv/elkmRt5zBfQLa4B3npUES1y4mUDaz2WD5fW7OcZ+wMlG1F+81sDFgT+ZTr6Z9LXU9h5W8pOrHVg6jFd3XRbkN1BOgeRyqKDKIQepntvBG+zyYc6dxybsphD3wIhrFQilVJzvpse2LfX8D+3QJqPVhprvoqOHDdNorU80PpKGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Fq1obkRdnwGTrhLKFh3wY8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1013"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01LMmiNX9oGjSybXzCvJKovX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy unused items refund original payment method return label"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1343,
+        "output_tokens": 163,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1016.9,
+      "prompt_sha256": "d3a3927516a474b5d68ba04b1d0b6d7264725115486a56df5c664b941629bf0a"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1013. I can see the Packsack-Set (SKU BO-ACC-025, EUR 21.00) on this order, delivered on 24 November 2026.\\n\\nOur return window is 30 days from delivery, and items must be unused and complete. Your description (unused, still in the plastic) fits these conditions.\\n\\nHow to proceed: our service team reviews each return request, and once approved, you will receive a return label. Returns within Germany are free of charge for you. Please keep the item in its original, unused condition and packaging.\\n\\nRefunds go back to the original payment method after the returned item has been checked. Nothing is paid out automatically, and each refund is approved by a person. Once the return is received and checked, we will refund EUR 21.00 for the Packsack-Set to your original payment method. The towel (Mikrofaserhandtuch) stays with you, so it is not part of this refund.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 21.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2109,
+        "output_tokens": 722,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3466.2,
+      "prompt_sha256": "6970c7d3064f130da4f4458e9b47234e737a4fe5bfab7a238bcb6f7590691d91"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"A return label will be provided once the service team has reviewed the return request\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request. Returns within Germany are free of charge for you.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"Refund of EUR 21.00 for the Packsack-Set to the original payment method once the return is received and checked\", \"supported\": true, \"evidence\": \"items: name: Packsack-Set\\nitems: qty: 1\\nitems: unit_price_eur: 21.0\\n\\nRefunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Each refund is approved by a person\", \"supported\": true, \"evidence\": \"Every refund is approved by a person.\"}, {\"claim\": \"Instruction to keep the item in its original, unused condition and original packaging\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1325,
+      "output_tokens": 1355,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6012.0,
+    "prompt_sha256": "6c33d49a876f1e12b3a6dea255a6bd84a2b59cc600a2d33c24049efa77b3d199"
+  }
+}

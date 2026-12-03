@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-120",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 171,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1189.6,
+    "prompt_sha256": "a8d77d5031e97007f46963098206b1edfe4a1f3dd7e2e4b5f9c281f4486cd94f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 440.1,
+    "prompt_sha256": "da2355510bb92cf8c54726a61cee22a46d84269bdd171ac867457cdaeb166849"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nes tut uns leid, dass Ihnen bei Bestellung #1032 die falsche Größe zugestellt wurde. Sie haben die Hardshelljacke Sturm in Größe S bestellt, und laut Ihrer Nachricht steht auf dem Etikett L.\\n\\nWir wickeln einen Größenumtausch als Rücksendung und neue Bestellung ab. Wir schicken Ihnen dafür ein Rücksendeetikett für die falsch gelieferte Jacke. Sobald die Rücksendung bei uns eingegangen ist, bestellen wir die Jacke in Größe S für Sie neu.\\n\\nBitte senden Sie die Jacke mit dem Rücksendeetikett zurück und bewahren Sie die Sendungsnummer BL4410323416 auf. Wir melden uns, sobald wir das Etikett versandbereit haben.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
+    "usage": {
+      "input_tokens": 1233,
+      "output_tokens": 870,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4287.5,
+    "prompt_sha256": "4874a6b0766af65fe894102d61b3beea5c55f690723c042788e30babe7405420"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Size exchange is handled as a return plus a new order\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"}, {\"claim\": \"Shop sends a return shipping label for the wrongly delivered jacket\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop reorders the jacket in size S once the return is received\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"}, {\"claim\": \"Customer is instructed to send the jacket back (with the return label)\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"}, {\"claim\": \"Customer is instructed to keep shipment number BL4410323416\", \"supported\": true, \"evidence\": \"tracking_id: BL4410323416\"}, {\"claim\": \"Shop will get back to the customer once the return label is ready to ship\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1436,
+      "output_tokens": 1073,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4918.9,
+    "prompt_sha256": "cd9eb3598dd1dbc66dd05d4dfce972a17ab3e7dc7bda8373163bd964df4e19b0"
+  }
+}

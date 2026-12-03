@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-098",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 199,
+      "output_tokens": 83,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 709.1,
+    "prompt_sha256": "ed5fa2a6f3a5a79a987a564b99271623274c3f1bba1f1a9ec712c11a56b1ef7b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 445,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 472.1,
+    "prompt_sha256": "c14ddf30ad95295b98007c94117a142513e73f6d213777bac1b6ae6660656c2e"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order #1051.\\n\\nYour order is currently in processing and has not shipped yet. It has no shipping date or tracking number so far. The order is for 1 x Stirnlampe 400 (SKU BO-LAMP-024, the Headlamp 400), total €29.80 including €4.90 shipping.\\n\\nI cannot yet confirm from our system whether this item can still be delivered, and I don't want to give you a wrong answer. A member of our team will check the stock status of the Headlamp 400 for your order and get back to you with the next steps, including whether the order will ship or whether it needs to be cancelled. Please don't place a second order for the same item in the meantime, so you don't end up with a duplicate.\\n\\nWe apologize for the uncertainty and will come back to you as soon as we have an answer.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1067,
+      "output_tokens": 791,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4298.6,
+    "prompt_sha256": "7d13c8dede3b598aac1091461e71db213ec86368fccdc80e24079cca8faba44e"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"A team member will check the stock status of the Headlamp 400 for the order and get back with next steps, including whether the order ships or is cancelled\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will come back to the customer as soon as it has an answer\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer not to place a second order for the same item in the meantime\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1278,
+      "output_tokens": 576,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2984.9,
+    "prompt_sha256": "e43d902974709a4d4c92a131758d6a214e1f3c8682bfef1cfc9b2a933f8f7adc"
+  }
+}

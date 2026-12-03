@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-025",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 391,
+      "output_tokens": 43,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 533.4,
+    "prompt_sha256": "85e1184df3b801c16397e8adbd8bd55eb0209b23308a8fc04214ead0fab21fd4"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 637,
+      "output_tokens": 173,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1338.6,
+    "prompt_sha256": "d29cb2ca8f3e58fe59a9076a499a7ba546e0fd0074d4600d03e85f11dc14c904"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS0QUKEAgUGAI4AUIIdGhpbmtpbmcSDHUBFJleiRGhMiGo9hoMxlYNTpwUUry4IYgXIjBQxVCWcI+/WceMg8TA6U2mn4GG3QVODNsqC7ouH8EgCx3uH7DvnVizqG8dTMFtrnMq7gRZoJ+3oRiOW2IT1JyiobwE8+OlzajplqHFjciLu0iT9+BUCdArG1u5+FthTJe/H+IelIlZdTgu9ijh7l0weuwd7dxegptE6yHDCm67nRYHvT1RgVBByDgWQNmBWgHiVBoLwH1qBpaa118lsDaJN8WXx0oc4LOXfrkdvKqBM7SmwziyDiulsmMbp+7F8Vp9AOAkkyw38Dj+tNBOuQW3EMMPHJx1UaNYlxxciiIGZDRpU1JzrapToMnSQrIdw6V7oDH1A4qjkYo7JPIxbJWuY9VY0JT1KVDXG0CFPmFKp01+tZ+w0uuiK4A1N1S3C5bkugvXM7pSjBmB/z8rm4FH62hip5iMOwI3MutJRS1sh28wjZat0hJeXQLSXnLjxIXUayxz1Jo1yw5IOUVJ8BGU82PVDILVDUIbXW2r2r6RFjPUu3tTWdrBhFIeCaUbXq1QOAUkC13YkJL8TB8eWSL4YvI7660xBYHvlla/kQPsh0voleQUYNNoxwLjUsFylFMNFucYj3bheWdyveHR5kfu6Cn4WudRNO+0mMgUgDrwNZV0ECiNnUumwpRMRehL2JVZ/0i2CAE6jC0+FLd/ZXR+JXkHJp2qUd332PqPeLY4vZYaXf1qKtKhWn78QT8OuClvrhIXHsDGiYwVH4AMVmYBZDR69HdYZtaw3mK/3i1Z8wsVByPLo2oiDQ9dhDomkYa/nt2nbC+aHZflIP3qQb7LsrqPerAyXIOTy1LcvxIVMaG1BmTY9kdF2j+j76G2Dtq2zhGsEFRIQZ2bHmLklB0cgSrhZ7DLn06TCrmlpJRA18DHbU6jSGe6zpavvF5BrO6ZGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Ca45W94ARE5q5dj9tSxBqo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1048"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01K7YykVFsfLvSu5bJBygWLJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return label exchange return window unworn tags refund"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1514,
+        "output_tokens": 153,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 969.2,
+      "prompt_sha256": "91b97ed665bdf2a84f507eeb66e913125d082a8ea1e02d1febd8aa4e9a2fbfad"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nI'm sorry for the delay and the unclear answer you received. I understand your frustration.\\n\\nI have checked order #1048. It was delivered on 2026-11-16, so it is within our 30-day return window, provided the item is unused and complete. Returns within Germany are free of charge for you. Your request has now been passed to our service team with a proposal to issue a return label for the Forest Fleece Jacket (SKU BO-JACK-007, EUR 80.00). Once it has been approved, the label will be sent to you by email.\\n\\nPlease note that an exchange is handled as a return plus a new order. So you will need to place the order for size L yourself, as you mentioned. Refunds are processed after the returned jacket has been received and checked.\\n\\nBest regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1048\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2202,
+        "output_tokens": 669,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3693.2,
+      "prompt_sha256": "21ae570fe0df457b4cf72077d90b352ac19c89922df05067df9206d2c8c11dbf"
+    }
+  ]
+}

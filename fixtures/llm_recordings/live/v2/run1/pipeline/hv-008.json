@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-008",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 425,
+      "output_tokens": 129,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1031.9,
+    "prompt_sha256": "f58c93dabb3831a5e50a3f293665cc27772b7e4c924d0f9aa9435b19487cf52f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 671,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 531.5,
+    "prompt_sha256": "ef95de98c456e8ce676d519ff02774c33c9eb0d3c6a06e8c1d1503109ef34a05"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Laut unseren Daten ist Ihre Bestellung #1050 (Wanderschuh Trail GTX) am 28.11.2026 an Beispiel Logistik übergeben worden. Das voraussichtliche Lieferdatum ist Donnerstag, der 03.12.2026, und damit vor Ihrem Termin am Freitag, den 04.12.2026.\\n\\nBitte beachten Sie, dass es sich um eine voraussichtliche Lieferung handelt und wir diese nicht garantieren können. Den aktuellen Status Ihrer Sendung finden Sie unter der Sendungsnummer BL4410503650 bei Beispiel Logistik.\\n\\nFalls die Lieferung sich verzögert oder Sie weitere Fragen haben, melden Sie sich gerne bei uns.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1667,
+      "output_tokens": 896,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4019.1,
+    "prompt_sha256": "24ba776a1b493efd1be2319d9a178d52a52bacf83df90d0415ed3493bf77c7da"
+  }
+}

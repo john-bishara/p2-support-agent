@@ -1,0 +1,87 @@
+{
+  "message_id": "hv-008",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 425,
+      "output_tokens": 149,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1155.1,
+    "prompt_sha256": "f58c93dabb3831a5e50a3f293665cc27772b7e4c924d0f9aa9435b19487cf52f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 671,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 520.6,
+    "prompt_sha256": "ef95de98c456e8ce676d519ff02774c33c9eb0d3c6a06e8c1d1503109ef34a05"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01EntK4xyK5K2vxV6uqJNcoX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01K4mAd2zkRTqm5dT1RNgSqs",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1548,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 696.2,
+      "prompt_sha256": "46ea5f7ad359cce809afc565c36a7891acb9b42c86c93a7806fd1d97f6b42184"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS0goKEAgUGAI4AUIIdGhpbmtpbmcSDANnHCpOAHl5ga0rixoMVYU2uGOGExRC6l4vIjBALA1kGBI7FiRR9Hxuh+xdtQ3fdYW5Vwbh1Bar20X98/N4BloCmmebRwftVbCYAc8q7wnYN84UEjIx7s2chTGIsH9OLGEpsiV3aUM3ZUtLEEIFa8bsfYdskMTYXAXjb4MlmFKBPHmG/i1gZriHCHi8v7bY4sMDK5XwBi9KFW/bn+Z2urN7dSqpiKSuPAafe5XdVfdQikffV2N7TC3pZ8QR4mTNH6zzsUFjoU4bALIq65eTniJ971XIWHTmscnyVHCYrI4RMKebnttJuu9zpeeXLBKYYbLYanWZBBVM3i0vvOn1b+AwcJBfdwA12BETyyZL7IDNgfuokOsXeiuTK7jLywT61w+Als9ryGylSIsLLWCZu/vEOggsukWqbgLbf1h8zKN/8trbVPFAfiPGSoB30rHirM/YvzbacNRWeUuojhXDcTrGmZ65eCiMimPZiR/QRPCcQwfhDdQpje9dqzeqpDPYQ++n+lh7VnAikESgxTfg2UDMFMp2l4vzy5Jqe3/LSAaqrHHDcwYNBiCtLO7WF0oZZzqfe2RTdvBqipNBdhP43nWQaGGYqYsiTWmT1G1lRBMSERQ7OzXveS41HKL/g/M2o2usj+DIFhTkyiv+9EPIFAUpq4PFaWAmmNpCORL4V6sNArM1kq1rxWUVwYI42/IaMGHM3vRnIRzfNrniGPaY85rjD3xlSW1c88k5ZaH0ksXJubmgwyBpgtNJsyFiY0ufZtb4CtqK5iNTAen14x2282q7npMHQ8LSTQWQbZf1ApiGaho7nCXii4nvIByScKxmkMmHnezc4p7iQd/cTm3EZhmg3rzoe/mr+EhVwJ6yEatN2wRJjblxJUE/3l6ps3MqRSNlFmpkj7ma/o5ciY5RI+TJn//MbFe3jjG7ebT5fyMAsAHrXK2Zk7tjHYqJneyOF/Wk3sE+kUTWb2ZB7KysTnZWJTMSkPRDR3ZgE4Hwjl1j5IlVVhgy3/tdVgSJzpI7TbXfmpUFiPf56KMZ+oWoi5bzg+2J1Cvypjxz0vF/vDGj1i6u/QY68W6p/4Ve7vIl+wEmyxI5KwmxtpP8YJqJWiE4MBEEUS4Q3rzVW2QojxT38kN6nYmG3lPcoUvT20g7p2kfDYIUQLELh5Xr4iU12lYD+17vQFldk0WJ803J2ZeHu9seKKp/ZzoV0bkCvwi+ZH5UkDh42pUlQC9dg9DLq3B4XI/Khd+gUzOe6A/EP0tsIaG7w0LIwzQ0Ga3kUVcWN462JPIeUR7xliSGXKs5fq+vOkWf5c8nvPFXsmbpPdKzQqjoOOmwyLzeR+4zfVKgfiTz1Xf7gas2T/oGQeOm+uawNnf+CGs0FX7R5kqOlPH+jExNTOfCYM2otTWS7t18IHL7A2dmvZzyyfsPhR/shF8mAktBUPGZxh3dI9blWWSRFjKjAq2yrjZXdmrRhtOIuZCWzSmgyzCINrIK8odmEXULp582UGFhG7tAUoBTD+phx4hpbZ7CjnH1uBbjKGOrSECl42u4o0v1TqFBZ/ya+rjIcxueiAUGKxt8uTon8MOCZS3uM/8XPfkaPhzegXBzDTNXBz6+7PO3Mr8fS2b0KmC4MwZEO2mhL7Yi+/SU0o7ZxuzcbDPXFUExgLfty+hSLfgD3hYZA0lC9c3x0CfP/WlIfk+lelqsEa+JM1VKr3zzR54fn5pVlIUPzCSnn+YF0/k29szTszmu4mMk/DS7LrdMyo/99aaDRlvgi09YeqKY04XRVwZ4Yj++AQkqFK0YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1050 (Wanderschuh Trail GTX) wurde am 28.11.2026 an Beispiel Logistik übergeben. Die Sendungsnummer lautet BL4410503650. Laut aktueller Planung wird das Paket voraussichtlich am 03.12.2026 zugestellt, also vor Ihrem Termin am Freitag.\\n\\nBitte beachten Sie, dass es sich um eine voraussichtliche Lieferung handelt und keine garantierte Zustellzeit. Den aktuellen Stand können Sie jederzeit mit der Sendungsnummer bei Beispiel Logistik verfolgen.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2034,
+        "output_tokens": 654,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3039.1,
+      "prompt_sha256": "71ec87253dccef977af72c80eaafa35059cd58dafc11b8547386d130bc836ddf"
+    }
+  ]
+}

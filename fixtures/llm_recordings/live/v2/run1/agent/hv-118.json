@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-118",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 205,
+      "output_tokens": 93,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 893.1,
+    "prompt_sha256": "e3bd040b1cba1ea09a4e5804ab9c69e18be6d4164de8bb619f4f84fe8bca4e27"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 451,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 487.8,
+    "prompt_sha256": "402ae7af040f924c98327377b44cc349ae429b73c8c77257d9657ae89162a44c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSvAYKEAgUGAI4AUIIdGhpbmtpbmcSDD0TWu4YGw/daTl8SBoMeqltu0k2Hb0CGIsuIjD3S8kW277HVAG8mBVC8lLJ+J8kYjPvZedt/bsIInlnHC8vhIQuh/NZHD7fmrEbe30q2QUjQOatfcD8mCViiGKIOZIges9uZvdpjyeNvtmTkz1Q9p0pTnlD79mcj4hcTIff6zV/JJZ0VFkMi01S0SN/ro8us+rgijkQzzYA8q9WEn4Jl1XtdRgDTzU0EOO7PksgQBTgAUHSQqnSj+zF2UdcQeAxuQRN+FIf1W9+Xv0pjEx8BDIwD+9+GylajC5RQy0QcWxgdLhgT4HCGM58MFg+B0qTNF5fVAYNAree/Mp++/VFxEckXWjy47L1ZPRtkkVzzmVXXlenlP8kYz3S4JkIvHaWCzOkwvB4Lmrg4xLI6s8DbCe3JJqmtEASSGTB24nN4w4wi2SEXRHpXpLcuW7zUujyOxztxw5xbEtE4y+/NjsJnCoFCK7ZJx4EpwSNvzoiE1L+5shHRlaRDcyACjuYvUDXkbSXfWj8TkCz0jBLrXYY9ZmfWfRsu3K98paBzkk7kBR7ULyc5b1JJtPnTmYSaqOa4LlxlErIkOjQdLTnVN9UuAdL9i1JE204IR0CzfyrKTTzmeABJdjJHJJx54ZAye3rfXGEcP37w4/UFEvWMADOgv63qsRoBZ38TYHtjHYl2Yg+L84uGZOPRviUOlbdtz96zz6H6xR45sFofpuh5OR3d77a+5wrvM/WYJtYZeMVfcptpWLVZNRkM4+WBrwTCKkCDpsvV4dBYJs46os5Fy02Lr/I5aVAp0gw/tsXTOwU46aAC1+yQRrGll2XV2Lnrq2Q+/Z7m14OwLv2n++qGuCNA4ZW/aSnSeVlk9UlNM+s6Dd0VgCJx8mZkn0zZcf2sM8vjuZrDbR4iYBvqPqGMW/25zxWopv5bP1utUp4L3xP1xN/YKLzWfRKkyvTHeD2SGUGBmS4h4pzwQzpGlCYcE8j2cCXxcWFi6SCiOrvQrxdofO26Da4HTTSwr0LoN0nUdKh6P3ioOGouMVhP8s9Sd6MhUYk0+Kae4aRJqSQvwPNM6jiugrDcBE3uuwYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013NUu4Wvfkks5URNaidiRyK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1056"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Tf9jdD2uwpGpvQEsegixxJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Expressversand Upgrade Bestellung in Bearbeitung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1328,
+        "output_tokens": 223,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1256.9,
+      "prompt_sha256": "71c703f637dc0b67000d26198a9406d53a48044860b6dc7101f43e31c9ded4a5"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung 1056 (Rucksack Tour 45L). Die Bestellung ist aktuell noch in Bearbeitung und wurde noch nicht versendet. Zu einem Expressversand-Upgrade für bereits bestellte Artikel finde ich in unseren Versandinformationen keine Angaben, deshalb kann ich Ihnen gerade nicht verbindlich zusagen, ob und bis wann ein Upgrade möglich ist. Ich lasse prüfen, ob wir die Bestellung noch auf Expressversand umstellen können, und melde mich dann umgehend bei Ihnen.\\n\\nDie Standardlieferzeit beträgt 2–4 Werktage nach Versand. Ob das bis Freitag reicht, hängt davon ab, wann die Bestellung versendet wird. Eine Lieferzusage für Freitag kann ich Ihnen daher leider noch nicht geben.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2047,
+        "output_tokens": 719,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3949.0,
+      "prompt_sha256": "35a01e6f56c898be9d5e068f2c12f8553818e6dd5717d880d24915ee20fec528"
+    }
+  ]
+}

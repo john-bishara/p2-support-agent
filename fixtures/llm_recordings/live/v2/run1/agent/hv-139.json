@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-139",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 177,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 643.5,
+    "prompt_sha256": "1547f879de97085da774bd2046a33be3028e492dcb966442858edc65eca58bcc"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 423,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 503.1,
+    "prompt_sha256": "d9a2f7b5923df0189b2ad7168ad30c85522a20d86fdd45aeebef9272516847d0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSogUKEAgUGAI4AUIIdGhpbmtpbmcSDGgz0XZk8wIR1NPg1BoM/JXUTW37lW7c3AolIjBn6NwZHavYlnI0tZkoijpPDkbpidanL5rGGkIBD4+57XJni5McXYKbi8WZ5s26JaYqvwSHp6MX63zzJoRIsNmm3OZ/hHOufY0uwsRfLS0slMjuFySyuucvgx/njrwiGc6s4SMSOg68+3tk9RfJq9Pbxh7qfehkpJXZE0CIEkHm9hsGrkzwNbZAq9j1EnfXaTjsHVXyQLtrbI6Ozw0cuupnoKTbQxqmy5kYbEOlOoCACyxKpdhUxTf+ufFQW4wBiFtB2RTrHlDfVMAwKj0k7IaH3NoTAgyffKsxrJg+FfC4no0KfpGTUdqbyQ7svPLESEkrB5kSozyzQ+ijuDl5Y/9xfpzkTxEwkaSLszApirN2YPIRh05Egw/wiVnN9wGSJJ6yO4BuK6IFQ3dJcBdTAeWDYwQwSyk4lkhAjAzzFGujHCBRgZp7I/uYyO33PN993i/TDPrmL8IpI6Atie9wJxi3N1+MceoUGK54OswuNIlEjWgjsb2FcekBKEjIHTwk9UGoWy59nGX6lLv2JF3SJ4oaRnk8kBK2MWrr/qVFISw2/6sQSBwkQc+SDt5Q17NHmiRVZc8hKx+n0a7hxz5Y8g9msuKoRD2vsAlVk9lIQs7m03agpUew1OiLJMCuzD/ZcXoKBY9OyQXlW+6p1QEsrriZ2eoPyujdC3NCOVYI1fK1tkvZmcDiExdmyufBWs5iUDQ+rLGHUH/c0BlG46oyS7yOlCv7+FnU+K5dxQJkjd3z90Gr704Dy9Nye3bi5eh/s6Wx2cbeB3zucS6quvfk1xsZKIN3E+TFs2zpK1y3gGsq1A0PX7jtviSu+jvOc0YQUgB1UhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01HsgvqUapJ3LjDq8cKPqMgy",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01U4dgbjYjNzEVW1PWqM4gLU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1300,
+        "output_tokens": 125,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 859.6,
+      "prompt_sha256": "64234ef89ff4bef2712ebeeafd1ba0cb0053df80e5e11f89856cc120657fc33c"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order 1037. Your Kompass Klassik (SKU BO-ACC-026) has been shipped with Beispiel Logistik. The tracking ID is BL4410373481, and the estimated delivery date is 3 December 2026. The parcel has not been marked as delivered yet.\\n\\nYou can follow the current status with the tracking ID above. If the parcel has not arrived by the estimated delivery date, please reply to this email and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1806,
+        "output_tokens": 207,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1242.7,
+      "prompt_sha256": "08efa6f2351e2108716f9ac992d04fd5d7bcc9e1f737aa9365df4afb90150d6a"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer they can follow the current parcel status using the tracking ID\", \"supported\": true, \"evidence\": \"[get_tracking]\\norder_id: 1037\\nstatus: shipped\\ncarrier: Beispiel Logistik\\ntracking_id: BL4410373481\"}, {\"claim\": \"Promises that the shop will look into the matter if the parcel has not arrived by the estimated delivery date\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to this email if the parcel has not arrived by the estimated delivery date\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 989,
+      "output_tokens": 788,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3412.4,
+    "prompt_sha256": "1eaef61acd5f42c3b8b803658875da34c86b6ca6a53d9b3b70db6db291270b58"
+  }
+}

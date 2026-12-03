@@ -1,0 +1,112 @@
+{
+  "message_id": "hv-056",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 193,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 603.1,
+    "prompt_sha256": "ddbf5f6ea98a1047f16ae29661549e2df1126e732bfa95b8645e48e09258a356"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 439,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.8,
+    "prompt_sha256": "81d977f9b2a31bd82d9ab3d47d826e1107950d13f7b591ea0eb74157050b6e4f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSmgYKEAgUGAI4AUIIdGhpbmtpbmcSDAixuR5qxdvOsUUL/BoMXMKpEGfJyExB/LQgIjBoto6RYK7B48MoRfsihRoTVN1xdHgTKGcPcjFTxNiyEdL70qCar3qPgSkfRvwLn1oqtwW1mslXTd47SoKit4H1sAhN9gg35+EInM1d5h0OxGCwgo0OlpwutUu9n45+lovUXIom+Aw7DSqlqediNG0Gglq6FAMW1MpMY9JW/iqR9rGYhRot1uSykmVOFuNRj/nT0YZrlntl6mnS57od4jOycfK+qGwnrMv87ABFIGnmehTVCB+NSp+efRYofO3058km+46XZAdz9tfxwpNlPBmk/5QIPpC9e5G2PMzi6c/ZhZJ0VScLSI4K51hxawobV7ZOfbrbfCQhqed5KhccGFRg8SblW64xSexVnAzqRTef+2o5jtCCX55cgq5cBVqM1iaVJNpVt5Yu9NZ4aDZBbhFq7bDT/e/diTMJJkeouKKZ88JPhvUWe3IvcqBT1+iiHRIfg8AJHM489/CigoVUIkUEqm8rQ4fxR5Ystxdon8gF5btVksxEdAxt89ly4zn7v0q/WW4zsYKCBrn6Hjfb6mNPMMaV7QhntNMgFXng/iRRYLgwTyCH41k0BqDEwCALzHGyigUaxsPw0h9KOSg68+j+tNmRm1qG4iFEz1X/0P/aX1n4yAb4i2w+3vtodqLewqUyeuxg18hikvb38VRLwgePnBky2/cICu66eRQsHaMgJDYKjku+Mu7aVVUIzkImDNYDzUeI81V0bwOqyROVYgi4T3QBdUGlEbHeoml7VeVxlFFnFlSl90VfKN4/R6Vu/yjdQHqTbukQhtPdnb6DEo9QkrCWDoVqjOSbqLaewg159na55MkMFwtbAVAEgSKm4SnfShc9VCTkshvMzFVCWZyTI5hCe0xCNHJNuBbr/LDzofIBlth8BlCHG3fYIa79fKS2QqfCX7BI1aMxp/eqQH7puIMMIaPF5Dwatn7BKzpDuggX3xn1/0fW6Tm01Ys6nIlLNxXEWpDSD8H44SSiIeXn5lkeWk1qOfCWwhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019CkeYDhTSm3sRtk64EG1eK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1010"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1316,
+        "output_tokens": 111,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 874.2,
+      "prompt_sha256": "ada9a183ac92b7e0fb143302cb6d2ceee8994d9b0b239619aaf7cc77657ac0c2"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01FRJ3EcWMQQDqwfnqVQYi3B",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-ACC-026"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1719,
+        "output_tokens": 55,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 663.6,
+      "prompt_sha256": "49452b96d88f06c9f37b7595ff40885ce3af31a4d7496ac43a1aa2717c6b2fe0"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GqucUV39sfUaVPmzsthTQG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether Classic Compass (SKU BO-ACC-026, order 1010) has an adjustable declination scale. Product data only says 'Baseplate compass' and contains no declination info; German leaflet only. Cannot answer from tools; needs product team confirmation."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1889,
+        "output_tokens": 494,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2692.3,
+      "prompt_sha256": "b488d73526f2ebb6bf25d5e82063cf0f0e046ececeace92ece0d5729774963a7"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-047",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 376,
+      "output_tokens": 73,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 706.4,
+    "prompt_sha256": "38ba8ba5d5f189f84db8c9ec7618be378c2f6ada55db422210575ea52d15f806"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 622,
+      "output_tokens": 64,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 914.7,
+    "prompt_sha256": "9a4bdcb2067147756747ab759783ed5ca35d0f64eee41b77e193dca0ce0777a2"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Unannehmlichkeiten. Ihre Bestellung #1002 (Wanderschuh Trail GTX, 139,00 €) ist in unserem System als storniert vermerkt. Laut unseren Unterlagen wurde die Bestellung nicht versandt.\\n\\nDie Erstattung des Betrags von 139,00 € haben wir bisher nicht freigegeben. Erstattungen werden immer von unserem Team manuell geprüft und freigegeben und erfolgen auf das ursprüngliche Zahlungsmittel. Wir prüfen den Stand Ihrer Zahlung und die Erstattung jetzt und melden uns bei Ihnen, sobald wir Ihnen dazu Näheres mitteilen können.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1002\", \"amount_eur\": 139.0}]}",
+    "usage": {
+      "input_tokens": 1616,
+      "output_tokens": 875,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4232.6,
+    "prompt_sha256": "2c88e6c91c3a72610fe03df15d700d25b2e0d7041b3cfc2ee78e294c71cde948"
+  }
+}

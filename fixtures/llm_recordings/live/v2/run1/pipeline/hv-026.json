@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-026",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 269,
+      "output_tokens": 44,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 657.6,
+    "prompt_sha256": "8bdcf1a09b839cf9eec1fdc2ec267dbdf996d5735deefac9c6e4c4c255353c40"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 515,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 491.2,
+    "prompt_sha256": "b4783f1ea1b8082f8d535e2e59c87e8160929d8656a4d86290a864145c04699a"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1051 (1x Stirnlampe 400, Gesamtbetrag 29,80 EUR inkl. 4,90 EUR Versand) ist vom 30.11.2026 und befindet sich aktuell im Status „in Bearbeitung“. Sie wurde noch nicht versendet, daher liegt bislang keine Sendungsnummer vor und es gibt noch kein voraussichtliches Lieferdatum.\\n\\nNach dem Versand liefern wir in der Regel innerhalb von 2–4 Werktagen. Sobald die Bestellung versandt ist, erhalten Sie von uns eine Versandbestätigung mit Sendungsnummer über Beispiel Logistik.\\n\\nZu Ihrer Frage nach der Verfügbarkeit: Dass die Stirnlampe im Shop als nicht lieferbar angezeigt wird, kann ich in den mir vorliegenden Bestelldaten nicht einsehen. Ob Ihre Bestellung für den Artikel reserviert ist, prüfen wir für Sie und melden uns mit dem Ergebnis bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1335,
+      "output_tokens": 788,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4315.5,
+    "prompt_sha256": "a96bb05ddb308cb7990b3caf259b85f0812ffe59a81c61a4d9c0afc857ef7a1f"
+  }
+}

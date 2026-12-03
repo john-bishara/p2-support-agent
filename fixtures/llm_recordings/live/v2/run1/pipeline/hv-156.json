@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-156",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 182,
+      "output_tokens": 49,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 586.5,
+    "prompt_sha256": "db70030da039a715904bd57022d4fb7c604d758a2fb9a85a2874ba8ebc22f7fd"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 428,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 549.0,
+    "prompt_sha256": "5ecf15f6ec903de10c6e2553206df05e7ee9ed601e869b8a2bc345c738ae2193"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Bestellung 1056 (Rucksack Tour 45L, Gesamtbetrag 89,00 EUR, bestellt am 30.11.2026) kann ich Ihnen Folgendes mitteilen: Der Status lautet derzeit „in Bearbeitung“. Die Bestellung wurde noch nicht versendet, und es liegt noch keine Sendungsnummer vor.\\n\\nOb Ihre Zahlung bereits bei uns eingegangen ist, geht aus den Bestelldaten, auf die ich zugreifen kann, leider nicht hervor. Wir prüfen den Zahlungseingang deshalb manuell und melden uns bei Ihnen, sobald wir Ihnen dazu eine verlässliche Auskunft geben können.\\n\\nSobald die Bestellung versendet wird, erhalten Sie eine Sendungsnummer von Beispiel Logistik. Die Standardlieferzeit beträgt 2–4 Werktage nach Versand.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1140,
+      "output_tokens": 817,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4001.7,
+    "prompt_sha256": "97d07b8d7e97d9fb1b25a16fac2949691dcdb937cc4f550f39e60d7388988a19"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Will check the payment receipt manually and contact the customer once a reliable answer is available\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Customer will receive a tracking number (Sendungsnummer) from Beispiel Logistik once the order ships\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Standard delivery time is 2–4 business days after shipment\", \"supported\": true, \"evidence\": \"Die Standardlieferzeit beträgt 2–4 Werktage nach Versand.\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1508,
+      "output_tokens": 677,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2587.0,
+    "prompt_sha256": "25fb7d15c0ae44f6fc2e1620f7aae5fd986a94228c9b7f116a490da9abe9c55f"
+  }
+}

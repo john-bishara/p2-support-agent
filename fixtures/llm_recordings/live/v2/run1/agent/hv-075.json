@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-075",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 106,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1007.3,
+    "prompt_sha256": "398def47b21d194412bddf4b166b99e2b7733d6743661840eb9b4a0b1271c8a8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 75,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 850.2,
+    "prompt_sha256": "3a61e53cd3a4953a318b95918a459a0b65bd2e8a3966dfaa243718dfe1c744f8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS3AcKEAgUGAI4AUIIdGhpbmtpbmcSDIZqy5cSNXcJT2NmRBoM1k6l8j91W75W9ji/IjDWPfvyGomgeDm5UPzc3rbw+2lItMd0kYwne29ESRNzLEQ0xiWTjy6u3TMGtJ+BcNIq+Qavsqn8BR+agRfyZGYpjj2DD/MCEbnlQkSteXcLQXN+HWkBqJlRIWRe2yZsCPyaY3gvoSBX56nFG82bUG0XJTxoXmh/4DOXbxll9yr2nxNPIaZ7bHx6wp5jqTdHMdLiaTLL6vH+eRBOMjH75WTaojriMwHtSI9Wjibqu9/4yiU21R2r6Yr5wK6jT//5G3ax++3wDsGZXw80Gsa2ouYVJq3Zw/X3oNJPhcb1QWtJdbfAAPZyUbBSDUD96hJy7AS1yF2IiH2vOAMwTfqpBxht7+A3mb6pnasU0lWhgX6eCKyl+LzcytNKtsjh3v7s37JAyXp9dWi39wnZZ7TnXm+MNQgvcxiF1OU+diPoSnj1b/STv4WUhqHzPpPkPWdBcrFuOhhKgdRnt9/3/9e/hghah+EDf2jsNwcEtvcW/tEBgAtzaDcGFl21gXq7KLH87iP3JOPZPtU0qZJFOvZYYh3dcXMYQe94KSx26+db5gJJGYKtnaIzvLGbwk5gfra2f6sLgVewLFhzFrv0MIqXs4c7FMl1uCM8yvNmq+1jvbPzd3hqEj7p/42Hm/3yRFFfGs0i+/tgzty3tTz4e4EpyLzgYHIGI9Fcd/NkUheH07Xrbiti3N6lFncA5jy55Gdoet24to6KbgXACtn8LkT6V3vOuxne+Hw5YG/GvIfEyo04EYSESBgrxa7mgwrvPuqC26LiJXOZfShtTmi0N4aSzaDbQh2CF59Lv7pII0OIprhP+gPz+rA8UofUCl4qJd1o9A4bEdpUjjuaQTCGUzM5oydA3IcTZpEnAOqeD5yz76xiYQbBhtLOO6NlvxlfypIMRmzIWN6w8V4b5ApTi6h8CtyymSb30qW9GdX179Xuj3zKsZAjFm2Lxz3NW58swrzgjyWzGmWHX8Abc02E4J0sKYwITm8Ksm5LHmx6uTnm+NO51k0EHrSQdaxHM1TcYN0oeeCzFkUs5kQhTBerrXbygus4VfTURL04gd35opf7FU1uhiyOR3mQCLeWt0H+YAdlziFbTJY3IKu3G/hJVOcFznAtq9MuKLYKd7c+zJiPkf9HjmjPs2yHLAASMEXKD0uR7mKTBoQdSihq79WNJmGZv8narlSE5WQhLNVCIJuCJnEp5kL/lMz9ykaxF+AxNrV5jQFJS2KnlpM3WbbJvUA5AooY2GGSuOBZk9tmZyt7GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Sv6VwyYN3JHrazNAkqdEzY",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1042"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01S8TaQ7CTW8khzXB4LAMTvf",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "damaged on arrival replacement defective item"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1345,
+        "output_tokens": 250,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1525.6,
+      "prompt_sha256": "273933517e5e1d93a4472c0d4b5ed0ba507dfad5838d0d9e6af47749546072db"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS9AYKEAgUGAI4AUIIdGhpbmtpbmcSDNwd5FlqPtEWAM9aUBoMDV0VufNxQLGT1eiOIjDPvOBEpnYAbDVycIxobOBYNM56CiDSqI/CulT4pOrCbag404Kkx5YlEDrVXezRZpsqkQY7gAMHGts64m6S1JQ4wVG+jDzCnnOslBE6nJ6xEDFw2/EFmqhTYxH4JER/Z19VSNlE7yQSvf+paWNciJwMOCJJqC6cmesEjOiVbE4Q5esr5CbU8kKiW6zkx3sH3nCH80SEj87NLP19YOHwnm/0xnow2gCuNZ5vmYHqDokELkfJMhn3kW5xlgqFTOI6kgxgszpmCqGeR8AmugHLwcV9ahuSJgLGeZ2lGWJ1y3q3+dJxHq3b11WffSDAt+3g1WZ3lK04qZsJhvC4tN4G9ttysiUVUnkySutsEbQYNJG6Fzbuw9XOp6kMZuB3hN3ZFCXDuXByiDfgzqeBV7gJvt/mpjMKAGPkg4mooHuah/dI83GLdvwgttwPjoP1NPXfen8Kf9Y0+goE44/j6z9w1XHrR8DUkikNrtytPwIoxXbO4dfA0myINK+unBfKt902ZPwPQbLm2iaIBihnz2JbyVrs4yQwINKsLpa7k95+kE0N0w2Z+WsUt7ljmCgPCQjfma9mmJqG9Vrf/QAAfyVh0izHVwJI8kqTSWc0hPiCIpSP+gNTdfI9956GTN49a5xy5A77UzDHDstUgpHBGKBLpGyr9zoel00+/0cWduoaRsU2+valaObYoy/PKKITeJn626u4GaSH4DXIPMdP93cYIR8PKlgIzIm9pYd4Qb53fEeJSdMgJxnLDFpH4Zsb1zOcXSKtO/pAjPu4v0gJO9hsQnxJXDd++MxOgcuQO/ZneuvI6KE1GybgZ8CucgPgFwcKAYXGeliy9NnnYXAD2AkN6HpvWc66/glI8A6adfWggd3zPaSP8cFGiCTAQsysnXghdXMYisLJuSsxraQEXypZNokgIHdBzlVJS7sp3OYIRBvQC1bgJYyjjyW18G0HxUYSf9INmg1uffGek8KnfureNKrXOWXiiCUfuRJZCD3jwq5KDoPBtXm8MYww/gp9NCHCPCs7tkkNhAorOPTtE0GAa2qdP4y+NKFdz5x/42b8zZP/+7D7yoXoKFxZkt3HSaFZLhORT2lsUFOhJn+5OFQJRSBF4Vto3hgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013GLUs88Nr7fzAPrFNEhimQ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "transport damage carrier claim replacement"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1989,
+        "output_tokens": 122,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 943.1,
+      "prompt_sha256": "999b6f435c0af8565ee04550e795a5e2b676ef343b994bb1f973a2d0ba722d16"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSiwsKEAgUGAI4AUIIdGhpbmtpbmcSDINAKrQU9TopiCjYDRoM/ROMysnHxFvVjAMHIjCfcgOwrhdwsXyALwuaCGNQ0NEZ2K+7bLjrIWhINrfxyxg4VckbonHluJ09D+maA5UqqAo7pv9j2nQqgB+TX6bSePSJFf9GI4x8t9u23D1GChU+LJ6fd8b46I78ImMgojMlWAc83CKHQEbVx8e1RpxrZPr4zliP+nSwwjzxVCxJFIOOj5vY7spA7gwmk9ks5BoryeDmntWJmXekANEJhff6MlE4RrSxYIwz4+XJYrBWaxlq6t3rtdqCjhv6jmmcHB8yTU6YvZqY2rbON5yYHXx1GNKLiKMwsKytuNwZyGe/AE5s/1WcERJga2tBARo8RmcSB4Bw3yp5hJG0KRL3AEHGQBZTDmnfLtp9KgL0seHLqr2jMrJ+0z1bIKyfE1wH9fo9H6LEVMqqB9uLq2+IZ/DsNxUk9s6rlv4/G5xhtPk/DFJrG41zn3MWg9j/jracxz7AtoZH+7NhO76GoPmta0a/H+p8FmI78TqoVRex45VuYmwoRkH7TdGZfzlip4oJhirK/TEioGj/3H2QPE1Q865C2ZdXMO8mukpfqO5V3k9JnrtDM53ITalO/3MlLcq9I0/aXMqekcEL3IenVo4p2I6ehvltDxNN0WNul79mdVKLPG/WqewbpiNA5+85F3HItLMoMipp20z09GX2BH2h6Rmgn/xpM6/Nx5JR34Dw0f9ASDhBXUA8yssRDBVcdlErI61mDNhnguEJtBx6FQgnHnoU2mIZOAX844oIoFInxsRHIbX/a4/gtsViY0enefTWiN0pEDX0Q0yvnd4OBhYZKlCFWTWWbTEl3EUplM4KGU1kg7URHgIRx9i9BIdghBHb1GrGmL88DY44Rql9E33Xjt/M0NSzPJYHLAz+5pyqqbuCCiLp0C8x0qT9PQ+KLH1v4wQ7tNhyc0fnsWOSVgJU0yB4VwghccxC6gjCNaiLQYAvyclcg9m7+vHi0sYHQt/BSOyRcSmBDmGRtIgVohOMh4i1K0H3MFvHCym/1y4Yd5b0+7qO8hi/tKnkl8/tV0xD9bG5x+X3AptfxmTTiEqnno99tVaOLw1LCdSEaRlzThipD7iBMwLh7kllPJv3jqS4kZVgeuu90t4krXds2q1z9gMzuiUForp/bFYn/bHW23UDx7IIn8M4LFDRpCs0ZcEMhF6x/m7FKulM7YplY+IKp9aZKFJwU1MlaFt9lsjLtqubioYdsBI2Y4MSLSXVsnGJrJNVb2Yqr5ORTkIL35JRKukXvTtMmV8eOl5zts/gyI2FevvTwwf2nukwN5ykr2CI4QlkU8vUg4g0J4upk0BSAGZDz+LLUZnHBKhikb3s528bIn6NTAP204HCHkGNKBIzO3RlYOnkU8DmgTtjokcbRbKYkLNJRA9jlK61XYBoh+AdYp7dbWWR9vzIBNBucPdvq7rQx5WQ/hbnlTgdB6elP4FH0FU8qkVgsF9TvC8RNyNzO4zkzM2g4gepdS/pYxvC6ifjihgVnI37IZ/L21cLMH0cooUncEtzXxOx9dI3ilmVKT6EoadPcNvle9nQOyI0f+AJIbXNJL1UIVAWyK/xDsCBwRSEpHt5BCQ2v5rZY/aIw0K+mHoO6TU0HkleN9d8R3xFvlPhJTVsd1Q6h9YjDznlA2U7nSTiTBUAIeY0GvgGUsvmgJefUuhv/gjVtGqLeyxizuc4srjlx/chSfANffVblnupEL+0ZvDZm1R3H5CIqMqyb2LZRbOcoB8KsJBFXLJlDWrHkRVl7fMXEm+Xyqaa8HmLLOLVcWrJaGyW45rugdmGi0ZKGGWJL6/sUU9ShV8SO9q+L6XssW6QQJApIUvSNNUL0nMZ3J+v6WQYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KXDTQt11nQJpTodn57cN64",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer reports order 1042 (BO-STOVE-020, delivered 2026-11-14, carrier Beispiel Logistik, tracking BL4410423546) arrived with a crushed box and dented pump housing, and requests a replacement pump or stove. No policy in the knowledge base covers transport damage or replacements; only the 30-day return window was found. Needs human decision on replacement/claim with carrier."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2122,
+        "output_tokens": 430,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2205.4,
+      "prompt_sha256": "dd4d83904393b5b05aac6888f7e966a1a3852acc616b5725f6ffe31ba48d2a59"
+    }
+  ]
+}
