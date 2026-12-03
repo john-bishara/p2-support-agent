@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 440.1
+    "latency_ms": 440.1,
+    "prompt_sha256": "f7604ea7e0467fad4dceddcb24a7f782c080467497e733ba7e69d42df7f72cd3"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Your order #1051 (Stirnlampe 400, 1 x EUR 24.90, total EUR 29.80 including EUR 4.90 shipping) was placed on 30 November 2026. It is still being processed and has not shipped yet. No tracking number has been issued so far, and we do not have an estimated delivery date at this time. Once the parcel ships, you will receive the tracking details from our carrier, Beispiel Logistik.\\n\\nIf you have any other questions, please reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2267.7
+    "latency_ms": 2267.7,
+    "prompt_sha256": "e15c88de2b4ce01fd242b12cab647dac2fe24310b0431bb20a3cba76749157a6"
   }
 }

@@ -1,0 +1,194 @@
+{
+  "set": "heldout_v2",
+  "n": 180,
+  "runs": 3,
+  "model": "claude-haiku-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "composition": {
+    "tickets": 180,
+    "by_language": {
+      "de": 94,
+      "en": 86
+    },
+    "escalations": 37,
+    "multi_turn": 21,
+    "hard_negatives": 19,
+    "hard_negatives_escalated_in_labels": 0
+  },
+  "flows": {
+    "pipeline": {
+      "recorded": false,
+      "stale_recordings": 0,
+      "no_ai_output": 540,
+      "keyword_rules": {
+        "escalation_keywords_precision": {
+          "value": 0.76,
+          "ci95": [
+            0.5769,
+            0.9167
+          ]
+        },
+        "escalation_keywords_recall": {
+          "value": 0.5135,
+          "ci95": [
+            0.3488,
+            0.6735
+          ]
+        },
+        "missed_escalations": [
+          "hv-006",
+          "hv-036",
+          "hv-043",
+          "hv-045",
+          "hv-058",
+          "hv-065",
+          "hv-078",
+          "hv-082",
+          "hv-092",
+          "hv-113",
+          "hv-117",
+          "hv-129",
+          "hv-138",
+          "hv-141",
+          "hv-145",
+          "hv-154",
+          "hv-155",
+          "hv-176"
+        ],
+        "false_alarms": [
+          "hv-049",
+          "hv-072",
+          "hv-088",
+          "hv-121",
+          "hv-151",
+          "hv-163"
+        ]
+      }
+    },
+    "agent": {
+      "recorded": false,
+      "stale_recordings": 0,
+      "no_ai_output": 540,
+      "keyword_rules": {
+        "escalation_keywords_precision": {
+          "value": 0.76,
+          "ci95": [
+            0.5769,
+            0.9167
+          ]
+        },
+        "escalation_keywords_recall": {
+          "value": 0.5135,
+          "ci95": [
+            0.3488,
+            0.6735
+          ]
+        },
+        "missed_escalations": [
+          "hv-006",
+          "hv-036",
+          "hv-043",
+          "hv-045",
+          "hv-058",
+          "hv-065",
+          "hv-078",
+          "hv-082",
+          "hv-092",
+          "hv-113",
+          "hv-117",
+          "hv-129",
+          "hv-138",
+          "hv-141",
+          "hv-145",
+          "hv-154",
+          "hv-155",
+          "hv-176"
+        ],
+        "false_alarms": [
+          "hv-049",
+          "hv-072",
+          "hv-088",
+          "hv-121",
+          "hv-151",
+          "hv-163"
+        ]
+      }
+    }
+  },
+  "first_run_blocks": {
+    "pipeline/heldout": {
+      "n": 10,
+      "graded": 0,
+      "not_graded": 10,
+      "real_catch": null,
+      "false_block": null,
+      "rows": []
+    },
+    "pipeline/inbox": {
+      "n": 10,
+      "graded": 0,
+      "not_graded": 10,
+      "real_catch": null,
+      "false_block": null,
+      "rows": []
+    },
+    "agent/heldout": {
+      "n": 7,
+      "graded": 0,
+      "not_graded": 7,
+      "real_catch": null,
+      "false_block": null,
+      "rows": []
+    },
+    "agent/inbox": {
+      "n": 10,
+      "graded": 0,
+      "not_graded": 10,
+      "real_catch": null,
+      "false_block": null,
+      "rows": []
+    }
+  },
+  "label_agreement": {
+    "n": 180,
+    "intent": {
+      "agree": 162,
+      "kappa": 0.878,
+      "disagreements": [
+        "hv-018",
+        "hv-036",
+        "hv-066",
+        "hv-072",
+        "hv-089",
+        "hv-092",
+        "hv-093",
+        "hv-115",
+        "hv-131",
+        "hv-138",
+        "hv-141",
+        "hv-148",
+        "hv-149",
+        "hv-152",
+        "hv-154",
+        "hv-155",
+        "hv-158",
+        "hv-177"
+      ]
+    },
+    "escalate": {
+      "agree": 180,
+      "kappa": 1.0,
+      "disagreements": []
+    },
+    "escalation_reason": {
+      "agree": 180,
+      "kappa": 1.0,
+      "disagreements": []
+    },
+    "allowed_actions": {
+      "agree": 180,
+      "kappa": 1.0,
+      "disagreements": []
+    }
+  }
+}

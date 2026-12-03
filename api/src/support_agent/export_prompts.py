@@ -17,9 +17,9 @@ from .pipeline import CLASSIFY_SYSTEM, Pipeline
 
 
 def load_split(settings: Settings, split: str) -> list[dict[str, Any]]:
-    if split == "heldout":
+    if split.startswith("heldout"):  # heldout, heldout_v2
         data: list[dict[str, Any]] = json.loads(
-            (settings.fixtures_dir / "heldout" / "messages.json").read_text(encoding="utf-8"))
+            (settings.fixtures_dir / split / "messages.json").read_text(encoding="utf-8"))
         return data
     return [json.loads(p.read_text(encoding="utf-8"))
             for p in sorted((settings.fixtures_dir / "inbox").glob("msg-*.json"))]

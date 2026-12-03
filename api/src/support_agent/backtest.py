@@ -119,7 +119,8 @@ def run_backtest(tickets: list[Ticket], settings: Settings, recordings: Path, wo
     row per ticket holding ONLY masked text, the pipeline's outcome and the proposed (never executed) actions."""
     s = settings.with_overrides(data_dir=work_dir / "data", outbox_dir=work_dir / "outbox",
                                 spend_path=settings.spend_file)  # the live spend cap stays cumulative
-    llm = RecordedLLM(recordings, s.llm_log_path) if s.mode == "offline" else None
+    # Offline: a recording replays only if its prompt fingerprint matches this ticket's prompt (llm.RecordedLLM).
+    llm = RecordedLLM(recordings, s.llm_log_path, s.live_model) if s.mode == "offline" else None
     pipe = Pipeline(s, llm=llm)
     try:
         records = pipe.ingest([t.message for t in tickets], flow="pipeline")

@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 771.1
+    "latency_ms": 771.1,
+    "prompt_sha256": "686647561eb7acef6407c6d87039700094076b503dc46637d45d34ca8c8d75a5"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht.\\n\\nEin Umtausch in eine andere Größe wird bei uns als Rückgabe mit anschließender neuer Bestellung abgewickelt. Ihre Hardshelljacke Sturm (Bestellung #1032, Artikelnummer BO-JACK-006) wurde am 25.11.2026 von Beispiel Logistik zugestellt (Sendungsnummer BL4410323416).\\n\\nWir prüfen nun die Verfügbarkeit der Größe L. Sobald wir Ihnen bestätigen können, dass die Größe L verfügbar ist, senden wir Ihnen das Rücksendeetikett für die Jacke zu. Nach Eingang der Rücksendung bestellen wir die Jacke in Größe L für Sie.\\n\\nBei Rückfragen melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 3247.2
+    "latency_ms": 3247.2,
+    "prompt_sha256": "fc57ac2dbe8c8d4e723d9cec8f0a70158d067bbb7bd3e54e1b3479852d2b0b1c"
   }
 }

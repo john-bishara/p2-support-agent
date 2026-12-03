@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 449.9
+    "latency_ms": 449.9,
+    "prompt_sha256": "ea414852d1904dba2976cbb5ef635b0bcfafaaa06f31413d80e1acb4f8415766"
   },
   "draft": {
     "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1012 wurde am 22.11.2026 zugestellt. Sie können die Trinkflasche (Trinkflasche Edelstahl 1L) innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis einschließlich 22.12.2026. Die Ware muss unbenutzt und vollständig sein.\\n\\nWir haben für Ihre Rücksendung ein Rücksendeetikett angefordert. Sobald es freigegeben ist, erhalten Sie es von uns. Nach Eingang und Prüfung der Rücksendung veranlassen wir die Erstattung des Kaufpreises. Den genauen Erstattungsbetrag bestätigen wir Ihnen separat.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1012\"}, {\"type\": \"refund_request\", \"order_id\": \"1012\", \"amount_eur\": 30.0}]}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4714.9
+    "latency_ms": 4714.9,
+    "prompt_sha256": "137c02ff112e1ab57287f7569e411e260d848f12bdaaacab257d38eec1f38003"
   }
 }

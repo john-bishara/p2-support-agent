@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 412.9
+    "latency_ms": 412.9,
+    "prompt_sha256": "00c0d72173fe76b075036b6a7a62ec36b33d4af4bb57b057a86421a75c17411f"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message.\\n\\nShipping within Germany costs €4.90. Shipping is free for orders of €50.00 or more.\\n\\nIf you have any other questions, please let us know.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 913.5
+    "latency_ms": 913.5,
+    "prompt_sha256": "64ffe3e6b82972eb0ee1055812ffe856d5efbd4f9dd33b9e5bde6c28b0ddfa5e"
   }
 }

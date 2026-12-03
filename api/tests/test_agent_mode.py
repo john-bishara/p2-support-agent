@@ -183,7 +183,7 @@ def test_recorded_agent_model_replays_steps(tmp_path: Path) -> None:
     rec_dir.mkdir()
     (rec_dir / "agt-001.json").write_text(json.dumps({"agent_steps": [
         {"content": [text(GOOD_REPLY)], "stop_reason": "end_turn", "usage": {"input_tokens": 7, "output_tokens": 3},
-         "latency_ms": 12.5}], "source": "anthropic-api", "model": "claude-haiku-5-5"}), encoding="utf-8")
+         "latency_ms": 12.5}], "source": "scripted", "model": "claude-haiku-5-5"}), encoding="utf-8")
     model = agent.RecordedAgentModel(rec_dir)
     step = model.step("agt-001", 0, "s", [], [])
     assert step.content == [text(GOOD_REPLY)] and step.usage == {"input_tokens": 7, "output_tokens": 3}

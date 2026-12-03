@@ -18,6 +18,11 @@ PRICE: dict[str, Any] = {
               "reference on 2026-11-03",
 }
 
+# Other models used in the evals (the judge). USD per million input / output tokens, prompts up to 200K tokens.
+OTHER_PRICES: dict[str, tuple[float, float]] = {
+    "claude-sonnet-5-5": (2.00, 10.00),  # Claude API model overview, read 2026-12-03
+}
+
 NOT_MEASURED = "not measured (this answer has no token usage: recorded without it, or no model call)"
 
 
@@ -28,9 +33,13 @@ def input_tokens(usage: dict[str, int]) -> int:
                                                "cache_read_input_tokens"))
 
 
-def usage_cost_usd(usage: dict[str, int]) -> float:
-    return (input_tokens(usage) * PRICE["input_usd_per_mtok"]
-            + int(usage.get("output_tokens", 0)) * PRICE["output_usd_per_mtok"]) / 1e6
+def usage_cost_usd(usage: dict[str, int], model: str | None = None) -> float:
+    """Measured cost of one call. Unknown models are priced at the highest known price (never under-count)."""
+    if model is None or model == PRICE["model"]:
+        price_in, price_out = PRICE["input_usd_per_mtok"], PRICE["output_usd_per_mtok"]
+    else:
+        price_in, price_out = OTHER_PRICES.get(model, max(OTHER_PRICES.values()))
+    return (input_tokens(usage) * price_in + int(usage.get("output_tokens", 0)) * price_out) / 1e6
 
 
 def _latency_ms(answer: Any) -> float | None:

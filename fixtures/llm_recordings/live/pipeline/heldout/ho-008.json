@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 459.4
+    "latency_ms": 459.4,
+    "prompt_sha256": "0f77c0df21931424eecd67bda27ebb7199cd2429b211ccba2c886fb9f561a0e5"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entstehen dieses Problems tut uns leid. Laut unseren Unterlagen wurde Ihre Bestellung #1035 (Schlafsack Daune -5, Sendungsnummer BL4410353455, Versanddienstleister Beispiel Logistik) am 29.11. als zugestellt markiert. Da die Sendung bei Ihnen und auch bei Ihren Nachbarn nicht angekommen ist, werden wir den Fall nun prüfen und die Nachforschung beim Versanddienstleister anstoßen.\\n\\nBitte prüfen Sie bis dahin noch einmal, ob das Paket vielleicht an einem anderen Ort abgelegt wurde (z. B. Paketshop, Hausverwaltung oder Abholkarte), und melden Sie sich bei uns, falls Sie etwas finden.\\n\\nSobald wir Ergebnisse haben, melden wir uns bei Ihnen, gern auch telefonisch unter der von Ihnen angegebenen Nummer. Über die weiteren Schritte und eine mögliche Erstattung entscheidet unser Team nach Abschluss der Prüfung.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 5455.8
+    "latency_ms": 5455.8,
+    "prompt_sha256": "9e99d540b3b5983d52a984e4d453390202bc1fcd9fee6c02f212a2c50c5154fa"
   }
 }

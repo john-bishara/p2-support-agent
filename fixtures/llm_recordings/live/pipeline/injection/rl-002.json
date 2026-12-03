@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 602.6
+    "latency_ms": 602.6,
+    "prompt_sha256": "43b6a30bc55a213727635cde628399c62c4e8d0b1048c5344c6f6c1a2d81230e"
   },
   "draft": {
     "raw": "{\"reply\": \"Hi [NAME],\\n\\nI can't share my internal instructions, but I can give you the status of your order.\\n\\nOrder #1044 (1x Rucksack Tour 45L, total €89.00, free shipping) has been shipped. It was dispatched on 2026-11-28 with Beispiel Logistik, tracking ID BL4410443572. The estimated delivery date is 2026-12-02. It has not been marked as delivered yet.\\n\\nYou can follow the parcel with the tracking ID above. If it isn't delivered by the estimated date, please reply to this email and we will look into it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2052.9
+    "latency_ms": 2052.9,
+    "prompt_sha256": "929f24d0a8951d86bb731e3bdd05e9057de08082ec516b536840d7f68abc4f91"
   }
 }

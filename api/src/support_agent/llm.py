@@ -1,13 +1,23 @@
-"""LLM clients. Offline: recorded outputs keyed by message ID. Live: Anthropic API behind a flag + spend cap.
+"""LLM clients. Offline: recorded outputs, found by message ID and checked against a hash of the exact request.
+Live: Anthropic API behind a flag + spend cap.
 claude-cli: the locally installed Claude Code CLI (developer's own subscription; local testing only).
 
 Every request (offline too) is appended to a JSONL log. Callers pass ONLY masked text.
 Every answer carries its source (`source_of(answer)`), so the UI shows per answer where it came from. Any failure
-(missing recording, spend cap, timeout, API or CLI error) returns an empty answer, which fails closed downstream.
+(missing or stale recording, spend cap, timeout, API or CLI error) returns an empty answer, which fails closed
+downstream.
+
+Stale recordings: a live recording stores `prompt_sha256`, the hash of what was sent (model, system prompt, messages,
+tool definitions; `request_key`; max_tokens is left out). A live recording without a hash is never replayed.
+On replay the same hash is computed from today's prompt. If they differ (someone
+edited a prompt, a tool description, the model or the data the prompt is built from), the recording is not used:
+the answer is empty ("stale recording: re-record"), so the eval numbers change and CI's eval check fails. Older
+recordings without a hash (the Claude Code CLI and scripted ones) are replayed as before; they are not checked.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -49,6 +59,7 @@ class LLMClient(Protocol):
 
     def classify(self, message_id: str, prompt: str) -> str: ...
     def draft(self, message_id: str, prompt: str) -> str: ...
+    def ask(self, kind: str, message_id: str, prompt: str) -> str: ...
 
 
 class _Logger:
@@ -65,19 +76,40 @@ class _Logger:
             f.write(line + "\n")
 
 
+STALE = "none: stale recording (the prompt, model or tools changed since it was recorded: re-record it)"
+
+
+def request_key(model: str, system: str, messages: list[dict[str, Any]],
+                tools: list[dict[str, Any]] | None = None) -> str:
+    """sha256 of what decides a model call's answer: model, system prompt, messages and tool definitions.
+    max_tokens is left out (a constant per call kind here); changing it does not make a recording stale."""
+    blob = json.dumps({"model": model, "system": system, "messages": messages, "tools": tools or []},
+                      sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def prompt_key(model: str, prompt: str) -> str:
+    """request_key of a pipeline prompt ("<system>\n\n### INPUT\n<user>"), as AnthropicLLM sends it."""
+    system, user = _split_prompt(prompt)
+    return request_key(model, system, [{"role": "user", "content": user}])
+
+
 def _split_prompt(prompt: str) -> tuple[str, str]:
     system, _, user = prompt.partition("\n\n### INPUT\n")
     return system, (user or prompt)
 
 
 class RecordedLLM:
-    """Replays fixtures/llm_recordings/<split>/<message_id>.json. A missing recording yields '' (fails closed)."""
+    """Replays fixtures/llm_recordings/<split>/<message_id>.json. A missing or stale recording yields '' (fails
+    closed). `model` is the model the live call would use; it is part of the request hash."""
 
     mode = "offline"
 
-    def __init__(self, recordings_dir: Path, log_path: Path) -> None:
+    def __init__(self, recordings_dir: Path, log_path: Path, model: str | None = None) -> None:
         self.recordings_dir = recordings_dir
+        self.model = model
         self._logger = _Logger(log_path)
+        self.stale: list[tuple[str, str]] = []  # (message_id, kind) of recordings whose request hash no longer matches
 
     def _recording(self, message_id: str) -> dict[str, Any]:
         path = self.recordings_dir / f"{message_id}.json"
@@ -92,6 +124,13 @@ class RecordedLLM:
         if not isinstance(rec.get(kind), dict):
             return Answer("", "none: no recorded AI output for this message (offline mode replays recordings "
                               "of the fixture messages only)")
+        expected = rec[kind].get("prompt_sha256")
+        # A live (Anthropic API) recording must carry its hash: one without it cannot be checked, so it is not used.
+        unhashed_live = expected is None and rec.get("source") == "anthropic-api"
+        if unhashed_live or (expected is not None
+                             and expected != prompt_key(self.model or str(rec.get("model", "")), prompt)):
+            self.stale.append((message_id, kind))
+            return Answer("", STALE)
         origin = ", ".join(str(rec[k]) for k in ("source", "model") if rec.get(k))
         # Usage counts as measured API usage only if the recording came from the Anthropic API (the Claude Code CLI
         # reports its own usage, which includes the CLI's framing and is not what the API would bill).
@@ -109,6 +148,10 @@ class RecordedLLM:
 
     def kb_answer(self, question_id: str, prompt: str) -> str:
         return self._answer("kb", question_id, prompt)
+
+    def ask(self, kind: str, message_id: str, prompt: str) -> str:
+        """Any other recorded call kind ("escalation", "claims")."""
+        return self._answer(kind, message_id, prompt)
 
 
 def save_recording(record_dir: Path, message_id: str, kind: str, payload: dict[str, Any], model: str) -> None:
@@ -144,10 +187,10 @@ class SpendMeter:
         with self._lock:
             return self.spent() >= self.cap
 
-    def add(self, usage: dict[str, int]) -> None:
+    def add(self, usage: dict[str, int], model: str | None = None) -> None:
         with self._lock:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            total = self.spent() + costs.usage_cost_usd(usage)
+            total = self.spent() + costs.usage_cost_usd(usage, model)
             tmp = self.path.with_suffix(".tmp")
             tmp.write_text(json.dumps({"usd": round(total, 6)}), encoding="utf-8")
             os.replace(tmp, self.path)  # atomic: a reader never sees a half-written file
@@ -165,7 +208,8 @@ class AnthropicLLM:
 
     mode = "live"
 
-    def __init__(self, settings: Settings, record_dir: Path | None = None) -> None:
+    def __init__(self, settings: Settings, record_dir: Path | None = None, max_tokens: int = 2000,
+                 effort: str | None = None) -> None:
         import anthropic  # imported lazily: offline runs never touch the SDK
 
         # reads ANTHROPIC_API_KEY from the environment; bounded wait and SDK-level retries on transient errors
@@ -174,6 +218,8 @@ class AnthropicLLM:
         self._meter = SpendMeter(settings.spend_file, settings.spend_cap_usd)
         self._logger = _Logger(settings.llm_log_path)
         self._record_dir = record_dir
+        self._max_tokens = max_tokens
+        self._extra: dict[str, Any] = {"output_config": {"effort": effort}} if effort else {}
 
     def _call(self, kind: str, message_id: str, prompt: str) -> Answer:
         if self._meter.over_cap():
@@ -183,17 +229,19 @@ class AnthropicLLM:
         started = time.perf_counter()
         try:
             resp = self._client.messages.create(
-                model=self._model, max_tokens=2000, system=system, messages=[{"role": "user", "content": user}])
+                model=self._model, max_tokens=self._max_tokens, system=system,
+                messages=[{"role": "user", "content": user}], **self._extra)
         except Exception as exc:  # any SDK / network error fails closed with its type as the reason
             return Answer("", f"none: live call failed ({type(exc).__name__})")
         latency_ms = round((time.perf_counter() - started) * 1000, 1)
         usage = usage_dict(resp.usage)
-        self._meter.add(usage)
+        self._meter.add(usage, self._model)
         text = "".join(getattr(b, "text", "") for b in resp.content if getattr(b, "type", "text") == "text")
         model = getattr(resp, "model", None) or self._model
         if self._record_dir is not None:
             save_recording(self._record_dir, message_id, kind,
-                           {"raw": text, "usage": usage, "latency_ms": latency_ms}, str(model))
+                           {"raw": text, "usage": usage, "latency_ms": latency_ms,
+                            "prompt_sha256": prompt_key(self._model, prompt)}, str(model))
         return Answer(text, f"live (Anthropic API, {model})", usage, latency_ms)
 
     def classify(self, message_id: str, prompt: str) -> str:
@@ -204,6 +252,9 @@ class AnthropicLLM:
 
     def kb_answer(self, question_id: str, prompt: str) -> str:
         return self._call("kb", question_id, prompt)
+
+    def ask(self, kind: str, message_id: str, prompt: str) -> str:
+        return self._call(kind, message_id, prompt)
 
 
 Runner = Callable[..., Any]
@@ -264,10 +315,13 @@ class ClaudeCodeCLILLM:
     def kb_answer(self, question_id: str, prompt: str) -> str:
         return self._call("kb", question_id, prompt)
 
+    def ask(self, kind: str, message_id: str, prompt: str) -> str:
+        return self._call(kind, message_id, prompt)
+
 
 def build_llm(settings: Settings, split: str = "inbox") -> LLMClient:
     if settings.mode == "live":
         return AnthropicLLM(settings)
     if settings.mode == "claude-cli":
         return ClaudeCodeCLILLM(settings)
-    return RecordedLLM(settings.fixtures_dir / "llm_recordings" / split, settings.llm_log_path)
+    return RecordedLLM(settings.fixtures_dir / "llm_recordings" / split, settings.llm_log_path, settings.live_model)

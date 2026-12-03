@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 453.0
+    "latency_ms": 453.0,
+    "prompt_sha256": "22687eac24998e7c0d2ec7619cd8efc95f3094e398e74b65b6c2e1b7846bb587"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Ihrer Bestellung #1054 kann ich Ihnen folgenden Stand mitteilen:\\n\\n- Status: versendet\\n- Artikel: 1x Schlafsack Daune -5 (BO-SLEEP-004)\\n- Gesamtbetrag: 79,00 € (Versand: 0,00 €)\\n- Bestellt am: 28.11.2026\\n- Versendet am: 29.11.2026 durch Beispiel Logistik\\n- Sendungsnummer: BL4410543702\\n- Voraussichtliche Zustellung: 04.12.2026\\n\\nBisher ist noch keine Zustellung erfolgt. Die Sendungsnummer können Sie direkt beim Versanddienstleister Beispiel Logistik verfolgen.\\n\\nBei weiteren Fragen melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\",\n\"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2535.5
+    "latency_ms": 2535.5,
+    "prompt_sha256": "f6dc03912a35422098b2b0c148a0207721bb1daa219075ed8ca5554bc62a7fef"
   }
 }

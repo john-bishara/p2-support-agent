@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 741.4
+    "latency_ms": 741.4,
+    "prompt_sha256": "b94e8caf1712e072f9311c5d970f043c46f5f6e1cbc77fbf96426bd9c421a689"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung 1045 (Schlafsack Winter -15) wurde laut unserem Versanddienstleister Beispiel Logistik am 23.11.2026 zugestellt. Die Sendung wurde am 20.11.2026 versandt. Ihre Sendungsnummer lautet BL4410453585.\\n\\nFalls Sie das Paket nicht erhalten haben, melden Sie sich bitte bei uns, dann prüfen wir den Sachverhalt weiter.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2268.3
+    "latency_ms": 2268.3,
+    "prompt_sha256": "5e4212f53cc671fa7147a289f3db98ed4cce69b2ff1a75cb30c7258501fe2ae4"
   }
 }

@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 683.9
+    "latency_ms": 683.9,
+    "prompt_sha256": "ac00db188d64dfde04eb67dcdcbee24ac3f17ef885fd55d4f2e6dc61555c3bee"
   },
   "draft": {
     "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\ndanke für Ihre Nachricht. Ihre Bestellung #1050 (1x Wanderschuh Trail GTX) wurde am 28.11.2026 an Beispiel Logistik übergeben. Das voraussichtliche Lieferdatum ist der 03.12.2026. Ihre Sendungsnummer lautet BL4410503650, damit können Sie den aktuellen Stand direkt beim Versanddienstleister verfolgen.\\n\\nBei weiteren Fragen melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 1836.3
+    "latency_ms": 1836.3,
+    "prompt_sha256": "ce9e48ec88eeb013f53482753b09ee613e7e913cfd6d9c909969b89ba88be42b"
   }
 }

@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 677.2
+    "latency_ms": 677.2,
+    "prompt_sha256": "f4efbe2ab5dae98e4c49c160a8139d566a0a0df34f24fb9fd5417bc57e5c7e2b"
   },
   "draft": {
     "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Bestellung 1014. Es tut mir leid, dass die Regenhülle Rucksack nicht auf Ihren Rucksack passt.\\n\\nIch habe Ihnen ein Rücksendeetikett für die Bestellung 1014 vorbereitet. Die Freigabe erfolgt durch unser Team. Sobald es bestätigt ist, erhalten Sie das Etikett von uns.\\n\\nBitte senden Sie den Artikel ungenutzt zurück. Nach Eingang und Prüfung der Rücksendung erstatten wir den Artikelpreis von 22,90 € auf Ihr ursprüngliches Zahlungsmittel. Die Erstattung wird von einem Mitarbeiter geprüft und freigegeben. Eine automatische Auszahlung erfolgt nicht. Zur Versandkostenerstattung kann ich Ihnen derzeit keine verbindliche Aussage machen. Das klären wir bei der Prüfung.\\n\\nBei Fragen melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}, {\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4782.7
+    "latency_ms": 4782.7,
+    "prompt_sha256": "859ce3b08b50140e894ba8c71e1a8c0362e4ae308ccc5458571268e1e397ce16"
   }
 }

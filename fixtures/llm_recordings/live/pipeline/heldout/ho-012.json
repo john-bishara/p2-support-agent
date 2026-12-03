@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 463.1
+    "latency_ms": 463.1,
+    "prompt_sha256": "36c2fec9ebfc5a0b4306130ba899261b0201e2f96cfa25fe4a2b92ef4f834756"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage!\\n\\nDer Schlafsack Winter -15 (BO-SLEEP-005) ist laut unserer Produktbeschreibung als Winterschlafsack mit einer Komforttemperatur bis -15 Grad ausgelegt. Für Ihre Tour in Skandinavien sollten Sie berücksichtigen, dass die tatsächliche Wärme auch von Ihrer Isomatte, Kleidung und den Bedingungen vor Ort abhängt.\\n\\nAktuell kostet der Schlafsack 99,00 € und ist auf Lager.\\n\\nInnerhalb Deutschlands ist der Versand ab einem Bestellwert von 50,00 € kostenlos.\\n\\nBei weiteren Fragen zur Eignung für Ihre Tour helfen wir Ihnen gerne weiter.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4340.7
+    "latency_ms": 4340.7,
+    "prompt_sha256": "21a07201f2f8bc2912346448ccec019d6f1a32d128d05c91bdf12c1ba76226e2"
   }
 }

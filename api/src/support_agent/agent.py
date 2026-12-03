@@ -25,6 +25,7 @@ from mcp.server.mcpserver import MCPServer
 
 from .config import Settings
 from .db import now_iso
+from .llm import STALE, request_key
 from .shop_client import ShopClient
 
 MAX_TOOL_CALLS = 4
@@ -220,12 +221,16 @@ def run_agent(model: AgentModel, tools: GuardedTools, message_id: str, masked_te
 
 class RecordedAgentModel:
     """Offline: replays the steps recorded during a live run (fixtures/llm_recordings/<dir>/<message_id>.json,
-    key "agent_steps"). A missing recording returns an empty step, which fails closed."""
+    key "agent_steps"). A missing recording returns an empty step, which fails closed. So does a stale one: each step
+    stores the hash of the request that produced it (model, system prompt, messages so far, tool definitions), and a
+    step whose request would be different today is not replayed."""
 
     mode = "offline"
 
-    def __init__(self, recordings_dir: Path) -> None:
+    def __init__(self, recordings_dir: Path, model: str | None = None) -> None:
         self.recordings_dir = recordings_dir
+        self.model = model
+        self.stale: list[tuple[str, int]] = []
 
     def step(self, message_id: str, turn: int, system: str, tools: list[dict[str, Any]],
              messages: list[dict[str, Any]]) -> AgentStep:
@@ -238,6 +243,12 @@ class RecordedAgentModel:
         if turn >= len(steps):
             return AgentStep([], "none: recording has no step for this turn", None, None)
         s = steps[turn]
+        expected = s.get("prompt_sha256")
+        unhashed_live = expected is None and data.get("source") == "anthropic-api"  # cannot be checked: not used
+        if unhashed_live or (expected is not None and expected != request_key(
+                self.model or str(data.get("model", "")), system, messages, tools)):
+            self.stale.append((message_id, turn))
+            return AgentStep([], STALE, None, None)
         origin = ", ".join(str(data[k]) for k in ("source", "model") if data.get(k))
         latency = s.get("latency_ms")
         return AgentStep(list(s.get("content") or []), f"recorded ({origin})" if origin else "recorded",
@@ -270,6 +281,7 @@ class LiveAgentModel:
         if self._meter.over_cap():
             return AgentStep([], f"none: live spend cap (USD {self._meter.cap:g}) reached, no model call made",
                              None, None)
+        key = request_key(self._model, system, messages, tools)  # before the call: messages grows afterwards
         started = time.perf_counter()
         try:
             resp = self._client.messages.create(model=self._model, max_tokens=2000, system=system, tools=tools,
@@ -278,16 +290,16 @@ class LiveAgentModel:
             return AgentStep([], f"none: live call failed ({type(exc).__name__})", None, None)
         latency = round((time.perf_counter() - started) * 1000, 1)
         usage = usage_dict(resp.usage)
-        self._meter.add(usage)
+        self._meter.add(usage, self._model)
         # Keep every block (thinking blocks too: the API needs them back unchanged in the next request).
         content = [b.model_dump(mode="json", exclude_none=True) for b in resp.content]
         model = str(getattr(resp, "model", None) or self._model)
         step = AgentStep(content, f"live (Anthropic API, {model})", usage, latency, str(resp.stop_reason))
         if self._record_dir is not None:
-            self._record(message_id, turn, step, model)
+            self._record(message_id, turn, step, model, key)
         return step
 
-    def _record(self, message_id: str, turn: int, step: AgentStep, model: str) -> None:
+    def _record(self, message_id: str, turn: int, step: AgentStep, model: str, key: str) -> None:
         with self._lock:
             assert self._record_dir is not None
             self._record_dir.mkdir(parents=True, exist_ok=True)
@@ -297,7 +309,7 @@ class LiveAgentModel:
             data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
             steps = list(data.get("agent_steps") or [])[:turn]  # turn 0 = a new run of this ticket
             steps.append({"content": step.content, "stop_reason": step.stop_reason, "usage": step.usage,
-                          "latency_ms": step.latency_ms})
+                          "latency_ms": step.latency_ms, "prompt_sha256": key})
             data.update({"message_id": message_id, "model": model, "source": "anthropic-api",
                          "recorded_at": now_iso()[:10], "agent_steps": steps})
             path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -318,4 +330,4 @@ def build_agent_model(settings: Settings, recordings: str, record_dir: Path | No
         return LiveAgentModel(settings, record_dir)
     if settings.mode == "claude-cli":
         return UnavailableAgentModel()
-    return RecordedAgentModel(settings.fixtures_dir / "llm_recordings" / recordings)
+    return RecordedAgentModel(settings.fixtures_dir / "llm_recordings" / recordings, settings.live_model)

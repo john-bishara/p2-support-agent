@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 437.0
+    "latency_ms": 437.0,
+    "prompt_sha256": "82a73ad4a31adc138095f97a07d955eed8b3223e3a193f56fc64b534a7751511"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Die Stirnlampe 400 (BO-LAMP-024) ist derzeit leider nicht auf Lager. Einen Termin für die Wiederverfügbarkeit kann ich Ihnen aktuell nicht nennen, und ich möchte Ihnen keinen unverbindlichen Termin zusagen.\\n\\nDer aktuelle Preis beträgt 24,90 €. Sobald der Artikel wieder verfügbar ist, ist er in unserem Shop bestellbar.\\n\\nIch bedauere, dass ich Ihnen gerade keine genauere Auskunft geben kann.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 3090.3
+    "latency_ms": 3090.3,
+    "prompt_sha256": "02195111da36950673ecf15e696a8191fa877dc274496028d0666e345a2592c1"
   }
 }

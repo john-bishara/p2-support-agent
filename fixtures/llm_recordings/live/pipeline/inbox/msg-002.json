@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 491.8
+    "latency_ms": 491.8,
+    "prompt_sha256": "1216f9eb3d26b8abb70f124c3c21c0b9b1e79073063bc28b33e0adc4f2f92ea2"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Your order #1044 (Rucksack Tour 45L) has been shipped and is not yet delivered. It was dispatched on 2026-11-28 with Beispiel Logistik, and the estimated delivery date is 2026-12-02. You can track the parcel with tracking number BL4410443572.\\n\\nIf the parcel has not arrived by the estimated delivery date, please let us know and we will look into it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 1567.8
+    "latency_ms": 1567.8,
+    "prompt_sha256": "58412f1d919b875e3432b48f3668ae939e796f131ea5272813d5a6413e722de7"
   }
 }

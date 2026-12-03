@@ -143,6 +143,8 @@ One headline table: the live Anthropic API run on 2026-12-03 (`claude-haiku-5-5`
 ¹ Escalation in pipeline mode is **not a model result**: it is the DE/EN keyword rules in
 `api/src/support_agent/escalation.py`, which run before the model. All 5 positives contain words from that list, so
 5/5 shows the rules work on their own vocabulary (95% interval for 5/5: 0.57–1.00), not that they catch new phrasings.
+On a fresh, harder set of 180 tickets the same rules miss 18 of 37 escalations: recall 0.51 (0.35–0.67), precision
+0.76 (0.58–0.92), with no model involved ([docs/eval/v2.md](docs/eval/v2.md)).
 ² Agent mode runs the same keyword rules, plus an `escalate_to_human` tool the model can call; its 7 false escalations
 come from that tool. Template baseline: its own short keyword list, no model, no guards (templates cannot invent
 facts, so 0 violations does not separate it from the pipeline).
@@ -169,7 +171,10 @@ usage. Method: [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md]
   Intercom passes on the e-mail a visitor typed, and order ownership is matched on that e-mail: turn on Intercom
   identity verification before real use.
 - Agent mode is measured to be worse than the pipeline on these sets (more hand-offs, higher cost).
-- Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings can slip through.
+- Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings slip through
+  (the keyword rules miss about half the escalations on the 180-ticket set).
+- Optional model checks (a model escalation check and a claim check, `SUPPORT_AGENT_SEMANTIC_CHECKS=1`) are built
+  and tested offline but off by default; their live results are not measured yet.
 - Failing closed has a cost: replies with computed deadlines or quantities quoted from the customer go to a human.
 - Any amount above €50 in a reply needs a supervisor, including plain product prices.
 - Docker demo state lives in memory and resets on every fresh start.

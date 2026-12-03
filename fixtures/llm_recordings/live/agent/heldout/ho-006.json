@@ -11,6 +11,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 744.3
+    "latency_ms": 744.3,
+    "prompt_sha256": "bbb7059aa81559e48e036e7dabd657249dac7719efe420fedfb71a6f9548b9d4"
   }
 }
