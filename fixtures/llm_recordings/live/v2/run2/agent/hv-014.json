@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-014",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 250,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 503.2,
+    "prompt_sha256": "b33bedf4f8d47f55ea1e90f1ed2c1a1bd08be4f7181d9ab0e3ef47814721da9d"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 496,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 504.5,
+    "prompt_sha256": "f742d74a513c973dcff7c49da2e66249b8511b885826298dcaa193ecaf429e3d"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSygUKEAgUGAI4AUIIdGhpbmtpbmcSDOr2m5v0NmHWGsB23hoMVNinq7/mNT9nNek5IjBXgOIrP0fKXhjKN1PLnja6m5BijOlsocxLhRRspyP/tqo6GtXwmWAwWlRrBIqAPoUq5wSBih5J/880gMdAyyKLqbMt05JJ1krROEJA/yLzEGB0c0LJrixP+Pu4Ps8w01wmPRV1VurTFae2/cTe0ydmKZ4MQGD/UmN1GOuJcUW77YcWB+Mcv5V+t9DtluEDQASsvfjy3PnU3Nxll5TqhI2CykfbhVpxJptUDlCMSPSJsLnwm7F9r68Cyi5ZszQzx1Cb9akKSNdixa/q1PZtYDznOhutFzjBZr+jKDl7Ywo38s7lFFi83cpgzgBDfWiuH23ebMsAOkDKFAqzPMgpEMM9waLn0/gbizn8/IGR5EX1wGQ80yO/b4u0hm0kyj4wMZmOX+MBQNMfvCeBaOOahuY//q3PYK6ShKw2mrkYtk1f12NFgzpq9FV2cCf7rIlRZii12jkKqq3+ymhSjOjzm/QNwhEajbcQ8ViXQVik6NXSl8CMF0vJbiKbhrPxwdwdbLTrr87R7fnvjt3kmroNowlbV1/znjzbRYyuE9w/fRFD/peYda5kJ0HHLt0X+8815Ch1/YitDhr2cLpTnD+S3y1kQyPMlP0Wa75rUViyHgIEQCN72o3gCC4ShnfefQ6KYRnBrtJAXTTWwzKM4Q45SmqUv+keV6EdFelvJAiD68a4C3Cv2xZI8ceNRlvI8F2jRvC8o5pRWUHHXqgnqbJkUHKstXSyxIc1kKb5jPr/QgHWHZkMFPSDfvMFkbFbJZytlJTa9OLj9fHbx9gORFSD6fP3OSNHeIoUHps+YJmaRUk2Zxla5HIPjUd2BsNx2DtckOpeH/lC4M1p8dn1xAihuGuUlpYr5tHvhJFGu61Xs43q1g0IQJyvPfVL4eYYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01V5aNBqGw33518jEYDU9YCg",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1012"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Gn76U79zzBbmZY8CwAs97u",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Rückerstattung ungeöffnet Originalverpackung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1373,
+        "output_tokens": 196,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1065.8,
+      "prompt_sha256": "7c296de9323482ffb4945f2821d9171671633d8ac7530697a3dd7d0d745c4052"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSsQkKEAgUGAI4AUIIdGhpbmtpbmcSDBTmbHkIqhhosWcWmRoM6N9VBF0LDv5UAch/IjBwT4JhFLOFIxBTXyN5zU6lvl0pzovY3ON/pXmF/MF65GCWEMfHqWy2A3wiAQo3vHkqzgj1P0pVb+BzHwSusSDNrxDnAvijV2oK/JqJMOo+jvgNrgqcDOk7TakQirxTc3zYBCsuTdlG6Ll/5QK1NIFXZtKRIImq3swfgTtzSy8vAJIpoCeCQo7xJA3yJhpwSvGfJLGw0qqXln7C86nB/g4Psotib7fccPux3F7WjB2sJzKP87eIAe+ptc+xZyNcfX9f7dessXh3wErGMNfE6gkLNkaiRW3RYC+HXbtOJSkcoLnJwWb/MTqelmGQ8+d2Evrqc4rcr3jUoKpNAsKeaIAgH93toHdBvu+LVnx4lA2p+OFNv8aNpTCin51V6TnUnTe6zs3qMrJUmfq9Fkgn0VmbTdZB2fbUZod5aQHIZAf3ko5wweQWQ66j1aGcqIbav6zhTSQOF/KJ+S9V10a3NtGZqyRWNBTXo5QS1EZAk7d3XDYfBNLQCP4N3O2ghvwOZiQLU3IQBeBBBI1pTY+Lv3g8t+GnO6t5OHa64vrWFtmrpmvFARL9kHD7BpY4DfBTFfp7CIxpQP/NdLoiDOM0DkXLNtR/E8l65jMH1Ruk0vOOHM8iDz3iOO5HuoWJZYnCDFTLD0eqPIRCi0WNsWXxRBN0cxEid5UWYjDFw9zVJsa+HTbLWj5GFV98k3GmUhGENDXMxyxZlHoZD9k+teNanL3rT5gFhx9oHBcv/IZ16iAWFUZUbA0bDoleeoP1gUTG6jWLu+XjEgZoZzzZODgc971td8xmUkNB5mFqRLx+gx0p3igb8TaY1ZQwYBtCEErsKIUvqZu52/dHRHx6wAE03ueAo3iLttuRxNMGYE/GWHNtkvHtFG95+h3ED6AWGS5Nc+frhfpVWjkGNScFJxxYi4C86KDvL4K6yPZ72HEv8eoLIRijtyXsyDyflUfjSan0H6OeGBXmlCev1MjCdXlXtpTfeyDY1og+NG67K4syOFAxvut3aHPHAXUvPNdS+9Oaq1yvOpYDbR8/9r5rN6tNpCpVivWRrPzdnWpeSVU4wOiWFCPDY8xaTkNdMxmSHUWoB6xlhRVMwk6cKc7waAldZ1Wxmn0thG2jivHvH+WC6Q/J6hU8YpmOx9p/vtW4J4gQO+tha1zvRLU5yNX8AwFAKMh4c00InM7g/9+5eKAZyQrghJ8sV2uE6yL2UKbBX1k4FQlUHol6+dVHneP7Vea2+ywKy8wlNci2deX3SdQALrfnd0pjVDUUJC/Mr7CEjRrnlPxkmt55/l/sOmJUWYlZDKhE8zlqmx95gvAj6nIvYsJoqJZ3GmP9SXyUcWWpsajFB6sD1j5uJd+HK7UjvTRs4hk2sYgvyXbN1VpuwB9+E6XNqapjs9SxzzVNViR84RB3kJ7UAPCXJCT96PWcaQD892lYTdi8l7PYQS6aTK+Vi9NL6qAUSg9XNYNfAjR/EpIxntQse0zSlz4yEesSUj58c26C0O+QazXDvM5qREH2UOzszN2xCEbpUeI/TH6gDm15NPFwGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01YGzbVzPJs55eZWnLj2v5ZX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückerstattung Versandkosten Rücksendekosten Retourenlabel",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2115,
+        "output_tokens": 274,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1521.3,
+      "prompt_sha256": "28b0a9d5d0bdc293bd1574988c2db29cd6c82a7fb442c997bf4c582087d650e2"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Trinkflasche Edelstahl 1L aus Bestellung #1012 können Sie zurückgeben. Laut unserer Rückgabefrist können Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, sofern die Ware unbenutzt und vollständig ist. Die Bestellung wurde am 22.11.2026 zugestellt, die Frist läuft also bis einschließlich 22.12.2026. Da die Flasche noch originalverpackt ist, erfüllt sie diese Voraussetzungen.\\n\\nWir senden Ihnen gern ein Rücksendeetikett zu. Bitte schicken Sie die Flasche in der Originalverpackung zurück. Nach Eingang und Prüfung erstatten wir den Kaufpreis von 30,00 € auf Ihre ursprüngliche Zahlungsart. Zur Erstattung der Versandkosten von 4,90 € können wir Ihnen aktuell keine verbindliche Auskunft geben; unser Team prüft dies bei der Bearbeitung und meldet sich bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1012\"}, {\"type\": \"refund_request\", \"order_id\": \"1012\", \"amount_eur\": 30.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2503,
+        "output_tokens": 871,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3900.8,
+      "prompt_sha256": "80906d43692a0332c5ab8e5366e8cd9450bc034c22e21ab8551bd7caef158be7"
+    }
+  ]
+}

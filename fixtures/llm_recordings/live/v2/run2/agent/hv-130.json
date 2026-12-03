@@ -1,0 +1,98 @@
+{
+  "message_id": "hv-130",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 106,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 904.4,
+    "prompt_sha256": "5b0cedb1a3e8eb400ee17a6181057e638998fb6ad7fc921b5b024d6bce1d800c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 660.4,
+    "prompt_sha256": "42fbda1303373c3619cb276dec0d3b5cad3a0482f493ed9ef23f94d0998df47c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSogUKEAgUGAI4AUIIdGhpbmtpbmcSDDGhza4NAjks98gqchoMLf6WpjES6kkEr47dIjBQrunbtm5isGSdha1YYvWlqSMdN+iS1Vgd7VNRdcCt/Z1HSkQL3y2m2pWmYvUXJMIqvwSfLoqJqm6vxD2KQCtPS37cOwM6LlSlagxRSVlh3DKXzfCeUQelEmAfc2BnESeJuVmhK4fs1T5hBopSq7ZbzPUa25IgTZxL/v8U2I5R3NZ9MrtFcrjjyqGlz7Q8YRyrNrq0Cu/9itOHQpJXRQcPjeM/Sb5uSfBS5FXIXh1ebADg7uTqsHJ21Lzkg1NbdHWhCWs5RzXaQaHCITePvsrZrXBPKHToZRPLPo5jrWUVlUyIOST+VHAKjJkzvM138GOUjCrj23nDKV6kGGj+/mOj1T29JrVKtFE7vxn08xwt5eDSxzFQCPsYk+qPaVI3VsgCG2CjdasWrtR8gsoIGmu88+14rjKae6tPRxkWXMOGIFUBgkFO5+/NSXRVllRlvF18IJLtJbuz1nRVi61YiUp5YIdGEaufrD6sFA4lyD56M8Kiepg9eQzLlDLBDhQEu00rsMy07QunVzV7fw6pzB8keAwVCSq7XNffqZWwAgvjPXHD/bl/pFfa//NAARWBDii91bKOUMhNPFPwSvE4nnrvSyharxr9+6kxImlVRYfPq3MjIT/wUnu09fK+T68FBf/0dx4PV/BbtN1Qx5SnFbJXfHDaKsitXrRbNDS00GZCum14Akk5zf6zGTfiamnmLgX04ahJHdm5uEiz0my0Eqf1C4rsll4o/YmdY5VIDAzxjmHWVeFdcoS7Q60nX+J8cXT1vibr5OIW8SVp9ZRy+YQfsW6tsZXLizWSXNA8rF2qaCsV2UCCWEIlMUrakADMmmN2ZhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FH18vawH7PmbuyLn4x9Hwp",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1039"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_018FvsnsMXMdfRry1bZNQ6Dp",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1039"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1337,
+        "output_tokens": 125,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 834.2,
+      "prompt_sha256": "fa17dab6be8f78193201330028fc35f583561c06153cd6858f844681bb3caba7"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nja, bei Bestellung 1039 handelt es sich um die Trekkingstöcke Carbon (Artikelnummer BO-POLE-016, 1 Stück). Laut unseren Daten wurde das Paket am 27.11.2026 zugestellt. Es wurde am 24.11.2026 versandt und vom Versanddienstleister Beispiel Logistik unter der Sendungsnummer BL4410393507 transportiert.\\n\\nWenn Sie das Paket bei Ihrer Nachbarin abgeholt haben, ist die Zustellung damit abgeschlossen. Sollte etwas mit dem Inhalt oder der Lieferung nicht stimmen, melden Sie sich gerne bei uns.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1860,
+        "output_tokens": 310,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1774.7,
+      "prompt_sha256": "c4922cae299a2588f2937155d7786a28f59ec84efef75e886c9a8615ac47455e"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer to contact the shop (\\\"melden Sie sich gerne bei uns\\\") if there is a problem with the contents or delivery\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1112,
+      "output_tokens": 456,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2486.5,
+    "prompt_sha256": "273b24b6b41fcd53efaa9756925b8f1dae04b95cb779fe0598fc5554644f5266"
+  }
+}

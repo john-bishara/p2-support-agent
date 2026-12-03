@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-016",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 317,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1687.8,
+    "prompt_sha256": "5e1e754de8b45704ef3e1354118f83282cb9d869b7dec66f6e35432f58026c4f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 563,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 656.4,
+    "prompt_sha256": "31edb451f84b49ce9aec8d1515d2afb33e4418d866b8367d915a2614bdd4c23c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Anfrage und dafür, dass Sie bereits bei uns bestellt haben. Ihre Bestellung #1004 vom 05.10.2026 mit 2 Kochsets Duo und 1 Schlafsack Daune -5 wurde laut Sendungsverfolgung am 09.10.2026 zugestellt.\\n\\nAngebote für Geschäftskunden, Vereine und Schulen, also auch für Ihre Jugendfreizeit mit 12 Schlafsäcken Daune -5 und 6 Kochsets Duo, erstellt unser Vertriebsteam. Der Kundenservice kann dazu keine Sonderpreise oder Vereinskonditionen nennen. Ich leite Ihre Anfrage deshalb an unser Vertriebsteam weiter, damit Sie ein verbindliches Angebot erhalten.\\n\\nWenn Sie uns vorab noch mitteilen, bis wann Sie das Angebot benötigen und an welche Adresse die Lieferung gehen soll, kann das Vertriebsteam Ihre Anfrage entsprechend einordnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1533,
+      "output_tokens": 636,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3203.2,
+    "prompt_sha256": "d1444c8f4a74822f61a725a8cbd71f2a80b5377433ec49cecc67a1d6e3e9d25b"
+  }
+}

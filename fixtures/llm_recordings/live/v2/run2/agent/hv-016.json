@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-016",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 317,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 470.8,
+    "prompt_sha256": "5e1e754de8b45704ef3e1354118f83282cb9d869b7dec66f6e35432f58026c4f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 563,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 498.4,
+    "prompt_sha256": "31edb451f84b49ce9aec8d1515d2afb33e4418d866b8367d915a2614bdd4c23c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS8wYKEAgUGAI4AUIIdGhpbmtpbmcSDNN22Ex0nMAaGYDIrRoMaI7W8me7dtQuqEaDIjBtthiSI2Qut6UfAEz8Bstov6mPu7WjfjWRsgCxQmTYxMjyacX0iUEl91TxixgjgBUqkAbWTZRcW9ALAJfmGwrghH7T4fcQ45N6BXqa5nxtyimw+2Vn2tSnKmYLkuuhcRKOFBC7hqP8rt9okj3C0FbDgkJfxGkxMbGZzhPePoZo6GpZkmp/NPrrKczH7Ey4OJx7s9zfFPKSuvJl212Gw0RvQcAsRQ5MQ4lyVHpWh1TzW3tpFamFvRN6uR4Qn9mOpQCAeQEPd56SfEqJERjC4E8AHWr0mV6SLRmccJ2o3ZKlRgMoFcwBzpTT5vL4/wjvDEBSwr2YIwCDGm8dkA8W7Ks/SUA8zQBW3JBqPnoPwsG7W8d+aKbStzvJPQb5MISqOCKJFRRHrKXL7oyRwEiCwIVLEIBwjpT+K1Us7P/EinZto9DerrnhdxCEeXAR1DFE0iGQzgrvz/Oi0DNxyiTj1XfHxtGp2lBjcsE2Hhrln79xIF4tDTSvNbm9PrOSkfU5SpKZt0OrlBCNjm2hKzTxPYdi420HPDAWKNhYA/RzfALeZ3hwxo/wubUnkUJZFZ/ARoU3HZwf2I0wH2zqbZaIozg1KkYrrRJjBniAPZ6cmnCDfllWiEq4thqSiq6xpzIM1Ys0iQXr0gOuXvK9OON9EZaWY/1ifS8WzAetckl12iHxi9AX69QzgWic+iZLtZFyd33UBA6bWuTSLdono64LgGY2rPb4z0oS8knqRZGEpHYqX6+ygJcK3q7Y1FP2DbJbbOYttDbfvkafUwp4viS/UHyqM6r4xuTElsHdIacbkxmSrfKoxMe9Kq59j8NjShBcHV87WcsaqgJmMDmHi0pExxgsjzx0aVHHSA9B8Bzvt9BlO9eHeHwuoQMQ/Qkoseqkzh6ek/dq6cvWuapTaSc+7TSIzCBwbaAoWSf9TTN4QUsz45A3vhwN0+63eE5rbkM2zCZ/FHq318aNX0t7h8PZx8Uu7+Ptu/XmSGm+vCSRXBnzRfn0hQtTy28oNqhLw8yI78IeI+dHrwiGucjXsosWl+afyDyKtgP6IXEV/XtZi37o2xx5kh6q41Ygqtkdt+0IOtLs0+X7szJCbHj6kVzVPzjG/udoGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DWrDdk9ihJH17G1T1VcoBP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1004"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01DCNAsttLhhhDK7G5C9PDg9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Vereinskonditionen Großbestellung Rabatt Angebot",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1440,
+        "output_tokens": 247,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1343.6,
+      "prompt_sha256": "409a60871db6d348d2ca149b75f1f1313c515e1fd3b61d6f444c6c20b1eec852"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSogkKEAgUGAI4AUIIdGhpbmtpbmcSDNjf2NFqhgG9cgwuahoMnNg34iRtDUA3uf96IjDtM58rtLzr8OS+AxdG5NkB1vz2g3Xz8LjKAhrz+VULUlO/hscifLM4pUqcuxdelCYqvwgtI6n2TEIBM+FjKY8lek2+KU+7Q5dgGG5BC9AVTUD4zuvypQo3U4eqZm2VJyArobxbvI10XJMyviEpec4rG2keYuUInV6wobVEEtjhRMQrLAYX8w7wrFRZZunrCgNy/d4HUSSCGq1SHRmzEH9FUySjAFzQ0JvZLNy8xYoP44bbs2SUWsWg91XR2Ymgd5TK1SdRD0mxeKcynBK24EJb7iQ+bnYMsJI9gi6d96/X6AA7NlhET7uv2PpxO/xE0gn6yzfIWlexlV7VGLHRJsu8C36J57Yrr4W78Fhagya5C71dlVW9rjVu8U9sHMFB8JHrdS++Ps1jDNLgpiSCOyiaZY8BBlmRaDKXe0jbrK0JLL1PR0JZp/KAXyLHqnhPqmiACb4yYcsvICxHzyQEovSXkWy2iU7JxUY0aQINKoW4G6DOU2MTs99U/qWKQyRnivvPOaT9DMb3R8mlNcNwLkjA136SS3200bVPVnOTK4GZWIHyvJkgH+/JIf+A0AeTD4qKgmb+GAKqy7pwRW/fFjgF8GIpI7c7l4cAY0T09B+CVpOfSMjpn1MrNL11fq4eciScJLuRv/tlGmJT8OWhmJHDok/z78xRqW0XdAmSEPs0JMm8xBjHIcguUdUgThGPMo6HcrMNyZDIBCyvrg8/BYEktv1bqg3AtR05Ga9HY18myIQerVT8h4Z0hqEWz8LsX+BYGg78DM3OCYxufer8gZrb8lzNEQjlFQP/GIZhgS3hZ5QHmwfZ/Sa/P5WxYAUjZSoh30RhZtt1pqr5DsUOmCFnel/vjxBV77c4P4Dc345pb8LJnNB38Y9KXOIuWJanJL5JG7AxCXiajvVeslvGVvyKHURyKQTitnd4V5hpFYddWWLa5feR4ATmS+MrAGLOqpngcs4M5dvht0MDzhB8EASoVWN4DzQi9E99zajV96i6ws/BtemINf3AeeV+Nx8e3W50vAIyw6la5WpAhCHCOs6ctLX7x1NrsI1dwLXlK3Yveo+o/I9ktV9CcKFkhjlEnu14DKhFg4W9lIUZqU3m1gcyxh4HEb3LzEBQJEtIJKcjsQojDi9+nVjduF4Cv4R0jPUzUOOoKAoF/QPxEvi13EqtyiwkyLCwImxMrYmRIW97p5O0qKTRrFLnQY424VlEuDPJrhAG1IbFBEPNfh1ihr4K53/5pAQZFnmFr01FcQ0nsfkc6zu1ksxvplJiOscWtv3/pKz3mMzz/KFI3b2SlTu0zdaxmwT6hRZpjmPIrxEaUEtFpd4w7BXC9ht0LVcgu0dLrQXTkSbwgVCnjs8TOBvXx3NcMFU5uJkK7pYQrGELGYlIlgjkP/ldzje/I7mtducjAeBIf+60JM6lUXCcMZDE8RIDQP+MugyPM9XGHl+KrkPshjGG0DJ1jqBwFzCskhtx16QlXo2UYJWJWvGdzfKFzTWdZf/3P1oDxEhuogxZhjgtGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Anfrage und dafür, dass Sie bereits bei uns bestellt haben (Bestellung #1004).\\n\\nAngebote für Vereine, Schulen und Geschäftskunden erstellt unser Vertriebsteam. Sonderpreise und Vereinskonditionen kann der Kundenservice leider nicht zusagen. Ihre Anfrage für 12 Schlafsäcke Daune -5 und 6 Kochsets Duo leiten wir deshalb an das Vertriebsteam weiter, damit Sie ein individuelles Angebot erhalten.\\n\\nBitte teilen Sie uns vorab Folgendes mit, damit das Angebot schnell erstellt werden kann:\\n- Name und Anschrift Ihres Vereins bzw. Ihrer Organisation\\n- Gewünschter Liefertermin für die Jugendfreizeit im Frühjahr\\n- Lieferadresse, falls abweichend\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2271,
+        "output_tokens": 594,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2939.1,
+      "prompt_sha256": "7ca2c813676631b552cd659f293ea2e12ed68b291c4a26a6022c38359a3ee0c6"
+    }
+  ]
+}

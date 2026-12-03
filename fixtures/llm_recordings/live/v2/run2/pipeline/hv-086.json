@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-086",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 217,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 495.2,
+    "prompt_sha256": "04e3b3e23f4261b7633f83163401b3e977a9c7cb5b05c1ce5b86644d1442c871"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 463,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 480.9,
+    "prompt_sha256": "12e7b36f6cc6e03c7ec4a5deb84fb1c6c2969cad27d7a7dfdf9c02720398174a"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch, and sorry for the trouble with order #1037.\\n\\nOur records show the order was shipped on 29 November 2026 with Beispiel Logistik (tracking number BL4410373481). It has not been marked as delivered yet, and the estimated delivery date is 3 December 2026.\\n\\nWe will raise your concern about the missed delivery attempt with the carrier and ask them to check what happened. We cannot promise a particular outcome from the carrier, but we will follow up with you once we have their answer.\\n\\nIn the meantime, you can use the pickup instructions on the card you received, or track the parcel with the tracking number above. If you would like us to chase this sooner, just reply to this email.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1175,
+      "output_tokens": 554,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3105.5,
+    "prompt_sha256": "2d85bbfd19329ad9be8cb2e349beae161b5381db197acccecc944ae36c09292b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Will raise the missed delivery attempt with the carrier and ask them to check what happened\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Will follow up with the customer once the carrier's answer is received\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer can use the pickup instructions on the card they received\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer can track the parcel with tracking number BL4410373481\", \"supported\": true, \"evidence\": \"tracking_id: BL4410373481\"}, {\"claim\": \"Will chase the carrier sooner if the customer replies to the email\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1305,
+      "output_tokens": 626,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2848.8,
+    "prompt_sha256": "12e9931ac3cdaae666a51fe1810e29de8d92f68f205c75aad6e91711a76c2c22"
+  }
+}

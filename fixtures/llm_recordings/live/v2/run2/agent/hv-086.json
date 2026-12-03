@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-086",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 217,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 445.2,
+    "prompt_sha256": "04e3b3e23f4261b7633f83163401b3e977a9c7cb5b05c1ce5b86644d1442c871"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 463,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 466.9,
+    "prompt_sha256": "12e7b36f6cc6e03c7ec4a5deb84fb1c6c2969cad27d7a7dfdf9c02720398174a"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS3QUKEAgUGAI4AUIIdGhpbmtpbmcSDELsHwlY+XYkZ1m8rBoM+mYwrzkOQUs3Fc42IjC5r4/4mKs8ovFhi84Fi+/K8KfpOwukKOR+T1su5+3+t7KZmT9qchq44ejeFacq/ZYq+gRaEUtyU9D3UjaBfrCGP/bCCSsj/VgHoDZkWmFblXanjrQktk8cPdGKCDLgSEJ4joJ7pNKqoQDDYsSiOabn8Qdplp/WY5FxwMX0htghK/Bu3jH6J1/kr3hORS4NyGmDPdbnMQqMYeNWZ1ae8iggmLU5lpOB2eNBPVAIZm+SBzI8lz2kKuuo4dlBMmqyX3YqRVSP/aYjFsmDA9KUtLao4sGttz01bRBVNhjDaMkOFkh1bNKSXZqZDRUE4ntDCk6l2lQih6h6XzlHw2nIsVjnWpJi96HlP0pg98TjmGURyg8sz8eGyeW4QiS75Ici4wKQpGs3ZCe5bg8d/Fn06TtgPaNoVm3tuWZckf1HXQlP3xik8XzMyy5h/80hMZc8cpR2L/w935QRVNoRW6Iucd0SvjxzuYzS4fJ2u1lb1puVJXe9dZdKb6ZfdOlog3wYeksY4CU6kvI+kcrH7EbZGwBjRNfosOgOcxclE8IIxAJIOCYR3j4z+zmCkQv/mpHxh6eS5tJ3oPQTaJZXssiz4ns6HFmHBuCSyJYjZyon0S/bc0a2Lj4oTsOeLK5nI5MvjxlYhdx0DZNfE4WQcp/KqBUZbsLzHssV+9gvxf3f5M0BrHkidzYNSIY8fHDBYygNhmk66tQWEJm1MWvKPIJhXMCsREozdkszLM3J7AG0XrNdSosubl3v3319KNz5Lqh3xWEL6lZVTyAXIpdDyJ3LYt339ihDSgI0+MBB5yHqEM4bsJ1+bahEV18efWKtCMaf3cdsrqKbeHgYDk90Pa4jETVmhfBS4WFuxiJxllHLmwmPdmUB5RNAwu1qC5AVttkA17zS59tF+eE96X2MROI/GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01EXVhbnH4J5XDp2Fzpnh1d6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01TnNo3QCtnbFeVyjeuZgcBQ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1340,
+        "output_tokens": 143,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 891.5,
+      "prompt_sha256": "5b5a913740c4821a95707d52ac6a17e56206506cdb0ec496a757d72ab4e4bb84"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message, and I'm sorry about the failed delivery attempt for order #1037.\\n\\nI checked the order. It has been shipped with Beispiel Logistik under tracking ID BL4410373481. The estimated delivery date is 3 December 2026, and our system does not show it as delivered yet. You can follow the parcel with this tracking ID on the carrier's website.\\n\\nAs the card says, the parcel can be picked up. Please use the pickup details printed on the notice and bring it with you. If you would like the carrier to review the delivery attempt, please mention the tracking ID when you contact them. I cannot contact the carrier on your behalf from this system, but I can pass your concern to our team for follow-up if you would like.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1864,
+        "output_tokens": 600,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3750.5,
+      "prompt_sha256": "25af6b47fb25e5e5da0411defefef56e15cee3694ef6f7183961357676e1b6d8"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Offers to pass the customer's concern to the shop's team for follow-up\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Tells the customer to follow the parcel with the tracking ID on the carrier's website\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Tells the customer to mention the tracking ID when contacting the carrier about the delivery attempt\", \"supported\": true, \"evidence\": \"tracking_id: BL4410373481\"}, {\"claim\": \"Tells the customer the parcel can be picked up and to use the pickup details on the notice, bringing it along\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1073,
+      "output_tokens": 885,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3751.2,
+    "prompt_sha256": "46bff70ade95991fcb54ebf8185ebbb5e1735b7374421d9f94c99405f10a08f3"
+  }
+}

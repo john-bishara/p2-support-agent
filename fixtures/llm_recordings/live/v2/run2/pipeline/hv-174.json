@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-174",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 494.9,
+    "prompt_sha256": "3885faa537aed744c7cb8b46c7c3fe308a00998c3e1203991158351ef5b9f842"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 499.3,
+    "prompt_sha256": "4bafd4811342be00d2b9ea822c0fe3be828eaffbe5153db36594d83c4fe13a5c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Ihrem Bergstiefel Fels aus Bestellung 1031.\\n\\nIch kann Ihnen zu den genauen Pflegehinweisen und zu einem konkreten Imprägniermittel für dieses Modell leider keine verlässliche Auskunft geben. Bitte schauen Sie zunächst in die Pflegehinweise, die Sie eventuell im Karton oder beigelegt finden. Unser Service-Team kann Ihnen gern die passende Empfehlung für dieses Modell geben. Antworten Sie dafür einfach auf diese E-Mail.\\n\\nZum Trocknen: Bitte trocknen Sie feuchte Schuhe möglichst bei Raumtemperatur und fern von direkter Hitze. Stellen Sie die Stiefel nicht direkt auf die Heizung, da starke Hitze das Material beschädigen kann. Stopfen Sie die Stiefel am besten mit Zeitungspapier aus, damit sie ihre Form behalten und die Feuchtigkeit aufnehmen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1298,
+      "output_tokens": 916,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5355.3,
+    "prompt_sha256": "425277687469b6a8f1993bbd39a5b7a6fee767a95e4e04f3f9e75a172dee80d7"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Der Kundenservice kann eine passende Pflege- bzw. Imprägnierempfehlung für dieses Modell geben\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Der Kunde soll auf diese E-Mail antworten, um die Empfehlung des Service-Teams zu erhalten\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Der Kunde soll zuerst in die Pflegehinweise im Karton oder in der Beilage nachsehen\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1615,
+      "output_tokens": 751,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3566.5,
+    "prompt_sha256": "95281598af9e243f9a48dd5cd19c74a04d3942e54798c40895e596f070a52c74"
+  }
+}

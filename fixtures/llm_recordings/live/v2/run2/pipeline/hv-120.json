@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-120",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 188,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1171.4,
+    "prompt_sha256": "a8d77d5031e97007f46963098206b1edfe4a1f3dd7e2e4b5f9c281f4486cd94f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 447.9,
+    "prompt_sha256": "da2355510bb92cf8c54726a61cee22a46d84269bdd171ac867457cdaeb166849"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nes tut uns leid, dass Sie eine Jacke in der falschen Größe erhalten haben. Sie haben die Hardshelljacke Sturm (Bestellung #1032) in Größe S bestellt.\\n\\nEin Umtausch in eine andere Größe wird bei uns als Rücksendung und neue Bestellung abgewickelt. Wir schicken Ihnen dafür ein Rücksendeetikett zu. Sobald die Rücksendung bei uns eingegangen ist, legen wir die neue Bestellung in Größe S an.\\n\\nBitte senden Sie die Jacke mit dem Rücksendeetikett zurück. Falls Sie Fragen haben, melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1032\"}]}",
+    "usage": {
+      "input_tokens": 1233,
+      "output_tokens": 645,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3131.6,
+    "prompt_sha256": "4874a6b0766af65fe894102d61b3beea5c55f690723c042788e30babe7405420"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Shop will send the customer a return shipping label (Rücksendeetikett)\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Shop will create the new order in size S once the return has been received\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"},\n  {\"claim\": \"Instructs the customer to send the jacket back\", \"supported\": true, \"evidence\": \"Einen Umtausch in eine andere Größe wickeln wir als Rückgabe und neue Bestellung ab.\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1395,
+      "output_tokens": 661,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2904.2,
+    "prompt_sha256": "985f57a081b563aff38bf6f4d291fed374245f8f4d19d4da9c7a6ac1a8cc0348"
+  }
+}

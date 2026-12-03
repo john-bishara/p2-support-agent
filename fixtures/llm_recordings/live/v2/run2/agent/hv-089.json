@@ -1,0 +1,129 @@
+{
+  "message_id": "hv-089",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 111,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 838.7,
+    "prompt_sha256": "04d10e4729b76c9b3f8af07928e5886ea7742c5142f274dd283fc046719a4f92"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 475.5,
+    "prompt_sha256": "ce82d26136efde3281beab6c325fff75d68034ad14a99093b6753d8ede362acb"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS9wYKEAgUGAI4AUIIdGhpbmtpbmcSDEF3rC2ht4oVIKEKthoM6kOxefiOej+sjQuHIjCvj1Xm1beo89sTr2YB6B9ch44hFG4x/NE6Em9/LByht2HPdn7omK+lbGo/A5PztzkqlAbbsOqrKb4g7MfLVPVtd6hJRT6LKiPBPogEbdVkvkGc0Lhfooud+DpBwcsKYdEnz/puJdvCgXd7Nl5YkgvZ3bwLsVqa/QyePHXLEpVC+VeEmOLCFZIpz28aD3KEBhGxm6LiyS/9WE3AZoavp/rllCK1p0FtdKzxGurZdFjtEcA4ZnYgJ3VC0TS9p155VcjSSK/ppd38VwHnO4ygBlWeGdpHyQId7AkrbYlBfJum8jZBamV34zswek/IrBdhZWq/S9ENNTgpo8Xmuy2EzWN+RHlESk9Z75NZIsOgTaHP6q3gK/2p5cJ+Z12rkt3l/PnOKwFGPQ1K4qihFU618QqE/yxwGpKqP70Q02ju7tzoRSCN052hZIRTECw0ERJSyw3gbm6iaZKKAvOLu0VATP9g+6iaqspdHD26GRVnH3NQtLccgJ1zgjcK3XfzG6KtdcFNUpvD/JhOI2gqIT14e3ouFhepLtF8kPqFIUh37yZdLNnLuxNYEA9EvC9O2LJOgw8QYTFmYWbKuLf1ONOIC8SSXTRfoYABYLlKH6NHyehBO/T3uOkpQ44Led99n/2uShBmaZ0WY3+Ltiy1YYl5T9wKGB+4AidBllBFT3qqVdVVfaLahOqgpmmEBUAxZrC48MxMt94TqcJFQmpsO2ks48Onak+JXpwaaKo37212Rm07d92HsjFudJBk4f3UirvzmQ72jlqpuCwTWWOmN7QUh9fV0OZpMGXku/M8dTenME2Hge0HpbYP98hVb3UJogg+FP9/nFuprSZZTSaOTxccjqSFYJqrFvONzlFON13v0uaJ4wpTWPoWR04Lqq63CFEwKBm01caakPzb9Buxf07wUv6TPoZovZZyP8oyD5tGSZsNPy722OpFIIE1Mx536gelI8yhDWb60AQ59RLacCthbgLxN7Ov16OUaCvzton0TqWyzIt7UZbuZF4+SLx/mmkAoh4uTS2naWC3RlPUmu7RGue85a2f2408x6TCAkicGY4RO7zdEZGbaVjYq6gG2Hc08mP7XSeJI1jKGHizaRvdKUXltfCeA9TZQhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_011QWnrG8i9btYELb4uqTHNy",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01K56KynUcio4pXizBQwaEC9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Abholstation Paketshop Lieferung an Abholort"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 218,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1475.5,
+      "prompt_sha256": "9f54398432ae2c9f54ac979718dc38b59eb20a77f6d718da4019a9cfafc9d1a0"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSgwcKEAgUGAI4AUIIdGhpbmtpbmcSDEkz85A231/XHxl4pBoMTLuez80zzrFWDkchIjB2cpuutJVQZwpjiqatOySe8j3U2WmvZwBXDaZky29+OKctqzyZKkOl8/bftE1CK4MqoAbAgUBdjEGksVl3C6p950abMzCOdga+rfY5G1Ps2kaEqO+0/FSB2SIu74UnxybpjNptFMw8ZyYHCPfEyTd+SIKAUWvR4+cqdkDJlJNBYJAIEZuuQdkOgoVU8QyWfQ2WI8m+H4OGcH96rxkb5NbLikU2udLF0JATs/bR9kwiCdG2VZVW1RbF9ECy81FvA1+nqqrjmA59KgqW8mPLdvPkuZcm1YIvJyJLDNuYnzyKKi9udYooF63IqNds5WuTmdKm67Q6Xnrzm99tjnTdt0c1bJel3Xzc/iIliQx79Z1lRUFyLlBsZyWDKCV6DgTknnf68Ff6mcxt5hw3CUKgDFpU0YXY7QpYjfWniw6K+dZFtvccanhgj0TCOJsgyTnnezy7yhSXN89N1eCdgPlcD4jcxqYKpid42Ft6w5e+CxaLy4KrJtoqGRG5u3b5UhuqsMHfxrXw5H7MedPEZGYitVnE8NkQ/BUB/4ho8lC4opOvpY+1figBXvJZAG4RC7wqf/cHP4OHSc4SX1tahQVMKxxKH5OmJ0WyMAfDYE9sl55SAZi79XHamxpvYhBiu/RPU8pjRXbOIPjlIeNxkYlVjvBcRcIXmlwI7I2mTCZlibsof9mUyMfuvCRDRNGKiNNM0jKGuxUWdmSp7IdmLYU7k6qYzOf/5AGKJihOu6CfHWcgKIBIh17pjtdTq8keIqzp9XVrcLjCMOXTQTtOG4h8zl9LYVb0CInR103GDgOhNG8nY9B9CeyAGTqr1s3gX/MWE8NrGyM3TdTAV98dK2c0G1+o+8H/jbbCNm8vKn6Anl3FQF2RQ3JPrTw7SN5aT2wAJugDGWq8LxaF+JWrDUlGWukV+XBhgmiiYjRrtR2eXqrhCDMjoXvd64nRmj9h4XOTgR85ZVMe+D0fKnNMBLkzA1SWXh5L2Kr/onDy04GvuTQCd4uc8rv+xg12DPOHgGG3Nct04R8s1802FS+a1yvOPBH/raTkaikOVNqQpB9uoPob2woIPqGM3wya3tNfFbeCD05+DRTlZN/FpL0Ro+niMw7ilggqClp+bgBcb6UQxOuP7Zio9BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019CPQJrPCLKN2c39gTR27Wt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Lieferadresse ändern nach Zustellung Packstation",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1921,
+        "output_tokens": 157,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1190.9,
+      "prompt_sha256": "90bbf4d8a63f5d1792ded823327b2de9093efea629bb1884b159bfbf3e8891d5"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxgoKEAgUGAI4AUIIdGhpbmtpbmcSDCJsQm8NmFug6RnF7hoMwECZJm5Yj4ViQFL3IjBPWPO9ijvwHG+h2xXbNcTa7Hl6oZ6A52A2mjBr79Cp6wMDnQhbKiRpFWOOEpNPXOYq4wlEesJTaFM6P1HS8kJvkxykM12RRmkUCIaZmxfTHhMQA/LsuAHvqZ3CjqR6DVaX0uSOjlwe/w/DbxtJxTKfhBoB+6mx6Cu/9lhlQk4zqtLny2XAXkgrf3ra9R2RAqjfZgHlJkKzf526d7N0wPmmHqggPKv+KqeI+NW0fJF8KIo7GlfwNnCzsTK6s75zlQNljxnilnn3qZe9h6H44yRYZmXWS2k4o9qVbLdP7gzeMUzN1EUboNbv/Hx/VcG0ILqdATAUlQq5y9jybJ6CwWxvvbyHnA2M/jJDvL0rSNu6I9u6uxuUaBcyzFR2yQsul/Rps6g45uLvgPoK7gvnVU+9DkluIQSFz+hiuwWg0Ro2hQHENSAiY7j4gJLa3GBmedCRd9Dd7l686C8MQXmMSXYnP9ESE2iEm76WCse2YkeURJvbf7p93gfcQkNFSwTq4cvrnv+21anMi+OaC4NTfzBcOQa9D14lE7ZLD7UUkPJfwfPDEw1HGmuaZ3x5QfGclGN4oxqCBDeKNANp3B+NTYrTJdOZ8HqLRC0tQ2ZLurvMApKTG7nhyTkPOm1RNLiVn1uftBeiXGfJsmaOYH5kZ0urgaDkSDCnpXb/LG66ZIt9hb6mHSJ0GjhH62SSzwcdLexmZVPZe7VU9D1YVCvoBUNbOaq/YV+OBG/AxtunOYVhbyW+/bmoLZkcLCUmSLobFRb3N6qyNGboScgPifyTF2XGiAxrREYXK0tAyDqtMl/ch5wn7A2TEWRYpfFizWZNCkta+37IurNJGcp3VYh2kIHdM+Efv0G4saSqA92hNGSnXwSwzgq3jZaqkhsNhhDu94ctUtsU0TxmAFKTEzjIwZ9eIm1yEtAp7O2K/2+DKETjCYjVHPeBqbFjtXYiRRsb0NNh7Hm/GQh62qbrEK8BlSD0b6tX3deZ6atyTD547xJV7MLo6Abc+kD80yzrWtT+7uP7UZmg8DR8UlhKaJdfU5n5Ol413O3QyHyGEq9AekOWlZvwqwSFl2C04D6C//XYMkGQErr+ffzQsjO+Q1G6frFeDsX4gTmMbvNbQGQ5ZYEmAFsly5kSrzOYdhglZPIDmHdyqDOi3856x5oCMx52drZ8s4/N7/R3MTivLVDfPp5FHG83Wya46aysQlheLdjpuIp7CryNljFwSDPJm6t7qiZzfvix51hzAae9XOrGtiQuG1V3Qi9Q1Gpb6U15r4jRU9Kt4mZU8XMKz2ZNDeGs+ANpwZOWJLh7tB8wZfoXGNRh745f/OVqZcN9csqUZZCltYql3urRXroAJ9TQKGIJGXjTUDSU49VTkZiY/EkpK33HXRrNQfbZBZnluxV55eUQsvYB31s0dn6P6ea0XE5hmzu3tTLlnXMeAgOFY4kttloYFOEiAya1/pLgrPFqU6APWmanNv8YoVe/O+ZoStWBbhbWrtFemhgusxn29tYk/DMMckzd7Gr3xwWL5MPa8PwNrwg037YZEzS+q1ftd9sIzhZFljJnyCNwkAmY4nZZdT99B2BFp6qKhnOO1Msf4u9fNG9dOmDKkUFgCn1E0AuBeo9u5LBAOQGtDi+gNR0u3LX0g/yqyaw8/TS7lLYZ/4OHUNIIeG+14Y6j0w67rfdUFNWB/A/nQ2ItnC1kMiP0RlmOCO/JkIR/6iR/JwM8E/EQx6Aj7X4EQ9UYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GQb9QRx9YyyWqvjCXzPEq7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether order 1054 (shipped, tracking BL4410543702) can be delivered to a pickup station. Policy says the delivery address cannot be changed after shipping, and no pickup-station policy was found. Needs a human to check carrier options."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2439,
+        "output_tokens": 353,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2060.4,
+      "prompt_sha256": "3f376b652eedf4b319f9961424edc9f304344addb45bb7dac302d269ef093bff"
+    }
+  ]
+}

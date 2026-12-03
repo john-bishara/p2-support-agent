@@ -1,0 +1,81 @@
+{
+  "message_id": "hv-111",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 156,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 483.9,
+    "prompt_sha256": "860c43a822239cc416dd1b1bac2a983b668f632f0ca69e75275f551c66210bb8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 402,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 507.9,
+    "prompt_sha256": "abc7f172d28d6073d663c763e1893ceba37125af290cbde3fe63298e7fe59b86"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzAkKEAgUGAI4AUIIdGhpbmtpbmcSDAj2oMHSVedk2+648RoMutXiZMfmf/OoX0gIIjCvtVpiGHZdrZmvQfd9luz0rIF+x43O/O5gbDnMDhw4YIJm64oyPQ/sY+XH7XgYAMwq6QhNexdIiUHaN+n8cMwyCZxadk7i404xlhJ+9Gdrdb1EQe0BWkC8QsUwEoHEq8V/FUPxkQaqBxNWmg5csG0X66JulS+7Cd3exNBckLhpDIgRcinHMehCI0JJnzolnly2+WRtudrhtigXFGrH8J9vXrhZ6YRoYAb25FOCKZAjTOsnbTekasLpQPUuDlfYTdGef24jTYXm8mOOYTWRGUQj8D7zcDPEH3GzkfbrucF7YkIyRuIJakK4AbK/nnhfb0O+WBejK0JEGfYf9/hPRNNHqIUxafWK6rUdjHvP5iS0U0vS/wPwhyEvdIcgvI3VXecTcq1m5+yoNOcn74fOEBZJO7CxMyHBfuHK73kP9XDgzj/y7Lo1fNOXtrgy9HDbiGhLmkDpQSDQtlwRyzjR5swRYc8pFvE25AoZngFNotpqk1fdcQ2Apk1jdFjlM8RzYmXNOt3IGaI7BY85wuSA7hYxjHRFofbGOaWlP4sdGXYM4bwfHYo1PQTKSpKyvd2Y0ms+klLIHnEn3uQ9Lb3D1Dz5xHIvAARaf5zApJGfaj6zifdYYhTxVwvFQARqaczMWdHlWpOE43sHQ1ta5c9w7P5L+zuZLZPrCR3ARJGkiqhSM7mIYqss1f1phuNh5hpZW7ZyJhKK7pf3BfJ2eEwzQivxfTQo1xHi6Mha6ZLX65gc9r5qZ0i7sMFOgJwg7v9gkTYzFoO2chNy0s3oW9V8G92ONX9P1aFyk0UY9IPGZsMhIH/MPINCznjDIjCVE3CzxHzsVt8MOF0KJtp0POQ9u729mnFKFIADVCRuNdn1zwS07osmpGZFCNv4ADqpMzVY537egi/qmuCeTqNbfg/3hNrYgYqdHXYqXv9oGCnn1anwVRTazvbYmCHUyZnb68SScTO6XaA9vj4pv7nFpxTiGwP4DEMIkOAu1xA5fV80jt9hMpiEENzuh+Mk7EKMLlpj3Q20DinR+E+JaGzpgbcrpsytHclib6x/k+W7k1Ctr+SfAXMYseML+EDVv9eiM8dlfOhaH4oJAbNE4dUxPFN6z2AaVqE87qqNwiIoBB2XhpPc1z7Trk5p+sbAlX1sej7pipEWYgvaEy1O+gBKfgcWK0vwyBGC46jHZFH5QsObfJNpbFYCfG4iF2byswdUEFkjcmbBSK93KxqlLVFUH2cfosxGkwrHq+NXcSK2FtBprRE9yQcyWP2nYmcoJsAltHQgCgtrwJbEEirJwHIKLL/UOIaRjy595jiedOJksUHUyCHTkpMGyc57bduUhqLAuIEBNrJw6wHVPYieo2trRdr1MALRPzQ7GvYyjo1zxiuar7r84JtXSIIp0yQ/r+PbRzlmNSdWaf1UijFPt9Cz91TBr0rfIk79BLX6faVxP/EN0ZNvgZ9yl+8vVZ0fJCP1YCERnCxtrds1vHOzPe0LlmGxuwd2uHKZFxLWK1Go2jMO1cvmIM9mGvU+AiK2BEJvLYmLrKzpu0uzDx5mmR2czrvNw5nJcXHOdgMbt6IwcQfqGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PwFXRMLYrVirs5FafKGpRb",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "Weite 4P"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1279,
+        "output_tokens": 284,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2034.5,
+      "prompt_sha256": "a4f6e5f545d59893dd4f44fb8ce05bc7830ab86144288adead5d2d43e2135ce4"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSsgYKEAgUGAI4AUIIdGhpbmtpbmcSDO85wOLbhBEbFzfuqxoMlF8+EDC/vy3ILOpKIjA9C3Vwsb0/5uBmXLZJnQ1sc611Dth7k8NWJgzHNDWdyC8Ml1l6kg8K5843fuITlV4qzwWnu3BKkqmX89IO+GMttuccbHbUE+B867JnsSWEK8k7CIkveqwby3FBYN6Hb17LWYgsdSC9fh3w5eHoLwNOSDr6qY1PXdo7maeYefqNjMy06EY4tQgk55JZZVmzr2LsrBDLDMZyu2AiY4tanUrK07w+Pt/4Mg/TuDLgiLbOqBGQVVIxwfTcySS/SAJ4E7Ek3UGsv0igAvtBp2P1dg5yK1V+LkO8A6JkBHni8m2tIPPeNfNSZmQOHQHKeL+mRhsRu7RbB3IAfDdzAslQDH9hW5SdQCmwu9lHcIx2YK+rHTOyEW3Y0gR5z7LvYC37O6ZqTc8c3kwj0pq7gZghy2JNWr8UxzFvPHwHrWtruGB9q+1i1bsKXke1KGzWlWQcryHwXhDkb3lskhP1nuqnt47DhfFJjc4RUnU+CEAATAMa9jLybU/g6w6G5m8GK1AtGuKA9O+b7PB9kMIvYVlJlq6wEn+oP5vSI74CQozwIeMHEjoFOxaraywdRoDQLKUBdZhpkMGZVjY4fenYw2LY20m4r8fiMDntTq+h5yW1PYOXeHzhXsLUXhK5NYExtTfDxLWEs4wn7UiiuvRfYHEnwn/5F0YJxsWco8niH6wG737WHAk6KweLst5g65DVj9pTC0Cn0aRet+XS/ZfWNeQouARyC68fq9eidwXm8SLDO7JRZRyBhm1Lh7CcK8E5W8cUl2Dw1+/EoGm4LWRy81ayR+8Z2TqtKvf5nR5hNdvZIUrVdzUxcD5jw8raOuDhHYKvpZ2voZCY0S/osYANpQRtgVMPFU7wK2YSJgEIaq5bNfJpxPtBqUAqlCnT5K+Xdh9uRRmguIpQBoCeYvGRS6cTQzwNo3s0DtAPvW1jDSOZpcNTfZHmXY+tz1Ktj/vBcUxKxiShjlo1oIYLV6KGd0uLCW3v/Mc5ZximpKq0m1yFh3BdJlsawALZ4lZdR11HXRc2O3tGCRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage. Zum Familienzelt Weite 4P kann ich Ihnen leider noch keine Gewichtsangabe nennen, da ich das Produkt über die Artikelnummer (SKU) nicht finden konnte. Könnten Sie uns die Artikelnummer oder den Link zur Produktseite schicken? Dann prüfen wir die genauen Angaben zum Gewicht und melden uns umgehend bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1578,
+        "output_tokens": 292,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1723.6,
+      "prompt_sha256": "874bb325637513d4c5c25a85335a58d8425e8f9437455614c906aac2a1ca8765"
+    }
+  ]
+}

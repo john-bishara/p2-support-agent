@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-180",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 265,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 455.0,
+    "prompt_sha256": "658a5ef122736997def1ac8abd42d7973f8fb92fb17d4d1df5acefad2298a3b8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 511,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 491.9,
+    "prompt_sha256": "0c53a15f9e39ec0c0a4518e0e68412dcbd243893be4d9ab72499cee16f06e909"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Anfrage für das Sommerlager Ihres Pfadfinderstamms.\\n\\nAngebote für Vereine, Schulen und andere Geschäftskunden erstellt unser Vertriebsteam. Der Kundenservice kann deshalb keine Angebote oder Sonderpreise nennen. Wir leiten Ihre Anfrage an unser Vertriebsteam weiter, das sich mit Ihnen in Verbindung setzt, um das Angebot für 8 Trekkingzelte Alpin 2P und 2 Familienzelte zu erstellen. Die Rechnung kann auf den Stamm ausgestellt werden. Bitte nennen Sie dem Vertriebsteam dafür die vollständigen Rechnungsdaten des Stamms bzw. des Vereins.\\n\\nSollten Sie vorab weitere Fragen haben, melden Sie sich gerne.\\n\\nGut Pfad!\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 993,
+      "output_tokens": 473,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2465.2,
+    "prompt_sha256": "b9fb00ee476e33aad1e2aacfc9fa22859e5229eb2373cfe81edaefbafcc72ee4"
+  }
+}

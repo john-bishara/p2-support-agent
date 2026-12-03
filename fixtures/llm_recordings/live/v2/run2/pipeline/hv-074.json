@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-074",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 249,
+      "output_tokens": 146,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1101.1,
+    "prompt_sha256": "73fed28e80b79a77e4de1e4b1b9c73e0d235270ea1b732c49bd01aa731c10409"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 495,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 540.9,
+    "prompt_sha256": "05af2444d374a218d53214b0ce598e863a15db6334ffd3d8a071fcd4dfb0f3d7"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nes tut uns leid, dass in Ihrer Lieferung zu Bestellung #1024 der falsche Rucksack enthalten war. Laut unseren Unterlagen haben Sie zwei Rucksäcke vom Typ Tag 25L bestellt, die am 01.11.2026 zugestellt wurden. Dass einer davon der Kids 15L ist, konnten wir nachvollziehen.\\n\\nVielen Dank, dass Sie den falschen Rucksack zurücksenden möchten. Wir haben Ihre Anfrage an unser Team weitergeleitet, das die Rücksendung und den Versand des richtigen Rucksacks Tag 25L prüft. Sobald dies freigegeben ist, melden wir uns bei Ihnen mit den weiteren Schritten, einschließlich des Rücksendeetiketts.\\n\\nBitte beachten Sie, dass Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden können, und die Ware muss unbenutzt und vollständig sein. Bitte senden Sie den Kids 15L deshalb zeitnah und in unbenutztem Zustand zurück.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1024\"}]}",
+    "usage": {
+      "input_tokens": 1352,
+      "output_tokens": 904,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4512.0,
+    "prompt_sha256": "61a6cf86b34c65adc06aef1b72914d79f6a0de0a07bcdbdd84b7c234fd00740f"
+  }
+}

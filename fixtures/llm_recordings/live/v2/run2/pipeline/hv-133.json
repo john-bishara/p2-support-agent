@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-133",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 510.6,
+    "prompt_sha256": "fa0f65e3b012551918320c8f98a9c247c6a7946823cf136c20e4f6c313de5f18"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 489.1,
+    "prompt_sha256": "2097155bab027e39932f20982d2dd6f379ce6751b45eadb610060b1d48104266"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for your interest in a group order for your youth group.\\n\\nQuotes for clubs, schools and businesses are prepared by our sales team, so I am forwarding your request to them. Customer service cannot provide special or club prices. The sales team will contact you about pricing for 25 pairs of Aluminium Trekking Poles, and will also confirm whether delivery to your clubhouse is possible.\\n\\nTo help them prepare the quote, please reply with:\\n- The delivery address for the clubhouse\\n- Any preferred delivery date\\n- Whether you need an invoice in your club's name\\n\\nThank you for your order #1023 with us. If you have any other questions in the meantime, just let us know.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1164,
+      "output_tokens": 507,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2842.7,
+    "prompt_sha256": "61742b53de5b9e62281fd27abd9c79c9c667107bea752d35856472b6d04abd19"
+  }
+}

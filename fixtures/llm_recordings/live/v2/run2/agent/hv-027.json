@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-027",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 233,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 603.2,
+    "prompt_sha256": "7681dc24505eca524cf404343938b88aa16b9d06830f3196c462a99e836e5dfe"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 479,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.4,
+    "prompt_sha256": "953e6db071d8b34750d11151865519920399be9b06b45f3087573c2b5ecd96ee"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS+gUKEAgUGAI4AUIIdGhpbmtpbmcSDFp3Ay8z5fwVQRmgwxoMLCqilZ74fBVE3mi6IjAXiYTCD1Oqq4KCsw7wia8H/2KCFfHbXk+ClBVfT1VShFg7j+jxoBh86bmnp9UNlKkqlwVB9CIE+7UT7TYyNGhza0mVZ6IzzkG0xXlp54/Wm/m17FXwCDJWsKDEG0iyxRMfR3ul5C840qSqP1VbrCFOJ06bWsenoAPhErzcYtn3PWmL77cezeaGsEfQ1m2sUy5e77pUFmMsV28r1j/3IWBMy2UVOHPsngJekBS4xj1asaBHCjSzjD5IK7kh1ZdZBIoPj6UmKki740CrJexdXjRxuALY+X4zCKylM9UH6vS/kXzCQVSFlnVXWeVNsxqtj1VUMPtaKiegBlDv814wFBqG7A2wLI4ABB33SkngVWZfcRaJWuuUcb7MzwZebSwDBchUCjSLu/R3pKvfrDZT25YFGxmKciuFVp8gc8fBS2Afgc4tuWsxex4N9qqZQFpl500yLJGBMakdgUi8Acfi7bvYU3g0tLSw9FYE1NGIQyv+wBahEP9+yRZ4JsQOyr34chaZkFLGb3jHzeQaokPzHWtWQV/xqs829wN0DuyLaeWtfU2ig7HTO4UXgWfTIjakIBdN0ST79AD4lSoMZMAllFEVXsqG8Tm6/6vScoO9y9TZeWRxDRlYoaQre33P/rsith1giRQ1L5mWXP3b5bHIhQFFsU5SZQ/YnJd3nyvZKQfsCtUlEDStb+ZYuKYjA9sYc+HfQPoXwwYZjICF/2E2dVIxH7cBxKlzKn27iyIsg7e3+t+7QAxstuZGxj2vCA+HhcP2+EPuCjT50GxmNc2gnMSk2siLVU5aEbEsUIQjy/TCmkLIU86dhogjvJgQOtC/sYy+r48y2/3ESKtQl+fZqjuUcz3Ua8+vSTW3BbIYptz83lqzvb+jO1O0jtDC3fLchhMqO8C0tjKfdos4bCiMTHCpvAtF/m41sq7fsvZBkDrFxYJQLJ/6HYSFixMYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GvEuQzDgmmzWVvq1FXqeFu",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1033"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Xvw81xSCegEVYNmMgPf7uq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Rücksendung Frist Rücksendeetikett",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1356,
+        "output_tokens": 194,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1144.3,
+      "prompt_sha256": "be0fbc1226897ef61a397389713f588702c9dec6654077a215386b513317b546"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSpgYKEAgUGAI4AUIIdGhpbmtpbmcSDKGhf50v+3Arh8githoMNcWEPfME0G9C29RiIjCCFh3OQnqGF141JASCtTxmtzJ6vQuNrTKwOm2cb2Q2jJ4RsFVCwnk9fmqS1yUVTTUqwwVLOn0Fmmmuw1pmcJ/WX7nQJcMz37Fgb+wDUDD/gbAFgH65R/RJ20d9l4RIdMp4OY/ghHPgzH9e7z6KC6BUjc5dkgQpfB8O2+7YdSdgo9r0jstJquNsNmGYfLfIjwsn45SC8cMnjTQeixYr3J5e6bbYxSsLNDKZADYrnBENbdt1qg1+gSbAQq/PLbwx6Sl+bKE/6Nn2VsZ5L1XMcMo2JbNLg8Q+qJTWRTKSWtYR201ti7BziGb1lN8/09bddsJtlgDXNWNZNhW4kHVHqgavSCr5SYSvbNbTmjQKN3TxHz5uvXFrleHJSO1N74jNIvew3qT1VDI1PExEPISuV1kwTnC1drSlUQWOMYUND/0RscNJD/PbrT7XfZLNo8XxGMloTI8Chdjly4IoMzviCi6armDuwWn4nfoePXNvIaNEqoNQSd7CNmCTnNisW5Z8qSO5FTNTN5bC+T+2lnVpjwhdcJ68WqAUyEKVAtIxmQSHtQJnhY169bmCAVPXkj72Lvdcplgb7vYUKla8YPyxr7aN9HKBzcqZP+LVfMcqlA0qbhJqto8lEdKlmKkZYpCwDILmxP+0ZpAoJw2AdPPzCWnf8VR5W6VCS3hBrL4qcjOGp4DPh/WhHHJWRoz2K30ExSvChFX1s9kNPqyvnQomNOMztiPdgImp+wEX/kd7z4Bk6v01Fy3RuWbYWUg1agLps7POTKFiAFeD/5wRPVtPyE3ACiF1t6gKZ4TvmO96dhRe+LTUoKPHiBZzgFUk6/4WXopsuSZIgQ+hh51N75rzaoTqOn+UtXY5Oc0xWzBaqRqQuKxk687zbNMdaHVwYn840fMb7pEFonQnVrdR38cGKTOseO7z1lSi0wcnVCXWPhq3zUlFMa77bIP71i1gokjkvx4TCu38yMFLcKuNrkO9MifKL+dcX8qdrLt2YZEX9rgmDEG/GUs+uRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Ctmqqp2n4TA4LDuM78Jd8L",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabefrist Tage nach Lieferung Widerruf",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2214,
+        "output_tokens": 149,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 987.2,
+      "prompt_sha256": "0c5c51124f6569e22ecc04dbee330162d9dfa618c66a2d64259e0eb23fa1547c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwgoKEAgUGAI4AUIIdGhpbmtpbmcSDF9qfJUvtJkovIMCVRoM8I+KzqjQkTurarO6IjCDg/uW++C2WxrM1IFqfRtHkUlwxV5d+f6FNAKJie+NLO2giiC9JxUH9byKLnGmHF8q3wlpbS1qYS9Dfk3qHsV4v0XQjEABFJdD7DdJNfrdu26iyU9x53hsO4D1RbZ/rPE2cp/0hB2EB1lNegaH/9lDNglzAK1NVlUSlsCITm/2o2XG0ImLOaJgFRyHn2kxUiBiouY3/LsxpneFGTNtJiKv15BvKrjUqoIRVHNfZoW9g2l9h2u/S9aYnpGmP4uuID0702bpQrDtb9fG3TfN7zoHX+kZWocbhmcxzwH4/NxuM2+jOAUpJOQSQzdO/geEDXz9jPDj/GWz3YXa5kj90XVRGy5SDsN0SEVDl6+pIqhiDxYBcMgQzzHpOZFs6w4mBO1XMpupFAXGU49MAQhf1wGu4KESPGtVxaBEf/MoURV+iyy1soQnm8rcJQ9aPO3ogcaTElJOeqSf7uo6i3qh79WbizLw3zQgUIgWxfE7yWVpvpiDmj2gLw1Kccg5GN0JF9WfAeLBKtTaVyl/viJadiAf/ZTUfGu980DxJybL1FLF5ASVNOo3H5Sg1qZQoHcSx/vBPL4TdIH3vxa7KYs50z2QXz0ihUs70nygH36q8KWP3LgGNk3n//eJwr7kt0jMHjmNadk1kaZM5wdF4AkOjjfcrFcwWAGgAR/9ecYPaYY2LOhfUpUKpRezwZAoYMKPAKntH+0XkmX+WDVDD7asXgRb+gegdtL0WIQO7Vd8ovL80WvjE8Qr8EOQzwbxS+IFsC5awDv5o2Ui43bom1VE6K/GtzxPLV6JI+Bw2MP24g2QgioymPuxUinRSCK1amXFSwr61QMblAGg8O/+u+R876UZwTxTQXOJzfM55WBzA0abeP2qXoWsPOnB7Ja2q/buKpFese1Q52GK7yGmKcXTNAwNw+2EKmMsJBPcfMWziqJbnBk6AHqgD+JrZl3yEtc28ITuTJwiovrcWL4XTHZdXRQTm3kp4GuVGMwl4zw90Mwhd63eOoLwLnQsLd9MepDBttJsl97amJsqm62h4FlfpGmgumksmAgmnyeYj3naRoBJBTjjgqjYjG97xdyZPlQPAZl+hWeqlKYQFESA9+xcbuNCccav4t5MydSqE2CefAPZRew2nW+AMX1QJgOVv60On73G13ZGTVL+IqH4WlJaMm9XGH/8HmAP6cDay/BD9FElNDBYX4Ws4QF+21892i1M1BPbUe/HQr4P/rMl2/YGqQouMlOwDyhSmlGmhNRruy8GGW3jAsMQV9Y2xWq8aB58lBBulfTwKXAtLbi8QsWX5gGiC6jfdZeQu1hUdD9tBhx43kFJa1c75uZ56Y8+HJzXlVc+km9g97lTyKdRhGhlpE7ddwx6tR4Z5txzOtjQXMTc5afRyHmFzBh4rIltqKK26N3HCJl+HKuRphsUTRg7TYSZr7kFJOEZNuBVRU92B780uA+wg0pRFE2M8H5P32v7zvCL92ZYQRex+Z/ty2LcuLmV/UBsKHHGjDwF+2/G9l+/cC3rhj5IsjwRtUqF18Cf9sdFb3E0DP4y/8AZ0em07vndFJAJsSWQjiPaYUJoAu9WzMm/SbEDbsrclIUmHuJ5Y8w0omB5t7cTvrx3ex6uV6JgBIqIxCxa1lmF18MlR7aPBZfWVJ/Ni0dCxll01PrtHD69N45vL+5+/YQNEfsr4HDkVmaJItIBWwp0ZF0v5Fov8NKfzmFikZ2Q7Rgfux5mEmRxshgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ich habe Ihre Bestellung #1033 (Schlafsack Daune -5, BO-SLEEP-004) geprüft. Die Sendung wurde am 27.09.2026 zugestellt.\\n\\nArtikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Damit ist eine Rückgabe bis einschließlich 27.10.2026 möglich.\\n\\nDas Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Sobald Ihre Anfrage freigegeben ist, erhalten Sie das Etikett von uns.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\\n\\nBitte senden Sie den Schlafsack vollständig und unbenutzt zurück. Bei Fragen melden Sie sich gerne.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1033\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2724,
+        "output_tokens": 727,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3360.5,
+      "prompt_sha256": "e0ee77d6dd2e77a670d6ccd3f4c8dbd6d721dc8d78a7c2e38a80ad881cd5917b"
+    }
+  ]
+}

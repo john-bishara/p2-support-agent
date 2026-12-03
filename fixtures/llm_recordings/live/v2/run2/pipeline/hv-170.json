@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-170",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 220,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 503.1,
+    "prompt_sha256": "50d72f0fda3e506d5328bfcb013e1f055271ef9fab6f0e99189c29e167fe0ca7"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 466,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 468.7,
+    "prompt_sha256": "b168b9e7d1751b343fcaf40027ad8ce00d184acd6f00804b015fa1e5e4076834"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage zur Isomatte Komfort und zur Ultraleicht. Die Produktdaten zu beiden Modellen, also Unterschiede bei Polsterung, Dicke, Gewicht und Wärmeleistung, liegen mir aktuell leider nicht vor. Damit ich Ihnen keine falschen Angaben mache, prüfe ich die technischen Daten und melde mich anschließend bei Ihnen.\\n\\nFür die Wahl im Herbst sind vor allem zwei Angaben wichtig: der R-Wert (Wärmedurchlasswiderstand), der die Isolation gegen den kalten Boden beschreibt, und die Dicke der Matte. Als Seitenschläfer achten Sie zusätzlich auf eine ausreichende Breite und Dicke, damit Hüfte und Schulter gut aufliegen. Wenn Sie die Angaben zu den Modellen auf den Produktseiten bereits gesehen haben, nennen Sie mir gern, welche Werte Sie dort finden, dann kann ich Sie gezielt beraten.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 879,
+      "output_tokens": 653,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3370.9,
+    "prompt_sha256": "0586e97de93f1295bfed9016ab556ceda1d24ef561140745a6c95ebea332848b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop promises to check the technical product data (Polsterung, Dicke, Gewicht, Wärmeleistung) and get back to the customer afterwards\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is asked to share the model values from the product pages so the shop can advise them in a targeted way\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1281,
+      "output_tokens": 524,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2604.4,
+    "prompt_sha256": "22d85ea59ed82bdd5f277a2683a16528f0baa35428d3874cf4ae6f0857d09b5d"
+  }
+}

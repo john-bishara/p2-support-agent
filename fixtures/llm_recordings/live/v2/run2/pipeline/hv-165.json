@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-165",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 168,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 477.6,
+    "prompt_sha256": "bde0bb121e4264df41bf4c1beaa1f1c9576950bc589211d97456683f48f3ee59"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 414,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 496.6,
+    "prompt_sha256": "57742a4efecd6f4ed953cc7436c4f0e9981e04c5ec96864a27221d5e9105611d"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. We can help with the return of the Microfibre Towel (Mikrofaserhandtuch, SKU BO-ACC-022) from order 1013.\\n\\nOrder 1013 was delivered on 2026-11-24. Returns are accepted within 30 days of delivery, and the item must be unused and complete. Based on your description, the towel is eligible, subject to our check when it arrives.\\n\\nNext steps:\\n1. We will send you a return label for the towel.\\n2. Please pack the towel with all its original parts and send it back using that label.\\n3. Once we have received and checked the return, we will refund the towel's price of €19.90 to your original payment method.\\n\\nPlease note that refunds are only issued after the return has been checked and approved. We will confirm the final amount to you at that point.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 19.9}]}",
+    "usage": {
+      "input_tokens": 1137,
+      "output_tokens": 927,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4670.6,
+    "prompt_sha256": "b31e6135cf63f5e51efac708bb5d84b7a8a480a8f05019ccb18e34e2b86b87d5"
+  }
+}

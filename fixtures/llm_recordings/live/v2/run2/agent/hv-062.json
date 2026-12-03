@@ -1,0 +1,123 @@
+{
+  "message_id": "hv-062",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 191,
+      "output_tokens": 102,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1006.9,
+    "prompt_sha256": "a1bc783fd979b2bf8982b777d7df27c7753e11d2dfec62cd1f79b3a8f493f622"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 437,
+      "output_tokens": 93,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 809.2,
+    "prompt_sha256": "7ed12815ff557600de710f669c73dd58f50553f19f5c07825ebb6777054957cd"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01CwooUQnB7KTDx6JzQ6Fdmv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1026"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01MhWt3NYxrp86D9hQjrWTTq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1026"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 710.0,
+      "prompt_sha256": "73f218eb35ffe5f8b299064e5b8febd375a902cdf0f5393326d4787cdadfe140"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSsQkKEAgUGAI4AUIIdGhpbmtpbmcSDIntk++PFOqiln0+ORoMiaDWGB73C/BBCFUBIjDohD86WP7rP/qtdohDu5IOhm284tc0v/9QbgE5GARNeC04O3QHr3DNgLTzsP11eDAqzghW7oTl699tglpJWU6AH58eJ8dVNQcmU6tA4O4udZ7cc5iQq3PIhmhQshKOYetHfWtjzNe1mHhrP7mfGhJDNN1TqBNFbAvU/x8FZX9eOi/zYSKnpt9BRQ4kzT9ZwnO8OtE5wWqJxwwG+l8BjBnUiphYq2Lshkmf0IB7hkiz1mE43b5bM62SLhAdNS7aUAvKYhatUwG6ntUm64UoqETht2PZU99sbsg26Z6OeAhwTiSqY3+MZ1FAMpQvd6gMfZ4wMMQENJOe4wx03aNhzjbSIajj9QzDkoAaaI0jJMKo2ud2VepylRDw4edBgc50DXJlyardIEl9GO6QjauR6czY4dMzbxpdf7TPytO9C3LcH+SUxkVBkZygCvwMyv7+XEYBGOQNQzH6edQ6RffQdH8/KlTN2kw4OhoqVrrjQE0tmnK4A02IB0YJ5KmT6dBeGzrtIcwD113F2VNU36bM/YcJaEoJ9lgPBOyHztzlf1lWccyriy5CrZmc5n3Fo0WZQAv15W34bAWQdNflffL68Go8k7batRFGzdyCXOEkFfFIY96M+hwy6F6YDgn02vnDrwTRncxJyQWiPAto/Pcio8CwHv7n01RogO9KXsaT9QF4SutSl6NETVElgXEmIw59AvQw9gEDX7q3zEevMTVkFLn1n43Ix7+w6AbLpb+dMdCY/RCI4W/jz28CtXXe/E8zSyJr42yhHAIHNp4ppFswLkd9XMAO8j7fnAJNpaDAn/XmXMY+7jOLqHUvNoFvrmnc//KTXkRkbq5f45FqYc+5WWmgPoKWS92T5yHsIe0Z76KoJspidkduSnraclZLwpDwOz4OCvsZWy7WGq8vGhFWkKNoDPrWyBlVk6kzQW6qv8cvWWrP2GzWRlutfCpf1X4W6mbA9RaKVdNAIqBju/2HUBlN+MJzrdkWuDv1NexkRUJNU6j38446SvRV+T/t2xo49VDcgwPb5eXcIjVgOtsAk7e2UYsr3g32pX0Z7Tl7XWKX7uIGuMYh5MsidZpGJgsnTM4HHW7Xh1YTr/r8c6RDlCwVEDd1Hykxp8EtiZhsUU1WkmfVwqGKFhbxiYZ2c7V2Z1K0fXTqgJJN5VUAu1zjrLZ+oi5ZQayzTOOIGGdGCF7yaSsRlYe/SbLQqwz5IeuN9SFPqJL86xalvYdtgxyxOEwZ/JmdBrqAoZ17bAMbBmAW4yhnl+xXzqlqHjL85wpl7llWp+VABWKlegaMrOR/EMnBVDVHpike7hCoS7dp2R3/2JzvGXnTuYNxBkWkTNMpGvQzdhDazIZIR76q0FyIeV+fAALyn1pYCwFkPwSqIed8H86D0lCgwKLhPlHjJ0P5VKZt17o91S79vCCTJ93FTXD6Xc50sSq43VOBKvAEghZ2yKL9O+rIVJAlD7trRypxhAZYkYnmnwzodvS8pbnyl46+eYfMOqkeDJv1nKqxs9aIP6E59RfxRScc693kmQsUUSsLGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XRDXSAWee98sfULBkUcAvh",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "order cancelled by customer not requested reorder cancellation policy"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1758,
+        "output_tokens": 265,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1756.7,
+      "prompt_sha256": "7354260b56872bbc21ecba698f902ba190639f93b6ecc8456581592fd0f55849"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AnVVWzfLMr6SJ2sZNYg2Pm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer says order #1026 (Kochset Duo, BO-STOVE-019, total 49.90 EUR) shows cancelled but they never cancelled it. Order has status cancelled, never shipped, no tracking ID. The system shows no cancellation reason or actor, and no policy covers reinstating or re-ordering a cancelled order. Needs a person to investigate the cause and advise whether the cook set can still be supplied."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2304,
+        "output_tokens": 536,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2791.0,
+      "prompt_sha256": "713cd8d443d68fb8bc4495bd4cf1902ea2badc2027116527057099dfe1222881"
+    }
+  ]
+}

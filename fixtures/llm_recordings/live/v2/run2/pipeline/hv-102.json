@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-102",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 245,
+      "output_tokens": 90,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 842.3,
+    "prompt_sha256": "a345c7dc0a3946e83373ca1190af3c6987442c1ee95e992ef2de40e1a7d9d242"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 491,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 512.6,
+    "prompt_sha256": "a7298431f5c628c6f7ca23667d0bdc4a0aea2199fad5131bc1d1e10fd6619ff0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dass Sie uns den Zustand des Kartons melden. Schön, dass die Bergstiefel (Bestellung #1047, Bergstiefel Fels) unbeschädigt sind.\\n\\nFür den Fall einer späteren Rücksendung können Sie Folgendes tun:\\n\\n- Bitte bewahren Sie den beschädigten Karton und das Verpackungsmaterial auf und machen Sie Fotos von der Beschädigung und den Schuhen.\\n- Bitte melden Sie den Zustand des Kartons jetzt schon bei uns, indem Sie auf diese E-Mail antworten. Wir halten den Vorgang dann für Sie fest. Ihre Sendung wurde über Beispiel Logistik zugestellt (Sendungsnummer BL4410473611).\\n- Eine Rückgabe ist innerhalb von 30 Tagen nach Zustellung möglich. Ihre Bestellung wurde am 26.11.2026 zugestellt. Die Ware muss unbenutzt und vollständig sein.\\n\\nSollten Sie die Schuhe zurücksenden wollen, melden Sie sich bitte einfach bei uns. Wir prüfen dann die weiteren Schritte mit Ihnen.\\n\\nViele Grüße\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1343,
+      "output_tokens": 1053,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5487.3,
+    "prompt_sha256": "56ffaac772ca53fa037b727c494c205fddd60fe1a9aba86c1fd453b6cfbca80c"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n{\"claim\": \"Customer can return the shoes within 30 days after delivery\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\"},\n{\"claim\": \"Customer should keep the damaged box and packaging material and take photos of the damage and shoes\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"Customer should report the box condition now by replying to this email\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"Shop will record the box-damage case for the customer\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"Shop will review the next steps with the customer if the shoes are sent back\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1651,
+      "output_tokens": 1040,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3935.9,
+    "prompt_sha256": "08313fb062e740689bee4f956c9cb1a00add29cb99eb2e4ad41daf7e254a20e7"
+  }
+}

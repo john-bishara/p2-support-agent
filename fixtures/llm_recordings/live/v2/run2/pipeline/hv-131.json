@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-131",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 191,
+      "output_tokens": 56,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 627.5,
+    "prompt_sha256": "65685997c96895ba4778b11947c81682b1e8dd37de19fbcb9e04aa43781e49f4"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 437,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 448.3,
+    "prompt_sha256": "f9cc699d701cf6079d082192dcbdd78819732d06728637efe113b57c27be9880"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know about the problem you had with checkout for order #1024. I'm sorry that you were logged out repeatedly and had to enter your address three times. That is frustrating, and we appreciate you taking the time to tell us.\\n\\nI can see that order #1024 (2 x Rucksack Tag 25L) was delivered on 2026-11-01. I will pass your feedback about the checkout login and address entry to the team responsible for our website so they can look into it.\\n\\nIf you have any questions about your order, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1108,
+      "output_tokens": 462,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2601.9,
+    "prompt_sha256": "1d5ce7987c9d176774eb2dd2ab3d4d4ffe7bb2e856bfe725e34982760642daaa"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Will pass the customer's feedback about checkout login and address entry to the website team so they can look into it\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Tells the customer to reply to this email if they have questions about their order\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1238,
+      "output_tokens": 395,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1940.6,
+    "prompt_sha256": "fd575ee5b0c26abc34c839f611a17e0ec3eeea280348b830977ff3291c9330d8"
+  }
+}

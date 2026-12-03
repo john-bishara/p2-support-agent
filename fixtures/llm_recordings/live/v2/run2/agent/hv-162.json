@@ -1,0 +1,132 @@
+{
+  "message_id": "hv-162",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 304,
+      "output_tokens": 139,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 991.0,
+    "prompt_sha256": "0abd6acf128246154270a1a05d9f30c5d21166036b2434685ac69c3e1739392b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 550,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 544.4,
+    "prompt_sha256": "1fabaf05cdce018fa6edbd452d9a46995f26c3c7667997e30b94ba8e5e41a050"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS7AUKEAgUGAI4AUIIdGhpbmtpbmcSDCG379v2Pgv5WegNDBoM/kZnPQ7E/CuCosvDIjA961q57/waFD+NtcBJQe1makr1GAfPFimh90lkDa8g5VawA8dU/p5C7+lZQSBT3tIqiQWi5zf8mTaCKecEhfVFxogMWooFUAmd0Z3Q6j+TupGxSk4NRaU8wS7W9X6Oo+Q85lqSytqzF7PzdNi0FHQd9ci2J5PK7FFXhk5S9MHmWcwdVo5ZHmI9+hwwJ+CGqAUH1/1i5iHamod5Ay4ACsFCZTAFhXaU9PKBeHbntW4+eXtYmrUoN3gLt0YB2dIIuQ3n0qU+G1t+kNkPeJy08XcbLUo9xYLHwiLvUEuIXEG4c+8G6az8j+BbNr32UmdyUtDV11Q973jGDdrv7IoY6GYyV4JZ10/Ms593J8+IQoB46VvTDefgXkq4sUYpj2K/hrw7a3DUH2Y1EPXvrZPzSd7g4SOnqCUYAXo4RLyGuvbKjXAjKEUTDYCFKjw1rWxbVD0G/fp2YKrugAbsNj+F8mLo+1krXpf5WpIzQTxgT8kUl2rZTdaijeJdTvtXUGdotdQYb9PcJYa8rs+3YW6iGpl9DGSL1S8pkwMpsW9xdFRxGJcjagL647PHABsyaZyf4V+XgKGMts4LjYJNFs0pHzeUi5tQ3fYJSquTOahSQKNyv8E0/bUrDjHRz8KYJFI6daVtMCSOZMmhouaYxRshI7AR86U3cryfOfGr/hs2y8qo+5LhhCai340/IcfKSDWVvNOWbSB9GvqQAuskmhsL675DERIDWFntlXPqitel/QLQ3lTZZl5RB4mECbeou0skZxpSFt6mSpddTNxRcn0iPpfYQsRBMbfTITV9UFjs5/3D5blZ9Q886w5muNh84+N8xKNhBMS7YgeGt1jhPvP6Juqm37bG3wuHfKCRYCX/bt9U5AzNacjbCJLgq+KG6JCp5ixUwbZUZbwL5FWOYpIbfjMRHY+sof0sXH+YKVUBGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01BCd3VK1hwgLcEcPKzq5d62",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01JH96nC9qPdVeskRJpK23qq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1052"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1427,
+        "output_tokens": 157,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 988.5,
+      "prompt_sha256": "b682cf890bcc4ee2635d271525ca17088682becc04e5d14aa7115772f2c6254f"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSggcKEAgUGAI4AUIIdGhpbmtpbmcSDLvLo/ORJQXH/KNN6BoMJdtptnELRHfBRFCJIjD6aPT3EmfCUxDO8zvnRn1HAiAYDbODsxpxgNa1BzA/030ml3JfKIaD5cs9UnyNa9sqnwZnSBAcHd7lJr4nLj2R1lC4y2gz8PRCNSY4lgjtczvqyOHVtXU0wuSJ0qhXvjKcM4Xf632Egplz89kW2A1jg8ALxT6hlKEY4C3oEWhwXBnEUSRX7h6HfVlDRihtRq0RRufhupkGa4yY2tKp+SDnYAUB53U8IwiGOt0OmWixlcQzhet/B+4iF11hYRgButQxZOpVBA462xNpToSh/9f3wX+JAj1l85b5z0yEl5X5mfrAZPpV3ClIfhuBP8kTC/6Fw9wij1m7M9NMKVE7vwoncuvdWvw7KamtKskHipT0jFBg9ktqS6RhMpO54QInFAOO7VJAE5jJ3mOUWTSEF2in8+16kVy/KODIoSkmZjGpZlIdRu/DQx94KPOba9QhPhGPq3yg0RMBhkvRaKobWboZNE19v86RqbaiTe7kXhYODkqfqQqyt5/CtPrpR6vGVyoA/W6J7fdIYHtuA4OPsdL7HmeFWE4PdOpJWA4U/kVMSWJL+bhx4T2i5Oa2zx5dz9cNl9imj0buTZvZQHUyJnVx5ioWhkWT8YnixuDOGVgIvYROmj+Epy3FX3iX6qhE0sulBvX52TYCOyF7mBP1fAbPzBR0mCLnXPA98e3zru2o7Xf7sAj6dRl4m8ffCtIvq8zGVd8LhTDfEeHjRJ5G2Bk4JdqA1e4kNCHZYtwDCX1kbHRtexEc6mkZNT35UMViOPkf6cz+rtLnRH7PAQNWhMPGG4Kig5P50q7Q1pkAkxUO/n/Y9VcuCuey9oZa6XhWQQwVbN6hYheMXeat21t4guye/ajb1Z4LMf9kifc6ZFIOYtwNpvnodMwm5DduxmVfNlNKLEpXinTpxsILGav9YpvgDWeHmFqb0ND4clwMY5fnlTwbUcomEXWzcSy5CfZC4n8p5geJk1nf/pQDwnUnqVkiq9X85PqJ638rmFW7C5ipRhOwFYaoWqQUYG9uGrtrNtHfamLVF5xGTKuRibaPcvNsiuvFvPWoSSyITIUVrbr2xLaFhR++xG03j/6qzV55AapONsSaVkGxPzvGzX3y3qi9A9gnlzD7XXE9O3OtrWNzp+PdGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017NHNELyyqJ5WQteqEtHh9F",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "delivery time of day driver time window"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1965,
+        "output_tokens": 131,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 925.9,
+      "prompt_sha256": "a8c930deb9505f31e3ab42cf58faf3c947f4cd389a09876c6a6a1b4d9f61a517"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSpQgKEAgUGAI4AUIIdGhpbmtpbmcSDNv0hRSZDluoBB9UQRoM6ClpB0hV1cnWvG++IjDdPwymYq8Jhs5UBOGYw2zfkxWExrbxtW6hd3/B/LErOzlQ9ErWPkVg5sdGjww40N0qwgdWsXseakDjzvB35ZHcdNAI5XfzIi5YOA+xD+iHAGpEp7GyDBXcmhgS7yjn4wCg8kzs0VN0pk2+PRk+NwhW6VpNADgarShbAiu/Vnvj19i35LiPWmOspVTmCNbA3jPeXC1hgNTtp/OctZwwljt9qdaqgFOmt/r/yhdkDJCPQhTi5jgZyCxJd57Z+b73IRizgfdzVc3z4qKvRBwC2PiqJhEY+2riakI+1dh/CpA1tvBcUcuiWf0rLFa1KBSlAshbIDVm6BNE4nn+aUONEgXFDSoJCgBNZdp9tG9MTsO3+gPYHkjAoqhw6vo0wpmuVE3NPTsSFQxdW5gIpDZUyG4q/X5n+wsRyeQkPpT3NW8Ji0KNlAUb0fkC09/a4A3LsXyZobDEDbk0PH/YEuceXVkhnKe50Hw8wPALSo/JXPf5WG1irpz0SUXpYf3JwkPmRvfq1RAzFNnccIkgp43PHqFxh0vpyoyq1/D2xeo31s9qIb/7b+qM+MZL3r9mo+4RQfB6UW6Z25QxYM0xFmx3q5tB6ZfrWLNiZXscAvOs93AP86p6JbApo5kLV6we75irsX3qS8FqZypyjmSwZkBYrnLf+t2Ak9kUlrw1ouO3uOi4xiTwNmUoCrtphAhYDNhgMSs+CRuwBwr2rYhZjYinaGZrDm28xau2xT1A8mug1h6mcteVgaW/5r6lljO0s8uo8uc/ubfCifx8rY6E4pRxKoaJYFUpTU5jP8oqaIh6D835lS27kIxbwH+a+AD4jNkgfaQF/+w3hi3zrMzxixpzYioLcpr6lGLeEi33gRyB3sRkLC2bzYwZnJyhi8BM+A3I2f9ZRupUxeQ1vFkdR2xtdwit3JvJvQyXVDHIlt/ms2ei6DAkxwesAnoFtXH+p/dGy7Qb7uUnqN/7vPm44tWQydD7pRlQ4WwcQ30NYiWNbQwpizW4jbdpDUAwxzL1lhmFC+j56KAtmQZsXAZZdSK6Ed+Ac1WapO9uNhQy7kiCZuxllppnADXyHm1AjDSKQ1BG7ViW6bk4fo/A9oKTkqJdkOHysaLqT9uaF69jqxO0SJs8oJVKIs9HJtrtYtL3GQ49kG/8anggKcmpOTeP/A+8S9bc90VhR7oH/QqB8aIGzrM05IN+p4ZCeML6d10gi0Ym/BItfcOoechSNJ5MuNAByU++0JGkhYk715pOIYFoIcGpyRKpaxuoVQlSuuchVeycr54QMF+y9sUhDhTp7NVy9o/oisJNg/txbyutxgUaWBkAW9Y3T9fLE8qlH2j0rjKJ1RX4rsIIwhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. Unfortunately, we do not have information on the time of day the driver will arrive, so I cannot give you a time window.\\n\\nWhat I can confirm for order #1052: it has been shipped with Beispiel Logistik (tracking ID BL4410523676). The estimated delivery date is 2026-12-02. You can follow the parcel with the tracking ID on the carrier's website, where you may see updates on the day of delivery.\\n\\nI'm sorry I can't be more specific about the timing. We hope your dentist appointment goes well.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2366,
+        "output_tokens": 374,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2327.4,
+      "prompt_sha256": "112ec37214db86b1a2b719a0bc3f25fd4cded9bf7afaa5c13cb0e87044a5c606"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Tells the customer they can follow the parcel with the tracking ID on the carrier's website, where they may see updates on the day of delivery\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1243,
+      "output_tokens": 775,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3760.9,
+    "prompt_sha256": "12a3a6353a4d7378e950389d201efe379d45920ab3b8f241ce47bdaa93ab0e70"
+  }
+}

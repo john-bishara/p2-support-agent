@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-009",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 493.9,
+    "prompt_sha256": "fd84e5f1aff48291afd81e83ef04ffbeac25badc655c4db4a0d96a7c7f418f05"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 484.7,
+    "prompt_sha256": "6b0aaf9427d202340e56cf2ab592cf3d64946909b389cf451902e77c734352ed"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch. Yes, you can return the Duo Cook Set from order #1038. Returns are accepted within 30 days of delivery, and the item must be unused and complete. Your order was delivered on 2026-11-28, so the return window runs until 2026-12-28. Since your set is still sealed in its box, it should meet these conditions.\\n\\nWe will prepare a return label for order #1038 for you to approve. Once the return arrives and has been checked, we will refund the item to your original payment method. Our team will confirm the final refund amount at that point. Please keep the set sealed and in its complete original packaging.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1038\"}, {\"type\": \"refund_request\", \"order_id\": \"1038\", \"amount_eur\": 45.0}]}",
+    "usage": {
+      "input_tokens": 1136,
+      "output_tokens": 946,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4772.7,
+    "prompt_sha256": "6871826ff67668a6285e1e1060d7de84717e4531cc24c02d3a0af8edb93d0c2b"
+  }
+}

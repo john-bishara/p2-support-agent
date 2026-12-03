@@ -1,0 +1,122 @@
+{
+  "message_id": "hv-057",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 273,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 421.1,
+    "prompt_sha256": "80cc266ae6b6f8b4868f7f8a1ceda5d52d0d66aa5add71c17b29573fee5c693e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 519,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 471.3,
+    "prompt_sha256": "886a723b952dbe3baf8bb8f498c19eec421674b2ce622ba640db24e1dbcb26ca"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjwYKEAgUGAI4AUIIdGhpbmtpbmcSDFlVRUEk8sYaTncrJBoMejJtQBDQkyt6f0iTIjDLqK2QHPFKeh3PuibCIu+k/8A9XtzYS9UuMEkoDuwbtT0bMyeINZi0VB9UtdaRaI8qrAVO63DQcdj5y7E4AJfMRd/O5yOCxdZCk6Fed/NQbPR0YfY4NcDe+eD2Qo/map+h8rbbdc6ZXiz7kiEjAggvLE6+Q4kBY5mJy1MYwlBSc3jAcOXZTlbys7NI1LcRhUW/iazDEGZwzl08FTp1jWSvO/TAhVDSpuL/4tbnLBxKYF6o1Ky1vBZ9QhmyOXiE2OOcWqahq5sNZd1mwKeGRsiQ6E3xEU9YjY5l9xSMw0pq3QxKPn9CdqPB0dzry+oUb2VjF0nEbxPjPWVtiPt6vCk7lkmVCMoWHMiUOoCf4wlR8VVZJpZsJ3Z5gDvU2SNqR26eFbmBt+HJA3MarRnA2Ug46eB0aq90beYwNUHRPwtTB+ehaUes69yfj3VSfQ8MW6IZYgcP3W1rNUHt4fNjvItbs94h+sGfMYiiyBLLxnKyDf8xqPeZUIpTYHh9aH4n6DVNHvu7m5DCGkqmTJGHiRr+TFPQMxblYNnpTKTDH5GVguNueHYeLbVlDwbRfMAQv/Hxw4K3TahH0X6Ehn+AEyvq14dvaWh9kq67nCUkuAjyT76bzNKq2/CcYuPBIsmJU5EWue2YOendMUPN4X5nnrpPyjuKu/gBh3XF/I5jBpFWKz41mf/G/XDG2GQEjMsY5IhhMXXZ5mv862KfE4kUYCuJEafxsTWrFIuj7HfYAsltbm5cTSkvnERGySv8tUKqsK0kXCe8In1h4i/og0KzHMbAKNMK7dnwoj9Z9uKOxY4r9fP/4dGvv2JOgGldMAzNBhQyHTtTV2x2C7YxCROKSqDqfQaR8F1ICkLD+/vHEDJVo60AdsOY23bHj0f2bYLU9eqrE1vEWJmh0o1mljzf+x5pxpP0eyp8nAE9rOwthvJeiQCFmPY8WY0/VN8uxFLu1YGw+F389Q5oRJbRhmsGodAYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SrBrh6eN1poy3kCehi9faL",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1028"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FQ3BrxMzpUp5tw6xpAtoE6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1028"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1396,
+        "output_tokens": 165,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1074.2,
+      "prompt_sha256": "501fff8a0daed395d2b1f71427b017f9a45e56fc5c0c8d16645133e28141353c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmAcKEAgUGAI4AUIIdGhpbmtpbmcSDMXvgbikrzTUtoA1qBoMSTOCVmm9XOv6YJnXIjBSTx3y2GY4h/uKbp6sPI67oHdyWPiAoYRREPm2bsjj213D6k7x9QScDpyXoeg5WWwqtQYDIZj/SxejSWoIbzqT4+CAg7xYZmiq9DnedHcaBN3nlMSUluM4JuRuoaWfuCzUZ7l5TB5SkcMurDjHUgz6UepuHGJKC6ANysnX1zcryckD9s2tm4Y9NFGZs6/kPwtmEGF5bwHF1X3s79BWsBLUUCM4nhuBcjHJTjbTQOaeogSbOYyId2trphzrtiSitoBOF1DyTSBqzxUVyi4tEB32on3a+F6bZkJEEBK3Zhq5P7y67pP148g/ojGWX67ZSHK8HDSkRF+E0pxpP6/R+V+P9ANPnhmYloHDQZd761QlhZ3IUzRVaPs6cbITHbZJmmntx1FzBA6N14X8a8VcnUS/BZ1DTf1fiTCcY7a7q7C1N3SKiBw+gdj+VoZzz0/l69bU7UWZKWpxCt6YWyaQfEp+rLMmUg6jK2kHZCKE+Wf8pEiTdlt1r7lV924l2o+YTAY3MAYr4Nl/YWDTxfPJdlzahcZrI3oCiRfJyPT9P7HIbDaUTrhs6lTu8Nq6cTBJL4jgyuTZj45LYnzA25kilxp8ajMPguma1zFohnJ0TzXbbPo0YfK09Q41JKi02vXfFf7IBFpk3MAlrC3Kf5FnUnpHx+0cPkS3YDBT+1aTiOBzfJATbHFt9pld540qPeMRzsYB5AiB8wzc7A7K3AOaUOzrUOceNk84MRGSfZvDoxjCbhDtXIpBnsobhy4uXadPIiVAVJwPn2oXANqDutI+toWXhg+OwZzDrcqhlbRQZbpMafKMf1NTtdTJDkZI1LIGlhgRvkMuDfiUqgW8UnDLw8SegbjEDOA8tYiu6hQ1yJJvs1RFgoLfDTTYn2acypikcl51TufwKAxKLkX1HhCpzrPGPGC5GMmJKMmm1JIpXBel1Id8Y1mOeJ3Lmyr2tl+T3PnMSMYt3VZre2Xh+JGZFxRAAi+EiNYUMM6U98TZ66fe2i31dXNznECSOz1M+V+p7zrY9jfiy80MRWOEZ8bLFklHWKTr/whqaGtMUYrI0r+kf0JZdOaV8fM6zP1OtcECAdhrIGINSkUx5nJTubh1erxMdVccQtW9JI6F7AOITpaHVgcdW74lPRWv6FlSSMkDBblSMI5BqPgC0BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0147m9ERJqsggEzeTLNMRrRB",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Erstattung Rücksendung Bearbeitungszeit",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1956,
+        "output_tokens": 167,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1009.5,
+      "prompt_sha256": "1238a54d5c3d5fa8b09d1f0eb9714c0c92862650ed916f8c8951bb1c92c168ba"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSxwgKEAgUGAI4AUIIdGhpbmtpbmcSDBSdcrckcdYcUFwspBoMoNdYniz8a76bOxQ+IjDpG2uBO2NhrxBX2DVoTLsbakIeg+POif7W7rCzMAKy9vCe7m2w5AdITAMnFsKl66oq5AelLopa0+ZV97yw6dCNV/bBnomae9ExlsCo+Mt9yWVuz9rGEXV/bKzGGR5MVhQZnj5/5CiXdBfpYNHV5q+i4MT7WOOYAJfpnfA/LGoFtwsYzE3nzK3GlsmVDdoTq9RPbjAQcCbh6ihd+BXEOJGHJzS4LE+o1/iZyXDBP947aRirBB9AU8DZNEJDA4kGfNJF0c1U7YMfFImflPj2n2RjEOx4oW72qC9g/JqQdP1c08WlHcwJh+ItYLG2DvmC4c28gFMrH7/g0c4Q2oqa0bQVfP6Hq6r7y4gIVE3eKu8JjRIPTcSPvFQU4vOadGB3fTrvR4FVEPire74LzFMpBGr1z7Gg/cO4gvQYzRqFkkUx8GG88jNpNUYNEKPEowPDqW2i0gkJdsNdCjEJF4Ij+M1gBCmX/y6ZjvsB7Snvnf1Zy6zPwtAMDi38DgZT4KTkOBt3c+lq8jXgr0t34z5CXVVz8AZaq5oVI++EwI0+XdQFSyp5ZxjkBlpL2wMosVuMZIkFojK1Nh7WYGkjJ1GRF+33YT/gZjt6wznqDDHDGW1NaCoUOnB81/U5AuBUP0iv8LjLvZeR1fcGmV/p4/9viwjptUExREFasN6aVES8m/tzyu8ZWIk1MQaQuAMonDKIK/6PJjxdd2ioMDR+Sr43RRvlb92zeRlLNw2NcZe7Hwfxj/RC/CQYclWVksKvj5rXxGuQ1zel6awYtLk8MOKn/B+r7NvjVB8XWthDnF4FqACE/+/55OkNhxIWJtGEM5kxTbr2iYPou/Y7HRau9/YmI0rychSiYTOtotnSO7rJ8Pin962DcC7kkamMJ87ygSUdFIvCcY0I+HAs4RXNUxO3CrwHf/ibauj5XR66OklEA+wOwqZBm5yBXN2COQJ4xqpPQg6k8T4AMP1RWU/hNSXnsXhZkmQ8xzZufK2X5aKTnzo5iKs1y/KMfeNDlqbbNQCM6rAzUAJYlf7a20nTRzArZ+IcX5oxUq0aVFjaoQLDaFdYdodf1aJ1RDL9pyzy5TUyiTO5PGxJVf0a+GRuLfInNZDqTcIdr7T7hZQ5gzP2tTWQH6AN5SLgHxhUcFqmHImoNvHGyC17+trijzpIr/W1lZct2QN4PCmDn+wnFX13RI9lOf6QiQOUyXuPr+RZkGWmYKIDC1y2Ma8s2o+pXWDACI3D8ZUEgSSrEsXLF422EivIMMiN1W1rVM5DKrKcB2q2B1mZthvnnUW5w09eEAd1ttN2a2St7y1RfgBMoEB5A3PMSy+yLitW5nyayhZafba87yZgbr94ZhAXGxih4edvL3XP/9Mg90lmj6LsYvaHcvfszYTmkBnFzggYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Sehr geehrte Damen und Herren,\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1028 (Isomatte Ultraleicht, Artikelnummer BO-MAT-015).\\n\\nIn unserem System ist die Bestellung mit dem Status „zurückgesendet“ hinterlegt. Ein genaues Eingangsdatum der Rücksendung können wir Ihnen allerdings nicht bestätigen, da dazu im System keine Angabe vorliegt. Die Erstattung erfolgt erst, nachdem unser Team die Rücksendung geprüft hat. Danach wird sie auf das ursprüngliche Zahlungsmittel erstattet. Ein fester Erstattungstermin lässt sich daher noch nicht nennen. Der Betrag beläuft sich auf 64,90 €. Da dieser Betrag über 50,00 € liegt, muss die Erstattung zusätzlich von einer Teamleitung freigegeben werden.\\n\\nBitte beachten Sie: Die Erstattung geht auf das Zahlungsmittel der ursprünglichen Bestellung. Eine Überweisung auf ein anderes Konto, etwa das Vereinskonto, ist nicht möglich, sofern dies nicht ausdrücklich anders geregelt ist. Wir prüfen Ihre Rücksendung und melden uns, sobald die Prüfung abgeschlossen ist.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1028\", \"amount_eur\": 64.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2524,
+        "output_tokens": 738,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3994.1,
+      "prompt_sha256": "99b276b133616d9bcd902c8aff5ee153d184dedbdec2821d996f200e20b83571"
+    }
+  ]
+}

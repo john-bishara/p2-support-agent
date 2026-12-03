@@ -1,0 +1,122 @@
+{
+  "message_id": "hv-001",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 589.2,
+    "prompt_sha256": "eecad04d1ba0ccc08ab61cbce77cf751d58fc9b357121b780865b2a52564c83b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 505.4,
+    "prompt_sha256": "1a33b19ccbd88951d49aed1f3e6612e172529c5b765d7a02b6ba247fd643e12c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01QQKk69noeHvRPX6iNpGoQ8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01HX7wveyNT5EJC9owazzLxT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1379,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1430.3,
+      "prompt_sha256": "dc9b2219156f55e87f0b9543cabbb9cbbc0d7eea0569537cddbe140075be3f66"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSuwYKEAgUGAI4AUIIdGhpbmtpbmcSDAOeEWgtOCZ7a69qQRoMYl/Wjp8j+WRUN58uIjDhYtJos5DR7ecL6f8mtOs+BM7563OJAXjsnM6QcAQ7+9VHbMtQ2BjYvD68Ht24AoMq2AV3c5ONFu3kS0lSv0oEzicxT6PnNo3a1u/joCYzMx/iG8rrwWCfXTmRrZ23h7PuKJGCS8raROdaSA953uAinFOFrz6MvrjR4Ee89GazHOFajxslE6kjX1/W9jgXwPmo1d7KbApohO/1rE07pCxI0zJA5AaqvsSEjobQ1q+TNVuAxO41D/Mu6P9nXBmcU0wHlbExZWndaOMOnSIABl9AAJcKrlQ24IJo3+ttG4JnQT9Ki3HeZiyX75ajgZacZ+ZZPtWBBgKWCNkdtgO3T2+rwI/U9RqMLECfGDXiV54kWhIq1WmNHtTUSPzjoH0QV8EB5L7OONy92Xz7Qe4+jvlRSylALekKqf+2Y0Hf5kfQoaas2ORUnE+xqjFrtxbZpqQP+/TkcnOSetszP8EwosLy4TzxsoWPkSbDq6ejqpC0NmHoPiNbWnnJS8J4DmLQI5aHaTAW70zx9SkyRjF3/LrTZZOafRxmt1OPv5r16n2LYogBEj5qmEO8Lha+W5kByu/wxyuOkE2t80PGC9INe/Aw2BUnjkrfZzE4+1JnAfPAGmfXKGBfKu564FT8VCnob4BxXPc/La9ET8bZuj2oR28QoRaWVyVZFWLIGGZ7pa2qXrhx2vfRWH9pQYkd7gA0n5JpVRhzWid2jUP8mEvA6eYzWdAFF37Ee1AuWSmcrsBjXZTeimr63023Q0zISziYGdcWfJheIYryf37rrYq+kMXNXdusnZcahvdy07Kq6a90iuzHfMX0340Vqe3YH3nBsH5+25ytGvHzShkOkHiA5JO7uyvZbtjPDoOoIfoZ9kG5sUViNhIzIdtDCyyH82a2l10vYnYiny2f726mJJcdXlTNJMowXwF+GUF1RgAz2dEVcafAHNl9XGmutaUzhI6Ynrus2x1CHljNrnn9pAJACwwVlrUdy0AGkgFLsXNNfkp8aJhaujIZjMARutOuEuecvjKg/76Y/pt5E9vx9BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KBcPGx43ZaMgk8WXyJq3oz",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1043"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1866,
+        "output_tokens": 136,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1524.2,
+      "prompt_sha256": "3b3ecb50f08ecdaedb2a49217f1c367ad5f7e72dbfb2c03ccd66a2e8f53af91f"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Unruhe.\\n\\nIhre Bestellung #1043 (Trekkingzelt Alpin 2P) wurde am 27.11. versendet. Der Versanddienstleister ist Beispiel Logistik, die Sendungsnummer lautet BL4410430017. Der voraussichtliche Liefertermin ist der 03.12. Bisher ist noch keine Zustellung erfasst, deshalb sehen Sie möglicherweise noch keinen weiteren Fortschritt in der Sendungsverfolgung.\\n\\nSie können den Status jederzeit mit der Sendungsnummer auf der Website des Versanddienstleisters verfolgen. Sollte sich der Liefertermin ändern oder die Sendung nicht wie erwartet ankommen, melden Sie sich bitte bei uns, dann kümmern wir uns sofort darum.\\n\\nViel Erfolg bei Ihrer Tour am Wochenende!\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2246,
+        "output_tokens": 411,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2922.7,
+      "prompt_sha256": "c48b173811fa586505c50c1d2ad3cd006694f02952df17f8ce89b249301ad6fd"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can track the shipment status with the tracking number on the carrier's website (instruction)\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will handle a changed delivery date or a shipment that doesn't arrive immediately after the customer gets in touch\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is told to contact the shop if the delivery date changes or the shipment doesn't arrive as expected (instruction)\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1419,
+      "output_tokens": 766,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3618.3,
+    "prompt_sha256": "96b2fabb585909d9e893f760513313e93cf659b9c1d1aa94f0e2bd11c170a7f6"
+  }
+}

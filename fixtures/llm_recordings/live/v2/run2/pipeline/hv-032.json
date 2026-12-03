@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-032",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 244,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 531.9,
+    "prompt_sha256": "5bb0607f55ba83f7e8a0354fd1a4e2072215726ae333e73b279d3a70e8dc8768"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 490,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 536.2,
+    "prompt_sha256": "f69f30378018158de50c67dbc94896e940cf2818bdabb02e0f263646623b07a9"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage zu Ihrem Benzinkocher Expedition (Bestellung #1042).\\n\\nZu den zulässigen Brennstoffen und zur Frage, ob normales Autobenzin verwendet werden darf, liegen mir aktuell keine verlässlichen Informationen vor. Bitte verwenden Sie den Kocher vorerst nur mit den Brennstoffen, die in der Bedienungsanleitung bzw. auf dem Produkt angegeben sind. Ich lasse Ihre Frage von unserem Team prüfen und melde mich mit einer verbindlichen Auskunft bei Ihnen.\\n\\nAuch zur Mitnahme des leeren Kochers im Fluggepäck kann ich Ihnen derzeit keine verbindliche Auskunft geben. Bitte erkundigen Sie sich vorab bei Ihrer Fluggesellschaft nach deren Bestimmungen zu Brennstoffkochern.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1288,
+      "output_tokens": 878,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4449.6,
+    "prompt_sha256": "ac845ca88922fd78a202c01bd111e0799d69a82f3341cc8724f5b5283c7df36b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop will have the customer's question about permitted fuels (including regular car petrol) checked by the team\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will get back to the customer with a binding answer about fuels\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to use the stove only with fuels stated in the manual or on the product\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to check with their airline about rules for fuel stoves before travelling\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1502,
+      "output_tokens": 723,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3394.7,
+    "prompt_sha256": "8a0fdab02f857eaa75e420ae9cc2cb7ea31870e591e37a0197dab4d1d471cfdf"
+  }
+}

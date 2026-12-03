@@ -1,0 +1,113 @@
+{
+  "message_id": "hv-069",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 258,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 459.7,
+    "prompt_sha256": "a74d1226ab0a950934083f79b511149bef105da2ca958d2ac4db36a1b44284d0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 504,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 463.9,
+    "prompt_sha256": "985687295baf230ff04150fd0c837674d6736866522738e8888e25702264a8c2"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzwYKEAgUGAI4AUIIdGhpbmtpbmcSDNjUsZ4C/KvMS6O/KhoMHaCOzcrulTkeij3UIjC42y217N7pX3dMJLRXtOTbzBxvOqrx0xTvroO3n8E6kY01ibqxBw3VcUXcKMK0zogq7AX8dK7GxZ9KlT5fhJdlqcOnh3Zb+EDZUfa+2Ig9TyGRwYSA3ftquvNznRQ67xNPHjp6Z5Yq3iQuvtuVyMbvR1etzi6eMA1+Em21t+Wq0zXVQ2v12APRr0waJYcWmOmVfOy/D32XUNGbSZyy60MSfwr+ddSg+zHPPkL6sgpL3tDZdophtdvmg+XUNUlgUrVrO48wM45DWb4oaoXG4xJBXeh3JT7MHN37lYfgO6AICOu8w1JeEqlgdWHbQR2rTdm3ROPjSoUMmqgbLAWF6CL0+uAfTz5LCDOGBZMu/lsd7LTfgNiDA/NjEzN/S+3odLGLe6VL9AHDYlACxYgbFaPd+XT6l31YFReU5woti0Wziw5LZsIVUZEVO6vrPuZmU+QrsZZeaobiju4PDqbI10DRs0L2qiTOphzyPoSXP8iVN1Q5M+ZpjNLSIGTNknLj3P4s4NajeKTnKk5ANcviOiz/r5oM4DI8ni+w4WK+ZnHeU1PFyigkLSU0owUTzIVltX/5fNMNiKJoDlTnwTwwYO6vmScCVfL9XFWG8x9uaTTe7Oiuezv/Wm2xEjl5jM/40/AZwhpHOCq52te9ZQpV+trs11XXFolaNny3VJTSHSJY9WgrTzGCj6TKxpNQn7/PSm95P2oJtlksLCFoTIy8eFhHmvhf3bbzdFtG9CppGRZIQrA7juwMuA2Pxltx93/WWWkggwMNZzUEfowADb5+YwJyriL88QoyzHT5QQdrYQrRKjzkeGAsNO/UjZtKKhvlrTtucNqnoj981aTwpXjKDwE87JpddqbcLLYD2uwGJMyjGS6EPqT425tnMeiLESgQ1g16JXEHJpXpJKVEuKGkrmrNWjb33IYhGNGJd902QT5+iw8YSF9AZflYBN8m+7afeKKiCKh9i7XCPp1HxbVNcYRQze9fcSBkfUAKYkZLjpZwbNRZeVT670NmAAFMqAA5Iw6ghctTdVwvst9UfDoLjdSFsBobA92bBedJ+e99pQizGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018tqNXegN7GFQhVUFR3L3f8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Thermobecher Logo Bedruckung Gravur Firmenkunden Großbestellung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1381,
+        "output_tokens": 193,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1215.4,
+      "prompt_sha256": "f8e733536d7bbaf637251315983f095437d13704494ae8c17d7f7625c0cd6bb4"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01XHS1Jv83Xva3tivsxzhb8G",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "custom logo printing bulk order thermos"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1585,
+        "output_tokens": 60,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 626.9,
+      "prompt_sha256": "d89f812d2fde3dcd76ec70e4411a989fce43fc83d83eafda6474d01dafc84a26"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzQgKEAgUGAI4AUIIdGhpbmtpbmcSDMl1wZZqvOpPcgBWJRoMNbsEy5tUyMxMrAeTIjBtVIe7rET8iAsQaq+4i5MI7SA0/xRZZZ7PEpPMMOYlcrjH4EQ+pJH6owdR2Y1A4wcq6gdbOIgykTMcQfpeCRX2z534cnOnSz+eypnzZ4yzrMZyJCOrYkwkMhiHDTJ5DYwss+x/XTokZ31sa7G7Q1zGYpwGckxPyvusrhcsiMGBjTeXsChGIOsJL9OEtnVgttVNHOxqmjrvMbh1VAbntqxxhD+3S2in+aUjcKcRGCx/cHbyTLmHnB7TgypRASymd7CP9x4YByo5jWAyYzpfWol6PCqOPkrXk66ZYaMkOMap0XjdyHxNSyUvCmiAAqKO12UBlpTaOFEXCx8YxPAJRpVHTtRz5mr9D+19DyQPPrrMzOyXhYn6FgFYyHU8z58H/vgtjocPMNGtE2ycJSi3C/iPxBwRE6IPVe8iNPfJbIn/t8MjuCF5HGTY8vlocfVf+tUnBa6g/5F8RypC2H9aleLvv1Ho1NtfS3z6w9ru6yh1wwVQ2RS4nCbNTHmDkTkujnNLXQtL+2LN/htwg5Qg242EcfBIaurTdxdmdSeyT4hNvhQt2dPYDlCWCvQlRHKu5aUHaXNt510G8Y1qwSViZjzuLxLMKfKvh9Gsq32NCODoUE2wYa9vVj5nuvyiked5SOkvyLmeBfrjKoDhmUJv6XANU04vrYjy6qU9HpTcSBk5WaBXMzQf30azg0V3581IGbrdIsisW4M4nlKMNEFqSgBzN95Ad/Xog2sUJgsOAYUNwxhwhS/VFZ19yPC6GIqT314fppmRyR5mSmCmh7aJvblVYuf9QS3lCkT8lXQ67cFHQGChWZqqohQLA8Xhw610iYmyUjF937JTJsYoMOCPCBf7YaQnXBobhENe0Cd8dNB/9XKJhcZhjKkCPfgFCfmroqpzpn2Z6+c0B9mXJynm9u01gG1ckvTYAiDbiPyT0g6HEk3j20HggBpNSJOQiBR28vpe66v/BIQ4lE6PXA+fcuh52Uq78k+ioI78NiR7ULsGdgP8kEw0pQpr8qeiGjWeJxeqcokB/dQMcQN059HKG1oGVxMNj2PdDZdgNqEP70GNF6K9zUxz13dvhGdylKS2XrWONe5SUzZExyRR7isrwofD6ntpi5PoUGp9hZksv0nIm0KaOlUKDP0hNnhf3yHUaDjO0dQXUdSNAMqEuD8dJehMxvg7x7fegw5c93b/ttXirngewavJwoCsOGFCqrJq9cq/vhZUXV22/XzbblcYDvLF7m9zVVjeGXyQsp+5S01JFJAbXqr2gY0AXPcihHJbs1Z1ZyCzUG2xwjKURuX0z7vw5hSWu2cjFE5THFffjXt9k8LkdKh/IgCIJaaJd4EpjkK1qHXPKTaL1qHtZ1oyiMRuSKhxonYfYpMl+7bDuaYy7sZcel/wN8aemLRQXD8YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JeNpK2Ai6bbtPY3qpTwrjS",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Business customer (event agency) asks for a quote for 80 insulated tumblers with custom company logo, delivery by 15.01. No policy or product data on custom/logo printing, bulk pricing or lead times was found in the policy search, so this needs a human to quote."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1905,
+        "output_tokens": 268,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1678.2,
+      "prompt_sha256": "08c6e322195d34d3cbe67e07ff0f81de904f2db0ce843e40bb7380308345c60e"
+    }
+  ]
+}

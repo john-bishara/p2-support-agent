@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-169",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 197,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.1,
+    "prompt_sha256": "f13271d8c282da8e56e3181b17b3a23b2cbdd0098d757db42cedb2632e5da8c7"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 443,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 482.6,
+    "prompt_sha256": "99d0a38488923bdf7ff0c091e817d126ece0066889e0946b56165a802677809c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nthank you for your message and for your interest in our boots.\\n\\nUnfortunately, I don't have product details for the Trail GTX or the Rock Mountain Boot available right now, so I can't recommend one of them for wide feet or tell you whether they run true to size. I don't want to guess and give you wrong information. Our product team or a colleague in our service team can advise you on the fit and the width of each model. Please reply to this email and we will forward your question to them.\\n\\nIn the meantime, you can order a pair and try it on at home. You can return items within 30 days of delivery, as long as they are unused and complete. Returns within Germany are free of charge for you, and a return label is provided after our service team has reviewed the request.\\n\\nKind regards,\\nYour Beispiel Outdoor GmbH Support Team\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 726,
+      "output_tokens": 483,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2813.2,
+    "prompt_sha256": "fdcdd9d57faf44820b05b16a1e24670f3074037cb4e0e3a3d3140ac9a5341f81"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The customer can order a pair of boots and try them on at home, with returns allowed.\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Items can be returned within 30 days of delivery if they are unused and complete.\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Returns within Germany are free of charge for the customer.\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"A return label is provided after the service team reviews the request.\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"The shop will forward the customer's fit and width question to the product team or service team, who will advise on fit and width.\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to the email so the question can be forwarded.\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 984,
+      "output_tokens": 787,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3686.6,
+    "prompt_sha256": "99ccbade0c652e1b48f5c8ad0bc491535c0ef5db48cd57dbc6135c469b592edc"
+  }
+}

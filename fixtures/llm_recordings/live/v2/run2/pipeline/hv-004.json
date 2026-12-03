@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-004",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 297,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 473.5,
+    "prompt_sha256": "f1ccff9b4def0af1b56df213bd32920951b8ec686c9e0dee4264cb989bf70906"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 543,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 537.3,
+    "prompt_sha256": "f7fa8fa6c48ff98cd34db871af616f94ce5282e8426af98e70657be1edad89a1"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zur Bestellung #1014. Die Regenhülle wurde am 21.11.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis einschließlich 21.12.2026. Die Ware muss unbenutzt und vollständig sein.\\n\\nDie Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Ein Rücksendeetikett stellen wir nach Prüfung durch unser Service-Team bereit. Unser Team prüft Ihre Anfrage nun und meldet sich anschließend bei Ihnen mit dem Etikett bzw. dem weiteren Vorgehen.\\n\\nBitte bewahren Sie die Regenhülle mit dem noch angebrachten Etikett und der Verpackung auf. Die Erstattung des Kaufpreises (22,90 € für den Artikel) erfolgt nach Eingang und Prüfung der Rücksendung.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}, {\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}",
+    "usage": {
+      "input_tokens": 1448,
+      "output_tokens": 1002,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4649.7,
+    "prompt_sha256": "8e889262a695ed743eaba8cced19a1b6ed3a07d0ad21d82b1d578f41e7e98ab7"
+  }
+}

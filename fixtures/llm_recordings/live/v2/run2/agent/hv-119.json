@@ -1,0 +1,117 @@
+{
+  "message_id": "hv-119",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 165,
+      "output_tokens": 83,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 854.7,
+    "prompt_sha256": "edb385e09a1f84e4d63119158c0f7d97bacc5a8960cf8b9b5f4774feb64e18f5"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 411,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 468.4,
+    "prompt_sha256": "5c71f81b25b201b08bcb09d33dedea42371a012249609f9c3292b4f2162852b9"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSoAUKEAgUGAI4AUIIdGhpbmtpbmcSDGD2nP623Bi5MK7H1xoM6ZtgCBX3xpTlWygMIjCSjL1SGGjMy/sT+PcSfbipWciMBL2qtZ8H7oGhLxYKRUKhGp7aJrUBkw7uFmqkVgUqvQSDPTjW+d0TB+MxUdqXrnblxxq6lMLlViEflmVuDgKZbYKrTmTU26xJA6iRThfJl+NYn06ua4kJwzxoQsasqfI+Z5ZIcACdwbz6PGoagBTe8iDLPtjB16E5lgvtGhE8STCfv/XPjhS2EiGERjaUmBiOhtSfFPGLSXb/JDHnftTIq4lJjduWeWQRpJXjQImkckln9hHmZyt/Yx9/hOXxXJD3KacOfe74sFUzKkCvRrmX4vjYXtoFWgY274IMlbIkpxRaaMXOjlcrLhuUobvgTKQ2QKUCm5P4FrO0w5dZX0q7dgimUu4YUcj9nH1vjgGn1MkzTWlLW2pY45Odup4noxhnoLJknNX62+HFd3hhsXDQg1d9BlzJSq7orRiyJFhywEKEA/qpYrK4m3NGdOfZpIKiUtbIi1PGpKF1eS8LDBLwfKIBFWcPpuLjmEElMgtUstbV9PzPRjm/6GHTMf4Ur9tVC7LrX9+rKuIvVoWrL4SvCVQlJyTBSMmrMqm9mKBZrGOC43x3jQsRmHDzoRhNb3LIAkRVxlpVaHeK/+baGSMbmw1S/GxFJshwvaZsR0rMih7l+pj44jf69VXMxF8kRK++gNvkTXDMTseW8Nn1vkL9eFcnfOQmRsCJ8KA7P0d4fEvDLRcwTPPzLGrbiUImRx4VIy2EsGx7OIPJBYP1OxhfZ8wbLeMgYyh0N1/4t9VIWRtUt8wUUbuuVy0+jeAvl1mN/htjX29i2HZmFQ2e8z8ElZo29YxlYQxsATCf0oEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01K26FxcgthSQTyF8RyYSmc9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "payment methods invoice bank transfer card"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 84,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 725.3,
+      "prompt_sha256": "1386fe86b0d3d1fbf65d6e4dfd123f9951d55d15c7d391e7589f1eff24907747"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDG5SIFRdVaFTYCZkAhoMONCAfygrQBI/XmG5IjAcTbIEr1oTLKHqPHt6s//Xejd+mgDLuG0VKJFNYfpuMX8up+iGHQpGfcuGJHKiqDYq3QazFUN+t9xheGB1dyjtjryhxlyTtyRC0V0TGQpy7sw3zZjOlyHZpC/TLpJcX3JsybTUW5Hs28CSmczCfRUzikptu7Ju5MqtsepDRXRhpEFkp6Ja/4Odj2JoIL86uGZoItDyCrSXo/aa7bmHNOL68kdFM1o+yQIsIjI4wSeWO1hdy1GgIJYO87nAX0T+Td2M60CDTX2KJVOIKrkkAXKoGzh6HOm+09f+gYU8RH8qECfjSQ+E3JgtyDlCP2C7NhRpaWvvmakHgKULoWRkaoUdd+09MbywNHx7e0wHGh6/jp98J6J4xjCazT9QW7vmgsXf894s9pRy4t9p63wm2Jj7RX60nvgf8KTuIBfcHP8LGSDmHg5AM52VtZyCxAPXxnzI8k3a+CAQ4/iuarL6osGcb7LktRw5fOVwhwTIbnwKtYpE363o0QtQTGXy5IOlt0XyImb70Zh7YdxkZhSxQwWzgu7NDaAtk2djYiyfOpNuNUdFmRCxgtTNZA6tZHHaad+kD8NU4GwaViOjBy1LL+PYAbcGS611A83PEhou3e/kI2PZXG7mE5e/M3JgmjU8q5DdHiHKqaAJghwsn5U2vm72hSsQ4A3Rc9pGLDiacCEYQivPp8JUEOrJYL7MedOttNfL2w+nRUml+qHH9HWP+i7zLUvnGws0M54smh/O25uYB8NBknPqfuSqrrPqx0igzb9ihDvGi3FrCoR1We4o/YdYeWDAO9pBdAysEDp/HKE0ZPFxqhV8R+5D0pTLQIQ1wiQk6fv0KfH9gUtOObCL3vfAxJK7z+ZqEM04i3kidjR4yaMHbkkP3F6izjJ0AT3AIgN/cPWAb7B/NGU57iMJHSgiuOje8RnM04t75V+Pyb+9w/H6eNWTclXLSIdesswlKEkAkIx50ODSb5pxtHuPh/TxD7DSC72if+5af9GHzps+fV80xjqp1Q6x+/Q8PHSfiYlhVxYzlnsMYoutDz+9mQsPZo3nvmNMal/YV+vYsKRkP/lEdxSEFIwnZRLRsRyACIAMELuI+K9BjYCOLhlhzFTKfsebMKM3xuAizhsa58Th5hc/Ed5KYIgWl7ZBqx0bMiab/mgdTA86WzL53U9Ya7RV51hhFhl67g8qw5cQZNe25A0my3LuH/YyxbEIGeAxzLkYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01LcoRVrLVt8vGXs6iKJfKQX",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "accepted payment options checkout"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1468,
+        "output_tokens": 147,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1045.5,
+      "prompt_sha256": "a760f44129a6eb6a3628675b828193dcc2db1779883fe3adcacfafd1e96e9ea4"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1AUKEAgUGAI4AUIIdGhpbmtpbmcSDERSBYsVPVbu7IIS+BoM4mR8QMgqaPUwkgg9IjDlgwPC0DQRGhXpeN+A2Z06OGXjU1hw0NmhO2S897mo82K5pDvgVC1cYiw/QA7nPJAq8QTQq2YAOFDBPiQUls//WnjQiUfuzALl0Fm6AaIQDkESCXPUyrAMpx6ob3mXp7htRv+mrSH09FAcBs7Xf41wp6oX8FhLfrtnyv3T1QlJKcHknUef8pOjKozpM9kFRwC9mfYF6Vmv5hHkIGeczEVYgDQJH1nXCDr4gGhybkXx0svFg1pDQuKd8vHdRGNyG5AQIHb5cz80B7jCfIjmi3BRXdtdQaeDzs2Pukjicb1TRQd8/C6hMm6E64wS4FVv5CUb44gBudAfnh9v2xCUm3RaiuOFoMTnESe3FFGUvNK45Cpkcsadb0GCstcxt43XUTpmBmXtcvRod6d6ngUZ5CxhhjSzwr464mZbcCDVCEKu1cjIPeiaSCVVZTYyLOHOlq7aUKpn8YDHCAozfA8apNkRSe2qm/FMfsaa97m2HqqKwgpRP+KEHEUTyppX4ZemCk5ZZMkGumgqCwQKZVkg9VSc6AFy+pu6/5DUOwDvbTQYlfOSWN+7pEFQK9NOyohIm3ABv3J2h4xCAADI0OPIvjgS9CpIiwbnroSFypRfX8gxb75J4uO+JWtMQV/59MRhcsaF6bNfDnlNqGuqKh1oA56f8ssXPZ4QE0r8SDp5/Uj1ArxtUhbDH+CNFo4qFOHxC8+7stirGgR6qbOMvGHCvJZSIeApySsp18JOxa5nAYP7KC92oBxFJf7u97IzBELsCTduAtu0LpBTgKpfuYKo++OLJA+TdzDMUiy3rtIEtA5yskNceho4ZZ1vFjAfBIj2VxauSY0qF1X3qsmNQ3fntfBpF427n1rEdurSh9qGqr/3YaN9+91tYjTH1jdup82WZD1R66LBGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019LbZxCJMme9fXWbrfqFt87",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether invoice or bank transfer payment is available at checkout or only card. Policy searches (two attempts) returned no payment-method information, so I cannot answer from the tools. Needs a human to confirm accepted payment methods."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1710,
+        "output_tokens": 145,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 982.5,
+      "prompt_sha256": "e64b2cf7e7bc52ebb42f08f031031973cfe0091cc9e446fb3e954c762dcf1eb4"
+    }
+  ]
+}

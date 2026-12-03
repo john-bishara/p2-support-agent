@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-076",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 53,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 706.7,
+    "prompt_sha256": "874ec9b4272ff692c86884bda1e8b9ceb46d654cc2117974314abba4123d6ce7"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 451.4,
+    "prompt_sha256": "f9d2c4536237fd92c60eba5533400da9858b84e254f0d7805d9347cf35fb5a07"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Entschuldigen der Unannehmlichkeiten. Wir haben Bestellung 1057 geprüft: Sie umfasst die Hardshelljacke Sturm (BO-JACK-006) und die Campinglaterne (BO-LAMP-028, 32,90 EUR). Die Sendung (Trackingnummer BL4410573741, Beispiel Logistik) wurde laut Tracking am 13.11.2026 als zugestellt gemeldet.\\n\\nDamit wir den Fall klären können, bitten wir Sie um Folgendes:\\n- Eine Fotos des Lieferscheins, auf dem die Laterne aufgeführt ist\\n- Fotos des Pakets und des Verpackungsinhalts, falls noch vorhanden\\n- Bitte prüfen Sie nochmals, ob die Laterne eventuell zwischen Verpackungsmaterial oder in einem anderen Paket liegt\\n\\nSobald wir Ihre Angaben haben, prüft unser Team den Vorgang und meldet sich bei Ihnen mit dem weiteren Vorgehen. Eine Nachsendung können wir Ihnen derzeit noch nicht zusagen, bis die Prüfung abgeschlossen ist.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1337,
+      "output_tokens": 892,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4804.2,
+    "prompt_sha256": "a13ca68bad7c2f99621d5330042aec3c3a19af98daac132c2a321296acf0c593"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer is asked to send photos of the delivery note (Lieferschein) listing the lantern\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is asked to send photos of the package and its contents, if still available\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is asked to check again whether the lantern is between packaging material or in another package\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop's team will review the case and contact the customer with the next steps once the information is received\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1690,
+      "output_tokens": 804,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4026.4,
+    "prompt_sha256": "97c72f46763b349798a8798978250f03188498f49f99bc5eedf1d565ce674571"
+  }
+}

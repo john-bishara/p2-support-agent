@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-167",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 528.7,
+    "prompt_sha256": "65bc60d279f8f2deb55e179f11313fa658974d2fa489f1dfa28747e0e53907d8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 485.1,
+    "prompt_sha256": "45f0bca70cfb7f2164310e73b96789b4b5a0aa3647c6ca6f4b7f22d49b3ba43c"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1015. Your order includes the Isomatte Ultraleicht (sleeping mat) and the Erste-Hilfe-Set (first aid kit), with a total of EUR 90.80. Shipping was free.\\n\\nOur return policy allows returns within 30 days of delivery. Your order was delivered on 2026-11-21, so the return window runs until 2026-12-21. Items must be unused and complete. Since you have told us both items are unused, the return request is eligible.\\n\\nOur service team will review your request, and once approved we will send you a return label. Returns within Germany are free of charge for you. Refunds go back to your original payment method after the returned items have been checked.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1015\"}]}",
+    "usage": {
+      "input_tokens": 1174,
+      "output_tokens": 882,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4328.0,
+    "prompt_sha256": "4a3a5c267adb4fd0c526d5a7a4f8924be098c041b237d6d67ed30e721c3aedee"
+  }
+}

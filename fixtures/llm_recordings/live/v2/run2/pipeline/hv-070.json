@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-070",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 376,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 491.0,
+    "prompt_sha256": "35017ab520386ccc8caa2637a51ff3b1732aefe867bb867fcc4819651915b82a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 622,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 545.7,
+    "prompt_sha256": "d64beb861c4a65ada90c6f305c29c9d58e8a20fccb9edf0e395128e630e2a87f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for letting us know that the parcel has turned up. No need to apologise.\\n\\nI'm sorry the Tour Backpack 45L doesn't fit you. Items can be returned within 30 days of delivery, provided they are unused and complete. Your order 1001 was delivered on 13 November 2026, so the return window runs until 13 December 2026. Our service team will check the condition of the backpack when it is returned.\\n\\nOur service team will first review your return request. Once approved, you will receive a return label. Returns within Germany are free of charge for you. After we have received and checked the backpack, we will get back to you about the refund for order 1001 (EUR 89.00; no shipping was charged).\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1001\"}]}",
+    "usage": {
+      "input_tokens": 1511,
+      "output_tokens": 1177,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5686.3,
+    "prompt_sha256": "f7cc183ca9dfe88a6fb952cd414eca6ed20c2e69911120e3c76af2e8147c3a2f"
+  }
+}

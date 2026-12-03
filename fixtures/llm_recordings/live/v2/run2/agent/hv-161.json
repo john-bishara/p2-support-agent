@@ -1,0 +1,52 @@
+{
+  "message_id": "hv-161",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 252,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 509.5,
+    "prompt_sha256": "258bd4e761d11348ae1c94a9d9b163d1a33ec0fb778a61c75d63fb9e951b744c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 498,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 451.5,
+    "prompt_sha256": "34c87010290ec6462cc7cdde4d7bf70faf00f1d0e85f6cadad5c7ed89067683c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS5QoKEAgUGAI4AUIIdGhpbmtpbmcSDGutoFVfWovZr0BskRoM0ZCQnF40akEydd3NIjBq6jYuKzzSM0ui96xjlQalbSZc6CbyUE/qLPP7qWQF1gncVvJNA6d4e9oG3OUYCrwqggry4LU/XjYQARAnWQJhNGV1HVAtStHttMAA8NCVDeQsKhxXmL12gMJz4OMb6j7W/J5GBcs2dPnM2O+hZUt0EjxZ+HsDra0lknYoWqmDf/Ela6pfI5HZS9KAFB2zUDTMEUNZnrx/vOUODVAFPRQGnGfLgJAK8Dq8N/ucnZ6E67gRIiE+MGyTjOZE/SXUZXmH4zTFvlAxVHoXKRdeelr/4fFsHFNR0X/9+qPyPt4XesvTkZzhLYJ3Aowa06agJoKbr8BwhqxbpXzJObus1podVxR4AoHOQAHcoVCBF5L32R2rcbv3+Acg7cpeg7xMjOJ1O+ac2B9j1P7Z8+7foKizU6suMr28h1wV24CkTJeSzeSkoCI+0YO835Vj2kqF3qlO6DQ1uQRD0LWOZcw1Sdw4oaMnZpZKA2ILQVHMvMatuOeZU1Quu0xsCZqNoIdLAATRW8wk9++syFC07vJA0hIDKjSoTHfJfSSVCOjpSbR/HyDzFpXhbhzcJd0E855AqJtNQnhZJTruVBA6HH36QInerLqAGPCIi/p0R5UqzuBWxX7oqTmSpAVMqID5TOAT3yF6+6yxGU2kEHpzB75H4zmh8/RlZ9GFWP6mPu499J+0ceg10X20l8yEpId7FiXlY9sFJIiy4cEzlyzDQ9LFc3wDFa8NKZXJDiPyt1FgSRqlwc3XrY2XTTDOH0P7t4R46bS4BR5RxKguJmZkwMFtRbwOMIPzosUxW5d2doNY+O4HIeO9/HJvxLdDMIRleLt1riGv7pZGrqH/QwxzBi2KYDYuCXU5zg2160LAVrwmaS+6+vOqUwiX9CvHIj7gcniO6BmZzNStQSmtH9RmS0/SmnE+IYh3FdzRHkBV7OqrOEK+9GfA2gTdo7cqZi1NRzCJZxYZ94o238F3At4EvECMHgVa5VB56nFBq+DOdTrzSQ7XmZXnozhAC7A9Fuu7Z4qM+lKHe9aZwHvo71naBGWFz+EArBDw4iRNsGssQBrEIeXHqPRZBp6we0qa4JjkEgyvCfA8EKg4GJtfRlPqcCikaEFsCpY6TQexVleVnO5ssgDYmlxOkSIuP4pRQp1TYdmSsc/gv0R0G15yJwt9PAGb8+2NGQv4ydSBEr75PUTk7PtQH+rBOzJpa1xUtcDESNtqIrDapdKBRnBh6Sf0Fus4EcRyNI/xkFuAKpmmmu8+waE7u9NCIahVQRFS1aQd7iw5XTesJA+B56sPBAPSbXdsLx4h0+et7NWHrR+kNWvBMdXEZphws+3f2bFlZLtI5fxS3aViPRVnimuuTdzp7kTGeP5hPYM3qYlQn84bi4KltYW+uaZrm39KRoS/4AbH31hLxO4Q/x6gwIHBbPoKsKOwij+thmJT6EfuWa5JatMNB+zlWIjMT145kWJMbH1W3Dk3FaMOVkWSFNIj6EmDV9z0+RLbS0SOSrmQzXVnqEezSIEZ2el3NJn1tQKh2QkQ4IzHrRjZ8lj2VbouwJUrjYOmiU6rBGc9Flsr9ea8iBPF2rUEIzlcqidd5UpZUhga+AlcPbWU1Ej9VzoBuyWrgnbrwFirmIh5Hutx9aEwYAdtBWHW9gPN4tgWEffdFxQCA4u/4IiVsqlyLiFO1jpjCEIRbRgyz9+3RJPpGUCj9sscY0XZ9hvsTu6e7WPFNzK4vFANVNB68A1/UrOc6HZIDk4pWInBt6dgyc4hz+tt0D4VT68ZtHkmhZHdGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ich kann Ihre Bestellung leider nicht eindeutig zuordnen, da mir ohne Bestellnummer keine Suche nach Ihrem Namen oder Ihrer Adresse möglich ist.\\n\\nBitte senden Sie mir Ihre Bestellnummer (4-stellig). Die finden Sie eventuell in einer anderen E-Mail von uns, zum Beispiel der Versandbenachrichtigung, oder in Ihrem Kundenkonto unter Bestellungen. Falls Sie keine Nummer finden, nennen Sie mir bitte das Datum der Bestellung und die E-Mail-Adresse, mit der Sie bestellt haben.\\n\\nSobald ich die Bestellung habe, prüfe ich für Sie, ob und wann sie versendet wurde, und teile Ihnen den Versandstatus mit.\\n\\nViele Grüße\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1375,
+        "output_tokens": 631,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3393.1,
+      "prompt_sha256": "136050833884dab5730ef89e63d047d17ba076d57342f2b1b1cf9558d6360aab"
+    }
+  ]
+}

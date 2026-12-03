@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-162",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 304,
+      "output_tokens": 110,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 834.9,
+    "prompt_sha256": "0abd6acf128246154270a1a05d9f30c5d21166036b2434685ac69c3e1739392b"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 550,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 514.7,
+    "prompt_sha256": "1fabaf05cdce018fa6edbd452d9a46995f26c3c7667997e30b94ba8e5e41a050"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. I'm sorry, but I don't have information about the delivery time of day. Our order system shows the following for order 1052:\\n\\n- Status: shipped on 2026-11-28\\n- Estimated delivery: 2026-12-02\\n- Carrier: Beispiel Logistik\\n- Tracking ID: BL4410523676\\n\\nYou can follow the parcel with this tracking ID on the Beispiel Logistik website. If the carrier shows a delivery time window, it will appear there. Please note that the delivery address can no longer be changed because the parcel has already been shipped.\\n\\nIf you need a more specific answer for your appointment planning, please reply to this email and our service team will look into it further.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1330,
+      "output_tokens": 583,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3077.1,
+    "prompt_sha256": "f59b5229084813a68abd78845b1c5f2d68780a6f8f41a98c733bc300606ae81b"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Customer can follow the parcel with tracking ID BL4410523676 on the Beispiel Logistik website\", \"supported\": true, \"evidence\": \"tracking_id: BL4410523676\"}, {\"claim\": \"If the carrier shows a delivery time window, it will appear on the Beispiel Logistik website\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Service team will look into the customer's request for a more specific delivery time if the customer replies to the email\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 1278,
+      "output_tokens": 829,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4037.9,
+    "prompt_sha256": "b129e087d350822c094e81bf8d5a4f858439fde2f27d1d2f4487a0022543710c"
+  }
+}

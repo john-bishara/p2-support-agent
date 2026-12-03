@@ -1,0 +1,156 @@
+{
+  "message_id": "hv-041",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 222,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 492.8,
+    "prompt_sha256": "301682755f3dc484619634eeeeacf84c3bc344b7096f8c7548a14eee0f07e280"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 468,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 480.1,
+    "prompt_sha256": "01e9823272f50bf9011fc79435f28f5f44c7d8e5a05a17d870ec5add93cd8fca"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_018mqj37XgpSKHcc3xdiZXPM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1041"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01NhJnX7MWEEWv5kXowg2mVF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1041"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1345,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 727.0,
+      "prompt_sha256": "aea67d05ee236f39f3c5a4d9e6bbc2cd02b47f8a8e29aca169a6b7a5713cbe05"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQStQYKEAgUGAI4AUIIdGhpbmtpbmcSDBlRAiMbZQGZXwTD7RoMH4+ASWaZQsH8yHy6IjAfpwl+YQMXDZgszihFSABbOvLOIBWaGFKRc+B5W+wEE38fKNc2JOrxWm8JXQVOMTEq0gXMg8UyXB3q5e3OT7yKYcEoEsMrTpT9OcToT3SR/B3Q8WGn1XwYn2763vNfn5u1ODn0+bhFE/LfVk6shFe0GamJcY8yDuzFmYoLdZQe6gv0NLpVhkWXklwRoVToe1Cx/RAr9zEAf0QzDMiRszkelwO2u17YlSf12tqLBmBCEHSKxE162f/o8v5Ec2/ZsGmaQ9MZ8BbXe/X+wnjx+Bi8BwlcURE0ekwV69Q/quJWDLzQxTgmy7IJU3iCrNUP2/0LF6+9/UgKAQfo8g+88npGATTXQXkTT3v84ACxUFuvtXWyt1YNm3YoE4e6NEqUw760i2boFY2mlspE9lPOiY+xQGhE3KfX6yB/cFTVpSzhk2SDfWleGTBQuJUwqLoX4XhP5czeYQQ5Os5/ppilOaqN7upvZrdX4rSA/Adi2YOF4fxFpQQXvRAl9d/wIicPETh1+9WTF3xY9wS5WflrWrzlhqxh0F+JkgDZpJde9JBWcWmc7Kaxvjp6uuIOgQzIsLaI9BkFETZWSsely7NzoQ6Ry1YO6BqvJ3T9PZVg/GB9F+WKZIylgsBYRphY3wltO9JrVUoSQf4OaYFzd+UNTCJ1Vr6wAXj+IgemEKF7iVKo16sU+hHBAlkvAXD78IBFb25JQTEJZuXrZoG2EDxJq2FtZP99Mtq5RuvrPhgXzneCKoW7wcFh8aj3tdafh5a4aw9yJFKpMv0mIy9o1bEEGmdHoQ0AL5Qjwy6HoggpLPGDtg5RFlIrNc8hdD/18yrLCFYDpv63yo9ttQ9ylhFOJc5d5b/Uj2PpPTOoc6z6eP++Z/47jKfp+jN/UyRJogH+masHmH1eSdTIyaLXHHo2dsfU9ABVIFsrmiV3LXHt62uMvW0ZE6X4/MieXaL6dq9zUmARztRp4Oif9aa51At7pecTFT9eBJllquVMDtpkLM8NLA8q21lRG/uasrwK+GOUr649DbUIvhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01A8eNcqxNSKepvjATxiHfoW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "delivered but not received parcel missing claim"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1840,
+        "output_tokens": 135,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1174.5,
+      "prompt_sha256": "0e686f1f3a59e1575bfc3c25cde30ee32ec04f879973392ba2c5a13646ebd975"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwwkKEAgUGAI4AUIIdGhpbmtpbmcSDOOUxkagAman605W6hoM9TBAsYL1DHIDPJjEIjBs3dIin3cOF/lTW2CCQys+ylW4E9mzgi0ZUk1lFwdGqejIMxTmUbRb0xflcJaUQ7gq4AhrxFTgHzTH6CvWQQRyN4LGvUbVidsc5hW8pjZEpiBfYH7oRs2HsM3zYzgtUpq9+g2P3Opyype0c47soZKVQ0morj5qbl73swXzmj0RRAWdTwBlp6sEnfWLvunpOxGWiYbCaUE9Q4wx0z369S7H0LtWN0h0IFas0FY/oTm3ymK7AStW6cAXSvkzzN6sVkbAQdVJvjNSZ5bTxiE80usFTQPVbMMUDr66JGFZwMdo9nTthU+mefat1DYPJwxShXorY2CnoEnY7Aqfm6bKWa6YKAzE1rayT/FnlTYFFXpUIWOW5oiwTxKCMM0viU7tD+CN8rUtn+jmcj9Wh3jNs9TbKqKHBWKS338lcKTgn+CeBpidh/gcqwvRHXhFba8m+8VGdTaJCwX3LJ6rb+c15NZyBZ2gOtHQbeYlyowTvBJBOlCotezYrgnTllfH1aSA1celHOKbIbtqw6Wm0uGUoqg9fXrSRMdaoZtyj048Qop3EH4SR3rlZCye6oA69WzVRJpJz5CwCQKivWSZHzRsOutJ3pYqbKVIXZPsSHGEyGGeYj1Z4S2qRaUsWSuS4note4N+ZRrdCY4yLLy22qPGnKXtHbaXy+EGfMPohOH9Vi9Gga2bGMGXP0xZwlCaIa/sejA2+AluA7AVgyHJ6bTIVHeaDTW/P6iifOuLIKV+3Ug5TouVyukQbXNR7Ekm6jZe1+h2dVITpiLZ43yNyt3H54aCuwh7MkrvSXJ3bkupSGYLMSQRUuw83gGs/xZyjj034rxJAqy/qT9KMBkfZmSdp8LLIp4ZHLM/n1oFOndFmQHzpF2UuT/g6QXrOozMMYfATuxn1E10Qq2QJX6a1A12mC2xMTlmbPGMgR4sUwiKGVrhG/SduX8GPH9icZE3azfXAa1LGRxhDO2PnpKPlhZZQ/t3r/VxFXiPIz8FcKRJWcLve95i+artiWXXuKdMGBkNVAxFOtTjtf+3q4Zv4AxFk0c2aIQnIKz6E4gneFt2W3dRlBjBAf4eM490RNwmaA8aVxdYevbYDf5WPnrQk3xpEvtyilqOdym6WiVQoA5e/ddcaQVPjfC7X19dQmRADb/Z165x7LqBgWQzn8z27kvSL7AVA4kUUuqvbEAtg7bsHmPe3EgnhBygXVxYlhFM84XYp8sW1mYeo8DxFRkxv14LJTUu210W8pQuA8YkOYxLR6ViIwuaZ4mVSpIJOkgC+pjESVa82MH3C13PHwcv4MVwMXI2zKKG9Oddc6LQ88ZWwnE8PFB2YSgrrGOWb+rmHvz3r6qNzICNCE2l3eDo2enHyYIeX5zh4znc5cZ3ZBgCy/UPjXvG9z2eQ/wvjcy3G4Guzql46URbkkZIFXZK5dICjbrthawGIfCKTNFh6Nwh+XamDfeA31QgvcQCO8pn+W0BUUh6nVVPjpMY0i5HYBu58Yt02SImcrAVWG3MRt//Cs2fGrpSdhrF6YRekLnvy9THA18nkoql0x/jc4LtnTfEYIQa4xzrGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01TKzwbEwnWo4qm7Daj8jomu",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "lost parcel investigation carrier proof of delivery"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2229,
+        "output_tokens": 246,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1432.6,
+      "prompt_sha256": "73aaee4fd9c324978fd79e38e0899516b1074c8197304d952882417cfee3e5f7"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS1QcKEAgUGAI4AUIIdGhpbmtpbmcSDLpV6WzsjW4hP1rH7hoMW62bP1myhDnfO5ijIjDcGlMx6tOcWYsQNO+A6G/aSsaHdKS8g37N40hu6FQlPmut9i4v8RLdjlw8fvpcc0gq8ga1D6TQISaA6QME05skA7eEcniMgHbYc3kytz/ny5WhilISPfJSUNvoITjgNc5+6zX88XS/1jA7yg/D+IC0CF1nmr2KTUxTfhtW9fDioIoLuYALaBg20c9ho/0JgJa21VA37L7dajJ8Bf20DEO78y1rNY4gtK0Pw5/4/2WrGDL1Wng5B22VmyqQXvgsTzHaSH0d9iKWaVd2EtiCMbRcE1GvHy3TztbgMwcH+FLw4mYMplJvZn2oQ7DxD444dX1n5sXmr2M7dJ/Cpd8C4q52jEcCXAMlMG5CCikjs8Fn5sjCdhnnRHIf0Dx6EX7CQg5iWUyZ3nLpa5RqDwOI738WPhmEjiuEBL89P+iFOxgf+NNG1WGHRhQlmDcFjcS4TKKe9FkLovAIJJZ4X1xmNLLOV7YPGorKo5P+pRobYBrMIPnH1cVwL+BkrpkCXFtgbKP8umH2dUGtaNtVLCEV+eCnjATMhhMxOAAyEk+dY/DRgKDWX3drXABN1b19BJ/w3dOVcCH/3bBJi7wLfmxs//ydwRo5fNMm2vQBd2uMgJMApm3hebSdIAHR4aA2f9UEXtu7BXhZaxT0k5zQjxDMOoO26KQ0RKV+O4jeKziHggxEhZDBAzNHZX3WBvWYyTHFrUy4VW+2/8pyyzqZUdIlQCJB/ZBfP4fLWB9EcwohmE3AI3u99dJpM7k4swsFt7sifa/i51bfterEmFsEhUVQ7DoyNl+Wc8gdgK+JIWYq0HVfVlFGF/10TDDnLnFfHigBaj5YRPvaEx5b0Fzbbfy0ucST0Ce2M/4eXqVeguSPjx4t5La/MFE6sqxcEDSltQbgcyClttbxNsOP0yii92L3l6fjG3NVmzayx7Kyudw2xnmecAJO849AqqV0YQ19FcGT4xf6s1u38ViIyTwy4ae27f1VtCnGSAxanF/8gAzB4GKRRMSVXe40cvkbqoHEMked/9X5k+52tXrHwMYDL4vD5E5dBcMFy03Slqtq7Ub99QKqth/3R1E8ihihFl1u9RH6BGrBGAdHqGYrOaKp30BHkzd8JCq6qeQMfCqsywfX4imZj4Vuy70zSsGNlIOqA2bv6UmLgIl9DM1OEeKlwFw6KART6Jo5wC9kiHYSvI1wwFjGXhDAzcOarTklN4c4TdBZ+xupKCpy+RqdTNjSjgMVylDJjLBl5LYYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch, and I'm sorry for the trouble with order #1041 (Trailrunner Leicht, SKU BO-BOOT-013).\\n\\nHere is what our records show. The order was shipped on 8 November 2026 with Beispiel Logistik, tracking ID BL4410413533. The carrier scanned it as delivered on 12 November 2026. Our system does not record where the parcel was left, so I can't tell you the exact drop-off spot from here.\\n\\nThese steps may help you find it:\\n- Check all around your home. Look at the front door, back entrance, porch, garage, bins, and any safe place your carrier commonly uses.\\n- Ask your neighbours again, including anyone who collects post or keeps a spare key.\\n- Look for a delivery notice card from Beispiel Logistik, in case they left one.\\n- You can also enter tracking ID BL4410413533 on the carrier's website, where the delivery details may show more.\\n\\nIf the parcel still can't be found, please reply to this email and tell us. We will then ask Beispiel Logistik for a full investigation of the delivery and work out the next steps with you.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2743,
+        "output_tokens": 521,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3189.4,
+      "prompt_sha256": "12120c2661bc278ec11254f6e1f382a0cf9959125e0e51167cabc05152f4eeef"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop will ask Beispiel Logistik for a full investigation of the delivery and work out next steps with the customer if the parcel cannot be found\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is instructed to reply to the email if the parcel still cannot be found\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is instructed to enter tracking ID BL4410413533 on the carrier's website to see delivery details\", \"supported\": true, \"evidence\": \"tracking_id: BL4410413533\"}]}",
+    "usage": {
+      "input_tokens": 1670,
+      "output_tokens": 856,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3731.6,
+    "prompt_sha256": "606b15877b8088a1dbfd8945c1da293b87a6cc0f6edd07146b29e15f163699f5"
+  }
+}

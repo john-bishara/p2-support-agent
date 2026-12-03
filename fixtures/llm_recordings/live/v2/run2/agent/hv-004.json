@@ -1,0 +1,134 @@
+{
+  "message_id": "hv-004",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 297,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 443.0,
+    "prompt_sha256": "f1ccff9b4def0af1b56df213bd32920951b8ec686c9e0dee4264cb989bf70906"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 543,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 447.5,
+    "prompt_sha256": "f7fa8fa6c48ff98cd34db871af616f94ce5282e8426af98e70657be1edad89a1"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS5QUKEAgUGAI4AUIIdGhpbmtpbmcSDIPF1vboQ6jJBMnGCRoMmwxw8URlBkasG7E7IjB00PnNi6bMwJ7DBjXDZUePhIHCF5XL0Od9LcqX0KM5FXt4Jlf/IY5ihqkZzclcj9QqggWAj65MSfzLR3/QG6IdrZWcHBmUfMS1tsQ+gdhWOGVPuU71QJODfEFrB7MxMjmUt5KcX4LmVer+9M1Ua2qZgYDniohCx2XP34EjPvcEVDKocjMxdwt6g5kto1yg+eyLzFvl+2hj4zd5wuH+ylLm3MiRYEakBcEwgaB/KnxuoRJXYENYzhy3EpZgYZmU3szXgtJxFIG6xjzXvwQXZVbohjhHkC1UCEeYbQUuo8rBgWWF52d3S41Xkhewf7zHKRd6cUhPQSDw/SuulRA1IVFaq0XXADW1f2a2Z9QFMfEZ/jKjPR4wMajSfTwK/NZhAO2ZJPBwegK6ge1CQw/E2f8+vLxyr0FuSDopCKon6ONHm1h1mGlcpmP0Ety3rBFNS8JoDeauP0zL5d7ZOYZ36HoYuwYclhpb9dP3EFtnTTrqTTmUkPMpLvxri2r7nZw6k/EG6TZDv7QhgSdFVezbxm9VJCeD5G7dEc2HFFmKSMo+foqRu5bSasOK33OoY7vYAeSDLyrNS7zZD0WE8e6zg3KjNjOSSxatC0ViJBDQ4NDWZTNApiJX5n/z4eREmB0/NR2Hq+k5O16XjX3Cj2ZfiOjOtXTYAw8tdNjZCOmMMdTwK6x3u137+K4ZUI19QbK1hRGLjWkDj8MnDdkxbQDIuXB1fFDyiDTOyYXX4wNvnmqBuRmcXS16jm8GXgU0U4oJP27PowrLUDsE9pHdmW6awfQ31fY2e8JMTOzcXrq7a609mB03xxUP/vZBkx7/XRpN0gEKlUOnOtCtAWpF1rqdoVG4m90+009ZnbXrS7D0D4a32ttXgHuLBGDo+MyoFkud1ra48oVFBnOLXuR1hjPKPkmN+Pvb79sYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01HViJYNJriEKPCEvvwQQxdu",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1014"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_0117wGhkxaNiaRBkRgUhgAJ6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Widerruf Retoure Frist Rücksendeetikett",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1420,
+        "output_tokens": 188,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1222.5,
+      "prompt_sha256": "f7bd05dac68303898871a1b106ff50484d8cc9231cdee38aaab18faef19f9f60"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8gcKEAgUGAI4AUIIdGhpbmtpbmcSDPTa73Qk6S1GYLqp1BoMC7/awno+tOSggg6iIjBF/mXYBbr00zZbQ1b5OBqb3gYBOyedaDvOdKuaSI5hMyubTsBTh/X1slpHU/9eceYqjwcPmIvhrXdZf0cEtT+srjucX2tEkgPOW9UeiYoiP/Qqi6AJ8cmajFOMim/Zf7/eKoFjpffVY+Un+6iGBs87CMeouzsuSQKqmD7qvYyveTPV8xricc868HtJ3AugiRrX3uhQfLRGmiqucXMdAkTQ1VEgiVXhqRU19C5i6AEYLzcjKSvSbWRQ866zSHwwe5GLGLR9zEAZmdO3qZqqAD02CtuEzHCTIWZ7CHzzuzlQ6lDyntahSQNedH26s6WgIVH7OTy2yzvC52KIHZVEIGL05AfGvvMOrUFdIEVn8ZG5hRgBlIR5Kw0/nC1cIpmdQkRl4fzLi6DpmK6P0sLinVvCAkbOMibRn5Wdhoj0WnPBFGtsYcV9fVKInu0+M7QbhCX0wu1Cg23lIDvHmMy4vITp2ZGdXQAOoIap9gfVZTrWAdKqrhEXvdHSReknwPyBFbDTglV6wvKE2pzlghoiSN0cwghLl320P7yPWwitk6Geo6iGv4nGftxBepdcvqhGL1L8mjkFNjdJtof3TIb3JFvE9sLUqzxKsPKg/FfX7FfEy5gJtLUxb9SsE6S3woxTc3LOdXt5YjRS/cKxCI4uHvfugiZTHqEntTkPJcHPOXPWBJSDK51gHFpsXsUKYXvzCZZZbpBmrOpzurAL6yVPNnx2DAhW4Qy6K0A15F+Tbi4/JzFYknmJkgl2W5plVdocTtB5eLsLIKABQaOXfsy2rcsOHgr19J/r+AdhPX/Gnk15O+9wdjJ5+AByq8VhFc202Y9LErg9JFBPgZxrqsFFQJbMbLSFbeFtGlgXwxvPihE4NcBjguZX3bh6GarFxjIkc48VY44fN4AtoXYHAJjUhcH+LC5Dd7asjNUaX8pYOSLmDbNoHUuvIQf4WdU3U08VKSTlyM16Z5rimwnhSebUfluQ0sRUIZQyDlYHbFmKDHRQeXG5J1iCgvknl4QGFboO6kTw4/kWY7TJhMteNKreW+ORzA+7/ERe9n4D6dZiQ22yCZyIDtSOM55dXepcXct+yJ5Ymnny6Xz/5qCUXs+j9VxgcJeXEIOloR8KjJZspxew1nQXQLIUUyrkwfHdgZLhAGsjfjHT1z5TG6Hw9r+edVVA/0ueKUr9M1njwPspF+NiaXe84IYJAKySEdTYJ9T6GyeaoITD74qA/DdmNcFOsvGyvjFfBaIJ88IJ6+S+nZ4YlLzrqxdbBXTTSPraINDSpaNBdBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01S21dYAiZhufSXjoKvuYqMb",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Widerrufsfrist Rückgabe Frist Tage benutzt Zustand Erstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2180,
+        "output_tokens": 237,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1453.7,
+      "prompt_sha256": "daea25132bee9d4446bd1b1662ed7c36d7c2fb47518c3dcb19fae2b1cefdb505"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie uns Bescheid geben.\\n\\nZu Ihrer Bestellung #1014 (Regenhülle Rucksack): Laut unseren Rückgabebedingungen können Artikel innerhalb von 30 Tagen nach Zustellung zurückgegeben werden, und die Ware muss unbenutzt und vollständig sein. Ihre Bestellung wurde laut Sendungsverfolgung am 21.11.2026 zugestellt.\\n\\nDa Sie die Regenhülle kurz anprobiert haben, prüft unser Service-Team zunächst, ob der Artikel noch den Rückgabebedingungen entspricht. Das Rücksendeetikett stellen wir Ihnen nach dieser Prüfung bereit. Innerhalb Deutschlands ist die Rücksendung für Sie kostenfrei.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, sobald die Rücksendung geprüft wurde. Den Betrag bestätigen wir Ihnen dann verbindlich.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}, {\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2837,
+        "output_tokens": 829,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3949.6,
+      "prompt_sha256": "41d4c3d820943f69d5e442b48c2cb74c64f43f9ba15de7eb7cfc576885118ceb"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can return items within 30 days after delivery\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\"}, {\"claim\": \"Service team checks whether the item still meets return conditions before the return label is provided\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"Shop will provide a return shipping label after the check\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"Return shipping within Germany is free for the customer\", \"supported\": true, \"evidence\": \"Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\"}, {\"claim\": \"Refund will be paid to the original payment method once the return has been checked\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"}, {\"claim\": \"Shop will binding confirm the refund amount to the customer after the return is checked\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1815,
+      "output_tokens": 1058,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4275.3,
+    "prompt_sha256": "ff3920fb56f1d19de4d9e501084af877aef65e8557ff03d58acacec04cee717e"
+  }
+}

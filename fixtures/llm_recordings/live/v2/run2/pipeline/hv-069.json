@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-069",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 258,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 544.4,
+    "prompt_sha256": "a74d1226ab0a950934083f79b511149bef105da2ca958d2ac4db36a1b44284d0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 504,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 497.2,
+    "prompt_sha256": "985687295baf230ff04150fd0c837674d6736866522738e8888e25702264a8c2"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Anfrage über 80 Thermobecher mit Ihrem Logo für Ihre Kundengeschenke.\\n\\nWelche Angebotsdetails ich Ihnen aktuell verbindlich nennen kann, kann ich aus unseren vorliegenden Unterlagen leider nicht ermitteln. Ich leite Ihre Anfrage deshalb an unser Vertriebsteam weiter, das Ihnen ein konkretes Angebot mit Preis und Machbarkeit zusendet.\\n\\nZur Lieferung bis zum 15.01.: Ich kann diesen Termin derzeit nicht bestätigen. Unsere Standardlieferzeit von 2 bis 4 Werktagen nach Versand gilt für Standardartikel; für individuell bedruckte Ware prüft das Team die Produktions- und Lieferzeit gesondert und nennt Ihnen den Termin im Angebot.\\n\\nDamit das Angebot möglichst schnell erstellt werden kann, wären folgende Angaben hilfreich:\\n- Ihre Logo-Datei (idealerweise als Vektordatei, z. B. AI, EPS oder PDF)\\n- Gewünschte Farbe bzw. Modell der Becher, falls Sie eine Vorstellung haben\\n- Die gewünschte Lieferadresse\\n\\nVielen Dank und viele Grüße\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 968,
+      "output_tokens": 853,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4587.6,
+    "prompt_sha256": "571600f5263225c89a1c531f894f16cf1268d38e69897fed98d458a595bc969f"
+  }
+}

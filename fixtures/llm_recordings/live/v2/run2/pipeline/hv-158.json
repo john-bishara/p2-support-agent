@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-158",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 228,
+      "output_tokens": 41,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 644.3,
+    "prompt_sha256": "3917ec47d817abd9bc0facdf4f7d57e968eb574e202c18acc9e28402cf8a9104"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 474,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 512.0,
+    "prompt_sha256": "4f3fada919d5778090af635d95288c5a041e9d54c8a3c55846b85633b75a082b"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Bestellung #1045 ist in unserem System als Zustellung der 23.11.2026 hinterlegt, und das Paket wurde von Beispiel Logistik mit der Sendungsnummer BL4410453585 zugestellt. Leider sehen wir in unseren Unterlagen nicht, bei welchem Nachbarn oder an welcher Stelle das Paket abgegeben wurde.\\n\\nDer Paketdienst kann Ihnen hier am ehesten weiterhelfen. Bitte wenden Sie sich mit der Sendungsnummer BL4410453585 an Beispiel Logistik und fragen Sie nach dem Zustellnachweis bzw. dem Abgabeort. Falls das Paket nicht ordnungsgemäß zugestellt wurde oder Sie es nicht erhalten haben, melden Sie sich bitte bei uns zurück. Wir prüfen dann den Fall weiter.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1313,
+      "output_tokens": 734,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3643.6,
+    "prompt_sha256": "f9fc02e0f585c655bbb77623c6fe96321d68f62b406febd01bb23786dd45a7f9"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Customer should contact Beispiel Logistik with tracking number BL4410453585 and ask for proof of delivery / drop-off location\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410453585\"},\n  {\"claim\": \"If the package was not delivered properly or not received, customer should reply to the shop, and the shop will review the case further\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1555,
+      "output_tokens": 1267,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5801.2,
+    "prompt_sha256": "99f0d2bae1bbd461f528b96ff6b0905b4fa06b8f30ba8e62db5f12901b0bee2a"
+  }
+}

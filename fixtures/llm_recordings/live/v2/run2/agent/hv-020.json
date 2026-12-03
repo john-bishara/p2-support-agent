@@ -1,0 +1,100 @@
+{
+  "message_id": "hv-020",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 263,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 464.6,
+    "prompt_sha256": "499b673a3ac34bea784e9b60fad6d18c88747df3643007fbe8f8b2fe22fb0913"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 509,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 496.9,
+    "prompt_sha256": "1bdd6ad9ea2259f5e5e0fce907a8c3ef9258ae1ac7be7c3adc7fbe13f8c6eeb3"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS7gUKEAgUGAI4AUIIdGhpbmtpbmcSDCsE0ifSfzmrVTNGKxoMQhKee3ouJf5saybpIjCZ//AiDJ3Xpe6on1HjDczvrVrZqGKId1gkZgewfknteqya6TBzBVvkDtIbsLwmKKcqiwXM5iad5lI0dW88jSIALM60dG0bgVsAdYpfd56Jku5AK/f0mDQgwaUBXwQ79twoQQSVihL5MIjanpk0kQ6cJc0doTIxCI8pc9DV9O0W7WUb4l2BOGANtijNkuCo6Ots64cKUUlzZP+2HF5Y3svdltKd/Z1sy4SPC5SBfDtmHp+Gknm7mheIJ8rBBLY87RcjgQUSXj1QHaMfFm6RTtWC9mxSf+jgKKsSBA2CttAKKPdRdElV1kKEA1tSWqOlTHfVLujFbVhOAKhY5jRSx+G+oytypgUgRlqK/lxethZpS7DpDt5uA+pXpqv3NDJIO38P0R7KINz6cO7c5inKV3GNnt41krE1sn7R3LmW2pXRNt7x3eyp2V8ToEqjbB6GzwoBBoUsR6Ma57l+kLhJ1d3+M8Tm9tKAPy1/mhlD6caZ7inVuRxwGAVbnQme37l640Wxdb5aMvyHfL/GwrjljjPbLsjtgoi981GDTN5A6n/wiWoKRe07UYRCWkCSfhatWjbK2L5gHkCitemvnlxXrWnqSMZ6JjiEwVWHcygfLaeKTJftJ723EjzQcwHXHDffe3/sauRCZdnMgaqhrf+7412dApEj1wYV4dE5nDbo/nCiybsSiiA6pg1WRWTGcQloorIlrMdgzHROImMfOj9x94QBm/Ru7ajDBeyN2NSpEhbMPDFHB6s+CcpLTitbfdwG24VYv/dAtlNhS8TJrNmhiMjji2DG5VvCF4wMR8tW1FG62RTlm+3R0d0y6+i9r0bsNfiJoNd0rWJoipuJMGTLQ5uFbUqI/XrWyqGjLTY8NNb7jYHgJgrDFkfAtHRAWmHAdsKbGm9xclz7C+q7K5EIUQwz5JJBVd6TebFTtHLdYakYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01EtGMtQetux4mFKATDtjVpE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1036"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_016oZqbP5CoFwHbG2Hy2Rgwb",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Rückerstattung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1386,
+        "output_tokens": 189,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1157.6,
+      "prompt_sha256": "0542f4635816db8bfe32900418f6d3753b6247a987501a8d8c28f6f2033bb8ee"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Bg5FfcinFkKykWwobUZDXU",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not escalated; drafting reply. Note for reviewer: 30-day return window runs from delivery on 2026-11-19 (ends 2026-12-19); current date not available to verify it is still open."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2116,
+        "output_tokens": 616,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3571.0,
+      "prompt_sha256": "25870374bdc3a189c449af4d4c6131e145e5acbbd2e665adda41fe2c4888f8cd"
+    }
+  ]
+}

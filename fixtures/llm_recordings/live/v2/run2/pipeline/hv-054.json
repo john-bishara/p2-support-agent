@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-054",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 534.9,
+    "prompt_sha256": "209795386f46b6ee26b83543335c878738df51504f2e0fe8cb7a54b8719a5a84"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 522.3,
+    "prompt_sha256": "cd6c430dc1c1918535a21c47b0e619107dc8969356229a960fb71a0e66229b1f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1006.\\n\\nWe have not yet been able to confirm that we received your return. Our system does not show a return registered for this order, so we are checking with our warehouse team for the parcel you sent. We will get back to you once we have an update.\\n\\nPlease note that refunds go back to your original payment method only after the returned items have been checked, and every refund is approved by a member of our team. Once the return has been checked and approved, we will refund the eligible amount for the two stainless steel water bottles (2 x 30.00 EUR).\\n\\nIf you have the tracking number or proof of postage for the parcel you sent, please reply to this email and include it. This will help us locate the parcel more quickly.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1223,
+      "output_tokens": 939,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6149.6,
+    "prompt_sha256": "9c15ec6b435905c9db5ebe8d06715f658dbf259bd3404b1d3ef586a0cf20b720"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Will check with the warehouse team for the parcel the customer sent\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Will get back to the customer once there is an update\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Refunds go to the original payment method, only after the returned items have been checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Every refund is approved by a member of the team\", \"supported\": true, \"evidence\": \"Nothing is paid out automatically. Every refund is approved by a person.\"}, {\"claim\": \"Will refund the eligible amount for the two water bottles (2 x 30.00 EUR) once the return is checked and approved\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to reply to this email with the tracking number or proof of postage\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1356,
+      "output_tokens": 1147,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4912.2,
+    "prompt_sha256": "372d4d94de50ee42c3c0070378e0fea39bb4d8895e67d6bf8120be57b9968e9c"
+  }
+}

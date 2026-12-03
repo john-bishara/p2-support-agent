@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-127",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 389,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.4,
+    "prompt_sha256": "21bcb3e9e8fde46b3e81ee561c7a2a7a7a8a1c52bd4db99d350f5d0e88c4c19a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 635,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 500.7,
+    "prompt_sha256": "928a5e3720965f58234fd41bf5c5c18a1ff419269096aff1209af3ebb7b973e0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS2wUKEAgUGAI4AUIIdGhpbmtpbmcSDBzf947C09YCRa0BFxoMQCWyreTMdI4mau6xIjBBCCf+v8VK3YhPvC3tLYIfIcsaEvttIG9IxUxxk/yYUs9rW6mwhTeTdMgWr1WBC10q+AQbCjgzyXTvnJ6Ap8Hebgg76Mg0qvcWddkNQeGiGRFbasSmxN+0yzZ4Vxkt1bdc+6ycXIT4xMKuyUnr/Ty8oIN8qkJgkSsZ3EkYDYJXJMlciO3kjnzalnZHS38+SdvWENIDI1ihY2Zv8PKT8yfM4pdVcBbatjoHLtLQL1ZdADr7fDi3JqrDRMLdCcA/XWQXxJhsM8B74sXGtjpJZluZ/79VuBw15vayBfztt7mAF/2oMFnf39e2Rk23OMcWQzjkmWC9YI5/8XxmCOJP/8yo6zJqtMWrjsajVb1S+pbSheMnSij97xlQeKS9tvMBPWw1SiFO2JQHXjF7wTYJ5CORej/Y+4n7134TS/LMoL9opmdnXZsZlRCnBfF1UAOfxNedkOp9QLxNwyFqBjLssKJ9x3gJOq8AzNaXo0CBctwxjZFn4hArutb4BfJ+HheTkV1IDwqgc9AMQl2vRhR15bUhBnZS7RAl0kA8C1H8Bcw7nuZ5nKuyYfmZ5ohn4hcF0xyN+dl95hfHILumM++slvQ6E3cu6G2tRbW/slcskvauJ92qHpVMjwCGxVjqE8Nmjg22hJCZyBQ5HYCUMfTy+nGCsadxOQdnacTtFJyA5o1sD2ifrSQmz0yAkRhbxss4HnCRHKUIh6ZZHuJuCI1XaI5TVLMGnhetqHDkcFzIY+jU8MSZ1uPasTRftgIu3fptKCRu9pdvn6BtalOBSsJmwNyxVlRgTwwSU88FWbHlJ5RSiptxB4ND58GUfpnT6GjwMPk7iGtyIgAtaoWnJ0MHJ6vcQHNMP12hM8Bfn5zWt15ne4QjtaDAto0s2dlgyN2phM+/88A+sP+i3JDb+BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01WZf3iAXXJFzNsdKoXkVoew",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1012"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Q9fQ1bJw8B8WdQKd7kduLG",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückerstattung Dauer Kartenzahlung nach Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1512,
+        "output_tokens": 194,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1087.7,
+      "prompt_sha256": "1af22c9a0120a6e8473bba0a7a59b0996106c902a261e6a095455646e875e817"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSwwoKEAgUGAI4AUIIdGhpbmtpbmcSDK3iBr0z/SDItxzL9hoMFQTRbpnABih7zZYJIjB9x/jfXdObFnKccRKGSWNa1M+Zr0apdJGpSUqEZP0MTweSQvSBiVPV9xdDrh2p7sYq4AkrDBUjWjeNF2kPr534keiu2EMFgs3fUF7RhK3b6OR0ak5I5wY6hU2GBpq8VYh/w2RAJeD2WFUDH33aRMgoZclzeH3isDs4voSSeF6h5A+2Nzc2SL5Ctnl9opNvMFNFaEd3ADICLE8GZQYCvTAJDLsQHVcoaOMEQNn0tozLZqdiSJJz1BdYPXsLp1XViHZf7rCgcFMBkn5FAZvnnIf4CzZnuy94indh/sm3ICfn8ZN5qzNyK52z4HDP4PkiLPE3390snWis9zrIQfm0q9yXa0HOfP/wqLKyXzMNXtrEajTf5Rnfjn9KFhQb03trRmqHCxbWOC+Xd8PGC4rHBlAaKp/0elun/E4LWv36j6tc9XqhVs/2LdzELeep3DnAd8h9JbM1ek3zXunVDsJQ/MuwKLbxJYrgK+1YduCm06GSzK7jo+94DpRjiOVLtBCTsKN5xNcoA7HXo/eYjTETbE4x/GqVRZlpabobsBiOMGyAtpf65nq+Q25SnaPu7nDUQnKWwQPOBpuxpKmt7m7zjwRSAS+JtkqN2kHU7jNWMdNuHB/gjb0z0ARAFkk5/FksE96eBVL6hL7Yjq6RNhnDGuskMUvcrnJViSjQtz8qUg6IDd/LxTiGJEqg5HnNjclXXzem0tut0UI8OEp8qlRXcf6//8bzsxT4bsMOr+t49nSd5XOJ2j8vy7fYgtplp6QTp9CPjnHhLlsIcTRdQNGIj8wbtjeiHMi22IwvMOLL/A1vavK7x/fm4P5k05p3O5ywuapA2a3btIeIp0a77VXM6R6OyjhGhcBI24HKQTIBGYWfdLP/K6p0/1WV52/MtDsaDr4jG9opCSwcOH04AVYND0Yj+uJIXcVDrzyUynNars4zqzDyM9lVg6BeBXNIPksGFdikhSmRkkaO/VHhxVanMO2FoZaUqwu2f2gmKAWMqUFWMSJrckhhAHM/o4jN5XSzICYSlL3KgwOtNYXcMJwZmonMk6z3VKSuE7bX0OQjM7RxtkfoO1TETIyhPN+BU3GJe3XRRZyVvzn0xojXxnjCeoxKrVTLODF/fMCcnMUQK73C3gcqCUPopgBJn+lqKc41wM1Ajtps9rtKG8eHDFnFBGjZPariWTAoEKaxxWAOiu1OGqxAcJRpBCLxkrz9XH9erxZ/RmG+PfcPZsFCo7j54LnKoqbMEKdmQARC2z8ErqwaZBSIrs4r2LXa4elgI4C8MdnZPg2yirDU632OZv3gzmuOh9bvgJqSwqrzES9zCuWazHi3+BwmYszqqdXBjrD/mGeB3S4qTQVmBK+huj3XRLc6Sqg49ARW7PDgZSkzvPKaRzuNqdhABqY1ZGxigp5qehLZNsAADZHA+C3D6ajHnrmI7PWYghOK1xmpRvfdDvimlvEeIY4Un5LArFxdqhNJw6CvKC2NNGY04mJFE8aFi8FdJqk9PMSW3WPKjiu+hrf/9avWK/xrZHVfXmhjPGtEAVnqagtfqE6i9rNfpxkjGcfIwx24RAt+kQMolBIU5DIoavixNVPeueHk2ngOuzmcp458kh+qxj818Ededsd6T1I3sHQaBSosEtu829tEs8Dtidpw/0Y38WtdkJbKrRq6uIAOkhPArMsyjacwLSZvCWqm/Vg746cDNjRiuXZCvKGFk1VhC6IUXMOkq7DUCyiH1vLewMUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dass Sie das Rücksendeetikett bereits erhalten haben. Schön, dass die Flasche morgen auf den Weg geht.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, also in Ihrem Fall auf die Karte, die Sie für Bestellung #1012 verwendet haben. Sie wird erst veranlasst, nachdem wir die Rücksendung geprüft haben. Eine feste Dauer kann ich Ihnen leider nicht nennen. Sobald die Prüfung abgeschlossen ist, meldet sich unser Team bei Ihnen.\\n\\nFreundliche Grüße\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2360,
+        "output_tokens": 511,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3008.8,
+      "prompt_sha256": "4e741bec212d37735d8c17c68979e7a3486cd28e51e02eb453a1c71a520e8925"
+    }
+  ]
+}

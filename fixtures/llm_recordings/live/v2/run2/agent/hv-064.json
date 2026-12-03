@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-064",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 219,
+      "output_tokens": 117,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1063.1,
+    "prompt_sha256": "61f98d96e5b3fbc753936bbba2e3875e1a4d15d2e86c30ffb7ef1e12dd8b4ffb"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 465,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 492.5,
+    "prompt_sha256": "3d645503f3df210b02fa06b861108779cb9091451f91c3d7f97af4246bdae50b"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSzwYKEAgUGAI4AUIIdGhpbmtpbmcSDMYG/qE7R9yVS6Hw0xoMB79YAcv47xUc/ut8IjALxdiPj43933StrwhCzzR7/cJ7fi8Q8DqeRrJPvkgQF6jGppwrWJbhrDrTnafjHkoq7AUYO4X1SRtJi1JyEmK/GS7q0Yo1nLaVVmIUAiZQxkI9/M7YPD5C45CXChBt7xKgghER97e0Rj0p705UdKw92bU2HmFywjRiXs4lbghE8eqqFngAU4Xm4h6+czSqFwi45pFknicyWeNEg01F/ySK06P3zq7VC753PbxWGd2ZZ1XjMFgdjiX4fBsBRsida1OKpF7h53S6C22JxLeRz0VJTmeJH+0mH+JkT2q+A6j2iP91IcG7MBTHrSoIGJpCpPdwhH3Cw2oE8H9t0/3xtGuKG0/1I4MC7CdQsHe1XmCvZRDfhU2JhUwNK++CMlk/KXTmPW25OfYWoChxZNE/ZxOJA4iff5BG62aNO61EPASsnucVdGZ0fE1jRiMQywwit+G+ufXcEzbdSDV9qjK0dhaZ834thNesBTX5QgCsSrsuUHzZRwFisnuhbGmsUkmN/d6Pc/UATsgrvwKEgtclxXxGwC0JtwivfPHVckMi8mLKY1BP/YXh3Oxh3rzcuoDnKE5OwzQ2w9QO6U1qtTtMDEo0Bmyt9PtENHTnl6RciMJcW/nSbfbO0MRfOwHfN/vgjoCmVrv08TYxiEANf8m9pyTeKuXsIB8Q9ILs3AdIACoFUUtZLjl4mUXXM0XD/OIe9whq+K0EH5KJLmsNdFLMwVfS8kUDdJd+TUHI0c8aUhIAEarrcHCo4/PAUbct59Xw9w1kScAF7vwhMyVNAjqlymTdJwqrLHNw4kKPLrb/XQfwNUj8C5Zg2hDEbJNXgjLYnU1WWjI3MNl5BEDP6BU2bPrHr6cdhxiJ8fypVTx5ou8fMx4WwkM+G92ZZRd5gh+1or8EiayMFTdeviSFqkPJEUrjUEzdxTP+YaGc/s6rGM7lpw3dBE5A313V8Vby36v/bI0buh9e2fLYvXvXmK0b7FyU/1GGCR7RLVGTkOHP/44Ei8rfHn68gsmTiAag6PN8H2ApLJZsEZmIpWr90KycKPmRjxdhAYpYJIzVJ4Rn6DShGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01M3QpCaCVbaY3G1UznZum5R",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1016"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01RR1NHr8tWgjnbDW2Nzv4U1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "shipping costs waiver free shipping gesture"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1342,
+        "output_tokens": 193,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1156.3,
+      "prompt_sha256": "041b0dd63181fe30cc1ea0ce5d621a24b8a788f9e40db099e321d92533f9297f"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSzQgKEAgUGAI4AUIIdGhpbmtpbmcSDGK9E+D1UR1XLpuUhBoMSHWKOaehSMH3zduxIjAxwx1oa33Kch7jnYIjduGVDzfj7gOUlgAoVUxLfyJ4A8qIpRcdB2xxO6a56qqURqEq6gea1OaKLrt550X4HTzRbWkAi6Qd/Iouw4Mgx++PZP+UN3LulgyoaOtJvnRjUe5rP8cdGigwV/B2FEbTQCpPtv9ZFvqHsDqYoLgZRRCqpdz5U09s6G+wcWyIMV6m8tSn31WLgXmsDNGeZZx6AvkikrKxPfcwZeyXc7DU1b+dnYQVfRSP9HlHU9lpHjEfRjSEa6Ncsf0lHVhh/4iO6ZmnyIzTTPdeD5p0C6JLdmZULM7fVGSJLFfxnfxpF9ZIKRUq/jyd4ALQEoQkSe2aVHFlKBEhAcMUKtfomGtV3TX5EDKjmRsXTrsxhjz5QBsz6px03adILgOemZUiJHo17bEDXsquGF5Zfvo8VwGyM0fXJ/5qm1uVT7kYi2AIThO1Q/fhkaydm4mSJ8j0pXWCrWOXP9Ty+cKFCAo0St68idJOePZz4RdelQAgACcK+7WEPfb5j1NFsQa9f0iSu/5tFAC5pDZlY/q5FZIi8DcrYLq4xCo2eAiR45ddMjiAVVuQ086thfXA8JXNetSBybsYm6j1uLaVbx84DKs75t6cdvoN6IHnibErXYF6H6Ri91H5R2wO69aa0FIEUTrAZp44oP0JH8R2atOo7QfHF3mxC2Epy13MxjzwAkeT1V4wlhTDp+eSr2d1gC6ED2ffNE+oRqQVV5uD/79cH/QzwEhJ/3xZmmHx2STjtp+bujGk3V++QnmNDy6MNLhf0fr9KPqFz99LbprQUb7487Km3X255+t4XUQZQOuGU4g70sqK2IioeQGleEKqIoXGUEnUrLJPWLkkw6xDdC8PPAK/8v9Z5J3ZTFFHhOS+yGPVMMXS4XTf9X5cun0SztCtadOeNuuBBim3bot3OAmT4UAVfKNmIY0XU5MeI76D+yXiQVR8NyY/SE9fYN4NFtoNGlhCYh9u+J9TqwWIuymgI2tjhx4vEHwjAaZOhdBT3M/aprKRJGu6PoTtF+Mzk/FOHTglXaWZykwEky8Me9Kz3Nzne9tdjrFPK4FGfd9KjZMlOhWsW6gkEJdPY5/0466Qjiw+/prKDkyJ9fp5E6T7c/fzwARRaznBsHgB267JFTa5L6mX/HkL/NTiHxsGY45IZBxzN5+kd49Qi5qIcVptQOrwtrqWlrVGE63jMhc3MGOvpblL1icbhREh6J+sk9PUSy5nkfLL2CclCrR6/n8QbsUyHHfA8/WLt9cbXgA2QqjvCvfQUbtZny6pmRRJPkCwCK6gUQ8IzVuiKBJ6YtwPyL6F77g6dlt4pjOjGHHuk7M+GqWLfT9Bi3ewr0W2qL/BdeC7iOwkpQ8UuS/FbQ3fpDrAS8oF+runN5LURBFVvj1WAfoEc/cYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nI'm sorry about the hassle with order 1016 being cancelled. I can see that the order for the microfibre towel (SKU BO-ACC-022) was cancelled before it shipped.\\n\\nI understand that the €4.90 shipping feels high on a €19.90 towel. Unfortunately, I can't waive the shipping fee as a gesture. Shipping within Germany is €4.90, and shipping is free for orders of €50.00 or more.\\n\\nIf you'd like to place a new order, you can reach the free shipping threshold by adding other items to your basket. Please reply if you need any help with placing the order.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1972,
+        "output_tokens": 406,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2358.3,
+      "prompt_sha256": "6f3203790ce2750c46abc408e58360fe0e97189294a4aaa1b6db6902e683935f"
+    }
+  ]
+}

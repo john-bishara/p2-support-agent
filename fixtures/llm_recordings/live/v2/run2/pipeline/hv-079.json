@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-079",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 211,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 556.0,
+    "prompt_sha256": "5abb4861c8e2a4a217a8a66e3d7ae8873c39fa032c23a3a744c481c9b3c6d458"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 457,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 510.2,
+    "prompt_sha256": "ca621d482a07d612e7b9efa2a65952777cd99bd293be3f10f8b7b81399037219"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. Your order 1050 (Wanderschuh Trail GTX, 1 pair) was created on 27 November 2026 and shipped on 28 November 2026 with Beispiel Logistik. The current status is \\\"shipped\\\", and it has not been marked as delivered yet.\\n\\nThe estimated delivery date is 3 December 2026. Our system does not give a more precise time window, so I can't promise that the boots will arrive before your weekend. I'm sorry this is inconvenient, especially since you need them this weekend.\\n\\nYour tracking ID is BL4410503650. You can use it on the Beispiel Logistik website or contact the carrier directly for the latest status on the parcel's location. If the parcel has not arrived by the estimated date, please reply to this email and we will look into it further.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1151,
+      "output_tokens": 582,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2975.3,
+    "prompt_sha256": "d596e52c7859ff1420c8f3a6e1c7c0c807ffabecf28bf29073607e63788f9a63"
+  }
+}

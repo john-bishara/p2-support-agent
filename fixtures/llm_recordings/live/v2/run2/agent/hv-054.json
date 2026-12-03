@@ -1,0 +1,127 @@
+{
+  "message_id": "hv-054",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 583.8,
+    "prompt_sha256": "209795386f46b6ee26b83543335c878738df51504f2e0fe8cb7a54b8719a5a84"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 501.5,
+    "prompt_sha256": "cd6c430dc1c1918535a21c47b0e619107dc8969356229a960fb71a0e66229b1f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSjAYKEAgUGAI4AUIIdGhpbmtpbmcSDCifUV/oZnV9hQH5lxoMYrTqlyDoEQ2l3JUBIjCXhPXpylzWDS6nKQrTgx+MvY8TjXm5PI5vwQgnSFPd8upP/iL0vVmTMJdWdkDvI2gqqQWdwooG2vAw9HpkVIx4Xz+5H2/R3w879T98LgCVmKq5wzVzNElM8TGtZiO27zjsTG5cALBbcxCEj4xo/uDqPOqfxiSQfJm64pZjvO4WaApr8+XGKaBinZU5dyvqOpe5cIUfDBYLBUuxqn9r3xEQoWei0Sfx6GLk8RniSJFrpLR07sHTUKaJoew/UvSy37hOeOjEyRvEL+cATCtfBjzhh5wmPuG0dKA7Lbwv/3EXdzgY1DSCvxfMOPzKa2pNdN0HvhMs10bhjJ0RLLh/3kIAgBOrtgkgMH8z+FH49qbY4MvEGRHzXcqlsgkithseDV8Lh3LG911/NSslyaLMn+HV6WTpV0f8HVG2k7qXYAzhq+8IsCkC+MHKkImX3YhqepazfIPpLeJVXP/ta6nmYL3K+aZLNGhOdPMqx0dbwJ+BfOi8u6ELGWzHdhFnWz744/MQJUHipd6SBdl/L6Pe316mOmmL60dnLkkchitDV7BoUB8ha4YYp3kAi4nnRWr5GdnTsxBQuc1Zdy79mbvlfBD0mpQF+xxOkjApIbFf6ZYc+TIOSWCx/uDUXHFIe/Ab4tVshejgKA0gHvy0RXCHvUqpB27u2mw5i+kcXAjf/6S0c+MO8wsrBrXqAOFqEOwrwSQyyT0v4UDpt/UdRbNd15VF9i5FD+dfZzbPJsa7K2fiwxSiaQ2W9ipfDyZHKDHOXGrr+Q2dFjolNFJP0YFAWJ98O3Hu+HBbPoVwn9jRF5fLjD4zvCPAyQ/7E4s+O08UZ0TFYdKUmj3ahNNVfrnuZRl72wzcC5t17DhQcnK+a+Y7DsRgVI7O3Z8WxEmkmJ9yMhQjWl0PhvSglzUBxg5mDmEYq5wCqC0InrF+TSagpMYgCXYjTU2b/SSDo96HdIcm1HRbixDz/TCNnmUJxwMYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01CwgQVq6gk2LyPFWLMnvxPt",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1006"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011qhU7jTBpF8tcygug6kv8j",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1006"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01YBzwcdN4T2vF52ZdTVoy4F",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return without label refund received returns policy"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1336,
+        "output_tokens": 219,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1176.2,
+      "prompt_sha256": "1c2a98a59424958cd4ce820862153956a8bbad9ce7d26bebe9c7666ae2ccde2c"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01J13ecw7jWhxAkbXHxafGVF",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return parcel sent without label proof of postage"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2295,
+        "output_tokens": 472,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2829.0,
+      "prompt_sha256": "38ff2031956aaae044b679eca7a1ac428a777703d52d38cd47a5aa7fd01caeae"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message, and I'm sorry you haven't heard back about your return yet.\\n\\nI've checked order #1006. Our system shows the order as delivered to you, but it doesn't yet show the return parcel as received at our warehouse, so I can't confirm receipt of the two steel water bottles from here. I've passed your case to our team to trace the return and check the parcel.\\n\\nPlease reply with the carrier name and tracking number or proof of postage for the return parcel, if you have it. That will help us locate it quickly.\\n\\nOnce the return has been received and checked, the refund of the eligible amount goes back to your original payment method. Refunds of this size need to be approved by a team lead, so I can't confirm the 60 euros or a timeline until that check is complete. I'll let you know as soon as we have an update.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1006\", \"amount_eur\": 60.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 3010,
+        "output_tokens": 352,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2109.2,
+      "prompt_sha256": "52ea8a2312046a2dec4f56158f9ad1e612a3a56359183c08e21f17e3968be5bc"
+    }
+  ]
+}

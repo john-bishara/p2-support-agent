@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-093",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 240,
+      "output_tokens": 137,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1046.3,
+    "prompt_sha256": "42788069018d599be189ac5c493431275773aa620a2d36616fbf867bb25eb4fc"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 486,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2294.6,
+    "prompt_sha256": "cbbf9ddcc9844d6655ac68c629f28cfde472c86a9be70d0dc2d343d3f0aad33f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht. Die Sendungsnummer, die Sie uns genannt haben, ist in der uns vorliegenden Form leider nicht eindeutig lesbar. Sie scheint unvollständig oder fehlerhaft übermittelt worden zu sein. Deshalb können wir Ihnen auf Basis dieser Angabe keinen verlässlichen Lieferstatus nennen.\\n\\nBitte senden Sie uns Ihre Bestellnummer oder die Sendungsnummer noch einmal genau so, wie sie in Ihrer Versandbestätigung steht. Dann prüfen wir den Status für Sie.\\n\\nZur Lieferzeit: Die Standardlieferzeit beträgt 2–4 Werktage nach Versand. Das voraussichtliche Lieferdatum finden Sie in Ihren Bestelldaten. Wir versenden mit Beispiel Logistik. Sollte die Sendung auch nach Ablauf dieser Zeit nicht zugestellt sein, melden Sie sich gerne bei uns.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice der Beispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 987,
+      "output_tokens": 719,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3643.9,
+    "prompt_sha256": "205a3774dd0fa0cd4ddbbaff1ca96793c7ceaccbccabd7b2b88fab457b978537"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Asks the customer to resend the order number or shipment number exactly as shown in the shipping confirmation\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Promises that the shop will check the delivery status after the customer resends the number\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"States the standard delivery time of 2–4 working days after shipment\", \"supported\": true, \"evidence\": \"Die Standardlieferzeit beträgt 2–4 Werktage nach Versand.\"}, {\"claim\": \"Tells the customer the expected delivery date can be found in their order data\", \"supported\": true, \"evidence\": \"Das voraussichtliche Lieferdatum steht in den Bestelldaten.\"}, {\"claim\": \"Tells the customer to contact the shop if the parcel has not arrived after the delivery time\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1325,
+      "output_tokens": 1018,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4133.9,
+    "prompt_sha256": "cc6884dad9663c05fcdf6340c586e4cb77bf180b1cebbf92ee66462c3e1c176e"
+  }
+}

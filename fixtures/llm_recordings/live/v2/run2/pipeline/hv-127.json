@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-127",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 389,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 506.2,
+    "prompt_sha256": "21bcb3e9e8fde46b3e81ee561c7a2a7a7a8a1c52bd4db99d350f5d0e88c4c19a"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 635,
+      "output_tokens": 52,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 700.1,
+    "prompt_sha256": "928a5e3720965f58234fd41bf5c5c18a1ff419269096aff1209af3ebb7b973e0"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Schön, dass Sie das Rücksendeetikett erhalten haben, und die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n\\nDie Erstattung für Bestellung #1012 erfolgt auf das ursprüngliche Zahlungsmittel, in Ihrem Fall also auf Ihre Karte. Sie wird allerdings erst veranlasst, nachdem die Rücksendung bei uns eingegangen und geprüft wurde. Jede Erstattung wird außerdem von unserem Team manuell freigegeben, es erfolgt also keine automatische Auszahlung.\\n\\nEine genaue Dauer bis zur Gutschrift auf Ihrer Karte kann ich Ihnen leider nicht nennen, da dies von Prüfung und Bankabwicklung abhängt. Sobald die Erstattung veranlasst wurde, informieren wir Sie.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1673,
+      "output_tokens": 881,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4476.5,
+    "prompt_sha256": "e232eb4a3da3b1f031c7f5bc60d370e64a0c948c43cdb7132a728eb3640ed9e6"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Return shipping within Germany is free for the customer\", \"supported\": true, \"evidence\": \"Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\"}, {\"claim\": \"The refund for order #1012 goes to the original payment method\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"}, {\"claim\": \"The refund is only initiated after the return has been received and checked\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"}, {\"claim\": \"Every refund is manually approved by the team, with no automatic payout\", \"supported\": true, \"evidence\": \"Es wird nichts automatisch ausgezahlt. Jede Erstattung wird von einem Menschen freigegeben.\"}, {\"claim\": \"The customer will be informed once the refund has been initiated\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1576,
+      "output_tokens": 1051,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3868.2,
+    "prompt_sha256": "da1f958ce46cc1e0143e59b9be021064206af5aa41de3ebaa4bcf5e52d050f8d"
+  }
+}

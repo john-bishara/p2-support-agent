@@ -1,0 +1,146 @@
+{
+  "message_id": "hv-085",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"other\"}",
+    "usage": {
+      "input_tokens": 194,
+      "output_tokens": 59,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 879.8,
+    "prompt_sha256": "fe35ba9f3a89bc5908e6458b62bce59f5da9eb5f7ec0de6c3ea8933c9d1ed851"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 440,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 480.1,
+    "prompt_sha256": "7fc4fc642df7e6788934c52c33dd66a5bc136147df3c503ed9a32c4ba2b678b0"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSsAYKEAgUGAI4AUIIdGhpbmtpbmcSDGScpY2oEDFBN1rHcRoMXqUwsaEQZ0djEvixIjBjD8ja6lo5A3b8u0bxtL6hp1PE6uemH+TdfALQ66lbp3X86cb8/huQp0nq7xdTS0cqzQUQm+XtTsl0gytK6J2YIlODcNaERsVJf36vFj0KO9cEcCXDZnu21aAM9UQMLsop7AGdymzLiF5RhfBsBvGHfyD+KC8HW+Ek/DieiKO0RkqkKKy9v7nXMXmpgLWUKUL8q5VVBH1rP7qZO2Ka5RrVF5wLf35HWcZ0gR1avKDa04SbOAGWJRnf1rpdMeWwiBOryuPd6MLY2uIvoGkfEpsq+6Zlu5KFYnxAkXdUkScWL5Z3j/H/lSb4LcicTBuVn0k09ccIuVpLDyC0WKTpnHJBqMS1bT+SiweF7OgjCdXG6w/ts9xl3Flg/gT4yk7z8MxSgZSM3xbXjAjKbA4K+O4FdWDZajI04nVd6IL9WcROlNE4iKWa4hoHHlGBH2yYC+TgURfihNBdZERE9aBf0I5kpDp/dc0sxdae6OzdrZdBUCpo7ysMf9Hi9C0St8WFTPngNNB+Qsr7iUopllfiRMU49P2zd1lU1vMvUUJf076EEaOe9rtjvcfz1sGXljyxfk9J2W5brMtyg8LZ93EXtVI0CeD/bS3je6AA4GHju23JPlXe3LcmbQ0fkWCUilbbKElP3Oa4uOVpnYIEoVtmR9RDz1wGfTnkVk7nMS6dYMvHyp8jMCjPyA91HFRkMQemIujwzNW7aKfw+wMHvY8VlYdsrr9xx5Jo++uIe675xe6Ult5z3bCgj3yEY8vJ9cMRX/7LjK7q4blX8Nk/Q3ryRL9d0HlrvlPVJLWt5jkoXNNdMHJN6gui83uHo4SD3RNP86iocILYWxzMJi2X4imeh8AYjFIuovzZFb1z45GeMsMWy9D2/XkmMKAdhTgeZMQvmRSl1F8BwOq2tuQ+4ifNc0o5iVB6kxkj/BLBBXRynLyQSuFOGz2fobMpr11s6JfKpetZ3TFjGfYyufI9TwzJNmIshvsWwpMnsF7Jt9DTrZIDtukmoOzyFiuBFGtZpDedqoQYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01KyfqFsW184Y3JembtnSSFq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Adresse im Kundenkonto ändern",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1317,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1048.4,
+      "prompt_sha256": "bcb2215c93e408f0ad5c13a89b8b2b3d1260a03acee4c628d9f2484e864e3626"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_013kP1TuDY3c2XWAGfmNpER6",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "change address customer account"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1484,
+        "output_tokens": 52,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 577.7,
+      "prompt_sha256": "731e9e9df5c60fe7316995584acb5f0354a49bc719c04d3f592552b0d1c1995b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSgQgKEAgUGAI4AUIIdGhpbmtpbmcSDI4CI8HAdMlRj0DybBoM3DfWkuDA2PzXONy/IjDYad8YspShI9r3c1QK5UrPkbji/W8Y7F+05FJVJws9KAJPKRySsMbP4aMak6ZGWYYqngeeVJDshxJQ33LMoLh5+VRLiTqIYMmr6vtGF4clvdssVL7w+T9V9LtIm4oP2zRIwMrCnYbT9BOMRsPWhZTRfu8a8zlZgMkRmpoDlC2gDMeOpy/HJD3ToHhnPantwmP+7fCsyjluQ+TMD7g9mCa5+7g7Ifm7XPV+gg4n/VnW/AKNQqnEl1hvYErYnHVbKuUpbd5eKc0rklrjhfMXAei9A2BbOzyAL5aO4LGWoIRtBKxzZmsCkwEKjnxicG4INrg4EBwajL8ndcuUco9CbmpzVMrm/fhGWPJcC0A8ONvNCsNAVVjELaeCMmBeaXIqHF9wEeR/Q+9LjC/FN7fuMNzDN/MO8mt8/QzWuGHieU4kAlwNdBCfj0jLft2VirhLdTadndqmbgli/VKZkogqXem6Xa/+wp8ofjs079u5X7HioiG6MJycAvrMBTl5g2iREpK8bbA6REZMBthWKmMDb0XM+DWVhmGXD7rEHPAYNXHwoS6QwbUBNuIIq2znUbx+OiWFXQcrvTUyczG3kv4q0FIyDxD+JoY3J/GkyFUUWuIoqxno4SCMyntF5AlU/2Y6IDjjajIcKxeyS8t0OjeGlfS8V25E5BlF/3YPQf8MMOKAYo8gbI1dZdI2bX5MnPgCWcToJOODufpn3gs+0FyyWFOSkZaF8u5H42RdBjqzBeTb0KMz4YIN/56YNgBXUGtHqR14UFDrxnTBzwsEZ26MWX27dD9C5ngq196VtJqFmTNlQKJ2xHKbXr5O4VKrrg2IVAHEusZuZh0v+3GP+T1UKTKrYh36iJ/m8n6OkKwJzlbBgfdA2iWz553OsuCP1sEkEUKS4Zf2Ohe/lI/bRIFXCBEHNVwDSatkNwwKpkFJnJxlvoeDk7N+3u4GigljnstR+YKy+79qvK46dkx0eawQyiYtsLgPq4QeGy4M+NOX+e5bxKZw5jM5keLxDkYx6/s34rWtb6uhxDrHSAsFgunGrrRzq/3rm5IOAna62dpOAvTOSGCpDeTK9XAnJX1X5wq1qIAsfvr2Ejyw6eKWtCi6JMffZDJ85spfCmDzlp/AGC4mqLpT6nne1kIx0T2h1sh54mYwANynmydA50BKwSTw5OAlb6hU7OLA4q9or43eUD7urP207MthqX+LeNs/DAB8UFcEc6Dt4sjAIngZiHpxTTSl7JgCjnyloV+Of3kRwzPwQNEjIgKLBZliQU9ton2q4e1kSIaQxSwveD5W9Q/yU29h8RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SzyDACwZWrsuYGWU4ZwnFc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1012"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1791,
+        "output_tokens": 157,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1059.1,
+      "prompt_sha256": "d2d7678a871d48ee78632ddd2aa213da3e88668b7209263c5c5d3ba4e912397d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8goKEAgUGAI4AUIIdGhpbmtpbmcSDFBi70XJsE7SdqKj3RoMUKeNpGmoR2VfsWu9IjDPw9L8hZXlt11QPX/1f4oH0EaX5OguerAxAVfFrb2FytRiK+h3wFMqtswJiwHpFU0qjwp2kgLW3onXM8gfF/Q0J+/khd91XsXRSSFzlEPLgfFEYkGhlt1WykV+aRv4OBHfhkby6kZ8mvdo8SCmGmXr34cw6DNR9lXTj3VhJdg0Z4pGbSukVNX5jLi3Jir8+OU/4xvQCGTgVYu86B4YGxq2lkL7NsDpFL299wlE5QoD35QfTSdn6lFmXQ1RUFkLJl/s+HXHpR5A6q6bPY/aYrcC6DqVjJ6ok9GODPBFz2kEgEcmHBeCKyuzYPSnhU1rMurzJ5IWXTkb8WhjwPDvwG2755eWY13fvV2k7Mn8DrHZK79ETR4ge+rg9jDuG2dFwtsvYyYY+lbacwiyvVh9E+4XW4zAkidRPZsdvKD2VuCkKR95VtaGYT4yOwrDoDhpsdJoAYrpb9Mo8RuxS0r5IhEi8baBna2wHAV/4Uyu5iuZ//g9gonBiHQQWacKN1M2rRQH/DpsGGBy8ZsOwpwcJ4RZc+0ERteTXH6A3q9p/pf6gbskeBEAmQ14eZFlQnlmLNj7P4r5UAMCQIvT3k9jcCLJKLe0L60CIPKn497zAXjCMWGx52ntNZkx7zLyUpKvUQFDeP0Dpv+wzusrD1w3k2BMadR6C2DNlUMHRJDZUdVYYlh824uZAAfeqyi6FbDExOLNgWn5qg2YyCBWeFX+bHoylKBykAtV6FdIjqyLR0IOiCQlcxaIyai/tAS44HAPVAjAw4c29omgbVC3o68yLHhIIc+UcwFDo/cXkcjEixpFeGKO8ZVA62P3CrB7AnNUvV6NMoqL0MO3LgH/d/h0RD1jJlypnSBosI6UhH9EAH/RwhT7pRmQ1Lu5TuxPCZtdNPEc9MW8GmDnuqcOUUDmjWHL43eYF5o3qQI2tC8yuJwd+A5BDul6SwjMf41QYpkYfKAGIzp67RVQ7kX6he6yqSaX3fL/GUBv9QuxJtinVXCmwwFIMm3T4ryBuJlRMcILrZ+dPL/RQqi3/9mVkWw3DlsmeMCTNrPfz+uuMVfsJQrEXtevAHwxLnZ+DfXt5v14S+GJdTjFYH4IRJd/ZhZxiGyQfmNXrgIZv5bs0odENzrfHZIROZQYv9a4N83cHZ59GCXsIveh+B457NUkgSyXAm7ioUAHFAGmtPwev2+w5mWQgx+kvQT35lMSM0bvrEUWncfDNi6HH9NGml8vPubz2VED97EDOpqeJb+odkRMH+4MzpITGXIOPQuwnKk9LL7+doRtx8EO31WDEQclLX/QXjYhfPE7qsrACJa/SV7fuI6DKEdbrPfmqiJ8pu3YxYALMCkTksBjDMSqcP6FORmtjZtN5jeLU+KKoS1bDi/5cr2oQmR4dRjoxphc0AwDCZt6MBhJ74cKU5azPO6qjCMbG9O3OuNQAf2yGcfqGlKMZ1QZh/09RBmR7AQ046xrEZQq6+R6PGFljglIa8/DZmtK56+CO+Z9qdagJOxEv4PFf6L+6gbxWpNmtjhXwerrSGI9l5dAhg+07oOV1SPUqxGucveSrL89zOl26UuJw8V4jKPO6xTORA8JOd16WigGoMtWTbFsIViU/LmmC99YUUW5dvNT7R6H9yhlE7e/1TeGl2O2lt6o7svtRTomizrSlYKqfeb2Du+sNcOqsfiF6BRORFfkB9cMNuRqLaEfutSHccu0+1P0CA04cjelEmjzZmoTy8yN4fExCYFrs7NLPr/LMr7NXbE4dzI3Lb6DtajQtg/jwCa4hx3u/eKCUJ5su+9h08r8/RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und herzlichen Glückwunsch zum Umzug.\\n\\nZur Änderung der Adresse in Ihrem Kundenkonto kann ich Ihnen aus unseren Unterlagen leider keine genaue Schritt-für-Schritt-Anleitung geben. Bitte schreiben Sie uns deshalb Ihre neue vollständige Adresse (Straße, Hausnummer, PLZ, Ort, Land) direkt an, damit wir Ihre Angaben aktualisieren können.\\n\\nBitte beachten Sie: Die Lieferadresse einer bereits versandten Bestellung kann nicht mehr geändert werden. Ihre letzte Bestellung 1012 wurde bereits versandt und laut Sendungsstatus zugestellt, daher betrifft die Adressänderung nur künftige Bestellungen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2199,
+        "output_tokens": 614,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3217.4,
+      "prompt_sha256": "238622770b12132c8c0e68ae5db8114248604f2d05b7681c93c7ead9320a44eb"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The shop will update the customer's address details once the new full address is sent\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to send the new full address (street, house number, postcode, city, country) directly to the shop in writing\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The address change will apply only to future orders, not to order 1012\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1319,
+      "output_tokens": 585,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3132.3,
+    "prompt_sha256": "b24c02774646be659afafdd570ae36be54e410fea4884ae174ea839fc3fb0875"
+  }
+}

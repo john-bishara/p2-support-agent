@@ -1,0 +1,88 @@
+{
+  "message_id": "hv-173",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 520.9,
+    "prompt_sha256": "e4f06536725513c4c4df97d00760e0e2145942146616c3c3ee9781629812f6bd"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 416,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 443.0,
+    "prompt_sha256": "7f9558483d3a49ec3de73d6739ce3a045e2ad2d73433c544c26f9b1a2d9b036d"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS9gcKEAgUGAI4AUIIdGhpbmtpbmcSDA163yi/GS5F6AhR5xoMGmC+olHoZmoRr2TuIjC4OuomEbQpgxYqnZhlyhV04G0UUsIsqxM9RbVdc1pk6C14kWQY6yuMsBNejxKWhY8qkwd9F+jxwwgFrXDkA6V9wRUkb/cJROEamevwbxxOfvudX27X4hC+1F6Hy3q7eRrduWJDidhKKgyto7yinI0/z+IcUWzKCfVn56hepL6kqfTdEZX14upKTKEwoRM7xxpv405VL7zgSdUbQYSza+k/wXprA7Rs7lPCUac4DI8zzFumgXITlE9hJ59opSME3I0MymUwaj8jK1CD5QwE2AHm4rgWxEL8/H5ALn1NIMqV6ajxIBNyYIcDqKq6LfIX8gwbX5TX9pK1CTPI9L1my/giWMMFUcbaiiEm72PkLkCTBYDdqFvNcNHeHG2eZRlqC85gHnLrJv2QsBrPx7xLALY7krlsE4v6Jp3C3SNNptBxaNrONZEfrmarRcYPsErbdu7HfAvd86ccOg/zcMeS3OkCdbFVqvuQhvQX+FQaBNlbpCHqSmI7DgHGFahz71vwHJj03IR+ZJzuYMEIqOG5Hswnjx0htPEOeJlAC+WnHffY0yJNWfgLD0MEXSaZap1aNJnN409qxvNj1ZEx1i5DbH2832oD5/sQ770kfXkOfYtvithEkPdVtCgnlHbSyhZ2JG0wQFhZ8I2aqSUbKpZtoUoXO4q2HWcAHQMXtiBN8MEOm/87GiIqHRhHEJPb/CO1bmXAgeXXHIgx5zGjN4IusU0UDYCrTIWAO9vi1vB/BAzI4nk7VMVYMh1ocCuzoiPHbJTqMZOQmRF0J1SYBL0iRnhWVQWWkZBvu42hPIgeu4Pe1R8w4NHda9E+qKAnRVDz3DB7QzHtP2sL04wusqR2y83q5aze5flKBaqJA8OjETRzm1grWknqownPVHqAaVurcA9KmSW2gzpkop1oGt7jlpR/vZeYNaYidtoB4kXDBcZikeYwmUgTYmeAY8L0q6tQh9neEwSq023jnDD+39ZYiGk4LlwJic4fAmJo+LIEAWLD9ffNpm7CeAIrbOi2aS/duCvbv+ri1K1vMS/+VOUnvELNn/BUA0OppNP/T5MTmswgE33yBjdlOnoBXKq4USNl1DsKsVdGJIY1VsNuVD1PZo3q2p0O2vi0Jhdr8tltF9j9xZmz4XnH2eEIve+ZNalbJYuAMwc+tBaZP3zYh8hKOT1HlWSYeSsZmCo22P1Hjp+bjKZYBCjhHp1INI6NyKEDlkxynJSLuU6dZ1uHkrfqPu3UsbYNnX538vcVZAHakbjI39pRTwPhwpWsZ6boivTDYuOhbdu0bmUYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_012coP1vwWuqNTTXgpe1t9Sr",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Headlamp 400 waterproof IPX rating restock"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1293,
+        "output_tokens": 224,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1288.0,
+      "prompt_sha256": "a18349d7e6a9647609986dd2692e9c72dbc692dbc2092e8b1fa64e1b189d210d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnwsKEAgUGAI4AUIIdGhpbmtpbmcSDBL9+TX0Pgpk5dDVVxoM0oVzQmZqAjzt92WcIjD0N5nVYK2IEr/S6uUtPrfntBx6o9+xVOiCr3GidCQf354I6tneZuuaU4m0ERPivNgqvApe8qf1/9E+ugBcEgpEFI2xK7NqY1cCPEH5+twZ+Mo6h+3iWD8Y67oU4xcDsTd9ZnDregzbGojEmMwzkUDngECL2JBKap7yr9mM2xomWjNSaZKrJ6yw7X0QTr+q7NaWN6XNiSTdf2Qk59UQ/jHNzCulfPVtkcsYhtFNTbj83XKFZZwkIF4uuxD95gcTNjrpOseA9RjLrqbWUjdsxZU2Uv/z9MK1Q4GZ/ud/LqQ3raXod7ZUeuO1LEofD8uHbo2fuky5OHyA88uAmKguYqjnzkWKJY9MkF2LNhqCOfP2lvka9Y7hGG23N2b7nGoPHxZvSYnPMWtcLMLt1muaqYE/dIOikk6OMNpvRRo4atMz/xoamuqB6jM5MYPoIEHm+OWpyD7dSuOQtFMuiaQnLVKN0Nio5ws6H2xUa6biqMlItEzoljW81U0aYdwt/jt87zutg0HZlTODMIF1/in+vGosT7TScsX8JEcZn2lczC/9uW8FexjkG23BlWRDJyqoMa7svz4YShQwwsr/WnW6vxflxuvDAksdAnx8d2BTI8kp71fz74OH/zVcqSt/qzXUa1uyjoEpa/Sx3EOX88jpfkS/IunNdOGSddVUlqejNg0u9PXgJSL6G/igJeP0QjfKIiKnKkDWfpX/URuDI6X8EDrmmiYAbUcUe20FyiZXe2q8Y1rXyPUbvaJl6+eTAJXZXbyxovmDTwXTZIFv8Qc9Q0zVdVLSbHjn2cj/wpgDtWVERSD8yafVGASgoVv1/5ZbMO708z0PBRx83kbCEc/XEuS/A4irpCUQzdhxhPhThPAFHCyltR0nJpz1znpyySRxpJWFNXeMhbOY9MEr3P/bcfcKsp8zq5jNqn7vx85HTw2jomuU6SERbsSjaMIsn/4s++yGdHjRAHzEyabmY5dDiSQZxA3B4EA/DKGn17Y40b1hpEz2RQ7nbFE2Jg3FQiIblX1Xi+uQ8kgjLTJadrAtrAM5d6VUuF/PrfOvw+0e+3/icVm+Q/GSVjVMkhtoixzal5SOxiWYiNja8FwONTDWkOOKGFaLNjCEvOZ2XTB1k0jqBBfKDIS8TxjCPzrqfXSi8CAVwWybDfkYQWITHczTdnkQP6k07OgPyGN8Lbd1ukeNiUnDaVj5E2jl0hr0j2t5QhPICecpVktxmZnd+cQOQ3Yup9ioZdfp1InOb4k71xed3uiWmqixC80H4zRwH9+/9sKRieQiJX+HbWQxbr6+m9xRoZpJpkrfKibLgFcV5NHJcqE1Qz4dUXDcQL2rAkOhNXTaMFU/meLTivEg7GnnwMtyuIkRF6tsmFhKeQ68nXKfYePbjW2gVb2lTKdCLcs+bhqGGEWPkemMmE32ihyj2LhF7zHylJ9WhpUxogEVoV1e0dU2mMTWRmktv+QUpojHMyHHUi5n8HpgMFvMhFMfi9WSjp0SOnqz2hfALjc76HHqbHZBM3wtuTzzzs/+7D+8wcz4SLG5shb24/8qYGgd8fILz5r2VEjI6eGdjTTlMWK04+DAb9T3J4dwqyIkMLkrqkJ7NbH2DLGIqvUJY2ZTJgBsNKDpcz9agrUjfoc7pgOxvh+hozruo3EwLiFQwg4oFtaF6GGFo2S+0vDChw40x+kVVcl3665B7PsEPkjojJrUIwLfC5Db1klg7zt2t209gt4u+j51mrWUwGgjn4eS41Dos1qbjPVpes2jS2PhcSGEFtNAF5AI2IZa5CngHU8HIcrAevQrUYuDTsQHeKY05R2QXUnCTOcK+ZD17Hfi4TugEDgsmYlKqZoPwXdXSnqcrBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Dx8AfXCv9DuABCUCX5yYF5",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Product question: IPX rating and restock date for Headlamp 400. Policy search returned nothing and no SKU was provided, so product details could not be verified from the tools."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1528,
+        "output_tokens": 353,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2161.3,
+      "prompt_sha256": "773600aa2e29e2d13edf2ed68a578cda528cf001cd167b4afff403d15d1030f4"
+    }
+  ]
+}

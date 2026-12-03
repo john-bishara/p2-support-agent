@@ -1,0 +1,112 @@
+{
+  "message_id": "hv-008",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 425,
+      "output_tokens": 130,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1057.5,
+    "prompt_sha256": "f58c93dabb3831a5e50a3f293665cc27772b7e4c924d0f9aa9435b19487cf52f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 671,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 499.1,
+    "prompt_sha256": "ef95de98c456e8ce676d519ff02774c33c9eb0d3c6a06e8c1d1503109ef34a05"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01BK5VwAwkXG7KDpf2skWrtn",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_0169FE7zVFX3LJBX2pydn1zA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1548,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 738.9,
+      "prompt_sha256": "46ea5f7ad359cce809afc565c36a7891acb9b42c86c93a7806fd1d97f6b42184"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQStQoKEAgUGAI4AUIIdGhpbmtpbmcSDCIJdzhPXuSI09SJCRoMCxSaVePNYZOt18vkIjDvsUnuLVecgHEFQNklh5sSHPEFvyOyOME9HutURQkknRz6O8H0mLSuIkJ5lkr7Uloq0gnHoAOpJzI10JYSfCpC9azfWeG9jVZL471mG/KJ3uktH/GqNplLvKmuwdAmrb0E5W9335Qo9D/YXJsMi/wEvloaUfjjVWX3SEN/ayHMjLNUhKlK634qI5XouMZRLjzENJe9R2tANco+X5HxUph6iCVn0wkChc29NNRgy1uXAhWSMzcVdgBeVNnnD16KuWU0gs5J3d3GgLx66F4M0gsKI10nLZsg536O+VEtStyrkHR5NHmIzBidlmLsuCdGxZ2G+ges7//KzAAk0KUlF/goU4ETM6YY4dcJ/Tg+Z9gSA81XUh/2H+zr5ImXBGZG5nrnfjYMuM32suxBK3LZE06IRkg4RQ5aWG1bC85Khp94HYRxv8b8NxjHUkvCEDu3sEEyyAI2/UJzzOO+m8QNDihTPHP/Guon2gFq4BLSMl9VVUTVKqCFHQiYYiUVC72Ev12a0dpiKB3MrbchH/lUgnaudTZVwuXcY9bDaaf0cExNvwSNxJ+g1XVG3yCAO1J9GdFE+6A6leGaL3WLOWXabaERhsSQP4uNC1S/+eDOEBIFCe/ueSV+hkL1x743vHf0OscHZb4DuPg52duoi4ciL39PwZ1pM/1j4TNZDjNka5X5JK2K69Xv0WtJJmuLzDd5pGgPd0QVRwx1dJVrUUpO7RehB4zm7ZrCNKgG1PqyNrq13wr4la8PetKJ5fyMwDvB8/jUXR3iKEcAQ9OIVX7SuSy0+WyN2q6pXh8zGhDW9Ox7QUI96I30wEQVPhj/RmkmNL3uWlcrdY1ygMwoAGeg19FAAeA3+yQ2DIpbr++zMlOYIEjA/NcPwsRUJra04AY9v79KuCBiacfQ06EuQV2Fmcieud9+mWC81C9ZB2AKOCC6RQnSxdWZlFLYe4YbTCmc83o5QU5yKKkB21y/zvbZFoHfv7K96MloM3tevi9Itdo7sfvifgWWLTYbhpGB8BxxToisKo2HljibPcu4m1sVWd8EjUx4Jft7a90iebRMACOkCr7TOaY725u11Ksr3QpZfJFk51Ax72v2v5ehSnhWWD1iKf1YSUQ82gDybAbTOLgyaGiXm+duZa9i5WM3LTZK8BjMWyv6mNk8EH77J2KpV13ByA1QLoih1znYWPEvCv3WeHAPjVzwUFbrPkwet8xpE1at5nee9zNSGwpOTeNO96sQUI8n2ukwxem8sN++V91+R6IrHPrf3zuPf3wySEFs3ImlqyJFMAVe+KT+7ie7LN3ix5z+SH6q5GzpGz04DXY0oXKaIo31IApiVKg89AQgazAF1vz7944rG1B0ii1CzdIWdS9RpuweE4pXdU6jhX0YVSxTskonZmgvO25cnn2k2lOK9FoILKvQq5J/f2xppaXo7TD+3ppks03qxvzkVaXTu8RNHfvjLWOoeiw/+kUY3wVMXnvQH+XIZyueTKAQmlLrJpiZtanfY4HbmUnQbvKvRcmsaJHbXPwBbDN8Ru/gUae6yjgC+pNSxQzwYpc6g085L+e9QTOgMl1oDamU73oPIy2QiurpRkWQ2Np5cb6vZx9fRAtp3ZOUFUEoghMWKoGEio6JasEOpsZ77O586msHU4dXXJdrgLEn9E8lyT0nsQ3feKNr6GAY6W3jnnLkDatuc5M8QvKSBsHFA30eAE/hWjjGPtIgGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01GyvBPGW69qreedi2JzqqJ9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Lieferzeit Versand Beispiel Logistik",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2034,
+        "output_tokens": 434,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2253.4,
+      "prompt_sha256": "8b9844f54f14163032f403f10a482a4de056d0ae8047b929ee5a58c2a3cf97dc"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\ndanke für Ihre Nachfrage. Ihre Bestellung #1050 (Wanderschuh Trail GTX) wurde am 28.11.2026 versendet. Laut Beispiel Logistik ist die voraussichtliche Lieferung am 03.12.2026 vorgesehen, also vor Freitag, dem 04.12.2026. Bitte beachten Sie, dass es sich um eine voraussichtliche Lieferung handelt und wir keine verbindliche Zustellzeit garantieren können.\\n\\nDie Sendungsnummer lautet BL4410503650. Sie können den aktuellen Stand direkt beim Versanddienstleister verfolgen.\\n\\nSollte das Paket später als erwartet eintreffen, melden Sie sich bitte bei uns, dann prüfen wir den Vorgang umgehend.\\n\\nViele Grüße\\nIhr Team von Beispiel Outdoor\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2788,
+        "output_tokens": 346,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1890.5,
+      "prompt_sha256": "7b148f950a1f201df580c65909d5cc2e7c97de867b72dc3925fcb9363caa74c2"
+    }
+  ]
+}

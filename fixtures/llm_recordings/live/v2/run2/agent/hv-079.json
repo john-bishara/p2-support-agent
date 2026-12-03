@@ -1,0 +1,99 @@
+{
+  "message_id": "hv-079",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 211,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 456.5,
+    "prompt_sha256": "5abb4861c8e2a4a217a8a66e3d7ae8873c39fa032c23a3a744c481c9b3c6d458"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 457,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 541.6,
+    "prompt_sha256": "ca621d482a07d612e7b9efa2a65952777cd99bd293be3f10f8b7b81399037219"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSrQUKEAgUGAI4AUIIdGhpbmtpbmcSDFntsaBUm3NVm+gXOxoMOeaQFBjNpRbrpBHDIjDOCbrNbR2GKinvuyXzIyF0FC0ySGLV21fcEe+fIB8Mz6cGYxz9NLeOA01PWNLN2hkqygR2y5kagD9CEuMwrLnudPMt5p5zgkHh5PhsNnxy1nzcjsw1cftiKiECQrfUlTPXLJHIefSgg6vv4u2Fsi+YSZFoUnyUCGkN18y41RAyJSdn3CB5PMiIEmqQY8KIu7TkTtSpfN0wQZwZa0F+G4u3XyTKSJE0iD5DymjdDBlZnvRRoqIX+qKRCtxmJicjenuL681i46oxUxk3Kq8dtpsaKluI2BeatXNoVu29/WWfDTZNoX6Hix2KJ9L9bXU/1C6yDFgXNSykQpevL1Ul2g407XwDRMZDJ3wk2bxCDaD9+VjoURTQwbNzTXPzjgzHNyeJSb41Y6hhr0d8qJ/hmmqU9ua+Ta9Yn3w5vyZHwR046NSG6ayxwY53ndJ8bcF+Cv3RONC8/8d0dbrdUqMnkbcnttzFpcfY0nghGqBicx1Ix3Z2MriSlEo6yTEJl1jElnMEgc0c0ZMhSlenbyAQ8PjER/DYyvHvwHahWbe/dpke0jJdPlGO/BSXIsxHh3BBF8LtMesLHm2vIUbB2mIbh6MlYBiMYDeb5CLnTWC5+Eh395AxCbm22GD1Pf87tbV9AR4SVNriHaMTE/m9rifyG71NBMyNtywPAmzXEhSvqQtouRkLHT36/5mP7n1I93JlQi7YdDSHmoigD6a/moIQvg7/qGWvpYsAigX2d6ERCzmqKQ04hbnFj8UwLPoPJShbYvX85IoUC+QdubyF7M+nqiM5BNsF0VR15PCQwtkRR5CIIOkoRxY63aXbaAgtH6LC1YyWPGT14ZloGr3ZFW05GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01J2Qx7wMtdsJy8N1oW6Qo6g",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01M2os8WbFJXjuXF4iB7FQf8",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1334,
+        "output_tokens": 128,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 870.3,
+      "prompt_sha256": "72e7cd3e5a96cda55efa80fa862146591e7854fefb1a35439da28e698626806a"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSrwgKEAgUGAI4AUIIdGhpbmtpbmcSDKwggVb7R/XlpIcH1hoMrJsewjFkXxFCRF7tIjDidTFU5aMMuvIXtDMa8Ft9KMSLmtmwu1g4dDxkDvEZqCrwfFhDcuTr20EKFpiMB9MqzAcwnURVyhMr9UhTXjU1IjehM20Yuy8CnMn0bFfEKZjAOnLZBKBHVwdlrtHt0/vjaJ1HzuS2IcESNoNAqpGWhtsERY9RRBNNkLl2LomqpY23AY33Mm1t/eMTgtUE0A3f06no/Dqo8zcE5MReeIxFsTtugOeuCtRTdVc/YzpLG7rVJQ0EsaGQ97HTa0mgqlI0KUHcC6dmbcan/SULwEdeKzogvup/rHEJ12zsFNv400zXYDU5LfV9iOqmyuyuZoaN+xjsUg5XzK3i0rxnn3ZDSEQh5mKcGpHRAZrqbVWRV6TL95O4zVW9U4brcAuHeMNUcsPuVWXxmlcpy8wAcev0FNjEruv4eUIoIGubrX/bdOGfxx01UJwcLJzRRUXfvC4Wmf9FfPHtTdeY4GIyaJprLRbJOyc///5mqiE6TYvY2Xqcaput1O94ApynhvPrqc89gXq/pl9mJgofNeSx5xnEeCNBWv5riUS9uUx5aYhi0og3NDYdMMpWhlMzyuAj60qdf8d+Us8E5UuqGJtZ4QKMNOMA0EnO1a6xQ7COdQDhHZIVWYKp7pjI5XCAGvTh49+q7lugt2Bdg+wRC9cFv2lf7LD3K7aP6QkmBMvcc4bWydKmpBUFzc9pdVgHalL8fh/K9r4BdMZbD+G5ETfgiKW9hBFMlJ430gFPxbTyBf8ipPRrYfiERAHSpb6mbQsWm4Ln/ZXe6+liKebeb5gf5l3vAYkbhQghKUHyPlKSMneBsxH+HmsG0HzTWjj4zXgdPvEkBqPhIDI7mS0kDjLLsbNpDH/LKnxAVWYsTDC/AEX+uZejp9pddQQFxfGi5ApPWDItjaOFirgAVM0wsC1B+l17YSaDrlbAgMfdZUyNn3xf5HvPyLYqKP/UAo/oKurfJhtH3WIG6bdz0QkgVUPoicOhqA0n3NimEW/JQBwnl6sxFMmMKUdZ4EVnrGDG2Rkn8rpLdgyTaqLzKTFWvF2FLRbSrLuQAdmxbXSzl1bF0lUZvobVcoDCf9aGgbs1x4fwPQ0/8SSPf7pcQViMmVO43h6VaCSQ6b9bmFCrapjrK20OZxQJmoS5Apdq0BOmG9SO+CMHgygF55+EZ4holgTtzWsKC0gZQT0bLeunBKRmERVCALpEdSeKHzIXX/C9rKkoZll4TC353vEpF4CSdUIlRF/auQ35Gd5GqkW9FwABHUCy+OlHDImnahNGBdvBuIK/48uD9Ed2H5mqe/6MTpf9oigP4fLf7nA3RSqlQ6y6ZwpRcyalCTEO9vjPn2oN2tRDpBkabcW+2t6KY/N2RB1k6GcYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Qs7C5odAkFupsQnrqGwUpo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not used: order 1050 is shipped with an estimated delivery of 2026-12-03, so no escalation needed."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1849,
+        "output_tokens": 247,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1361.0,
+      "prompt_sha256": "a3da3ca1902f165641ca9d3bf5d82aa64a9a00c7ae6da42bcd371fd1336df359"
+    }
+  ]
+}

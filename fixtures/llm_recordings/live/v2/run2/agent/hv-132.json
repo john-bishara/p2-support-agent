@@ -1,0 +1,117 @@
+{
+  "message_id": "hv-132",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 246,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 468.0,
+    "prompt_sha256": "6d03d89ce0471ed74175cada4a0e194d28e47d2a7ac0c95384c122fbea35109e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 492,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.2,
+    "prompt_sha256": "d3fccbfa697f0c65c960c45ba344d2c7699db1fc3379cb00b080a09f9e0685b2"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS+wUKEAgUGAI4AUIIdGhpbmtpbmcSDEt+Ckw2elouwEeCxBoMNP1WQfnF6WA1f7GlIjDlMRKIaNVQugoQZstBslxhhJPpqS8Lt99SJJXOgD9/lfDmhadWmSaacsXxQIQ+YY4qmAWGr1UY7202BZjZ4UF7d4XBC7GrRi3uKfSPjA6nxVCwadYnipf11F/RA8zrWnZ2xdb5biDC7vrezb+FFIELf7wNnyzi8SCG3pHrBhxxnAv3mrwSfkMj1FW9DIwfsMida7QeRLN1IS3FbXsk5tn3EnUp2hiXO2m2g/vYF6aB50KkNsnakeeNJrq8+OICxfUeb4r9AzO6qckDkCTPab+Bb2o3yxGrHh4cKxBdstuRTNm+ikAuj4FMwmE4HBrVT9y++2U++0iC+UQL30E7uDs8VOkbQRlQywFworzPzyQhRb/C1CVIEPvq9VoqjOhl+uTvlhr3r7YYb9MncSN+bd7AZHu7rkSyDS+y4fJxsdViBiY8ZpvJ0WGr4nQx56qt1YTPBx85tKnu9f/7NMOb/0aa/ZZL+fcEKwKlxIri3puB7eGKfqC/sNOj+4xIMRivDrjV55RKewpBbbXT1N/F41N5i/LgmC+l+rVE5w/TpKXT2hUA9/QGti53FPc0mGZrdATftKJd85DyEB5h0/sqCSER9yUIFiztOXNCiXXByD7cUaibMQmG8RszvV0FMMSTqqPNoAhXamVEP0O2yHMM2y2hfW2EkcenRNbYJMHH/ihaBrOYt3F0/9k1mtsNAEfC6lhpnGW7crExODoFeetfQr6ggH2XsRzeImxOR4IFL/ms6zqChDd4V/eWrPfmAwD0b42Y8X4vKA52k4AFrEVqOBO4TaoAh7SDC6qaACzY6yndXC6JFMGHEyRhm1aSoclX4vtUBPkzBn8ffM4kb5kA+c4moYPOiRDi0Qb8Tk8wY3PZ1WlPsQdVFlSO5Mo9pxidGM+42zDLnRsZ5qbOksy5He+qp9pOfkIL+2ReW2wISETyTLeX+fUExWZblBTHGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01YafbUq8eWL4vYYzXukcqT4",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1057"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01KXNhWuQDYYwHyHNXsv2Gf5",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Teilrückgabe einzelner Artikel Erstattung Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1369,
+        "output_tokens": 209,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1225.3,
+      "prompt_sha256": "d7501e65aa56a3720ef2552f0c3f9144dbac9cd97e5236c652c1eb745fd44faa"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSjQsKEAgUGAI4AUIIdGhpbmtpbmcSDAq9jGmnz7mVnwpqRxoMRMi9/pzKaEu9EAW4IjBPBxotW2rV7UKCZU8FHYIJCguuiv1ppqh2ITpgS70eDbf34utHfzWAhj7MvEd4r0kqqgqwmQsXO74ksXZqHlHVUjRcGy9kuVlffYwL7aD/8OAZXSrrcf9w1kfPCkvadi5J29OS2Y4QuaAsQYTPctdSZAv1Q15r51KPqn7c4fA9U35dgOR1wo6tZJ6sRy2NiQFwAldn20wXVlP5/unbE8uJACxn4wTVlO7JxrxiEbw8E3vAQFpghDd62nyWYqeB41q5yusV+oilQ+KX1bxS1R07zSB4sGs9PNZIrr3HjqLCXtjpPzXpLuoqQ8J5xJ5N+juQqf/455Dy3e/eB8HBL6QYaK4v6PM+tsN+6gu2cFtNM61Ls206tf5rwY4m36SH0Z0fWlGsveY2ManvMi73Qa39QmWAVfNEVhulcWqJmpgJ6E7nVh/udxKjPVfK5/nf7v2B8uWf4h51ci0zvGlhdp5ZbZfox5rrs6Vv5gDav2rHQ+tdbOP3jVDhKAOTZM2KZVMAbOBsucgueB5OztumxUcZNOaOPhuule891L8Gc/8guTqk4s5YsIX6XaMZCPR6NCFRfNatTj3KhVIJUpwdVC5pEXsTYfGw6DFf9DBZ9xrUStI4ObJszfmteldpz/abtIMpw0K3rzNV6lZ2IfGO9NbEqnSXpRFc/Z8cHa/ws4R7SHOOfF+Y4uI6GcJAYmK+CiEydBSuIGMM1F6DWsWHibJ9nZEwGRrJR1vUGfD3e2nHZUuRY0JQQg+n/PxYYemlveYYm4aDDpyRVmI79L/6lHFp7lgMqfpMiKP9O2aLqN4o58kfQ3jgYRQEvxnppNXwR7yor67xST9X4+u5ojxjqfXQd/4e7ZN9AW35TvH7YZUfWBSXu0vXozJ2ooI06GWfFaE3BrUTNSZDJNCit3BCKltjRlyvHkgwfoqDbxk1QLQD5xREQhtA9aAYSmAsprSpyOf/tpx7L5RySvJQpmZEon4ST/uvSCltzr4ac4SRL7kFXBMxDHZfMyjWs2y8sQAfwWXA9Q+zWxyamntV3zAyLj7WP0ESevjk0FWg8a5FucUOShIQiDOzvXm98te9YmUwYMxcCmrw9jFVl+jaKjSzFt8Jj1hTzlN4R20sEzqlYRFlDJFtas9zbg0fij1+tCWTyZLwMpYyVY/w0J2fXNvYQknStOegKFAhxgmMIYSb+DTuiW3zv+7xNC4y1liwgV+JO1PyC4u8E9dXjRm31CD3CEG0oJDdzTD4hinsxe5BwgeuBEoHzondyyZo2ANJkEPBPArEnFOjvWoV227/s6d6aa5Zrip5RJdpCg0DUfQy/3vm/K2f4JGLJcP8OrfDDIZQ61i/AeKneucHteTkiv3lQcLRO69iijX7aXaZJLIq+Pu2xGbpnQ+OZVzvhShIYSf6g4toRor3gSi7T84WBF+Qe2uv4LvNoCy6vkB7khsa2iHEmRIOePuI/xypID/rHwLkX4A7y1IU6t+hE2GtQIBLWmkfdS+giTHYU1LkoeK3oFOAL44U0sqD1hZCwiW+Kxhg8anuPjmLYkaELB4dEDhVHgH/b4CW2xQhHTf1bec4/1qJ3ZW5+5oeuUtWskWAD/4HSj9VCpAbHYu+BDJIercF92c0xZQ+qsOKDveHZ4rGTDmvu2t/V5gxDQsaUvkkuTRcKag2E7wri0o9tjIh2VE0dXvd58NdMM2mawN8aDtNHCQtL+4PTMzKKn3cd/LTvCv2GimZbBnoH0xQyfxZKUT1LqzZdVjDKl8xs3VDp3q/p+Lw8O/tb/tSJagmPtbMIy5AKMpTpdVRUwAwJ1CYGHD45VjfGmp+eK2Zi3HFNU2TbxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01FuxZJeygpW657c71AtkfN1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1057"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2343,
+        "output_tokens": 301,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2175.1,
+      "prompt_sha256": "5b6591682cdb4b18866c7af424d99444bd3bc72525d74981fa5b9be81536cf75"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Gerne nehmen wir die Hardshelljacke Sturm (SKU BO-JACK-006) aus Bestellung 1057 zurück. Die Campinglaterne behalten Sie.\\n\\nSo geht es weiter:\\n- Wir prüfen Ihre Rücksendeanfrage und senden Ihnen anschließend das Rücksendeetikett zu.\\n- Die Rückgabe ist innerhalb von 30 Tagen nach Zustellung möglich (Zustellung laut Sendung: 13.11.2026). Die Ware muss unbenutzt und vollständig sein. Ihre Angabe, dass die Jacke ungetragen ist und die Etiketten noch dran sind, nehmen wir so zur Kenntnis; wir prüfen die Rücksendung bei Eingang.\\n- Die Erstattung von 119,00 € erfolgt auf Ihr ursprüngliches Zahlungsmittel, sobald die Rücksendung geprüft und freigegeben wurde. Die Freigabe erfolgt durch einen Menschen aus unserem Team.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1057\"}, {\"type\": \"refund_request\", \"order_id\": \"1057\", \"amount_eur\": 119.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2941,
+        "output_tokens": 509,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2499.7,
+      "prompt_sha256": "b4aa6cfd6a164d8da002b58f17b745e360a88d31f3f9eb9d7265b6c0486347dd"
+    }
+  ]
+}
