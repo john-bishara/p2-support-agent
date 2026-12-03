@@ -1,0 +1,127 @@
+{
+  "message_id": "hv-079",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 211,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 471.4,
+    "prompt_sha256": "5abb4861c8e2a4a217a8a66e3d7ae8873c39fa032c23a3a744c481c9b3c6d458"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 457,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 514.9,
+    "prompt_sha256": "ca621d482a07d612e7b9efa2a65952777cd99bd293be3f10f8b7b81399037219"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSqAUKEAgUGAI4AUIIdGhpbmtpbmcSDBVjGRLojboUckLe3xoMLkEMtKNc9RTn9pykIjA4P+wC1+Ha6nq4Kl1gWIKu+VGOAkWlYmIDZ1vwHaN1SUb9d1EmT8xsTNcfm1Q2EakqxQS109FoD6v1cWAI3WWuqEr+UUHbEo1Gdao0dNLXWDcHNZP053wovLp8j0RcYD6wrP4ImK/lZEeyPxv3s0aUeI9Zi94NFTbkNerXPYks0BfNyV1RjBiO96o4VFuf/yiC+p1WfFqgH45WP7TqkPRQQ5fQzJhUpI1kczxenugQWVWXulTIgxLhUXFsO1OUaTI+d+VaKLH8+5EXSyseK+Cm/609yANIyZ/uImD/MMy1G7SDKrz7yi54j0jE2fMvVV8/ZTJNguSK0B0/aucczXp19QdpLcR61R6liq0IDJWtTIW8YRFqbM+Gl3T3AZLAJEvnziKj9Xa5WuiLrjs2eJXQVSjQ/2MPRKhYvMuMlXdgceZ9QgtEz0P7jAh7k1tF2kIYyibOb8EJ9JmBvqWDWN/cIa3+Vy6AQoXeFAY0aaCmVwvXhtsmlJFez14W1GBMIh67b3wFmLJ41aPfiNZcYP7CQCxqqVeF5vmMFajziXu2paQ9eBQJ7HQ8hbxFJMLOWh86xY3bwoaIeiy/0cov0O1Fucv9MP3RczGqAWjgIoJb9bW8dPnR5kWOA8j6QZsVSgXaLBMHFst7YoaVnyE3LgaWcbGtr7RQ8Zy/2BBf5EjOittY4HgeZ/Ti/Ee9ag9q7HsaGT5H1LZ9nnTXh5R79IG5051rjmpuIVR16d+9j6fyOqazu8vq173rVQGNcBqSZ6hczlOMBY9vVn4nj0aUeNVC/qvGvRzJgr4p3Z5tq4b6wcYEjGT+8LaugsYh4vyg3ZQ3sPIlbgA5BBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0195R2WeYxXQHg1m2fqd8U9L",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_012HtoepwdgJonv9HVrB5ZqT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1050"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1334,
+        "output_tokens": 127,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1011.6,
+      "prompt_sha256": "72e7cd3e5a96cda55efa80fa862146591e7854fefb1a35439da28e698626806a"
+    },
+    {
+      "content": [
+        {
+          "id": "toolu_01XUquhVDHSCicHBXmETpgZM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "delayed delivery late shipment estimated delivery date"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1848,
+        "output_tokens": 64,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 707.8,
+      "prompt_sha256": "b75442fc3bc27cad38569765b527d610a2e1f7fcdd968c0be31b864f6b851289"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS3AgKEAgUGAI4AUIIdGhpbmtpbmcSDE9jfAOUMcX++45WNhoMWCDf9VyHJHssxh+EIjC8sb3EMvDu+YXLOUvZ3o9zcROP+l9yC0HuWlEWnmnA76FsHhIkUCRsWic6cYt3IDkq+QeAasaRQCOtCTywjDIxR5r8a9c6bSuYmysgx9+a8/sV6lG6WUI6+wWaTSKfd7RdprGOpnPa2QYuDG9n7MaBSvkpK9waqhk6770/hmHSZL8nH02YV0OaDxtTgO8Tze285HwT6iaXHammIJX3tGssvhpZDl7JArIRR3MTYQl8uqYneidB9oBRG5oJVDSA+hEnh+fw3gE0tyA3Xau8RDJhwvm6K9TOWqFghE4B7yCpI2wbPJH0HZ5BJstQ7acWyFBLOnYH7Yh19kjctsBNIH/d6E0GN/FO7n/cuJxtygr+Ts/cEEKTrHI97a/1F45OK42AshXAqP35AeVvGSRM/XpdxYV+MmOE7cGtxfCa29khoaEXoCIsghM+ZueWBZWrYGs6eh9kprsO6Tc+9mzz4+T5QBLmXQC4E0AEtYBg3cMfzDgK0wwr3sCSxWoHtzg5vM/NI8KrvJuQMZrEBooo1KDGdzpW82w0Ywjm5R6SgDOvxLoQagPr+hcSqNzEPPIvUnaCbI2BlWIP3PL7q/1A6FwTqAdQYFGX2FnN1HPGCEdJoZTixN01/JkRW1bYx8uz9HM80wVrif+4Q39lrb9OV+CFkxj8HjqdAa+f19dUkwsJ+F0p8jTfCaW1zEwlQ1zO+/+GBlrsZ/R5wQBPLh44R3n/vORRWPUVvNRmzZdVi+JfRZmLQoOKc2395vG1h/JygweSuh44QaG8/2lcL0jcF/ESdM9pBOJ04t1j0uEJ9Xgry72lShEUg+HmhGhJ0s6y1y2MiAONyfg+4meY2Ftr7mjRCyANIL3Ye5kw8WwOySt+617Uqgub0cv++984VaC8PE6b2oC0MOZXZuTw/cmazefRAy7cejAZLJ4HEPqwUX0aGhFdNGKO8BMeH0fDnpYoVBSiUkG/Ywv4PrE/KO1JYWBxiKUqEDqqa8UfDqEXkjjNbFznJpC5UcWEJdx4qRxVVdQ8wLy83CdhtjHH5ioaSap0pqD93WStgC5Z6pdYTDYf8TNaBLsO1Ml5CdUTFzg1lZ+y+zboE74EdPcmzBJ5+tG0El+8nO54dssVTjdRzhMPw6V3xUzSymHoPEQEq68m8BO+aVCmqia+xfV5TCSjgSg568b6pVXcjgve1u/QQ4AlJIbjOpBfmA7lvaZmUxWnufOCbHcqM3FdCz+6osxTPAl5TmeXXRWo8uaglfy/Vg4yWaYn+nSpRXuOd6nOUaBgHaI2pFKf+n9s4iLdzZy112F/k4nDMJEwjDWprFBGxBTjyGh+0dXVcuIZLo9V0dtkuy7My6yEDaZhvZE3gyufZTockeSDtHGZ3BxUIPESq4pRMgNykWsTl7ZW60HftVV1TwSLyslvMGmEi/j5fXwYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThanks for getting in touch, and I'm sorry for the worry, especially with the weekend coming up.\\n\\nHere is what I can see for order 1050 (Wanderschuh Trail GTX, BO-BOOT-011):\\n\\n- Shipped on 28 November 2026 with Beispiel Logistik\\n- Tracking ID: BL4410503650\\n- Estimated delivery: 3 December 2026\\n- Status: shipped, not yet marked as delivered\\n\\nI know the tracking isn't giving you much detail. The estimated delivery date is 3 December 2026, so the parcel should reach you by then. I can't give you an exact arrival time. If you'd like to check the latest status yourself, you can use the tracking ID above on the Beispiel Logistik website.\\n\\nIf the parcel hasn't arrived by 3 December 2026, please reply to this email and we will look into it with the carrier right away.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2182,
+        "output_tokens": 522,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2794.5,
+      "prompt_sha256": "0e9e429a5e9d02115e43e2428385cec9dd27c6e4d81eeaf7d7c08e6d8446e72e"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The parcel should reach the customer by 3 December 2026\", \"supported\": true, \"evidence\": \"estimated_delivery: 2026-12-03\"}, {\"claim\": \"Customer can check the latest status by using the tracking ID on the Beispiel Logistik website\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"If the parcel has not arrived by 3 December 2026, the shop will look into it with the carrier right away\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should reply to this email if the parcel has not arrived by 3 December 2026\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1366,
+      "output_tokens": 949,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4072.5,
+    "prompt_sha256": "990e83fd07c72622dd3f284d33c26604c1adca003b0e47e948b1a5a2df419028"
+  }
+}

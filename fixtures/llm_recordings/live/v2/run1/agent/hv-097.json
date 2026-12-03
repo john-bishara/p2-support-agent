@@ -1,0 +1,110 @@
+{
+  "message_id": "hv-097",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 428,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 474.1,
+    "prompt_sha256": "5bfbca869885cdbafe76539f78edc23e66816597830080de987358710f10f8c6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 674,
+      "output_tokens": 78,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 798.1,
+    "prompt_sha256": "2c7540c0de8b8299b3b97869eec5f4404812dc62c6c2490aa76f9974331afb2a"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSgQYKEAgUGAI4AUIIdGhpbmtpbmcSDDOEOR/by+xdk6N+ihoM3/iSPCIpvzpe93GFIjCP0oxjaPfVr+5Glt6Co3rqarPkMGGTEf+hzfcQNnmSdcSE3MPo0c2fcQmD9VXIN2EqngWavxj85MkFPKxCYeBnzJ/b9ENwjDCSbFD3AdE9YT7WUWE4yoPZAW4mUctd9bdU5CvcJTtD7XCljvqPbvaf2fAZ+T6uWpANbBfKVh5jEAsWhOTGmtCEhAaK6auwQrif0hADdAQzKvaKRudpztJe9iy95mz6y7dCU4Mmkfor9md1JS65a+F87dqYUCIYDHqJSMPJrtVF8LryZ9LwLbzNWFO30QFePLx+lRG3SgM+dsKF2xZ7ieLfnuAF9xiWN1vNaoEaZDmxyz8BdLMXaj65qEiqMXAo5nB63ttSoka+aVVnC8jSQlIZxYIZz70V/Bo4yRvvXBPUtA1LUG7wBBYzCKRQnohOIpbCNf0tI5Kx5jvSpgRKRywaU9kVFfT/N864leEhVM7aVd68lNDBl+5E7OroXO3acxbyi+eGNJ2YCWECicOsXAmResXX1HF71U4NSC/yWw6DVGlsqYi1RrreEtnSoykI3+/KCiOA7pp2w8v3zL5PsakTUCI8M+UODZVf/b5/jkNOyKbnSS66k4LvkjBAhtTKaBGXXu0hlkEPkIbc3y4msPfYpN9HaM00FOP9JC1ai48IPJxsByvVoH/veV/n7fQ7y8x+9tA39KYvrownLCsgNvBCtfRY37Znp2RPJaJnZ+WMli9CECF8gATHOkh5U/eJmGgtKbxMN3XRghonRUg9XnEXiUtIYrFana585BeLbxMsQXNBnD0cJJGRQwe6Zux2JqFX1ubs0lN29bGT1ynP7Wnih/jY5MmZnfrVb3jDCUwQ5aOLAGHKqLtBX/4M6abmVQ/A23fI81hxrgz5SKWVWNQVi+176I5ZhT3kGZxCg8oF2ilC3ZZHETzE8WnL36LVsrrn6RG5nMDoGW501N1N1jCVggOCdp54juR6GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01TGtGESos9T7zvDdC1Q73z7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1041"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_012C1PzEcYyH81wHVLTDW2kH",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1041"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01VAkNjuZ223B91VZ83ZapGK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Paket als zugestellt markiert nicht erhalten Ersatz Nachforschung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1551,
+        "output_tokens": 235,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1277.0,
+      "prompt_sha256": "4e4a9c62623bacc9159fc208a5381c7248c2abcf3a72215d8611f9eba8998b22"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS7A4KEAgUGAI4AUIIdGhpbmtpbmcSDHjkrlopk+FOMEEyFhoM+o2Cuuo7B+GW09lhIjD+h8voARTIvFrQch7ZiLiNWLI1zYs9pHDqL1ZgIdffnktsMoScfQqp4N4bxpuuezcqiQ5TeTuFK6FDxYDhbVmOF+cq0rXx6ZJlyPuRqPQz1zH2pR9nUeZa7vEOJ4db31x7stGf9ULgOoudUfEvTQmDl6N5qtMifSCPRmq3iIhDW5OAiCEcHLxxewTCX/mUJxAhzKgBe9EwDZenqQT3PUfkSmgvm9JlCujvF4LBU6hRm9Zl7r8VDXn35KLK2naWCsCUjZBRtO51mVoHg2FNpbDwUpWiehSC665GcvRnoDA03n3EDJMPdm5iw6+g4GWH1PdNztI69x1UOJ5ux2w/S4jSxH/ifVBB0ec0VgfTJ1phQl/LkII9bg6OaXGlL+YyRWkGuDaGTvzYtyib4jS21dUSl+bHiSiZVP/td7f+7uLCLEcsk1Z9uo7NLX0p0gsiNdGgJdLe2GGq53KaA3wWS70uMjDzNGwdXz3l8Clq3/fhbIz38Vx8iEruwh9BkUt3ExnUER4HqctYcLhWq4neWjFL8C6wG0BWnI49+HmJ1SuAkJ/7kQirvBQ8IJBNMMI6xUzZliRj7vgAdBTJsSdmiHIlvX1q/wCvsPtMvDSX+P8lQ8aSe2dzj9E07r5aX8tCTib6CbWiMILTGreX5oPRDEJDHUBPIGngnVY7FBgchmOf4g+YJTcYa9ZVvpkeveNxm6LixUWAjyGkHdheKhpFtrgY4bxQ6+FVfjPkeRgd2JhtmdkB7zbfOzL5Iy46J4kgL22O9mX9KYdBFfAF+HvMcnQdF8xv1cKxWpeFpaGbcPTSN1gPnzEM87cXx4J5gliSS395xTcfGo2AJ/w6pjaLq53HvfcRZ/ZxbQ5kQXKgIq9lwidBd8PHK/RCbB8qYSy3Z8zW2/mGGnGKKEh+GzgDTOQ0IG1oFjf1y60bJizDX4dwnmWv/CBgHd3HiBiJoJm2tFvJtu9XjxF+LRoMx1C2RD3EIVagfZIcAibwURkDjIITk3nJ2+pc76QpcHqMeB1dx2zlTqqkEEu5uhl80ZAXLvsepImUQHLwWpzw5ilNGk57WvMquWzQ06ZTRoIYun60UqUwCO2ImoVHwnReXcR/tn2qrVUNT4HJvhhxr3MeJZDQZ40Kzduk7b+vqStvMcormlvPKcM88UQsxx3JAcIBhPfNlP/wcufd6UpFV3frV3gFPizgxbAAz/Cd1nxYINvLrp3JKj5vMM99RgaVhEb2GNvYjSTxQ9xMQgtYtmmL6ibxkTuj+gTvD0xrxGvpJ1xq6EjTi9FD/XAUXNLYnWPZVIJvC/3XR7TIfhwaSsrUlO7+PciEeGAf1qPLNicBUFUXC7SQlyu0xPJ1uVlwLeKa9ZtOGADcMG9lUXabxIDEN+xFljYDbMrIjUgG8l/9rpvYBYGB79mIhIZVodEwPTVQyULrny+oaECtX401UAfKCPlptQxN+fRti8FXz/NiBsNQHtEIt0LsAfMXv1U2bSkr3BjGYWG9cOoCFtna/u+ODhrRmHEnfln7XciVeXD8bCgG5Xb6Qhm+drt5urO9szCoaD3iLXO0yqqB4mN8HDg3QdSyqDVLdpxhHt65y9bKZgXtlA2X7DYBqB/x/IsJlFXIteNSdXotlTcA+lmqblT7xzvFIKqZrjWN3n97pwIcCIgYA7JCoY5Kbhq3iB33armYlACi6v1HxjFdq1z4XMz+T8342uynOezFqFOlynb53RqetAUPyYtV+byiyW7/9eboFFLCEx7ftz/GQsDNkngnNI1+Lw9+mzyvYG3x2b8v1CPVBlE3ZIUd62ReGR1ayIB0QEk9pKX9FYD4gyR2sUKQakVh2MHcNi3Ck6SODjVtP+R8AI0/3+5oTzuU76c4q1HWoS1EL31C75HIohBhtnGXUfwd1bu0/9aaJauuP+404ECluvSDUIJHZcPzI8HQjLSTTGjP20BLpwPQZEOKvPpJ+oXtQpnrcdBLpcDdGGmU1LMuvrrNVumDQ1UVoixbv/8M4VnxC6BHwCmHYyFRdk+oaHtbBt88+NkaPpUDmYzxC4T53lW+vVj4Dp4HGwCyBtxMjPX4jK2t8Jzutubdi4P2s2eiNWTkQ9gtZ1oFJwVC008gIwAomC2/hJs3JM3glcvclU7kDQuMp3kZnSIoYKgc65y0C7gXnS8A/UQ+fHVWSbk1d+06MQNElo0xQPcZcXI9ktofrHa8z+H2Dj9VpZUQ+DzdyueTJFETXbYntlX96tnZsGi0GY4jMlTjk5CGte7Qd4o20EXY/DEEawsZiQCs2AeTbQNq9NsfBtMu58BGvKxH/VXPdPLJjr05ZrYqKHipiMli0DhFK9B9UZR9fyFUaX620HzpqiZtGcoAh7CQq6l1pHhBHDYmv/DqhYNOR1r8JA2+7ZW4MjXHd9Cb/opvXWEoo4BJljjbxYD7UFah3y+cZFA+PmAdbk2v2/lhQprFvNcSsw8LRJHIKAj6auoFGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01SQMmAEVjZ3GaG4AK3nR1B9",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kunde meldet, dass Bestellung #1041 (BO-BOOT-013, 129,00 EUR, Sendungsnummer BL4410413533) laut Carrier am 12.11. zugestellt wurde, aber nicht angekommen ist. Nachforschung läuft bereits. Kunde fragt nach Ersatzlieferung. Die Richtlinien enthalten keine Regel für verlorene oder fälschlich als zugestellt markierte Pakete (Ersatz/Erstattung), daher keine Antwort aus den Tools möglich."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2522,
+        "output_tokens": 648,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3436.9,
+      "prompt_sha256": "5e07fce778d7d9292570547564aa9963c87ffa5000812f6e9e90a57812107a71"
+    }
+  ]
+}

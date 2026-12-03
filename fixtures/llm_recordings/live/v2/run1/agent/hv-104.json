@@ -1,0 +1,87 @@
+{
+  "message_id": "hv-104",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 430.6,
+    "prompt_sha256": "881c75436f95adfd65dab8fb19294706a8cef8a38ed5c4468964e7b0af76a962"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 506.5,
+    "prompt_sha256": "ef151ddcea12be68ee427db322d6362026f222c0915f4fbc5fb0a0d91a1ba9b8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_01VxhPMesP34pPm2NYUJu1E1",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1037"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 52,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 553.9,
+      "prompt_sha256": "66af8af029cee10dfc4ee77e49aa9fb46c0397ac9b37ab777210bc9825744e51"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS7wUKEAgUGAI4AUIIdGhpbmtpbmcSDDWvSWg3/vBnQR89kBoMmN+GMvmdVDDz3PErIjAwBFB0KTuPCq+ZtTSSEp8AE0ihQnuibaTfazRKvJfrJB3fZOAZNWxVz70MRPjvjzwqjAVrK222v+oes/Pd7kiLAxPJgMlJg3BRu9yxdY5TPln4lKhN/h0XK42VC98Y2btln6GhnYtapbfAq/dll80Z60j1pTy+FKpz84yTsKN51Pn5tlB4JxDvLoFnZJ5V3u3a4jS8xw/CXdIdPbAgFNuNzhmWzG/IyLxNHMJA9Imy+EPKDN8yNxpXbqypEgTaUcWEqm0zNmxkOCxSRTzVDfpGiSjZ5td28GXO+Cuk+D5cyscQf2xRzHkee2xalNvcstyicWVqF4JAaDw0JPTHPo/KHH4pRkqLzPtoWKjSgmGPcdRpi6QGKyQVT5FsojnDYlcAdFyUq5tMxJHqg/Dz0LxcgzS3EeUznEoZB9BPVpDcm5QcPgUnAo2n04VF8RD0EeOOOdLgmd+eW3+1PW9KLZJ6F5R0DjlZ9v/rH6UYd7I6AK8OYiDZfyxUfMFefwIxM2WQodgPmC+KuI02eMoDy5pbKN/XsJLOMeNQP5TRxOnPQFUtOLl7yb0S9lMJJqGKp+mlshSePTGhlGeoZzSQYij1xK57fYhkjrsrl5EwOhCHZPlRvkh37Z5PdXyXDuajfSAhNP1W2BKtpe/qmVqJosFS3beexHfT/dO5r+L5TPKMoO1caxo46ObkEnazzWarYNmltaKkuoziRIfjEV2b1s/6sPbhz9gn76QL7LUrx58DoPHlMIbMFCLB6NRI4sXjcmpkK7vPnh9O69CXDlG7Vunc7hFWrP5oNrU5TRh+vqYkSdQ7BzvJFs3wjwFwMNBSKpu+RQRBwLc1l81iVo9TD4xgQ1GFQ/NZ6QjYJDM2VS+IRiK7vSwMJTI6FWr4svS0gdR4hbHiyM+NLoeVPzFfPP2F+CsDthhB+S7kL/RXyWvWGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung #1037 wurde am 29.11.2026 versandt. Die Sendungsnummer lautet BL4410373481 (Versanddienstleister: Beispiel Logistik). Die voraussichtliche Zustellung ist für den 03.12.2026 angegeben.\\n\\nIhre Sendungsnummer finden Sie außerdem jederzeit in Ihrem Kundenkonto bzw. bei der Bestellübersicht. Falls Sie die Versandbestätigung weiterhin nicht erhalten, melden Sie sich gerne bei uns.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1474,
+        "output_tokens": 343,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1811.9,
+      "prompt_sha256": "544b9f83c5d31dcf7b596939abf4c59b97692af74af62ee260040b56b6aabc3b"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can find the shipment number at any time in their customer account or in the order overview\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should contact the shop if they still have not received the shipping confirmation\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 861,
+      "output_tokens": 524,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2524.9,
+    "prompt_sha256": "87db692a997c0c3cedf70a48f86f311e904fcf806febacb04ad576a9829068ec"
+  }
+}

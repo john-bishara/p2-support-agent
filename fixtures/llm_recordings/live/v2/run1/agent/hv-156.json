@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-156",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 182,
+      "output_tokens": 50,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 558.1,
+    "prompt_sha256": "db70030da039a715904bd57022d4fb7c604d758a2fb9a85a2874ba8ebc22f7fd"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 428,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 472.4,
+    "prompt_sha256": "5ecf15f6ec903de10c6e2553206df05e7ee9ed601e869b8a2bc345c738ae2193"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSlQYKEAgUGAI4AUIIdGhpbmtpbmcSDJVPQaU3cRZAV9oy8xoMcBVwStx5R9gdp34wIjCjvifgPjWmjqkVuOdL/ZwJvryYCPmNB35CllV/JwU7EU2Jkta1MB61oNh7yj7FOdEqsgWeqqvkkf7Iyb8KX3hSr4CSVpWN0KHcGst/7F2bX2VNkjh9CJCw4/fMY6JKJeja1ndR5hZOP40mCs2W1tYE6C6gql4BDjo+2u9bibYyVrUo8MUV+PQOXCr40vrc2SeQFZ0P+Xpd1+RkeG9A6wqApoJ64tQzMun3fb9dNmlqDq6T8W/RknlsIaxT5wDK5BEaATunuCiQIhsy6KzGHCAKdE61XA5KMyUYNOAFIJuyZQwKGJ8FGqKeAEHhicQ2lZ6MkHJpTGH1UEJN1pOSA92yO1LgXxMncGlN5wCy39GHZs+WiK/WfBP1BfJCzhWbqmTVHu7+YzLDMh4I5pL8WkGUhdrogq7458JEPYkgLeNOrlZUfPuUf1UG/0vZsayGHv65FVpuRY/2qx4CSiC/FOHOlhDWZtzjuv49+TLYo5QCXlkDiKUK1jV4qKIdYTrMKgIaAfgx240GPrDWHLA1fWVuPVVxeK1XBUrhXktuKJYO6jY3n+SoJvM0b2cY6ODdi+OO5BwuYfTODr0+fQXC329YRz0sagOpbmHvXhMwKRJBFne7Q0ERLY9JFjAn7VOQ4Ucv8m3S51noHPMw6RKq17OHBYM7NqowVz8QhdpKCqouqYPbgw7KC24MmhKTsK/JvaR83Y+u9Xc+tR3h8JdPQowqUWOvVqQMrt4QoubyS2kbK1GX6w2C6h/gsHcb7rBslth0ubYmsvp4dJVB8/PBob5rVoEIrswAUkNXPoOxqqmOA6hWJIc/GQGp0zPGjeYcq/mZCe7u7JXCE+R0wdwaMF8fDGiIRJPKXe1NWhEVtZ1MNd/rhHe6s65sEH1UvcEU5jCq16t8TTXksT7UJ6WglbBYJCGbO26RYEha1Qujy/42MO+3AkZYxwuRQZtmFMn4bVQ42v30WoTz+9Pkut5Esl8lj1idW/EYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01DRhhTvYAjDNoosqyUSq2Va",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1056"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1305,
+        "output_tokens": 114,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 976.8,
+      "prompt_sha256": "90a6fad637105bdde65a54874f65b4a176febfa8dfbae7cfc8fadee5a36d0688"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ihre Bestellung 1056 (Rucksack Tour 45L, Gesamtbetrag 89,00 EUR) ist bei uns aktuell mit dem Status „in Bearbeitung“ hinterlegt. Ob und wann die Zahlung bei uns eingegangen ist, kann ich aus den mir vorliegenden Bestelldaten leider nicht eindeutig bestätigen. Wir prüfen den Zahlungseingang gerne für Sie und melden uns zeitnah mit dem Ergebnis.\\n\\nBitte haben Sie etwas Geduld. Sollten Sie in der Zwischenzeit einen Zahlungsnachweis (z. B. Kontoauszug oder Transaktionsbestätigung) haben, senden Sie uns diesen gerne zu.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1639,
+        "output_tokens": 693,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3693.1,
+      "prompt_sha256": "62534474785de17999269536f9bd16e4efef804ef78896b720e012a0a193e4f1"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The shop will check the payment receipt for the order.\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will get back to the customer promptly with the result of the payment check.\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The customer is instructed to send a proof of payment (e.g. bank statement or transaction confirmation) to the shop.\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1038,
+      "output_tokens": 441,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2183.0,
+    "prompt_sha256": "493f984dbb9536b0e75a57966ffda6fbf3039e9dd45196f0d102576a51f95021"
+  }
+}

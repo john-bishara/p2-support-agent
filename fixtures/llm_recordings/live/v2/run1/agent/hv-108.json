@@ -1,0 +1,93 @@
+{
+  "message_id": "hv-108",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 502.9,
+    "prompt_sha256": "b26fcd60ef2f07c6c96a792d4cedb535452096b2e0e57cf897f9f686046c7866"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 439.3,
+    "prompt_sha256": "3b280e48b8b34b06c361339f49e838f7da21c932e86ca5d163d8dc656e3a4142"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSswgKEAgUGAI4AUIIdGhpbmtpbmcSDNkm+RTPgrQ1mLuORxoMoLN+ipz+7JTosKNxIjAWyv74OJAtM2qjLSas46tMjyXdez2//M1rGDCW1vnXKdTnKB1tAmD+TjFg+RCEESMq0AcZKk80LkvgQoC7S4d+9xd9xyinAVvaWR/UZ8Xr0uOe+LGtWQWdXIc3zYgWp576flqdbymtMw+iO3y0J0QMdNFFc6mEyoC7pHYwCJxZWOgG+pkXIi8xAoEh1Xi8Wxc62Mae6+j+iaRuih40vo55fihjw8cLKDuHFUtJ/2HNqE18MGy2FwOQwpFtOCD5lw8A9cgVlVMEr+dWOfurrlHoY2ecw4iO2Z5a+vFu+te/CfJ1aaUEnoIp2JK1QlmlxQVQhyZDQSYwiWruYBLhmq5LxKtutcyKq/zZd2PlDRYHtKagKlACXOVDQScNW9OMY4txq5jRK59yDPFq2fUWNc4B3ORWhmDdzzYGExJa7EFQlqmgzdT31LGeKIR15ds2wa4tSBP1Wl/MVDNF3mCzW/Hafp9fZ5e8V4XcRa40ESPot0y3kk/Bk7g3wdbl8eE1J2O+rKZHNykezRtjrwrKeq3UbTqvjFTNrO/cM/NOJChpeTaiUN9WyKNb5N+fMOXn188cqwUdc5hZkX/2Gk207R5hc/na3D6edbNMrdp03zrFQ0VtRonhrOWow4rDf7y+K3EDlzzjiaDDAbkVX+o512TXYX8VARZjoRSYQXd5sVan6LwGSvFKlw7ZVpIcTej9zgBIonyTVa4IHxL52ZOfT9nQfXX7lihuRQWFIr0nhlnvL+UDbjFnXmqheojfTJaq5VcGbjPORxhfJfw2fGy1tDUeVpQVqHLepV1CBraKqmS/Dy1zV8QhYdqbMYT7p+WvDTrP97+QiscrSQn5lLoWU4COWk3DcB8gb4B09OTmGaW5/XYwAXf80Zu8e3Ps9uXOLMEcOZWWlJx1V2GZEE5r1ze6iV0LmWSYvyH9PmnD58BHUJvpbopIxHLhDqZjhi+/LLGbhO4lwqmgUEpkh4z/k1IsFoerJt/ChQwLs9t6/VIwBEGx2KPw1EP4Jpf4Wjsi+Tne8eAsdN7qYjKyvKOsePnmPfktRklPB/AZghhdFHkt84CbCsoVzdDIhTZTL2BrIkkwVwcBp1W1MiQpzUU3ZncwdKMtjTG2UQ74YSZf1Zzwsj2+btE/Ccc76QRE9EG6eWmgrWwBKHGzgqZgugYr2wLPa/RUlqRa3I5JoWAQmA/yPb96fUO7u9RYi1uqRDEUDFYjRov5dZolIGuUyTvVZLPqV/twCSUO+PBlc4XKNfzlQsdi7QaCrRSisBAG7g8m6kjXZOuQjgKzr1a+44qrgE/T2oV53ba5laX5R9GMtuKbonuwJsupNp+PvtejOMvetlW9klRah5RcdhCaoJ2JjoOEFMrKGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01BSKhajv22xCHLtAGUmBKix",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Angebot Großbestellung Verein Rechnung Lieferzeit",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_017UuKzQB61vRsZGAYraHz2W",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Isomatte Komfort"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1379,
+        "output_tokens": 331,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1672.9,
+      "prompt_sha256": "0666546328e809e14cc7caf0beeab70b46465c1bfb76605ec2074dd0ba7d2696"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSuwgKEAgUGAI4AUIIdGhpbmtpbmcSDEeF5lOj+l0MUcRmoxoModxbORR3kQcBT5o1IjCE+SGe2ldBaJbrVQj/3I5UGsLrQcQWy1EpYowsDf0GgJoSddbNddQ6gkOctTImFsYq2AcSRufegUFMDWHNHMxzGuG6rG99B6MvsHNE9AfvSUQ93a/HoV2NInaGVzLSFovb8rGg8dIXd59fLuEEt3DPQJawky67NaTTa7EWOj+8BoS3Yj8ig+wj1E0dCKaVVmfZW1Dzg1WgVMX1kilEd9riz8t1Zvo7Z86nFdoI8oST2z1PCkPK1XBCh5L5TiZxV6kr1YlbbW0NLav8lyH4dj3O7WShdXKcP3caDWt7y9J3PDZSAJcMjrORGGqpYyryEM6FFEWIECmNYx1esDPyuqu5HwARX/31Rs1IEdaPa6Z3ZlPIZqDiiYyY22t6Eo7BrTeBXAFwhl4QBBjiqj7Lg8n8m8gTF/WCc1O5t5U6ptOOtsbisSOI1jer6he18dEu30JxDRhWSq07iL33butEprWx4W/1xLTf1J4CxCcNCFnAHGOG9SsJ35FO4G+5dTvW5ab2vByuRavJ4z81W1TJy76Clae+Wd6MkF3bt45wvJJmBSA2SwOuMMInBcICLZ6NWZiKOwIrMcEZ9786esmHIHIZ/16QNgipw9cBJ+1dsCFP8BWzYGhDG6PjqsgfL9LMY/eKHRCcYJIwfaVDAcTdfk/RbpIZGeF/Wtwoa1pR1b0ulVADvhIJx3rLjWiiKyPl9yeaGNtqRwUjznLNGcgmIX5IaHUQfNTEJy442yx6Iidct5dYgiJzqrob3ShlV3vEqplWfyd5fO2EUnoCF8EDE1JNOOrrlTuIbOa7jadQqzkDoFVE5F43iRarENTlKwIYFjTjl8tx+lDfG8OIKOznj/euUk2kGWvyOt+r6ZlzrstivVuHvhzE/N8MAqFwCf2gX5alAerHYqU8lIcvCSWsNhcMVd4PM02OMVe5vdaT6RXvsJZkV+a7WWx/kIVNIf9Rz1bcPGGFJQDw5zJl5+z6PTYxKgzY8/741ebwcnYqXRm4hLdu25HSeGbB6Q5dFFF8LGb5MdOb8d4n9dm9vRJWC1h6P7hXX1jkEG8FeFwy095MLVFm1HZ29cKx6WY3T2kw3AvxXHjL5dr+0aRlSgHnGqgDoabxavSWHjziosVntMucRkCZB1vzijP/76PqIDB7jAhDyZv2P4N/o7axd1Nt3Gx45jtObt7clgSqqYq6F505cpq/U+UQM8Hd7+4SMaf+xsPUFdRA9fisjBcf3hh9goST19y/nkQxTV4twoAR634nDlfK+z6SMh0j7fP3gtQR93kOq6Jx0PcB0zktIsKE8uyZ7VqNBSH8YXmkxM+rXNr7vhsiPQSzhOWjvZnCqxPu7Fth1OEpb8V9Vruwdyab8pqh+rZmM3FvrD7SBKIYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Anfrage für die Kletterfahrt Ihres Vereins.\\n\\nAngebote für Vereine, Schulen und Geschäftskunden erstellt unser Vertriebsteam. Der Kundenservice kann keine Sonderpreise nennen. Ich leite Ihre Anfrage deshalb an das Vertriebsteam weiter. Es prüft die Bestellung von 20 Isomatten Komfort, die Rechnungsstellung an den Verein und die Lieferung bis Mitte Januar und meldet sich anschließend bei Ihnen mit einem Angebot.\\n\\nBitte nennen Sie in Ihrer Antwort gern den vollständigen Vereinsnamen, die Rechnungsanschrift und, falls vorhanden, eine Ansprechperson für Rückfragen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2029,
+        "output_tokens": 502,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2580.1,
+      "prompt_sha256": "761d69f8d3eaaa3498f0512d0f55af38b2d8c16186069ace718a5683cc71db11"
+    }
+  ]
+}

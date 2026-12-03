@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-136",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 221,
+      "output_tokens": 107,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 921.1,
+    "prompt_sha256": "ab17fa32ab7eb7bd127606023151d9c25a392f639e8d9fb834eb09b6e35fc213"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 467,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 639.1,
+    "prompt_sha256": "efe4bb3cc2a3af90a7b34aa4db8fadb32a37f6d4eaa0e6a6d98fbf7b94b20fe4"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Sehr geehrte/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Zu Bestellung 1043 kann ich Ihnen leider keine Auskunft geben, weil diese Bestellung nicht mit Ihrem Kundenkonto verknüpft ist. Aus diesem Grund kann ich Ihnen weder einen Liefertermin nennen noch eine Umleitung der Sendung veranlassen.\\n\\nBitte wenden Sie sich an die Person, die die Bestellung aufgegeben hat. Sie kann sich mit ihrem eigenen Kundenkonto bei uns melden und Auskunft zur Lieferung sowie zu einer möglichen Adressänderung erhalten. Falls Sie die Bestellung selbst aufgegeben haben, prüfen Sie bitte, ob Sie mit dem richtigen Konto angemeldet sind, und teilen Sie uns gegebenenfalls die Bestellnummer aus Ihrer Bestätigungs-E-Mail mit.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 978,
+      "output_tokens": 624,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3487.2,
+    "prompt_sha256": "1ec64a15f8a8dd3be2a1014169199519f464571c08796930ff7da966383eb0c8"
+  }
+}

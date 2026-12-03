@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-068",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 263,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 616.6,
+    "prompt_sha256": "8287f33cec058368b1a0976473c63f1640979eb2224785772001a2b53d84111e"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 509,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 476.1,
+    "prompt_sha256": "443622fcbea6db4c1c73c09d61b7ac430607416e53db45e1eff04532bbf85ae9"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSpwcKEAgUGAI4AUIIdGhpbmtpbmcSDAu5Nz6aVsv6yLCEWxoMSRXlz/QRL+3p9XC6IjBodPGE9fStarkF293a2pDu/ARwqhSw8u7XZHQVOYUD139u8Jf3JDcXlIKS01WJopYqxAY6lnfpUzg+8g1tXPWvt8moWJA7It4FNC5A8isaEkTfujGICGniQNWkdY1xfqmQZ+lWZtZWdzbqzsRv+d2wRKwWdxqvS/ERiXJZ+Q/tF/YwzCNiKqcW6uQN4rKpDQoLal25QT4nVkdCPj70AGReZUEGSZWRCx4pFL4cDTHuwU+mHOkvKueG8JHbNp47dr7C4eRp7sk9GUCSDi70TwHCkD0g0d92fuz5fyXR/ugHfqCqzMzaAY/gKCWEvY15uHKKzCekoVhWV08kEjfst30AfdXla5Z3T9zZMdHsiBX/8p/bXUis2Kk/Tn2HJVP0AiUwt6EcY+riWtdHGNcboZXUWnhNbCtB2Af0YBEQAiqSqzocBFIip3d0V5A94bewbpbJfPebU9Jn/cegY4q25tvZUg5qjvE/nTBYE1NUsM65C+BiEuN2MkS1HnjK/Jufol/LH0wdGYb9EtOcf80HkRRenllVHPAcI26P887cPHSnqT+lklgvkr158izW0oijdzBO0ivDLr9lq7dOEHgUCkCTrWIoxsxNYg7Dk6LqHh1gq9fvQwFXDidHt0t3BVJO5w04UTGH/b3azdVN5niTj9P7SBTHq7GPGaHuPyPx57od4IqVwtUGYJ871MT7m+ynE9RlaPRLGIFBIGNpq5QgO0Q5PdUGpngKbi7TXJm/QEvKQv9NOlRR8Tz7hQGjitwcGcO6gnL9Vn8sY+yv4MPZpvbvCTTjp+uo0AFCpYJYq518ioVhWq7anv1xgGkVcYUIOE2L/tjhQWx/XU/ltn3q6EhxU8B2xWxFLJFd0nN/h00A5gQJBElYKwiebL7lRQY8emJyj3pYnxNZKWvdnGZq8/5l/mOfh1xsMGesDyWWqOWDcI6YjGlVy0nGB/b9NLUw/FcD8rzpfZfVyqFRrqidu7ZMW6YC8iXp4+oFnwYdsFxWSURByOTrpL3Hun6qG68yQickh0CAY12WNQmTOz74XsB8RgGEc5BR36ifIeqAUlAe3809PR9aKjXd3QJ58TalEfuHbRAI0uM+PWvrLC5j5pm+GGnI5wSE1JSI5h3G8xVODfRtQ1nq+F/pu700Wwax9HuyXDRPRfTCu9hH1CKj61SeY1S+y4Q54RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_013aQGYspgKf6Qz4yWzJ7rjz",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "education discount schools bulk quote"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01EKh1DKUbMm2kdujZ8Gmvz3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "invoice on account payment terms schools organisations"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1386,
+        "output_tokens": 234,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1532.8,
+      "prompt_sha256": "64c13ce1da10373caf9c2e840c635da3bcc1053ae0f0935823425bdfa9ccc77c"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSpAoKEAgUGAI4AUIIdGhpbmtpbmcSDA4aX7YcpO4x1QZE9hoMVrxUSD8RizR4azh5IjCSKua/wWaFa84jiKOQNsZaGysHI55Lz13mED80p/+z0XeRp9I0BNu0aM2HybhKuDAqwQlspSLBhKyQskQhbSlNkqZmQPHcWzHkiIZTS66kyt8nS4utinKqmuE6zfcLEWnbccDoCNtVtp37xgeaL0yo8pHEmsCIjbR2Ih1npRe4WQ0fMYuY1YaRn4f4EYg9Sva/QrlDZZ+TN5I5SEpYq1cEvyiARW4LJkF4VLjcyAYrXfdbR9z0alDFxGc37O8qxrgOXBCWnviCCDStuziCQGti0TetVwhPwr7d+s8X1fFQ9FWQ8Xq4to33lAtbR2xGPBkcraj9FTvkrL9O/EgVemunTAtvK8itobtQNwidChRoSXIhnB1i+4leRBIlMBheh2yDRUYPrigvkmGXJqjxTkFwe0YwKHmEJOrJjfLiQU7GdE12IPIRKGs3/0RdgurbLkdT1apU5n8Y6ySPsUgWcGxkP+ZPk10VUH7NIF3tSGlL9m/3jqzp+LKZD2p28/5cJlYM8mxtj0oev5ww+ibDnk66paSQFAcTZZxlHvw5qW6DKloZSUPi7I9IQhFMCwgwWjaBtHkjLogh1qfP+1qpniQMgQMn8zHhtjAtOlXTcdAMMGrf4yfBFwqqxciyEtWg4CjKTaEQCSeruPRKJ5W8h+3EFgAtawk4R6PBRfb2uF1prdSGtNSVxLoaTNTNr3aOXmON3sXo0PxFUbIxSPA+1EseWomUs/o/FTFrA9aBSkA+YAuENVLdW0KooP1bh3DFnLWz8k4RFEZtPJqrOAI9HbNiiC/BvfG+H08XcyuzMt3Sil91RF4/FLLomDWxup6wopelTHzDqTcsEG33nsQdt+THlSDYv7qUsUc2rEizQScF5YlZxnfN4NGerZde0SfLLFe7uQKzwWola9SCEZRcTew2kC90LU4Frnzs0I74cQt4J6Bq/bD/Q29+EUv2eMRQqIi1Lf5WH+m+X0PokKFni7qv4OwLxY3pwMWl386d6NmzFhWQM7A9w83RHflfkb5h0RuQgx46m7xHLuCDb3mMLd3O2sl8XW3F4UKva9/L07wPNIqV5aY6GmjfENRHmykRYBiimy/XXtaVpuP0PH6vV+awfCOYbCYYGexATI53Oh/K6dF1GitvLhWSWXrc1s9W5+Uqdb2kFFb1Zs17xdtvPW0BU2TpxC3bD1A9FP45eWRzqSQ1FdyWrXtGfmWO4al0AP5D5AwUNelLI5u+rbaLjqW3DJj7nMXTonFoDeyBgQovzKrMaIHWemO5sjsFlRDXckHd9pbtBHIpMR0tjpZEd3mM1Wr3MbySn5TsK2uUUw4EaIQ6TuphF5Byzjg8WM51zeQgP6UAi7oq+dYxvvL5AFxqmC207QRY+IDH/31SM5IsNsuAsKhV1PA0/gOUH8Bz+kIpwwwTiBet6x1OPeH1y5DHkKHFW3s5vjIXKABdSVWWevanaI5fumTVPl83wZiH4DAZ3KxdUZZvmyqI1mUFah2Tf/FdELn/mP3BWPNpZcdAzGhRpaq35xIEyyZivRFHxxLsEJZdVRa0S7hYZ4S2eyQcDmnTSgXyAkq1K7PhYvmkyrsAEzY2c97AZGjVK4N/gT4Ytd/+6AREaQGnd/NRQId/LnON8FRb4FvoWsQ+B+0SDyj2/szQ1myPSXF7DM5UCXYpGOY1PHSgiGEzJwqXaLeehHfscxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your enquiry about equipment for your school's outdoor club spring programme.\\n\\nQuotes for schools and clubs are prepared by our sales team, and customer service is not able to quote special prices or discounts. I have passed your request on to the sales team, including your quantities (30 Classic Compasses and 15 First Aid Kits), the requested delivery to the school by mid-February, and your question about the education discount. They will get back to you with a quote.\\n\\nI am not able to confirm from here whether we invoice schools on account, so the sales team will also answer that question for you directly.\\n\\nIf you have a school purchase order number or any other details the sales team should have, please reply to this email and include them.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2041,
+        "output_tokens": 473,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2872.4,
+      "prompt_sha256": "d9c24388e6fe52cbdf6c59b2b610f0fbc5a29d5968cb3f1cbfeee06ea5510aa6"
+    }
+  ]
+}

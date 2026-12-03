@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-029",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 220,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 454.3,
+    "prompt_sha256": "e664c72feec6273a2d7ded8484c0765408bd315dd49912f4f2eeced397a26cff"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 466,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 469.4,
+    "prompt_sha256": "1ea805e93d77af97d37547554840d8d96dafe1a913b90bcfc03462e1b410ef2e"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1013.\\n\\nThe Dry Bag Set (Packsack-Set) was delivered on 24 November 2026. Returns are accepted within 30 days of delivery if the item is unused and complete. Since it is unused and still in its packaging, it can be returned. Your Microfibre Towel stays with you, so only the Dry Bag Set needs to go back.\\n\\nTo get a return label, our service team first reviews your return request. Once they have approved it, they will send you the label. Returns within Germany are free of charge for you.\\n\\nRegarding your refund: the money goes back to the original payment method after the returned item has been checked. Every refund is approved by a person, so nothing is paid out automatically. The refund amount for the Dry Bag Set is EUR 21.00.\\n\\nIf you have any questions, just reply to this email.\\n\\nKind regards,\\nYour Beispiel Outdoor Customer Service Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 21.0}]}",
+    "usage": {
+      "input_tokens": 1231,
+      "output_tokens": 840,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4088.4,
+    "prompt_sha256": "3be879f23dfa5a7f1c78d19d6eb0c69e1d5514aa71b774c7feea163fa77f70d0"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Accepts return of the Dry Bag Set within 30 days of delivery if unused and complete\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Service team reviews the return request and then sends the return label\", \"supported\": true, \"evidence\": \"A return label is provided after our service team has reviewed the request.\"}, {\"claim\": \"Return shipping within Germany is free of charge for the customer\", \"supported\": true, \"evidence\": \"Returns within Germany are free of charge for you.\"}, {\"claim\": \"Refund goes back to the original payment method after the returned item is checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Every refund is approved by a person before payment\", \"supported\": true, \"evidence\": \"Every refund is approved by a person.\"}, {\"claim\": \"Refund amount for the Dry Bag Set is EUR 21.00\", \"supported\": true, \"evidence\": \"items: name: Packsack-Set\\nitems: qty: 1\\nitems: unit_price_eur: 21.0\"}, {\"claim\": \"Customer can ask questions by replying to the email\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1395,
+      "output_tokens": 1508,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 6586.0,
+    "prompt_sha256": "9beb8c9023ae7abe847dcbf3b88d9cf5a3c2a87e7f8dd6cc5de0fd5e90a7b9fd"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-148",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 92,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 926.4,
+    "prompt_sha256": "f4598f9d8c014760295bf3ed7bd5202f0e81ca66d4fd645da30ed9925b76afc3"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 66,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 683.6,
+    "prompt_sha256": "990df75b174fdd49a13b3f3ea220d52887e7d6202cf62223ae18092bcba434f8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for contacting us, and I'm sorry about the confusion with this parcel.\\n\\nPlease keep the parcel for now and don't send it back yet. We need to check the order it's linked to first. Our support team will look into it and get back to you. Once we know whether the order was placed correctly, we'll tell you whether a return is needed and how it would work, including who covers any return shipping costs. I can't confirm those costs until that check is done.\\n\\nIf you can, please reply with the order number or the sender details printed on the parcel or packing slip, as this will help us find the order faster.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 735,
+      "output_tokens": 558,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3606.2,
+    "prompt_sha256": "c564f30e2b68813132c35bd78662e3832d4bd2786b53af70a3d544f4fa9e9de8"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer should keep the parcel and not send it back yet\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Support team will look into the matter and get back to the customer\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will tell the customer whether a return is needed and how it would work, including who covers return shipping costs\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should reply with the order number or the sender details from the parcel or packing slip\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 915,
+      "output_tokens": 544,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2471.8,
+    "prompt_sha256": "65e360215fda15bb6025a248fb519c3835223a1f506a09fb4b967bf36db5ca48"
+  }
+}

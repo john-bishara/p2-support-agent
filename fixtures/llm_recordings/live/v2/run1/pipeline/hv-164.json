@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-164",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 336,
+      "output_tokens": 52,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 695.1,
+    "prompt_sha256": "ae44d2d7dcb6f8c1840944a579666d8bf65868533b7b3901b977304b5bd652f0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 582,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 516.1,
+    "prompt_sha256": "1896f0b790200107a056401ddf254a9503fb9dc8601a17d42f5d7c16aa113dda"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. I'm sorry, but we can't swap the aluminium poles for the carbon ones within order #1053. Our return process only covers sending items back for a refund. The carbon poles would need to be ordered as a new purchase.\\n\\nHere is what you can do:\\n\\n1. Return the aluminium poles (order #1053, delivered 2026-11-28, tracking BL4410533689). Returns must be unused and complete, and must be sent within 30 days of delivery. Since the poles are still sealed, they meet that condition. Our service team will review the request and then provide a return label. Returns within Germany are free of charge for you.\\n2. Once the return has been checked, the refund goes back to your original payment method. Refunds are approved by our team after the return has been checked.\\n3. If you want the carbon poles, please place a new order in our shop. I can't confirm their price or availability from here, so please check the product page for current details.\\n\\nIf you'd like, I can start the return request for order #1053 now.\\n\\nKind regards,\\nBeispiel Outdoor Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1053\"}]}",
+    "usage": {
+      "input_tokens": 1417,
+      "output_tokens": 800,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4231.0,
+    "prompt_sha256": "f2256d9332e8d7499e0e4002421164d8b67a8a170c950595c2d81f128ead64b5"
+  }
+}

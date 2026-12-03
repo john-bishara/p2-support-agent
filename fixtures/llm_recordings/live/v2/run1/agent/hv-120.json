@@ -1,0 +1,100 @@
+{
+  "message_id": "hv-120",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 178,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1128.7,
+    "prompt_sha256": "a8d77d5031e97007f46963098206b1edfe4a1f3dd7e2e4b5f9c281f4486cd94f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 458.5,
+    "prompt_sha256": "da2355510bb92cf8c54726a61cee22a46d84269bdd171ac867457cdaeb166849"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS1wYKEAgUGAI4AUIIdGhpbmtpbmcSDBjYs+GUE+bpsOvvPRoMBvp3gfpuRYsHYIYUIjAFU/ZtQKGiBPtuS7hvDiHiNlMcZs5qnBZRrAx9S3JcKqnarGEp2NU05WNENr/jZNwq9AWI9IZTG77eTHhwKLK5He4QGj+iWyy/jt+MQfmRQvK//CqyvHXPQrOPmlQ7oEmaK+poc61Oy99QJvnda4gpqp0XUDwEMT4iDcVLMzwmBw7G4OIBsC0ZmoOsUhbUgMF/VaEXrWi6PY/JE+2XBLtQbhrKInM0XrNkayj+LaIx/FeK6BP3ZBxAPPGq2fgv2qdje+VvWWO+VUQH6k5twzzDPl5aQb7ovOXS24Qoe5FaKH6fRC5bzfdUr/CXTP90X9LTkzcZnQ7/KWwLLMvnOk531NtOybQVz7WWDa9ef0LXzwpZe5lu6PsW3ACekLuELjwl/NIuT0tKCKrqYSlmmpIsyh76jaAO6U92KmiAjUyjgmizr0pNYL6MtISuE4ZNJnK6cwWgI8uzSNdudEeoeyizBjBuyd/yw25wl1O7PcI8Yx/4fYwwhsmNkJ6c8FcLqrjEWerCXwZdA7foHN756s3D4CZ7eNayjsbvdWwKbA7CfVnQ0VOif7oHOt+9lau6XUaEoAhJRG2YQ1y/85gUOvM27W/+/dbbJvf7h3coycrdJjgt2Yq2SUhsGKAcFTaOfvX46165JviTyuH6koHZ3vKsZoiahYnXTVHpYBXErQ57tygfawdDMLZ+qPI65xZ+zU/nvUV2K+VnS4SXYw7u3ebPVYon0I+Ld+07a1QeH38YeqS7D0ucVKTARtdKQPEb7DXYVZybj/8PkCyNXCEylp9m/gMKdMQGuQXAPK8ZjYek3btz3Bufi9uelpcC6uhir2TpipuhV5QkEjV6/luah9TFdoJTmC/QpDeUDaT4zlWxCdMz/ONOA0VnceQvfuf5IURlOubvkG8H1q90Nbtd1R+5uhTrhF2yZsqky/HDOIm4rA5aMSb35w5gsvRAIkXLlTD5ilKiaVY2BIqLdnmssWYWUHweGrj1gvdKlco4gXaQrHknO6kPZZww1Sp5zwlxyenrKQRENGZVnNWDPePRzZ+D3r28daVZ9iGKdAoHfihWqwAjzmY9uasYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_015EKvimpumJLXZ7BwFikeVK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1032"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01EAqcRjnNn37Lv7ovEzFwgp",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Umtausch falsche Größe geliefert Rücksendung",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1348,
+        "output_tokens": 228,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1248.5,
+      "prompt_sha256": "1044fac99930469f2b2080dbfe62d794cd1205bedc1229143124613589e0ec2b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSrwkKEAgUGAI4AUIIdGhpbmtpbmcSDBCD83Q+t4t9miWk6RoMnNQ0fF6tfHOSi+6FIjClMLBx0N37wn37Sio4GTJqItDuwvYxWEOj+hfzq3cgsEcnukSg3mf0bizse78zpIUqzAh1HTYwpMoSIBgu0XCslDrB6PsQMtr8R8mLLtYdan23I0urEGKOQKKTAEiUTcsiojIxIfvh1oPpeS6E/qGWcvVxdaxY20LwQwo9+TWIHptKvM5T4WCgU4dJ1y+wq9tB14uevqLrdEEfaHc77srKnciubkwA374qZYVIKyFiW4z2jgNIftZWJjYTmdqG62syV0XrMTIdsArVMhiJvtr2FYVIK9203tEK1v6tFn4hs/6qrPy8hArl0Ns0HS2dfe3lC/EFpFblwvzmbngc+QHoO7dlCRAz8uX6W451XcparPQws23vOA2KvYVQ2ZVIhA4TY5KhjC/5aXCBsgFmU4LV3m18TZDek5/S//yGLAOwrJwRLyIYvDw5BCy+wNYkpNmKiVFVVQyZHA/4epW+d3AXKzOUioM589QLew76o2pf8PDJkpCwXEAZTCoJ8ZpdIgZ5NBFGO3hcyKImGJiDfYWxdB2wS+SdMXHaZ02a+TIXxOtUDIW1mjavJePxfiFApEDeGL/6emnQqcvP1I/uzXGNthVLwFrz1XJkoO4vXIQRG9QAI0D/b1FAqPVc6GiY8qWWIDHFUkI8yV3hPV5d3v4lX5UT6pjdAdLlrpyexZM/mxHgzpXMey1i4ehSyKg+dR+MGyg5XNE8q6FWgOFf4hndjhjfjr4fugUcdda8kbov/Xdt46tX33OJ/+t73dWp8SvMoahMroRWMlvIQzzYERKNauk+tYUqGPCUzb4zj0CL6HQ7u+LxylLnNDAYtLDNaCx7gRHf0cnjt4gFgvzr+7UtdLP6eVoSk5BoBtX6+K/Rj/z4bG1Tmw7HThBeAiJCGP8LUentXicOa8LNUu/3er6G1VjvvC/H4z3Zfdv5VM4gyqWYgmIQKJZOS5f7dlc9vFZyfSG93D2ZT9C+/GEl4UHFIUefI3N2sOBzA75io50QU2AhT4S56BBAquAaVnRqgQ8DXg6nMjkCqtwwRR5wgfnOpt69+0TBuTA4c77WwTriL4IX44Bvit4qNFfywfN2du5ebrodVvdEozHg6/9ezZVwyzZ4eWMpJJ05+94V9J3PoLaFwUUQDBLw8q+sY2GQ7tJVbXjCJip1iwFKYLIKnIuHKAAHw5J+R99Jry8GWLi/JSdA0eJ5rc3ULV/ToIsqT7x1By67/sETzEVC5Bbp/bK17G1Ncm47kgNFuHUQVDtcpXLuf0iRE+uG2Zwpg9v/edK0SnXkksF9cDJI5W5nQ6HIznEavCJkCk0wDi4ycsupNRYTIbjGxLPin6cZlm9HmcGtl4gL+igKybxS40NE6l2nhezabC4ikqpl2piDH5o5zlceUvncXKnEpv35JBB5EQMslIo8SHNYdUkf2CPevSi/Kuxw3rDR4BIBD0inq8u0jMiu5YhZO3cWWrYuyr7UuzxZKk6ffev6TYSl5NwDP7/4Q47cnN8G3uHNi73Evi+kFmLb+N7FhmyLdpc/2up0YhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01WezE8fZuoxUaneBvchkrqv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Not escalating; drafting reply instead."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2239,
+        "output_tokens": 222,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1539.6,
+      "prompt_sha256": "e2560271d5e5640697dbbe100a011f812fc3d92ef58750571fe14d5fd7b1302c"
+    }
+  ]
+}

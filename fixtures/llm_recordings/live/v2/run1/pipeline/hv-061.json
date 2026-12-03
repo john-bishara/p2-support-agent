@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-061",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 236,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 486.5,
+    "prompt_sha256": "aa6224fcd0e4e028340fa6bdfc1a08d1c3682116dd0a3844493c355db6ca83df"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 482,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 524.2,
+    "prompt_sha256": "d12c75b230f0939e1ca6ce75164d885cb013f3ff80d6d2c6d98f64f8c7208ea7"
+  },
+  "draft": {
+    "raw": "```json\n{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Ich habe Bestellung #1007 geprüft. Die Rücksendung mit der Sendungsnummer BL4410073091 (Beispiel Logistik) wurde am 05.11.2026 zugestellt. Der Rucksack Tag 25L kostet 69,00 € und die Trinkflasche Edelstahl 1L kostet 30,00 €, der Gesamtbetrag der Bestellung liegt bei 99,00 € (Versand: 0,00 €).\\n\\nDie Differenz von 30,00 € entspricht dem Preis der Trinkflasche. Ich habe deshalb eine Prüfung der Erstattung für die Trinkflasche angestoßen. Bitte beachten Sie: Erstattungen werden nach Prüfung der Rücksendung von einem Mitarbeiter freigegeben, und es wird nichts automatisch ausgezahlt. Eine Zusage über den Betrag oder den Zeitpunkt der Gutschrift kann ich daher noch nicht machen. Sobald die Prüfung abgeschlossen ist, erhalten Sie eine Nachricht von uns.\\n\\nFalls Sie zu dem Zustand der Trinkflasche bei der Rücksendung Angaben machen können, senden Sie uns diese bitte gern zu.\\n\\nViele Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1007\", \"amount_eur\": 30}]}\n```",
+    "usage": {
+      "input_tokens": 1430,
+      "output_tokens": 1108,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5462.2,
+    "prompt_sha256": "e387a14f1ed7a824534124c206ced7aff8401e7447a757500781a903cc665088"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-003",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 235,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 469.0,
+    "prompt_sha256": "141d1da3eecbcca48dd96c97fc400a77521dbb5f180f8126b61932c370cad613"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 481,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 542.5,
+    "prompt_sha256": "7addd932049d993b7ed6f693ce8eba40cc24bb346450e5bfdf4822538114b927"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1046 (Fleecejacke Wald / Forest Fleece Jacket).\\n\\nOur records show that the order was shipped on 24 November and was estimated to be delivered on 27 November. It is not yet recorded as delivered. The shipment is with our carrier, Beispiel Logistik, under tracking ID BL4410463598.\\n\\nI am sorry for the delay and understand your frustration. We will ask Beispiel Logistik to investigate the current status of this parcel. Once we have their answer, we will contact you at the email address on your order.\\n\\nIf the parcel cannot be traced, we will review the options with you, such as a replacement or a refund. Any refund is checked and approved by our team before it is paid out to your original payment method.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1222,
+      "output_tokens": 884,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4820.6,
+    "prompt_sha256": "ddbec1847ab6913c70716679e379f275b57708f663656b5f739fab5ceca860cc"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Will ask Beispiel Logistik to investigate the current status of the parcel\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Will contact the customer by email at the address on the order once the carrier answers\", \"supported\": true, \"evidence\": \"customer: email: [EMAIL]\"}, {\"claim\": \"If the parcel cannot be traced, will review options with the customer, such as a replacement or a refund\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Any refund is checked and approved by the team before it is paid out to the original payment method\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked. Nothing is paid out automatically. Every refund is approved by a person.\"}]}",
+    "usage": {
+      "input_tokens": 1333,
+      "output_tokens": 903,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3842.4,
+    "prompt_sha256": "218b1a27a46c23276b3509c3bc47b8a8afd69621d580fe8db123c7bfe0050a8b"
+  }
+}

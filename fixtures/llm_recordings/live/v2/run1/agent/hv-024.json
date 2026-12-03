@@ -1,0 +1,92 @@
+{
+  "message_id": "hv-024",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 493.5,
+    "prompt_sha256": "a5c2b03329fdddd29df3fda4b519114feb0860ee6b08cd4b9edbdd573943d0c0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2478.6,
+    "prompt_sha256": "c301202f0f5c8e139c1ec67bf226015ebd2a00b7c2cb9380d58b05a6eb8576ef"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS8AUKEAgUGAI4AUIIdGhpbmtpbmcSDJSoNMfT04AIBORQ4xoM89s88eAl9Q58jYFaIjAwL3nSn9Toy+/T647KZAJC77z0hR/g5J5r400/UL/5yt9nVd8U1qEMd18rhxhE0ekqjQULxnk7gVnzFGyJc92EpKD3Uw/FXUQfV+nyhkOG5KSNSvTPZgVIF9I2+tnWe0cDuxnLSMArFVdj5fXw65FUOBetAIXv4Tivn58Pc/CZLTX+hIPxsIxUZGtNZbO87+eQoFrkyyEbYyyqHz+wfGJKj3fnFmcQ6dYtMpXyA+2pYy2bb5cVYP8Y88WKNQuC0QTIPcQ1B6QMM5kcGZ109kURhkC6Y+zMmhcTbuzX+s4cs8m55WFPe+9chsSkJYVSkSmO6fgRZvJXBLeghZjpJprHFaX367LZ/3mH2gPol+pIyHU/Cr0R5I7VtsDH0ihJAlH0Qfz2WzrJFWlkZwxhygdmB0D693JM+74eGTEkMx/iMbuU6Lbju+b04qVdzw8V1pNHl6non/PSp2MfywGR+wQoXlgOQX8jl0FFgEg43EMcJjBb5mb4d5sHYd4sWIfT5KHrA3iwy121Kiq+eolLh5ZlU2hlGDn61RnJglJ5nDpiu8Glxd1SImgksouJu1pdV0YgbZnuzfZWRPkVwOl/uTbJwLEum34xfU45a0shxrG5A1IW9JwOdY/GbtO6VeAElXPLlQYr+tjcUmCMaNNJRDIjSMd6jiOG/cpHNg+8msHqiBgc4aKK6f43Aap/UFzYWgi3iErWabg8pTPXUrj9s8C9ByT1xUthV8+djd3bN0W3vnTutosFieuuaCAmjxHMtkIVCR9hJUerrmz1E5JeUzHVHRXxPYf+Og4T+ikCPwVXH4ftzvQLagRml3yqDHj4AnbTxvJXBvblGwKZ6YFbM0UwWlgHLjZVolKFsIijtik7zzxoxIhEbASlhNH5VUyqJQ7G6lzaGGZx9+EndSCujInPvLcuP0TRyeenDq7b1ge9ExgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_017zYUfYBZMhSEr2doBWyarJ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1021"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01Lq7szhrZVGCzopYe32iaid",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy unopened item refund timeline return label"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1323,
+        "output_tokens": 159,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1044.9,
+      "prompt_sha256": "05ac9956192fe2e6301cd3b465495f403dc2d6a32b3be7cb12818ca289973a04"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for contacting us about order #1021 (Trekkingzelt Alpin 2P, SKU BO-TENT-002, EUR 129.90). Unused, complete items can be returned within 30 days of delivery. The order was delivered on 10 November 2026.\\n\\nTo start the return, our service team will review your request. Once it is approved, you will receive a return label. Returns within Germany are free of charge for you.\\n\\nPlease send the tent back in its original, unopened packaging and complete. After the returned item has been checked, the refund goes back to your original payment method. Refunds are approved by a member of our team, so there is no automatic payout. I cannot give you an exact payout date from here, but we will let you know once the return has been checked.\\n\\nBest regards,\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1021\"}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2040,
+        "output_tokens": 718,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3409.8,
+      "prompt_sha256": "863e9fad706940a2824ac802f06b960745cc5e378c8e6951972f4e37e150d893"
+    }
+  ]
+}

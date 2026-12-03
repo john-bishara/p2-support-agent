@@ -1,0 +1,117 @@
+{
+  "message_id": "hv-059",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 450,
+      "output_tokens": 77,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 903.9,
+    "prompt_sha256": "05cd907409033fe34f6107178d3c5effe2b00a2ad2b8aa5f61b00173183813e8"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 696,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 585.4,
+    "prompt_sha256": "864f032b5c417a7202afae642f02e7c58d36a89b7fb015042212c3464470ea15"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSswcKEAgUGAI4AUIIdGhpbmtpbmcSDO0yU4TxprG/RbYWuhoMIO2dKWfSy06d4RfNIjBfL+kyx3eWwqa2wxlnfWKcw9tIb+gK+bCtBqZh1ys82JswQbxz/BSg87Fn1bY/Amwq0AZl59OrhExZmvgFFbfSvFWxX/u7SWwuwVsAFBozJ5U/s3Wsz++LHWDhM/fp3zb9qwXQGLK5aL74E389jqaEkRLHcxgCqb297KdbPHzi7apoq8QQhstoD6Nh9eV5Bh16/AHTE632Djc9ti60JxMLT9jMwFwiof5f1AskGhcqZUOsQp9KKWxGhBi07Pip7T3wepFHfo5Jzs3YhqmGqV6EIpdJOmn4SpVRoD0meXxECIl/BOz4qDOF430/oafDzLUVYW0Xeg7Eg6Qy/q0HLer3h1g3/oukpN4Q0PSFdxRZs2JUkAPFZTxm9a4ndAefZ3VVIjsdikFS7mvl5DyXvf4wJdWBrJy+pqXUpZ2fuuevXrwJXjuFcC1ZYLZwPdLzoVMUi3unvPFq6N7W2FSTSlSzPaKvHo0uvh6ilB15oE1ar+9wezInB7gTvf6K+DoAktEmyD59r7nGUA4thk+VWgswL+fZZ++dqYLn+4Q9uqT1qsCxf7xLhsEfILH5U8IFfBUNC9jcppTsO+uCE/RN6dir5JROlUE/ODX07g8m9gai3DjJXLLafVc3NDU/38Z5YExvmryg93hlIUssyO5vE6NGFwrJSkc74/JTelwuWeILd2juwDv2IcGA4l64HSXukVK5HghnlFFrwWuQtn2g6HCR1SiHYGrPTfH9tCi8EJYmi7EEVrr/vDEv7NBrLX3TokCHRfmUOhkxsKYC++3HEFStj4dNsMAmBeNkCk6J45F/KELxieAoF8D+Vd4RkBQ8byLukB9hJnYg0zaMeuibhjnICYF9dEziueiWiVYabY7Khb+MhR0TJwcViQGu4u7+cdXC/y+oiVUv9Bs5cBmSjxS6uF+pha/oRyeFvmf90nB3CpeLOwq4trH7uFB5+qtDkH98l30mrpoHrkr/U+C48nv50tZUqLxueK5oTpya+qoB1ffRopkoVzxn4FlX4Jl72+UFGGn0i21FtWjGbXDCwlhPmP5oLelVQn8DcRjIWla+DaVmf3T/payMNzFpRbuvdgCrYzYXyVqkC/p26CcLR8WLmVqpYpSzXiDhGp7wUAliKEPhP0PYiW0l4bH7rN7oNps2RUQa8+5thSyPFFk/MhVOWwNFEV9ZN2DNN28MEKR8Ik5efxgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01941oiwAQi7g9hXsHCyc7vW",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1034"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1573,
+        "output_tokens": 170,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1256.2,
+      "prompt_sha256": "8c7deac1a255b97c0fb0d8c54a45661d1f7e03e3c3c98725708843be15e117d1"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSqgsKEAgUGAI4AUIIdGhpbmtpbmcSDEuhfDghuxn0GLbIthoM952eTmjWqLvp0eUuIjDwJ7jBW9OoVI6HcNQDre+DDdcN/fjujT9rIsNtVg6TeQit04GdMpL7vMv5JGGe6AIqxwrg3+g4c5KgAvy4UDRn+lMSl6/GGf3jzjObzXCMrs3pFWAkAB8Fa7GvV3VuwSshUjpDRZw4iq+sotWF04kDOtq0IKgVQMDcSiMKT8w2n0/DRsudFaDnHtG5uSlfAbjWIkG6080X9oTZn7bxE8mdg+v19dYHYT+5GyOtRNlyQHs4wsr/2+cdveqczsjDts6MmhVqPzWrVc4FPUBjr1/9RrmezLNlCbIhGwFB7WnRZLKu+e8vF5kr7gvbCHuzlfdq5pLZNV0hG0LeVZsNB/fdlQdVka1ewKPRUusfNSRYw13cgi8jXJuyCDkuFUgyKvconYMqMfRAptaszW+DKOp+HKNQTe4gCNDvI8e5lWsEJlVaPD6EG0tq0niDHHJzQ1OKUkoR6w0n39u8JEYjuwKljCjD+gC8NogYH6EC81Zdz4g+wEiWLM1sAV8f0Xc6PC88hvSD2KxGY4RiQ9ytV4nQ9wqIYJc3ZFuCs8OFbXvYc+IFw3mPLw7nWYFt1LDDz1ywiMyNp4kXFknLvdsVftmpQxfZxXr9kOFT2/n1FGCbIbuk5Oxw1vrlhNRB3aAzh2vEai8F7/RLGfpeBUc0fiIjehMf98xpPYjaoCnL+oHx0KgGr14dcUf84h3pvzZmVvART6/jIbh9+7uZYeEP8/JRCzD62dOgz30JzxyieScc2rHyqKdEw6+j4rr1Z8PU23M7Y0uLmMoKVA/nR/+/SXejxLx/cwife3qdZ+HGVXMP8wWiPi+ivYVUgdmj4mm/HUgCszugtY4cm9Je72ZzD9FvkwqfeyEF87qBYCVME0F/5AJoH6xR8BxYXCIQvjk0G6bhIvqlyEVwNXs50z5ZvpD/WNREqnj8mDe4gN9Iiw5BMrSNNFf/X2PY0rMRe1z07GseHerZui6quoHfIs7Ua7a97BqAkffEQl5Jg5fhGyufwKN/49mXrv/H4g4th0a/C0feX22t4tcN3nyw9MtjtrVnUDj5zzs8OrJNp/Vch08ucSWQK36DTDcSxoiDyLt27W7tQIpRGhM8cuDIJliCGJFzAbGp0ebATb/zQOiHy+7363923CfiIBRYFmDHwWKw3WIRHoT2U16lVV+2pMhOU579gkF0/Ne/UgIL7Rmbf0zcp+wHBmq3RZFJbeiPCRB8HOjSKqTW1KqoEE0DW45YtblmOlm9XsJYP/n1/ec3qigWiqeu0N46CjMtiKnOE8ti3jwQyrPuw9ozlI7c5UvJvQevJN13gufGsGJVHNe/3z47aQp5mWINrXP+moBOgrHvuJQO8Kc+XIuIAQWIA5c8KgD6+KOVcmC/oZMFxRDWDwQES7afN6Zk2ku6wLPNrHu7sl9lG9tj8P5fCyYlrEeZd97fwI6CjWxA9VCuVkkEQpekuOHIy66Gq9rdImvUquNk/Z/0yUHDLU1JY2vzZ9zt18QcTW+uSi09gF3Sk+en6YkwCvziaNLZze0WPSbUTkvWw+kFMzrvyl9csqJj3Z0tKYWBeCyPj9fqBM3dxLzcYOAVDI/rHhd/cQzLuVtBZ/adIrikgQN6MBlUDP/sNF3A6OjQHVGPQF6MghZJFKuj+Wc+1R6nPENpKgqSovWqyw6ymKMPQLcpmh5VWPbXSOGQTaEYNaO61EqM8NXvBfheWQ4nHhk0TESNHy25qwa3lUdxCzs3ZvGpafvopgnzk+K+YPQdNxisB/hJ0gG741o2aj7EjPcHU5kQEsDej7F8TtGJP2UF42Ivq8tdo6ZpQgIBTEW51XKKkx3p3dL9mnJmcVRiwe+iCGLYYygOEr77OHhbrB/c63MS3NDYfuYPGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018voCXvhNN2vn3kgBUwhkJ5",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-POLE-016"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1990,
+        "output_tokens": 313,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1858.8,
+      "prompt_sha256": "24decb1b3eaeb5c2605cd0f6626e6dace48d4307fefbe73f765ce0291a540c77"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSsA0KEAgUGAI4AUIIdGhpbmtpbmcSDDyjqZSbUiUTjHcoJRoMfhCefzLWsGuFIez0IjCq+cWdA9up/LgnXQwDO4NrSDsI3QFDJTFMHFVdHb/RkUISs2vUumxXKgpDFM1FBREqzQx1GsmzeWSIA8/4BkYxJ0n3nE+3Sv0JOMGfkQ8RzsfKWupDfkTqrNfpANyTwZ5YYxzixHIJtbzTZ15m9Iuz/804c4F5WOY4cG9zEn6SB0mZMT+B6yAU5MogdgVoUWzniX5CAIu+ppJm4WBfSIWtU02/aYHAAlHAoAzsmgbrSynhv/0WwjFym1Yf8hTPrKexXa64y19Y2wspi8Jlq1rSV3kEqd7wxuB816DjGcANqnDLN3bWh8GdutYkj6V89se9MaCu7l93NqXMfaidNrQJvyg37DtewCtVTJp1Gw++335Yn/BPK7y7SRw5Eej9XfMQ7/NN4HaFZ0iegg3yWrmLrgs730Z/F6axka/Rm+ThWMgAaxCYpxWRAdnw/83cc5HAfBLqzhdYYj3HXA7zNNIbA+KnYsU7qikPyE0rv6dQ+qo6K1mkB4kXn9L9mGXlCwfUmn8uq4tQXvWsQjXguv53eQwci4wnTCF7dG2ZmLrNC7PE4iJ5KUWXd9ybY0t7cZBNln13Q5oQg0A04tQ8Bmk72ClJKuAHzPg7k3KG4RlIjYZL2r98k+PYxTyOLUk5HdoqUQiuyGOQUMjBH/rMpvIajUGEd+ndq2y1HHn2qwkguAmVU8Lgy9DfDKXHqdYPE9yNxgNSfZWBdMj3i6kNfi2E5TlPgZJEXkiCZZTK1IO10JQUqaBBU5SB6Oax6ArN6uLOzwoXoAbia3eEtnPCi4Bzuf/Qgqsecq0Elw7yXwK6bXp/UAGXbiN7sSznhmgqPIBnBPWGZdCzQ2Rh5x9Z0tgH6T3OUyTi+32V6Fy49m5mbo9tbDU4PSXVaowEGSKH7Q9u5xNNzPo2QBSTnMDq2zAertUZ1chYhFNEwUWCM/vjT021Fj6dKQ4U6J5La7o076YYCmKBcNoVaxFsuJ0idfBVGwdWPU7ktOjxUgSXsZbvS9ML97U7nwweSlobDelzyilyXrPO+5MWQJgTEw0MwCrZmfaRJ9ZDP/TlHGHrJprJlQjQhkm8+gJfvqw9fTH0uQz6bfwgVRHM3SbNC9geUp/GiAet0l9QPCGG7zu+rz7nufuG4w2BtDhYODBO56XPOcCP/JTx1tx2gzXrwVBWYXviW0BPwX0JYtzVfwXgjnT/oxcdmXIQWaD2Flf/YNZIHtuOgCBxPAdDrlswKHL4B3KkNfDOFdSm5FAgRU3OYT99osvTCeWTjg9RVvJ7PVyRxT4mGGGaa0AOy+3Gd7eGeJoYuzzPpOszSvuv6i/zjo6MtnN9DbYJ25wKhR9O1LkS98aNNYuYfH3+Mipz9kTodFAmrQOfjfF1GynPPnFYPIMqWokXdJXjx7APpyAlHQWPsFly7nd2A7HsvpTmdS4k7H44Zwy6NJXOgUd+r7L8HqQE09Y3Yn9kYWVgs7pWeM5OctO+ePCf3XP3SHpO0fBEh2LCFT3E+AmG6sRkik2y4c7ntfMhczdTrneRt0Sin9qgbLl9ZcKiOSWEUhQWFww7JKa0zuaS+Y2MWlofqb43Na1GZVlk2TkkERgt+n3Z76+7bn+hGeKhMBSqhzXsAp4cYRDIWf59MBXgRhIwm9S7wvOM4aY74DBtF4AQmd6RKIIHbLeFthJPsSeBPTh0k2DzQ7WapWsKfgD3RC+L87T9s4ioPPzflN0YlYA6PNU0nN+RwBrdEB/FFCWODi9VACymQBw8VA/cJjKSQ34pPoxBSrHbv4Z5UtUQK35wpfoxhv9hHLKuI4ogjY4ZS7PunF1QDtVLtZ6ABEluTiVKHO2rF/3SblddsmbC+d4Pvizk6Myb5gB7x56b+8EVjEGaBIqGxSByU5cFVtrTOoqVudduwXcXiE02QzCOB1YyZqT2E7HXf3+Ks/Acvvt6Rrud8tLvbggJq1aYoyYUC2aDcltmxJ37mtxQ52jiDJ5e0edhobi9OO+QjouU/uxGTn6RWnMqxL3qM+TCq5gBFQ3xD8t8BL+SZjqeWiaCGBzwtdjgitKS3KguAed6bg6P5tlysNgSs2Jq2mGcdz9QZ2SJr9BWeFMqpHMYEYEmKjmolN+LOn5zCvRdkZM1AyQeL02IUgEVa2YQe6iSXE2ugfsJ18VZm9JhhVFOLnq7shPHh4aFz1LJBjzab5Nwgh7QC12ksipKvpP33OL3wjt3In+39zV8SIsyGBgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016GSPaunD3STxMd616PHQsZ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether trekking poles exist in a shorter/child size and whether the aluminum poles adjust enough for a 1.35 m child. Tools do not contain length ranges, kids variants, or aluminum pole SKUs (BO-POLE-016 is only the carbon pole). Needs product expert answer. Order 1034 refund already confirmed by customer as received; no refund action proposed."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2439,
+        "output_tokens": 498,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2786.5,
+      "prompt_sha256": "cfcc7941385ecc4d105dbcf8548ca161bed7be953b437f7fc11d097adfec8031"
+    }
+  ]
+}

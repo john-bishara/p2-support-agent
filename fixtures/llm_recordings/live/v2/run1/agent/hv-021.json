@@ -1,0 +1,128 @@
+{
+  "message_id": "hv-021",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 205,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 595.3,
+    "prompt_sha256": "211f30323bc3644030b7da4b6b50673218ae1d6bb9d4faef2676755c44635f62"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 451,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 455.4,
+    "prompt_sha256": "26038bdc36d6746cd27f9d2585c99f45edc8a7c2958f19b7030e304735958b9f"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSyQcKEAgUGAI4AUIIdGhpbmtpbmcSDKAme1TyyEIFUEa3ahoMUY8LjFG6uWyCdti3IjABreAWnBq3cxzGIc5pLQD8DM/qP7kvZW92kxmDCCoo9YhHjr4TkJW6vuHSNIBTjhUq5gYhM2HaiCgQPV/KV7btM057LjJ1tBsW957kJIxC1KRZCPldEB2FCLlMkmE8qodOW1yXZt35HrFYCjqfUjVmOyjGjQWVQAsGbkAu8OEnIZsZnkY+UQmyK5W1AAv5vo278hd6HowyCnm894c6YUdoKC6wLNdenvfbL1RBwO1+CV/WohmXE+Sh2eW3WHBlFgDVx9R7dM7hABaBc4jRefxIF95FeKOKSTD9+tZYlf3aRuRenucJaRwfAuxc3iHDYw920qNcDnUBedOm7m4gpnMs7Rg/vCpD3nAAQCnqLPdxYiOUwQgYyVAgwQ6ExQQ4SB+Oh6JA9r6vVkxNDVeiLGNDAMeCeQMwFYK6K7y47/TzzTgkCM86Jjp0Ljqh1ZfbuJY4kA9/JW3X2KA6KxEMTt5nkScR/senZi9RmQbs6cc8tUt3RrtYjTe94rTwlxw858CpjukiH/UQfYA0l3srkUF3BxwudDcyZ5aREC8LwncbbF2TwkReAFg7LOuiiz2nyJ1dONWUoWddwwxGlVUVisCQyON0CSWg0xwoDb3ikuVxDh2LrgKfh8TPDlf0/T5ab91kq+bdcS66FGauf+TQtgf58ZsTOEv8tRgkbiIgZUHUWn1y5d/D9PJPaXL9Bcxx/xcDGBqOaZDeaRlKE4SRzMIzDAxaodKs2ViEMdVgGpAD6FgLGE/Fn4DJqpMj7cm2XubGFrrnPf1Sosb4tpLj6zyQuCCOSHMbWaMN9RMfQpETLsP/mk27N21kkGiPxaXeW7c/5ebDl1f0eNZmYGrSDiIxnqmXKJgxrm2mtEH8s0vLjEmu//094HMF3Nu/Cc0vBsP6dA2arEeP0BTulSfWCM45CNvrwoxJ4j21fFHKa6DWHM5gWLNkaitzR9uslZ2V/x5w7dEVQACKIMylD9VF3krcLqeYCmzO8xTiEzHSBMrcWew9X2H1/rUj8miq4Oc1Bfy3xEeceiOLqyZo3D1XLehf4ieqevyl/fSdEZTBgR+PxBU+9in5pWsKrzTicVMnuUZ+2H3UxhQ7qUlglfyFQCpppkmHhH7yfVICPu8BAjDjC2bpezWWKGJlUS/Zxit3wz5198pVz74fKwJxkUAIIpY2pKp/+4qLhygcKm1oeP2Y6HwQD6XCXKjvTj8EmFVtWW1KtMbgGV+PDY4YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01AuZPHHxQJum4GXUZrUFob2",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1001"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1328,
+        "output_tokens": 174,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1193.7,
+      "prompt_sha256": "15df5c47107a3bb05a22f523224212fb8759edac828e3ea7adf748f5f40adc0a"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS9wcKEAgUGAI4AUIIdGhpbmtpbmcSDBZEAJhGSnGb/dZb2hoM01TyEpok1XzbOD1vIjAezUh5fdyvhVON9uenlkvwGegFBggX/DRD6KqDW1J5+ngv30x4g5tTaJEDX7TOmicqlAdh5c16T3ErCbg985k66FSd3NA32FJysRT5l3niuRpnKdda6VCBizRrEbNPvuE1hpVsehoIILmRrE/YeqW7zK5VLSPUf2zhp3hr+dM2n6hV2oL4ptUeYae0A9HugiUIS7P/KR0oUHWxhDqxLCgiVomHgKRIpxHX9/CBRNwT3WvSszcvtjkWR6QtqRPgqolTPEKJ6wjGTdOOXeflXkjtB18wwP+m3o2ocbbbrOsE3kcTzdr3J4y/1I57oeVipnr4cOULBP0X6a3ZS/0kDB+asgcYXccuaJkupLg+P3XLvuSUwenH2gkMhMHGK2BpPn4gxSUxUoMxIW1H/sG0L2i+0UQHe+2HrL91XyKGLKAQTd6Bwk0n4nlz9Lt6HgDhLG8HqlojL00clbomeel8N/oPB9h1Lrpzyh6mZ2zSvXVvTUgnd39psqbDPkr64mYLAjNx5tvR1ssew5nxCN41iSywtOy6cMFhAgrbko2Op/ixdjqEUbdshmFU/EeCImuFzP9Yyxew4R7FtOhEIiLbsrkkr5ypQUo/fpstjVQOK2FCMX5cMgFT/dLB47EwNHP651gUJ47en1+AE0me4E+4JZl/cSWDl11MtT+SHovH/zjhPvI/HC6hsH8QNhzQXQRb48PeUJAXNOZiLh+TIy8Kkf2y1SXlD0mb+SRxG+iDdibpYYlBOB0ZHR2VAukRSVExnoFaNA+le84r8Cu7dHIVWzVDWxcFOPzZnwUYUjjNb0oGCETyNL1jd7R3daqVpmf7oTrsvxAI4QMHHH97EoCEtD2ibgC421v35gHaILSbtowHCRzHzQqgu5GNOwwtfX0nblymD0MlgQPBTjTUIJEd9C42FkKJjkmR/4mczyBDcG/Trm+yc8De5B4IjcdkiFW5J4lvaOT4dHqzIb3rHAptfaw442qNcR1Rj5nImJsrKKLHN5avB7D8j7n42C6Ts84jZAEMazm+2wnb8AL7rH+ZKz1E7lmBAvSDlZGOR5H4naDFDhpRKMcamqjeIDAHb80f04AS1DSRDGQpl4F/wJEKxcX+Mur8OgCquYsn2yqyG6gMzPwVD5M3t+7x10SWasrt+I1fXqnXZfSYKjd8g0U6JLZi6f333nCUwF21sg1TYTvrpXvWBOg7pwpvberonN2mFnmZpFn9BUKrrYjgRq4sdcelEiLmyTEsCTHKeIRYWM8yM0ixnyhkh1LPcErRuyBi0fTjKO4KnlW2GAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_019NiFjwPyJCck8HfVMZM2RM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Backpack Rain Cover Tour 45L fit size stock"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1748,
+        "output_tokens": 192,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1219.7,
+      "prompt_sha256": "406a55ff1f463f7fa701a9939f32d33a3ee5530c0820557df1ce2842dd695a38"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSrQsKEAgUGAI4AUIIdGhpbmtpbmcSDP1gb9KNo6Z++ZEoxRoMMhYK4PZg7ofEbzlTIjC0rlfH5Dp5eQhOzX15SyvcTCB6bpVEcfVr1NHLqdqycoLICu2OlI5iv3RHLx8+a2Yqygo1c3FHnx2zuNeSPGJa1irOxRb62+WQUJa2cg13d3kXrc1UH/D/RYYa0nYtEzYv6R3E75eZZWuyG8ber77ilLT8jLYJip6mDSq0je9NtbKjzPWm62T8BBbXKgLJix0qVTAa388OU5bfzbSaPhoF15bR9TrHLbUZoYceD/oPP4OcLBt2IOk9vflIZcfG7iLFnu/QTy88TDSErXmjsFLLXDs/XEbYVsN9ZaTCWivUBgUZOUuQdHRs2GSw87Wtm5xoXn5o0LbZ1+ikzXLgil1xcp3aib5AndG0ydDxazu22bCLsVGJ00BxUT6+AwtCQkxIDG/fQySsWX0XTEuD4wys87J6qPUeWdqaSTq/Mpbve9eb/+KdxEaoaRqz8Gv8vsSuFi6mIDj/tulEVDpxVjNpDqrIxQH7y6ZE7hziAvQqVluJMfLgVPlbI62EhcYe6XdW/usNEMR8llxO1BNPts/MQ5bAEmot0f5n66B4ZjwRVEInNxT7NHAHZJ6Ms/AygZ+u6MITuyPAVTUjdD+70HrSCs3KpyxKsrt+yosfq1b0xqncrH8ODafECQah8EtT+6Z03qmcOHmFPdCGs3rMMuNrCvmiA/tloOr1rN2eBX+JxEEL0sI0SV4WmmOmjqGFmq/OOYAdH+pNFCwFYkl++lF0XdOKAcCOYOW8JdnqdxIJ21pmPwhlGv8ib+7IVjRKXYkB6ZzGJhnzZMoaVW3O88DQBEPiuP4921Gf6V357EtRknsqXf0ieJ+biCWo1hr4lk0N1XgBdsKPXnmnFaC3IvGbIZgeeN/U9BHRU9trF+VmsXoZ887l46MlR1QL75P7IqIUy6R4B11MCZootncaytjmAZMgju1bhbLn4PHgGIKmr255kyO9ErT9QdXXCX+QKCcf71sn/g1e1Mxs6395F2lltUVdrBcSDgqu5k/cyMk7PNsiD1HaDH00NAar3/Oh9c7NkCQcxGLsrppY9v8nleLSOsoSWmB9+v+jwIWfFKxK62bcJhsRSGW/pIAFVClS3O5qlLG2a1NnoOCOSLvDt/zJuPBY5ms89XYEGfOdilBaA1dORlMAYpMI0xTFrJuxznOTu/JiNRU+l4Ti/MxXpHDF34JF7F5si/6AqcnHaotnAnFjPIPOI+dMMTuJ6ZLchKqGOxnooU+GhOVs6iKYXkVwtAURDLzVEh6r8/5VN0z6fmJt90zB4uiMGnIwK5MBVFOi2LmC/8vYKy48y3V6vSxZ8T1XbPxuSRtsEI/d9cT+LPO+i/1auAEtMhVuo+YeCRe0jIWF4UyreUfFEzonCj0R75SaAfosJ2KNeo++bD+EsjEVI0P3WS+RlgM9UcE6i+3+mV1/kSBPO+zjNsBny92yveM4xf6QDexTRPRzN1NUlsuS6ZSRCUG1MH5/aGilYgKhfaQs1LrACzGKSWGwslha0LolPMcZXK+TWrA+VJp7IgM0jI5zIsUhp2PuoijrcHaWZoQyazgnB/NZKbAfZ810HYbrQj7mIcyyHcsn7jRQku8yPgp1HYTSQPMqHRjfBIKnWo4h46o8cOJJkG9Mm5h0HZxtPf3uBUANc/onzX57xXl7cw7reF/mfyYKiVSxaEp9v6F0xzJTOJtUCCP700odRVh2lqvK9tidNTNELBTdXkNLJ+ongffoK9lnscqflEXvV7IeVStTpqr5PG5vzc7TeCv0q9+d5w6z5RhDhP+eov7QJXiFAsofhhFqTl68Thh/4u7YFnnPGY2I3QqVg5gnWft0G7v9uVhDIWK2S9Gtp3Zs7F1uOnCimg8+ntBHZxu4mKTktzze795XlH6VGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XoJdDYon3XZUCmYb2o4iWK",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks whether the Backpack Rain Cover fits the Tour Backpack 45L (order 1001, SKU BO-PACK-008) and whether it is in stock. I could not find the rain cover's SKU or product data with my tools, and the policy search returned nothing on fit or stock. Needs a human to check product compatibility and availability."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FWPznnSaoqMaiyXHqxDLBq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-PACK-008"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2018,
+        "output_tokens": 470,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2422.6,
+      "prompt_sha256": "1033906c7bb9ce16d381449da0aac7094c911ea13e4d79fa8b83e48bb84d52f6"
+    }
+  ]
+}

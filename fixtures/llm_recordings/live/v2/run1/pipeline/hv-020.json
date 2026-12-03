@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-020",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 263,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 519.4,
+    "prompt_sha256": "499b673a3ac34bea784e9b60fad6d18c88747df3643007fbe8f8b2fe22fb0913"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 509,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 533.5,
+    "prompt_sha256": "1bdd6ad9ea2259f5e5e0fce907a8c3ef9258ae1ac7be7c3adc7fbe13f8c6eeb3"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Liebe/r [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir haben Ihre Anfrage zur Bestellung #1036 (Rucksack Kids 15L) erhalten und es tut uns leid, dass der Rucksack für Ihre Tochter zu klein ist.\\n\\nDer Rucksack wurde am 19.11.2026 zugestellt. Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis spätestens 19.12.2026. Voraussetzung ist, dass die Ware unbenutzt und vollständig ist.\\n\\nIhre Rückgabe wird nun von unserem Service-Team geprüft. Nach der Prüfung stellen wir Ihnen ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Sobald die Ware bei uns eingegangen und geprüft ist, veranlassen wir die Erstattung des Kaufbetrags von 54,90 EUR.\\n\\nFalls Sie die Größe lieber tauschen möchten, wickeln wir einen Umtausch als Rückgabe und neue Bestellung ab. Sagen Sie uns einfach Bescheid.\\n\\nMit freundlichen Grüßen\\nIhr Beispiel Outdoor Team\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1036\"}, {\"type\": \"refund_request\", \"order_id\": \"1036\", \"amount_eur\": 54.9}]}",
+    "usage": {
+      "input_tokens": 1380,
+      "output_tokens": 997,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4482.0,
+    "prompt_sha256": "b94498e4c340df4ebdc91b2cb4a87fb1e4e63eda9181232bcc7baa4cc45b421a"
+  }
+}

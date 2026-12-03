@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-165",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 168,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 644.3,
+    "prompt_sha256": "bde0bb121e4264df41bf4c1beaa1f1c9576950bc589211d97456683f48f3ee59"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 414,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 545.5,
+    "prompt_sha256": "57742a4efecd6f4ed953cc7436c4f0e9981e04c5ec96864a27221d5e9105611d"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS4gUKEAgUGAI4AUIIdGhpbmtpbmcSDDMFL6F/w9+xpidRuhoMpMdekeHbRydcw0NfIjBwaxh52rfvTBUIuVHhW4i+NC//UJQjH0+YVHVofoVpfJvAwsMHzSdChES2oO5cJ7wq/wQqOUNT/qvI0Enrhxr53DhmyD6EaFffg3yI/guoxUOonuUK0BW3RdlmNqTodynpRUhf334icJaDtbUwFaGRsuVVsJSyxnqTvUIU9Y9/ac8VkgpVKlv8oi0kqoFSPSrhbaadVyJqk80eeNFHlpFNMtX2AkDh2PCUL8pM1HnzHH1qQu4huOO398xlAPEMU7HNEWz5EnPAX1nUlz7XXbd66EdlnkPkfpmJ7qq9WeOjrdO1TwLkx9cA0ph2rL+azQV2ch54api1HNl0fozpQNV+BHwvs9SAvTJDCXUTnSw17zONbEyGMXu99EfKTu/1mc05S2hlJ666Gyaao7N2mBXBDe/NNKNveERCEn/ln7FT5jBYRfmmJXgCVbg0enhmFy4VQyS9F+brOUC+iPRduQdIRzq/geZI+zW7Qc/xONta/vAqRli0E4sUbI7hrSXVLn+Qx5y2wuXBI3agg7EzrKOO2+oTASSZGPpyNDOGBsZZtG9bgPKpXNKSMbQ4a0Imo8H8epYs1CATMMO0LqdLG1ayEUPjN9C1L4rBgL57QYWgXPc38nDI4tyV36V7TnYhvoZ7HzwsABBb6o9KyoV/e0eLrOuCuNaNjNAhvuebRIUrbaF8t+HyhFZZP6qbrYqDR4gP5mu+GgpVLlFrRYtLadBiH/iRoK998nwXmA4sQ/3e2i5HtuN0WffQAr7Y/yOHnYNd5plQmJ6VheO/WcnAVsFENz0r39SPPx78kY7Pf7E/eWMe/pIZZqaka8Eie5F+kj0jXRoImT9DH1MNGZ2TOs6GVFQGiUMZXo/UX+AMAeFIBHJFhYWrDv5+Z1WW8BhDPmH2HY+4yufZcmbJA1FPfI7QUc0YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0192HaKoAp4wf7fTsXemdQej",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1013"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01XBPFcMmfD1YHLTUxoQonTk",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "return policy unused items refund original payment"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1291,
+        "output_tokens": 156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1028.2,
+      "prompt_sha256": "f5dc23b1897c3841fed18c55d9eeecd904ffa95ca7d9210eb75a6ec2b337c686"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. I can help with the return of the Microfibre Towel from order 1013.\\n\\nOrder 1013 was delivered on 24 November 2026. Our return policy allows returns within 30 days of delivery, provided the item is unused and complete. Since you tell us the towel has never been used, it should qualify. Please return the towel in its original, complete condition.\\n\\nOnce the return has been checked, the refund of EUR 19.90 for the towel will go back to your original payment method. Please note that refunds are only issued after the returned item has been received and checked.\\n\\nI will send you the return label for this order shortly. If you have any questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1013\"}, {\"type\": \"refund_request\", \"order_id\": \"1013\", \"amount_eur\": 19.9}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2069,
+        "output_tokens": 713,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3499.4,
+      "prompt_sha256": "56456bb89c6c7c212a472d460f5d4e78bbb74940fdcdfb513dfe6b49b7a84941"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Will accept the return of the Microfibre Towel from order 1013 (within the return window)\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Instructs the customer to return the towel in its original, complete condition\", \"supported\": true, \"evidence\": \"Items must be unused and complete.\"}, {\"claim\": \"Will refund EUR 19.90 for the towel once the return has been checked\", \"supported\": true, \"evidence\": \"items: unit_price_eur: 19.9\"}, {\"claim\": \"Refund will go back to the customer's original payment method after the return is checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Will send the customer a return label for this order shortly\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1265,
+      "output_tokens": 1157,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4878.5,
+    "prompt_sha256": "67aa2b0cf0dee8c46bea159dfc12c5300adfea4ac189791db4aa52509ab38bcb"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-060",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 198,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 459.5,
+    "prompt_sha256": "c4661f0989239874b95ff804448024b15991be3fc644b9f0de1fe1d57796a696"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 444,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 423.7,
+    "prompt_sha256": "8e98f8bafa4c07aca3f353f76bfbf921f7637c04329e09af29b45e73bfca72c8"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message. I can see that order 1018 is marked as returned in our system, and the Kompass Klassik (SKU BO-ACC-026) is linked to it. The order total is EUR 19.80.\\n\\nRefunds are not paid out automatically. Once the return has been checked, a team member reviews and approves the refund, and it goes back to the original payment method. I have submitted a refund request for EUR 19.80 for approval. I can't give you an exact arrival date from my side, because that depends on the approval and on how long your bank takes to post the credit. If you have any questions in the meantime, just reply to this email.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1018\", \"amount_eur\": 19.8}]}",
+    "usage": {
+      "input_tokens": 1153,
+      "output_tokens": 962,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4923.7,
+    "prompt_sha256": "cf81e023ea43566adfd1555e226f8f0e82338d66f35a0f2542674bb3bb415e1f"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Refund will go back to the original payment method\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"A team member will review and approve the refund after the return is checked\", \"supported\": true, \"evidence\": \"Every refund is approved by a person.\"}, {\"claim\": \"A refund request for EUR 19.80 has been submitted for approval\", \"supported\": true, \"evidence\": \"total_eur: 19.8\"}, {\"claim\": \"Customer can ask further questions by replying to this email\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1304,
+      "output_tokens": 859,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3954.5,
+    "prompt_sha256": "c6d9ad3fceb2e264d378e9246ca9fc8c02b008cc41e11df37503d89ecc574aec"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-083",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 170,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1228.1,
+    "prompt_sha256": "91b4cb2f4a0dac04833f9120369ec9330bef72dd89fcf99b0b967e582527dfac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1112.4,
+    "prompt_sha256": "62a51d30b3caa135a9fa2eb839d7b852c0bf42c295811e98bc53395ae33362ff"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for getting in touch about order 1052.\\n\\nYour order contains 2 Campinglaterne (SKU BO-LAMP-028). The order has one tracking number, BL4410523676, with Beispiel Logistik. The system shows one tracking number for the whole order, but it does not show how many parcels were packed or which items are in each one. I therefore cannot confirm from our data whether both lanterns are in the same parcel.\\n\\nThe order was shipped on 28 November 2026, and the estimated delivery date is 2 December 2026. The status is still \\\"shipped\\\" and there is no delivery confirmation yet.\\n\\nWhen the parcel arrives, please check that you have received both lanterns. If one is missing, reply to this email with the tracking number BL4410523676 and a short description of what you received, and our team will look into it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1135,
+      "output_tokens": 567,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3102.6,
+    "prompt_sha256": "d9e50a3bafd5272788e4c3578b028e5e435f4b21b9aae34177902c000583f51c"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Our team will look into it if one of the two lanterns is missing.\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should reply to this email with tracking number BL4410523676 and a description of what was received if an item is missing.\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1338,
+      "output_tokens": 696,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3696.3,
+    "prompt_sha256": "336f480c2a2ab98cafdfe57391b17f26cf3febab5f4e0f781d3ec9fc06efca4b"
+  }
+}

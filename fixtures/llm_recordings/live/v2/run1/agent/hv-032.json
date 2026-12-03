@@ -1,0 +1,139 @@
+{
+  "message_id": "hv-032",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 244,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 479.7,
+    "prompt_sha256": "5bb0607f55ba83f7e8a0354fd1a4e2072215726ae333e73b279d3a70e8dc8768"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 490,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 455.3,
+    "prompt_sha256": "f69f30378018158de50c67dbc94896e940cf2818bdabb02e0f263646623b07a9"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS6AcKEAgUGAI4AUIIdGhpbmtpbmcSDOAlzSpozySBiK3cORoMbuMFYDErxCsaPMNTIjDypqqjkJY2n2C80XhZv+WKPlSN8lk0XlGfEDg/oG40tQ6FaZWVIMzoLGLyxQXqC9cqhQcwLjhdGmiAzGMsHQN503bZwrs3p0aaL2yh3x9llSFh5kskJJbsFfKiF7AmV0BC6sDljNpuetHyw3JTi+jsvcdHDE2yB/m81ZdXksPlIUUwTGKUMY5v+Z+cIOcbmXY9fWt8qGQgKLBAPZltFmRN8Wsa1kIzBSm6RGB80TUwdFqEz/e6MbBUk7IIoGAJVlFTrPPB7djqKuQWUVQL7dfD5hl/5byZWHANGRc5hKJDF1so/ZTpWlRxB1plfQKHKnog0IGtQo3zlZ27Tr3vf71IrHbPI1raLwKlJ8sVSbUKS+CIrsVJy9WzxA/xSqwGhWPx8cit8e/2nqqZJZpOdWZTnLlbYItgfbXm2nuObFv5R8NhjRBdulh8+A31FEowloWBp9UyCMrceDrbBHGr+NMHD9TQAp9eMSuIc2UbkkSn2RM9++i5R9nLxntL0cE8G0yXvL48hzHdCsvaIT5ESStQgw+IBEGU5V9Lr+AsVPBNPcrU97gkt4a1Nv3UEDoVwTB8+ZfWbRabbGYU0p16CGUglwEoFPK9xAiRUviQpDqDjkRLvrqP/xix95pj5ZOazKNcNZLnMxxeoEcuWKQlS9oP2st46nOiUXGCFz7Pkjpdwdud+/zfnYOuS/gafxQFZMOgKWMlbJ/deTxqEATFrkY8LwydA2WavfRGz7J1H3Is84Ib+5Mwmpg8XM6MAnmYrzLHQMsxbfrqAIDAohIApUpfS6SDygrRTNIZBItJJNogkIxakt/8oK7XS0ggySZE0GN5Bhxh7ixsPIrmaEgi0LuNKNM0tLh7/ZGA91reGImgd0ziXgebRQ1aQmBY52HzaS3upf3TIferXKFrKgIyhRUm+kdb3xv47Sibu0qFdt53joRlaLlr7Eqqly9zaf2FiZhiGXLLE2tWt/SJJoGPNs09rTs6DY4Zyy157Er6aJg7d8JjWY2ushhRUjqQImWMrMfsVkBmkjc/Sn/QZNJys1kawpvJQndqg3XEhYyDm/oWeQGP5Ae8UQJXpzzUbspiEgrmV9dbHv+7z30j8lxARUq+QyixRpYzohj7ku8OEw2fUfokT6C3qQNVWf5hPqDhzL3/PbLIuchNk9rd8XooZwrFB86cf+pGcP7L+aqnQquk3Vzdzgwl7DrXmmeZ7TII0yT9Kk/qA/MWI0wKZ+g01FDjS6xp5Kh8gluy/0qjBq/C2jPOQSTLVkgdGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01TXdM926KEQaeDd1RQ2aYFk",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1042"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_018xoQtzSqPHCyZDbdwnCKqP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Benzinkocher Brennstoff Autobenzin Flug Fluggepäck mitnehmen"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1367,
+        "output_tokens": 266,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1692.3,
+      "prompt_sha256": "fbbb7dbcd64a803a23318e508a76099d216ae3000ec2ae5ce08e105a27621848"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS8gYKEAgUGAI4AUIIdGhpbmtpbmcSDNPlqUR9WlpropuiZBoMv+FFPvrq0+IL1ct/IjAkR70ZFqVxd2keyekzRJ462l/3lXYzrj3zCs293TKQ+D5+KgPdbI9sHvY6TfgANNQqjwYO7/q/OHJ75R4JunsJMAsxpX38zKoPt1BsFLHONaKiexxPyAJRD099s3h0Cq6TS1LCByG/rteirsn5SIWKjZxggREvNDaKLI49Acajne1hga3rRQ0d8AKtnESG3hvG4GvdQDQV6QqGoBQFMnznBn5R26NtNSQhYRE5h5+6hLujdZ1kfXn9AW3P1fUtsWycYCIJsKhUURR4TY36o9KRsDO7BsDAK+M9z7E4kv1qo1mfS7Sr2r8NcN8Ug/AKyP/2xyT6SEUnGpp4DGo/iszP4C5xIZ/VYubBISyNjBUREWt/IO32Az/1fTdoJFcqfmnHjMUNwCuwWmaZOAmVBLvbMotGyUck8WnXv70cefnknb//PGuCQbEd5XxtmwmpVEojh85yCeR59Fi6SFk7G4wW1yicrIFMELyg1Tyhktnsxsxb2p7KhJCxxGzK5NoTf4qanhbDMBKRvhkWtZjgXlyYrSAg7EuhmYTsLqCqV4ZIM0fnlH1AecwjhcsYsLtdEg94i6qrbUk8LUZa7z5t0fd6dUgX0p8nJ0DD6qP67sVR3PL7Ca0sBlbydAXk23/vTaQR6BbXCrmp1wDisircfpogQFI/O6qDsZjjY0tXKBFp2yavyAUcVTCYEpW3GMQgn6dbfX+WRObNQ6Mhd1ZHjIFf8pGqxgw83F7ZgZfUnI6Waz3vUnwbF4RzJh0ynHDP8ITWEuWMtsv5pK2EvTH+BSqtZmsMoT81NL7bKyXs8RKLG3DqOS0k2z7iJeod75zVRiXqPmUhaF9vZWlqQvjz607JeylMEJM0TXU3thlsrTaRJvIYJz0kyISB0aLl1vlI5MBN0qySSTrMSafUmFE1dQXifNAfrQWUroNMtJl/4AQ4RzgABCizV3Dq5JymBu6Ldzuf4u03w2FEblVYpPo2WmfZAJq7s8bh0BOHtnCGtnNQPL6WsArRa1w7XqD4L0K4I6n++NYMoGg1yW6cay+Sz3hNGFkwQU6lgEhrn8W+0tyAIiSsvLsIZVSMS8kSHirQvVksQS9HcePzqQWqpbQQkgahrOQYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01WqM5g6bixvFfq2yo5mgs54",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "sku": "BO-STOVE-020"
+          },
+          "name": "get_product",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01DnzDYcTKGstvrfcmZhjFVA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Kocher Brennstoff Flugreise Gas Benzin"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1938,
+        "output_tokens": 195,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1229.1,
+      "prompt_sha256": "71606ee61247542b2068f23603a2f1372ca9d4c89da75cbdc279db499ac2973f"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01JW2M8N4yEQ8TLFt3MQFG8h",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks which fuels the Benzinkocher Expedition (BO-STOVE-020, order #1042) accepts, incl. regular car petrol, and whether the empty stove may be carried in hold luggage on a flight. Product data only says 'Mehrstoffkocher' without a fuel list, and policy search returned no relevant documents. Needs human answer."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2336,
+        "output_tokens": 490,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2793.5,
+      "prompt_sha256": "3912093d8f01eb5aa431bcda2e1d583acb1d9c711cab1be22e299d442431627f"
+    }
+  ]
+}

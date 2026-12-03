@@ -1,0 +1,117 @@
+{
+  "message_id": "hv-148",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 116,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 967.2,
+    "prompt_sha256": "f4598f9d8c014760295bf3ed7bd5202f0e81ca66d4fd645da30ed9925b76afc3"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 40,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 566.9,
+    "prompt_sha256": "990df75b174fdd49a13b3f3ea220d52887e7d6202cf62223ae18092bcba434f8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSqwYKEAgUGAI4AUIIdGhpbmtpbmcSDHOPTqvypfCruPdeNRoMkj4zOwO+w0VN5EVsIjBTFZ6rj5iFPTGVtVpOqD0O+J/HInWXEg9qEbA0rD//X8e8G/TniJmezKPVJOXaEWAqyAVf1VKjheOktcjoHOsPX+OycS/xmJa4zd64Fn+O+PZreeiHi1fftQfD/qrHV0pIl/I/uD2hQYRWFz70OGUBCR0jSAJ6mZROX7Zpe6/yDiKoWc0ehnowBA0GsgRgHhubiZxQEqyTYtaW2poFrTs3RKNih+jhGCGihN1HXH+TTnDecPNaXkptxBk1LtLmz4BCF7wE6wXeZh5SWvZDTqHjidpO8f97o12vgNY8/ZjZhstWlb6sNVr5PlLcvsSOfwzjvP+/LseWqIS+rrrJLhsyk1dnXKmckOSKEB/dd2HrYY9Qc4FXwVJmRBaZysuve0zmt+2o+mkG7FRw/Hodi95Dy07Q+FkGImhFepB/noqyRC6HWb2eojF+6ZyTsSL9ddsab6GtevXTx8OawO0VGwz2pAij4lYBv0ojgJafHGgmtQFyEWJKJA05pc9XLgb9cS3zHm7kvOs1iIAmAqmFc3uRSFe7950coswweP5zlQpqd8erfP71TZSh0JZizsQQXnpSJzsU6v9ff5lcrsZsaEyhyd/U+hf4kvIABt/WAq3h0g2KvS5juk/jPMuCV0wsR/sHYzBnxbmDKNX/up9rUz0i2b/UKkejjDLusKIrGDxSA184PayElVZhqBcBXuCBvKmvmTWLEL67AIqKb84hINM/r/hvVd/f3TJUsm7YyiWCiyZTP3535Rs9OvaDIisqxIskzsHaNQfCm+jaYDiyyHVtWIP+NPgoh6CnuYY0ShK+zTlUOHxXZxTOvBeW+OjoFMTZQSGPwz3NObxSt0VQY71HV+Sf4QkT89GBPBFjnfHUMsij6+32x1+Q7qwyqdbPRFSTazpdzH/sKU6XVOFoFtlE5j2QJC7zckYInAYx52LACS5o6eAALKTdWbKmrm3LJyyK6MJ5gGM9H51LPT/xPC/ZcghokkgyEJbN+M56mGtTOVTbUKeE460VS7ucGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NZP5QQQurksae99dAdhfTE",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "unsolicited parcel received without ordering return costs"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1337,
+        "output_tokens": 138,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1045.0,
+      "prompt_sha256": "2a1157da6d9fa03d9dd87153397510fe050ca09b156fea585d55e04671e1b1c8"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSyAgKEAgUGAI4AUIIdGhpbmtpbmcSDFvYQMrt26Ud6qPSrBoM/s+c+r+aLFty/3dSIjAx2unKc+ToFAGF5SlhWqlSu57VTZt921gsfwuqZ6TrvLRIHwJmepBxdVw6i2WogtIq5Qf3HANZrHV5e8asccHQFqCo87vyL99+SR1+QqM88UFsd+DFinzPgmtvINABsmLCm+sSuV3+mo4p/qFiTXvh2q7kChch744Gg3B//s7WnkkFNXjHZG24L4k2Vfk1Q9zXXqqWxKuiQ86SMmcZAKlANQjwlcijzbgrjE6S2D2X0Mdsv9CDfnhiJu+e6ggcoMQo/ZocN43DK/a4gPzzVpeTmnZKNPeZTcIKnPVd/ZwoKOrpAgHlhoI87avzYHYEnMbDfOOOTQABh4a0wE2Omv3nhPcYswP8KMap6kmndxSIdtF3JnZEE/38UzyZnF8TEvzgOjbjUBXApM0THIpmLZVsO1JP5xhru78RKaFZI+DA1P436Zn432yS43zzEcxe2XzjOsjhoQ/GnggCZqPzIcCwS/icztVWCMSM1/Scw8GGm09YATAlilzDcZfGd3WyCOxbpfLkiWpRLIbzizf3WRpUlZYOKbXoKQnwVBHI2eX28tLbeTxGWlPZ0XsZNYs2Pqdw+nOizeC4/ymVvqpxr0GQogR22fau9ipdlLn/OWYB6fThAiMViy0bklqe1VGCOOD5aikH+TGxuOGBgsK57Vyk39WftkdHEHVNMQ/XIpyQ+JF4Xn343YWtWhFX7t7nrTPBNKaSaDkerBr51aHepe4Gj3eucoz9uebzCVk0o9wyeYERNsNl+2kP27wgmJ9ArCa13zOxM8Fbvem/2onm7Q7iyhfjq9Rl37EJEVjEEXiguZmKMx9KgWov/AuOsNdMsnXlNdPKDbSes8iDh8LiTHhAKI5Rm8AR3HTWiWlH3oh8B3aiAQHEmwFzl/Xbb3Sce45S6Y7wRPrqIHHWjTE1bm026DsfRoO+vdXeASS05m3JJyBy/I4q1KtCTt8DMDUVs5OINEGhaMbgSyniRH9M6w99Kehl6pKgOtyrU0W0pGsyiVAvBtc3hQx+/zupn87VBCzrAmf2+nHEY+U6ms7T7n1mgEjCCUu4q8drCYtVd2NNxDh75HfO0ACDjcfkT+UJ6cTM/Vlg/9A0H67V0c19UQ99tYkcK0cjKLTciJQqwmQpZBEc4Ur3uoVEjvYQkeg7T5/y4N/LOgLSbh0KVtVa2qQcQ+A1OK+t2PmSPpupInJlISkEWrO8tU9MWlwn0polCdbPsUd14x6jLU9FVmwr6eKtRF5BOl2joccuYHqF04t0QSqhLEqp53392ltAY9LfkbqZz4KuXYaZbiqMnjKXNwMSls0RF7oJPEZ0dv+cE2BNgyNbSG/L5VLH7qM3s3eXwccdvqli/n/T5fkGg6d2Md+SGSJIK9HETA3d1SE3SXk2aGB1QzRZpG9uGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01F2KNGz1GWJVpKUee95oFRj",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "wrong delivery or item not ordered, return shipping paid by"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1725,
+        "output_tokens": 214,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1558.1,
+      "prompt_sha256": "ff63c9d9bcc44e38c44cdb7d88f14c3e15824911ebfd528fb91b40f513f2418a"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS0gsKEAgUGAI4AUIIdGhpbmtpbmcSDJWCj6bIzAd5zV6u5BoMCUQPUXfG4Cv6tms7IjDFA8imrEi+dkjdvIvVOCV9DrwFkZ4k8cgiDirqxmLE11jrqSRxoDHZ924R0HDt1B8q7woqPGpw822TQSn1Zwlr4xX2AcRHSa5aF2rfPwtjPm+sC6Vna8nsYC8wSRdG/Xvbg17YfClYYKuEYilIJ9ITZoCiIbOgdSlCry+eldb0vfefo5egRL7oV8AlnPJ0vF+oAslYysyL3nQhirMB0Hc1yz7BNzsshEt6kX69g1txlt5yl85cgAXbSNqQ3R3PfaOyX2oVVlebQYmh7SwcO7arjJu44v6HN4HzLNfEtJFD7pnYxm8Fvgun0+Z8JtCQ9RgDpe8lvOGSqg6/Oc9K+p7BqQacRGKBE8014KbTxcoWS0Qhwk1dYWl3EmTF62XbhOmdfbEdSIODEyFHwShUP8JMfbGewm0QHYEKO73kBRt3uw8roJ5jA5+i+f9MTxEPEWkJSpeeRJum0qpK7UV+qAinhAndLSGJn/im3ANNZdryDMOpOhPPN6Kg5EOVR3d4sPHYrGIbG+LR0Mrx0gCimJoEzvL2yNvseHUpiLxTYFs4Jjli9jqbVk8sOzpAaAskIvSt1TXx+nGeQqpa3EwhWtwjK1NOgp1Mm7FlFHiC2C4IscnYx8NGviPYvZ1AnXsTdlfftFUPouGmpkam1ox5JEAyzKEJ4/2Fj6pJvopuoJ8y3AF0zShhUx1agwtv+BPULPV9ZowRyIZDP98mHb9W+Cr9Nr4M4VdWRhIKF3Xb7caSpSVsM9ZVP3oieviTBSO8D50R//mA8MnAA0msKDoBn0I6i8t4DCLGIeAdEfZX8FYfsU57+2jqdF+G7Fzafxd+BEmNuQKMtncHyr2TuDxYNieKlAwx3NqB9V3q9X4h8P/78L0IQEOXRzAMm+7US2pzpA39KTwX2PnwY2saSMVSyRsDD66T3EgIvcunkn1BacnPVB/RPkQ3pDOhrnGzSXwXtYRh7UXz3KEbBEL2WGST0Rv1ztMd2+NNwsfRcB47eXwRFKaHCMb5auIboxYexHJmXzXCqXYKh2/bE5o6+JQjRp32JXcpLO8cvzctv4xD6pTIh1hKn9B8FhTjnUWcDbqYE0RY2vUx0LzJcLxDGIHqulALeIe247iriVgq2pU29cUDnaipF5kl+xY/KH8qOm29epIoNagGeUMxJeY8jfEkNuVdk9wo2QNSfR78YV51h6699JiODILexvfTWKHgNnnEbn+cKiyxE9cP9JslN5k68Y964SYy+M3wkfPcCQ0Pk4fJEWmW2PN/L+HYKLqsuznI+loKcrv01ceR7hGBCS7JCDMvp7oKuddPffVYsUm2BrQstSt1gt/d1zIxw2iIlQRocAWflQEjv+WkDplQUio5vMwxQh00qO7wnNqQReAGu/QnxqQozHOrPvK5AG2eMwqbqhtcuytr5mBSxDq8dr+7TwGDDxWIwAFGbUoLUvy8S4toZVV7DBuuKBQ394GMyLAQP7fFLyoII4CLrhUYYk84o452139fcQVML3Uq1LbmtmYZkKShaBDLOo/3kQIkPgscNgU1I+dgSZ//WvEyXULOCznJxP/zdlLNLb1Yn0JEjnH+Dmv+xBMChmCNIfH5lHAFpjaGznYmuWh4+TUz8YqxcTJCMfko5cBGXfrH/u7RlNU/Fk1En+6c03PACPeAvPI18hK+yYLp9Yj2K0Okkv7kl4D/0m8FngMqahpMLsGWCk6b6HQ/jNek7E8CzDvHimWJuWTEMgj65SH5cpLl2ojmtH4ab55rWSi1J2YSp+hBMNrnxmRDcE/iQNRut7HZm1KebTDGc1PJQQEng4xYjyiy5jaeMGdIo7yI5YXdf8EisgAggrjgmeNdtAMz7dAGCwC3LMPrdP2hI+yJfKTnXW7ZvpZDdKlu78oyQeJ3hEiWIcmQe6olC3swhFaTAEyLvknWoXs//RgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01P8aNYQC9zkx3aATieBfh4U",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer received a parcel addressed to them from Beispiel Outdoor that they did not order. No order ID provided. Policy search found no rules on unsolicited/mistaken parcels or who pays return shipping. Needs human review (possible mis-shipment or fraud case)."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2206,
+        "output_tokens": 411,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2125.2,
+      "prompt_sha256": "54014345d37ee206f9339a46acbebc146de394c7c88fd90865e82e83962096b5"
+    }
+  ]
+}

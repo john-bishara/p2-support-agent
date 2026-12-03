@@ -1,0 +1,129 @@
+{
+  "message_id": "hv-042",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"complaint\"}",
+    "usage": {
+      "input_tokens": 256,
+      "output_tokens": 135,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 1097.9,
+    "prompt_sha256": "e8ce69beb83739b097f6499f355220ee646819b96359c73514b6c922068b2aba"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 502,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.6,
+    "prompt_sha256": "b011d4dbc839ca8dfb6da4a373b2a9e3d26c3965513685ae79588935de131d02"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS9QYKEAgUGAI4AUIIdGhpbmtpbmcSDMx1vH4H1bjxbyHfExoMhUj1pwKKn0U1HUAiIjAZV7O/wqioLviNHLOSazfqJTf+YAC3Kfxk2aKWnRmVWYcZk6IhbrRZ+/bWB7vR15wqkgYAtc/78qENTqIGs+Gjsq9aWC9xBVNaNPk/qvIuu+VKo9som5Kvgg0YWjrLuHgwG2i1HC8TT0jVCTiaE/KDXIT1ZWLTYmGTUndR0muAkAhpHsCwBycLTTH79zHhqo5To1T4xGBmhr0ut5UQTxr5TGEQr523o2LyJulzM1tcmljTHs+fL+KCfvqYfqiAO9u+zsPPVrY6q6rSkVmX4tM6x4mnGAkkVWOjfBdXrQtekMdoED/BN+HEI453JwTnbYz6YVfoOug8U3VhCi7L2ZRvPOQdzBz0+5NDeXLI7Jf0JJg0baxZHWXA7Zv+Vi761M71HJX6gs5Ec+mr9y/Pgamz/JTF7O54L+mgP3tq8KjbxqQEaWrNSDwuPz5ix0uUQk+JVgw90a8n2wMtswBFZ47mrMONyqxk9x1IQnz3pn3Tmwh9NWmNv50lvebkP7GxEQ02+GEvWhuTEY+65HWIrUqAQQGMTLz6EqbEzS+MdiSP6JODblAFnAflNDNTFJ3DVxfrur5VFw6UOPAJgIQh4om5RIKmvYt0JTwmSgUX+TOIYY9ZthUIsDsjhjcdq/yzU9uZ+hROeABCbFsprZK/ksJDu7xYNQiKP2Kk/lQ8uwfEuMVq32O+DBgnZtpFIL2NHvOWY822XEV/FpU+JstKPuXtX36Fna5O4sdsoyHZiFB9v/f1JylczPsRs3DaAwppASVFlccndhiKgxoDuKQLgbHc3/BJwgqlCvHICAu6hm6qahOJO1Ihx4cYZM3AKeimfoaogqxF1SD097HiRnSYagYVNp5DA6E/Y7qszUw670toLKt0r0W+nZPIH3uLHP/Yr6bMbD9NtvWdKAOYme8zITE4VMp7upzixwa5ptFEuBnH4+mTPseQFdfxcsycWNcdXULyAvf7dJCrDwWMxlLsnjW9ihEA+AHs3cVuCdvve8AsDaWl2rCBZqLsFpcsIiYe0Fhr2an+zS424vHP8kYYjvJsD1kLqVQqWF3XDKzuk/cK2iHOITX8ICJpQM21OAs77dLq+21K0sv/PY2lgfBfzSXZTkNemOYYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016AdP5HP9gXSQTw5rMjBgTc",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1003"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01LeAUSdGg8AKT5wTRBN49ds",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Gewährleistung Defekt Reklamation Laterne",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1379,
+        "output_tokens": 241,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1420.7,
+      "prompt_sha256": "b2fc9df6ccfd46b370745d61b8f6fcdba5c577fecde852e73073a0a1b829992d"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS/wYKEAgUGAI4AUIIdGhpbmtpbmcSDGnObAqHT/So100e4RoMZa9Ynvdl3iTXGH5nIjDBxoIL8GRWWSfsP0Ux1iK0GShIwtFsnXx1riry6on/AIoWSXUC0OsTYEvA23v6gCsqnAYVtncIcb6cBoTufyWRJZz2Dne34OchU6IxrjXZm8yVYEWBvua6MMWiBeX1UxsmCJUH7UB7bj/dM1K7C9iAxWTFSl/v1x6mtYKzfZ/TQuPb4NkGtcwv6BNNbuFejFyAPBcSNoVE9P4oo2gBozS1wmrt+Qf+q3zz+ncFFhXAZavBTmmeIfz4V0qUvZ/LrPuv/o9YpeosUgVcRi74/HoYKbpabJc0O+7TdebKjQfVmI7JNF8VIpmFgRSw2QMoPclmTO6wN5I7cw0YxpkLLJ8LjaHeaFg8Ef54iJlXAf6Pm3fYnD57/+ILmJ/bYRxXuJzID/MQ+ehWcPjFdNUa2FpQZm6Ol584uMyUtC1nMAvW/jY+6f7RLtuknFNy79qWimAp3DKC8f+ObhkuWOxDZ5E5KKP0ID4ciyU0d7oT9qo4FchqPi20lQsvjf1tAr4y3g33KrHg2Fa6q0f8SBOJktuw94fA2nKneigesaQLDhpOwq09fArfb77hQSNYuQgyDOlK6i1RQAMjVzVlFtGV/lTIBElbPIF155A7E0Jil1/28nBhiPRnind0CNMhdK2+LJB8fNlrw0SjY8X/1bUqje9QCMjfofQpYHfkSKtXSVQCIBVIQSMoPvLvJ0vCOa5QeuhFNHQ21zMbZek4LWKg4WrU9uI8dhxBKPm2GPFHBuwKsrdoQ1Cks8zQIftwTCQGXcR6adrFXEgArkkVD5W1sy6Xlevk5i/e8ORqztV9/fByB/qdskUh/+o4Zgz0dPzDrQXu8OFfTGdPD1+RSkp2m736wHgbmy94ROqZUCuk6agChYaXiNjdyZHBkkV1phESw5z9W7cJdfuJet4GAJdUtSIKNxVpf8mm/DX00CcW3k/t71ItyGrWlm63dpLX6qA6nZuRTPzzIgYAJ9nrPo/Au9S7Gsc6+XlJAdZSMded06WCtt5Q3xUpxn6Q6T3aF1ApTHKe89AXHdTAI75Bn+zL4GPRUxpk3I9jOAIYY8hXguTv7If1GlqCO9Dr8LYqacjGSRwl1eusp5zWywlgaFvMBiXc1aZ07qGZ/lpj9x4BkW7oGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01UbqcYg8RyjcbvTj8567i36",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Garantie Gewährleistung Rücksendung"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1921,
+        "output_tokens": 146,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1158.3,
+      "prompt_sha256": "b1e45847776e3e55fcc7de38e1baa29561571631d96c3239a8e30f2f4fbb3216"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01XKQDCPm8nug7xu9wDc6LGm",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Kundin meldet Flackern einer Campinglaterne (Bestellung 1003, SKU BO-LAMP-028) auf Mittelstufe. Keine passenden Tipps oder Garantiedokumente in den Richtlinien gefunden; Prüfung durch Service-Team nötig."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2346,
+        "output_tokens": 582,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3613.0,
+      "prompt_sha256": "e9daadcb15ba0e036711506d63b4fd2874d776e129e0a1931144a32cd699184d"
+    }
+  ]
+}

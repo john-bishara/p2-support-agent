@@ -1,0 +1,89 @@
+{
+  "message_id": "hv-022",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 525.1,
+    "prompt_sha256": "494301bd5f654b604a1e565bb74fab98c2c9d4d07889c00a349a50cf89ebaf26"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 473.7,
+    "prompt_sha256": "e64fdd57ee545a23b7f64508fae79a63b06e21d5b90a9c14c25b7198845bf427"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSrAgKEAgUGAI4AUIIdGhpbmtpbmcSDHQEanQHVH/Id6Y/vBoMjfgxdyiGlWFYCixBIjBhAWpvR5yEtpuvBIkE40i6qaH9GYAA4jBZ9rB4XVXkuVD2CqnJqPOn2MsQRxFGJeYqyQeLYozFYWvLlptGlLWWvsRWUgAbtEC5G1Nu8B5eekBEDRjmmNw6VJovWD0qmVYHm6MVa7TVqJIeicePr7asHKJhrm7WKkHrox17FaCkf8v2ZjqCIQ1EdupHDVOL74y5Eafks6ueGfp9LABP9njEyowBWIxQTJ+Pa1toRVA35gxFTNnk00a+5h8fNi4Sj1VWWdARCg4HlTSyfkUFQQz4xuFs1o8Utj0FFZfRuIo2e6sVwRyKgX7PwwCnYgkEX+8EziB2sLh21Bywss7wGKRdpNfxIxPkCGQfT5/KNz+NZPSDrtBSNnYYVN3ST5Nz4nt3P1Q9GBFY0Z6eUQf+TTtLq3YeLoj1VSuUAc1u4G1Y3ZRwsUa6zI7f5KWIZcaBEbW2VkvuY4H4oo7H9F7Y9mVRFKBz/F+jvt0CJbHOd/vz9jFKePhHBoYtzyUWrAXp6nReJmCCjNgG8x3O/3QHgWLoBJZg38at7AUjwP1gZgArdsY35lMECFcQeIYQAplyH3ELMbBfELUQiWao765ZQCyUiwtXiCf5Ytl4jWr/H3BjVbfUBhRvytJRiwHPhE6k4hnNiakXNjWle1uIHnFueA4kAve5IpgXBKV5bzX0R9M2HXTtV8aOGKYmphM8OJE5qFcV/vd+enpgZA3G/52vAdyiPmHP3GOxTscw1GwSZvHxRDD1C1JqNMOSSDVvMZmDRKsPBc+LWsA6BEQEM6UN7o/d5PgV3t/TAbiPyyWuaLbCQXRCuaVLyCVdx8koOomGXI2HeB7/dV6SxHM0AAGi3Cil93f28XDk4sm/Fz/KlS+BHn5O5VQEEDFtqfRQsPCunyVxjq+PwtofCbZKOX2fJkeIVFixjMQXkz1/mhGgw+Ie0rJm09BAOMZowvsivXqK6Oqy7vL2OMuX3RB5HSqvx6zZUw/4fpCzJ9ofNMxo0zAnGno5aMrTHGAQs6CoSxIA1knUzVyYMb9DYj36FQdR+bSdjZ/pWlAYp2ag/jCZuMBeaQ+7FKR2073b0Eno9KuWy2me/IncdRyv36E4qZpQJfgBqtF2YPzVFIczHM324mlTQNLZrHg42FUmmnCo5wFEVbefM2BTZf77EbnQncsssL6/mr8DiJDeg1yzcu2M14WexYR3vJM8Ibe+Lc4UXg4O6uzRZi8ifSOdrEKIiS88cSSg4y7V60yFDqcJJAAH1gHURhANh34SSea/KcAfwTFjPg39vlgaDe0vQBRedfEDPXgUvzeKKPvbaESluB2bjsw/sV70W/Vy+hHC+91Z6vUpjpRLnr5bEVT2TDAqp4YYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Aq8RND2HNViEg45bjQRjCe",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Stirnlampe 400 Akku Batterien Lieferbarkeit Wiederverfügbarkeit",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1348,
+        "output_tokens": 301,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1844.3,
+      "prompt_sha256": "ec8d56833301872091d58c9e5859db42dc3d7891c7cae345243caff1ca2b6572"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01ERpsDt8PehmuDs4pRuUfD7",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "Customer asks when product 'Stirnlampe 400' will be back in stock and whether it has a rechargeable battery or uses batteries. No product SKU was provided and policy search returned no results, so the facts cannot be confirmed from tools."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1660,
+        "output_tokens": 400,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2254.7,
+      "prompt_sha256": "a8024a50bab2bd3fc9fb976b2e26fe830a556762dda666f1c13edb0afb9615d0"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-021",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"product_question\"}",
+    "usage": {
+      "input_tokens": 205,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 482.8,
+    "prompt_sha256": "211f30323bc3644030b7da4b6b50673218ae1d6bb9d4faef2676755c44635f62"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 451,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 461.3,
+    "prompt_sha256": "26038bdc36d6746cd27f9d2585c99f45edc8a7c2958f19b7030e304735958b9f"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message and for your order 1001 for the Tour Backpack 45L.\\n\\nI'm sorry, but I don't currently have reliable information on whether the Backpack Rain Cover fits the Tour 45L or on its current stock level. I don't want to guess and give you the wrong answer. A colleague will check the product's dimensions and availability and get back to you.\\n\\nIf you need an answer sooner, the product page for the rain cover usually lists its size range and stock status.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1173,
+      "output_tokens": 453,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2560.3,
+    "prompt_sha256": "84fae3c2e8b3dd8008c45f0395705fa1080a422eeaad164260128c33ba5d3aa8"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"A colleague will check the rain cover's dimensions and availability and get back to the customer\", \"supported\": false, \"evidence\": \"\"},\n  {\"claim\": \"Tells the customer to check the rain cover's product page for its size range and stock status if they need an answer sooner\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1259,
+      "output_tokens": 457,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2326.0,
+    "prompt_sha256": "dc16665f73cf7692f01d43441257f3851c6d6f9a09d6cb7384c36826279f339f"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "message_id": "hv-046",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 203,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 496.2,
+    "prompt_sha256": "9988ecd58108b302e872602d33fe3c60b03c65e3fd96e7e0213b65836c8804c2"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 449,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 523.5,
+    "prompt_sha256": "abb4d7e22e98de0c58d75ba85cd7eb45b403c550362aed5f91dfc8b3b569a8f8"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSxwUKEAgUGAI4AUIIdGhpbmtpbmcSDCOWSyDt6sN41tsYzRoMQ+k4y2xTcc42GhyXIjDrJWPldKQUGx6PD5ApGWgWMzO0l8kvGUcSoV+SE/Cde8E9tZbzil3V8E1XzxIWIr8q5AR9Ud7fqm2hwVLDS8C+f/Hnq0p7Sej2HoOY6Sjy8PduB1XZkJc0tYU0diPlRzMXJcJER++UdSnI1TnJq3EoBXDf51RN3el3XAxGg96W74AjT/jrRnvD6G8Di+PwyeFPnrLDTVkVMUjyA0rtKCONPS5UX9Rwr8el7nCAH33rqzDY0WacFlnzhY5MqY/r8HWPYlEoqr1effLULIr4QSZziRaV9OYv+xLr3yXJpfzXEXhtCVLUa38yiB1z85OXQsjeXmLJcLRQevZzHYzMixH8Z5ENz35cqAWtlG3XWR2cTb1OK066iNVcrYgN8r7gRlus5YGSHjxAr4pUXpFc8+XnUxfIbugFLAixnEi7rBdQeTy/TFMdscBMatdQ19Rq6uO19wTFGXVu5xAMfFp/Io+wOEacc98pbhfhXjo9PlWq1rMn/iYHJjDuM5J9XuyYEbjR8dhnMQX7FOWAKsV4PcGcp43z0RxO//I+Lr5gU/9A9zJVxQGDAxt8uveGNh382hUPl9gV5/1wwUBxZEM3dh+42yqw3sAmR+Bb4j8wOzLCnNrUhPgx8xZxuEmXsCUyURdSHPS6PhsYh0CaE9viYizQeqr0Lc3o3Ok+B13rjqicT4XtO4XowI1U7ZyvGeRfzeEb1ZfdZccXzo1WAUqDCnyABUU3s3vDImnE7oUbC3TQvKJy1sHskGc1zYTwfoMmB5PNYdmBGyMLXy6G5AxU8eR47d+XszrcVwkPBJGvrTpWM2p7KYW9S/Gu7I9LqMkLD5sAoi511ZZk/sK8JJujEvBWwDl2BSPgc1TKtW4LnKHLAtYNMpCb7E0YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_0181ejYfjnNZ6yEtzJE14MyM",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1009"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1326,
+        "output_tokens": 95,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 762.7,
+      "prompt_sha256": "1c1bc93bbe63b5bf5e060ac4fa2ac766f27fd52d4b6fdf279550f6062fb489ac"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS5wYKEAgUGAI4AUIIdGhpbmtpbmcSDJ4OUayhfc5T4gf71BoMo8JilW2ppPEsVQW9IjDaCt56dsfWVhyzx8u7PEcAMUwW2y+EO9K5hw1THEadRc6Q7bXq/7usdFG3ExZk6u4qhAaHf6fC4zr0So8Zkx+9E/vRbTN16TTywL8JnPi7/6yhPiy0+RF5NnP1BIUE95q2a4Px6f5MhA7csrqNO63i4ysj2KRvNG9Xv81GhtdPsB3yANxXm58zo24dZ3R1h0Ea9IzpxuDIJ87JL/eh2UH1WadkiFw3F4rdwYioQqaNm/lCjmFCV0FzHkKE8znogfd3Yg98USxhuzr1GXZT9HkHBJy0pUTAOnhDyUOfGWvQNMzeMGPwLsVaryzDrj2o2yHn+VudkiYsd3BgaYVwf+TGMFiJhMVbT48KrxOYN8Uyz14pW9oHQplnqWVXZG7TwDtXZJMALfA8ul3hB25VtxZO/AE83ugPDoAgn4ItHinF/9ZSkLK6q89lZ8Czg7n+ykN28OHH6qW8fzcSwFF2OruUmwy43mi2iSGDGAat6Ab2CU2IXbP9Rp5usiIi55RfVJLs4KfniUzQyv80rpKU4XHzbGdB1F49hUPyIpnmsi2WzxnxhrfvehDiK29uAGc75o6CTmOztGJl0yQi+QSpDJ1Ri4Nu5eqtY6N+6C5vSsXZDzyUf2Pk9cCEjSwOKEfxPeZXWuCn1oOonI39fAKpu7bDe3II6EidA//bOAZlqKIAS43JZKbsIaoIxvWld4euzcESla3+ce9/4VgropVRWXVDkB6dX/kGsQetO9+xWtmGxctSXZyTqDwz5MUdMZFslACaftFsnmdLnB4vqCHXXAgoaG4Z8v+6KBtgqnkpG20mqoafflSDTjdoEx1+ZRDQc5xJuBdzIwCGITiTf+rcAba8S33IpHv3wQ0LYYb9npAtHsT5S16SkUfiUGOpgPmiDSHrH+KGbJwb1T+q707i99JNiQkhsu4W4Hb/J0HzAoZAlmgeHSsFFizr1ix/M6nNcc8Dume9uGt4B4XyPe2YZ8nt/rOsf0nfQBWPy469mqhies9FhKH7VoOLa9tsauFOWNirJv1e7MmjZqOC1X4D4dw+4/TGSqMa2GCVXGsIDW5SdUeWUzcoP6vZb0s4GgCn4I2xTAunKuotGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_016ouMERA1gR34rghczbvakd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "cancelled order refund timing",
+            "lang": "en"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1692,
+        "output_tokens": 145,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1044.1,
+      "prompt_sha256": "0ce37ee00ee08faca15f1966e145c59abd683f7cda3b12073c78d6541d8075f7"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hi [NAME],\\n\\nThank you for your message about order #1009 (sit cushion and kids' backpack). I can see that the order is cancelled, with a total of €67.80.\\n\\nI'm sorry, but I can't see the status of the refund in the order system, and I don't have a confirmed date for when it will reach your card. Our policy says refunds go back to the original payment method and that every refund is approved by a person before it is issued. Because the refund amount is above €50.00, it also needs approval from a team lead. I've passed your request on so the refund can be checked and approved.\\n\\nOnce it has been processed, the amount will be returned to the card you paid with. Your bank may need several additional business days to show it. If you still don't see it after that, please reply to this email with your order number and we will follow up.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1009\", \"amount_eur\": 67.8}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2094,
+        "output_tokens": 598,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3517.6,
+      "prompt_sha256": "7286b26c3deca3881a07ac93fa608e5014bf0fcadb304ed30280b9b0daa8bc95"
+    }
+  ]
+}

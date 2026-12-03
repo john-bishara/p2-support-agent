@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-097",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 428,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 438.5,
+    "prompt_sha256": "5bfbca869885cdbafe76539f78edc23e66816597830080de987358710f10f8c6"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 674,
+      "output_tokens": 58,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 752.7,
+    "prompt_sha256": "2c7540c0de8b8299b3b97869eec5f4404812dc62c6c2490aa76f9974331afb2a"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nes tut mir leid, dass das Paket bisher nicht bei Ihnen angekommen ist. Wir verstehen, wie frustrierend das ist, besonders nach Ihrer Suche bei den Nachbarn und beim Hausmeister.\\n\\nZu Ihrer Bestellung #1041 (1 x Trailrunner Leicht, Gesamtbetrag 129,00 EUR): Der Versanddienstleister Beispiel Logistik hat die Sendung mit der Sendungsnummer BL4410413533 am 12.11.2026 als zugestellt gemeldet. Da Sie die Sendung nicht erhalten haben, ist der Nachforschungsauftrag, den wir bereits gestellt haben, weiterhin offen. Wir prüfen den Vorgang und melden uns bei Ihnen, sobald es einen Stand gibt.\\n\\nEine Ersatzlieferung oder Erstattung können wir Ihnen im Moment noch nicht zusagen, weil das Ergebnis der Nachforschung abgewartet werden muss. Sobald wir die Prüfung abgeschlossen haben, teilen wir Ihnen die nächsten Schritte und die weitere Vorgehensweise mit.\\n\\nFalls Sie in der Zwischenzeit noch etwas herausfinden, zum Beispiel einen Hinweis von einem Nachbarn oder vom Paketdienst vor Ort, antworten Sie bitte einfach auf diese E-Mail.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor\",\n\"actions\": []}",
+    "usage": {
+      "input_tokens": 1714,
+      "output_tokens": 960,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4846.9,
+    "prompt_sha256": "3eecf626bdeadcba8e0f5d452e397bce49156f3c9924aae2095ae3beec99614c"
+  }
+}

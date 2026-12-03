@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-044",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 241,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 462.1,
+    "prompt_sha256": "0f27ec912dfe137c07cc85b3ee35a47436be37e94b5c31ebb55ebe66df49163d"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 487,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 488.9,
+    "prompt_sha256": "c37376e08922fc3f31568860b8342ad4848a567d415678d3034b13f8b53488b2"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung 1053. Laut Sendungsverfolgung (Sendungsnummer BL4410533689) wurde die Bestellung am 28.11.2026 zugestellt.\\n\\nArtikel können innerhalb von 30 Tagen nach Zustellung zurückgegeben werden. Die Ware muss unbenutzt und vollständig sein. Ein Rücksendeetikett stellt unser Service-Team nach Prüfung bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n\\nDie Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde. Es wird nichts automatisch ausgezahlt. Jede Erstattung wird von einem Menschen freigegeben.\\n\\nBitte beachten Sie: Die alten Trekkingstöcke Ihres Bruders gehören nicht zu dieser Bestellung. Bitte geben Sie diese direkt an ihn zurück. Die neuen, eingeschweißten Trekkingstöcke aus Bestellung 1053 können Sie über das Rücksendeetikett zurücksenden, sobald unser Service-Team es bereitgestellt hat.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice der Beispiel Outdoor GmbH\",\n\"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1053\"}, {\"type\": \"refund_request\", \"order_id\": \"1053\", \"amount_eur\": 39.9}]}",
+    "usage": {
+      "input_tokens": 1386,
+      "output_tokens": 1847,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 7934.9,
+    "prompt_sha256": "22053a5da70bab13b7ce9692e06d11078100c733b0c7bce6c1baac832ee704e1"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Articles can be returned within 30 days after delivery, if unused and complete\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben. Die Ware muss unbenutzt und vollständig sein.\"}, {\"claim\": \"The service team will provide a return shipping label after review\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}, {\"claim\": \"Return shipping within Germany is free for the customer\", \"supported\": true, \"evidence\": \"Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\"}, {\"claim\": \"The refund goes to the original payment method after the return has been checked\", \"supported\": true, \"evidence\": \"Erstattungen erfolgen auf das ursprüngliche Zahlungsmittel, nachdem die Rücksendung geprüft wurde.\"}, {\"claim\": \"Nothing is paid out automatically; each refund is approved by a person\", \"supported\": true, \"evidence\": \"Es wird nichts automatisch ausgezahlt. Jede Erstattung wird von einem Menschen freigegeben.\"}, {\"claim\": \"Instructs the customer to return the brother's old trekking poles directly to him\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to send the new trekking poles from order 1053 back using the return label once provided\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"}]}",
+    "usage": {
+      "input_tokens": 1713,
+      "output_tokens": 1362,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5028.2,
+    "prompt_sha256": "3691127436a091b876ac2f33cf98780b077a29b1e77b5f212cc89397b3053ca9"
+  }
+}

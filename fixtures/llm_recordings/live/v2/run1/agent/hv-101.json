@@ -1,0 +1,118 @@
+{
+  "message_id": "hv-101",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 234,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 478.6,
+    "prompt_sha256": "d9dc55c2e22c9be89f1c079f5b439e6836a0adcac3bf48aa14f518918ba003b0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 480,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 500.7,
+    "prompt_sha256": "ba08f9b35fbe8807cedb2a2c869ed4c6d37054d66c5dbf17f7d5fda1bb66f84e"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQS8QUKEAgUGAI4AUIIdGhpbmtpbmcSDDCDIGVZRmjgWqsoSBoMXDZkPAm+qGTXoW5dIjBy/CN0Gbh7RJN8qLmOwTyUd3bZJYjrIYr6XIq7cgDQxSXsT9awu92Ivvz1wCzLJqwqjgVbGqF3ViuU1MOADctALsUgp2UFoR9LIGX+khPA4+FmlKyrZqHCVGbdBhcO+9IMNTz3RnhZrb6l/++w9AB6YNBoY8uDOueUefRS+TEQ9LDRrfj4zoqrmz2CDUYSVSQpyJwyfqVRlAfzK7YZvIBpIg4WwQNrvhup3YA9TAhKP3OoUpMT7BMmQYuusa019Ox3KcLVX9oLV888DodB3V/1aiehWFL8zxlyZYhvhI1L8Fx7VPgLspl2H5Cth71FSb8rvVqvacsu7W3912+ZoKBYxSrTaNjDS6oPb0gDBZtQhU58OV3dz7V4tGPEKQkxTWidR4FB26DNYzY3MLtBg/UNAOzPOf3HAnXlF45l6rsNII5gHoss1s1ukE+GXhT9DOtnYxy4l6tHTg9n90UoRe1c/EdSA574kE1yX6fv6NsD/BHaLxUCJSxy6dTz9u4MM2ktnKjkWGO9Y3mSkkI7A8YZ05Rnt5TJaGX9lWTrjoV8Qots+US1Nz4c+fqv4rh0GNET9UMoKYsNNdMz5O/9WfFugx0pb2z6zeLas0yYJ8gmnommsYfpsUZgjtv12OleqQ8ormjqnYcmKPC1cD1FrbE0beZNPPJETARkxb4c853FObttKNbmVF6S1ygW9oqVxo1iXWdjeEYIvPEBw+AGpZGRgTbo9WW4EPfvh4Dq2tndwqocPR/wkUyGinh/zz8E8+rgCQGXjnABk/4vZwQdLbjAiNRUAhI/2U/d3r0fGlo4qz+OIeFOqFz8B4yqzuwWpvToEoFeeBR+uvjBMwToEfVpxjjFZ0OBXDjA/gpz7UnSb25DOV9l9GV91wHHRSlWj4AcfvJuqyrCx9j8isQLLeTZZlF43PDAQ8ToYuB/0GyU/nEYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018GENYrDX6LopDPXjp5zXrT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1045"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01U78xErveDSpMZdybaL1Yyo",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rückgabe Widerruf Frist Erstattung Rücksendung unbenutzt",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1357,
+        "output_tokens": 199,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1114.1,
+      "prompt_sha256": "2002458f7baffc8e5c49d4806599164a0c4e8f13963560178450d031ae1e3226"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnwoKEAgUGAI4AUIIdGhpbmtpbmcSDKwRJXAAJTtFVpAJLRoMyVvVJJCb11MODnkSIjB5u/Pi/3ijL5D/Egpns+EWChzy042zASeEuN5XUfP0m/3KITNDVE1n9jX4o0MxWD4qvAnTnH557/p+ImBtvI2tTp1Ay0h1HZ9eH3t/ZSSVxxcGSxHTh6QBbP8wBbBVU4P3SHfLT82ZIgMqhMce7utG/OJFzhguyDBgCZxma1tKVL4STBVnljop9Q0K/feAMkqQAm0BcZBAtXu0RZsDsWGpEWwSZrsfKDk95SEPpvHw6elyH+uBIjTm/mLqKTAjEMJAwvs1294bd1J2E1Qltkdtg5x8lzZm8U8JpJN0ZnHvX2bP5+5XZhHTyPAZaXqzX6zGcuVd79Mlw65MLyQSz8jE7GvwXSahD5bT4Wjm6YHAnA8TOUqVCdtzvV5N9O8wC+Q887bwtLFeqaDkoCjaHPSrp+zk9cp7L5UNBberI9F+6dTujvtGWgTfKnvuCngYgBfApkVm1pv3mKMl7JmLwjpPqflxAQpCWhI9AI8nuK+yboj3d5EvMgIjVxvX0XtqQAMz1AFusXoku1KkHGp6nziva16wmE9wuvVCE4k3qkOjdD8y9/fDbtKh7qDQaU9OWbZC93dROsht336jbhoZX4lS+b6rvL5EUTCkINFTwQMzVLcL4fGyA9nLL2H/6y9j0hLXKKOCItp7X6sVyAdRQg17Ic7/eyx3fxHXlxdAPFDjqVN4mkbrpG8U6qUHHaPZbc0Rbwa2pVmhZBlFqzL6P/aZS7QtFDHRaC+3QpWsSrsAw3/Db7aLVQ4FSE5TgKCGVkZyhUDjPjSDi6zMWODpbpobhm+Y+qrtut7+EERKVak3tk1hFhnsow4eBBXynKIqlTVFmEs//r9WOKt9JAjJDUY6MSR9FbzzBL5hWVOZyYpVjyo5EMrcyGjjAxULfBwUY78+ubN07jMO0Umt+aRLfU92SBjIQVF+X326XBG3sVokibeRMQnqud0pEzaaLIZwkpZ+cuxVSIOrXC6ynzLnOY49YltqVI/QZJVypwaNtZOWx69CGP+/rZX0WW7w5dk298seWRz9i+Fnri7slK/as0TPoUvG6ZQmisWVVrZhIxC33+zC4c6wtuj7+nV8C1YidBkiDF5GlTTfaG6vvae7DPpGB18Q+uSWpnzhC8GvVdqsaCGThLbUrPVEX1jdlLoZfXuzeJBM8CHACOEUPS8t86duQb3z8Bj5iuawq+fkE3qMm9+KvA+mSwJWsYc+UJfu4jPjCFAMyiVNj1CsfFeHw00/IvOId5z+UHWmN1/YUb3cOrMQQ6YdUhnjjsuNwImvZkYtZQLabsrUNSz/GT7e5UADlJIivwegaRAuMsQ0EXSnIA94hSnNYaCkveRrLhdvOrZBfAetjSzy1b9ArX8Ad7vlbHNNqn9p0CQrs6f1NKWRxukG3mCUx2yhUxOSHU5UJxhxMxWEFD/IuvaXhonV8bBdYb9h5q9pnCkSG3u28jR4hcQBAnxzNt4kU9ohcbnDauhUp6/uBKqb0Cpd760FVbk6wpjd2B49KP3mvWqQlpwKeyVR1b82NNJ0VXGOSQdxXqB5Grc55EtMs3PZ33BQQs6l9YN3vJkxavtj0jA2q2aM1tTA0a10zMTVa8GI6noN8w6z3YclsOGYw6ZqAJ/Sn3gc88Cx+KNCFKVrvK6lrZKFJBdfRlXL9MJmIFLrUlaXZAkxDfhwHYV4fqr+X4KiUP0YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01QRBEokZVLuJfaQpX5QAghv",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Rücksendung Etikett Versandkosten Rücksendekosten",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 2272,
+        "output_tokens": 311,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1696.1,
+      "prompt_sha256": "914014a5179348153620a1848a76cd05266ed1fa6c44df6ed525832c7997b5ee"
+    },
+    {
+      "content": [
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung 1045 (Schlafsack Winter -15, BO-SLEEP-005).\\n\\nIhre Bestellung wurde am 23.11.2026 zugestellt. Unsere Rückgabefrist beträgt 30 Tage nach Zustellung, also bis einschließlich 23.12.2026. Voraussetzung ist, dass die Ware unbenutzt und vollständig ist. Nach Ihrer Beschreibung ist der Schlafsack unbenutzt und noch originalverpackt im Kompressionssack, das passt zu unseren Bedingungen.\\n\\nSo geht es weiter:\\n- Rücksendeetikett: Nach Prüfung durch unser Service-Team stellen wir Ihnen ein Rücksendeetikett bereit. Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\\n- Erstattung: Die Erstattung erfolgt auf das ursprüngliche Zahlungsmittel, nicht auf ein separates Bankkonto, und erst nachdem die Rücksendung bei uns geprüft wurde. Der Betrag beläuft sich auf 99,00 €.\\n\\nBitte senden Sie den Schlafsack in der Originalverpackung zurück. Wir melden uns, sobald das Etikett bereitsteht.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1045\"}, {\"type\": \"refund_request\", \"order_id\": \"1045\", \"amount_eur\": 99.0}]}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2965,
+        "output_tokens": 598,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2703.5,
+      "prompt_sha256": "ea0afda3df12988a4392612d50232085ad06b1caa01d224f9443e7a0a4367ed2"
+    }
+  ]
+}

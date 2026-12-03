@@ -1,0 +1,132 @@
+{
+  "message_id": "hv-077",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 521.0,
+    "prompt_sha256": "c80a86b405b8f327510d98eb632499fd5572388d3c29830c9a5cf42bdabf0652"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 479.6,
+    "prompt_sha256": "c1d413bbc08bfe1daaaa63da9b9b13f990d82980f3aa8601e0da96323bfc5f13"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSrQUKEAgUGAI4AUIIdGhpbmtpbmcSDOLufxIiAuEPpZWJARoMDqwEcHG705/45k6rIjA6sRxBK+9g0SB9lbIki5u3yEc62iLj+xmPKvBl0M5BAk3RxQud8OnUwTePkhyV2vgqygSgvtoUXJFCaF6yew42tU5Y4pjWhVEkDzPngn7lzjHEEAH6lTbvwdvqhNtSmKvM4mzo6NSTXdj9iByctNwsJYgNd+uDV3OQ/TbkDxGUcvHaSJO7ZPKMD06rld33vHBXvt1WreFGF8KQIV3RmVQfRfeKwG2I5DWyKS5Mq1TLIcly7owo6WYcBC6GLXnWwlLMXA0RpubX8u069ZonuRln4NcQ8JDgSWpfmBT4EFC7vn6rARHcQpJNUSPWtfWz4O5WC2q9CSxsLR/KWBEV6ntOBTN9z47qW4oa/Lgb/kvVYshFD4elaFCA3jo/XhMv01eWlI20/xCuUHZKroHGDAk7gElsH5ey66IyKwo/KXJJHd9WjvMUFZKjO/+D2/D0uf6lZmBQurBk/mes26HtXU6m5LXNr4R5l5HyW5dwdMt4x/hMMH+ZdVrS1KIFg/NZcUVzGliISXPDYZ/VVnx3ckMW8TFBgoarkYjEdAniRdDMm5N/ItZ87KtFMgw8kH0styYLzWiD3/Iic0s/LybJQRvP4KJbzoUQKgwCiU+5FkrF8I+JVQYTRoQBTsKpPurGs5elIcbXVzcIjW6lKPhKPBSSUzarVovf47DrDxV//2U+pSAlawAv6q9mtIgQBGniRUrX/lK4Y74fpXA0W8WhsQbPBtYF4FqlvwSCXgFcqq/4svb/cpTgT7sUh1Mug8bQEb8KDHqq4SlurodxXyIEzvw0Wsl1E+ohPwrwAStJgkp+x20wtSTc5Ky58s6JXVO/zKJMKKQD5BBcq/o7LRiUGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_018dGVVRRnUXkgBk78fVLDsd",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1055"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01FBSPwfcF7oQ47c31iNPw75",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1055"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1313,
+        "output_tokens": 128,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 854.9,
+      "prompt_sha256": "00e51d6c6a9ff08aa7a3e97eda6ac4986e504d151ba9a21fa4c59eff211c9d5b"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQS/QUKEAgUGAI4AUIIdGhpbmtpbmcSDDHvC7xaJ+Q4LaRE+xoMhyDTRoNsXrlAXYfQIjADPoxUvHqobHuLqbb+95DdQzXzL/BUAFq9cigIt7vyjJvu7wflokAh82FQT0rGRdwqmgVvAYP9+HWKQg1YnWYMVuDIBWliEbG5avuK70KXalAda7z2Cod1Eswko6q1PUYk3V8Z8CLtCVxTda7iE0YHeQBCYUGYft1OW9CC+c/WDhl6Bdow4VnX1AU568QsJzUElXFwWu2fKFE3GSWLkUvDq0wR6/HW/fVV4cXGJfTXcPIx02+mrgWsjWZj0hvNITC026eGwyYeIvzeym3dmLS1XM1nFdfQ3RXw8gguTMLtqf/5FPBaUu/o66QD58orbB5Wke1gG7GshQbfiaCZ6iouk/I10W4f7vSQl4RtRdAfSYkEN2i7lEIW2B/0RYdiOHvpSaktpa9a7HWfDmaWwb+ow0acauyQxwdfk7sXG3FsweqFsg8h9CRomizUPIYYbyk4C43wesMioItnPNajSXwkRFprOkqFdP6Rvh5LiJnd8Rw13sDm4vNe0yGLP5lCHZQVLx8bpIGzZ9M0qV60JiAZKep/oGhRippvqGFqNI6BG725EFLWJH2HsTeq0b0992nn2UBlQ7Jcl4oKo7+KvxQnLYjvhm61a1fE45uPkb4L1+wog9hle66SJewprQwRnysxsruGjLXh35pr/w35gQiWku58cVJFfAdTXLL6vsJbgSRlIOEjXPSVpNjcZw/fJAIgpNxjEivAm2DwJoy8jqRymRKROIMDaFLAWPNN9P8JMRiBZ3j4JdzND096eLk12zGw8V2+8bRrJIphJNUqXHcUgXAX6JqMmSuZQ9EPTgZlQWunFzCm6ktF0SozeRfPVkqtjoNcWbxQDsMJ/I2DKcE8pMnHXHXBUSZtdfX6O2Tc7A8nrYs27YdBk+0jiaL35Gfm7EAj2746mO0JmnF/ED4EtWQcUpNBrTR9bCi6jhnlnk3PwpZ+xY1YLW+H99kYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01PyhjJca4b1RPAbErPdda9b",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "change pickup point parcel shop redirect delivery address"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1829,
+        "output_tokens": 100,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 844.8,
+      "prompt_sha256": "b3c32beab09ff7b8b009106b60a6f7a1ba76cd925d718fb5e4eeae5a784f3533"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSnwoKEAgUGAI4AUIIdGhpbmtpbmcSDCziHJU7R6KDvsbZfhoMfALZn67k/M73NcE+IjCh3GNJXWho66jDdWNcLnX5O9jAne+DZWWWQ6/oelYwSMeCOWGL5CysEaUKGps3NfkqvAk7aaGloInsv/+23Fhl6Sg+tSJMTzsvd0HjIXqGW+Q2Qm4NYoMeldrGBxu5qUB3oxGp79zvxBWGygOOYSWHdXxFuIJuas7wEOdCuwl2po7x25NhmyWhE19m2V6F3XH0l+lScRsgOyUmq9JOIDV1MJ2/A0FipC+7Fd5acfjZTmCj3ahvCQOZ2vAc0o/JMr+hB0KUrGDTpYdyB6/IJJ1Kai4b5Y653R6EhiSE1uCKYIPIZMoJOsN8Li5ouHDEEfHHeHLc6+lc0OtRYFuN2bcZ5MLxnM1SiTBQHn8HzE47TxyHTyEiBykClfiXU40z/9M32YnurNgOB8YLtftMGJ30uQfHhvG/WI5FYQzXTm6tkuU3rQ5XBpAJTZ1vZ2dmvsFhd120HUssV171w0c4Il2rPOwcxHuSlka70Xj2+3wR5FuRy4OtExU9TVLpDQysCQhn8CG0vdAPbtmn2WAT7ZsNHv+PrNLe8l30vuezmr9Ekirp4PEVW1b1Bi1ALG4PAQHbn7zTUzEFeT1kGyGSJGIWSSRdoWkuvKIBuIhpQSYK+mUY7HIWIPfEgyOGNKYqkZw1dw22pFnUE8lnjTRQt2EZ5/hnjDOap7ZVfekx8J72Y8TOuoYpjZsacxa9C9IWpK1BC0vwmdstcY52hOE5c/Aso8GbB99F7Kz26WrmNnRKrA7Su8GX0HJKrnOIhNSdOFEuo+yfjp1VgkXaShMkUQDf9QhQHjXcwz8rGydezhqRVFx0Rc+yPattyhqcJ0Gt+tIx0CLbHNCOM5ySmCw4L0gJNWrQ9xlU74KGkxX0jFeFkuvT9HGXromFJplG0ewAHP7n+ipCIxq5LZogOh99KpIoqccba53eyRwumoRhMTqw+id0whFMM5Z/TG7PaUXxYTlpg0iuuSRjpWpciWK9FtwZMvgp+LHapKtw8gsxPtjI5knPkrq6E5MqMFCJudnml7lEs7QCqe1LDh1dX9pB4RY6KrGMsNgzXiUuLg23LCggcLBQNeWbjQqIuS/dT6S2A+cESoDAWyZgqgDtSJV0kWsUQZvop8OfpQ/HAGQJM5D77MU37FQ212z5b86jp2RvMl0NEwR+uqub1Ov/unBJ/JwpNua5pzmp5r1tImCnHZM2YZUkmVByh8AIgC3u1ZJP+zIQAAzFhrmjQG+yLRh895Q9fWogreWEXjtfvACiE4fI/eEnlohZfaFuTrbpNEWWHBGbmOjnCmept6b1L8A5u4vGeKKoALreSddXw9ytJLtcxTphdgwPG9HsFpf1+i5tda1sBPB8nGbNQylWP50+UwZdss4ANNc6fnJ7zqsTbfa4qQg59UNHKSNq+eNmikE4Acj2mNLCPv0MKWxdxDlIZMHe/hDDqAuvkSG3rkjbk56cayynriL0oj5h2aHE14mCnTmpyCmViCiKJn1txptJUTBZMfcrhtX7DKHwlmLy4qNYD0rIuFiTg5mc/ZB/9wqnpcTOzQqciftvpiVpmM+y3j7MbV8Q3rK2ZJGgbzG16/+7vAiUCdrlXf5U9fEant/kqxL1riiZAhaEGL8wsOLKsZ5hritdv6QeYPbIn4s7MgW2YwKwagtGjWiEg16Z+YXAO6U+IC1Noij1thjOouZRDXoYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message about order #1055. I'm sorry for the trouble with the pickup point.\\n\\nI checked your order. It has already been shipped with Beispiel Logistik (tracking ID BL4410553715), and according to our shipping policy the delivery address cannot be changed once a parcel has been shipped. Because of this, I am not able to redirect the parcel to a different pickup point.\\n\\nThe estimated delivery date is 2026-12-02. Please keep the tracking ID handy so you can follow the parcel's progress.\\n\\nIf you have any further questions, please reply to this email and we will be glad to help.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2197,
+        "output_tokens": 457,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2597.0,
+      "prompt_sha256": "c4404cc55f3edd34bfb26bb1da041e6420d9cd86a65b927a66af834f2c174df9"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [{\"claim\": \"Asks the customer to keep the tracking ID handy to follow the parcel's progress\", \"supported\": true, \"evidence\": \"tracking_id: BL4410553715\"}, {\"claim\": \"Tells the customer to reply to the email for further questions, promising the shop will be glad to help\", \"supported\": false, \"evidence\": \"\"}]}\n```",
+    "usage": {
+      "input_tokens": 1270,
+      "output_tokens": 761,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3542.5,
+    "prompt_sha256": "e318afb346d293b42258033cdaee6e557b737a2fc3b8aeaf038d3a33bc2b6dbe"
+  }
+}

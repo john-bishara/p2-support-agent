@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-086",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 217,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 452.7,
+    "prompt_sha256": "04e3b3e23f4261b7633f83163401b3e977a9c7cb5b05c1ce5b86644d1442c871"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 463,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 461.3,
+    "prompt_sha256": "12e7b36f6cc6e03c7ec4a5deb84fb1c6c2969cad27d7a7dfdf9c02720398174a"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for letting us know, and sorry for the trouble with order #1037.\\n\\nOur records show the order was shipped with Beispiel Logistik on 2026-11-29 under tracking ID BL4410373481. The tracking has no delivery recorded yet, and the estimated delivery date is 2026-12-03. We can't see the delivery attempt on the card itself, so we will ask the carrier to look into why the attempt was not reflected in the tracking and why no one rang the bell.\\n\\nIn the meantime, you can check the pickup location and the deadline printed on the card. You can also follow the parcel with tracking ID BL4410373481 on the carrier's website. If the parcel does not arrive by 2026-12-03, or if you cannot collect it in time, please reply to this email and we will look at the options with you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1175,
+      "output_tokens": 750,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4059.2,
+    "prompt_sha256": "2d85bbfd19329ad9be8cb2e349beae161b5381db197acccecc944ae36c09292b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"The shop will ask the carrier to investigate why the delivery attempt was not reflected in tracking and why no one rang the bell\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer can check the pickup location and the pickup deadline printed on the card\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer can follow the parcel with tracking ID BL4410373481 on the carrier's website\", \"supported\": true, \"evidence\": \"tracking_id: BL4410373481\"}, {\"claim\": \"If the parcel does not arrive by 2026-12-03 or cannot be collected in time, the customer should reply to the email and the shop will look at options with them\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1342,
+      "output_tokens": 1135,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5132.4,
+    "prompt_sha256": "9c8ad79a37dbc3acc519d1cc638a5790167741edb593eb7dc20e54def2ddba80"
+  }
+}

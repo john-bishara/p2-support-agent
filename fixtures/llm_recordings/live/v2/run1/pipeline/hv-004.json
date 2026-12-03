@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-004",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 297,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 521.1,
+    "prompt_sha256": "f1ccff9b4def0af1b56df213bd32920951b8ec686c9e0dee4264cb989bf70906"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 543,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 501.7,
+    "prompt_sha256": "f7fa8fa6c48ff98cd34db871af616f94ce5282e8426af98e70657be1edad89a1"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Guten Tag [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1014. Ihre Regenhülle wurde am 21.11.2026 zugestellt. Unsere Rückgabefrist beträgt 30 Tage nach Zustellung, Sie können den Artikel also innerhalb dieser Frist zurücksenden.\\n\\nBitte beachten Sie: Die Ware muss unbenutzt und vollständig sein. Das Etikett sollte noch angebracht sein, und die Hülle sollte keine Gebrauchsspuren aufweisen.\\n\\nDie Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Das Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt. Wir melden uns anschließend bei Ihnen mit dem Etikett.\\n\\nNach Eingang und Prüfung der Rücksendung erstatten wir Ihnen den Kaufpreis des Artikels in Höhe von 22,90 €.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice\\nBeispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1014\"}, {\"type\": \"refund_request\", \"order_id\": \"1014\", \"amount_eur\": 22.9}]}",
+    "usage": {
+      "input_tokens": 1448,
+      "output_tokens": 1182,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 5424.9,
+    "prompt_sha256": "8e889262a695ed743eaba8cced19a1b6ed3a07d0ad21d82b1d578f41e7e98ab7"
+  },
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n{\"claim\": \"Customer can return the item within 30 days after delivery\", \"supported\": true, \"evidence\": \"Sie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben.\"},\n{\"claim\": \"Instruction: the goods must be unused and complete when returned\", \"supported\": true, \"evidence\": \"Die Ware muss unbenutzt und vollständig sein.\"},\n{\"claim\": \"Instruction: the return label should still be attached and the item should show no signs of use\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"Return shipping within Germany is free for the customer\", \"supported\": true, \"evidence\": \"Die Rücksendung innerhalb Deutschlands ist für Sie kostenfrei.\"},\n{\"claim\": \"A return shipping label will be provided after review by the service team\", \"supported\": true, \"evidence\": \"Ein Rücksendeetikett wird nach Prüfung durch unser Service-Team bereitgestellt.\"},\n{\"claim\": \"The shop will contact the customer afterwards with the return label\", \"supported\": false, \"evidence\": \"\"},\n{\"claim\": \"The shop will refund the item price of 22.90 € after receiving and inspecting the return\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1564,
+      "output_tokens": 1896,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 7516.1,
+    "prompt_sha256": "bb30b2a9e3cf2bfbad4114cbe2784b190b1dee58ef912eabdf462a64ccdeddaa"
+  }
+}

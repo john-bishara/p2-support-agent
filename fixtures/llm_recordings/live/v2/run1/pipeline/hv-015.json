@@ -1,0 +1,39 @@
+{
+  "message_id": "hv-015",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 195,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 506.1,
+    "prompt_sha256": "dda3a2a8ec426d8c6fa07c2d0997af46cb1a6b35db9d53dd5bce03e013ed1e1f"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 441,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 520.7,
+    "prompt_sha256": "837065264508c7e68fdc0122510addd91a8b82f2cc5dbfe086dbaedceaaa7df5"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. Order #1056 (Rucksack Tour 45L, 1 x €89.00, placed on 2026-11-30) is still in processing and has not shipped yet. There is no tracking number or estimated delivery date yet. Standard delivery takes 2–4 working days after dispatch with Beispiel Logistik.\\n\\nI cannot confirm from our system whether a second item can still be added to this order. Our team is checking this with the warehouse, and we will get back to you as soon as we have an answer. If you would like to add an item, please tell us which product you have in mind so we can check it for you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1075,
+      "output_tokens": 718,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3641.3,
+    "prompt_sha256": "a0622e7cd01f2d957f5f643a947ffc1682ad3cd98d8ed8612f31eb3a71b09c54"
+  }
+}

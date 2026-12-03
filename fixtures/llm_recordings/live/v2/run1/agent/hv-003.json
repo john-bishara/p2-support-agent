@@ -1,0 +1,127 @@
+{
+  "message_id": "hv-003",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 235,
+      "output_tokens": 16,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 464.8,
+    "prompt_sha256": "141d1da3eecbcca48dd96c97fc400a77521dbb5f180f8126b61932c370cad613"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 481,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 512.7,
+    "prompt_sha256": "7addd932049d993b7ed6f693ce8eba40cc24bb346450e5bfdf4822538114b927"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "id": "toolu_015SwtQavxKMn8X1Z4yQ8o9r",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1046"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_011RZKTst4UgtuNzZ18f6vBA",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1046"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1358,
+        "output_tokens": 99,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1047.0,
+      "prompt_sha256": "c161362a0a79bdf3eaad05b8f2c501761da621db2325ed03f6cd9cc665efba07"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSkgoKEAgUGAI4AUIIdGhpbmtpbmcSDO+FHUn+cquRQcj8yBoM2Mxh/X53co00e8/OIjBKPmZnhMeiAtlohhCMiIkhZnsvIQwG9eWNHo1KP/BrfWtNjufgh+kpLb5y5+V0WdkqrwkpEXl7tZ5fJnscHzMcNYisE2J/SVsLYb0IWXXbXWe1ACyzqlsb+grvLIOisSK7YFGSoKuyKsZhSiUe6IiHiFuYKXQKjbsSPsbuxlIrHGpwWxeAjDi8ncztA/SK/jWT1U0BHoHTDpkXyB7DsI5Bro7PbwXbYw1DLEoM9p1FP5Q3P0LCetdcVaLe/prj4GcBDJcSlIXQBOKCkKAv+HOp8YVc5OUPMLYI0l6ErOmnx5K2rIMs96G5gXSeK4lx9DUrJ4WGrqBnIl77t6JtWqlMHZ6br9bKAmapiHNysckrr2SwH5kT9ZNq+T9KcTcgZDSUQ4tm+Nc4YNuthzs1WxLisFthIdeBGf/du+ZUK5DWKhuZX1/i9KjhTqpoj/Kk83xdf2lCSj058JTS2gkn1PGTYitl0+AZnvN8qrj+voFTMXQkQXrrkFZt5e99O+lCpP/yBRpfFzIO26D93K3Vj+lPdgh0Znhy7Z3sBeeVCPatbVGMXM5Ot02n4jFIgK3oQK1llP1QWWx5B/mV+D867cRt/6ZUbuyFqwHn3cOWiFX+vaq5Yj9yUh8SACJjE++5WvphE4rYNv7aQjV19uLy1JfBz1Eny9I/24xNuCxj39PuW5zjM9P2pLhgSFiAzaT4qHT7gTnRYlDPyf0ZTWQ/QDGzNM5cPy7dHksEAbpSNWKsda42Pwx5DVDcDwmmIjemfeaqBJOSycoLdNlQ85l7BTtokjBCIWn9VOfY03pS5Aru178PqZ5bxBowcF5vURZx6z7cNlCcFdEZRKAwPTO8iC0Y+RE2KttBu3O/l62Fm/IoldrPYVO3Si8g03EpPg9JmFqSGEOwPO9yR4tpk9cUiFpc1mDDvt3cjN/IZZuoA7FB2gsJ9JRVU/+rrL6EONkNssAz59imQSDFiYeTLHfK+MPaIiaG+B2cv5lHaRHExZ/JufQu577K/fXvkHumDjfFVHrbGETJFWy6tpPPbIAZhx8LmBxqei4f5dH5zSODnHrD2uIpAa/ZOy1Wc/TM8Jd1k03cKBxuX1TY+SotfNPyY95zhb1apBVf+GNDdvKzRrv0S/zP4gICfuKWKQ8nPcPukVfDeayL8veqf7Ysj8OV4PMG3VWx1L925DFeYkNDXMYoAABDltVSB2j2ql7NdG/UM9RQyZLnxVVHjSmvC75zxZ9AuBZoke/TQKLfSTPl5kJprKOtc3eqH8frJmd2hAJugGqBVMpLJwp6gGT3udNA3plfuNil3PL8qm0CGsNRl7S+HCW4VR+RWN5qu6YokVzruNQsyHE4VWKU2aApaIqj5u+4UR9/4DScR4sr7wxUxvBysTVbOuOzAE1ZA0SIHw75c00YGE7dmn8H4dOcVTP6QdOtgAiBM+p+CZ0Tu1UMX2NdQV8n0ga2Y6cX7S5vv8/6A1WK/JFOHS+moD/MuGUnpXqQt4rwRT3RIBiwj2UHXDVIpC7uJLvRZIrQNqMBsA4X++/6EZULA93mbB2xnZvMff/+7sOVTwUgnZ9XgFRr24rQEpOSrrsARvsoIRwHepKonboGCgH+9CmXVJFZZ6no3azIiNXcsz4YgDKX1m1jUTvkD8Lj4Gmi36wPL133d46ZW9aSShgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01Aim9gAMvZa4vLY5oBDftYV",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "delayed or lost parcel not delivered carrier investigation"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1840,
+        "output_tokens": 311,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2116.5,
+      "prompt_sha256": "a6be47860946f98790f7ac02a735d91242f305fd4b6b04fbef7e7508ebba13da"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "```json\n{\"reply\": \"Dear [NAME],\\n\\nThank you for your message, and I'm sorry your Forest Fleece Jacket (order #1046) has not arrived yet.\\n\\nI have checked your order. It was shipped on 24 November 2026 with Beispiel Logistik under tracking number BL4410463598, with an estimated delivery date of 27 November 2026. Our system does not show a delivery yet. I cannot see the carrier's detailed scan history from here, so I cannot tell you exactly where the parcel is at the moment.\\n\\nWhat I can do is pass your case to our team so they can look into it with Beispiel Logistik. You can also check the current status yourself at any time with the tracking number above.\\n\\nIf the parcel has still not arrived, please reply to this email and let us know. We will then take the next steps with you, including how to resolve the shipment.\\n\\nKind regards,\\nBeispiel Outdoor GmbH\", \"actions\": []}\n```",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2395,
+        "output_tokens": 593,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3549.8,
+      "prompt_sha256": "4855f69c8fb5d5e160b5697f0c76b6a05a2c2a4483ba23778942ac1678d2ce73"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer can check the current delivery status at any time using the tracking number BL4410463598\", \"supported\": true, \"evidence\": \"tracking_id: BL4410463598\"}, {\"claim\": \"The shop will pass the case to its team to look into it with Beispiel Logistik\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer should reply to this email if the parcel has still not arrived\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The shop will then take the next steps with the customer, including how to resolve the shipment\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1305,
+      "output_tokens": 731,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3454.5,
+    "prompt_sha256": "9bd32ec79b82bf8ca02c3ae918d34a7232caeeb51934bf2d09b389982c410340"
+  }
+}

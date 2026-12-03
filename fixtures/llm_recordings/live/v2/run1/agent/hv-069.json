@@ -1,0 +1,89 @@
+{
+  "message_id": "hv-069",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"b2b_quote_request\"}",
+    "usage": {
+      "input_tokens": 258,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 497.7,
+    "prompt_sha256": "a74d1226ab0a950934083f79b511149bef105da2ca958d2ac4db36a1b44284d0"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 504,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 525.6,
+    "prompt_sha256": "985687295baf230ff04150fd0c837674d6736866522738e8888e25702264a8c2"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSxQYKEAgUGAI4AUIIdGhpbmtpbmcSDIzSStg2IDD8Zx1c+hoMjlGulhNC8h49YibVIjCYSI6lEVhZla2MZ072Mf+NjLIvLcyqFHYKXyXM5/f3d3Ri6hxNBxLl2b+2HYlO38cq4gW6NowsZ5C5r2LQ59crm4ZU74vfhhgUqi1LqT9h+3/ajPV1TGHmg6HwwgLvZJ6SEwSlLFPFI6IH12DyT97eBnlvN+/oodoOREJW6ztXCgYEA8S3yR3LvAURf0iVnhtdz5jPhw9Gq93ESofZqJI/KL4IAB5jDlnVlXiPDSTToj5xClEGa+gwFj4JLX1jlld2bKn1r4OfcAf0jxhIdmaHte2mlZVz21cKTAyStQDwNevhfo4ahsTlEiaFVrM8a74UMQ7bZR66Qbqebp4RdBqiWCyg7roiiPZrZ8+Jv/ZvINxq6itwTNz1KXjojHNNWwN80s9KBauU7ElS9Dy9O60mbbhpUE8LfSvJ+U/XTGPpWIYbfAU3AYBYT+qRFOjIdRwvGcKNGXVfQIh1vINSQUulJwcukNj9Q1VKxBwWXr0fiAxNtQXwszBxQbhEUP2MJkKzEcUk+an3NRT+V3Ot8CgqsjblekbIPVhPSpCxpk4MQWKqMNjk/CEhIBm2/3BbkWhBoKzWBAFgEJnqtEBGcwSZH6dyYzG/klGy4yxmtidLR0RI4KHAR0EugHpGzY/f3XD0Y8FVoBHYM5iwT/g/GDNocDHaex9y2GeWlh+8qKOHjI/zdeDMhM/F5FUIU1SSj1SkWAaa/aZE9Ef2CEzBZIYsf0befdKyQDSOhdkY9aExrj6w6OOHRRjGYzC2dRPa1H7n87TXayUfZKT8zXdLZNtd26WyvY+IHKZMuK4VYNNkWcK/p/sWrusRbth+SHyjw0z0/hoaUtg0s2W2Am2UST+LuyL0u20Cp3l964vPPTcpH+sPUNhGU9oHG4bJiARVCA5JtC9u3Ymb24qOOE0dvFrqWJXEI3BUOKkBuMg1Y4QQU81Uek5Fr9yFqaM5B/qt6Nongfo7MXv8DR85cx0x0x11va5zC9p/EXnfBS4XRtWeUiczswHF46N0KXbfQ/inm0zv2TDkTlGyzwpfDxart6PGxrfL9FsYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01TFsKSNtv4H2SnoeZGoFyiQ",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "Thermobecher Logo Bedruckung Gravur Firmenkunden Großbestellung Angebot",
+            "lang": "de"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1381,
+        "output_tokens": 195,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1301.2,
+      "prompt_sha256": "f8e733536d7bbaf637251315983f095437d13704494ae8c17d7f7625c0cd6bb4"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01W9A4EjGgYMzta3ZgeLtAFT",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "reason": "B2B-Angebotsanfrage: 80 Thermobecher mit Firmenlogo, Lieferung bis 15.01. Laut Richtlinie erstellt das Vertriebsteam Angebote für Geschäftskunden; der Kundenservice nennt keine Sonderpreise. Bitte an Vertrieb weiterleiten."
+          },
+          "name": "escalate_to_human",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1708,
+        "output_tokens": 469,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2608.3,
+      "prompt_sha256": "7cbf67e56efd27d45316cb4aba5a236e1306026d8a56a0ca82b5b50a2a20aaec"
+    }
+  ]
+}

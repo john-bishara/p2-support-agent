@@ -1,0 +1,103 @@
+{
+  "message_id": "hv-091",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 204,
+      "output_tokens": 74,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 718.9,
+    "prompt_sha256": "5489d23c72fa3d06bee5c918f4ec31bdbfb9f3335fe2bf9e9b55dd46f9b37832"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 450,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.3,
+    "prompt_sha256": "a785b34ebaca452c120660563c43b857d26b11b331bcdae63a5066f362cb5997"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSpAUKEAgUGAI4AUIIdGhpbmtpbmcSDHfusEH5J54GXADkQxoMNAhITlnq8eoI2Be2IjAbJg6cfDJLJ1nhtJ7QoRyNBhhcW3G8rlrWEfE6eGr2x+3kbnM8DSPJ7jTy+UvexPAqwQQj+J/tANzg5zGqI21TgAD8ofq415/m0Q/MQEIEKh9iQ7oxI6PxFanD/w6gX4eWy+b99nsQiOjjOl8Uha4CuJBtYB/SiibgBDjU/20+vHIPtwAAj16UMrT58bKTwFaa4gt25ToQm0MwIwTCEPW5ujSFtHugKsszq1TK097MhHnujid1yEgZ4bwdKhrCV+kTNuZbOyylud7tktW6jhq7dcCOfcoEx+sPXskDa5+kLRFTxI1IYSjakVgb5qelo5R8WTcIwcxMKHZgc6Dxu4s7mnXwFIsXaGbciKFn0bkzZQlHTAXr+mBJ92TwGKTxIeqGn1HOygnijv4fharJo4+1LR5twwJtdhVDjmbdlgbvUJ+HvcfwaQDZcHEFQAokrqB14JArbqdL7juR9PuDVdbqpZLXxBzVhA/hiwPLngIGJ6zUpr8EctSzHWOd9y/7/JKSuVWffx8Df/QzyeCGmbxkXuLDcCdZ+Tv0dAeQS+Qv+TTOz/FH6+SRrQWpF/+zE0LVQzScf44TxKZxJHzKR1dMV9A/3IRe8XORU0tIMxXwAXoSkbr8RU40Wwyz19uUUmNAjxgKwGqRkKMyKdgUxW8KP2kgM/kdbnUwDjK6kxP3kAx+cc49eZk+9dDAKXPCQICGO35UYAn7zTh6B7TelBdPF/9RHQl42tM8P3KDcYlMy9AihzVK+GcKtsr5QgONGGVWc6rubTuxLQbwNmzjWbn8hMqrjkpwPX8hR5w1/H5Uz0R5BB+I9F/clzIlrWuDveAu7g4rGAE=",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01NmZVZmsGhnkTfGabDTdEti",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01C9QQnAsATCSMXEz7k4h1Yq",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1044"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01WDywKSiJc5fydvyKbW4Aw4",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "delivery drop-off with neighbour when recipient absent"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1327,
+        "output_tokens": 184,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1061.6,
+      "prompt_sha256": "b4c20e90d28464c8698bfc8f9ada9e83aa734221f1d04f2a994b77facba3c325"
+    },
+    {
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for your message. Order #1044 (Rucksack Tour 45L, 1 x EUR 89.00, free shipping) has been shipped with Beispiel Logistik under tracking ID BL4410443572. It was dispatched on 2026-11-28 and has an estimated delivery date of 2026-12-02. It has not been delivered yet.\\n\\nRegarding the delivery on Tuesday: I can't confirm from our system whether the driver can leave the parcel with a neighbour. Our shipping policy also states that the delivery address cannot be changed once the parcel has been shipped. We will check this with the carrier and get back to you. If you tell us which date you are away, we can pass that on as well.\\n\\nKind regards\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2185,
+        "output_tokens": 693,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3451.6,
+      "prompt_sha256": "8ed0046579e5bd48bbf5c2d790e812de4b1f8b33649a2ae5f9a68165ed3c890e"
+    }
+  ]
+}

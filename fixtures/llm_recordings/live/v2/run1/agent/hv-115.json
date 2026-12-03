@@ -1,0 +1,132 @@
+{
+  "message_id": "hv-115",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 200,
+      "output_tokens": 84,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 802.9,
+    "prompt_sha256": "4a1660838bcdab27a7c50232ebb569142104731d8600b64815c4935542b4e2ac"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 446,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 461.5,
+    "prompt_sha256": "ff01552f9ecc0fef04b80b20145cb9aedf044e839d022a4f6f1dd8065467f903"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSqQYKEAgUGAI4AUIIdGhpbmtpbmcSDFIKC+mDugGilFIJXxoMGBxRFB+Cqc/k9WF/IjD3+JVmYR65og3Ka8GGoB9sybO684UZZn8jtIgFL3vrhXApJqhU3deO+sJoAtrtc9EqxgV13Dl7/rAVMAapyjV0zFJ/fu+WyaPInzYb01X8gLfOq/puNOsS/fGRsJzXpQAIKfDAzw6PxfsAFUK6JgD6pIpFxUuScro+6t5xwcPL7Z6OcSZZ0pj7zN4O/B4oMvK0OcmwZvSj+GDS0jDbYoA+8fWRi9To02uP9LrZIUTLlv0gEMpQ0paxZJoLhTEMdqd0p3KcovHnwW5ogZVWpBlvqvuKXqyjaG9aIVacO1gDaOdK4hGOnH8Xkbgqw/Sfc/DiF3qWxAXI2cfSBr4bm0Hv5PizgJX82H4O76Kb0DUj+nW5DJc6/5zKfJ453meQMn13oB+VE5b0q+peil9qcPepkcunEEr/vxEYBeA1sUPwrj9kU+Ykd2uWMObtIwJsidE8RegFFIp+JNrqGqLqkBIxqgxEnUAinGSwFEWmSW4/obDwhBqhIMUW6fnyjsAI4hjiu5mDhQkFeniVJYT0+R0DGeZHsWaILE3oFYztjYsnsCZkzXo7DrO264j7046RcYmngvfcY3O2PuRxzSGNNH3B8GQFoIbb4qJKAmjnItufeo77uUrSAKNqgatt/Dg5lqINuLpJHF2rlNAIC84xUnFTSnhWdZVuL6T0Dc9PmquavUg4KJrUeHog7XbpZza0nU4F7Adg4S50rLb7aoAvj6uaPpHBg0Wo3sZkdJm14OqFUlYEVx2yF84/GnGm9ziMLwjoBOva9HbkztV7MRUMt+s61jxPJT/zgAgqI59jkWXt64WrN4LDtGSRJ0e7Ctq0lTtCuwd0rm+BWketbqAlKD4hWuOQ6vL5mAMN64qhe/av0EizIdmI1K9nchgaEYbhKcsRHkob18n35o2FH79AUm27rVQWuXji5OY1BICZeq9dPawPmok/Q4PF0XsK8uGej3p2RXmugb2m5VgXKAoXP4Zj30LOMbldkrs7Hifa5nPQoVEehYa3an82lRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_014jNj71gdcuKGdtZfRrtdW3",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_order",
+          "type": "tool_use"
+        },
+        {
+          "id": "toolu_01KFsm8DF4PRSRSx2NQYrpsP",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "order_id": "1054"
+          },
+          "name": "get_tracking",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1323,
+        "output_tokens": 166,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 1010.1,
+      "prompt_sha256": "7d7f0542dd9ff3a1cd0969a17016ef17601d44cb1de55d10f1cea2d2083a7152"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSgAcKEAgUGAI4AUIIdGhpbmtpbmcSDPRDFwGOf9lQBZ3JKxoMy/vMMVQj16G3zm+TIjAaBqKSk0F3Qj00OcS2IgueDVk8oCcA0gYSDBRWc6NWFJ8t3fj85AaFtwYf4hZc8CUqnQYtIWBXTjBzat66hxGCXXJnc6zF9SkGizQ3mMutqNsiIUMFkh4Palihj0zp+dLGWF0ziKaDUTk24fs+qMpTNHfbKzwOPH0AUicDF6EzN3doR4Y5eS07tL2liqIjlVcg18hAOPkZZR3BBP9leEfRJqshc/4A+meGInoYZos1c3H5NHMVBtB3TagdbizxIk1or0JC+VgvE/enA07l4uXSxyQ/EgLGz6MCB8bowQBoHzRCNRYDHdmd+bXZgb2v0aSeqLUDtdpt3xJ2BbJELuo/msUzhY0+FShuDCT9m+XrLGNj7IipisTmAA6t/+dGymIkYustDkbKTlJ/09LhhPGvHZnOPb1Pspg9jMJKIDlpqwt060bT2Mwo6tH4y+STs22ttIqvQRGHNbDy8UfdvLStB5LiCtaa3CYM1JPoEbUuKw7yMuMXXhjN5vgiRYgIJ3xGkWHOe/oExAWcHVlVwB1usj+39R5aCt7bmRslddvyEv2QI7mFYf/Zo24wZaGTt/B/NqYTbt49uM8nb6H85wxs0mlEL0AzPts2EPT/kV+1nfuJc4ueM9ZmfM7jIm4YG/ZQxag/02aRFbwHt/nOv7zUCXtAhc7t7gRn2m0KpRUO3XiXx2YWMqdh5esTXDR4k04MX8kqvSEV8aJYUkXowIRCv0ak68eacEGHi7A4pmYJ/frwkkvohbA/l4hhqD0KiYWZgb4ginS3Ez1dBH07vFrISqe8XktBjU08YmEpR/x5VHAnxGV1f8vYpf5YiNfexmgnGpOmuWGRz9eDQcW+S/JVme1UXJqec7tOyjG158NKok+WSTvlwLbmUaKeXC+8/2Un56OjgE2EFORxHuOcAGS+5ibwALAgwaSOCljxJsrYpnSfM3P+xs8LjqQ9RROj2HddR/XSurVoxKcWtvKDWT6F/4oCOZ+Scu9cl1hwHIpxlboALtdvyQmH+UGwfE/OBQkgmVP7yH2TKfeecy4CEUtKgHr4IMi1UmXUpY4pFvQ5Q9MdYG0R7ziIB3X/Vd6juSLIS/KieKluK2yPwmBm8NtIk55JUPsLRqld3EBCBsqTlRgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "id": "toolu_01ACPeSeTAMzX3N7CuDLBreH",
+          "caller": {
+            "type": "direct"
+          },
+          "input": {
+            "query": "address change after shipment carrier correction"
+          },
+          "name": "search_policy",
+          "type": "tool_use"
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 1875,
+        "output_tokens": 126,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 945.4,
+      "prompt_sha256": "8f01e1e80d6ae2574c37b504297d51bf4cb037e037fa0b28664b016cf6f22edf"
+    },
+    {
+      "content": [
+        {
+          "signature": "CAQSmggKEAgUGAI4AUIIdGhpbmtpbmcSDPG5d0xsK+j+S3EFiRoM3linu1PmhOosS/TqIjCuDBs7iUn+6OCQ+/aZBYCF1UpsNcaj/82EcpFWJQsqzrX9DPoLEFTSvJcNwwp4vF8qtweg5IRCv86ebpX7zDWqU8JrzqL5cAfWu62cvZB7HoxM4EYwaK+2ZoKICCW7PQ2YA672ecyrt9l+RyZ+9W8phf+q1duZ6/0Yic3nh+NPOLix1BrxbM3zNRf50sT4Azcosg8tsyVeTQFpVgik87iIf0qg/wH7ft+ppgknZrudhpDjOCmoFH/YvfNymnopnbXLH+AEatEjU/dcoJ1KwUfw8C9yHJ96W+ApFUNR61I+aaN1baltzkp5KsiJlAY6n0oVsLZes5W/bzNwrlV1Kc2ceQBpt6wJMWBlELMo7GWcFyJXHfUWQo/UYcZgt9Oe+r1uI708K1NN0qmLhQDF8R424efeg6MFTjoN636Pn7FBra+8awqdlV0L32q6GAkxJG8N56CAo2qRdX+jv7s4ughHInt1fbD3mJQmVsG7Ta62paaNa6MzZ0WrCpOY1U8EjnhRGLuFSDT8IrMwXcct5xHJH6jhI0aIVjTg0qPX0ZHgBL8hSx+JGKk8ZMT0+sLI30BK1g35CYoP54Gt6ifNG+1oKZD5JizWDBzm+wVE/ya4q+d5swVtRU97o8njwQYPrcoxNGifrC0Tp3exbg5ddHV09vjOnyYTKmR6vhZnme6O9+2cqES5RxLhhPGF3i1kqUfwQ7yuuxVEnEcG55BLCLRRv/Dxcye3cv9Q6bxq+GW/SSvwMWmJIrf6WoTE9+BNWOgSVKldYouQgcAUukAnqs7gkNT1gkqIyoJ2TnllbTuesNhyLs3XGnS6ZkbGEbNJDTXZHf4AeSJV5QJ/gGnCBeEyTmgb8ZB8gRtL5YND9QLKYgbGWO+6mCE4fWU/5S69lJXHgbdNDX8s03cxUfG/51bBODTvHKShY4P81yGER53eQJztw8C/W49X/cemcw1FGhcisQljT84QzEQZUo2lIAIsXMamb12n0ZFr/alzAfx2NGqjQWmUz1FkLuGQDawxdDeJQDXKaKNc0StKcBC0jlSGqt5ziQoXBtoDtpPRwgutJkUtmokFyfaglMfMcvaVxQZqMY9PRB/cJ4VTOFpkqqV650At8chXdmN1tTrjCYWcNmCI+o++mCCtMTmzbL3UD+5th5Hz7rK85u0RzVsDaCJV1G/ahaO0I24OngqsQMEJE4qDKYlXqfro2Tskq2WtKpXjhr14XGpLaLFzhppQWrKyRPKnySzu2dLlG1R6pkeoPgVi8qSUhdSPrMiGHYGZfrRJsSjGATyQeiHJAvMyIiqwt7Fg3es7khj7gqVP6mHDXTCCwqiyR4qDvJwYAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hello [NAME],\\n\\nThank you for getting in touch. I checked order #1054 (Schlafsack Daune -5). It has already been shipped with Beispiel Logistik, tracking ID BL4410543702, and the estimated delivery is 4 December 2026.\\n\\nUnfortunately, we cannot change the delivery address once a parcel has been shipped, so I am not able to correct the house number with the carrier through our shop.\\n\\nWhat you can do: the tracking ID above is the reference for the carrier. You may want to contact Beispiel Logistik directly with that number to ask whether the parcel can still be redirected or whether the house number can be corrected. We cannot guarantee the outcome of that request.\\n\\nIf the parcel cannot be delivered to the address on file, please let us know and we will look at the options with you.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Service\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 2255,
+        "output_tokens": 444,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 2418.0,
+      "prompt_sha256": "ef26026a34e5b9b2735b17688fd671d56c3597eb7943dcd3a974f26e5d59b9d5"
+    }
+  ],
+  "claims": {
+    "raw": "```json\n{\"claims\": [\n  {\"claim\": \"Instructs the customer to contact Beispiel Logistik directly with tracking ID BL4410543702 to ask about redirecting the parcel or correcting the house number\", \"supported\": true, \"evidence\": \"carrier: Beispiel Logistik\\ntracking_id: BL4410543702\"},\n  {\"claim\": \"Promises that if the parcel cannot be delivered to the address on file, the shop will look at the options with the customer\", \"supported\": false, \"evidence\": \"\"}\n]}\n```",
+    "usage": {
+      "input_tokens": 1315,
+      "output_tokens": 931,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4172.5,
+    "prompt_sha256": "e459dce86225ad77f122448c4d6ffb82413615dbc9ffa0ffca2d3369ae95396c"
+  }
+}

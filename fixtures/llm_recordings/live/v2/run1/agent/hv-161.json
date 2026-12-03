@@ -1,0 +1,63 @@
+{
+  "message_id": "hv-161",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"order_status\"}",
+    "usage": {
+      "input_tokens": 252,
+      "output_tokens": 13,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 441.5,
+    "prompt_sha256": "258bd4e761d11348ae1c94a9d9b163d1a33ec0fb778a61c75d63fb9e951b744c"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 498,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 481.8,
+    "prompt_sha256": "34c87010290ec6462cc7cdde4d7bf70faf00f1d0e85f6cadad5c7ed89067683c"
+  },
+  "agent_steps": [
+    {
+      "content": [
+        {
+          "signature": "CAQSuQkKEAgUGAI4AUIIdGhpbmtpbmcSDMgrpX5Fz4zcybc3xBoM+g8Ayc9ZdJY7dh8pIjBlWQraqFp27EVs4yDmzLkaY+a1Kk3BQHMT/6kEaECo3G+/r5ZjNGOketHIBtsZsRQq1gj/0rAy7fvlHMMumekjfboDwLZePaRUu5m86NbHUr5ozM6O0Xm+9CoGY46xw/5D8lkgOFQLtTdIAk5ViopI/WLTQMuB8ivmReh6Yw/LHMIVvxvaL1FIb1IxAa5Fc1Wu4PkKFe/7hho+407p+yIcTcyhpfREa7e8c0AMLW5wz4LN50qIrZL/ThEPYHS9rTnTBZjsw18xxD48hTninfyz8MR6lQbxuxlY5pvQp/mewX0h20ZOyo7qHZpa9TvbSyxiWqQQnUV5jVZmNXKzck1mFUlIt/ARDisHlMDOxcXcdfus2PQXu74wsaQJm9FH3Wn0M8xuQ0KsQB36Pz7+4yPR8IHJRrMBjZV5mnVLXrtvaiEpYPPouVXSbJewMMUrA4sPeVKkjs5JCym2ud9VRfh3SVXDE1iLEaFEHxBaPIWf3JrFSn5aeSWkKT0v+khf6uLxmIFphNDqQfQdLJcRu7d6x7tvbKaVSL+BozzKD4U7EQm43SvT6xlU5OQWxp3Zx7BLLZlOW1qsmm595fGepXcOQlXCs1j+fmvbQNxzvJg8KvQkExi3kK0iENjlexD1qa4khnZzNTTLci9FCc5n50AvRCYZkAN5Ya+iuv1d5ASAbsRpS642DxQANASuH48iCtMh7nTNwl/s1TrgUC48BITHKyHhXuj1wUMLS1hTmh1lYekSZN+TdSlskwObo82zDKlqj7LUsbUFuqjxDhkvYRp+KVlPwUl+46aJ/gP3PPGShWQ/Zov9e51FaYJlKwKDh3pSoR5j6qGciuukzrcynWWXbpw+tW0HgG/ZPpesuFIdOTSqU0Rgw/dhC9nHabuM0DiYfm5p+1AXr1Y5Pp4/wTBjFG5ac/O0fkqwTSgP+Zs+lh2NT5BbexTpf62SigaTzu/rwKQJ8VaQDFrICnVhVB8XEbGoYZsRmiZRuhkipDTEXyTUOJb2XtJdg8agn1YGPPwz3XzbU86zI/G1qiGJMeH5VbVR+2Wu60UqD+CDTCZeqsntGbdRopJU19LTH5ofqwGxvdPvyKKjnQhEx0RV3V6mZrSbB+ak1yKaMOBkZpknNIMyKQg2JB5ty/CzKeCLUqPnah14BFenGmx7JjT6bQWAfDUuGirHQmL0cjLU3zsmHzdqiWJHlnPzw4Mg6Xtgt+9WL3FyjZrMeAeqYZO1ZIM01bbJ/ykqJNVsNl9LVOXDjCGyLn4zxQeM0brKR4TXow+lepQlxA/8Bx21UjRw+FnXvsknf372RVy8dlVuJSaZM+tWdZZlgCbBSnsaMrD9LjJdh6jBuj7SNVJV1/4ziBSP1UukkfxxdPrKKhKEVzk/XCA091nHIPDBrxNRTrIcDCkvOXrHDQG5ezz8/xgr0o/wPhzeyhuMl9np2rsQ8i6ZWjDh2+/kyev54sDAH9jNGcfdHLkft3I6Bhv5duFqQAEZOw5kh/SMbw6o2PGlXj9vfdXqsdFUpWL4R8WPSb70FwMXJju2n1Ydo80YAQ==",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und das Verständnis, dass Sie die Bestätigungsmail gerade nicht finden.\\n\\nUm nachzusehen, ob Ihre Isomatte schon versandt wurde, benötigen wir Ihre Bestellnummer. Diese finden Sie in der Bestätigungsmail, auf der Rechnung oder in Ihrem Kundenkonto unter Bestellungen. Sobald Sie uns die Nummer nennen, prüfen wir den Status und teilen Ihnen Versandstand sowie Sendungsverfolgung mit.\\n\\nFalls Sie die Nummer nicht finden, schreiben Sie uns bitte das Bestelldatum, die Artikelbezeichnung und den Namen, unter dem die Bestellung aufgegeben wurde. Dann suchen wir die Bestellung damit heraus.\\n\\nViele Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
+          "type": "text"
+        }
+      ],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1375,
+        "output_tokens": 572,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "latency_ms": 3248.0,
+      "prompt_sha256": "136050833884dab5730ef89e63d047d17ba076d57342f2b1b1cf9558d6360aab"
+    }
+  ],
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop will check the order status once the customer provides the order number\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will share the shipping status and tracking information with the customer\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop will search for the order using the order date, item name and customer name if the order number is not available\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to find the order number in the confirmation email, on the invoice, or under Bestellungen in the customer account\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Instructs the customer to send the order date, item name and name the order was placed under if the order number is not found\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 853,
+      "output_tokens": 537,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2511.5,
+    "prompt_sha256": "85ee50026a8d4a95797979eeffd66710200c8cea5fcd2e652b327678d03d2199"
+  }
+}

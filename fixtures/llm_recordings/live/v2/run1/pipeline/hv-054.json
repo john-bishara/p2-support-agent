@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-054",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 213,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 490.0,
+    "prompt_sha256": "209795386f46b6ee26b83543335c878738df51504f2e0fe8cb7a54b8719a5a84"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 459,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 441.8,
+    "prompt_sha256": "cd6c430dc1c1918535a21c47b0e619107dc8969356229a960fb71a0e66229b1f"
+  },
+  "draft": {
+    "raw": "```json\n{\"reply\": \"Dear [NAME],\\n\\nThank you for your message about order #1006. I am sorry you have not heard back from us.\\n\\nOur records show that order #1006 was delivered on 2026-10-15 (tracking ID BL4410063078). We do not yet have a record of your return parcel arriving at our warehouse, so I cannot confirm receipt at this time.\\n\\nPlease send us the following so we can trace the parcel:\\n- The postal or carrier receipt for the return, including the tracking number if you have one\\n- The date you posted the parcel\\n- The name of the carrier you used\\n\\nOnce we have located the return and it has been checked, a team member will review your refund request. Refunds go back to the original payment method after the return has been checked and approved. I cannot promise the refund amount until that review is complete.\\n\\nPlease note that returns must be received within 30 days of delivery, and items must be unused and complete. Because the return was sent without a label from us, please share the receipt details above so we can look into it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}\n```",
+    "usage": {
+      "input_tokens": 1223,
+      "output_tokens": 932,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4981.3,
+    "prompt_sha256": "9c15ec6b435905c9db5ebe8d06715f658dbf259bd3404b1d3ef586a0cf20b720"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Asks the customer to send the return's postal or carrier receipt, tracking number, posting date and carrier name so the parcel can be traced\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"A team member will review the refund request once the return has been located and checked\", \"supported\": true, \"evidence\": \"Nothing is paid out automatically. Every refund is approved by a person.\"}, {\"claim\": \"Refunds will go back to the original payment method after the return has been checked and approved\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Will look into the unlabeled return using the receipt details the customer provides\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1433,
+      "output_tokens": 799,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3685.6,
+    "prompt_sha256": "4b9679c49ffa1c44b15defb18e3c6446a0f45bdf54d275537658713c5b4fba80"
+  }
+}

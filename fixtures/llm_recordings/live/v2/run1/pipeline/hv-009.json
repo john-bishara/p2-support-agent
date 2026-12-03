@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-009",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"return_refund\"}",
+    "usage": {
+      "input_tokens": 190,
+      "output_tokens": 14,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 478.8,
+    "prompt_sha256": "fd84e5f1aff48291afd81e83ef04ffbeac25badc655c4db4a0d96a7c7f418f05"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 436,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 547.3,
+    "prompt_sha256": "6b0aaf9427d202340e56cf2ab592cf3d64946909b389cf451902e77c734352ed"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hi [NAME],\\n\\nThank you for getting in touch. Yes, you can return the Kochset Duo from order #1038 if it is unused and complete, and it is still sealed in its box, so it meets that condition. Returns are accepted within 30 days of delivery. Your order was delivered on 28 November 2026, so please send it back within 30 days of that date. After 30 days, returns are no longer possible.\\n\\nWe will email you a return label for this order. Once the returned item has been checked, the refund goes back to your original payment method. Every refund is reviewed and approved by a member of our team before it is paid out.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1038\"}]}",
+    "usage": {
+      "input_tokens": 1136,
+      "output_tokens": 724,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 3750.5,
+    "prompt_sha256": "6871826ff67668a6285e1e1060d7de84717e4531cc24c02d3a0af8edb93d0c2b"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Customer may return the Kochset Duo from order #1038 if it is unused and complete\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Returns are accepted within 30 days of delivery\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"Customer must send the item back within 30 days of the 28 November 2026 delivery date\", \"supported\": true, \"evidence\": \"You can return items within 30 days of delivery. Items must be unused and complete.\"}, {\"claim\": \"After 30 days, returns are no longer possible\", \"supported\": true, \"evidence\": \"After the 30 days have passed, a return is no longer possible.\"}, {\"claim\": \"The shop will email a return label for this order\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"The refund goes back to the original payment method once the returned item has been checked\", \"supported\": true, \"evidence\": \"Refunds go back to the original payment method after the return has been checked.\"}, {\"claim\": \"Every refund is reviewed and approved by a team member before payout\", \"supported\": true, \"evidence\": \"Nothing is paid out automatically. Every refund is approved by a person.\"}]}",
+    "usage": {
+      "input_tokens": 1286,
+      "output_tokens": 1112,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4593.8,
+    "prompt_sha256": "b606e59f87051b2fb4ffcd033891d77649642beb2e49b931e504649266a7bb08"
+  }
+}

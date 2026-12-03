@@ -1,0 +1,50 @@
+{
+  "message_id": "hv-076",
+  "model": "claude-haiku-5-5",
+  "source": "anthropic-api",
+  "recorded_at": "2026-12-03",
+  "classify": {
+    "raw": "{\"intent\": \"delivery_issue\"}",
+    "usage": {
+      "input_tokens": 225,
+      "output_tokens": 58,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 770.2,
+    "prompt_sha256": "874ec9b4272ff692c86884bda1e8b9ceb46d654cc2117974314abba4123d6ce7"
+  },
+  "escalation": {
+    "raw": "{\"escalate\": false, \"reason\": \"none\"}",
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 410.9,
+    "prompt_sha256": "f9d2c4536237fd92c60eba5533400da9858b84e254f0d7805d9347cf35fb5a07"
+  },
+  "draft": {
+    "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Unannehmlichkeiten. Zu Bestellung 1057 haben wir folgende Positionen erfasst: Hardshelljacke Sturm (1 Stück) und Campinglaterne (1 Stück). Laut Sendungsverfolgung (Sendungsnummer BL4410573741, Beispiel Logistik) wurde das Paket am 13.11.2026 zugestellt.\\n\\nWir prüfen nun, ob die Campinglaterne beim Versand oder beim Transport fehlt, und klären das mit unserem Lager und dem Paketdienst. Bitte senden Sie uns, falls möglich, ein Foto des Lieferscheins sowie der Verpackung und des Inhalts. Sobald wir das Ergebnis haben, melden wir uns mit den nächsten Schritten bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
+    "usage": {
+      "input_tokens": 1337,
+      "output_tokens": 804,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 4319.2,
+    "prompt_sha256": "a13ca68bad7c2f99621d5330042aec3c3a19af98daac132c2a321296acf0c593"
+  },
+  "claims": {
+    "raw": "{\"claims\": [{\"claim\": \"Shop will check whether the Campinglaterne was lost during dispatch or transport and clarify this with its warehouse and the parcel service\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Customer is instructed to send a photo of the delivery note, the packaging and the contents\", \"supported\": false, \"evidence\": \"\"}, {\"claim\": \"Shop promises to get back to the customer with the next steps once the result is known\", \"supported\": false, \"evidence\": \"\"}]}",
+    "usage": {
+      "input_tokens": 1562,
+      "output_tokens": 564,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "latency_ms": 2505.9,
+    "prompt_sha256": "b08ebfcd751bf00045402bfe01dc966a0a17fa402c5335e02b7a1e774df856b6"
+  }
+}
