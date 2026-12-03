@@ -88,6 +88,19 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
 4. `comparison` compares against a rules-and-templates baseline without a model.
 5. CI runs them all and fails if a committed result in `docs/eval/` changes.
 
+## What changed after the December 2026 review
+
+### 1. Honesty fixes
+- **What changed:** the README now has one headline results table (the live API run), with every number as k/n.
+  Two stale lines in `docs/FAILURE_MODES.md` were corrected (the live API *was* run once; roles come from a login,
+  not a header). The old screenshots and the "earlier features" GIF were removed because they showed a UI that no
+  longer exists (a role switch and an estimated cost). The compliance note no longer talks about one person's country.
+- **Why it matters:** escalation 1.00 / 1.00 was printed under "real model", but escalation is decided by keyword
+  rules (`escalation.py`) before the model runs. The table now says so, with the 95% interval for 5 out of 5
+  (0.57 to 1.00): the rules work on their own words, which says nothing about new phrasings.
+- **How it stays true:** `api/tests/test_docs_truth.py` reads the README numbers and compares them with
+  `docs/eval/modes.json`, and fails if the stale sentences come back.
+
 ## Ten interview questions
 
 1. **Why not let the model send replies?**

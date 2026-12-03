@@ -82,14 +82,15 @@ only: it never becomes the reply.
   record carries the Cloud API request body an external sender could post. There is no Meta account, token or
   phone number behind this demo.
 - **Real shop / helpdesk systems.** Orders, products and policies are synthetic fixtures behind a read-only client.
-- **Authentication.** Roles are a self-asserted header (demo only). The WhatsApp webhook is authenticated by its
+- **Authentication.** Two fixed users (agent, supervisor) with scrypt password hashes and a signed session cookie;
+  a real team needs SSO and per-person accounts. The WhatsApp webhook is authenticated by its
   signature, but a public deployment also needs TLS, a reverse proxy that maps the public host to the allowlist,
   and rate limiting.
 - **Queueing.** The webhook processes inline. Meta expects a fast 200; with a live model, production should
   acknowledge first and process from a queue.
 - **WhatsApp templates, media, groups, read receipts, opt-in management.**
-- **Live Anthropic API mode** was never run (no API key in this project). Real-model numbers come from the Claude
-  Code CLI on the developer's subscription, recorded once and replayed offline.
+- **Live Anthropic API mode** was run once (2026-12-03, 78 tickets × 2 flows, measured spend USD 0.0875) and
+  recorded; CI replays that run offline. Earlier real-model numbers come from the Claude Code CLI, also recorded.
 - **Cost.** Cost is reported only when measured from API token usage; recordings without usage show "not measured".
 - **Unbounded consumption (OWASP LLM10)** is only partly covered: input size limits (20,000 characters per
   message, 4,096 per WhatsApp text, 256 KB webhook body) and the live spend cap. No per-sender rate limit.

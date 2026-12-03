@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 
 from support_agent.config import PROJECT_ROOT
@@ -71,3 +72,37 @@ def test_public_demo_texts_say_the_drafts_are_scripted() -> None:
     for path, text in texts.items():
         assert "recorded AI answers" not in text and "**recorded** AI answers" not in text, path
     assert "scripted" in texts["docs/DEPLOY.md"] and "scripted" in texts["ui/app/page.tsx"]
+
+
+def test_failure_modes_and_compliance_have_no_stale_or_personal_claims() -> None:
+    failure = (PROJECT_ROOT / "docs" / "FAILURE_MODES.md").read_text(encoding="utf-8")
+    assert "was never run" not in failure and "self-asserted header" not in failure
+    compliance = (PROJECT_ROOT / "docs" / "COMPLIANCE.md").read_text(encoding="utf-8")
+    assert "Egypt" not in compliance and "freelancer" not in compliance
+
+
+def test_readme_has_one_headline_table_and_credits_escalation_to_the_keyword_rules() -> None:
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    results = readme.split("## Results")[1].split("## Limitations")[0]
+    assert results.count("| Held-out (n=30)") == 1
+    assert "(real model)" not in results  # escalation is not a model result
+    assert "escalation.py" in results and "not a model result" in results
+
+
+def test_readme_headline_numbers_match_the_recorded_live_run() -> None:
+    rows = json.loads((PROJECT_ROOT / "docs" / "eval" / "modes.json").read_text(encoding="utf-8"))["rows"]
+    held = {r["flow"]: r for r in rows if r["set"] == "heldout"}
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    line = {name: next(t for t in readme.splitlines() if t.startswith(f"| {name}")) for name in
+            ("Intent accuracy", "Escalation precision", "Right actions", "Policy violations", "Cost per ticket")}
+    for flow, row in held.items():
+        assert f"{row['intent_accuracy']:.2f}" in line["Intent accuracy"], flow
+        assert f"{row['escalation_precision']:.2f}" in line["Escalation precision"], flow
+        assert f"{row['allowed_action_accuracy']:.2f}" in line["Right actions"], flow
+        assert f"0 of {row['ready_drafts_checked']}" in line["Policy violations"], flow
+        assert f"${row['cost_usd_per_ticket']:.5f}" in line["Cost per ticket"], flow
+
+
+def test_every_media_file_the_docs_link_exists() -> None:
+    for link in re.findall(r"\((docs/media/[^)]+)\)", _all_docs()):
+        assert (PROJECT_ROOT / link).is_file(), link

@@ -18,7 +18,7 @@ Retention: SQLite (`data/`) and `outbox/` stay on the client's machine. The clie
 - Customer data is processed to perform the contract with the customer (order, delivery, returns): **Art. 6(1)(b) GDPR**.
 - Data minimisation (Art. 5(1)(c)): only masked text reaches the LLM. Customer contact data never leaves the client's machine in offline mode.
 - Processor setup: in live mode the LLM provider acts as a processor. The client needs a DPA with Anthropic (commercial terms) and should list it in its records of processing (Art. 30).
-- **Client-hosted deployment:** the freelancer has no access to customer data. If the freelancer gives remote support from **Egypt**, which has no EU adequacy decision, any access to personal data counts as a third-country transfer. It needs **Standard Contractual Clauses** (Commission Decision (EU) 2021/914) plus a transfer impact assessment. The default is support on synthetic or anonymised data only.
+- **Client-hosted deployment:** whoever builds or supports the deployment has no access to customer data by default. If support staff access personal data from a country without an EU adequacy decision, that access is a third-country transfer. It needs **Standard Contractual Clauses** (Commission Decision (EU) 2021/914) plus a transfer impact assessment. The default is support on synthetic or anonymised data only.
 - Data-subject rights (access, erasure) are served from the client's helpdesk and shop systems. The agent's SQLite and outbox data must be included in those processes.
 
 ## 3. EU AI Act classification
