@@ -83,5 +83,6 @@ def build_shop_client(settings: Settings) -> ShopClient:
         from .woocommerce import WooCommerceShopClient
 
         return WooCommerceShopClient(settings.woo_base_url, settings.woo_consumer_key, settings.woo_consumer_secret,
-                                     settings.fixtures_dir, timeout_s=settings.woo_timeout_s)
+                                     settings.fixtures_dir, timeout_s=settings.woo_timeout_s,
+                                     allow_insecure_http=settings.woo_allow_insecure_http)
     return FixtureShopClient(settings.fixtures_dir)

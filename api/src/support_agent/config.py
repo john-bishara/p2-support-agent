@@ -102,6 +102,7 @@ class Settings:
     woo_consumer_key: str = ""
     woo_consumer_secret: str = ""
     woo_timeout_s: float = 10.0
+    woo_allow_insecure_http: bool = False  # plain http to a non-loopback host only with this explicit opt-in
     # Public read-only demo (criterion F): forced offline, every change refused, per-IP rate limit. See DEPLOY.md.
     public_demo: bool = False
     rate_limit_per_min: int = 0  # 0 = off; requests per client IP per minute
@@ -185,6 +186,7 @@ def load_settings() -> Settings:
         woo_consumer_key=env.get("SUPPORT_AGENT_WOO_CONSUMER_KEY", "").strip(),
         woo_consumer_secret=env.get("SUPPORT_AGENT_WOO_CONSUMER_SECRET", "").strip(),
         woo_timeout_s=float(env.get("SUPPORT_AGENT_WOO_TIMEOUT_S", "10")),
+        woo_allow_insecure_http=env.get("SUPPORT_AGENT_WOO_ALLOW_INSECURE_HTTP", "") == "1",
         session_secret=env.get("SUPPORT_AGENT_SESSION_SECRET", ""),
         agent_password_hash=env.get("SUPPORT_AGENT_AGENT_PASSWORD_HASH", ""),
         supervisor_password_hash=env.get("SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH", ""),

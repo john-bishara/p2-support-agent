@@ -18,15 +18,16 @@ add_filter( 'woocommerce_order_number', function ( $number, $order ) {
 
 add_filter( 'woocommerce_rest_orders_prepare_object_query', function ( $args, $request ) {
 	$wanted = $request->get_param( 'order_number' );
-	if ( null === $wanted || '' === $wanted ) {
-		return $args;
+	if ( null === $wanted || '' === $wanted || ! is_scalar( $wanted ) ) {
+		return $args; // ignore arrays/objects (?order_number[]=...): only one plain number is looked up
 	}
-	$args['meta_query'] = array(
-		array(
-			'key'     => '_order_number',
-			'value'   => sanitize_text_field( (string) $wanted ),
-			'compare' => '=',
-		),
+	$clause = array(
+		'key'     => '_order_number',
+		'value'   => sanitize_text_field( (string) $wanted ),
+		'compare' => '=',
 	);
+	// Add to any meta_query another filter already set, instead of replacing it.
+	$existing           = isset( $args['meta_query'] ) && is_array( $args['meta_query'] ) ? $args['meta_query'] : array();
+	$args['meta_query'] = $existing ? array( 'relation' => 'AND', $existing, $clause ) : array( $clause );
 	return $args;
 }, 10, 2 );

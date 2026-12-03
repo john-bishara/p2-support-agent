@@ -33,6 +33,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import ipaddress
 import json
 import secrets
 import time
@@ -60,14 +61,18 @@ _MESSAGES = {
     "server": "WooCommerce had a server error or could not be reached after retries. Try again later.",
     "timeout": "WooCommerce did not answer in time after retries. Try again later.",
     "rejected": "WooCommerce rejected the request or sent an answer that is not the expected JSON.",
+    "insecure_http": "The WooCommerce URL uses plain http for a host that is not this machine: the order data would "
+                     "travel unencrypted. Use https, or set SUPPORT_AGENT_WOO_ALLOW_INSECURE_HTTP=1 for a trusted "
+                     "private network.",
+    "bad_scheme": "The WooCommerce URL must start with https:// (or http:// for a local test store).",
     "not_configured": "WooCommerce is not configured: set SUPPORT_AGENT_WOO_BASE_URL, SUPPORT_AGENT_WOO_CONSUMER_KEY "
                       "and SUPPORT_AGENT_WOO_CONSUMER_SECRET.",
 }
 
 
 class WooCommerceError(Exception):
-    def __init__(self, kind: str, status: int | None = None, attempts: int = 1) -> None:
-        super().__init__(_MESSAGES[kind])
+    def __init__(self, kind: str, status: int | None = None, attempts: int = 1, detail: str = "") -> None:
+        super().__init__(_MESSAGES[kind] + (f" ({detail})" if detail else ""))
         self.kind = kind
         self.status = status
         self.attempts = attempts
@@ -90,6 +95,17 @@ def oauth1_params(method: str, url: str, params: dict[str, str], consumer_key: s
     base = "&".join([method.upper(), _pct(url), "%26".join(pairs)])
     digest = hmac.new(f"{consumer_secret}&".encode(), base.encode(), hashlib.sha256).digest()
     return {**signed, "oauth_signature": base64.b64encode(digest).decode()}
+
+
+def _is_loopback(host: str) -> bool:
+    """localhost, 127.0.0.0/8 or ::1: the only hosts plain http is accepted for without an explicit opt-in."""
+    host = host.lower().strip("[]")
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
 
 
 def _meta(obj: dict[str, Any], key: str) -> Any:
@@ -161,13 +177,16 @@ class WooCommerceShopClient:
 
     def __init__(self, base_url: str, consumer_key: str, consumer_secret: str, fixtures_dir: Path,
                  timeout_s: float = 10.0, max_attempts: int = 4, transport: httpx.BaseTransport | None = None,
-                 sleep: Callable[[float], None] = time.sleep) -> None:
+                 sleep: Callable[[float], None] = time.sleep, allow_insecure_http: bool = False) -> None:
         if not (base_url and consumer_key and consumer_secret):
             raise WooCommerceError("not_configured")
         self.base_url = base_url.rstrip("/")
-        scheme = httpx.URL(self.base_url).scheme.lower()
+        url = httpx.URL(self.base_url)
+        scheme = url.scheme.lower()
         if scheme not in ("http", "https"):
-            raise WooCommerceError("not_configured")
+            raise WooCommerceError("bad_scheme", detail=f"scheme {scheme!r}")
+        if scheme == "http" and not (allow_insecure_http or _is_loopback(url.host)):
+            raise WooCommerceError("insecure_http", detail=f"scheme 'http', host {url.host!r}")
         self.max_attempts = max_attempts
         self._key, self._secret = consumer_key, consumer_secret
         self._oauth = scheme == "http"  # never basic auth (the secret in clear text) over plain http

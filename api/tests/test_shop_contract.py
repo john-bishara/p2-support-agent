@@ -278,3 +278,38 @@ def test_live_store_refuses_a_wrong_key() -> None:
     with pytest.raises(WooCommerceError) as err:
         wrong.get_order("1043")
     assert err.value.kind == "auth"
+
+
+# ---- plain http only on this machine (review: credentials and data in clear text) ----
+@pytest.mark.parametrize("url", ["http://localhost:8088", "http://127.0.0.5", "http://[::1]:8088",
+                                 "HTTP://LOCALHOST:8088", "https://shop.example.com"])
+def test_http_is_accepted_only_for_loopback_or_https(url: str) -> None:
+    WooCommerceShopClient(url, TEST_KEY, TEST_SECRET, FIXTURES)
+
+
+@pytest.mark.parametrize("url", ["http://shop.example.com", "http://192.168.1.10", "http://localhost.evil.com"])
+def test_plain_http_to_another_host_is_a_config_error(url: str) -> None:
+    with pytest.raises(WooCommerceError) as err:
+        WooCommerceShopClient(url, TEST_KEY, TEST_SECRET, FIXTURES)
+    assert err.value.kind == "insecure_http" and "'http'" in str(err.value)
+    assert "SUPPORT_AGENT_WOO_ALLOW_INSECURE_HTTP" in str(err.value)
+    WooCommerceShopClient(url, TEST_KEY, TEST_SECRET, FIXTURES, allow_insecure_http=True)  # explicit opt-in
+
+
+def test_unknown_scheme_is_named_in_the_error() -> None:
+    with pytest.raises(WooCommerceError) as err:
+        WooCommerceShopClient("ftp://shop.example.com", TEST_KEY, TEST_SECRET, FIXTURES)
+    assert err.value.kind == "bad_scheme" and "'ftp'" in str(err.value)
+
+
+def test_insecure_http_opt_in_comes_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    from support_agent.config import load_settings
+
+    monkeypatch.setenv("SUPPORT_AGENT_SHOP_BACKEND", "woocommerce")
+    monkeypatch.setenv("SUPPORT_AGENT_WOO_BASE_URL", "http://shop.internal")
+    monkeypatch.setenv("SUPPORT_AGENT_WOO_CONSUMER_KEY", TEST_KEY)
+    monkeypatch.setenv("SUPPORT_AGENT_WOO_CONSUMER_SECRET", TEST_SECRET)
+    with pytest.raises(WooCommerceError):
+        build_shop_client(load_settings())
+    monkeypatch.setenv("SUPPORT_AGENT_WOO_ALLOW_INSECURE_HTTP", "1")
+    assert isinstance(build_shop_client(load_settings()), WooCommerceShopClient)
