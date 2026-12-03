@@ -23,7 +23,9 @@ With Docker Desktop:
 ```bash
 docker compose up --build
 ```
-Open <http://localhost:3002> and click **Load inbox** (every fresh `up` starts with a clean demo state).
+Open <http://localhost:3002>, sign in (local demo users `agent` / `agent-demo` and `supervisor` / `supervisor-demo`,
+shown on the login screen), choose **Pipeline** or **Agent**, and click **Load inbox** (every fresh `up` starts with a
+clean demo state).
 
 Without Docker (Python 3.12 via uv, Node 22):
 ```bash
@@ -35,14 +37,16 @@ uv run --project api python scripts/demo_local.py
 Monitoring: <http://localhost:3002/monitoring>. WhatsApp simulator (offline, no Meta account):
 `uv run --project api python scripts/whatsapp_simulator.py`
 
-Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not docker"`, then `cd ui && npm test`
+Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not docker and not handwritten"`, then
+`cd ui && npm test`. Offline evals (no key, no cost): `uv run --project api python -m support_agent.eval_modes`.
 
 ## What is real and what is simulated
 | Part | Status |
 |---|---|
-| Masking, grounding check, policy guard, escalation, role-gated approvals | Real code, tested (360+ offline tests) |
+| Masking, grounding check, policy guard, escalation, role-gated approvals | Real code, tested (420+ offline tests) |
 | AI answers in the demo and the evals | Real `claude-haiku-5-5` answers, recorded once via the Claude Code CLI and replayed offline |
 | Anthropic API live mode | Code exists, but it has never been run against the API (mocked in tests) |
+| Agent mode (model chooses the tools, max 4 calls) | Real code, tested with a stub model. No live run recorded yet, so offline every agent-mode ticket goes to a person |
 | Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
@@ -54,14 +58,14 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 ```mermaid
 flowchart LR
   subgraph Inbound
-    M[Customer message<br/>email / webform /<br/>WhatsApp webhook: signature + dedupe]
+    M[Customer message<br/>email / webform /<br/>WhatsApp or Intercom webhook:<br/>signature + dedupe]
   end
   M --> ING[POST /api/messages/ingest]
   ING --> MASK[PII masking<br/>names, emails, phones, IBANs]
   MASK --> CLS[LLM classify<br/>recorded offline / Anthropic live]
   CLS --> ESC{Escalation<br/>keywords DE/EN}
   ESC -- legal / chargeback / strong --> HUM[Escalated to human<br/>no draft]
-  ESC -- no --> TOOLS[Deterministic tool calls<br/>shop-readonly tools:<br/>get_order, get_tracking,<br/>get_product, search_policy BM25]
+  ESC -- no --> TOOLS[Tool calls, shop-readonly MCP:<br/>get_order, get_tracking,<br/>get_product, search_policy<br/>pipeline: fixed rules<br/>agent: model picks, max 4]
   TOOLS --> DRAFT[LLM draft<br/>JSON reply + proposed actions]
   DRAFT --> GROUND{Grounding check<br/>fail closed}
   GROUND -- miss / malformed --> NH[Needs human]
@@ -69,15 +73,16 @@ flowchart LR
   GUARD -- violation --> NH
   GUARD -- ok --> READY[Ready to approve<br/>KI-generiert label]
   GROUND -- grounded actions --> Q[Approval queue<br/>role by cumulative refund vs €50 cap]
-  READY -- human approves --> OUT[(outbox/<br/>nothing sent)]
+  READY -- signed-in human approves --> OUT[(outbox/<br/>nothing sent)]
+  OUT -. Intercom message .-> NOTE[Internal note in Intercom<br/>retries, visible error]
   Q -- agent ≤ €50 / supervisor > €50 --> TOK[Single-use token<br/>content-hash + role bound]
   TOK --> ACT[shop-actions tools<br/>create_refund_request<br/>create_return_label_request]
   ACT --> OUT
 ```
 
 - **Masking first.** Names, emails, phones and IBANs are masked before any model call.
-- **Deterministic tools.** The orchestrator, not the model, looks up the order, tracking, product and policy text
-  (read-only).
+- **Two flows.** Pipeline: the code looks up the order, tracking, product and policy text. Agent: the model picks
+  those read-only lookups itself (max 4 calls, an order only if it belongs to the sender). Both share every check.
 - **Fail-closed grounding.** Every amount, date, period, order number, tracking ID and number in a draft must come
   from that order's data or the configured policy; malformed or unverifiable output goes to a human.
 - **Policy guard.** 30-day return window, €50 refund cap, free shipping only from €50, no discounts. Any reply that
@@ -98,6 +103,9 @@ Held-out set (n=30, labels written before the system existed):
 | Policy violations in "ready to approve" | **0 of 13** | 0 of 11 |
 | Model cost per ticket | not measured yet (live run pending) | $0 |
 
+Pipeline vs agent mode on the same sets: the live run is pending (it needs a paid API run), so
+[docs/eval/modes.md](docs/eval/modes.md) shows no agent numbers yet.
+
 | Other checks (held-out unless noted) | Result |
 |---|---|
 | Knowledge-base questions: correct with verified quote / false answers to unanswerable | 17/21 · **0/9** |
@@ -110,16 +118,19 @@ reported when it is measured from the API's token usage. Method and inbox result
 [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 
 ## Limitations
-- Synthetic data and stubbed shop/helpdesk APIs; the Anthropic API live mode was not run (mocked in tests).
+- Synthetic data and a stubbed shop API; the Anthropic API live mode was not run (mocked in tests).
 - WhatsApp is a mocked Cloud API channel: nothing is sent, no templates or media.
-- Roles are a self-asserted header (demo only); production needs SSO/RBAC.
+- Login is two fixed users with hashed passwords; a team needs SSO/RBAC.
+- Intercom write-back is tested against a simulator only; the webhook receiver is still to be written by hand.
+- Agent mode has no live results yet; it is not claimed to be better than the pipeline.
 - Grounding and escalation are pattern-based: fail-closed for the known notations, but new phrasings can slip through.
 - Failing closed has a cost: replies with computed deadlines or quantities quoted from the customer go to a human.
 - Any amount above €50 in a reply needs a supervisor, including plain product prices.
 - Docker demo state lives in memory and resets on every fresh start.
 
 **More detail:** [architecture, modes and full limitations](ARCHITECTURE.md) · [evaluation](docs/EVAL.md) ·
-[failure modes](docs/FAILURE_MODES.md) · [security](docs/SECURITY.md) · [compliance](docs/COMPLIANCE.md)
+[failure modes](docs/FAILURE_MODES.md) · [security](docs/SECURITY.md) · [compliance](docs/COMPLIANCE.md) ·
+[deploy the public demo](docs/DEPLOY.md) · [how the code works](docs/EXPLAIN.md)
 
 ## License
 MIT. See [LICENSE](LICENSE).
