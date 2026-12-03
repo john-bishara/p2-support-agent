@@ -77,7 +77,7 @@ replies in it are invented and marked so).
 | Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
 | Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the agent-mode demo replays that run |
 | Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client; no Shopify or WooCommerce connection yet (a WooCommerce adapter is in progress) |
-| Backtest of a ticket export | Real code, tested. The sample report replays the recorded live run; your own export needs live mode and your key |
+| Backtest of a ticket export | Real code, tested offline on the sample (which replays the recorded live run); never run in live mode or on a real shop's export yet |
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
 | Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |

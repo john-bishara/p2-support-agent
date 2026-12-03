@@ -143,7 +143,7 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "intents": {k: v for k, v in sorted(Counter(r["intent"] for r in rows).items(),
                                             key=lambda kv: (-kv[1], INTENTS.index(kv[0])))},
         "cost_measured": measured, "cost_total_usd": total,
-        "cost_per_ticket_usd": round(total / n, 6) if total is not None and n else None,
+        "cost_per_ticket_usd": round(total / len(called), 6) if total is not None else None,  # per ticket with a call
     }
 
 
@@ -252,7 +252,8 @@ report shows only the masked text.</p>
 <h2>Totals</h2><div class="tiles">{tiles}<div class="tile"><b>{_e(cost)}</b>model cost per ticket</div>
 <div class="tile"><b>{_e(total)}</b>model cost, all tickets</div></div>
 <p class="note">"Ready to approve" still means a person reads and approves the draft. Cost is measured from the
-API's reported token usage times the list price; without usage it says "not measured" (never estimated).</p>
+API's reported token usage times the list price, per ticket that got a model call; without usage it says "not
+measured" (never estimated).</p>
 <h2>Intent mix</h2><table><tr><th>Intent</th><th>Tickets</th></tr>{intents}</table>
 <h2>Every block and hand-off, with its reason</h2>
 <table><tr><th>Ticket</th><th>Outcome</th><th>Reason</th></tr>{blocks}</table>
