@@ -89,6 +89,14 @@ would make these numbers meaningless. Pipeline mode stays the default.
 The run is recorded (`fixtures/llm_recordings/live/`), so `python -m support_agent.eval_modes` replays exactly
 these numbers offline, and CI checks that they do not change.
 
+**Recordings are tied to the exact request.** Each recorded live call stores `prompt_sha256`: a hash of the model,
+system prompt, messages (including tool results) and tool definitions it was sent (`llm.request_key`). On replay the
+request is rebuilt from today's code and data; if the hash differs, the recording is not used and the ticket has no
+AI output. So a one-word prompt edit, a changed tool description or a different model changes the eval numbers and
+fails CI's eval check until the set is re-recorded. The 389 calls of the 2026-12-03 run were stamped once afterwards
+(`scripts/backfill_prompt_hashes.py`): nothing a prompt is built from changed between that run's commit (c4fd23a) and
+the stamping. The older Claude Code CLI and scripted recordings have no hash and are not checked.
+
 ## Pipeline mode vs template baseline
 `api/src/support_agent/template_baseline.py` is what a shop could build without AI: keyword rules for intent and
 escalation (its own short list, not the agent's), templates filled from the order data, return label + refund

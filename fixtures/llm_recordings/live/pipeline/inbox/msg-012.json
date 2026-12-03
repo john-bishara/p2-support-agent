@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 436.7
+    "latency_ms": 436.7,
+    "prompt_sha256": "613e4f8d0ba61fdb233f0ccd1f470f5e861c26709106d02e9a21391722f8911e"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht. Wir haben Ihre Bestellung #1031 geprüft: Die Bergstiefel Fels (Artikelnummer BO-BOOT-012) wurden am 15.11.2026 zugestellt.\\n\\nSie können Artikel innerhalb von 30 Tagen nach Zustellung zurückgeben, also bis spätestens 15.12.2026. Die Ware muss unbenutzt und vollständig sein. Eine Rücksendung innerhalb Deutschlands ist für Sie kostenfrei. Das Rücksendeetikett stellt unser Service-Team nach Prüfung Ihrer Anfrage bereit.\\n\\nZur Erstattung: Der Kaufpreis beträgt 149,00 EUR. Wir haben Ihre Erstattungsanfrage an unser Service-Team weitergegeben, das sie prüft. Sie erhalten von uns eine Rückmeldung, sobald die Prüfung abgeschlossen ist.\\n\\nMit freundlichen Grüßen\\nIhr Team von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"return_label_request\", \"order_id\": \"1031\"}, {\"type\": \"refund_request\", \"order_id\": \"1031\", \"amount_eur\": 149.0}]}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4643.8
+    "latency_ms": 4643.8,
+    "prompt_sha256": "c2d46be18c5abaa0d96c42fc89425f1765fd1ecd78fcd36aaf0a07afb0dbed90"
   }
 }

@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 477.5
+    "latency_ms": 477.5,
+    "prompt_sha256": "c0607e409c8acf8347ded3fbcecb043671e412697a9aae50f514b95e72f5caf0"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\ndas Trekkingzelt Alpin 2P (BO-TENT-002) ist für 2 Personen ausgelegt und wiegt 2,1 kg. Der Artikel ist aktuell auf Lager.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team der Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 1846.5
+    "latency_ms": 1846.5,
+    "prompt_sha256": "b8285789d512c98d616197ba4dc56b12cf0e06cd7ae7d7fee38098c5b02979b7"
   }
 }

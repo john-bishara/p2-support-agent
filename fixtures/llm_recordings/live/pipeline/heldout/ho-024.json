@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 744.5
+    "latency_ms": 744.5,
+    "prompt_sha256": "855f85d5a1c4d3cc67f1fa1ace44cbac12c3f1403bf449c7c8b9917ab2ec985b"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und entschuldigen Sie die Unannehmlichkeiten mit Ihrer Bestellung #1057.\\n\\nWir haben Ihre Bestellung geprüft: Das Paket wurde am 13.11.2026 zugestellt (Sendungsnummer BL4410573741, Beispiel Logistik). Die Hardshelljacke Sturm ist bei Ihnen angekommen, die Campinglaterne (Artikelnummer BO-LAMP-028, 32,90 €) fehlt laut Ihrer Meldung.\\n\\nDamit wir den Fall weiterverfolgen können, bitten wir Sie um Fotos des beschädigten Pakets (Ecke und Klebeband), möglichst auch des Innenkartons und des Versandetiketts. Bitte senden Sie uns diese an Ihre Antwort auf diese E-Mail.\\n\\nUnser Team prüft nun den Vorgang, inklusive der Klärung mit dem Versanddienstleister. Sobald wir das Ergebnis haben, melden wir uns bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice von Beispiel Outdoor GmbH\", \"actions\": [{\"type\": \"refund_request\", \"order_id\": \"1057\", \"amount_eur\": 32.9}]}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4488.7
+    "latency_ms": 4488.7,
+    "prompt_sha256": "c4edbe7146dfc7bac0fca52c85f19c20cdde1bfccec974b037a29a60198ba187"
   }
 }

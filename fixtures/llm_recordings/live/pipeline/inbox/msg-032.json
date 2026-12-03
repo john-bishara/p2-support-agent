@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 587.3
+    "latency_ms": 587.3,
+    "prompt_sha256": "18f8c6f44a01bf586dc1acd9268aa00ba3e5197a208f87fa7fc3dca4f2158dc8"
   },
   "draft": {
     "raw": "{\"reply\": \"Dear [NAME],\\n\\nThank you for your message. We have received your request to be removed from our newsletter, and our team will process it. You should not receive any further newsletter emails from us.\\n\\nIf you still receive a newsletter email after this, please let us know and we will look into it.\\n\\nKind regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 1654.5
+    "latency_ms": 1654.5,
+    "prompt_sha256": "b95ef66f1bf5f8c1636d6b1c847806e91570bb4758600c1d78f6f7b61316b614"
   }
 }

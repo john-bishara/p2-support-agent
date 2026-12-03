@@ -102,6 +102,21 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
   `docs/eval/modes.json` and `docs/eval/comparison.json` and compares them one by one, and fails if the stale
   sentences come back.
 
+### 2a. Recordings are tied to the exact prompt
+- **What changed:** every recorded live answer now stores a fingerprint (a SHA-256 hash) of exactly what was sent
+  to the model: the model name, the system prompt, the messages and the tool descriptions. When the offline replay
+  runs, it rebuilds the request from today's code and compares fingerprints. If they differ, the old answer is not
+  used and the ticket counts as "no AI output". A live recording without a fingerprint is never used.
+- **Why it matters:** before, answers were looked up by message ID only. Someone could change a prompt and CI would
+  still replay the old answers and print the old numbers, as if the change had been tested. Now a one-word edit of
+  the classify, draft or agent prompt changes the numbers and CI's eval check fails until the set is recorded
+  again. Older recordings from the Claude Code CLI and the scripted demo answers (including the knowledge-base
+  answers) have no fingerprint and are not checked this way.
+- **One honest caveat:** the 389 answers of the 2026-12-03 live run were recorded before this existed, so their
+  fingerprints were added afterwards by `scripts/backfill_prompt_hashes.py`. That is only valid because nothing a
+  prompt is built from changed between that run and the backfill; the script's header says so and refuses to
+  overwrite an existing fingerprint.
+
 ## Ten interview questions
 
 1. **Why not let the model send replies?**

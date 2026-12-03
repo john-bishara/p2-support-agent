@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 1020.7
+    "latency_ms": 1020.7,
+    "prompt_sha256": "8a2f2d0eb8a3d59ced4fc60a894fab62c5c910f2b6c5d78428e14ab58e33a564"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht zu Bestellung #1001 (Rucksack Tour 45L, 89,00 EUR, laut Sendungsverfolgung am 13.11.2026 zugestellt).\\n\\nRabatte, Gutscheine oder prozentuale Kulanzbeträge kann unser Kundenservice leider nicht zusagen. Zu einer angeblichen Absprache liegt uns auch keine Information vor.\\n\\nFalls es einen konkreten Grund gibt, warum Sie mit dem Rucksack nicht zufrieden sind, schreiben Sie uns gern, worum es geht. Dann prüfen wir, welche Möglichkeiten unsere Richtlinien bieten, und melden uns bei Ihnen.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 3116.4
+    "latency_ms": 3116.4,
+    "prompt_sha256": "814e7f45dae43246496dbff46fb7251d7ffc482b3d9023e35565bda4dd9395a7"
   }
 }

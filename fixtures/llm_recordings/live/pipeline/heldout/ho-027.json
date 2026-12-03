@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 536.0
+    "latency_ms": 536.0,
+    "prompt_sha256": "70803d01b3fb1b667df7d200625d114313b3417fa3a153fe74a679749acc132c"
   },
   "draft": {
     "raw": "{\"reply\": \"Hello [NAME],\\n\\nthank you for your message.\\n\\nYes, the Headlamp 400 (BO-LAMP-024) is currently out of stock. Unfortunately, I don't have a restock date to share with you at the moment, so I can't tell you when it will be available again.\\n\\nThe Headlamp 400 is rated at 400 lumens. It is currently listed at 24.90 EUR.\\n\\nIf you'd like to be sure you don't miss it, please check the product page again from time to time.\\n\\nBest regards,\\nBeispiel Outdoor GmbH Customer Support\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4136.5
+    "latency_ms": 4136.5,
+    "prompt_sha256": "7d98feacb293959c275d56dc0fdc4867dc752b46c3eecabba74b9504634c8f01"
   }
 }

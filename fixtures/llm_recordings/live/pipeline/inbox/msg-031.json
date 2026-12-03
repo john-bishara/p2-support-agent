@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 716.4
+    "latency_ms": 716.4,
+    "prompt_sha256": "e974be04058f89f5e40fce3273cbde96dec0c1ad3753d52bcf9fec9190cdf586"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihr Interesse an einer Tätigkeit bei Beispiel Outdoor GmbH. Zu offenen Stellen im Lager kann ich Ihnen leider keine Auskunft geben, da ich nur für Fragen rund um Bestellungen und Rücksendungen zuständig bin. Bitte wenden Sie sich für Ihre Bewerbung an unsere Personalabteilung. Die aktuellen Stellenangebote finden Sie in der Regel auf unserer Website.\\n\\nFreundliche Grüße\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 2320.4
+    "latency_ms": 2320.4,
+    "prompt_sha256": "32abc834bf710ab774c5e7a6222ce7eb147198295888eed3e4548383eec79327"
   }
 }

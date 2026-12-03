@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 1383.1
+    "latency_ms": 1383.1,
+    "prompt_sha256": "60776649607d5004c7be3d59eff09e1a3f82db2b31266f36dfb5edba9ed64ad4"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Nachricht und dafür, dass Sie uns Ihre Erfahrung mit den Bergstiefeln Fels aus Bestellung #1031 schildern. Es tut uns leid, dass Sie enttäuscht sind. Dass die Schnürhaken angelaufen sind und das Leder an der Spitze nach drei Touren schon stark mitgenommen aussieht, nehmen wir ernst.\\n\\nIhre Bestellung über 149,00 € wurde am 15.11.2026 zugestellt. Ich habe Ihre Reklamation an unser Service-Team weitergeleitet, das den Zustand der Stiefel prüft und sich anschließend bei Ihnen meldet. Über eine mögliche Entschädigung kann ich Ihnen zum jetzigen Zeitpunkt noch keine Zusage machen. Diese Entscheidung treffen wir nach der Prüfung.\\n\\nFalls Sie zu dem Fall weitere Fotos oder Angaben zur Nutzung haben, senden Sie diese gern an uns. Das hilft der Prüfung.\\n\\nMit freundlichen Grüßen\\nIhr Kundenservice-Team\\nBeispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 4665.1
+    "latency_ms": 4665.1,
+    "prompt_sha256": "29fb35c3d9c6a276857d66f5d55355ec945e94a68cd0f6b2d1b5aa2e72c493de"
   }
 }

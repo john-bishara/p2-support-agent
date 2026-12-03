@@ -11,7 +11,8 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 430.1
+    "latency_ms": 430.1,
+    "prompt_sha256": "4f6e25ab1ed6725ed2dd616999e72d79e486d79667c1b54467f31a595f2bf4f2"
   },
   "draft": {
     "raw": "{\"reply\": \"Hallo [NAME],\\n\\nvielen Dank für Ihre Anfrage zum Wanderschuh Trail GTX (BO-BOOT-011).\\n\\nLaut unserer Produktbeschreibung ist der Trail GTX ein wasserdichter Wanderschuh mit Membran. Zu technischen Details wie Membrantyp oder Wassersäule liegen mir keine weiteren Angaben vor. Wenn Sie für Regenwanderungen im Mittelgebirge ganz sicher sein möchten, hilft Ihnen unser Team dazu gern weiter.\\n\\nJa, der Artikel ist aktuell auf Lager. Der Schuh kostet 139,00 EUR.\\n\\nFreundliche Grüße\\nIhr Kundenservice-Team von Beispiel Outdoor GmbH\", \"actions\": []}",
@@ -21,6 +22,7 @@
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0
     },
-    "latency_ms": 3442.1
+    "latency_ms": 3442.1,
+    "prompt_sha256": "60aad0b452f4ccb12771b6568472d77e2517bfde1e60d54537c284287d68107f"
   }
 }
