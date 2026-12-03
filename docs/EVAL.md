@@ -3,6 +3,7 @@
 Commands: `uv run --project api python -m support_agent.eval` (scripted recordings) and `uv run --project api python -m support_agent.eval --recordings claude-cli` (real model answers). Both replay recordings offline and never call a model. Both also write `docs/eval/knowledge_base.json` and `docs/eval/adversarial_taxonomy.json`. The pipeline-vs-baseline comparison: `uv run --project api python -m support_agent.comparison` -> `docs/eval/comparison.json`.
 
 Contents: [core results](#results-docsevalbaselinejson-docsevalclaude_clijson) ·
+[pipeline vs agent mode (live API run)](#pipeline-vs-agent-mode) ·
 [pipeline vs template baseline](#pipeline-mode-vs-template-baseline) ·
 [knowledge base](#knowledge-base-answers-with-verified-citations) ·
 [taxonomy-based adversarial evaluation](#taxonomy-based-adversarial-evaluation) · [ROI](#roi-and-its-assumptions)
@@ -121,7 +122,7 @@ Cost is **measured, never estimated**: the token usage the Anthropic API reports
 claude-haiku-5-5 list price (USD 0.10 / 0.50 per million input / output tokens, Anthropic list price as of
 2026-11-03, prompts up to 100K tokens; `api/src/support_agent/costs.py`). The Claude Code CLI recordings above carry
 no usage for these calls, so their cost column says "not measured" instead of a guess. Measured numbers come from
-the live API run (see "Pipeline vs agent mode" below). The live spend cap uses the same measured cost.
+the live API run (see "Pipeline vs agent mode" above). The live spend cap uses the same measured cost.
 
 ## Knowledge-base answers with verified citations
 A separate synthetic knowledge base (`fixtures/kb/{de,en}`: shipping, returns, warranty; 28 passages) with local

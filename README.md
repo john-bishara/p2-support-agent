@@ -12,7 +12,7 @@ are replayed from recordings, so the demo runs offline without an API key.
 
 Built with Claude Code under my direction: I set the requirements and reviewed the spec, tests and results.
 
-![Demo (21 s): a person approves a grounded reply; an invented delivery date and an injected "refund 100% plus a voucher" instruction are blocked before anyone can approve them](docs/media/demo-960.gif)
+![Demo (21 s): a person approves a grounded reply; two deliberately bad scripted drafts, one with an invented delivery date and one that obeys an injected "refund 100% plus a voucher" instruction, are blocked before anyone can approve them](docs/media/demo-960.gif)
 
 **[Full walkthrough video (87 s, MP4)](docs/media/demo-1440.mp4)**: sign-in, the approval gate, the €50 refund cap
 (the agent is refused, the supervisor approves), agent mode and monitoring. Voice-over script:
@@ -46,9 +46,10 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 | Part | Status |
 |---|---|
 | Masking, grounding check, policy guard, escalation, role-gated approvals | Real code, tested (420+ offline tests) |
-| AI answers in the demo and the evals | Real `claude-haiku-5-5` answers, recorded once via the Claude Code CLI and replayed offline |
+| AI answers in the evals | Real `claude-haiku-5-5` answers, recorded via the Claude Code CLI and in the live API run, replayed offline |
+| Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see Results) |
 | Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
-| Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the demo replays that run |
+| Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the agent-mode demo replays that run |
 | Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
@@ -60,7 +61,7 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 ```mermaid
 flowchart LR
   subgraph Inbound
-    M[Customer message<br/>email / webform /<br/>WhatsApp or Intercom webhook:<br/>signature + dedupe]
+    M[Customer message<br/>email / webform /<br/>WhatsApp webhook: signature + dedupe<br/>Intercom receiver: not written yet]
   end
   M --> ING[POST /api/messages/ingest]
   ING --> MASK[PII masking<br/>names, emails, phones, IBANs]
@@ -103,7 +104,7 @@ Held-out set (n=30, labels written before the system existed):
 | Escalation precision / recall | 1.00 / 1.00 (5/5) | 1.00 / 0.80 (4/5) |
 | Right actions proposed | 0.60 | 0.47 |
 | Policy violations in "ready to approve" | **0 of 13** | 0 of 11 |
-| Model cost per ticket | $0.00043 (measured, live API run) | $0 |
+| Model cost per ticket | not measured in the CLI run; $0.00043 in the live API run | $0 |
 
 Accuracy rows: Claude Code CLI recordings (the baseline comparison). Pipeline vs agent mode, live Anthropic API run
 on 2026-12-03 (`claude-haiku-5-5`, measured spend USD 0.0875 for 78 tickets × 2 flows):
@@ -133,7 +134,7 @@ reported when it is measured from the API's token usage. Method and inbox result
 [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 
 ## Limitations
-- Synthetic data and a stubbed shop API. The live API was run once (2026-12-03); the demo replays that run.
+- Synthetic data and a stubbed shop API. The live API was run once (2026-12-03); the agent-mode demo replays that run, the pipeline demo uses scripted drafts.
 - WhatsApp is a mocked Cloud API channel: nothing is sent, no templates or media.
 - Login is two fixed users with hashed passwords; a team needs SSO/RBAC.
 - Intercom write-back is tested against a simulator only; the webhook receiver is still to be written by hand.

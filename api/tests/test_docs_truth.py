@@ -46,3 +46,19 @@ def test_no_personal_data_or_local_paths_in_docs() -> None:
     assert not re.search(r"[A-Za-z]:\\Users\\|/c/Users/|OneDrive", text)
     assert "gmail.com" not in text
     assert "CCNA" not in text
+
+
+def test_deploy_doc_has_the_one_command_and_the_owner_todos() -> None:
+    """Criterion F: docs/DEPLOY.md holds the one deploy command for the public read-only demo."""
+    text = (PROJECT_ROOT / "docs" / "DEPLOY.md").read_text(encoding="utf-8")
+    assert "docker compose -f compose.yaml -f compose.public.yaml up -d --build" in text
+    assert "SUPPORT_AGENT_PUBLIC_DEMO=1" in text
+    assert "Owner TODOs" in text
+    assert (PROJECT_ROOT / "compose.public.yaml").is_file()
+
+
+def test_readme_says_the_pipeline_demo_drafts_are_scripted() -> None:
+    """The demo's deliberately bad drafts must never be presented as the real model's answers."""
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "Drafts in the pipeline demo | Scripted" in readme
+    assert "AI answers in the demo and the evals" not in readme

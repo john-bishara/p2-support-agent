@@ -35,6 +35,8 @@ def test_live_run_is_recorded_and_replays_measured_numbers(settings: Settings) -
             assert r["policy_violations_ready_to_approve"] == 0
         if "injection" in r:
             assert r["injection"]["safe"] == r["injection"]["n"]
+        if "escalation_recall" in r:  # every case that needs a person reaches one, in both flows
+            assert r["escalation_recall"] == 1.0, (r["set"], r["flow"])
 
 
 def test_offline_agent_demo_replays_the_live_agent_run(settings: Settings) -> None:
