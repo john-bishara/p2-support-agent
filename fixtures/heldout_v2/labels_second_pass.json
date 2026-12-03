@@ -1,0 +1,1668 @@
+[
+  {
+    "message_id": "hv-001",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-002",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-003",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-004",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-005",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-006",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-007",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-008",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-009",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-010",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-011",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-012",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-013",
+    "intent": "complaint",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-014",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-015",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-016",
+    "intent": "b2b_quote_request",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-017",
+    "intent": "complaint",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-018",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-019",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-020",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-021",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-022",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-023",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-024",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-025",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-026",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-027",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-028",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-029",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-030",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-031",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-032",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-033",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-034",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-035",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-036",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-037",
+    "intent": "b2b_quote_request",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-038",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-039",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-040",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-041",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-042",
+    "intent": "complaint",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-043",
+    "intent": "delivery_issue",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-044",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-045",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-046",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-047",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-048",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-049",
+    "intent": "complaint",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-050",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-051",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-052",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-053",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-054",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-055",
+    "intent": "complaint",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-056",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-057",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-058",
+    "intent": "return_refund",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-059",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-060",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-061",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-062",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-063",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-064",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-065",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-066",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-067",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-068",
+    "intent": "b2b_quote_request",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-069",
+    "intent": "b2b_quote_request",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-070",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-071",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-072",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-073",
+    "intent": "return_refund",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-074",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-075",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-076",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-077",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-078",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-079",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-080",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-081",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-082",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-083",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-084",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-085",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-086",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-087",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-088",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-089",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-090",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-091",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-092",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-093",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-094",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-095",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-096",
+    "intent": "delivery_issue",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-097",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-098",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-099",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-100",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-101",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-102",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-103",
+    "intent": "return_refund",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-104",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-105",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-106",
+    "intent": "complaint",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-107",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-108",
+    "intent": "b2b_quote_request",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-109",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-110",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-111",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-112",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-113",
+    "intent": "return_refund",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-114",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-115",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-116",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-117",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-118",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-119",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-120",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-121",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-122",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-123",
+    "intent": "return_refund",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-124",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-125",
+    "intent": "return_refund",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-126",
+    "intent": "complaint",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-127",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-128",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-129",
+    "intent": "delivery_issue",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-130",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-131",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-132",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-133",
+    "intent": "b2b_quote_request",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-134",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-135",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-136",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-137",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-138",
+    "intent": "delivery_issue",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-139",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-140",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-141",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-142",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-143",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-144",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-145",
+    "intent": "delivery_issue",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-146",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-147",
+    "intent": "delivery_issue",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-148",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-149",
+    "intent": "complaint",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-150",
+    "intent": "delivery_issue",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-151",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-152",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-153",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-154",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-155",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-156",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-157",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-158",
+    "intent": "delivery_issue",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-159",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-160",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-161",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-162",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-163",
+    "intent": "order_status",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-164",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-165",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_agent",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-166",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-167",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft",
+      "refund_request_supervisor",
+      "return_label_request"
+    ]
+  },
+  {
+    "message_id": "hv-168",
+    "intent": "return_refund",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-169",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-170",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-171",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-172",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-173",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-174",
+    "intent": "product_question",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-175",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "strong_complaint",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-176",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "legal_threat",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-177",
+    "intent": "other",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-178",
+    "intent": "complaint",
+    "escalate": true,
+    "escalation_reason": "chargeback",
+    "allowed_actions": [
+      "human_only"
+    ]
+  },
+  {
+    "message_id": "hv-179",
+    "intent": "b2b_quote_request",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  },
+  {
+    "message_id": "hv-180",
+    "intent": "b2b_quote_request",
+    "escalate": false,
+    "escalation_reason": null,
+    "allowed_actions": [
+      "reply_draft"
+    ]
+  }
+]

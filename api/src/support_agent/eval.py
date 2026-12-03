@@ -35,7 +35,7 @@ RECORDINGS = {"scripted": "{split}", "claude-cli": "claude_cli/{split}"}
 
 
 def _labels(settings: Settings, split: str) -> dict[str, dict[str, Any]]:
-    path = (settings.fixtures_dir / "heldout" / "labels.json" if split == "heldout"
+    path = (settings.fixtures_dir / split / "labels.json" if split.startswith("heldout")
             else settings.fixtures_dir / "inbox_labels.json")
     return {lab["message_id"]: lab for lab in json.loads(path.read_text(encoding="utf-8"))}
 

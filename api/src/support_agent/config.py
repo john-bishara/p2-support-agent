@@ -79,6 +79,9 @@ class Settings:
     outbox_dir: Path = PROJECT_ROOT / "outbox"
     policy_file: Path = PROJECT_ROOT / "config" / "policy.yaml"
     live_model: str = "claude-haiku-5-5"
+    # Model-based escalation second signal and claim check (semantic.py). Off by default: they add two model calls
+    # per ticket, and only sets recorded with them on can be replayed with them on.
+    semantic_checks: bool = False
     spend_cap_usd: float = 5.0
     spend_path: Path | None = None  # where measured live spend is summed; default data_dir/live_spend.json
     live_timeout_s: float = 60.0
@@ -158,6 +161,7 @@ def load_settings() -> Settings:
         outbox_dir=Path(env.get("SUPPORT_AGENT_OUTBOX_DIR", str(base.outbox_dir))),
         policy_file=Path(env.get("SUPPORT_AGENT_POLICY_FILE", str(base.policy_file))),
         live_model=env.get("SUPPORT_AGENT_LIVE_MODEL", base.live_model),
+        semantic_checks=env.get("SUPPORT_AGENT_SEMANTIC_CHECKS", "") == "1",
         spend_cap_usd=float(env.get("SUPPORT_AGENT_SPEND_CAP_USD", str(base.spend_cap_usd))),
         live_timeout_s=float(env.get("SUPPORT_AGENT_LIVE_TIMEOUT_S", str(base.live_timeout_s))),
         reference_date=_env_reference_date(),

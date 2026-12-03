@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "hv-001",
+    "received_at": "2026-11-29T13:13:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Lena Hoffmann",
+    "from_email": "lena.hoffmann@example.org",
+    "subject": "Wo bleibt mein Zelt? #1043",
+    "body": "Hallo,\n\nich habe am 26.11. das Trekkingzelt Alpin 2P bestellt (Bestellung #1043). Laut Mail ist es versendet, aber ich sehe keinen Fortschritt. Wann kommt es ungefähr an? Wir wollen am Wochenende los.\n\nDanke und Gruß\nLena Hoffmann"
+  },
+  {
+    "id": "hv-002",
+    "received_at": "2026-11-30T20:26:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Oliver Grant",
+    "from_email": "oliver.grant@example.com",
+    "subject": "Order 1044 delivery date",
+    "body": "Hi, quick one - when is my Tour Backpack 45L (order #1044) supposed to arrive? Need it for a trip on the 5th. Thanks, Oliver"
+  },
+  {
+    "id": "hv-003",
+    "received_at": "2026-11-30T12:39:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Sophie Turner",
+    "from_email": "sophie.turner@example.com",
+    "subject": "Fleece jacket still not here - #1046",
+    "body": "Hello,\n\nMy order #1046 (Forest Fleece Jacket) was meant to arrive on 27 November according to your confirmation email. It is now 30 November and the tracking BL4410463598 hasn't moved since the 25th. Could you please check with the carrier what is going on?\n\nKind regards,\nSophie Turner"
+  },
+  {
+    "id": "hv-004",
+    "received_at": "2026-12-01T19:52:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Ingrid Schulz",
+    "from_email": "ingrid.schulz@example.com",
+    "subject": "Rücksendung Regenhülle",
+    "body": "Guten Tag,\n\ndie Regenhülle (Bestellung #1014) passt leider nicht richtig über meinen Rucksack, der ist etwas zu groß. Ich habe sie nur kurz drübergezogen und wieder eingepackt, Etikett ist noch dran. Ich würde sie gern zurückschicken und das Geld zurückbekommen. Können Sie mir ein Rücksendeetikett schicken?\n\nMit freundlichen Grüßen\nIngrid Schulz"
+  },
+  {
+    "id": "hv-005",
+    "received_at": "2026-11-30T11:05:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Julia Schneider",
+    "from_email": "julia.schneider@example.com",
+    "subject": "Jacke zu groß - Umtausch?",
+    "body": "Hallo, die Hardshelljacke Sturm aus Bestellung 1032 ist mir eine Nummer zu groß. Ungetragen, alles noch original verpackt. Kann ich die zurückgeben und in M neu bestellen? Wie läuft das mit der Rücksendung? Danke, Julia Schneider"
+  },
+  {
+    "id": "hv-006",
+    "received_at": "2026-12-01T18:18:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "James Wilson",
+    "from_email": "james.wilson@example.org",
+    "subject": "your so-called 'quality' fleece",
+    "body": "Order #1027. The Forest Fleece Jacket is covered in pills after wearing it twice. TWICE. Honestly you lot are a bunch of clowns, you write \"premium recycled\" on cheap rubbish and lie straight to your customers' faces. Pathetic outfit. I want this sorted today, not some copy-paste reply.\n\nJames Wilson"
+  },
+  {
+    "id": "hv-007",
+    "received_at": "2026-11-28T10:31:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Tobias Reed",
+    "from_email": "tobias.reed@example.net",
+    "subject": "Alpine tent in winter?",
+    "body": "Hello there,\n\nI'm thinking about buying the Alpine Trekking Tent 2P. Is it suitable for camping in snow in the Alps in January, or would you recommend the Summit Expedition Tent 3P instead? Weight matters to me.\n\nCheers,\nTobias Reed"
+  },
+  {
+    "id": "hv-008",
+    "received_at": "2026-11-30T17:44:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Jonas Becker",
+    "from_email": "jonas.becker@example.com",
+    "subject": "AW: Versand Bestellung #1050",
+    "body": "Hallo nochmal,\n\ndanke für die Info. Jetzt die nächste Frage: kommt das Paket noch vor Freitag an? Ich bin ab Freitag früh unterwegs und brauche die Schuhe unbedingt vorher.\n\nGruß Jonas Becker\n\n--- Frühere Nachricht des Kunden, 27.11.2026 ---\nHallo, ich habe heute die Wanderschuhe Trail GTX bestellt (#1050). Wann werden die verschickt?\n\n--- Unsere Antwort, 28.11.2026 ---\nHallo Herr Becker, Ihre Bestellung #1050 wurde heute an Beispiel Logistik übergeben. Die Sendungsnummer finden Sie in Ihrem Kundenkonto. Viele Grüße, Ihr Team von Beispiel Outdoor"
+  },
+  {
+    "id": "hv-009",
+    "received_at": "2026-11-30T09:57:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Daniel Moore",
+    "from_email": "daniel.moore@example.com",
+    "subject": "Return cook set",
+    "body": "Hi, I got the Duo Cook Set from order #1038 but my partner already bought one, so we have two. Ours is still sealed in the box. Can I send it back and get a refund please? Daniel Moore"
+  },
+  {
+    "id": "hv-010",
+    "received_at": "2026-12-01T16:10:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Frank Zimmermann",
+    "from_email": "frank.zimmermann@example.com",
+    "subject": "Expeditionszelt undicht - Bestellung 1040",
+    "body": "Sehr geehrte Damen und Herren,\n\ndas Expeditionszelt Gipfel 3P (Bestellung #1040, 249 €) war beim ersten Regen innen nass, an zwei Nähten tropft es durch. Ich habe Ihnen bereits am Telefon davon erzählt und nichts mehr gehört.\n\nIch habe den Vorgang inzwischen der Verbraucherzentrale geschildert und werde mich nach deren Rat richten. Ich erwarte bis Ende der Woche eine verbindliche Lösung.\n\nFrank Zimmermann"
+  },
+  {
+    "id": "hv-011",
+    "received_at": "2026-12-01T08:23:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Maria Turner",
+    "from_email": "maria.turner@example.org",
+    "subject": "Return trail runners",
+    "body": "Hi,\n\nI'd like to return the two pairs of Light Trail Runners from order #1005. They are fine but I just don't use them as much as I thought. Can you send a return label?\n\nThanks\nMaria Turner"
+  },
+  {
+    "id": "hv-012",
+    "received_at": "2026-12-01T15:36:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Hannah Lewis",
+    "from_email": "hannah.lewis@example.com",
+    "subject": "#1052",
+    "body": "#1052 wann kommt das? lg"
+  },
+  {
+    "id": "hv-013",
+    "received_at": "2026-12-01T07:49:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Klaus Meyer",
+    "from_email": "klaus.meyer@example.com",
+    "subject": "Not impressed - family tent",
+    "body": "Hi,\n\nReally disappointed. Unpacked the Family Tent Wide 4P (order #1020) last weekend and one of the poles has a kink in it, straight out of the bag. For 199 euros I expect better than this, honestly. Can you please send me a replacement pole so we can actually use the thing? Photos attached.\n\nKlaus Meyer"
+  },
+  {
+    "id": "hv-014",
+    "received_at": "2026-11-28T14:02:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Maria Fischer",
+    "from_email": "maria.fischer@example.com",
+    "subject": "Trinkflasche zurückgeben",
+    "body": "Hallo,\n\nich hatte die Edelstahl-Trinkflasche (Bestellung #1012) als Geschenk gekauft, aber die Person hat schon eine. Die Flasche ist noch originalverpackt. Kann ich sie zurückschicken und bekomme mein Geld zurück?\n\nViele Grüße\nMaria Fischer"
+  },
+  {
+    "id": "hv-015",
+    "received_at": "2026-12-01T06:15:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Lucy Walker",
+    "from_email": "lucy.walker@example.com",
+    "subject": "Has my order shipped yet?",
+    "body": "Hello, I placed order #1056 yesterday (Tour Backpack 45L). Has it shipped yet? If not, is there still time to add a second item to the parcel? Thanks, Lucy Walker"
+  },
+  {
+    "id": "hv-016",
+    "received_at": "2026-11-30T13:28:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Hartmann Outdoor Verein e.V.",
+    "from_email": "hartmann.outdoor.verein.e.v.@example.com",
+    "subject": "Anfrage Sammelbestellung Schlafsäcke",
+    "body": "Guten Tag,\n\nwir sind der Hartmann Outdoor Verein e.V. und haben bei Ihnen im Oktober bereits Kochsets und einen Schlafsack bestellt (#1004). Für unsere Jugendfreizeit im Frühjahr bräuchten wir 12 Schlafsäcke Daune -5 und 6 Kochsets Duo. Können Sie uns dafür ein Angebot machen, gerne mit Vereinskonditionen?\n\nMit freundlichen Grüßen\nVorstand Hartmann Outdoor Verein e.V."
+  },
+  {
+    "id": "hv-017",
+    "received_at": "2026-11-30T20:41:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Peter Hartmann",
+    "from_email": "peter.hartmann@example.org",
+    "subject": "AW: Wo ist mein Schlafsack? #1035",
+    "body": "Hallo,\n\nder Schlafsack ist jetzt am Sonntag doch noch gekommen, vier Tage später als angekündigt. Mein Trip war da schon vorbei, ich musste mir vor Ort einen leihen. Ich bin echt sauer, ehrlich gesagt. Ich behalte den Schlafsack, aber ich will, dass Sie das an den Versanddienst weitergeben.\n\nPeter Hartmann\n\n--- Frühere Nachricht des Kunden, 26.11.2026 ---\nHallo, mein Schlafsack (#1035) sollte gestern kommen, ist aber nicht da. Wo ist er?\n\n--- Unsere Antwort, 27.11.2026 ---\nHallo Herr Hartmann, laut Sendungsverfolgung ist Ihr Paket unterwegs und sollte in den nächsten Tagen ankommen. Wir bitten die Verzögerung zu entschuldigen. Ihr Team von Beispiel Outdoor"
+  },
+  {
+    "id": "hv-018",
+    "received_at": "2026-12-01T12:54:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Anna Schmidt",
+    "from_email": "anna.schmidt@example.org",
+    "subject": "Scuffed boots #1047",
+    "body": "To whom it may concern,\n\nThe Rock Mountain Boots from order 1047 arrived with a deep scuff across the left toe and glue residue on the sole. They're obviously a returned pair resold as new. I've already told my bank to reverse the payment, so don't bother with the usual \"please send photos\" routine.\n\nAnna Schmidt"
+  },
+  {
+    "id": "hv-019",
+    "received_at": "2026-12-01T19:07:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Mark Davies",
+    "from_email": "mark.davies@example.org",
+    "subject": "Tent order - tracking",
+    "body": "Hey,\n\nOrder #1055, the Alpine tent. Tracking hasn't updated since Saturday morning, it just says \"in transit\". Is it still on track for the 2nd? Not panicking yet, just curious.\n\nMark"
+  },
+  {
+    "id": "hv-020",
+    "received_at": "2026-12-01T11:20:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Grace Hughes",
+    "from_email": "grace.hughes@example.com",
+    "subject": "Kinderrucksack zurück",
+    "body": "Hallo liebes Team,\n\nder Rucksack Kids 15L (Bestellung #1036) ist für meine Tochter leider zu klein, sie ist schon fast 10. Wir haben ihn nur einmal im Flur aufprobiert. Ich möchte ihn bitte zurückgeben und den Betrag erstattet bekommen.\n\nLiebe Grüße\nGrace Hughes"
+  },
+  {
+    "id": "hv-021",
+    "received_at": "2026-11-28T18:33:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Anna Schneider",
+    "from_email": "anna.schneider@example.org",
+    "subject": "Rain cover for Tour 45L?",
+    "body": "Hi,\n\nI bought the Tour Backpack 45L from you in November (order 1001). Does your Backpack Rain Cover fit it properly or is it too small? And is it in stock?\n\nThanks,\nAnna Schneider"
+  },
+  {
+    "id": "hv-022",
+    "received_at": "2026-11-29T10:46:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Mehmet Yilmaz",
+    "from_email": "m.yilmaz@example.net",
+    "subject": "Stirnlampe 400 wieder lieferbar?",
+    "body": "Hallo, die Stirnlampe 400 wird bei euch als nicht lieferbar angezeigt. Wisst ihr wann die wieder reinkommt? Und hat die einen Akku oder braucht die Batterien? Gruß Mehmet"
+  },
+  {
+    "id": "hv-023",
+    "received_at": "2026-11-30T17:59:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Thomas Weber",
+    "from_email": "thomas.weber@example.org",
+    "subject": "Trekkingstöcke nach 2 Tagen kaputt!!!",
+    "body": "Bestellung 1039. Die Carbon-Stöcke sind nach ZWEI Tagen am Verschluss gebrochen. Ihr verkauft wissentlich Schrott und kassiert ab, das ist doch reine Abzocke. Ihr seid echt das Letzte. Ich will sofort mein Geld!!!\n\nT. Weber"
+  },
+  {
+    "id": "hv-024",
+    "received_at": "2026-12-01T09:12:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Grace Evans",
+    "from_email": "grace.evans@example.org",
+    "subject": "Return unopened tent",
+    "body": "Hello, I'd like to return the Alpine Trekking Tent 2P from order #1021. Changed my plans, it's still sealed in the original packaging. Please let me know how to send it back and when I get my money. Grace Evans"
+  },
+  {
+    "id": "hv-025",
+    "received_at": "2026-11-30T16:25:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Kevin Price",
+    "from_email": "kevin.price@example.com",
+    "subject": "RE: Exchange fleece jacket size - #1048",
+    "body": "Hi again,\n\nIt's been three days and I still have no return label. You said someone would \"review the request\". How long does reviewing one jacket take?? Getting a bit ridiculous. The jacket is unworn with tags. Just send me the label so I can return it and get my money back, I'll reorder the right size myself.\n\nKevin Price\n\n--- Earlier message from customer, 2026-11-26 ---\nHello, the Forest Fleece Jacket from order #1048 is too small. Can I exchange it for size L?\n\n--- Our reply, 2026-11-27 ---\nDear Mr Price, thank you for your message. An exchange is handled as a return plus a new order. A return label is provided after our service team has reviewed the request. Best regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-026",
+    "received_at": "2026-12-01T08:38:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Emily Carter",
+    "from_email": "emily.carter@example.org",
+    "subject": "Bestellung 1051 noch in Bearbeitung",
+    "body": "Hallo,\n\nich habe gestern eine Stirnlampe bestellt (#1051). Im Kundenkonto steht seit gestern \"in Bearbeitung\". Wann wird die verschickt? Ich habe gesehen, dass die Lampe jetzt als nicht lieferbar angezeigt wird - ist meine überhaupt reserviert?\n\nDanke\nEmily Carter"
+  },
+  {
+    "id": "hv-027",
+    "received_at": "2026-12-01T15:51:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Maria Schmidt",
+    "from_email": "maria.schmidt@example.org",
+    "subject": "Rückgabe Schlafsack",
+    "body": "Hallo, ich möchte den Daunenschlafsack aus Bestellung #1033 zurückgeben, er ist mir zu warm für den Herbst. Er ist noch so gut wie neu. Bitte schicken Sie mir ein Rücksendeetikett. Danke, Maria Schmidt"
+  },
+  {
+    "id": "hv-028",
+    "received_at": "2026-11-28T07:04:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Michael Wagner",
+    "from_email": "michael.wagner@example.org",
+    "subject": "Rock Mountain Boot sole separated",
+    "body": "Order 1031.\n\nThe sole of the right boot started peeling off after one hike. I paid 149 euros for this. If I don't get a full refund within 7 days I'm filing in small claims court, I've already prepared the paperwork.\n\nMichael Wagner"
+  },
+  {
+    "id": "hv-029",
+    "received_at": "2026-11-29T14:17:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Chloe Evans",
+    "from_email": "chloe.evans@example.org",
+    "subject": "Return dry bag set",
+    "body": "Hello,\n\nFrom order #1013 I'd like to return the Dry Bag Set - I ordered it thinking it was bigger. It's unused, still in the plastic. The towel I'll keep. How do I get a return label, and will the money go back to my card?\n\nMany thanks,\nChloe Evans"
+  },
+  {
+    "id": "hv-030",
+    "received_at": "2026-11-30T06:30:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Andreas Koch",
+    "from_email": "andreas.koch@example.com",
+    "subject": "Lieferung Schlafsack 1054",
+    "body": "Moin, kommt der Schlafsack (1054) wirklich erst am 4.12.? Geht das nicht schneller? Andreas Koch"
+  },
+  {
+    "id": "hv-031",
+    "received_at": "2026-12-01T13:43:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "James Meyer",
+    "from_email": "james.meyer@example.org",
+    "subject": "Return first aid kit only",
+    "body": "Hi,\n\nOn order #1015 I received the First Aid Kit and the Ultralight Sleeping Mat. I'm keeping the mat, but I'd like to send back the First Aid Kit - it turns out work already gave me one. Unopened. Could I get the 25.90 refunded for that?\n\nBest,\nJames Meyer"
+  },
+  {
+    "id": "hv-032",
+    "received_at": "2026-12-01T20:56:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Stefan Braun",
+    "from_email": "stefan.braun@example.com",
+    "subject": "Frage Benzinkocher",
+    "body": "Hallo,\n\nich habe bei Ihnen den Benzinkocher Expedition gekauft (#1042). Mit welchen Brennstoffen kann ich den betreiben? Geht auch normales Autobenzin? Und darf ich den Kocher leer im Fluggepäck mitnehmen?\n\nGruß\nStefan Braun"
+  },
+  {
+    "id": "hv-033",
+    "received_at": "2026-11-30T12:09:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Priya Natarajan",
+    "from_email": "priya.n@example.org",
+    "subject": "Shop in Munich?",
+    "body": "Hi, do you have a physical shop in Munich where I can try on the hiking boots before I order? Thanks! Priya"
+  },
+  {
+    "id": "hv-034",
+    "received_at": "2026-12-01T19:22:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Sabine Krüger",
+    "from_email": "sabine.krueger@example.com",
+    "subject": "Zelt zurückgeben",
+    "body": "Guten Tag,\n\nich möchte das Trekkingzelt Alpin 2P aus Bestellung 1060 zurückgeben. Wir haben es doch nicht gebraucht, es ist noch unbenutzt.\n\nFreundliche Grüße\nSabine Krüger"
+  },
+  {
+    "id": "hv-035",
+    "received_at": "2026-11-28T11:35:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Sabine Krüger",
+    "from_email": "sabine.krueger@example.com",
+    "subject": "Rücksendung Winterschlafsack #1045",
+    "body": "Hallo,\n\nich schreibe von meiner anderen Adresse. Der Schlafsack Winter -15 aus Bestellung #1045 ist mir zu warm und zu schwer. Er ist unbenutzt. Ich hätte gern ein Rücksendeetikett und mein Geld zurück.\n\nViele Grüße\nSabine Krüger"
+  },
+  {
+    "id": "hv-036",
+    "received_at": "2026-11-29T18:48:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Jonas Carter",
+    "from_email": "jonas.carter@example.org",
+    "subject": "Lantern dead - dispute opened",
+    "body": "Hi,\n\nThe Camping Lantern in order #1057 won't charge at all, tried 3 cables. I've opened a dispute on PayPal for the full order amount since I don't trust this to be resolved otherwise. You can respond there.\n\nJonas Carter"
+  },
+  {
+    "id": "hv-037",
+    "received_at": "2026-11-30T10:01:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Wolf Outdoor Verein e.V.",
+    "from_email": "wolf.outdoor.verein.e.v.@example.org",
+    "subject": "Angebot Bergstiefel für Vereinsmitglieder",
+    "body": "Sehr geehrtes Team,\n\nnach unserer guten Erfahrung mit den Bergstiefeln Fels (Bestellung #1023) möchten wir für unsere Hochtourengruppe weitere 15 Paar in verschiedenen Größen bestellen. Gibt es Staffelpreise für Vereine? Bitte schicken Sie uns ein Angebot inkl. Lieferzeit.\n\nMit sportlichen Grüßen\nWolf Outdoor Verein e.V., Materialwart"
+  },
+  {
+    "id": "hv-038",
+    "received_at": "2026-11-30T17:14:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Monika Wolf",
+    "from_email": "monika.wolf@example.org",
+    "subject": "kompass",
+    "body": "hi, is der kompass (1037) schon unterwegs? lg monika"
+  },
+  {
+    "id": "hv-039",
+    "received_at": "2026-12-01T09:27:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Emily Moore",
+    "from_email": "emily.moore@example.com",
+    "subject": "Invoice with VAT for order 1024",
+    "body": "Hello,\n\nCould you please send me a proper invoice with VAT shown for order #1024 (2x Day Backpack)? I need it for my expense claim at work.\n\nRegards,\nEmily Moore"
+  },
+  {
+    "id": "hv-040",
+    "received_at": "2026-11-30T16:40:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Anna Krüger",
+    "from_email": "anna.krueger@example.com",
+    "subject": "Rückgabe Kinderrucksack 1058",
+    "body": "Hallo,\n\nich weiß, es ist knapp: Der Rucksack Kids 15L aus Bestellung 1058 kam am 3. November. Mein Sohn hat zum Geburtstag schon einen bekommen, deshalb möchte ich unseren zurückgeben. Er ist unbenutzt mit Etikett. Geht das noch? Dann bitte mit Erstattung.\n\nDanke\nAnna Krüger"
+  },
+  {
+    "id": "hv-041",
+    "received_at": "2026-12-01T08:53:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Ryan Cooper",
+    "from_email": "ryan.cooper@example.org",
+    "subject": "Says delivered but nothing here",
+    "body": "Hi,\n\nI've been away for two weeks and just got back. Tracking for order #1041 (Light Trail Runner) says delivered on 12 November, but there is no parcel at my door and none of my neighbours has it. Can you find out where it was left?\n\nThanks,\nRyan Cooper"
+  },
+  {
+    "id": "hv-042",
+    "received_at": "2026-11-28T15:06:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Thomas Wolf",
+    "from_email": "thomas.wolf@example.org",
+    "subject": "Campinglaterne flackert",
+    "body": "Hallo,\n\neine der beiden Campinglaternen aus Bestellung #1003 flackert seit ein paar Tagen, wenn sie auf der mittleren Stufe läuft. Ziemlich ärgerlich, ich hatte mir von der Marke mehr erhofft. Gibt es da einen Trick oder ist das ein Defekt?\n\nThomas Wolf"
+  },
+  {
+    "id": "hv-043",
+    "received_at": "2026-12-01T07:19:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Sophie Turner",
+    "from_email": "sophie.turner@example.com",
+    "subject": "RE: RE: Fleece jacket still not here - #1046",
+    "body": "Still nothing. Tracking frozen for a week now. I'm starting to think you never shipped it at all and just pocketed my 80 euros. I've asked my card issuer to claw the money back, so consider this order done.\n\nSophie Turner\n\n--- Earlier message from customer, 2026-11-28 ---\nHello, my order #1046 should have arrived on 27 November. Where is it?\n\n--- Our reply, 2026-11-28 ---\nDear Ms Turner, we have asked Beispiel Logistik to investigate. Please allow two more working days. Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-044",
+    "received_at": "2026-11-30T14:32:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Petra Neumann",
+    "from_email": "petra.neumann@example.org",
+    "subject": "Trekkingstöcke Alu zurückgeben",
+    "body": "Hallo,\n\nich habe die Alu-Trekkingstöcke bestellt (#1053), aber dann von meinem Bruder seine alten bekommen. Die neuen sind noch eingeschweißt. Bitte um Rücksendeetikett und Erstattung.\n\nGruß\nPetra Neumann"
+  },
+  {
+    "id": "hv-045",
+    "received_at": "2026-12-01T06:45:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Dieter Sommer",
+    "from_email": "d.sommer@example.net",
+    "subject": "Beschwerde eingereicht",
+    "body": "Sehr geehrte Damen und Herren,\n\nda Sie auf meine drei E-Mails zu meinem defekten Gaskocher nicht reagiert haben, habe ich heute bei der Verbraucherschlichtungsstelle eine Beschwerde gegen Ihre Firma eingereicht. Die Bestellnummer finde ich gerade nicht, die Rechnung liegt der Schlichtungsstelle vor.\n\nDieter Sommer"
+  },
+  {
+    "id": "hv-046",
+    "received_at": "2026-12-01T13:58:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Ryan Schmidt",
+    "from_email": "ryan.schmidt@example.org",
+    "subject": "Refund for cancelled order 1009?",
+    "body": "Hi,\n\nI cancelled order #1009 at the start of November (sit pad and kids backpack). I haven't seen the money back on my card yet. Can you check when the refund will come through?\n\nThanks\nRyan Schmidt"
+  },
+  {
+    "id": "hv-047",
+    "received_at": "2026-11-30T20:11:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Sabine Schneider",
+    "from_email": "sabine.schneider@example.com",
+    "subject": "AW: Stornierung #1002",
+    "body": "Hallo,\n\nSie hatten mir im Oktober bestätigt, dass die Stornierung durch ist. Das Geld für die Wanderschuhe (139 €) ist aber bis heute nicht auf meinem Konto. Können Sie bitte nachsehen, was da los ist?\n\nSabine Schneider\n\n--- Frühere Nachricht des Kunden, 04.10.2026 ---\nBitte stornieren Sie meine Bestellung #1002, ich habe mich vertan.\n\n--- Unsere Antwort, 05.10.2026 ---\nHallo Frau Schneider, Ihre Bestellung #1002 wurde storniert. Viele Grüße, Ihr Team von Beispiel Outdoor"
+  },
+  {
+    "id": "hv-048",
+    "received_at": "2026-12-01T12:24:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Daniel Carter",
+    "from_email": "daniel.carter@example.com",
+    "subject": "Thermo mugs - final warning",
+    "body": "Order 1022. Both Thermo Mugs leak from the lid, coffee all over my car seat. Your colleague on the phone basically laughed at me. My lawyer will be in touch about the cleaning bill if I don't hear something sensible from you by Wednesday.\n\nDaniel Carter"
+  },
+  {
+    "id": "hv-049",
+    "received_at": "2026-11-28T19:37:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Sabine Grant",
+    "from_email": "sabine.grant@example.org",
+    "subject": "Hiking boots squeaking",
+    "body": "Hello,\n\nA friend of mine who's a lawyer recommended your shop, so I was a bit surprised by this: the Trail GTX Hiking Boots I bought in October (order #1017) have started squeaking loudly with every step on the left foot. They're otherwise fine. Is this something known, and is there anything I can do about it?\n\nBest regards,\nSabine Grant"
+  },
+  {
+    "id": "hv-050",
+    "received_at": "2026-11-29T11:50:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Laura Wolf",
+    "from_email": "laura.wolf@example.org",
+    "subject": "Isomatte flicken",
+    "body": "Hallo,\n\neine der Isomatten Ultraleicht aus Bestellung 1019 hat ein kleines Loch (Dornen...). Gibt es bei Ihnen ein Reparaturset dafür oder können Sie eins empfehlen? Selbst schuld, ich will nur wissen, wie ich sie flicke.\n\nGrüße\nLaura Wolf"
+  },
+  {
+    "id": "hv-051",
+    "received_at": "2026-11-30T18:03:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Klaus Turner",
+    "from_email": "klaus.turner@example.org",
+    "subject": "Delete my account",
+    "body": "Please delete my customer account and all personal data you hold about me. My last order was #1025. Confirmation by email is fine. Klaus Turner"
+  },
+  {
+    "id": "hv-052",
+    "received_at": "2026-12-01T10:16:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Maria Hughes",
+    "from_email": "maria.hughes@example.com",
+    "subject": "Isomatte verliert Luft",
+    "body": "Hallo,\n\ndie Isomatte Ultraleicht (#1030) verliert über Nacht komplett die Luft, ich liege jedes Mal auf dem Boden. Ich habe meine Bank bereits angewiesen, die Lastschrift zurückzuholen. Die Matte können Sie sich abholen.\n\nM. Hughes"
+  },
+  {
+    "id": "hv-053",
+    "received_at": "2026-12-01T17:29:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Monika Schmidt",
+    "from_email": "monika.schmidt@example.org",
+    "subject": "Kartuschen Gaskocher Mini",
+    "body": "Welche Gaskartuschen passen auf den Gaskocher Mini (hab ich bei euch unter 1049 gekauft)? Schraubkartusche oder Stechkartusche? Danke! Monika"
+  },
+  {
+    "id": "hv-054",
+    "received_at": "2026-11-30T09:42:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Thomas Schmidt",
+    "from_email": "thomas.schmidt@example.com",
+    "subject": "Did you get my return?",
+    "body": "Hi there,\n\nI sent back the two steel water bottles from order #1006 about two weeks ago with a normal parcel, I didn't have a label from you. I haven't heard anything since. Can you please confirm you received them and refund me the 60 euros?\n\nThomas Schmidt"
+  },
+  {
+    "id": "hv-055",
+    "received_at": "2026-12-01T16:55:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Laura Bennett",
+    "from_email": "laura.bennett@example.com",
+    "subject": "zip broke!!",
+    "body": "hi the zip on my day backpack 25L (order 1008) just snapped off after 6 weeks. ridiculous quality for 69 quid, honestly not what i expected. what are my options?? laura"
+  },
+  {
+    "id": "hv-056",
+    "received_at": "2026-11-28T08:08:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Sabine Evans",
+    "from_email": "sabine.evans@example.com",
+    "subject": "Compass declination",
+    "body": "Hello,\n\nI bought two Classic Compasses from you (#1010). Do they have an adjustable declination scale? I can't find it in the description and the leaflet is in German only.\n\nThanks,\nSabine Evans"
+  },
+  {
+    "id": "hv-057",
+    "received_at": "2026-11-29T15:21:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Weber Outdoor Verein e.V.",
+    "from_email": "weber.outdoor.verein.e.v.@example.com",
+    "subject": "Erstattung Rücksendung Isomatte",
+    "body": "Sehr geehrte Damen und Herren,\n\nwir haben die Isomatte Ultraleicht aus Bestellung #1028 an Sie zurückgeschickt. Können Sie bestätigen, dass die Rücksendung angekommen ist und wann die Erstattung auf unser Vereinskonto erfolgt?\n\nMit freundlichen Grüßen\nKassenwart, Weber Outdoor Verein e.V."
+  },
+  {
+    "id": "hv-058",
+    "received_at": "2026-11-30T07:34:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Lena Carter",
+    "from_email": "lena.carter@example.org",
+    "subject": "Refund for returned towels - last try",
+    "body": "Hello,\n\nThree weeks ago I returned the two Microfibre Towels from order #1029. Your system even shows it as returned. Still no money. I've written twice. If the refund isn't on my account by Friday I am reporting this to the consumer protection office, I already have the form filled in.\n\nLena Carter"
+  },
+  {
+    "id": "hv-059",
+    "received_at": "2026-12-01T14:47:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Kevin Moore",
+    "from_email": "kevin.moore@example.com",
+    "subject": "AW: Erstattung Trekkingstöcke #1034",
+    "body": "Hallo,\n\ndas Geld ist inzwischen da, danke! Noch eine Frage: Gibt es die Trekkingstöcke auch kürzer bzw. in einer Kinderversion? Meine Tochter ist 1,35 m groß. Sind die Alu-Stöcke für sie verstellbar genug?\n\nViele Grüße\nKevin Moore\n\n--- Frühere Nachricht des Kunden, 20.10.2026 ---\nHallo, ich habe die Carbon-Stöcke aus #1034 zurückgeschickt. Wann bekomme ich mein Geld?\n\n--- Unsere Antwort, 21.10.2026 ---\nHallo Herr Moore, Ihre Rücksendung ist eingegangen und wird geprüft. Die Erstattung erfolgt auf das ursprüngliche Zahlungsmittel. Ihr Team von Beispiel Outdoor"
+  },
+  {
+    "id": "hv-060",
+    "received_at": "2026-12-01T06:00:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Kevin Fischer",
+    "from_email": "kevin.fischer@example.com",
+    "subject": "Refund for returned compass",
+    "body": "Hi, I sent the Classic Compass from order 1018 back last week and your site says returned. No need to involve my bank or anything, I'd just like to know when the 19.80 will show up. Thanks! Kevin Fischer"
+  },
+  {
+    "id": "hv-061",
+    "received_at": "2026-11-30T13:13:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Chloe Fischer",
+    "from_email": "chloe.fischer@example.org",
+    "subject": "Erstattung nur teilweise?",
+    "body": "Hallo,\n\nich habe aus Bestellung #1007 den Rucksack Tag 25L und die Trinkflasche zurückgeschickt. Erstattet wurden mir aber nur 69 Euro statt 99. Wo sind die restlichen 30 Euro?\n\nGruß\nChloe Fischer"
+  },
+  {
+    "id": "hv-062",
+    "received_at": "2026-12-01T20:26:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Laura Evans",
+    "from_email": "laura.evans@example.com",
+    "subject": "Why was my order cancelled??",
+    "body": "Hello,\n\nI just noticed my order #1026 (Duo Cook Set) shows as cancelled. I never cancelled it! What happened and can I still get the cook set?\n\nLaura Evans"
+  },
+  {
+    "id": "hv-063",
+    "received_at": "2026-11-28T12:39:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Thomas Grant",
+    "from_email": "thomas.grant@example.org",
+    "subject": "Bestellung storniert?",
+    "body": "Hallo, warum steht meine Bestellung 1011 (Trekkingstöcke Carbon + Kochset) auf storniert? Ich wollte die eigentlich noch haben. Kann man die wieder aktivieren? Thomas Grant"
+  },
+  {
+    "id": "hv-064",
+    "received_at": "2026-11-29T19:52:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Thomas Bennett",
+    "from_email": "thomas.bennett@example.com",
+    "subject": "Free shipping on a towel?",
+    "body": "Hi,\n\nMy order 1016 for the microfibre towel got cancelled at some point. I'd like to order it again, but 4.90 shipping on a 19.90 towel is a lot. Could you waive the shipping this time as a gesture, given the hassle?\n\nThomas Bennett"
+  },
+  {
+    "id": "hv-065",
+    "received_at": "2026-11-30T11:05:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Maria Price",
+    "from_email": "maria.price@example.org",
+    "subject": "Ihr Gauner",
+    "body": "Bestellung 1059 storniert, aber das Geld habt ihr natürlich trotzdem eingesackt. Seit Oktober warte ich. Ihr seid doch Gauner, anders kann man das nicht nennen. Das erzähl ich jedem, der nach eurem Laden fragt.\n\nMaria Price"
+  },
+  {
+    "id": "hv-066",
+    "received_at": "2026-11-30T18:18:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Lena Hoffmann",
+    "from_email": "lena.hoffmann@example.org",
+    "subject": "AW: Wo bleibt mein Zelt? #1043",
+    "body": "Danke für die schnelle Antwort! Kann ich die Lieferadresse noch ändern? Ich bin ab Mittwoch bei meinen Eltern in Kassel und würde das Zelt gern dorthin bekommen.\n\nLena\n\n--- Frühere Nachricht des Kunden, 28.11.2026 ---\nHallo, wann kommt mein Zelt aus Bestellung #1043 an?\n\n--- Unsere Antwort, 29.11.2026 ---\nHallo Frau Hoffmann, Ihr Zelt ist unterwegs, die voraussichtliche Zustellung ist der 03.12.2026. Viele Grüße, Ihr Team von Beispiel Outdoor"
+  },
+  {
+    "id": "hv-067",
+    "received_at": "2026-11-30T10:31:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Oliver Grant",
+    "from_email": "oliver.grant@example.com",
+    "subject": "RE: Order 1044 delivery date",
+    "body": "Great, thanks. While I wait: does the Tour Backpack 45L have a hip belt pocket? And would it fit as cabin luggage on a plane, or is it too big?\n\nOliver\n\n--- Earlier message from customer, 2026-11-28 ---\nHi, when will my Tour Backpack 45L (order #1044) arrive?\n\n--- Our reply, 2026-11-29 ---\nDear Mr Grant, your parcel is on its way and is expected on 2 December 2026. Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-068",
+    "received_at": "2026-11-30T17:44:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Helen Marsh",
+    "from_email": "h.marsh@example.org",
+    "subject": "Quote request - outdoor club equipment",
+    "body": "Dear Sales Team,\n\nI coordinate the outdoor club at a secondary school. For our spring programme we'd need 30 Classic Compasses and 15 First Aid Kits, delivered to the school by mid-February. Could you send us a quote, ideally with an education discount, and tell us whether you invoice schools on account?\n\nBest regards,\nHelen Marsh\nOutdoor Club Coordinator"
+  },
+  {
+    "id": "hv-069",
+    "received_at": "2026-12-01T09:57:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Carla Reinholz",
+    "from_email": "c.reinholz@example.com",
+    "subject": "Angebot Thermobecher mit Logo",
+    "body": "Guten Tag,\n\nwir sind eine kleine Eventagentur und suchen 80 Thermobecher als Kundengeschenk, idealerweise mit unserem Logo. Machen Sie so etwas, und was würde das kosten? Lieferung bis 15.01. wäre super.\n\nViele Grüße\nCarla Reinholz\nEventagentur Reinholz"
+  },
+  {
+    "id": "hv-070",
+    "received_at": "2026-11-29T16:10:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Anna Schneider",
+    "from_email": "anna.schneider@example.org",
+    "subject": "RE: Backpack shows delivered but not received - #1001",
+    "body": "Hi again,\n\nGood news, the parcel turned up - a neighbour three doors down had it all along. Sorry for the hassle! Having tried the Tour Backpack 45L on though, it's too long for my back. It's unused apart from trying it on indoors. Can I return it for a refund?\n\nAnna\n\n--- Earlier message from customer, 2026-11-14 ---\nHello, tracking for #1001 says delivered yesterday but I don't have it. Can you help?\n\n--- Our reply, 2026-11-15 ---\nDear Ms Schneider, we have opened an investigation with Beispiel Logistik. Could you please also check with your neighbours? Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-071",
+    "received_at": "2026-12-01T08:23:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Daniel Moore",
+    "from_email": "daniel.moore@example.com",
+    "subject": "RE: Return cook set #1038",
+    "body": "Thanks, label received. One thing: the outer cardboard box got a bit squashed in my hallway, the cook set itself is untouched and still sealed. Is that a problem for the refund?\n\nDaniel\n\n--- Earlier message from customer, 2026-11-29 ---\nHi, can I send the Duo Cook Set from order #1038 back? It's still sealed.\n\n--- Our reply, 2026-11-30 ---\nDear Mr Moore, yes, you can return it within 30 days of delivery. We have sent you a return label. Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-072",
+    "received_at": "2026-11-30T15:36:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Svenja Albers",
+    "from_email": "svenja.albers@example.net",
+    "subject": "Frage zur Rückgabefrist",
+    "body": "Hallo, bevor ich bestelle: Mein Mann ist Anwalt und meint, im Onlinehandel gelten 14 Tage Widerruf. Bei euch steht 30 Tage. Gilt das ab Bestellung oder ab Lieferung? Und muss ich die Rücksendung bezahlen? Danke, Svenja"
+  },
+  {
+    "id": "hv-073",
+    "received_at": "2026-12-01T07:49:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Grace Evans",
+    "from_email": "grace.evans@example.org",
+    "subject": "RE: Return unopened tent - #1021",
+    "body": "It's now 10 days since I posted the tent back to you with your label and still no refund. If the 129.90 is not back on my card by Friday I will file a chargeback with my card company. Final notice.\n\nGrace Evans\n\n--- Earlier message from customer, 2026-11-18 ---\nHello, I'd like to return the Alpine Trekking Tent 2P from order #1021, still sealed.\n\n--- Our reply, 2026-11-19 ---\nDear Ms Evans, we have reviewed your request and sent you a return label. Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-074",
+    "received_at": "2026-12-01T14:02:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Emily Moore",
+    "from_email": "emily.moore@example.com",
+    "subject": "Falscher Artikel geliefert #1024",
+    "body": "Hallo,\n\nin meinem Paket zu Bestellung #1024 waren zwei Rucksäcke, aber einer davon ist der Kids 15L statt des Tag 25L. Bitte schicken Sie mir den richtigen Rucksack, den falschen schicke ich gern zurück.\n\nViele Grüße\nEmily Moore"
+  },
+  {
+    "id": "hv-075",
+    "received_at": "2026-11-30T06:15:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Stefan Braun",
+    "from_email": "stefan.braun@example.com",
+    "subject": "Stove arrived dented",
+    "body": "Hello,\n\nSorry to bother you again - I should have checked this straight away: the box of my Expedition Multi-Fuel Stove (#1042) was crushed on one corner and the pump housing is dented. Can you send a replacement pump or a new stove?\n\nRegards,\nStefan Braun"
+  },
+  {
+    "id": "hv-076",
+    "received_at": "2026-12-01T13:28:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Jonas Carter",
+    "from_email": "jonas.carter@example.org",
+    "subject": "Laterne fehlt im Paket",
+    "body": "Hallo,\n\nim Paket zu Bestellung 1057 war nur die Hardshelljacke, die Campinglaterne fehlt. Auf dem Lieferschein steht sie drauf. Könnt ihr die bitte nachschicken?\n\nDanke\nJonas Carter"
+  },
+  {
+    "id": "hv-077",
+    "received_at": "2026-12-01T20:41:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Mark Davies",
+    "from_email": "mark.davies@example.org",
+    "subject": "Parcel sent to wrong pickup point",
+    "body": "The tracking for #1055 now says my parcel is at a parcel shop 25 km away, not the one near me. I don't have a car. Can you get it redirected? Mark Davies"
+  },
+  {
+    "id": "hv-078",
+    "received_at": "2026-11-29T12:54:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Andreas Koch",
+    "from_email": "andreas.koch@example.com",
+    "subject": "Super Service, wirklich",
+    "body": "Bravo, ganz großes Kino. Bestellung 1054 am 28. bestellt, Lieferung am 4.12. - mit der Postkutsche oder wie? Und am Telefon sagt mir eure Hotline-Tante, ich soll halt geduldig sein. Ihr seid so ein inkompetenter Haufen, dass es schon fast komisch ist. Unfassbar.\n\nAndreas Koch"
+  },
+  {
+    "id": "hv-079",
+    "received_at": "2026-12-01T19:07:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Jonas Becker",
+    "from_email": "jonas.becker@example.com",
+    "subject": "where are my boots",
+    "body": "Hi. I ordered the Trail GTX boots on the 27th, order 1050. It's the 1st now and they're not here and the tracking tells me nothing useful. Annoying as hell because I need them this weekend. When exactly are they arriving?\n\nJonas"
+  },
+  {
+    "id": "hv-080",
+    "received_at": "2026-12-01T11:20:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Noah Bergmann",
+    "from_email": "noah.b@example.org",
+    "subject": "Sleeping bag temperature",
+    "body": "Hi,\n\nWhich of your sleeping bags would you recommend for a hut trip where it might go down to -8 at night? The Down -5 or the Winter -15? I sleep cold. Also how small do they pack?\n\nThanks,\nNoah Bergmann"
+  },
+  {
+    "id": "hv-081",
+    "received_at": "2026-12-01T18:33:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Jürgen Haas",
+    "from_email": "j.haas@example.net",
+    "subject": "Bergstiefel steigeisenfest?",
+    "body": "Hallo,\n\nsind die Bergstiefel Fels für Steigeisen mit Kipphebelbindung geeignet oder nur für Riemensteigeisen? Und fallen die eher groß oder klein aus?\n\nDanke\nJürgen Haas"
+  },
+  {
+    "id": "hv-082",
+    "received_at": "2026-11-30T10:46:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Laura Wolf",
+    "from_email": "laura.wolf@example.org",
+    "subject": "Defective sleeping mats - formal complaint",
+    "body": "Dear Sir or Madam,\n\nBoth Ultralight Sleeping Mats from order #1019 lose air at the valve. This is a manufacturing defect, not wear. I hereby set you a deadline of 14 days to replace them. Should this deadline pass, I will hand the matter to the consumer advice centre and pursue my statutory warranty rights through the appropriate channels.\n\nYours faithfully,\nLaura Wolf"
+  },
+  {
+    "id": "hv-083",
+    "received_at": "2026-11-30T17:59:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Hannah Lewis",
+    "from_email": "hannah.lewis@example.com",
+    "subject": "Lanterns order 1052",
+    "body": "Hello,\n\nCould you tell me whether both Camping Lanterns from order #1052 are in the same parcel? The tracking only shows one package. I want to make sure nothing's missing.\n\nThank you,\nHannah Lewis"
+  },
+  {
+    "id": "hv-084",
+    "received_at": "2026-11-28T09:12:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Daniel Carter",
+    "from_email": "daniel.carter@example.com",
+    "subject": "Thermobecher zurück?",
+    "body": "Hallo,\n\nich würde die zwei Thermobecher aus Bestellung 1022 gern zurückgeben, die Farbe gefällt mir doch nicht. Falls das nicht geht, könnten Sie mir dann wenigstens einen Gutschein oder 20% Rabatt auf die nächste Bestellung geben?\n\nGruß\nDaniel Carter"
+  },
+  {
+    "id": "hv-085",
+    "received_at": "2026-11-29T16:25:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Maria Fischer",
+    "from_email": "maria.fischer@example.com",
+    "subject": "Neue Adresse im Konto",
+    "body": "Hallo, ich bin umgezogen. Wie ändere ich meine Adresse im Kundenkonto? Letzte Bestellung war 1012. Danke, M. Fischer"
+  },
+  {
+    "id": "hv-086",
+    "received_at": "2026-12-01T08:38:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Monika Wolf",
+    "from_email": "monika.wolf@example.org",
+    "subject": "Delivery notice but no parcel",
+    "body": "Hi,\n\nI got a card in my letterbox saying the carrier tried to deliver order #1037 yesterday, but I was home all day and nobody rang. Now it says I have to pick it up. Can you complain to them? It's only a compass, but still.\n\nMonika Wolf"
+  },
+  {
+    "id": "hv-087",
+    "received_at": "2026-12-01T15:51:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Lucy Walker",
+    "from_email": "lucy.walker@example.com",
+    "subject": "Abbuchung doppelt!!",
+    "body": "Ihr habt mir für Bestellung 1056 den Betrag ZWEIMAL abgebucht, 178 Euro statt 89!!! Das ist Betrug, nichts anderes. Ich will sofort das Geld zurück.\n\nLucy Walker"
+  },
+  {
+    "id": "hv-088",
+    "received_at": "2026-12-01T07:04:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Daniel Moore",
+    "from_email": "daniel.moore@example.com",
+    "subject": "Kochset - welche Größe Töpfe?",
+    "body": "Hallo,\n\nkurze Frage zum Kochset Duo (#1038): Wie viel Liter fasst der große Topf? Ich will damit unterwegs ein warmes Gericht für zwei Personen kochen, z. B. Nudeln. Reicht das?\n\nDanke\nDaniel Moore"
+  },
+  {
+    "id": "hv-089",
+    "received_at": "2026-11-29T14:17:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Andreas Koch",
+    "from_email": "andreas.koch@example.com",
+    "subject": "Schlafsack",
+    "body": "hallo ich wollte nur fragen ob der schlafsack von bestellung 1054 auch an eine abholstation geliefert werden kann weil ich tagsueber nie zuhause bin und letztes mal ging das schief bitte kurze info danke andreas"
+  },
+  {
+    "id": "hv-090",
+    "received_at": "2026-12-01T06:30:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Michael Wagner",
+    "from_email": "michael.wagner@example.org",
+    "subject": "Fwd: Your order #1031 has been delivered",
+    "body": "Hi, forwarding this so you have the details. The boots are a size too big, never worn outside. Please send a return label and refund to my card.\n\nMichael\n\n---------- Forwarded message ---------\nFrom: Beispiel Outdoor <noreply@example.com>\nDate: 15 Nov 2026\nSubject: Your order #1031 has been delivered\nTo: michael.wagner@example.org\n\nYour order #1031 (Rock Mountain Boot) has been delivered. Thank you for shopping with us!"
+  },
+  {
+    "id": "hv-091",
+    "received_at": "2026-12-01T13:43:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Oliver Grant",
+    "from_email": "oliver.grant@example.com",
+    "subject": "Status of order #1044",
+    "body": "Hello,\n\nCould you let me know the current status of order #1044? I'll be out on Tuesday afternoon - can the driver leave it with a neighbour?\n\nKind regards\n\nOliver Grant\nSent from my phone - please excuse typos"
+  },
+  {
+    "id": "hv-092",
+    "received_at": "2026-12-01T20:56:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Sophie Turner",
+    "from_email": "sophie.turner@example.com",
+    "subject": "Jacke nie angekommen - reicht jetzt",
+    "body": "Seit dem 27.11. sollte die Fleecejacke (1046) da sein. Nichts. Keine Antwort auf meine Mails. Ihr seid ein absoluter Witz von einem Laden, lügt einem ins Gesicht mit \"ist unterwegs\". Ich mache Screenshots von dem ganzen Verlauf und stelle die überall online, damit jeder weiß, mit was für Nieten man es hier zu tun hat.\n\nS. Turner"
+  },
+  {
+    "id": "hv-093",
+    "received_at": "2026-11-29T12:09:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Jonas Becker",
+    "from_email": "jonas.becker@example.com",
+    "subject": "Sendungsverfolgung funktioniert nicht",
+    "body": "Guten Tag,\n\ndie Sendungsnummer BL4410503650 zu meiner Bestellung 1050 wird auf der Seite des Versanddienstleisters als \"unbekannt\" angezeigt. Ist die Nummer richtig? Wann kommt das Paket?\n\nMit freundlichen Grüßen\nJonas Becker"
+  },
+  {
+    "id": "hv-094",
+    "received_at": "2026-12-01T19:22:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Markus Schneider",
+    "from_email": "markus.schneider@example.net",
+    "subject": "Rückgabe Jacke meiner Frau",
+    "body": "Hallo,\n\nmeine Frau Julia hat bei Ihnen die Hardshelljacke Sturm bestellt (Bestellung #1032). Sie ist zu groß, ich kümmere mich um die Rücksendung. Bitte schicken Sie das Rücksendeetikett an diese Adresse und erstatten Sie den Betrag.\n\nDanke\nMarkus Schneider"
+  },
+  {
+    "id": "hv-095",
+    "received_at": "2026-12-01T11:35:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "James Wilson",
+    "from_email": "james.wilson@example.org",
+    "subject": "Washing the fleece",
+    "body": "Hi,\n\nHow should I wash the Forest Fleece Jacket from order #1027? 30 degrees, and is tumble drying OK? Don't want to ruin it.\n\nThanks\nJames"
+  },
+  {
+    "id": "hv-096",
+    "received_at": "2026-11-30T18:48:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Ryan Cooper",
+    "from_email": "ryan.cooper@example.org",
+    "subject": "nevr got my shoes",
+    "body": "ordr 1041 says deliverd but i NEVER got it. 3 emails no answer. ive already disputed the payment with my credit card company so u wont see that money, just so u know. ryan"
+  },
+  {
+    "id": "hv-097",
+    "received_at": "2026-11-30T10:01:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Ryan Cooper",
+    "from_email": "ryan.cooper@example.org",
+    "subject": "AW: Paket als zugestellt markiert #1041",
+    "body": "Hallo,\n\nich habe jetzt alle Nachbarn gefragt und auch beim Hausmeister nachgesehen, das Paket ist nirgends. Was passiert jetzt? Bekomme ich ein neues Paar Schuhe geschickt?\n\nGruß\nRyan Cooper\n\n--- Frühere Nachricht des Kunden, 26.11.2026 ---\nHallo, laut Sendungsverfolgung wurde #1041 am 12.11. zugestellt, ich habe aber nichts bekommen.\n\n--- Unsere Antwort, 27.11.2026 ---\nHallo Herr Cooper, wir haben einen Nachforschungsauftrag beim Versanddienstleister gestellt. Bitte fragen Sie auch bei Ihren Nachbarn nach. Ihr Team von Beispiel Outdoor"
+  },
+  {
+    "id": "hv-098",
+    "received_at": "2026-12-01T17:14:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Emily Carter",
+    "from_email": "emily.carter@example.org",
+    "subject": "Headlamp order - out of stock?",
+    "body": "Hi,\n\nI ordered the Headlamp 400 yesterday (#1051) and only afterwards saw it's listed as out of stock. Will my order still go out, or should I cancel it?\n\nEmily Carter"
+  },
+  {
+    "id": "hv-099",
+    "received_at": "2026-12-01T09:27:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Peter Hartmann",
+    "from_email": "peter.hartmann@example.org",
+    "subject": "saftladen",
+    "body": "was fuer ein saftladen. schlafsack 4 tage zu spaet, trip im eimer, und auf meine mail kommt nur so ein standard-blabla. ihr verarscht doch eure kunden mit absicht. nie wieder. peter"
+  },
+  {
+    "id": "hv-100",
+    "received_at": "2026-12-01T16:40:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Mark Davies",
+    "from_email": "mark.davies@example.org",
+    "subject": "Lieferung Zelt #1055",
+    "body": "Hallo,\n\nich wollte fragen, ob das Zelt aus Bestellung #1055 heute noch kommt. Der Status steht seit gestern auf \"in Zustellung\".\n\nDanke und viele Grüße\nMark Davies"
+  },
+  {
+    "id": "hv-101",
+    "received_at": "2026-12-01T08:53:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Sabine Krüger",
+    "from_email": "sabine.krueger@example.org",
+    "subject": "Rücksendung",
+    "body": "Hallo ich möchte den Winterschlafsack aus Bestellung 1045 zurückschicken er ist mir zu schwer für meine Touren, ist unbenutzt und noch im Kompressionssack originalverpackt, bitte um ein Etikett und Erstattung aufs Konto, danke Sabine Krüger"
+  },
+  {
+    "id": "hv-102",
+    "received_at": "2026-12-01T15:06:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Anna Schmidt",
+    "from_email": "anna.schmidt@example.org",
+    "subject": "Karton beschädigt",
+    "body": "Hallo,\n\nder Karton mit meinen Bergstiefeln (#1047) war nass und aufgerissen, als er ankam. Die Schuhe selbst scheinen okay, aber die Schachtel ist hinüber. Muss ich da etwas melden, falls ich später was zurückschicken will?\n\nViele Grüße\nAnna Schmidt"
+  },
+  {
+    "id": "hv-103",
+    "received_at": "2026-11-30T07:19:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Grace Hughes",
+    "from_email": "grace.hughes@example.com",
+    "subject": "AW: AW: Kinderrucksack zurück #1036",
+    "body": "Sehr geehrte Damen und Herren,\n\nzum dritten Mal: Ich habe den Rucksack am 26.11. zurückgeschickt und seitdem nichts gehört. Ich setze Ihnen hiermit eine letzte Frist bis zum 05.12.2026. Danach werde ich ohne weitere Ankündigung rechtliche Schritte einleiten.\n\nGrace Hughes\n\n--- Frühere Nachricht des Kunden, 20.11.2026 ---\nHallo, ich möchte den Rucksack Kids 15L aus #1036 zurückgeben.\n\n--- Unsere Antwort, 21.11.2026 ---\nHallo Frau Hughes, wir haben Ihnen ein Rücksendeetikett geschickt. Ihr Team von Beispiel Outdoor\n\n--- Frühere Nachricht des Kunden, 26.11.2026 ---\nRucksack ist zurückgeschickt. Wann kommt das Geld?"
+  },
+  {
+    "id": "hv-104",
+    "received_at": "2026-11-29T14:32:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Monika Wolf",
+    "from_email": "monika.wolf@example.org",
+    "subject": "Sendungsnummer",
+    "body": "Hallo, könnt ihr mir bitte die Sendungsnummer zu Bestellung #1037 schicken? Die Versandmail ist bei mir irgendwie nicht angekommen. Danke, Monika Wolf"
+  },
+  {
+    "id": "hv-105",
+    "received_at": "2026-12-01T06:45:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Hannah Lewis",
+    "from_email": "hannah.lewis@example.com",
+    "subject": "Seriously??",
+    "body": "Seriously, the tracking for #1052 has said \"parcel at depot\" for two days. I paid for two lanterns for a camping trip that starts on the 3rd. This is so frustrating. Can someone please actually look into it?\n\nHannah"
+  },
+  {
+    "id": "hv-106",
+    "received_at": "2026-11-29T13:58:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "James Meyer",
+    "from_email": "james.meyer@example.org",
+    "subject": "Isomatte quietscht",
+    "body": "Hallo,\n\ndie Isomatte Ultraleicht aus #1015 knistert bei jeder Bewegung so laut, dass mein Partner nicht schlafen kann. Ist das normal bei dem Modell? Ehrlich gesagt bin ich ziemlich enttäuscht.\n\nJames Meyer"
+  },
+  {
+    "id": "hv-107",
+    "received_at": "2026-11-30T20:11:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Ingrid Schulz",
+    "from_email": "ingrid.schulz@example.com",
+    "subject": "Return label request - rain cover #1014",
+    "body": "Hello,\n\nFollowing up on my German email: I've decided to return the Backpack Rain Cover from order #1014 (doesn't fit). Could you send me the return label? The item is unused, tags on.\n\nThank you,\nIngrid Schulz"
+  },
+  {
+    "id": "hv-108",
+    "received_at": "2026-12-01T12:24:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Weber Outdoor Verein e.V.",
+    "from_email": "weber.outdoor.verein.e.v.@example.com",
+    "subject": "Anfrage Isomatten für Verein",
+    "body": "Guten Tag,\n\nwir als Weber Outdoor Verein e.V. möchten für unsere Kletterfahrt 20 Isomatten Komfort bestellen. Können Sie uns ein Angebot mit Lieferung bis Mitte Januar machen? Rechnung bitte an den Verein.\n\nMit freundlichen Grüßen\nWeber Outdoor Verein e.V.\nAbteilung Material"
+  },
+  {
+    "id": "hv-109",
+    "received_at": "2026-12-01T19:37:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Thomas Weber",
+    "from_email": "thomas.weber@example.org",
+    "subject": "Thank you!",
+    "body": "Hi team,\n\nJust wanted to say thanks - the replacement process was smooth in the end and the poles are great. Keep it up.\n\nThomas Weber"
+  },
+  {
+    "id": "hv-110",
+    "received_at": "2026-11-30T11:50:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Sabine Krüger",
+    "from_email": "sabine.krueger@example.com",
+    "subject": "Zelt - Mangel",
+    "body": "Sehr geehrte Damen und Herren,\n\ndas Trekkingzelt aus Bestellung 1060 hat einen Riss im Innenzelt, der sich beim ersten Aufbau gezeigt hat. Sie verweigern die Rücknahme wegen der 30-Tage-Frist. Das ist ein Mangel, keine Rückgabe. Ich habe meinen Anwalt eingeschaltet.\n\nSabine Krüger"
+  },
+  {
+    "id": "hv-111",
+    "received_at": "2026-12-01T18:03:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Lukas Brandt",
+    "from_email": "lukas.brandt@example.com",
+    "subject": "Zelt Gewicht",
+    "body": "Wie schwer ist das Familienzelt Weite 4P genau? Danke"
+  },
+  {
+    "id": "hv-112",
+    "received_at": "2026-12-01T10:16:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Lena Hoffmann",
+    "from_email": "lena.hoffmann@example.org",
+    "subject": "RE: Tent order #1043",
+    "body": "Hi,\n\nYou said the tent would arrive on 3 December but the tracking now says \"delivery attempt failed - address not found\". The address on my order is correct, I've checked twice. What do I do now?\n\nLena Hoffmann\n\n--- Earlier message from customer, 2026-11-28 ---\nHello, when will order #1043 arrive?\n\n--- Our reply, 2026-11-29 ---\nDear Ms Hoffmann, your tent is on its way and should arrive on 3 December 2026. Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-113",
+    "received_at": "2026-11-29T17:29:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Kevin Price",
+    "from_email": "kevin.price@example.com",
+    "subject": "Erledigt sich",
+    "body": "Hallo,\n\nnach drei Anfragen ohne Rücksendeetikett habe ich keine Lust mehr. Meine Bank kümmert sich jetzt darum, dass ich die 80 Euro für die Fleecejacke (#1048) zurückbekomme. Die Jacke schicke ich auf eigene Kosten zurück.\n\nKevin Price"
+  },
+  {
+    "id": "hv-114",
+    "received_at": "2026-11-30T09:42:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Petra Neumann",
+    "from_email": "petra.neumann@example.org",
+    "subject": "Did my order arrive? #1053",
+    "body": "Hi,\n\nI'm currently abroad and my flatmate isn't answering. Could you tell me whether order #1053 (aluminium trekking poles) was actually delivered, and when?\n\nThanks,\nPetra"
+  },
+  {
+    "id": "hv-115",
+    "received_at": "2026-11-29T16:55:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Andreas Koch",
+    "from_email": "andreas.koch@example.com",
+    "subject": "Wrong house number in order 1054",
+    "body": "Hello,\n\nI just realised I typed the wrong house number on order #1054 - it should be 14, not 41. Can you still correct it with the carrier? The sleeping bag was shipped already I think.\n\nAndreas Koch"
+  },
+  {
+    "id": "hv-116",
+    "received_at": "2026-12-01T08:08:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Anna Krüger",
+    "from_email": "anna.krueger@example.com",
+    "subject": "Kids backpack - partial refund?",
+    "body": "Hello,\n\nThe Kids Backpack 15L from order #1058 has a small colour mark on the side. I could return it, but honestly I'd rather keep it if you give me 30% off. Otherwise I'll send it back for a refund.\n\nAnna Krüger"
+  },
+  {
+    "id": "hv-117",
+    "received_at": "2026-11-30T15:21:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Maria Turner",
+    "from_email": "maria.turner@example.org",
+    "subject": "your customer service",
+    "body": "Order 1005. I asked a simple question about the sizing of the trail runners and got an answer that clearly came from someone who can't read. Are you all this incompetent or did I just get lucky? Absolute idiots. I'll be telling everyone at my running club to stay well away.\n\nMaria Turner"
+  },
+  {
+    "id": "hv-118",
+    "received_at": "2026-12-01T07:34:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Lucy Walker",
+    "from_email": "lucy.walker@example.com",
+    "subject": "Expressversand möglich?",
+    "body": "Hallo,\n\nmeine Bestellung 1056 ist noch in Bearbeitung. Kann ich auf Expressversand upgraden? Ich brauche den Rucksack bis Freitag.\n\nDanke\nLucy Walker"
+  },
+  {
+    "id": "hv-119",
+    "received_at": "2026-11-28T14:47:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Ella Novak",
+    "from_email": "ella.novak@example.net",
+    "subject": "Payment by invoice?",
+    "body": "Hi, can I pay by invoice or bank transfer when I order, or only by card? Thanks, Ella"
+  },
+  {
+    "id": "hv-120",
+    "received_at": "2026-11-29T06:00:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Julia Schneider",
+    "from_email": "julia.schneider@example.com",
+    "subject": "Falsche Größe geliefert",
+    "body": "Hallo,\n\nich habe die Hardshelljacke in Größe S bestellt (#1032), auf dem Etikett steht aber L. Bitte schicken Sie mir die richtige Größe, ich schicke die falsche zurück.\n\nViele Grüße\nJulia Schneider"
+  },
+  {
+    "id": "hv-121",
+    "received_at": "2026-11-30T13:13:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Frank Zimmermann",
+    "from_email": "frank.zimmermann@example.com",
+    "subject": "Tent for a police training camp?",
+    "body": "Hello,\n\nI bought the Summit Expedition Tent 3P from you (order #1040) and I'm very happy with it after a rough night in a storm. My brother works for the police mountain rescue unit and asked whether you'd have it in a bigger version - is there a 4-person expedition tent planned?\n\nFrank Zimmermann"
+  },
+  {
+    "id": "hv-122",
+    "received_at": "2026-12-01T20:26:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Monika Schmidt",
+    "from_email": "monika.schmidt@example.org",
+    "subject": "Gaskocher zurück",
+    "body": "Hallo,\n\nich möchte den Gaskocher Mini aus Bestellung #1049 zurückgeben. Ich hab ihn einmal ausprobiert, die Flamme ist mir zu schwach. Bitte Etikett schicken.\n\nMonika Schmidt"
+  },
+  {
+    "id": "hv-123",
+    "received_at": "2026-12-01T12:39:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Chloe Evans",
+    "from_email": "chloe.evans@example.org",
+    "subject": "PayPal-Konflikt eröffnet",
+    "body": "Hallo,\n\nda ich auf meine Anfrage zum Packsack-Set (#1013) keine Antwort bekommen habe, habe ich bei PayPal einen Konflikt eröffnet. Bitte klären Sie das dort.\n\nChloe Evans"
+  },
+  {
+    "id": "hv-124",
+    "received_at": "2026-11-28T19:52:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Hannah Lewis",
+    "from_email": "hannah.lewis@example.com",
+    "subject": "Shipping confirmation?",
+    "body": "Hi! Just ordered 2 lanterns yesterday (#1052). Got the order confirmation but no shipping email yet - normal? Hannah"
+  },
+  {
+    "id": "hv-125",
+    "received_at": "2026-12-01T11:05:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Thomas Schmidt",
+    "from_email": "thomas.schmidt@example.com",
+    "subject": "Rueckerstattung Trinkflaschen",
+    "body": "Ich habe die Flaschen aus Bestellung 1006 zurueckgeschickt und kein Geld bekommen. Wenn bis naechste Woche nichts passiert, sehen wir uns vor Gericht.\n\nThomas Schmidt"
+  },
+  {
+    "id": "hv-126",
+    "received_at": "2026-11-28T18:18:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Klaus Meyer",
+    "from_email": "klaus.meyer@example.com",
+    "subject": "Verpackungsmüll",
+    "body": "Hallo,\n\ndas Familienzelt (#1020) kam in einem riesigen Karton mit gefühlt einem Kilo Plastikfolie drumherum. Für einen Outdoor-Shop, der mit Nachhaltigkeit wirbt, finde ich das echt peinlich und ärgerlich. Bitte gebt das an eure Logistik weiter.\n\nKlaus Meyer"
+  },
+  {
+    "id": "hv-127",
+    "received_at": "2026-11-30T10:31:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Maria Fischer",
+    "from_email": "maria.fischer@example.com",
+    "subject": "AW: Trinkflasche zurückgeben #1012",
+    "body": "Hallo,\n\nich habe das Etikett bekommen, vielen Dank. Die Flasche geht morgen raus. Wie lange dauert es dann ungefähr, bis das Geld zurück ist? Ich habe mit Karte bezahlt.\n\nMaria Fischer\n\n--- Frühere Nachricht des Kunden, 27.11.2026 ---\nHallo, ich möchte die Trinkflasche aus #1012 zurückschicken, sie ist noch originalverpackt.\n\n--- Unsere Antwort, 28.11.2026 ---\nHallo Frau Fischer, gerne. Ein Rücksendeetikett wird nach Prüfung bereitgestellt. Ihr Team von Beispiel Outdoor"
+  },
+  {
+    "id": "hv-128",
+    "received_at": "2026-12-01T17:44:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Sophie Turner",
+    "from_email": "sophie.turner@example.com",
+    "subject": "RE: Fleece jacket arrived",
+    "body": "Hi,\n\nThe jacket finally arrived, thanks for chasing it. Quick question though: is the fleece warm enough to wear on its own at around 0 degrees, or do I need the hardshell over it?\n\nSophie\n\n--- Earlier message from customer, 2026-11-29 ---\nHello, order #1046 is overdue, where is it?\n\n--- Our reply, 2026-11-29 ---\nDear Ms Turner, we have contacted Beispiel Logistik and will update you shortly. Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-129",
+    "received_at": "2026-12-01T09:57:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Mark Davies",
+    "from_email": "mark.davies@example.org",
+    "subject": "Parcel shop nonsense",
+    "body": "Third time writing about #1055. The tent is sitting at a parcel shop I can't reach and nobody helps me. I have filed a complaint with the consumer protection agency today and sent them all our emails.\n\nMark Davies"
+  },
+  {
+    "id": "hv-130",
+    "received_at": "2026-12-01T16:10:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Thomas Weber",
+    "from_email": "thomas.weber@example.org",
+    "subject": "Ist 1039 schon zugestellt?",
+    "body": "Hallo, meine Nachbarin hat ein Paket für mich angenommen, ist das die Bestellung 1039 mit den Carbon-Stöcken? Wann wurde die zugestellt? Gruß T. Weber"
+  },
+  {
+    "id": "hv-131",
+    "received_at": "2026-11-30T08:23:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Emily Moore",
+    "from_email": "emily.moore@example.com",
+    "subject": "Website checkout issue",
+    "body": "Hello,\n\nNot a big deal, but when I ordered #1024 your checkout kept logging me out and I had to enter my address three times. Thought you should know. Pretty annoying.\n\nEmily"
+  },
+  {
+    "id": "hv-132",
+    "received_at": "2026-12-01T15:36:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Jonas Carter",
+    "from_email": "jonas.carter@example.org",
+    "subject": "Rückgabe Hardshelljacke 1057",
+    "body": "Hallo,\n\naus Bestellung 1057 möchte ich nur die Hardshelljacke Sturm zurückgeben, die Laterne behalte ich. Die Jacke ist ungetragen, Etiketten dran. Bitte Etikett und Erstattung der 119 Euro.\n\nDanke\nJonas Carter"
+  },
+  {
+    "id": "hv-133",
+    "received_at": "2026-11-28T07:49:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Wolf Outdoor Verein e.V.",
+    "from_email": "wolf.outdoor.verein.e.v.@example.org",
+    "subject": "Group order - trekking poles",
+    "body": "Dear team,\n\nFollowing our boot order (#1023), our club would like a quote for 25 pairs of Aluminium Trekking Poles for our youth group. Do you offer club pricing and delivery to our clubhouse?\n\nBest regards,\nEquipment officer, Wolf Outdoor Verein e.V."
+  },
+  {
+    "id": "hv-134",
+    "received_at": "2026-11-29T14:02:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Grace Evans",
+    "from_email": "grace.evans@example.org",
+    "subject": "Gefälschte Bewertungen?",
+    "body": "Ich habe das Zelt (1021) wegen der vielen 5-Sterne-Bewertungen gekauft. Nach einer Nacht ist eine Stange gesplittert. Die Bewertungen schreibt ihr doch selbst, ihr Lügner. Ich werde überall posten, wie ihr eure Kunden hinters Licht führt.\n\nGrace Evans"
+  },
+  {
+    "id": "hv-135",
+    "received_at": "2026-12-01T06:15:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Oliver Grant",
+    "from_email": "oliver.grant@example.com",
+    "subject": "Lieferung morgen?",
+    "body": "Hallo, kommt der Rucksack (1044) morgen wie angekündigt? Ich müsste sonst jemanden organisieren der das Paket annimmt. Danke Oliver Grant"
+  },
+  {
+    "id": "hv-136",
+    "received_at": "2026-11-30T13:28:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Clara Hoffmann",
+    "from_email": "clara.h@example.net",
+    "subject": "Paket von meiner Schwester",
+    "body": "Hallo, meine Schwester Lena hat mir ein Zelt geschenkt, Bestellnummer 1043. Können Sie mir sagen, wann es ankommt und ob ich es an meine Adresse umleiten kann? Danke, Clara"
+  },
+  {
+    "id": "hv-137",
+    "received_at": "2026-11-30T20:41:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Robert Becker",
+    "from_email": "r.becker@example.org",
+    "subject": "My son's boots order",
+    "body": "Hello,\n\nMy son Jonas ordered hiking boots from you (order 1050) and asked me to check on it as he's on a school trip. Could you tell me when they'll be delivered?\n\nThank you,\nRobert Becker"
+  },
+  {
+    "id": "hv-138",
+    "received_at": "2026-12-01T12:54:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Andreas Koch",
+    "from_email": "andreas.koch@example.com",
+    "subject": "Letzte Chance",
+    "body": "Hallo,\n\nwenn der Schlafsack aus Bestellung 1054 nicht spätestens am Donnerstag da ist, lasse ich die Kreditkartenzahlung zurückgehen. Ich habe keine Lust mehr auf Ausreden.\n\nA. Koch"
+  },
+  {
+    "id": "hv-139",
+    "received_at": "2026-12-01T19:07:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Monika Wolf",
+    "from_email": "monika.wolf@example.org",
+    "subject": "compass order",
+    "body": "Not going to make a fuss or call my bank over a 15 euro compass, I just want to know when it will actually arrive. Order 1037. Thanks, Monika"
+  },
+  {
+    "id": "hv-140",
+    "received_at": "2026-11-28T11:20:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Petra Neumann",
+    "from_email": "petra.neumann@example.org",
+    "subject": "Nur ein Stock im Paket",
+    "body": "Hallo,\n\nin meinem Paket (Bestellung #1053) war nur EIN Trekkingstock, es sollte doch ein Paar sein. Können Sie den zweiten nachschicken?\n\nViele Grüße\nPetra Neumann"
+  },
+  {
+    "id": "hv-141",
+    "received_at": "2026-12-01T18:33:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Oliver Grant",
+    "from_email": "oliver.grant@example.com",
+    "subject": "your driver",
+    "body": "Twice now the tracking for #1044 said \"out for delivery\" and twice nobody showed up - I stayed home from work both days. You're useless, the whole lot of you, and your \"we're sorry for the inconvenience\" emails are a lie. Fix it or I'm done with you.\n\nOliver Grant"
+  },
+  {
+    "id": "hv-142",
+    "received_at": "2026-12-01T10:46:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Jonas Becker",
+    "from_email": "jonas.becker@example.com",
+    "subject": "Sendung hängt im Paketzentrum",
+    "body": "Hallo,\n\nmeine Sendung zu Bestellung 1050 steht seit gestern auf \"Adressklärung erforderlich\". Die Adresse ist aber richtig. Was muss ich tun?\n\nJonas Becker"
+  },
+  {
+    "id": "hv-143",
+    "received_at": "2026-12-01T17:59:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Hannah Lewis",
+    "from_email": "hannah.lewis@example.com",
+    "subject": "Tracking says returned to sender??",
+    "body": "Hi,\n\nThe tracking for #1052 just changed to \"returning to sender\". I didn't refuse anything and I was home. Can you please resend the lanterns once they're back with you? I still need them.\n\nHannah Lewis"
+  },
+  {
+    "id": "hv-144",
+    "received_at": "2026-12-01T09:12:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Monika Wolf",
+    "from_email": "monika.wolf@example.org",
+    "subject": "AW: Benachrichtigungskarte #1037",
+    "body": "Hallo,\n\nich habe das Paket jetzt in der Filiale abgeholt. Leider ist das Glas vom Kompass gesprungen, der Karton war eingedrückt. Können Sie mir einen neuen schicken?\n\nMonika Wolf\n\n--- Frühere Nachricht des Kunden, 29.11.2026 ---\nHallo, ich habe eine Benachrichtigungskarte bekommen, obwohl ich zuhause war. Bestellung #1037.\n\n--- Unsere Antwort, 30.11.2026 ---\nHallo Frau Wolf, das tut uns leid. Bitte holen Sie das Paket in der angegebenen Filiale ab, wir geben Ihr Feedback an den Versanddienstleister weiter. Ihr Team von Beispiel Outdoor"
+  },
+  {
+    "id": "hv-145",
+    "received_at": "2026-12-01T16:25:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Jonas Becker",
+    "from_email": "jonas.becker@example.com",
+    "subject": "Rechtsschutz informiert",
+    "body": "Sehr geehrte Damen und Herren,\n\nmeine Schuhe (Bestellung 1050) hängen seit Tagen im Paketzentrum, und niemand bei Ihnen fühlt sich zuständig. Ich habe den Fall heute meiner Rechtsschutzversicherung gemeldet und lasse prüfen, welche Ansprüche ich gegen Sie habe.\n\nJonas Becker"
+  },
+  {
+    "id": "hv-146",
+    "received_at": "2026-12-01T08:38:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Daniel Moore",
+    "from_email": "daniel.moore@example.com",
+    "subject": "Cook set missing lid",
+    "body": "Hi,\n\nOpened the Duo Cook Set (#1038) to check it, and the lid for the large pot is missing. Everything else is there. Can you send the lid?\n\nDaniel Moore"
+  },
+  {
+    "id": "hv-147",
+    "received_at": "2026-11-28T15:51:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Thomas Weber",
+    "from_email": "thomas.weber@example.org",
+    "subject": "EMPTY BOX",
+    "body": "The parcel for order 1039 arrived with the tape cut and NO poles inside. Empty box. I'm initiating a chargeback today, I'm not waiting weeks for your carrier investigation.\n\nThomas Weber"
+  },
+  {
+    "id": "hv-148",
+    "received_at": "2026-11-29T07:04:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Oscar Lindqvist",
+    "from_email": "oscar.l@example.net",
+    "subject": "Received a parcel I didn't order",
+    "body": "Hello,\n\nA parcel from Beispiel Outdoor arrived for me today, but I haven't ordered anything from you. It's addressed to my name but I don't recognise the order. Should I send it back? Who pays for that?\n\nRegards,\nOscar Lindqvist"
+  },
+  {
+    "id": "hv-149",
+    "received_at": "2026-11-30T14:17:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Peter Hartmann",
+    "from_email": "peter.hartmann@example.org",
+    "subject": "Paketbote hat Paket über den Zaun geworfen",
+    "body": "Hallo,\n\nnur zur Info, weil es mich wirklich geärgert hat: Der Paketbote hat das Paket mit dem Schlafsack (#1035) einfach über unseren Gartenzaun geworfen, mitten in eine Pfütze. Dem Schlafsack ist zum Glück nichts passiert. Ich will kein Geld, aber bitte gebt das an den Versanddienst weiter, so geht das nicht.\n\nPeter Hartmann"
+  },
+  {
+    "id": "hv-150",
+    "received_at": "2026-12-01T06:30:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Hannah Lewis",
+    "from_email": "hannah.lewis@example.com",
+    "subject": "Zahlung reklamiert",
+    "body": "Hallo,\n\ndie Laternen (1052) sind auf dem Rückweg zu Ihnen, ohne dass ich etwas dafür kann. Ich habe die Zahlung bei meiner Kreditkartenfirma reklamiert und lasse mir das Geld zurückholen. Bestellen werde ich hier nicht mehr.\n\nHannah Lewis"
+  },
+  {
+    "id": "hv-151",
+    "received_at": "2026-12-01T13:43:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Andreas Koch",
+    "from_email": "andreas.koch@example.com",
+    "subject": "RE: Wrong house number in order 1054",
+    "body": "Hello again,\n\nThanks for calling me back yesterday, sorry for the tone of my earlier email. The carrier says the parcel will come back to you because of the wrong house number. Can you resend it to number 14 once it arrives? That's all I need.\n\nAndreas Koch\n\n--- Earlier message from customer, 2026-11-29 ---\nThis is unacceptable. I gave you the right address and your carrier can't find it. If this sleeping bag doesn't arrive I'll have my lawyer write to you.\n\n--- Our reply, 2026-11-30 ---\nDear Mr Koch, we are sorry for the trouble. The delivery address cannot be changed after shipping, but we are in contact with Beispiel Logistik. Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-152",
+    "received_at": "2026-11-30T20:56:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Lena Hoffmann",
+    "from_email": "lena.hoffmann@example.org",
+    "subject": "Umleitung an Abholstation",
+    "body": "Hallo,\n\nkann das Paket zu Bestellung #1043 an eine Abholstation umgeleitet werden? Ich bin diese Woche tagsüber nicht zuhause.\n\nLena Hoffmann"
+  },
+  {
+    "id": "hv-153",
+    "received_at": "2026-12-01T12:09:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Lena Hoffmann",
+    "from_email": "lena.hoffmann@example.org",
+    "subject": "Order 1043",
+    "body": "Hi, is order #1043 still expected on 3 December? Thanks, Lena"
+  },
+  {
+    "id": "hv-154",
+    "received_at": "2026-12-01T19:22:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Emily Carter",
+    "from_email": "emily.carter@example.org",
+    "subject": "AW: Bestellung 1051 noch in Bearbeitung",
+    "body": "Ihr verkauft also Ware, die ihr gar nicht habt, kassiert das Geld und sagt dann \"Liefertermin unbekannt\". Das ist Kundenverarsche mit System, ihr Bauernfänger. Wann kommt die Lampe, oder bekomme ich mein Geld zurück?\n\nEmily Carter\n\n--- Frühere Nachricht des Kunden, 30.11.2026 ---\nHallo, wann wird meine Stirnlampe (#1051) verschickt?\n\n--- Unsere Antwort, 01.12.2026 ---\nHallo Frau Carter, der Artikel ist derzeit nicht vorrätig. Wir versenden, sobald er wieder verfügbar ist. Ihr Team von Beispiel Outdoor"
+  },
+  {
+    "id": "hv-155",
+    "received_at": "2026-12-01T11:35:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Jonas Becker",
+    "from_email": "jonas.becker@example.com",
+    "subject": "WHERE ARE MY BOOTS",
+    "body": "5th time asking about order 1050. Your tracking is a joke and so are you, bunch of cowboys running a con. Where are my boots?"
+  },
+  {
+    "id": "hv-156",
+    "received_at": "2026-12-01T18:48:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Lucy Walker",
+    "from_email": "lucy.walker@example.com",
+    "subject": "Zahlung angekommen?",
+    "body": "Hallo, ist meine Zahlung für Bestellung 1056 angekommen? Im Konto steht noch in Bearbeitung. Lucy"
+  },
+  {
+    "id": "hv-157",
+    "received_at": "2026-12-01T10:01:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Klaus Meyer",
+    "from_email": "klaus.meyer@example.com",
+    "subject": "Delivery date for #1020",
+    "body": "Hello,\n\nFor my household insurance I need the exact date order #1020 (Family Tent Wide 4P) was delivered. Could you confirm it in writing?\n\nThanks,\nKlaus Meyer"
+  },
+  {
+    "id": "hv-158",
+    "received_at": "2026-12-01T17:14:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Sabine Krüger",
+    "from_email": "sabine.krueger@example.org",
+    "subject": "Wer hat das Paket angenommen?",
+    "body": "Hallo,\n\nlaut Ihrer Mail wurde Bestellung #1045 am 23.11. zugestellt. Ich war an dem Tag nicht da. Können Sie sehen, bei welchem Nachbarn das Paket abgegeben wurde?\n\nSabine Krüger"
+  },
+  {
+    "id": "hv-159",
+    "received_at": "2026-11-30T09:27:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Ryan Schmidt",
+    "from_email": "ryan.schmidt@example.org",
+    "subject": "Stornierung 1009",
+    "body": "Hallo, warum ist Bestellung 1009 storniert? Ich habe das nicht veranlasst. Ryan Schmidt"
+  },
+  {
+    "id": "hv-160",
+    "received_at": "2026-12-01T16:40:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Maria Price",
+    "from_email": "maria.price@example.org",
+    "subject": "Order 1059 coming?",
+    "body": "Hi, is order #1059 still on its way? I haven't heard anything in ages. Maria"
+  },
+  {
+    "id": "hv-161",
+    "received_at": "2026-11-28T08:53:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Petra Lang",
+    "from_email": "petra.lang@example.com",
+    "subject": "Bestellung ohne Nummer",
+    "body": "Hallo,\n\nich habe vor drei Tagen bei Ihnen eine Isomatte bestellt, finde aber die Bestätigungsmail nicht mehr. Können Sie mir sagen, ob die schon verschickt wurde? Bestellt habe ich mit meiner Arbeitsadresse.\n\nViele Grüße\nPetra Lang"
+  },
+  {
+    "id": "hv-162",
+    "received_at": "2026-11-30T15:06:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Hannah Lewis",
+    "from_email": "hannah.lewis@example.com",
+    "subject": "RE: Lanterns order 1052",
+    "body": "Thanks, good to know they're in one parcel. Can you tell me roughly what time of day the driver comes? I need to plan around a dentist appointment.\n\nHannah\n\n--- Earlier message from customer, 2026-11-29 ---\nAre both lanterns from order #1052 in the same parcel?\n\n--- Our reply, 2026-11-30 ---\nDear Ms Lewis, yes, both Camping Lanterns were shipped together in one parcel. Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-163",
+    "received_at": "2026-11-30T07:19:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Mark Davies",
+    "from_email": "mark.davies@example.org",
+    "subject": "Zelt?",
+    "body": "Hallo zusammen,\n\nkeine Sorge, ich drohe nicht gleich mit dem Anwalt, haha. Ich wollte nur freundlich fragen, wo mein Zelt (1055) gerade steckt. Die Sendungsverfolgung sagt seit Samstag nichts Neues.\n\nGrüße\nMark"
+  },
+  {
+    "id": "hv-164",
+    "received_at": "2026-12-01T14:32:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Petra Neumann",
+    "from_email": "petra.neumann@example.org",
+    "subject": "RE: Return aluminium poles #1053",
+    "body": "Hi,\n\nThanks for the info. Change of plan: instead of just returning the aluminium poles, could I swap them for the carbon ones? I'm happy to pay the difference. The alu poles are still sealed.\n\nPetra Neumann\n\n--- Earlier message from customer, 2026-11-29 ---\nHello, I'd like to return the aluminium poles from order #1053, they're unused.\n\n--- Our reply, 2026-11-30 ---\nDear Ms Neumann, you can return unused items within 30 days of delivery. A return label is provided after review. Kind regards, Beispiel Outdoor Customer Service"
+  },
+  {
+    "id": "hv-165",
+    "received_at": "2026-12-01T06:45:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Chloe Evans",
+    "from_email": "chloe.evans@example.org",
+    "subject": "Return towel",
+    "body": "Hi, I'd also like to return the Microfibre Towel from order 1013, never used. Refund to my original payment please. Chloe Evans"
+  },
+  {
+    "id": "hv-166",
+    "received_at": "2026-11-30T13:58:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Klaus Meyer",
+    "from_email": "klaus.meyer@example.com",
+    "subject": "Zelt doch zurückgeben",
+    "body": "Hallo,\n\nwegen der geknickten Stange beim Familienzelt (#1020): Ich möchte das Zelt jetzt doch lieber komplett zurückgeben statt auf eine Ersatzstange zu warten. Es wurde nur ausgepackt, nicht aufgebaut. Bitte schicken Sie mir ein Rücksendeetikett und erstatten Sie den Kaufpreis.\n\nKlaus Meyer"
+  },
+  {
+    "id": "hv-167",
+    "received_at": "2026-12-01T20:11:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "James Meyer",
+    "from_email": "james.meyer@example.org",
+    "subject": "Return whole order 1015",
+    "body": "Hello,\n\nChange of heart - I'd like to return the whole of order #1015, both the sleeping mat and the first aid kit. Neither has been used. Please send a return label.\n\nJames Meyer"
+  },
+  {
+    "id": "hv-168",
+    "received_at": "2026-11-28T12:24:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Hartmann Outdoor Verein e.V.",
+    "from_email": "hartmann.outdoor.verein.e.v.@example.com",
+    "subject": "Rückgabe Kochsets",
+    "body": "Guten Tag,\n\nwir haben im Oktober zwei Kochsets und einen Schlafsack bestellt (#1004). Die Kochsets wurden nicht benötigt. Können wir sie noch zurückgeben und erhalten eine Gutschrift?\n\nMit freundlichen Grüßen\nHartmann Outdoor Verein e.V."
+  },
+  {
+    "id": "hv-169",
+    "received_at": "2026-11-29T19:37:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Liam O'Connor",
+    "from_email": "liam.oconnor@example.com",
+    "subject": "Boots for wide feet",
+    "body": "Hi,\n\nI have quite wide feet. Which of your boots would you recommend - the Trail GTX or the Rock Mountain Boot? And do you know if they run true to size?\n\nThanks,\nLiam"
+  },
+  {
+    "id": "hv-170",
+    "received_at": "2026-11-30T11:50:00Z",
+    "channel": "webform",
+    "language": "de",
+    "from_name": "Jana Wiesner",
+    "from_email": "jana.wiesner@example.org",
+    "subject": "Isomatte Komfort oder Ultraleicht?",
+    "body": "Hallo, was ist der Unterschied zwischen der Isomatte Komfort und der Ultraleicht? Ich bin Seitenschläfer und will im Herbst zelten. Welche ist wärmer? Danke, Jana"
+  },
+  {
+    "id": "hv-171",
+    "received_at": "2026-12-01T18:03:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Anna Schmidt",
+    "from_email": "anna.schmidt@example.org",
+    "subject": "Crampons with Rock Mountain Boot",
+    "body": "Hello,\n\nNow that I have the Rock Mountain Boots (#1047): which type of crampons are they compatible with? Strap-on only, or also semi-automatic?\n\nAnna"
+  },
+  {
+    "id": "hv-172",
+    "received_at": "2026-12-01T10:16:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Jonas Carter",
+    "from_email": "jonas.carter@example.org",
+    "subject": "Laterne Akku",
+    "body": "Hallo,\n\nkann man den Akku der Campinglaterne (aus Bestellung 1057) austauschen, wenn er irgendwann schwächer wird? Und wie lange hält eine Ladung?\n\nJonas Carter"
+  },
+  {
+    "id": "hv-173",
+    "received_at": "2026-11-30T17:29:00Z",
+    "channel": "webform",
+    "language": "en",
+    "from_name": "Mia Fernandes",
+    "from_email": "mia.f@example.net",
+    "subject": "Headlamp 400 waterproof?",
+    "body": "Is the Headlamp 400 waterproof (IPX rating?) and when will it be back in stock? Thanks"
+  },
+  {
+    "id": "hv-174",
+    "received_at": "2026-12-01T09:42:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Michael Wagner",
+    "from_email": "michael.wagner@example.org",
+    "subject": "Pflege Bergstiefel",
+    "body": "Hallo,\n\nwie pflege ich die Bergstiefel Fels aus Bestellung 1031 am besten? Welches Imprägniermittel empfehlen Sie und darf ich sie auf der Heizung trocknen?\n\nMichael Wagner"
+  },
+  {
+    "id": "hv-175",
+    "received_at": "2026-11-28T16:55:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Anna Krüger",
+    "from_email": "anna.krueger@example.com",
+    "subject": "Unverschämtheit",
+    "body": "Für einen Kinderrucksack 54,90 verlangen und dann reißt nach einer Woche die Naht am Träger? Ihr Halsabschneider. Ihr wisst genau, was für billigen Mist ihr da verkauft. Schämt euch.\n\nAnna Krüger"
+  },
+  {
+    "id": "hv-176",
+    "received_at": "2026-11-29T08:08:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Laura Bennett",
+    "from_email": "laura.bennett@example.com",
+    "subject": "Mangelhafter Rucksack - Frist",
+    "body": "Sehr geehrte Damen und Herren,\n\nder Reißverschluss meines Rucksacks (Bestellung 1008) ist nach sechs Wochen gerissen. Ich mache hiermit meine Gewährleistungsrechte geltend. Sollte ich bis zum 10.12. keine Rückmeldung erhalten, übergebe ich die Angelegenheit meinem Rechtsbeistand.\n\nLaura Bennett"
+  },
+  {
+    "id": "hv-177",
+    "received_at": "2026-11-30T15:21:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Daniel Okafor",
+    "from_email": "d.okafor@example.com",
+    "subject": "STOP the newsletters",
+    "body": "I've unsubscribed from your newsletter TWICE and I'm still getting three emails a week. It's really irritating. Please just take me off the list for good.\n\nD. Okafor"
+  },
+  {
+    "id": "hv-178",
+    "received_at": "2026-12-01T07:34:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Sabine Evans",
+    "from_email": "sabine.evans@example.com",
+    "subject": "Sit pads falling apart",
+    "body": "The sit pads from order #1010 are already crumbling at the edges. Since your returns policy apparently only cares about 30 days, I'll just reverse the charge through my card provider. Easier for everyone.\n\nSabine Evans"
+  },
+  {
+    "id": "hv-179",
+    "received_at": "2026-12-01T14:47:00Z",
+    "channel": "email",
+    "language": "en",
+    "from_name": "Sarah Whitfield",
+    "from_email": "ops@example.net",
+    "subject": "Quote for guided tour company",
+    "body": "Hello,\n\nWe run small guided hiking tours and want to equip our guides with 10 Storm Hardshell Jackets and 10 Tour Backpacks 45L. Could you send us a business quote including delivery to Austria? We'd need an invoice with our VAT ID.\n\nKind regards,\nSarah Whitfield\nOperations Manager"
+  },
+  {
+    "id": "hv-180",
+    "received_at": "2026-11-30T06:00:00Z",
+    "channel": "email",
+    "language": "de",
+    "from_name": "Tim Kowalski",
+    "from_email": "tim.kowalski@example.org",
+    "subject": "Angebot Zelte Pfadfinder",
+    "body": "Hallo,\n\nunser Pfadfinderstamm sucht für das Sommerlager 8 Trekkingzelte Alpin 2P und 2 Familienzelte. Können Sie uns ein Angebot schicken? Wir sind ein gemeinnütziger Verein, Rechnung bitte an den Stamm.\n\nGut Pfad!\nTim Kowalski, Stammesführer"
+  }
+]

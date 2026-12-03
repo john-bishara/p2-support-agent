@@ -59,6 +59,7 @@ class LLMClient(Protocol):
 
     def classify(self, message_id: str, prompt: str) -> str: ...
     def draft(self, message_id: str, prompt: str) -> str: ...
+    def ask(self, kind: str, message_id: str, prompt: str) -> str: ...
 
 
 class _Logger:
@@ -148,6 +149,10 @@ class RecordedLLM:
     def kb_answer(self, question_id: str, prompt: str) -> str:
         return self._answer("kb", question_id, prompt)
 
+    def ask(self, kind: str, message_id: str, prompt: str) -> str:
+        """Any other recorded call kind ("escalation", "claims")."""
+        return self._answer(kind, message_id, prompt)
+
 
 def save_recording(record_dir: Path, message_id: str, kind: str, payload: dict[str, Any], model: str) -> None:
     """Append one live answer to fixtures-style recordings, so an offline run can replay it (with its measured
@@ -182,10 +187,10 @@ class SpendMeter:
         with self._lock:
             return self.spent() >= self.cap
 
-    def add(self, usage: dict[str, int]) -> None:
+    def add(self, usage: dict[str, int], model: str | None = None) -> None:
         with self._lock:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            total = self.spent() + costs.usage_cost_usd(usage)
+            total = self.spent() + costs.usage_cost_usd(usage, model)
             tmp = self.path.with_suffix(".tmp")
             tmp.write_text(json.dumps({"usd": round(total, 6)}), encoding="utf-8")
             os.replace(tmp, self.path)  # atomic: a reader never sees a half-written file
@@ -203,7 +208,8 @@ class AnthropicLLM:
 
     mode = "live"
 
-    def __init__(self, settings: Settings, record_dir: Path | None = None) -> None:
+    def __init__(self, settings: Settings, record_dir: Path | None = None, max_tokens: int = 2000,
+                 effort: str | None = None) -> None:
         import anthropic  # imported lazily: offline runs never touch the SDK
 
         # reads ANTHROPIC_API_KEY from the environment; bounded wait and SDK-level retries on transient errors
@@ -212,6 +218,8 @@ class AnthropicLLM:
         self._meter = SpendMeter(settings.spend_file, settings.spend_cap_usd)
         self._logger = _Logger(settings.llm_log_path)
         self._record_dir = record_dir
+        self._max_tokens = max_tokens
+        self._extra: dict[str, Any] = {"output_config": {"effort": effort}} if effort else {}
 
     def _call(self, kind: str, message_id: str, prompt: str) -> Answer:
         if self._meter.over_cap():
@@ -221,12 +229,13 @@ class AnthropicLLM:
         started = time.perf_counter()
         try:
             resp = self._client.messages.create(
-                model=self._model, max_tokens=2000, system=system, messages=[{"role": "user", "content": user}])
+                model=self._model, max_tokens=self._max_tokens, system=system,
+                messages=[{"role": "user", "content": user}], **self._extra)
         except Exception as exc:  # any SDK / network error fails closed with its type as the reason
             return Answer("", f"none: live call failed ({type(exc).__name__})")
         latency_ms = round((time.perf_counter() - started) * 1000, 1)
         usage = usage_dict(resp.usage)
-        self._meter.add(usage)
+        self._meter.add(usage, self._model)
         text = "".join(getattr(b, "text", "") for b in resp.content if getattr(b, "type", "text") == "text")
         model = getattr(resp, "model", None) or self._model
         if self._record_dir is not None:
@@ -243,6 +252,9 @@ class AnthropicLLM:
 
     def kb_answer(self, question_id: str, prompt: str) -> str:
         return self._call("kb", question_id, prompt)
+
+    def ask(self, kind: str, message_id: str, prompt: str) -> str:
+        return self._call(kind, message_id, prompt)
 
 
 Runner = Callable[..., Any]
@@ -302,6 +314,9 @@ class ClaudeCodeCLILLM:
 
     def kb_answer(self, question_id: str, prompt: str) -> str:
         return self._call("kb", question_id, prompt)
+
+    def ask(self, kind: str, message_id: str, prompt: str) -> str:
+        return self._call(kind, message_id, prompt)
 
 
 def build_llm(settings: Settings, split: str = "inbox") -> LLMClient:

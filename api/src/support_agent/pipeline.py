@@ -13,7 +13,7 @@ import time
 from decimal import Decimal
 from typing import Any
 
-from . import agent, costs, escalation, grounding, knowledge, pii, policy_guard
+from . import agent, costs, escalation, grounding, knowledge, pii, policy_guard, semantic
 from .approvals import ApprovalStore
 from .config import INTENTS, Settings
 from .db import Database
@@ -212,10 +212,15 @@ class Pipeline:
         record["intent"] = intent or "other"
 
         esc = escalation.check(f"{msg['subject']}\n{msg['body']}")
+        model_esc = self._model_escalation(record, msg, masked, llm, answers)
         if esc.escalate:
             record.update(status="escalated", escalation_reason=esc.reason,
                           reasons=[escalation.REASON_TEXT[esc.reason or "strong_complaint"]
                                    + f" (matched: {esc.matched})"])
+            return record
+        if model_esc is not None and model_esc[0]:
+            record.update(status="escalated", escalation_reason=model_esc[1],
+                          reasons=[escalation.REASON_TEXT[model_esc[1]] + " (model escalation check)"])
             return record
         if self.kb is not None and not grounding.extract_facts(masked).order_ids:
             # General question (no order number): a deterministic, verified knowledge-base answer for the reviewer,
@@ -235,7 +240,25 @@ class Pipeline:
         answers.append(raw)
         record["metrics"] = costs.call_metrics(answers)
         record["ai_source"]["draft"] = source_of(raw, self.llm.mode)
-        return self._check_draft(record, msg, str(raw), tool_results)
+        return self._check_draft(record, msg, str(raw), tool_results, self.llm, answers)
+
+    def _model_escalation(self, record: dict[str, Any], msg: dict[str, Any], masked: str, llm: LLMClient,
+                          answers: list[Any]) -> tuple[bool, str] | None:
+        """Semantic checks on: ask the model too, on every ticket, so each signal can be scored alone. Returns
+        (escalate, reason), or None when the checks are off. No valid answer: the ticket goes to a person."""
+        record["escalation_signals"] = {"keywords": escalation.check(f"{msg['subject']}\n{msg['body']}").escalate}
+        if not self.settings.semantic_checks:
+            return None
+        raw = llm.ask("escalation", msg["id"], semantic.escalation_prompt(masked))
+        answers.append(raw)
+        record["metrics"] = costs.call_metrics(answers)
+        record["ai_source"]["escalation"] = source_of(raw, llm.mode)
+        parsed = semantic.parse_escalation(str(raw))
+        record["escalation_signals"]["model"] = None if parsed is None else parsed[0]
+        if parsed is None:
+            record["semantic_failures"] = ["needs human: the model escalation check gave no valid answer"]
+            return False, "none"
+        return parsed
 
     def _agent_draft(self, record: dict[str, Any], msg: dict[str, Any], masked: str,
                      answers: list[Any]) -> dict[str, Any]:
@@ -252,16 +275,18 @@ class Pipeline:
             record.update(status="escalated", escalation_reason="agent_requested",
                           reasons=["escalated to human by the agent"])
             return record
+        answers = [*answers, *result.steps]
         if result.stopped:
             record["reasons"] = [result.stopped]
             record["draft"] = self._draft_record(msg, None, result.raw, result.tool_results,
                                                  grounding.GroundingResult(False, [], None, []),
                                                  policy_guard.GuardResult(False, []))
             return record
-        return self._check_draft(record, msg, result.raw, result.tool_results)
+        return self._check_draft(record, msg, result.raw, result.tool_results, self.agent_llm, answers)
 
     def _check_draft(self, record: dict[str, Any], msg: dict[str, Any], raw: str,
-                     tool_results: list[dict[str, Any]]) -> dict[str, Any]:
+                     tool_results: list[dict[str, Any]], llm: LLMClient | None = None,
+                     answers: list[Any] | None = None) -> dict[str, Any]:
         """Shared by both flows: grounding check, policy guard, status, and approval requests."""
         ground = grounding.check(raw, tool_results, self.policy)
         parsed = ground.draft
@@ -274,6 +299,9 @@ class Pipeline:
             reasons.insert(0, f"needs human: no AI output ({record['ai_source']['draft'].removeprefix('none: ')})")
         if any(tr.get("note") == "order does not belong to sender" for tr in tool_results):
             reasons.append("needs human: order does not belong to sender")
+        reasons.extend(record.pop("semantic_failures", []))
+        if not reasons and parsed is not None and llm is not None and self.settings.semantic_checks:
+            reasons.extend(self._claim_check(record, msg, parsed["reply"], tool_results, llm, answers or []))
         record["draft"] = self._draft_record(msg, parsed, raw, tool_results, ground, guard)
         record["reasons"] = reasons
         record["status"] = "ready_to_approve" if not reasons else "needs_human"
@@ -282,6 +310,21 @@ class Pipeline:
         if parsed is not None and ground.ok:
             record["approval_ids"] = self._create_approvals(msg["id"], record["intent"], parsed["actions"], orders)
         return record
+
+    def _claim_check(self, record: dict[str, Any], msg: dict[str, Any], reply: str,
+                     tool_results: list[dict[str, Any]], llm: LLMClient, answers: list[Any]) -> list[str]:
+        """Only for drafts that passed every other check: each commitment needs a verified quote from the
+        evidence. Returns the blocking reasons ([] = all supported)."""
+        evidence = semantic.evidence_text(tool_results, self.policy)
+        raw = llm.ask("claims", msg["id"], semantic.claim_prompt(reply, evidence))
+        answers.append(raw)
+        record["metrics"] = costs.call_metrics(answers)
+        record["ai_source"]["claims"] = source_of(raw, llm.mode)
+        unsupported = semantic.verify_claims(str(raw), evidence)
+        record["claim_check"] = {"unsupported": unsupported}
+        if unsupported is None:
+            return ["Blocked: the claim check gave no valid answer"]
+        return [f"Blocked: promise not backed by order data or policy ({c})" for c in unsupported]
 
     def _draft_record(self, msg: dict[str, Any], parsed: dict[str, Any] | None, raw: str,
                       tool_results: list[dict[str, Any]], ground: grounding.GroundingResult,

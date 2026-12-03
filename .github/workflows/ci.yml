@@ -34,4 +34,5 @@ jobs:
           uv run --project api python -m support_agent.eval --recordings claude-cli
           uv run --project api python -m support_agent.comparison
           uv run --project api python -m support_agent.eval_modes
+          uv run --project api python -m support_agent.eval_v2
           git diff --exit-code -- docs/eval
