@@ -143,3 +143,23 @@ def test_every_local_link_and_image_in_the_docs_exists() -> None:
             if "://" in target or target.startswith("mailto:"):
                 continue
             assert (doc.parent / target).exists(), f"{doc.name}: {target}"
+
+
+def test_why_md_cost_per_ticket_matches_the_recorded_inbox_run() -> None:
+    """docs/WHY.md quotes the measured model cost; it must stay equal to the live run's inbox result."""
+    why = (PROJECT_ROOT / "docs" / "WHY.md").read_text(encoding="utf-8")
+    assert "$0.0004 per ticket (inbox, 40 tickets)" in why
+    modes = json.loads((PROJECT_ROOT / "docs" / "eval" / "modes.json").read_text(encoding="utf-8"))["rows"]
+    inbox = next(r for r in modes if r["set"] == "inbox" and r["flow"] == "pipeline")
+    assert inbox["n"] == 40 and round(inbox["cost_usd_per_ticket"], 4) == 0.0004
+
+
+def test_readme_does_not_present_fixture_data_as_the_shops_own() -> None:
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    lede = readme.split("**Try it:**")[0]
+    assert "built from the shop's own order data" not in lede
+    assert "synthetic shop data" in lede and "no store connection yet" in lede
+    section = readme.split("## Backtest your own tickets")[1].split("\n## ")[0]
+    assert "config/policy.yaml" in section and "other names in free text are not detected" in section
+    why = (PROJECT_ROOT / "docs" / "WHY.md").read_text(encoding="utf-8")
+    assert "other names in free text are not detected" in why

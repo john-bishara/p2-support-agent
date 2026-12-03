@@ -29,7 +29,7 @@ from typing import Any
 
 from . import pii
 from .config import INTENTS, PROJECT_ROOT, Settings, load_settings
-from .llm import RecordedLLM
+from .llm import RecordedLLM, SpendMeter
 from .pipeline import Pipeline
 
 COLUMNS = ("ticket_id", "created_at", "channel", "language", "customer_name", "customer_email", "subject", "body",
@@ -52,6 +52,10 @@ DEFAULT_RECORDINGS = PROJECT_ROOT / "fixtures" / "llm_recordings" / "live" / "pi
 STATUS_LABEL = {"ready_to_approve": "Ready to approve", "needs_human": "Needs a human", "escalated": "Escalated"}
 # ROI inputs and defaults from docs/EVAL.md ("ROI and its assumptions"); all ESTIMATES except the hourly cost source.
 ROI_DEFAULTS = {"tickets": 1000, "share": 0.4, "minutes": 4, "hourly": 45}
+MODES = ("offline", "live")  # claude-cli has no spend cap: refused
+LANGUAGES = {"de": "de", "deutsch": "de", "german": "de", "en": "en", "english": "en", "englisch": "en"}
+MASKED = ("the customer's name from the export (and any salutation + name), e-mail addresses, phone numbers and "
+          "IBANs. Other names in free text (for example a staff signature) are not detected")
 
 
 @dataclass
@@ -64,8 +68,23 @@ def _norm(header: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", header.strip().lower()).strip("_")
 
 
+def _language(value: str) -> str | None:
+    """Only known languages are kept (de, en; also de-DE, en_US, German...); anything else is None."""
+    return LANGUAGES.get(re.split(r"[-_ ]", value.strip().lower())[0])
+
+
 def read_export(path: Path) -> list[Ticket]:
     """Read a ticket export CSV. Columns: see COLUMNS (ticket_id and body are required); known aliases are mapped."""
+    try:
+        tickets = _read_rows(path)
+    except csv.Error as exc:
+        raise ValueError(f"{path.name} is not a readable CSV ({exc})") from exc
+    if not tickets:
+        raise ValueError(f"{path.name}: no tickets in the export")
+    return tickets
+
+
+def _read_rows(path: Path) -> list[Ticket]:
     with path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         mapping: dict[str, str] = {}
@@ -86,10 +105,9 @@ def read_export(path: Path) -> list[Ticket]:
             if tid in seen:
                 raise ValueError(f"{path.name} line {line}: duplicate ticket_id {tid!r}")
             seen.add(tid)
-            lang = r.get("language", "").lower()[:2]
             tickets.append(Ticket(message={
                 "id": tid, "received_at": r.get("created_at") or None,
-                "channel": r.get("channel", "").lower() or "email", "language": lang or None,
+                "channel": r.get("channel", "").lower() or "email", "language": _language(r.get("language", "")),
                 "from_name": r.get("customer_name", ""),
                 "from_email": r.get("customer_email", ""), "subject": r.get("subject", ""), "body": r["body"],
             }, human_reply=r.get("human_reply", "")))
@@ -120,13 +138,14 @@ def run_backtest(tickets: list[Ticket], settings: Settings, recordings: Path, wo
                 "proposed_actions": [{"kind": a["kind"], **{k: str(v) for k, v in a["payload"].items()}}
                                      for a in approvals if a["message_id"] == rec["id"]],
                 "human_reply": pii.mask(ticket.human_reply, names) if ticket.human_reply else None,
+                "has_name": bool(ticket.message["from_name"].strip()),
                 "ai_answer": not str((rec.get("ai_source") or {}).get("classify", "none")).startswith("none"),
                 "metrics": {k: (rec.get("metrics") or {}).get(k)
                             for k in ("model_calls", "input_tokens", "output_tokens", "cost_usd")},
             })
         return rows
     finally:
-        pipe.db._conn.close()
+        pipe.db.close()
 
 
 def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -139,6 +158,7 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     total = round(sum(c for c in costs if c is not None), 6) if measured else None
     return {
         "tickets": n, "with_model_answer": sum(r["ai_answer"] for r in rows),
+        "tickets_without_name": sum(not r["has_name"] for r in rows),
         "status": {k: status.get(k, 0) for k in STATUS_LABEL},
         "intents": {k: v for k, v in sorted(Counter(r["intent"] for r in rows).items(),
                                             key=lambda kv: (-kv[1], INTENTS.index(kv[0])))},
@@ -220,16 +240,29 @@ def _ticket_html(row: dict[str, Any]) -> str:
             f'</div><ul>{reasons}</ul>{f"<ul>{actions}</ul>" if actions else ""}</div>')
 
 
-def render_html(rows: list[dict[str, Any]], summary: dict[str, Any], info: dict[str, str]) -> str:
+def _no_name_warning(summary: dict[str, Any]) -> str:
+    k = summary["tickets_without_name"]
+    return (f"{k} of {summary['tickets']} tickets have no customer name in the export, so a name in their text (for "
+            "example a signature) is not masked; only e-mails, phones, IBANs and salutation + name are")
+
+
+def render_html(rows: list[dict[str, Any]], summary: dict[str, Any], info: dict[str, str],
+                mode: str = "offline") -> str:
     """One self-contained page: no external assets; every value from the export or the model is escaped."""
     n, st = summary["tickets"], summary["status"]
     tiles = "".join(f'<div class="tile"><b class="s-{k}">{_pct(st[k], n)}</b>{_e(label)}</div>'
                     for k, label in STATUS_LABEL.items())
     no_answer = ""
-    if summary["with_model_answer"] < n:
+    if summary["with_model_answer"] < n and mode == "offline":
         no_answer = (f'<p class="warn">{summary["with_model_answer"]} of {n} tickets had a model answer. Offline mode '
                      "only replays recorded answers, looked up by ticket id; tickets without one go to a person. To "
                      "backtest your own export, run it in live mode with your own API key.</p>")
+    elif summary["with_model_answer"] < n:
+        no_answer = (f'<p class="warn">{n - summary["with_model_answer"]} of {n} tickets got no model answer (spend '
+                     "cap reached or API error; see each ticket's reason).</p>")
+    if summary["tickets_without_name"]:
+        no_answer += f'<p class="warn">{_e(_no_name_warning(summary))}.</p>'
+
     intents = "".join(f"<tr><td>{_e(k)}</td><td>{_pct(v, n)}</td></tr>" for k, v in summary["intents"].items())
     blocks = "".join(f'<tr><td><a href="#t-{_e(r["id"])}">{_e(r["id"])}</a></td><td>{_e(STATUS_LABEL[r["status"]])}'
                      f'</td><td>{"<br>".join(_e(x) for x in r["reasons"])}</td></tr>'
@@ -246,10 +279,10 @@ def render_html(rows: list[dict[str, Any]], summary: dict[str, Any], info: dict[
 <p class="note">Source: {_e(info["source"])} · mode: {_e(info["mode"])} · flow: pipeline (draft only: nothing was
 sent, no approval was executed, nothing was written to the outbox) · reference date for return windows:
 {_e(info["reference_date"])} · order data: {_e(info["shop"])}</p>
-<p class="note">Customer names, e-mail addresses, phone numbers and IBANs are masked before any model call; this
-report shows only the masked text.</p>
+<p class="note">Masked before any model call and in this report: {_e(MASKED)}.</p>
 {no_answer}
-<h2>Totals</h2><div class="tiles">{tiles}<div class="tile"><b>{_e(cost)}</b>model cost per ticket</div>
+<h2>Totals</h2><div class="tiles">{tiles}
+<div class="tile"><b>{_e(cost)}</b>model cost per ticket with a model call</div>
 <div class="tile"><b>{_e(total)}</b>model cost, all tickets</div></div>
 <p class="note">"Ready to approve" still means a person reads and approves the draft. Cost is measured from the
 API's reported token usage times the list price, per ticket that got a model call; without usage it says "not
@@ -285,6 +318,12 @@ def _display_path(path: Path) -> str:
 def generate(export: Path, out: Path, settings: Settings, recordings: Path = DEFAULT_RECORDINGS,
              work_dir: Path | None = None) -> dict[str, Any]:
     """Read the export, run the backtest, write the report. Returns the summary."""
+    if settings.mode not in MODES:
+        raise ValueError(f"the backtest runs only in offline or live mode (not {settings.mode!r}: no spend cap)")
+    if out.resolve() == export.resolve():
+        raise ValueError("--out must not be the input file")
+    if out.suffix.lower() != ".html":
+        raise ValueError("--out must end in .html")
     tickets = read_export(export)
     tmp = Path(tempfile.mkdtemp(prefix="backtest-")) if work_dir is None else work_dir
     try:
@@ -292,16 +331,20 @@ def generate(export: Path, out: Path, settings: Settings, recordings: Path = DEF
     finally:
         if work_dir is None:
             shutil.rmtree(tmp, ignore_errors=True)
+            if tmp.exists():  # it holds raw ticket text (the database and the request log)
+                print(f"warning: could not delete the temporary folder {tmp}; it holds raw ticket text, delete it "
+                      "by hand", file=sys.stderr)
     summary = summarise(rows)
     mode = settings.mode
     if mode == "offline":
         mode += f", replaying recordings from {_display_path(recordings)}"
     info = {"source": _display_path(export), "mode": mode,
             "reference_date": settings.policy().reference_date.isoformat(),
-            "shop": "the fixture shop client (synthetic orders in fixtures/orders.json); a real shop needs its "
-                    "adapter, otherwise tickets about orders go to a person"}
+            "shop": "the fixture shop client (synthetic orders in fixtures/orders.json; a real shop needs its "
+                    "adapter, otherwise tickets about orders go to a person). Policy answers use config/policy.yaml "
+                    "and the fixture knowledge base and products: edit config/policy.yaml for your shop first"}
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render_html(rows, summary, info), encoding="utf-8", newline="\n")
+    out.write_text(render_html(rows, summary, info, settings.mode), encoding="utf-8", newline="\n")
     return summary
 
 
@@ -313,6 +356,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="offline mode: directory of recorded answers named <ticket_id>.json")
     parser.add_argument("--reference-date", type=date.fromisoformat, default=None,
                         help="'today' for return-window checks (YYYY-MM-DD); default: the real date")
+    parser.add_argument("--yes", action="store_true", help="live mode: confirm the paid model calls")
     args = parser.parse_args(argv)
     settings = load_settings()
     if args.reference_date is not None:
@@ -320,10 +364,18 @@ def main(argv: list[str] | None = None) -> int:
     if settings.mode_note:
         print(f"note: {settings.mode_note}", file=sys.stderr)
     try:
+        if settings.mode == "live" and not args.yes:
+            n = len(read_export(args.export))
+            print(f"live mode: {n} tickets, up to 2 paid model calls each, spend cap USD {settings.spend_cap_usd:g} "
+                  f"(already spent: USD {SpendMeter(settings.spend_file, settings.spend_cap_usd).spent():.4f}). "
+                  "Run again with --yes to go ahead.", file=sys.stderr)
+            return 2
         summary = generate(args.export, args.out, settings, args.recordings)
     except (OSError, ValueError) as exc:
         print(f"backtest failed: {exc}", file=sys.stderr)
         return 1
+    if summary["tickets_without_name"]:
+        print(f"warning: {_no_name_warning(summary)}.", file=sys.stderr)
     st, n = summary["status"], summary["tickets"]
     print(f"{n} tickets: ready {st['ready_to_approve']}, needs human {st['needs_human']}, escalated "
           f"{st['escalated']}; model cost per ticket "

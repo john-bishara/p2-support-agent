@@ -7,6 +7,7 @@ import csv
 import json
 import re
 from datetime import date
+from html import unescape
 from pathlib import Path
 
 import pytest
@@ -193,3 +194,94 @@ def test_cli_prints_the_headline_and_returns_1_on_a_bad_file(tmp_path: Path, cap
     assert backtest.main([str(SAMPLE_CSV), "--out", str(tmp_path / "r.html"), "--reference-date", "2026-12-01"]) == 0
     assert "40 tickets: ready 26, needs human 10, escalated 4" in capsys.readouterr().out
     assert backtest.main([str(tmp_path / "missing.csv"), "--out", str(tmp_path / "m.html")]) == 1
+
+
+# ---------- review round 1 (feat/backtest-and-buyer-readme) ----------
+
+def test_without_a_name_column_the_cli_and_the_report_warn_that_names_are_not_masked(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    export = _write_csv(tmp_path / "noname.csv", ["ticket_id", "customer_email", "subject", "body"],
+                        [["nn-1", "greta.s@example.com", "Frage", "Hallo,\nwo ist mein Paket?\nGreta Sonnenberg"]])
+    summary = backtest.generate(export, tmp_path / "nn.html", _settings(tmp_path))
+    html = (tmp_path / "nn.html").read_text(encoding="utf-8")
+    assert summary["tickets_without_name"] == 1
+    assert '<p class="warn">1 of 1 tickets have no customer name in the export' in html
+    assert "Other names in free text" in html and "are not detected" in html
+    monkeypatch.setattr(backtest, "load_settings", lambda: _settings(tmp_path))
+    assert backtest.main([str(export), "--out", str(tmp_path / "nn2.html")]) == 0
+    assert "warning: 1 of 1 tickets have no customer name" in capsys.readouterr().err
+
+
+def test_the_no_answer_banner_does_not_blame_offline_mode_in_a_live_run(tmp_path: Path) -> None:
+    tickets = backtest.read_export(_write_csv(tmp_path / "l.csv", ["ticket_id", "body"], [["live-1", "Hallo"]]))
+    rows = backtest.run_backtest(tickets, _settings(tmp_path), backtest.DEFAULT_RECORDINGS, tmp_path / "w")
+    info = {"source": "s", "mode": "live", "reference_date": "2026-12-01", "shop": "fixtures"}
+    live = backtest.render_html(rows, backtest.summarise(rows), info, mode="live")
+    assert "1 of 1 tickets got no model answer (spend cap reached or API error; see each ticket's reason)" in live
+    assert "Offline mode" not in live
+    offline = backtest.render_html(rows, backtest.summarise(rows), info, mode="offline")
+    assert "Offline mode only replays recorded answers" in offline
+
+
+def test_modes_without_a_spend_cap_are_refused(tmp_path: Path) -> None:
+    settings = Settings(mode="claude-cli", data_dir=tmp_path / "d", reference_date=REF)
+    with pytest.raises(ValueError, match="only in offline or live mode"):
+        backtest.generate(SAMPLE_CSV, tmp_path / "r.html", settings)
+    assert not (tmp_path / "r.html").exists()
+
+
+def test_live_mode_needs_yes_after_showing_the_ticket_count_and_the_cap(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(backtest, "load_settings",
+                        lambda: Settings(mode="live", data_dir=tmp_path / "d", spend_cap_usd=5.0, reference_date=REF))
+    called = []
+    monkeypatch.setattr(backtest, "generate", lambda *a, **k: called.append(1))
+    assert backtest.main([str(SAMPLE_CSV), "--out", str(tmp_path / "r.html")]) == 2
+    err = capsys.readouterr().err
+    assert "40 tickets" in err and "USD 5" in err and "--yes" in err
+    assert not called
+
+
+def test_only_known_languages_are_kept(tmp_path: Path) -> None:
+    rows = [[str(i), lang, "x"] for i, lang in enumerate(["DE-de", "en_US", "English", "deutsch", "fr", "xx", ""])]
+    tickets = backtest.read_export(_write_csv(tmp_path / "lang.csv", ["ticket_id", "language", "body"], rows))
+    assert [t.message["language"] for t in tickets] == ["de", "en", "en", "de", None, None, None]
+
+
+def test_broken_or_empty_csvs_and_bad_output_paths_fail_clearly(tmp_path: Path) -> None:
+    huge = _write_csv(tmp_path / "huge.csv", ["ticket_id", "body"], [["1", "x" * 200_000]])
+    with pytest.raises(ValueError, match="not a readable CSV"):
+        backtest.read_export(huge)
+    empty = _write_csv(tmp_path / "empty.csv", ["ticket_id", "body"], [])
+    with pytest.raises(ValueError, match="no tickets"):
+        backtest.read_export(empty)
+    with pytest.raises(ValueError, match="must not be the input file"):
+        backtest.generate(SAMPLE_CSV, SAMPLE_CSV, _settings(tmp_path))
+    with pytest.raises(ValueError, match=r"must end in \.html"):
+        backtest.generate(SAMPLE_CSV, tmp_path / "report.txt", _settings(tmp_path))
+
+
+def test_database_close_is_public_and_a_surviving_temp_folder_is_reported(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    import sqlite3
+
+    from support_agent.db import Database
+
+    db = Database(tmp_path / "x.sqlite3")
+    db.close()
+    with pytest.raises(sqlite3.ProgrammingError):
+        db.query("SELECT 1")
+    monkeypatch.setattr(backtest.shutil, "rmtree", lambda *a, **k: None)
+    export = _write_csv(tmp_path / "t.csv", ["ticket_id", "body"], [["t-1", "Hallo"]])
+    backtest.generate(export, tmp_path / "t.html", _settings(tmp_path))
+    assert "could not delete the temporary folder" in capsys.readouterr().err
+
+
+def test_the_cost_tile_says_it_is_per_ticket_with_a_model_call() -> None:
+    assert "model cost per ticket with a model call" in SAMPLE_HTML.read_text(encoding="utf-8")
+
+
+def test_the_report_states_what_is_masked_and_which_shop_data_it_used() -> None:
+    html = unescape(SAMPLE_HTML.read_text(encoding="utf-8"))
+    assert "the customer's name from the export (and any salutation + name), e-mail addresses, phone numbers" in html
+    assert "config/policy.yaml" in html and "edit config/policy.yaml" in html

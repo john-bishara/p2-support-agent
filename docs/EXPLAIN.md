@@ -121,8 +121,10 @@ described in five lines; at the end are common technical questions with short an
   one-line outcome for small shops and "try it" links, and `docs/WHY.md` compares the project with Intercom Fin,
   Gorgias and free n8n templates, including what those do better.
 - **Why it matters:** a shop owner should be able to see what the AI would have done on their own tickets before
-  paying for anything. The report shows only masked text: names, e-mails, phones and IBANs are masked before any
-  model call, and the same masking is applied to the human replies in the report. Customer text is untrusted, so
+  paying for anything. The report shows only masked text: the customer's name from the export (and salutation +
+  name), e-mails, phones and IBANs are masked before any model call, and the same masking is applied to the human
+  replies in the report. Other names in free text, such as a staff signature, are not detected; without a name
+  column the backtest prints a warning and the report shows one. Customer text is untrusted, so
   every value is escaped and the page loads nothing from the internet.
 - **How it stays true:** `api/tests/test_backtest.py` regenerates the sample report offline and compares it with the
   committed file byte for byte; its numbers must equal the live run's inbox result in `docs/eval/modes.json`

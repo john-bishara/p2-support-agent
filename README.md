@@ -2,10 +2,9 @@
 
 [![ci](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml)
 
-**For small Shopify and WooCommerce shops (German and English): order, delivery and return questions get a drafted
-reply built from the shop's own order data, checked fact by fact, and a person approves every one; nothing is sent
-automatically.**
-Shop API adapters: synthetic fixtures today, a WooCommerce adapter is in progress.
+**Built for small Shopify and WooCommerce shops (German and English): order, delivery and return questions get a
+drafted reply built from the order data, checked fact by fact, and a person approves every one; nothing is sent
+automatically.** Today it runs on synthetic shop data (no store connection yet; a WooCommerce adapter is in progress).
 
 **Try it:** [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
 open it in a browser) · [87-second walkthrough video](docs/media/demo-1440.mp4) ·
@@ -58,13 +57,18 @@ uv run --project api python -m support_agent.backtest export.csv --out report.ht
 ```
 The CSV needs `ticket_id` and `body`; it also reads `created_at`, `channel`, `language`, `customer_name`,
 `customer_email`, `subject` and an optional `human_reply` (shown next to the draft). Common Gorgias/Zendesk-style
-headers such as `Requester email` or `Description` are mapped. Names, e-mails, phones and IBANs are masked before any
-model call and in the report. The report gives the share ready to approve / needing a person / escalated, the intent
+headers such as `Requester email` or `Description` are mapped.
+
+Masked before any model call and in the report: the customer's name from the export (and salutation + name),
+e-mails, phones and IBANs; other names in free text are not detected (for example a staff signature). Without a name
+column the backtest warns. The report gives the share ready to approve / needing a person / escalated, the intent
 mix, every block with its reason, the measured model cost (or "not measured") and editable ROI estimates.
 
 Offline mode only replays recorded answers by ticket id, so your own tickets need live mode with your own API key
 (`SUPPORT_AGENT_MODE=live`, spend cap applies). Order lookups use the fixture shop data until a shop adapter is
-connected, so order questions on your export go to a person. The [sample report](docs/backtest-sample.html) replays
+connected, so order questions on your export go to a person. Policy answers use `config/policy.yaml` and the
+fixture knowledge base and products: edit `config/policy.yaml` for your shop first. Live mode asks for `--yes` after
+showing the ticket count and the spend cap. The [sample report](docs/backtest-sample.html) replays
 the recorded live run on the 40 synthetic inbox messages (`fixtures/backtest/sample_export.csv`; the few human
 replies in it are invented and marked so).
 

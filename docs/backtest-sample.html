@@ -18,11 +18,11 @@ label{display:inline-block;margin:4px 16px 4px 0}input{width:90px}
 <h1>Backtest report: 40 tickets</h1>
 <p class="note">Source: fixtures/backtest/sample_export.csv · mode: offline, replaying recordings from fixtures/llm_recordings/live/pipeline/inbox · flow: pipeline (draft only: nothing was
 sent, no approval was executed, nothing was written to the outbox) · reference date for return windows:
-2026-12-01 · order data: the fixture shop client (synthetic orders in fixtures/orders.json); a real shop needs its adapter, otherwise tickets about orders go to a person</p>
-<p class="note">Customer names, e-mail addresses, phone numbers and IBANs are masked before any model call; this
-report shows only the masked text.</p>
+2026-12-01 · order data: the fixture shop client (synthetic orders in fixtures/orders.json; a real shop needs its adapter, otherwise tickets about orders go to a person). Policy answers use config/policy.yaml and the fixture knowledge base and products: edit config/policy.yaml for your shop first</p>
+<p class="note">Masked before any model call and in this report: the customer&#x27;s name from the export (and any salutation + name), e-mail addresses, phone numbers and IBANs. Other names in free text (for example a staff signature) are not detected.</p>
 
-<h2>Totals</h2><div class="tiles"><div class="tile"><b class="s-ready_to_approve">26/40 (65%)</b>Ready to approve</div><div class="tile"><b class="s-needs_human">10/40 (25%)</b>Needs a human</div><div class="tile"><b class="s-escalated">4/40 (10%)</b>Escalated</div><div class="tile"><b>$0.000398</b>model cost per ticket</div>
+<h2>Totals</h2><div class="tiles"><div class="tile"><b class="s-ready_to_approve">26/40 (65%)</b>Ready to approve</div><div class="tile"><b class="s-needs_human">10/40 (25%)</b>Needs a human</div><div class="tile"><b class="s-escalated">4/40 (10%)</b>Escalated</div>
+<div class="tile"><b>$0.000398</b>model cost per ticket with a model call</div>
 <div class="tile"><b>$0.015910</b>model cost, all tickets</div></div>
 <p class="note">"Ready to approve" still means a person reads and approves the draft. Cost is measured from the
 API's reported token usage times the list price, per ticket that got a model call; without usage it says "not
@@ -612,7 +612,7 @@ Ich bedauere, dass ich Ihnen gerade keine genauere Auskunft geben kann.
 
 Mit freundlichen Grüßen
 Ihr Kundenservice-Team von Beispiel Outdoor GmbH</pre></div></div><div class="note">Checks: Grounding: ok · Policy guard: ok · Role needed to approve: agent · model calls 2 · cost $0.000431</div><ul><li>none: every check passed</li></ul></div>
-<script type="application/json" id="backtest-summary">{"cost_measured": true, "cost_per_ticket_usd": 0.000398, "cost_total_usd": 0.01591, "intents": {"b2b_quote_request": 2, "complaint": 5, "delivery_issue": 4, "order_status": 10, "other": 3, "product_question": 6, "return_refund": 10}, "status": {"escalated": 4, "needs_human": 10, "ready_to_approve": 26}, "tickets": 40, "with_model_answer": 40}</script>
+<script type="application/json" id="backtest-summary">{"cost_measured": true, "cost_per_ticket_usd": 0.000398, "cost_total_usd": 0.01591, "intents": {"b2b_quote_request": 2, "complaint": 5, "delivery_issue": 4, "order_status": 10, "other": 3, "product_question": 6, "return_refund": 10}, "status": {"escalated": 4, "needs_human": 10, "ready_to_approve": 26}, "tickets": 40, "tickets_without_name": 0, "with_model_answer": 40}</script>
 <script>
 (function(){
   function v(id){return parseFloat(document.getElementById(id).value)||0;}
