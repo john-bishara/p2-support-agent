@@ -89,7 +89,8 @@ def read_export(path: Path) -> list[Ticket]:
             lang = r.get("language", "").lower()[:2]
             tickets.append(Ticket(message={
                 "id": tid, "received_at": r.get("created_at") or None,
-                "channel": r.get("channel", "").lower() or "email", "language": lang or None, "from_name": r.get("customer_name", ""),
+                "channel": r.get("channel", "").lower() or "email", "language": lang or None,
+                "from_name": r.get("customer_name", ""),
                 "from_email": r.get("customer_email", ""), "subject": r.get("subject", ""), "body": r["body"],
             }, human_reply=r.get("human_reply", "")))
     return tickets

@@ -1,6 +1,8 @@
-# How the code works (for explaining it in an interview)
+# How the code works
 
-All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthropic SDK; no agent framework.
+For any technical reader who wants to check what the code does before trusting it. All Python is in
+`api/src/support_agent/`. Plain Python, FastAPI and the Anthropic SDK; no agent framework. Each main module is
+described in five lines; at the end are common technical questions with short answers.
 
 ## The modules, five lines each
 
@@ -88,6 +90,13 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
 4. `comparison` compares against a rules-and-templates baseline without a model.
 5. CI runs them all and fails if a committed result in `docs/eval/` changes.
 
+**backtest.py**
+1. Reads a helpdesk ticket export (CSV); Gorgias/Zendesk-style header names are mapped to its columns.
+2. Runs every ticket through the pipeline flow on a throwaway data folder: draft only, nothing reaches the outbox.
+3. Offline it replays recorded answers by ticket id; live it calls the API under the same cumulative spend cap.
+4. Writes one static HTML report: outcomes, intents, block reasons, masked text, measured cost, ROI estimates.
+5. Every value in the page is escaped and the page loads nothing from outside; the sample is regenerated in a test.
+
 ## What changed after the December 2026 review
 
 ### 1. Honesty fixes
@@ -101,6 +110,25 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
 - **How it stays true:** `api/tests/test_docs_truth.py` rebuilds every cell of the README table from
   `docs/eval/modes.json` and `docs/eval/comparison.json` and compares them one by one, and fails if the stale
   sentences come back.
+
+### 4. Backtest and buyer packaging
+- **What changed:** a backtest mode (`backtest.py`). A shop exports its helpdesk tickets as a CSV, and the backtest
+  runs them through the normal pipeline in draft-only mode on a throwaway folder: nothing reaches the outbox, no
+  approval runs, nothing is sent. It writes one HTML page with the share of tickets ready to approve, needing a
+  person or escalated, the intent mix, every block with its reason, each masked message next to the draft and the
+  human reply, the measured model cost (or "not measured"), and the ROI estimates as editable fields. A sample
+  report from the 40 synthetic inbox messages is in `docs/backtest-sample.html`. The README now starts with a
+  one-line outcome for small shops and "try it" links, and `docs/WHY.md` compares the project with Intercom Fin,
+  Gorgias and free n8n templates, including what those do better.
+- **Why it matters:** a shop owner should be able to see what the AI would have done on their own tickets before
+  paying for anything. The report shows only masked text: names, e-mails, phones and IBANs are masked before any
+  model call, and the same masking is applied to the human replies in the report. Customer text is untrusted, so
+  every value is escaped and the page loads nothing from the internet.
+- **How it stays true:** `api/tests/test_backtest.py` regenerates the sample report offline and compares it with the
+  committed file byte for byte; its numbers must equal the live run's inbox result in `docs/eval/modes.json`
+  (26 of 40 ready, 10 need a person, 4 escalated, USD 0.000398 per ticket). Other tests check that no unmasked
+  e-mail, phone or name reaches the request log or the report, that a `<script>` in a ticket is escaped, and that
+  a ticket without a recorded answer says so instead of showing a cost.
 
 ## Ten interview questions
 

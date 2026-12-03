@@ -39,7 +39,7 @@ def test_readme_shows_the_ci_badge() -> None:
 def test_explain_covers_every_main_module_in_five_lines() -> None:
     modules = ["pipeline.py", "agent.py", "llm.py", "costs.py", "grounding.py", "policy_guard.py", "escalation.py",
                "pii.py", "approvals.py", "mcp_actions.py", "auth.py", "intercom.py", "intercom_webhook.py", "app.py",
-               "eval.py", "eval_modes.py", "comparison.py"]
+               "eval.py", "eval_modes.py", "comparison.py", "backtest.py"]
     sections = re.split(r"\n(?=\*\*[a-z_]+\.py\*\*)", EXPLAIN.split("## Ten interview questions")[0])
     for module in modules:
         section = next((s for s in sections if f"**{module}**" in s.splitlines()[0]), None)

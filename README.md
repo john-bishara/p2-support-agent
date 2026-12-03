@@ -2,6 +2,15 @@
 
 [![ci](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml)
 
+**For small Shopify and WooCommerce shops (German and English): order, delivery and return questions get a drafted
+reply built from the shop's own order data, checked fact by fact, and a person approves every one; nothing is sent
+automatically.**
+Shop API adapters: synthetic fixtures today, a WooCommerce adapter is in progress.
+
+**Try it:** [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
+open it in a browser) · [87-second walkthrough video](docs/media/demo-1440.mp4) ·
+[why this instead of Intercom Fin or Gorgias](docs/WHY.md) · [backtest your own export](#backtest-your-own-tickets)
+
 An AI assistant for the customer-service teams of small DACH/EU online shops and B2B suppliers (DE/EN). It drafts
 replies to order, delivery and return questions **from the shop's own order data and policies**, and deterministic
 guardrails check every draft before a person approves it: invented dates or amounts, refunds above the cap,
@@ -41,6 +50,24 @@ Monitoring: <http://localhost:3002/monitoring>. WhatsApp simulator (offline, no 
 Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not docker and not handwritten"`, then
 `cd ui && npm test`. Offline evals (no key, no cost): `uv run --project api python -m support_agent.eval_modes`.
 
+## Backtest your own tickets
+Run a helpdesk export through the checks before you decide anything. Draft only: it uses a throwaway data folder,
+nothing reaches the outbox, nothing is sent or approved.
+```bash
+uv run --project api python -m support_agent.backtest export.csv --out report.html
+```
+The CSV needs `ticket_id` and `body`; it also reads `created_at`, `channel`, `language`, `customer_name`,
+`customer_email`, `subject` and an optional `human_reply` (shown next to the draft). Common Gorgias/Zendesk-style
+headers such as `Requester email` or `Description` are mapped. Names, e-mails, phones and IBANs are masked before any
+model call and in the report. The report gives the share ready to approve / needing a person / escalated, the intent
+mix, every block with its reason, the measured model cost (or "not measured") and editable ROI estimates.
+
+Offline mode only replays recorded answers by ticket id, so your own tickets need live mode with your own API key
+(`SUPPORT_AGENT_MODE=live`, spend cap applies). Order lookups use the fixture shop data until a shop adapter is
+connected, so order questions on your export go to a person. The [sample report](docs/backtest-sample.html) replays
+the recorded live run on the 40 synthetic inbox messages (`fixtures/backtest/sample_export.csv`; the few human
+replies in it are invented and marked so).
+
 ## What is real and what is simulated
 | Part | Status |
 |---|---|
@@ -49,7 +76,8 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 | Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see [docs/EVAL.md](docs/EVAL.md)) |
 | Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
 | Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the agent-mode demo replays that run |
-| Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
+| Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client; no Shopify or WooCommerce connection yet (a WooCommerce adapter is in progress) |
+| Backtest of a ticket export | Real code, tested. The sample report replays the recorded live run; your own export needs live mode and your key |
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
 | Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |
