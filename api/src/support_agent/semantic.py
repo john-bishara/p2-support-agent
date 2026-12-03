@@ -91,7 +91,7 @@ _EMPTY_VALUES = {"false", "none", "null", "0", "0.0", "", "[]", "{}"}
 
 
 _DATE_DMY = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b")
-_DATE_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_DATE_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})(?!\d)")  # also the date part of 2026-11-27T10:15:00Z
 
 
 def _numbers(text: str) -> set[Any]:

@@ -173,7 +173,8 @@ def test_supported_true_with_a_fragment_blocks_the_draft(settings: Settings) -> 
 
 
 def _real_evidence(settings: Settings) -> str:
-    order = {"order_id": "1043", "total_eur": 89.9, "status": "shipped", "estimated_delivery": "2026-12-01"}
+    order = {"order_id": "1043", "total_eur": 89.9, "status": "shipped", "estimated_delivery": "2026-12-01",
+             "shipped_at": "2026-11-27T10:15:00Z"}
     return semantic.evidence_text([{"tool": "get_order", "result": order}], settings.policy())
 
 
@@ -182,6 +183,7 @@ def _real_evidence(settings: Settings) -> str:
     ("free shipping above 50,00 EUR", "free_shipping_threshold_eur: 50.00"),  # decimal comma
     ("delivery by 01.12.2026", "estimated_delivery: 2026-12-01"),  # date formats
     ("order total 89.90 EUR", "total_eur: 89.9"),
+    ("shipped on 27.11.2026", "shipped_at: 2026-11-27T10:15:00Z"),  # ISO timestamp
 ])
 def test_numbers_and_dates_match_across_formats_in_the_real_evidence(settings: Settings, claim: str,
                                                                     quote: str) -> None:
