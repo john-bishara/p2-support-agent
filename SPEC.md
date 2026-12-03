@@ -5,7 +5,7 @@ escalation, role-gated approvals, WhatsApp simulator, knowledge base, monitoring
 
 ## 1. Problem
 Hiring managers for technical-support, customer-success and solutions roles, and small-shop clients, read the README
-for 30 seconds and ask in an interview about any file. Before this upgrade the repo says "agent" but the model never chooses a tool,
+for 30 seconds and ask in an interview about any file. Before this upgrade the repo said "agent" but the model never chooses a tool,
 the live API was never run, every integration is simulated, the supervisor role is a self-asserted header, and some
 docs claims are stale.
 

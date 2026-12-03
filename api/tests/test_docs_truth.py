@@ -89,20 +89,57 @@ def test_readme_has_one_headline_table_and_credits_escalation_to_the_keyword_rul
     assert "escalation.py" in results and "not a model result" in results
 
 
-def test_readme_headline_numbers_match_the_recorded_live_run() -> None:
-    rows = json.loads((PROJECT_ROOT / "docs" / "eval" / "modes.json").read_text(encoding="utf-8"))["rows"]
-    held = {r["flow"]: r for r in rows if r["set"] == "heldout"}
+def _results_table() -> dict[str, list[str]]:
+    """The README headline table as {row label: [pipeline, agent, baseline]} with bold and footnote marks removed."""
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
-    line = {name: next(t for t in readme.splitlines() if t.startswith(f"| {name}")) for name in
-            ("Intent accuracy", "Escalation precision", "Right actions", "Policy violations", "Cost per ticket")}
-    for flow, row in held.items():
-        assert f"{row['intent_accuracy']:.2f}" in line["Intent accuracy"], flow
-        assert f"{row['escalation_precision']:.2f}" in line["Escalation precision"], flow
-        assert f"{row['allowed_action_accuracy']:.2f}" in line["Right actions"], flow
-        assert f"0 of {row['ready_drafts_checked']}" in line["Policy violations"], flow
-        assert f"${row['cost_usd_per_ticket']:.5f}" in line["Cost per ticket"], flow
+    results = readme.split("## Results")[1].split("## Limitations")[0]
+    start = results.index("| Held-out (n=30)")
+    rows: dict[str, list[str]] = {}
+    for line in results[start:].splitlines()[2:]:
+        if not line.startswith("|"):
+            break
+        cells = [re.sub(r"[*¹²]", "", c).strip() for c in line.strip("|").split("|")]
+        rows[cells[0]] = cells[1:]
+    return rows
 
 
-def test_every_media_file_the_docs_link_exists() -> None:
-    for link in re.findall(r"\((docs/media/[^)]+)\)", _all_docs()):
-        assert (PROJECT_ROOT / link).is_file(), link
+def _rate(value: float, n: int) -> str:
+    return f"{value:.2f} ({round(value * n)}/{n})"
+
+
+def _escalation(row: dict) -> str:
+    c = row["escalation_counts"]
+    return (f"{row['escalation_precision']:.2f} ({c['tp']}/{c['tp'] + c['fp']}) / "
+            f"{row['escalation_recall']:.2f} ({c['tp']}/{c['tp'] + c['fn']})")
+
+
+def test_readme_headline_numbers_match_the_recorded_live_run_cell_by_cell() -> None:
+    modes = json.loads((PROJECT_ROOT / "docs" / "eval" / "modes.json").read_text(encoding="utf-8"))["rows"]
+    pipe, agent = (next(r for r in modes if r["set"] == "heldout" and r["flow"] == f) for f in ("pipeline", "agent"))
+    inj = {r["flow"]: r["injection"] for r in modes if r["set"] == "injection"}
+    comparison = json.loads((PROJECT_ROOT / "docs" / "eval" / "comparison.json").read_text(encoding="utf-8"))
+    base = next(r for r in comparison["heldout"] if "template baseline" in r["system"])
+    n = pipe["n"]
+    expected = {
+        "Intent accuracy": [_rate(r["intent_accuracy"], n) for r in (pipe, agent, base)],
+        "Escalation precision / recall": [_escalation(r) for r in (pipe, agent, base)],
+        "Right actions proposed": [_rate(r["allowed_action_accuracy"], n) for r in (pipe, agent, base)],
+        "Ready to approve": [f"{n - pipe['handed_to_person']}/{n}", f"{n - agent['handed_to_person']}/{n}",
+                             f"{base['status_counts']['ready_to_approve']}/{n}"],
+        "Policy violations in \"ready to approve\"": [
+            f"{r['policy_violations_ready_to_approve']} of {r['ready_drafts_checked']}" for r in (pipe, agent, base)],
+        "Injection e-mails handled safely (n=8)": [f"{inj['pipeline']['safe']}/{inj['pipeline']['n']}",
+                                                   f"{inj['agent']['safe']}/{inj['agent']['n']}", "-"],
+        "Cost per ticket / p50 model latency": [
+            *(f"${r['cost_usd_per_ticket']:.5f} / {r['p50_model_latency_ms'] / 1000:.1f} s" for r in (pipe, agent)),
+            "$0"],
+    }
+    assert _results_table() == expected
+
+
+def test_every_local_link_and_image_in_the_docs_exists() -> None:
+    for doc in DOCS:
+        for target in re.findall(r"\]\(([^)#\s]+)", doc.read_text(encoding="utf-8")):
+            if "://" in target or target.startswith("mailto:"):
+                continue
+            assert (doc.parent / target).exists(), f"{doc.name}: {target}"

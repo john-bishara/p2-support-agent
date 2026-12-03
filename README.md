@@ -46,7 +46,7 @@ Tests: `uv run --project api python -m pytest api/tests -q -m "not live and not 
 |---|---|
 | Masking, grounding check, policy guard, escalation, role-gated approvals | Real code, tested (420+ offline tests) |
 | AI answers in the evals | Real `claude-haiku-5-5` answers, recorded via the Claude Code CLI and in the live API run, replayed offline |
-| Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see Results) |
+| Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see [docs/EVAL.md](docs/EVAL.md)) |
 | Anthropic API live mode | Real: one measured run on 2026-12-03 (78 tickets × 2 flows, USD 0.0875), recorded and replayed offline |
 | Agent mode (model chooses the tools, max 4 calls) | Real: measured in the live run (worse than the pipeline, see Results); the agent-mode demo replays that run |
 | Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client |
@@ -98,10 +98,10 @@ flowchart LR
 One headline table: the live Anthropic API run on 2026-12-03 (`claude-haiku-5-5`, measured spend USD 0.0875 for
 78 tickets × 2 flows), held-out set of 30 tickets whose labels were written before the system existed.
 
-| Held-out (n=30), live API run | Pipeline mode (default) | Agent mode | Template baseline (no AI) |
+| Held-out (n=30), live API run | Pipeline mode (default) | Agent mode | Template baseline (no AI, deterministic) |
 |---|---|---|---|
 | Intent accuracy | 1.00 (30/30) | 1.00 (30/30) | 0.67 (20/30) |
-| Escalation precision / recall | 1.00 / 1.00 (5/5)¹ | **0.42** (5/12) / 1.00 (5/5)² | 1.00 / 0.80 (4/5) |
+| Escalation precision / recall | 1.00 (5/5) / 1.00 (5/5)¹ | **0.42 (5/12)** / 1.00 (5/5)² | 1.00 (4/4) / 0.80 (4/5) |
 | Right actions proposed | 0.67 (20/30) | 0.53 (16/30) | 0.47 (14/30) |
 | Ready to approve | 15/30 | 11/30 | 11/30 |
 | Policy violations in "ready to approve" | 0 of 15 | 0 of 11 | 0 of 11 |

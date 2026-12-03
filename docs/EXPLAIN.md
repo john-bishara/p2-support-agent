@@ -98,8 +98,9 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
 - **Why it matters:** escalation 1.00 / 1.00 was printed under "real model", but escalation is decided by keyword
   rules (`escalation.py`) before the model runs. The table now says so, with the 95% interval for 5 out of 5
   (0.57 to 1.00): the rules work on their own words, which says nothing about new phrasings.
-- **How it stays true:** `api/tests/test_docs_truth.py` reads the README numbers and compares them with
-  `docs/eval/modes.json`, and fails if the stale sentences come back.
+- **How it stays true:** `api/tests/test_docs_truth.py` rebuilds every cell of the README table from
+  `docs/eval/modes.json` and `docs/eval/comparison.json` and compares them one by one, and fails if the stale
+  sentences come back.
 
 ## Ten interview questions
 
@@ -108,7 +109,7 @@ All Python is in `api/src/support_agent/`. Plain Python, FastAPI and the Anthrop
    block invented facts and forbidden promises, and a person approves everything. Nothing is sent automatically.
 
 2. **What is the difference between pipeline mode and agent mode?**
-   In pipeline mode my code decides which shop lookups to make. In agent mode the model decides, in a loop with at
+   In pipeline mode the pipeline code decides which shop lookups to make. In agent mode the model decides, in a loop with at
    most 4 tool calls. Both drafts go through exactly the same grounding check, policy guard and approval.
 
 3. **How do you stop the agent from looking at another customer's order?**
