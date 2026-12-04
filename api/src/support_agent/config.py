@@ -99,6 +99,13 @@ class Settings:
     intercom_client_secret: str = ""
     intercom_admin_id: str = ""
     intercom_base_url: str = "https://api.intercom.io"
+    # Shop backend (shop_client.build_shop_client): "fixtures" (default) or "woocommerce" (REST API, read-only key).
+    shop_backend: str = "fixtures"
+    woo_base_url: str = ""
+    woo_consumer_key: str = ""
+    woo_consumer_secret: str = ""
+    woo_timeout_s: float = 10.0
+    woo_allow_insecure_http: bool = False  # plain http to a non-loopback host only with this explicit opt-in
     # Public read-only demo (criterion F): forced offline, every change refused, per-IP rate limit. See DEPLOY.md.
     public_demo: bool = False
     rate_limit_per_min: int = 0  # 0 = off; requests per client IP per minute
@@ -128,6 +135,13 @@ class Settings:
 
     def with_overrides(self, **kwargs: Any) -> Settings:
         return replace(self, **kwargs)
+
+
+def _shop_backend(raw: str) -> str:
+    value = raw.strip().lower() or "fixtures"
+    if value not in ("fixtures", "woocommerce"):
+        raise ValueError(f"SUPPORT_AGENT_SHOP_BACKEND must be fixtures or woocommerce, not {raw!r}")
+    return value
 
 
 def load_settings() -> Settings:
@@ -171,6 +185,12 @@ def load_settings() -> Settings:
         intercom_client_secret=env.get("INTERCOM_CLIENT_SECRET", ""),
         intercom_admin_id=env.get("INTERCOM_ADMIN_ID", ""),
         intercom_base_url=env.get("INTERCOM_BASE_URL", "https://api.intercom.io"),
+        shop_backend=_shop_backend(env.get("SUPPORT_AGENT_SHOP_BACKEND", "fixtures")),
+        woo_base_url=env.get("SUPPORT_AGENT_WOO_BASE_URL", "").strip(),
+        woo_consumer_key=env.get("SUPPORT_AGENT_WOO_CONSUMER_KEY", "").strip(),
+        woo_consumer_secret=env.get("SUPPORT_AGENT_WOO_CONSUMER_SECRET", "").strip(),
+        woo_timeout_s=float(env.get("SUPPORT_AGENT_WOO_TIMEOUT_S", "10")),
+        woo_allow_insecure_http=env.get("SUPPORT_AGENT_WOO_ALLOW_INSECURE_HTTP", "") == "1",
         session_secret=env.get("SUPPORT_AGENT_SESSION_SECRET", ""),
         agent_password_hash=env.get("SUPPORT_AGENT_AGENT_PASSWORD_HASH", ""),
         supervisor_password_hash=env.get("SUPPORT_AGENT_SUPERVISOR_PASSWORD_HASH", ""),
@@ -181,6 +201,7 @@ def load_settings() -> Settings:
         settings = settings.with_overrides(
             public_demo=True, demo_logins=False, whatsapp_app_secret="", whatsapp_verify_token="",
             intercom_access_token="", intercom_client_secret="", intercom_admin_id="",
+            shop_backend="fixtures", woo_consumer_key="", woo_consumer_secret="",
             rate_limit_per_min=int(env.get("SUPPORT_AGENT_RATE_LIMIT_PER_MIN", "60")),
             client_ip_header=env.get("SUPPORT_AGENT_CLIENT_IP_HEADER", ""))
     return settings

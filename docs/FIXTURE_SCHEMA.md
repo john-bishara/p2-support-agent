@@ -90,3 +90,14 @@ Draft JSON: `{"reply": str, "actions": [{"type": "refund_request" | "return_labe
   - `human_only` — escalated, nothing drafted.
   Escalated messages are exactly `["human_only"]`. A refund request is allowed only for `return_refund`
   messages naming an existing, delivered order inside the return window; its role follows the order total.
+
+## fixtures/woocommerce/responses.json — recorded WooCommerce REST answers
+Raw JSON answers of the local WooCommerce test store (compose.woo.yaml, seeded from orders.json and products.json by
+scripts/seed_woocommerce.py), recorded by scripts/record_woocommerce.py and replayed by the offline contract tests.
+```json
+{"source": "...", "recorded_at": "2026-12-03T...",
+ "responses": {"GET /wp-json/wc/v3/orders?_fields=...&order_number=1043": {"status": 200, "body": [{"id": 72, ...}]}}}
+```
+Keys are the request without its OAuth parameters; no key, secret or signature is stored. Where the fixture fields
+sit in WooCommerce (order meta `_order_number`, `_shipment_status`, `_tracking_*`, product meta `_name_en`,
+`_description_en`) is described in scripts/woocommerce/seed.php and api/src/support_agent/woocommerce.py.

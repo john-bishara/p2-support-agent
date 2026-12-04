@@ -4,7 +4,8 @@
 
 **Built for small Shopify and WooCommerce shops (German and English): order, delivery and return questions get a
 drafted reply built from the order data, checked fact by fact, and a person approves every one; nothing is sent
-automatically.** Today it runs on synthetic shop data (no store connection yet; a WooCommerce adapter is in progress).
+automatically.** Today it runs on synthetic shop data (no store connection yet: a read-only WooCommerce client is tested
+only against a local WooCommerce store in Docker, not against a real shop).
 
 **Try it:** [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
 open it in a browser) · [60-second demo video](docs/demo/upwork-demo.mp4) ·
@@ -67,8 +68,10 @@ mix, every block with its reason, the measured model cost (or "not measured") an
 
 Offline mode only replays recorded answers by ticket id, so your own tickets need live mode with your own API key
 (`SUPPORT_AGENT_MODE=live`; the spend cap applies, and the run adds to the real cumulative spend file
-`data/live_spend.json` by default). Order lookups use the fixture shop data until a shop adapter is
-connected, so order questions on your export go to a person. Policy answers use `config/policy.yaml` and the
+`data/live_spend.json` by default). Order lookups use the fixture shop data by default, so order
+questions on your export go to a person; with `SUPPORT_AGENT_SHOP_BACKEND=woocommerce` and a read-only REST key they
+read your WooCommerce store instead (so far tested only against a local WooCommerce store in Docker), and the report
+header names which one was used. Policy answers use `config/policy.yaml` and the
 fixture knowledge base and products: edit `config/policy.yaml` for your shop first. Live mode asks for `--yes` after
 showing the ticket count and the spend cap. The [sample report](docs/backtest-sample.html) replays
 the recorded live run on the 40 synthetic inbox messages (`fixtures/backtest/sample_export.csv`; the few human
@@ -82,10 +85,10 @@ replies in it are invented and marked so).
 | Drafts in the pipeline demo | Scripted, including deliberately bad ones (an invented date, an obeyed injection) so the video shows the checks blocking them. The real model declined the injection (see [docs/EVAL.md](docs/EVAL.md)) |
 | Anthropic API live mode | Real: two measured runs on 2026-12-03, recorded and replayed offline: 78 tickets × 2 flows (USD 0.0875), and the 180-ticket held-out v2 set × 2 flows × 3 runs with the model checks and a judge (USD 2.02) |
 | Agent mode (model chooses the tools, max 4 calls) | Real: measured in the first live run (worse than the pipeline, see Results) and on the 180-ticket set; the agent-mode demo replays the first run |
-| Shop data (orders, products, policies) | Synthetic fixtures behind a read-only client; no Shopify or WooCommerce connection yet (a WooCommerce adapter is in progress) |
+| Shop data (orders, products, policies) | Synthetic fixtures by default. WooCommerce: real read-only REST client, tested against a local WooCommerce in Docker seeded with the same orders (recorded answers replayed in CI); never run against a real shop. Policies always come from the fixture documents (WooCommerce has none) |
 | Backtest of a ticket export | Real code, tested offline on the sample (which replays the recorded live run); never run in live mode or on a real shop's export yet |
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
-| WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent |
+| WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent. Deliveries are stored in a SQLite job table before processing and retried after handler errors or a restart |
 | Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |
 | Hosted public demo | Ready to deploy (read-only, scripted demo drafts, rate limited; `compose.public.yaml`), not deployed yet |
 | Sending replies / paying refunds | Never: approved items are written to `outbox/` only |
@@ -187,8 +190,11 @@ Small, self-written sets: read every number as k/n. Cost is only reported when i
 usage. Method: [docs/EVAL.md](docs/EVAL.md). What fails: [docs/FAILURE_MODES.md](docs/FAILURE_MODES.md).
 
 ## Limitations
-- Synthetic data and a stubbed shop API. The demo replays the first live API run (2026-12-03) in agent mode and
-  scripted drafts in pipeline mode.
+- Synthetic data. The WooCommerce client was tested only against a local Docker store seeded with the synthetic
+  orders; tracking and the shop's order number sit in order meta there, so a real shop's tracking plugin needs its
+  own mapping. The masking name list and the WhatsApp phone directory still read the fixture orders, also with
+  the WooCommerce backend. The demo replays the first live API run (2026-12-03) in agent mode and scripted drafts in
+  pipeline mode.
 - WhatsApp is a mocked Cloud API channel: nothing is sent, no templates or media.
 - Login is two fixed users with hashed passwords; a team needs SSO/RBAC.
 - Intercom write-back is tested against a simulator only; the webhook receiver is still to be written by hand.

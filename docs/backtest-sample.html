@@ -18,7 +18,7 @@ label{display:inline-block;margin:4px 16px 4px 0}input{width:90px}
 <h1>Backtest report: 40 tickets</h1>
 <p class="note">Source: fixtures/backtest/sample_export.csv · mode: offline, replaying recordings from fixtures/llm_recordings/live/pipeline/inbox · flow: pipeline (draft only: nothing was
 sent, no approval was executed, nothing was written to the outbox) · reference date for return windows:
-2026-12-01 · order data: the fixture shop client (synthetic orders in fixtures/orders.json; a real shop needs its adapter, otherwise tickets about orders go to a person). Policy answers use config/policy.yaml and the fixture knowledge base and products: edit config/policy.yaml for your shop first</p>
+2026-12-01 · order data: the fixture shop client (synthetic orders in fixtures/orders.json; set SUPPORT_AGENT_SHOP_BACKEND=woocommerce to read your WooCommerce store, otherwise tickets about your orders go to a person). Policy answers use config/policy.yaml and the fixture knowledge base and products: edit config/policy.yaml for your shop first</p>
 <p class="note">Masked before any model call and in this report: the customer&#x27;s name from the export (and any salutation + name), e-mail addresses, phone numbers and IBANs. Other names in free text (for example a staff signature) are not detected.</p>
 
 <h2>Totals</h2><div class="tiles"><div class="tile"><b class="s-ready_to_approve">26/40 (65%)</b>Ready to approve</div><div class="tile"><b class="s-needs_human">10/40 (25%)</b>Needs a human</div><div class="tile"><b class="s-escalated">4/40 (10%)</b>Escalated</div>

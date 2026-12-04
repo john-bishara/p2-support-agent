@@ -1,0 +1,6392 @@
+{
+ "source": "local WooCommerce in Docker (compose.woo.yaml) seeded by scripts/seed_woocommerce.py",
+ "recorded_at": "2026-12-03T18:09:25+00:00",
+ "responses": {
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0000": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0001": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0002": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0003": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0004": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0005": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0031": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0044": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0051": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0054": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0056": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0057": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0130": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0170": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0199": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=0532": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1000": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1001": {
+   "status": 200,
+   "body": [
+    {
+     "id": 40,
+     "status": "completed",
+     "date_created": "2026-11-09T12:00:00",
+     "shipping_total": "0.00",
+     "total": "89.00",
+     "billing": {
+      "first_name": "Anna",
+      "last_name": "Schneider",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "anna.schneider@example.org",
+      "phone": "+49 151 17926919"
+     },
+     "number": "1001",
+     "meta_data": [
+      {
+       "id": 9,
+       "key": "_delivered_at",
+       "value": "2026-11-13"
+      },
+      {
+       "id": 8,
+       "key": "_estimated_delivery",
+       "value": "2026-11-13"
+      },
+      {
+       "id": 3,
+       "key": "_order_number",
+       "value": "1001"
+      },
+      {
+       "id": 4,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 7,
+       "key": "_shipped_at",
+       "value": "2026-11-10"
+      },
+      {
+       "id": 5,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 6,
+       "key": "_tracking_number",
+       "value": "BL4410013013"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 1,
+       "name": "Rucksack Tour 45L",
+       "product_id": 17,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "89.00",
+       "subtotal_tax": "0.00",
+       "total": "89.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-PACK-008",
+       "global_unique_id": "",
+       "price": 89,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1002": {
+   "status": 200,
+   "body": [
+    {
+     "id": 41,
+     "status": "cancelled",
+     "date_created": "2026-10-03T12:00:00",
+     "shipping_total": "0.00",
+     "total": "139.00",
+     "billing": {
+      "first_name": "Sabine",
+      "last_name": "Schneider",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "sabine.schneider@example.com",
+      "phone": "+49 151 17934838"
+     },
+     "number": "1002",
+     "meta_data": [
+      {
+       "id": 12,
+       "key": "_order_number",
+       "value": "1002"
+      },
+      {
+       "id": 13,
+       "key": "_shipment_status",
+       "value": "cancelled"
+      },
+      {
+       "id": 14,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 2,
+       "name": "Wanderschuh Trail GTX",
+       "product_id": 20,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "139.00",
+       "subtotal_tax": "0.00",
+       "total": "139.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-BOOT-011",
+       "global_unique_id": "",
+       "price": 139,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1003": {
+   "status": 200,
+   "body": [
+    {
+     "id": 42,
+     "status": "completed",
+     "date_created": "2026-10-19T12:00:00",
+     "shipping_total": "0.00",
+     "total": "65.80",
+     "billing": {
+      "first_name": "Thomas",
+      "last_name": "Wolf",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "thomas.wolf@example.org",
+      "phone": "+49 151 17942757"
+     },
+     "number": "1003",
+     "meta_data": [
+      {
+       "id": 23,
+       "key": "_delivered_at",
+       "value": "2026-10-23"
+      },
+      {
+       "id": 22,
+       "key": "_estimated_delivery",
+       "value": "2026-10-23"
+      },
+      {
+       "id": 17,
+       "key": "_order_number",
+       "value": "1003"
+      },
+      {
+       "id": 18,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 21,
+       "key": "_shipped_at",
+       "value": "2026-10-20"
+      },
+      {
+       "id": 19,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 20,
+       "key": "_tracking_number",
+       "value": "BL4410033039"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 3,
+       "name": "Campinglaterne",
+       "product_id": 37,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "65.80",
+       "subtotal_tax": "0.00",
+       "total": "65.80",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-LAMP-028",
+       "global_unique_id": "",
+       "price": 32.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1004": {
+   "status": 200,
+   "body": [
+    {
+     "id": 43,
+     "status": "completed",
+     "date_created": "2026-10-05T12:00:00",
+     "shipping_total": "0.00",
+     "total": "169.00",
+     "billing": {
+      "first_name": "",
+      "last_name": "",
+      "company": "Hartmann Outdoor Verein e.V.",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "hartmann.outdoor.verein.e.v.@example.com",
+      "phone": "+49 151 17950676"
+     },
+     "number": "1004",
+     "meta_data": [
+      {
+       "id": 32,
+       "key": "_delivered_at",
+       "value": "2026-10-09"
+      },
+      {
+       "id": 31,
+       "key": "_estimated_delivery",
+       "value": "2026-10-09"
+      },
+      {
+       "id": 26,
+       "key": "_order_number",
+       "value": "1004"
+      },
+      {
+       "id": 27,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 30,
+       "key": "_shipped_at",
+       "value": "2026-10-06"
+      },
+      {
+       "id": 28,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 29,
+       "key": "_tracking_number",
+       "value": "BL4410043052"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 4,
+       "name": "Kochset Duo",
+       "product_id": 28,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "90.00",
+       "subtotal_tax": "0.00",
+       "total": "90.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-STOVE-019",
+       "global_unique_id": "",
+       "price": 45,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 5,
+       "name": "Schlafsack Daune -5",
+       "product_id": 13,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "79.00",
+       "subtotal_tax": "0.00",
+       "total": "79.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-SLEEP-004",
+       "global_unique_id": "",
+       "price": 79,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1005": {
+   "status": 200,
+   "body": [
+    {
+     "id": 44,
+     "status": "completed",
+     "date_created": "2026-10-18T12:00:00",
+     "shipping_total": "0.00",
+     "total": "258.00",
+     "billing": {
+      "first_name": "Maria",
+      "last_name": "Turner",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "maria.turner@example.org",
+      "phone": "+49 151 17958595"
+     },
+     "number": "1005",
+     "meta_data": [
+      {
+       "id": 41,
+       "key": "_delivered_at",
+       "value": "2026-10-22"
+      },
+      {
+       "id": 40,
+       "key": "_estimated_delivery",
+       "value": "2026-10-22"
+      },
+      {
+       "id": 35,
+       "key": "_order_number",
+       "value": "1005"
+      },
+      {
+       "id": 36,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 39,
+       "key": "_shipped_at",
+       "value": "2026-10-19"
+      },
+      {
+       "id": 37,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 38,
+       "key": "_tracking_number",
+       "value": "BL4410053065"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 6,
+       "name": "Trailrunner Leicht",
+       "product_id": 22,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "258.00",
+       "subtotal_tax": "0.00",
+       "total": "258.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-BOOT-013",
+       "global_unique_id": "",
+       "price": 129,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1006": {
+   "status": 200,
+   "body": [
+    {
+     "id": 45,
+     "status": "completed",
+     "date_created": "2026-10-11T12:00:00",
+     "shipping_total": "0.00",
+     "total": "189.00",
+     "billing": {
+      "first_name": "Thomas",
+      "last_name": "Schmidt",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "thomas.schmidt@example.com",
+      "phone": "+49 151 17966514"
+     },
+     "number": "1006",
+     "meta_data": [
+      {
+       "id": 50,
+       "key": "_delivered_at",
+       "value": "2026-10-15"
+      },
+      {
+       "id": 49,
+       "key": "_estimated_delivery",
+       "value": "2026-10-15"
+      },
+      {
+       "id": 44,
+       "key": "_order_number",
+       "value": "1006"
+      },
+      {
+       "id": 45,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 48,
+       "key": "_shipped_at",
+       "value": "2026-10-12"
+      },
+      {
+       "id": 46,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 47,
+       "key": "_tracking_number",
+       "value": "BL4410063078"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 7,
+       "name": "Trailrunner Leicht",
+       "product_id": 22,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "129.00",
+       "subtotal_tax": "0.00",
+       "total": "129.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-BOOT-013",
+       "global_unique_id": "",
+       "price": 129,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 8,
+       "name": "Trinkflasche Edelstahl 1L",
+       "product_id": 30,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "60.00",
+       "subtotal_tax": "0.00",
+       "total": "60.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-021",
+       "global_unique_id": "",
+       "price": 30,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1007": {
+   "status": 200,
+   "body": [
+    {
+     "id": 46,
+     "status": "refunded",
+     "date_created": "2026-11-01T12:00:00",
+     "shipping_total": "0.00",
+     "total": "99.00",
+     "billing": {
+      "first_name": "Chloe",
+      "last_name": "Fischer",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "chloe.fischer@example.org",
+      "phone": "+49 151 17974433"
+     },
+     "number": "1007",
+     "meta_data": [
+      {
+       "id": 59,
+       "key": "_delivered_at",
+       "value": "2026-11-05"
+      },
+      {
+       "id": 58,
+       "key": "_estimated_delivery",
+       "value": "2026-11-05"
+      },
+      {
+       "id": 53,
+       "key": "_order_number",
+       "value": "1007"
+      },
+      {
+       "id": 54,
+       "key": "_shipment_status",
+       "value": "returned"
+      },
+      {
+       "id": 57,
+       "key": "_shipped_at",
+       "value": "2026-11-02"
+      },
+      {
+       "id": 55,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 56,
+       "key": "_tracking_number",
+       "value": "BL4410073091"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 9,
+       "name": "Rucksack Tag 25L",
+       "product_id": 18,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "69.00",
+       "subtotal_tax": "0.00",
+       "total": "69.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-PACK-009",
+       "global_unique_id": "",
+       "price": 69,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 10,
+       "name": "Trinkflasche Edelstahl 1L",
+       "product_id": 30,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "30.00",
+       "subtotal_tax": "0.00",
+       "total": "30.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-021",
+       "global_unique_id": "",
+       "price": 30,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1008": {
+   "status": 200,
+   "body": [
+    {
+     "id": 48,
+     "status": "completed",
+     "date_created": "2026-10-07T12:00:00",
+     "shipping_total": "0.00",
+     "total": "69.00",
+     "billing": {
+      "first_name": "Laura",
+      "last_name": "Bennett",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "laura.bennett@example.com",
+      "phone": "+44 7700 17982352"
+     },
+     "number": "1008",
+     "meta_data": [
+      {
+       "id": 73,
+       "key": "_delivered_at",
+       "value": "2026-10-12"
+      },
+      {
+       "id": 72,
+       "key": "_estimated_delivery",
+       "value": "2026-10-12"
+      },
+      {
+       "id": 67,
+       "key": "_order_number",
+       "value": "1008"
+      },
+      {
+       "id": 68,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 71,
+       "key": "_shipped_at",
+       "value": "2026-10-08"
+      },
+      {
+       "id": 69,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 70,
+       "key": "_tracking_number",
+       "value": "BL4410083104"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 11,
+       "name": "Rucksack Tag 25L",
+       "product_id": 18,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "69.00",
+       "subtotal_tax": "0.00",
+       "total": "69.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-PACK-009",
+       "global_unique_id": "",
+       "price": 69,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1009": {
+   "status": 200,
+   "body": [
+    {
+     "id": 49,
+     "status": "cancelled",
+     "date_created": "2026-11-02T12:00:00",
+     "shipping_total": "0.00",
+     "total": "67.80",
+     "billing": {
+      "first_name": "Ryan",
+      "last_name": "Schmidt",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "ryan.schmidt@example.org",
+      "phone": "+49 151 17990271"
+     },
+     "number": "1009",
+     "meta_data": [
+      {
+       "id": 76,
+       "key": "_order_number",
+       "value": "1009"
+      },
+      {
+       "id": 77,
+       "key": "_shipment_status",
+       "value": "cancelled"
+      },
+      {
+       "id": 78,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 12,
+       "name": "Sitzkissen",
+       "product_id": 39,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "12.90",
+       "subtotal_tax": "0.00",
+       "total": "12.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-030",
+       "global_unique_id": "",
+       "price": 12.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 13,
+       "name": "Rucksack Kids 15L",
+       "product_id": 19,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "54.90",
+       "subtotal_tax": "0.00",
+       "total": "54.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-PACK-010",
+       "global_unique_id": "",
+       "price": 54.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1010": {
+   "status": 200,
+   "body": [
+    {
+     "id": 50,
+     "status": "completed",
+     "date_created": "2026-10-20T12:00:00",
+     "shipping_total": "0.00",
+     "total": "55.60",
+     "billing": {
+      "first_name": "Sabine",
+      "last_name": "Evans",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "sabine.evans@example.com",
+      "phone": "+49 151 17998190"
+     },
+     "number": "1010",
+     "meta_data": [
+      {
+       "id": 87,
+       "key": "_delivered_at",
+       "value": "2026-10-24"
+      },
+      {
+       "id": 86,
+       "key": "_estimated_delivery",
+       "value": "2026-10-24"
+      },
+      {
+       "id": 81,
+       "key": "_order_number",
+       "value": "1010"
+      },
+      {
+       "id": 82,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 85,
+       "key": "_shipped_at",
+       "value": "2026-10-21"
+      },
+      {
+       "id": 83,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 84,
+       "key": "_tracking_number",
+       "value": "BL4410103130"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 14,
+       "name": "Kompass Klassik",
+       "product_id": 35,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "29.80",
+       "subtotal_tax": "0.00",
+       "total": "29.80",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-026",
+       "global_unique_id": "",
+       "price": 14.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 15,
+       "name": "Sitzkissen",
+       "product_id": 39,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "25.80",
+       "subtotal_tax": "0.00",
+       "total": "25.80",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-030",
+       "global_unique_id": "",
+       "price": 12.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1011": {
+   "status": 200,
+   "body": [
+    {
+     "id": 51,
+     "status": "cancelled",
+     "date_created": "2026-10-30T12:00:00",
+     "shipping_total": "0.00",
+     "total": "104.90",
+     "billing": {
+      "first_name": "Thomas",
+      "last_name": "Grant",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "thomas.grant@example.org",
+      "phone": "+49 151 18006109"
+     },
+     "number": "1011",
+     "meta_data": [
+      {
+       "id": 90,
+       "key": "_order_number",
+       "value": "1011"
+      },
+      {
+       "id": 91,
+       "key": "_shipment_status",
+       "value": "cancelled"
+      },
+      {
+       "id": 92,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 16,
+       "name": "Trekkingstöcke Carbon",
+       "product_id": 25,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "59.90",
+       "subtotal_tax": "0.00",
+       "total": "59.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-POLE-016",
+       "global_unique_id": "",
+       "price": 59.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 17,
+       "name": "Kochset Duo",
+       "product_id": 28,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "45.00",
+       "subtotal_tax": "0.00",
+       "total": "45.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-STOVE-019",
+       "global_unique_id": "",
+       "price": 45,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1012": {
+   "status": 200,
+   "body": [
+    {
+     "id": 52,
+     "status": "completed",
+     "date_created": "2026-11-18T12:00:00",
+     "shipping_total": "4.90",
+     "total": "34.90",
+     "billing": {
+      "first_name": "Maria",
+      "last_name": "Fischer",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "maria.fischer@example.com",
+      "phone": "+49 151 18014028"
+     },
+     "number": "1012",
+     "meta_data": [
+      {
+       "id": 101,
+       "key": "_delivered_at",
+       "value": "2026-11-22"
+      },
+      {
+       "id": 100,
+       "key": "_estimated_delivery",
+       "value": "2026-11-22"
+      },
+      {
+       "id": 95,
+       "key": "_order_number",
+       "value": "1012"
+      },
+      {
+       "id": 96,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 99,
+       "key": "_shipped_at",
+       "value": "2026-11-19"
+      },
+      {
+       "id": 97,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 98,
+       "key": "_tracking_number",
+       "value": "BL4410123156"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 18,
+       "name": "Trinkflasche Edelstahl 1L",
+       "product_id": 30,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "30.00",
+       "subtotal_tax": "0.00",
+       "total": "30.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-021",
+       "global_unique_id": "",
+       "price": 30,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1013": {
+   "status": 200,
+   "body": [
+    {
+     "id": 53,
+     "status": "completed",
+     "date_created": "2026-11-19T12:00:00",
+     "shipping_total": "4.90",
+     "total": "45.80",
+     "billing": {
+      "first_name": "Chloe",
+      "last_name": "Evans",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "chloe.evans@example.org",
+      "phone": "+44 7700 18021947"
+     },
+     "number": "1013",
+     "meta_data": [
+      {
+       "id": 110,
+       "key": "_delivered_at",
+       "value": "2026-11-24"
+      },
+      {
+       "id": 109,
+       "key": "_estimated_delivery",
+       "value": "2026-11-24"
+      },
+      {
+       "id": 104,
+       "key": "_order_number",
+       "value": "1013"
+      },
+      {
+       "id": 105,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 108,
+       "key": "_shipped_at",
+       "value": "2026-11-20"
+      },
+      {
+       "id": 106,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 107,
+       "key": "_tracking_number",
+       "value": "BL4410133169"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 20,
+       "name": "Mikrofaserhandtuch",
+       "product_id": 31,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "19.90",
+       "subtotal_tax": "0.00",
+       "total": "19.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-022",
+       "global_unique_id": "",
+       "price": 19.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 21,
+       "name": "Packsack-Set",
+       "product_id": 34,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "21.00",
+       "subtotal_tax": "0.00",
+       "total": "21.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-025",
+       "global_unique_id": "",
+       "price": 21,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1014": {
+   "status": 200,
+   "body": [
+    {
+     "id": 54,
+     "status": "completed",
+     "date_created": "2026-11-17T12:00:00",
+     "shipping_total": "4.90",
+     "total": "27.80",
+     "billing": {
+      "first_name": "Ingrid",
+      "last_name": "Schulz",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "ingrid.schulz@example.com",
+      "phone": "+49 151 18029866"
+     },
+     "number": "1014",
+     "meta_data": [
+      {
+       "id": 119,
+       "key": "_delivered_at",
+       "value": "2026-11-21"
+      },
+      {
+       "id": 118,
+       "key": "_estimated_delivery",
+       "value": "2026-11-21"
+      },
+      {
+       "id": 113,
+       "key": "_order_number",
+       "value": "1014"
+      },
+      {
+       "id": 114,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 117,
+       "key": "_shipped_at",
+       "value": "2026-11-18"
+      },
+      {
+       "id": 115,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 116,
+       "key": "_tracking_number",
+       "value": "BL4410143182"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 23,
+       "name": "Regenhülle Rucksack",
+       "product_id": 36,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "22.90",
+       "subtotal_tax": "0.00",
+       "total": "22.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-027",
+       "global_unique_id": "",
+       "price": 22.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1015": {
+   "status": 200,
+   "body": [
+    {
+     "id": 55,
+     "status": "completed",
+     "date_created": "2026-11-17T12:00:00",
+     "shipping_total": "0.00",
+     "total": "90.80",
+     "billing": {
+      "first_name": "James",
+      "last_name": "Meyer",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "james.meyer@example.org",
+      "phone": "+49 151 18037785"
+     },
+     "number": "1015",
+     "meta_data": [
+      {
+       "id": 128,
+       "key": "_delivered_at",
+       "value": "2026-11-21"
+      },
+      {
+       "id": 127,
+       "key": "_estimated_delivery",
+       "value": "2026-11-21"
+      },
+      {
+       "id": 122,
+       "key": "_order_number",
+       "value": "1015"
+      },
+      {
+       "id": 123,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 126,
+       "key": "_shipped_at",
+       "value": "2026-11-18"
+      },
+      {
+       "id": 124,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 125,
+       "key": "_tracking_number",
+       "value": "BL4410153195"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 25,
+       "name": "Erste-Hilfe-Set",
+       "product_id": 32,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "25.90",
+       "subtotal_tax": "0.00",
+       "total": "25.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-023",
+       "global_unique_id": "",
+       "price": 25.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 26,
+       "name": "Isomatte Ultraleicht",
+       "product_id": 24,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "64.90",
+       "subtotal_tax": "0.00",
+       "total": "64.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-MAT-015",
+       "global_unique_id": "",
+       "price": 64.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1016": {
+   "status": 200,
+   "body": [
+    {
+     "id": 56,
+     "status": "cancelled",
+     "date_created": "2026-10-07T12:00:00",
+     "shipping_total": "4.90",
+     "total": "24.80",
+     "billing": {
+      "first_name": "Thomas",
+      "last_name": "Bennett",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "thomas.bennett@example.com",
+      "phone": "+49 151 18045704"
+     },
+     "number": "1016",
+     "meta_data": [
+      {
+       "id": 131,
+       "key": "_order_number",
+       "value": "1016"
+      },
+      {
+       "id": 132,
+       "key": "_shipment_status",
+       "value": "cancelled"
+      },
+      {
+       "id": 133,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 27,
+       "name": "Mikrofaserhandtuch",
+       "product_id": 31,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "19.90",
+       "subtotal_tax": "0.00",
+       "total": "19.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-022",
+       "global_unique_id": "",
+       "price": 19.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1017": {
+   "status": 200,
+   "body": [
+    {
+     "id": 57,
+     "status": "completed",
+     "date_created": "2026-09-29T12:00:00",
+     "shipping_total": "0.00",
+     "total": "178.80",
+     "billing": {
+      "first_name": "Sabine",
+      "last_name": "Grant",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "sabine.grant@example.org",
+      "phone": "+49 151 18053623"
+     },
+     "number": "1017",
+     "meta_data": [
+      {
+       "id": 142,
+       "key": "_delivered_at",
+       "value": "2026-10-03"
+      },
+      {
+       "id": 141,
+       "key": "_estimated_delivery",
+       "value": "2026-10-03"
+      },
+      {
+       "id": 136,
+       "key": "_order_number",
+       "value": "1017"
+      },
+      {
+       "id": 137,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 140,
+       "key": "_shipped_at",
+       "value": "2026-09-30"
+      },
+      {
+       "id": 138,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 139,
+       "key": "_tracking_number",
+       "value": "BL4410173221"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 29,
+       "name": "Wanderschuh Trail GTX",
+       "product_id": 20,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "139.00",
+       "subtotal_tax": "0.00",
+       "total": "139.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-BOOT-011",
+       "global_unique_id": "",
+       "price": 139,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 30,
+       "name": "Mikrofaserhandtuch",
+       "product_id": 31,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "39.80",
+       "subtotal_tax": "0.00",
+       "total": "39.80",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-022",
+       "global_unique_id": "",
+       "price": 19.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1018": {
+   "status": 200,
+   "body": [
+    {
+     "id": 58,
+     "status": "refunded",
+     "date_created": "2026-11-19T12:00:00",
+     "shipping_total": "4.90",
+     "total": "19.80",
+     "billing": {
+      "first_name": "Kevin",
+      "last_name": "Fischer",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "kevin.fischer@example.com",
+      "phone": "+49 151 18061542"
+     },
+     "number": "1018",
+     "meta_data": [
+      {
+       "id": 151,
+       "key": "_delivered_at",
+       "value": "2026-11-23"
+      },
+      {
+       "id": 150,
+       "key": "_estimated_delivery",
+       "value": "2026-11-23"
+      },
+      {
+       "id": 145,
+       "key": "_order_number",
+       "value": "1018"
+      },
+      {
+       "id": 146,
+       "key": "_shipment_status",
+       "value": "returned"
+      },
+      {
+       "id": 149,
+       "key": "_shipped_at",
+       "value": "2026-11-20"
+      },
+      {
+       "id": 147,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 148,
+       "key": "_tracking_number",
+       "value": "BL4410183234"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 31,
+       "name": "Kompass Klassik",
+       "product_id": 35,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "14.90",
+       "subtotal_tax": "0.00",
+       "total": "14.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-026",
+       "global_unique_id": "",
+       "price": 14.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1019": {
+   "status": 200,
+   "body": [
+    {
+     "id": 60,
+     "status": "completed",
+     "date_created": "2026-09-23T12:00:00",
+     "shipping_total": "0.00",
+     "total": "129.80",
+     "billing": {
+      "first_name": "Laura",
+      "last_name": "Wolf",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "laura.wolf@example.org",
+      "phone": "+49 151 18069461"
+     },
+     "number": "1019",
+     "meta_data": [
+      {
+       "id": 165,
+       "key": "_delivered_at",
+       "value": "2026-09-27"
+      },
+      {
+       "id": 164,
+       "key": "_estimated_delivery",
+       "value": "2026-09-27"
+      },
+      {
+       "id": 159,
+       "key": "_order_number",
+       "value": "1019"
+      },
+      {
+       "id": 160,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 163,
+       "key": "_shipped_at",
+       "value": "2026-09-24"
+      },
+      {
+       "id": 161,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 162,
+       "key": "_tracking_number",
+       "value": "BL4410193247"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 33,
+       "name": "Isomatte Ultraleicht",
+       "product_id": 24,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "129.80",
+       "subtotal_tax": "0.00",
+       "total": "129.80",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-MAT-015",
+       "global_unique_id": "",
+       "price": 64.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1020": {
+   "status": 200,
+   "body": [
+    {
+     "id": 61,
+     "status": "completed",
+     "date_created": "2026-11-14T12:00:00",
+     "shipping_total": "0.00",
+     "total": "199.00",
+     "billing": {
+      "first_name": "Klaus",
+      "last_name": "Meyer",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "klaus.meyer@example.com",
+      "phone": "+49 151 18077380"
+     },
+     "number": "1020",
+     "meta_data": [
+      {
+       "id": 174,
+       "key": "_delivered_at",
+       "value": "2026-11-18"
+      },
+      {
+       "id": 173,
+       "key": "_estimated_delivery",
+       "value": "2026-11-18"
+      },
+      {
+       "id": 168,
+       "key": "_order_number",
+       "value": "1020"
+      },
+      {
+       "id": 169,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 172,
+       "key": "_shipped_at",
+       "value": "2026-11-15"
+      },
+      {
+       "id": 170,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 171,
+       "key": "_tracking_number",
+       "value": "BL4410203260"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 34,
+       "name": "Familienzelt Weite 4P",
+       "product_id": 10,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "199.00",
+       "subtotal_tax": "0.00",
+       "total": "199.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-TENT-001",
+       "global_unique_id": "",
+       "price": 199,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1021": {
+   "status": 200,
+   "body": [
+    {
+     "id": 62,
+     "status": "completed",
+     "date_created": "2026-11-06T12:00:00",
+     "shipping_total": "0.00",
+     "total": "129.90",
+     "billing": {
+      "first_name": "Grace",
+      "last_name": "Evans",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "grace.evans@example.org",
+      "phone": "+49 151 18085299"
+     },
+     "number": "1021",
+     "meta_data": [
+      {
+       "id": 183,
+       "key": "_delivered_at",
+       "value": "2026-11-10"
+      },
+      {
+       "id": 182,
+       "key": "_estimated_delivery",
+       "value": "2026-11-10"
+      },
+      {
+       "id": 177,
+       "key": "_order_number",
+       "value": "1021"
+      },
+      {
+       "id": 178,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 181,
+       "key": "_shipped_at",
+       "value": "2026-11-07"
+      },
+      {
+       "id": 179,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 180,
+       "key": "_tracking_number",
+       "value": "BL4410213273"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 35,
+       "name": "Trekkingzelt Alpin 2P",
+       "product_id": 11,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "129.90",
+       "subtotal_tax": "0.00",
+       "total": "129.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-TENT-002",
+       "global_unique_id": "",
+       "price": 129.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1022": {
+   "status": 200,
+   "body": [
+    {
+     "id": 63,
+     "status": "completed",
+     "date_created": "2026-10-20T12:00:00",
+     "shipping_total": "4.90",
+     "total": "42.70",
+     "billing": {
+      "first_name": "Daniel",
+      "last_name": "Carter",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "daniel.carter@example.com",
+      "phone": "+49 151 18093218"
+     },
+     "number": "1022",
+     "meta_data": [
+      {
+       "id": 192,
+       "key": "_delivered_at",
+       "value": "2026-10-24"
+      },
+      {
+       "id": 191,
+       "key": "_estimated_delivery",
+       "value": "2026-10-24"
+      },
+      {
+       "id": 186,
+       "key": "_order_number",
+       "value": "1022"
+      },
+      {
+       "id": 187,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 190,
+       "key": "_shipped_at",
+       "value": "2026-10-21"
+      },
+      {
+       "id": 188,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 189,
+       "key": "_tracking_number",
+       "value": "BL4410223286"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 36,
+       "name": "Thermobecher",
+       "product_id": 38,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "37.80",
+       "subtotal_tax": "0.00",
+       "total": "37.80",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-029",
+       "global_unique_id": "",
+       "price": 18.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1023": {
+   "status": 200,
+   "body": [
+    {
+     "id": 64,
+     "status": "completed",
+     "date_created": "2026-10-28T12:00:00",
+     "shipping_total": "0.00",
+     "total": "149.00",
+     "billing": {
+      "first_name": "",
+      "last_name": "",
+      "company": "Wolf Outdoor Verein e.V.",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "wolf.outdoor.verein.e.v.@example.org",
+      "phone": "+49 151 18101137"
+     },
+     "number": "1023",
+     "meta_data": [
+      {
+       "id": 201,
+       "key": "_delivered_at",
+       "value": "2026-11-01"
+      },
+      {
+       "id": 200,
+       "key": "_estimated_delivery",
+       "value": "2026-11-01"
+      },
+      {
+       "id": 195,
+       "key": "_order_number",
+       "value": "1023"
+      },
+      {
+       "id": 196,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 199,
+       "key": "_shipped_at",
+       "value": "2026-10-29"
+      },
+      {
+       "id": 197,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 198,
+       "key": "_tracking_number",
+       "value": "BL4410233299"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 38,
+       "name": "Bergstiefel Fels",
+       "product_id": 21,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "149.00",
+       "subtotal_tax": "0.00",
+       "total": "149.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-BOOT-012",
+       "global_unique_id": "",
+       "price": 149,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1024": {
+   "status": 200,
+   "body": [
+    {
+     "id": 65,
+     "status": "completed",
+     "date_created": "2026-10-28T12:00:00",
+     "shipping_total": "0.00",
+     "total": "138.00",
+     "billing": {
+      "first_name": "Emily",
+      "last_name": "Moore",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "emily.moore@example.com",
+      "phone": "+49 151 18109056"
+     },
+     "number": "1024",
+     "meta_data": [
+      {
+       "id": 210,
+       "key": "_delivered_at",
+       "value": "2026-11-01"
+      },
+      {
+       "id": 209,
+       "key": "_estimated_delivery",
+       "value": "2026-11-01"
+      },
+      {
+       "id": 204,
+       "key": "_order_number",
+       "value": "1024"
+      },
+      {
+       "id": 205,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 208,
+       "key": "_shipped_at",
+       "value": "2026-10-29"
+      },
+      {
+       "id": 206,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 207,
+       "key": "_tracking_number",
+       "value": "BL4410243312"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 39,
+       "name": "Rucksack Tag 25L",
+       "product_id": 18,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "138.00",
+       "subtotal_tax": "0.00",
+       "total": "138.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-PACK-009",
+       "global_unique_id": "",
+       "price": 69,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1025": {
+   "status": 200,
+   "body": [
+    {
+     "id": 66,
+     "status": "completed",
+     "date_created": "2026-09-22T12:00:00",
+     "shipping_total": "4.90",
+     "total": "27.80",
+     "billing": {
+      "first_name": "Klaus",
+      "last_name": "Turner",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "klaus.turner@example.org",
+      "phone": "+49 151 18116975"
+     },
+     "number": "1025",
+     "meta_data": [
+      {
+       "id": 219,
+       "key": "_delivered_at",
+       "value": "2026-09-26"
+      },
+      {
+       "id": 218,
+       "key": "_estimated_delivery",
+       "value": "2026-09-26"
+      },
+      {
+       "id": 213,
+       "key": "_order_number",
+       "value": "1025"
+      },
+      {
+       "id": 214,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 217,
+       "key": "_shipped_at",
+       "value": "2026-09-23"
+      },
+      {
+       "id": 215,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 216,
+       "key": "_tracking_number",
+       "value": "BL4410253325"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 40,
+       "name": "Regenhülle Rucksack",
+       "product_id": 36,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "22.90",
+       "subtotal_tax": "0.00",
+       "total": "22.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-027",
+       "global_unique_id": "",
+       "price": 22.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1026": {
+   "status": 200,
+   "body": [
+    {
+     "id": 67,
+     "status": "cancelled",
+     "date_created": "2026-10-09T12:00:00",
+     "shipping_total": "4.90",
+     "total": "49.90",
+     "billing": {
+      "first_name": "Laura",
+      "last_name": "Evans",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "laura.evans@example.com",
+      "phone": "+49 151 18124894"
+     },
+     "number": "1026",
+     "meta_data": [
+      {
+       "id": 222,
+       "key": "_order_number",
+       "value": "1026"
+      },
+      {
+       "id": 223,
+       "key": "_shipment_status",
+       "value": "cancelled"
+      },
+      {
+       "id": 224,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 42,
+       "name": "Kochset Duo",
+       "product_id": 28,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "45.00",
+       "subtotal_tax": "0.00",
+       "total": "45.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-STOVE-019",
+       "global_unique_id": "",
+       "price": 45,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1027": {
+   "status": 200,
+   "body": [
+    {
+     "id": 68,
+     "status": "completed",
+     "date_created": "2026-11-16T12:00:00",
+     "shipping_total": "0.00",
+     "total": "80.00",
+     "billing": {
+      "first_name": "James",
+      "last_name": "Wilson",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "james.wilson@example.org",
+      "phone": "+44 7700 18132813"
+     },
+     "number": "1027",
+     "meta_data": [
+      {
+       "id": 233,
+       "key": "_delivered_at",
+       "value": "2026-11-20"
+      },
+      {
+       "id": 232,
+       "key": "_estimated_delivery",
+       "value": "2026-11-20"
+      },
+      {
+       "id": 227,
+       "key": "_order_number",
+       "value": "1027"
+      },
+      {
+       "id": 228,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 231,
+       "key": "_shipped_at",
+       "value": "2026-11-17"
+      },
+      {
+       "id": 229,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 230,
+       "key": "_tracking_number",
+       "value": "BL4410273351"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 44,
+       "name": "Fleecejacke Wald",
+       "product_id": 16,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "80.00",
+       "subtotal_tax": "0.00",
+       "total": "80.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-JACK-007",
+       "global_unique_id": "",
+       "price": 80,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1028": {
+   "status": 200,
+   "body": [
+    {
+     "id": 69,
+     "status": "refunded",
+     "date_created": "2026-11-14T12:00:00",
+     "shipping_total": "0.00",
+     "total": "64.90",
+     "billing": {
+      "first_name": "",
+      "last_name": "",
+      "company": "Weber Outdoor Verein e.V.",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "weber.outdoor.verein.e.v.@example.com",
+      "phone": "+49 151 18140732"
+     },
+     "number": "1028",
+     "meta_data": [
+      {
+       "id": 242,
+       "key": "_delivered_at",
+       "value": "2026-11-18"
+      },
+      {
+       "id": 241,
+       "key": "_estimated_delivery",
+       "value": "2026-11-18"
+      },
+      {
+       "id": 236,
+       "key": "_order_number",
+       "value": "1028"
+      },
+      {
+       "id": 237,
+       "key": "_shipment_status",
+       "value": "returned"
+      },
+      {
+       "id": 240,
+       "key": "_shipped_at",
+       "value": "2026-11-15"
+      },
+      {
+       "id": 238,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 239,
+       "key": "_tracking_number",
+       "value": "BL4410283364"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 45,
+       "name": "Isomatte Ultraleicht",
+       "product_id": 24,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "64.90",
+       "subtotal_tax": "0.00",
+       "total": "64.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-MAT-015",
+       "global_unique_id": "",
+       "price": 64.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1029": {
+   "status": 200,
+   "body": [
+    {
+     "id": 71,
+     "status": "refunded",
+     "date_created": "2026-10-26T12:00:00",
+     "shipping_total": "4.90",
+     "total": "44.70",
+     "billing": {
+      "first_name": "Lena",
+      "last_name": "Carter",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "lena.carter@example.org",
+      "phone": "+49 151 18148651"
+     },
+     "number": "1029",
+     "meta_data": [
+      {
+       "id": 256,
+       "key": "_delivered_at",
+       "value": "2026-10-30"
+      },
+      {
+       "id": 255,
+       "key": "_estimated_delivery",
+       "value": "2026-10-30"
+      },
+      {
+       "id": 250,
+       "key": "_order_number",
+       "value": "1029"
+      },
+      {
+       "id": 251,
+       "key": "_shipment_status",
+       "value": "returned"
+      },
+      {
+       "id": 254,
+       "key": "_shipped_at",
+       "value": "2026-10-27"
+      },
+      {
+       "id": 252,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 253,
+       "key": "_tracking_number",
+       "value": "BL4410293377"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 46,
+       "name": "Mikrofaserhandtuch",
+       "product_id": 31,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "39.80",
+       "subtotal_tax": "0.00",
+       "total": "39.80",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-022",
+       "global_unique_id": "",
+       "price": 19.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1030": {
+   "status": 200,
+   "body": [
+    {
+     "id": 73,
+     "status": "completed",
+     "date_created": "2026-10-13T12:00:00",
+     "shipping_total": "0.00",
+     "total": "64.90",
+     "billing": {
+      "first_name": "Maria",
+      "last_name": "Hughes",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "maria.hughes@example.com",
+      "phone": "+49 151 18156570"
+     },
+     "number": "1030",
+     "meta_data": [
+      {
+       "id": 270,
+       "key": "_delivered_at",
+       "value": "2026-10-17"
+      },
+      {
+       "id": 269,
+       "key": "_estimated_delivery",
+       "value": "2026-10-17"
+      },
+      {
+       "id": 264,
+       "key": "_order_number",
+       "value": "1030"
+      },
+      {
+       "id": 265,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 268,
+       "key": "_shipped_at",
+       "value": "2026-10-14"
+      },
+      {
+       "id": 266,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 267,
+       "key": "_tracking_number",
+       "value": "BL4410303390"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 48,
+       "name": "Isomatte Ultraleicht",
+       "product_id": 24,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "64.90",
+       "subtotal_tax": "0.00",
+       "total": "64.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-MAT-015",
+       "global_unique_id": "",
+       "price": 64.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1031": {
+   "status": 200,
+   "body": [
+    {
+     "id": 74,
+     "status": "completed",
+     "date_created": "2026-11-11T12:00:00",
+     "shipping_total": "0.00",
+     "total": "149.00",
+     "billing": {
+      "first_name": "Michael",
+      "last_name": "Wagner",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "michael.wagner@example.org",
+      "phone": "+49 151 18164489"
+     },
+     "number": "1031",
+     "meta_data": [
+      {
+       "id": 279,
+       "key": "_delivered_at",
+       "value": "2026-11-15"
+      },
+      {
+       "id": 278,
+       "key": "_estimated_delivery",
+       "value": "2026-11-15"
+      },
+      {
+       "id": 273,
+       "key": "_order_number",
+       "value": "1031"
+      },
+      {
+       "id": 274,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 277,
+       "key": "_shipped_at",
+       "value": "2026-11-12"
+      },
+      {
+       "id": 275,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 276,
+       "key": "_tracking_number",
+       "value": "BL4410313403"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 49,
+       "name": "Bergstiefel Fels",
+       "product_id": 21,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "149.00",
+       "subtotal_tax": "0.00",
+       "total": "149.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-BOOT-012",
+       "global_unique_id": "",
+       "price": 149,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1032": {
+   "status": 200,
+   "body": [
+    {
+     "id": 75,
+     "status": "completed",
+     "date_created": "2026-11-21T12:00:00",
+     "shipping_total": "0.00",
+     "total": "119.00",
+     "billing": {
+      "first_name": "Julia",
+      "last_name": "Schneider",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "julia.schneider@example.com",
+      "phone": "+49 151 18172408"
+     },
+     "number": "1032",
+     "meta_data": [
+      {
+       "id": 288,
+       "key": "_delivered_at",
+       "value": "2026-11-25"
+      },
+      {
+       "id": 287,
+       "key": "_estimated_delivery",
+       "value": "2026-11-25"
+      },
+      {
+       "id": 282,
+       "key": "_order_number",
+       "value": "1032"
+      },
+      {
+       "id": 283,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 286,
+       "key": "_shipped_at",
+       "value": "2026-11-22"
+      },
+      {
+       "id": 284,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 285,
+       "key": "_tracking_number",
+       "value": "BL4410323416"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 50,
+       "name": "Hardshelljacke Sturm",
+       "product_id": 15,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "119.00",
+       "subtotal_tax": "0.00",
+       "total": "119.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-JACK-006",
+       "global_unique_id": "",
+       "price": 119,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1033": {
+   "status": 200,
+   "body": [
+    {
+     "id": 76,
+     "status": "completed",
+     "date_created": "2026-09-23T12:00:00",
+     "shipping_total": "0.00",
+     "total": "79.00",
+     "billing": {
+      "first_name": "Maria",
+      "last_name": "Schmidt",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "maria.schmidt@example.org",
+      "phone": "+49 151 18180327"
+     },
+     "number": "1033",
+     "meta_data": [
+      {
+       "id": 297,
+       "key": "_delivered_at",
+       "value": "2026-09-27"
+      },
+      {
+       "id": 296,
+       "key": "_estimated_delivery",
+       "value": "2026-09-27"
+      },
+      {
+       "id": 291,
+       "key": "_order_number",
+       "value": "1033"
+      },
+      {
+       "id": 292,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 295,
+       "key": "_shipped_at",
+       "value": "2026-09-24"
+      },
+      {
+       "id": 293,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 294,
+       "key": "_tracking_number",
+       "value": "BL4410333429"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 51,
+       "name": "Schlafsack Daune -5",
+       "product_id": 13,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "79.00",
+       "subtotal_tax": "0.00",
+       "total": "79.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-SLEEP-004",
+       "global_unique_id": "",
+       "price": 79,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1034": {
+   "status": 200,
+   "body": [
+    {
+     "id": 77,
+     "status": "refunded",
+     "date_created": "2026-09-23T12:00:00",
+     "shipping_total": "0.00",
+     "total": "119.80",
+     "billing": {
+      "first_name": "Kevin",
+      "last_name": "Moore",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "kevin.moore@example.com",
+      "phone": "+49 151 18188246"
+     },
+     "number": "1034",
+     "meta_data": [
+      {
+       "id": 306,
+       "key": "_delivered_at",
+       "value": "2026-09-27"
+      },
+      {
+       "id": 305,
+       "key": "_estimated_delivery",
+       "value": "2026-09-27"
+      },
+      {
+       "id": 300,
+       "key": "_order_number",
+       "value": "1034"
+      },
+      {
+       "id": 301,
+       "key": "_shipment_status",
+       "value": "returned"
+      },
+      {
+       "id": 304,
+       "key": "_shipped_at",
+       "value": "2026-09-24"
+      },
+      {
+       "id": 302,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 303,
+       "key": "_tracking_number",
+       "value": "BL4410343442"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 52,
+       "name": "Trekkingstöcke Carbon",
+       "product_id": 25,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "119.80",
+       "subtotal_tax": "0.00",
+       "total": "119.80",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-POLE-016",
+       "global_unique_id": "",
+       "price": 59.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1035": {
+   "status": 200,
+   "body": [
+    {
+     "id": 79,
+     "status": "completed",
+     "date_created": "2026-11-20T12:00:00",
+     "shipping_total": "0.00",
+     "total": "79.00",
+     "billing": {
+      "first_name": "Peter",
+      "last_name": "Hartmann",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "peter.hartmann@example.org",
+      "phone": "+49 151 18196165"
+     },
+     "number": "1035",
+     "meta_data": [
+      {
+       "id": 320,
+       "key": "_delivered_at",
+       "value": "2026-11-29"
+      },
+      {
+       "id": 319,
+       "key": "_estimated_delivery",
+       "value": "2026-11-25"
+      },
+      {
+       "id": 314,
+       "key": "_order_number",
+       "value": "1035"
+      },
+      {
+       "id": 315,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 318,
+       "key": "_shipped_at",
+       "value": "2026-11-21"
+      },
+      {
+       "id": 316,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 317,
+       "key": "_tracking_number",
+       "value": "BL4410353455"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 53,
+       "name": "Schlafsack Daune -5",
+       "product_id": 13,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "79.00",
+       "subtotal_tax": "0.00",
+       "total": "79.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-SLEEP-004",
+       "global_unique_id": "",
+       "price": 79,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1036": {
+   "status": 200,
+   "body": [
+    {
+     "id": 80,
+     "status": "completed",
+     "date_created": "2026-11-15T12:00:00",
+     "shipping_total": "0.00",
+     "total": "54.90",
+     "billing": {
+      "first_name": "Grace",
+      "last_name": "Hughes",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "grace.hughes@example.com",
+      "phone": "+44 7700 18204084"
+     },
+     "number": "1036",
+     "meta_data": [
+      {
+       "id": 329,
+       "key": "_delivered_at",
+       "value": "2026-11-19"
+      },
+      {
+       "id": 328,
+       "key": "_estimated_delivery",
+       "value": "2026-11-19"
+      },
+      {
+       "id": 323,
+       "key": "_order_number",
+       "value": "1036"
+      },
+      {
+       "id": 324,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 327,
+       "key": "_shipped_at",
+       "value": "2026-11-16"
+      },
+      {
+       "id": 325,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 326,
+       "key": "_tracking_number",
+       "value": "BL4410363468"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 54,
+       "name": "Rucksack Kids 15L",
+       "product_id": 19,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "54.90",
+       "subtotal_tax": "0.00",
+       "total": "54.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-PACK-010",
+       "global_unique_id": "",
+       "price": 54.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1037": {
+   "status": 200,
+   "body": [
+    {
+     "id": 81,
+     "status": "completed",
+     "date_created": "2026-11-28T12:00:00",
+     "shipping_total": "4.90",
+     "total": "19.80",
+     "billing": {
+      "first_name": "Monika",
+      "last_name": "Wolf",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "monika.wolf@example.org",
+      "phone": "+49 151 18212003"
+     },
+     "number": "1037",
+     "meta_data": [
+      {
+       "id": 337,
+       "key": "_estimated_delivery",
+       "value": "2026-12-03"
+      },
+      {
+       "id": 332,
+       "key": "_order_number",
+       "value": "1037"
+      },
+      {
+       "id": 333,
+       "key": "_shipment_status",
+       "value": "shipped"
+      },
+      {
+       "id": 336,
+       "key": "_shipped_at",
+       "value": "2026-11-29"
+      },
+      {
+       "id": 334,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 335,
+       "key": "_tracking_number",
+       "value": "BL4410373481"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 55,
+       "name": "Kompass Klassik",
+       "product_id": 35,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "14.90",
+       "subtotal_tax": "0.00",
+       "total": "14.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-026",
+       "global_unique_id": "",
+       "price": 14.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1038": {
+   "status": 200,
+   "body": [
+    {
+     "id": 82,
+     "status": "completed",
+     "date_created": "2026-11-24T12:00:00",
+     "shipping_total": "4.90",
+     "total": "49.90",
+     "billing": {
+      "first_name": "Daniel",
+      "last_name": "Moore",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "daniel.moore@example.com",
+      "phone": "+44 7700 18219922"
+     },
+     "number": "1038",
+     "meta_data": [
+      {
+       "id": 346,
+       "key": "_delivered_at",
+       "value": "2026-11-28"
+      },
+      {
+       "id": 345,
+       "key": "_estimated_delivery",
+       "value": "2026-11-28"
+      },
+      {
+       "id": 340,
+       "key": "_order_number",
+       "value": "1038"
+      },
+      {
+       "id": 341,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 344,
+       "key": "_shipped_at",
+       "value": "2026-11-25"
+      },
+      {
+       "id": 342,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 343,
+       "key": "_tracking_number",
+       "value": "BL4410383494"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 57,
+       "name": "Kochset Duo",
+       "product_id": 28,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "45.00",
+       "subtotal_tax": "0.00",
+       "total": "45.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-STOVE-019",
+       "global_unique_id": "",
+       "price": 45,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1039": {
+   "status": 200,
+   "body": [
+    {
+     "id": 83,
+     "status": "completed",
+     "date_created": "2026-11-23T12:00:00",
+     "shipping_total": "0.00",
+     "total": "59.90",
+     "billing": {
+      "first_name": "Thomas",
+      "last_name": "Weber",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "thomas.weber@example.org",
+      "phone": "+49 151 18227841"
+     },
+     "number": "1039",
+     "meta_data": [
+      {
+       "id": 355,
+       "key": "_delivered_at",
+       "value": "2026-11-27"
+      },
+      {
+       "id": 354,
+       "key": "_estimated_delivery",
+       "value": "2026-11-27"
+      },
+      {
+       "id": 349,
+       "key": "_order_number",
+       "value": "1039"
+      },
+      {
+       "id": 350,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 353,
+       "key": "_shipped_at",
+       "value": "2026-11-24"
+      },
+      {
+       "id": 351,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 352,
+       "key": "_tracking_number",
+       "value": "BL4410393507"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 59,
+       "name": "Trekkingstöcke Carbon",
+       "product_id": 25,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "59.90",
+       "subtotal_tax": "0.00",
+       "total": "59.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-POLE-016",
+       "global_unique_id": "",
+       "price": 59.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1040": {
+   "status": 200,
+   "body": [
+    {
+     "id": 84,
+     "status": "completed",
+     "date_created": "2026-11-05T12:00:00",
+     "shipping_total": "0.00",
+     "total": "249.00",
+     "billing": {
+      "first_name": "Frank",
+      "last_name": "Zimmermann",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "frank.zimmermann@example.com",
+      "phone": "+49 151 18235760"
+     },
+     "number": "1040",
+     "meta_data": [
+      {
+       "id": 364,
+       "key": "_delivered_at",
+       "value": "2026-11-10"
+      },
+      {
+       "id": 363,
+       "key": "_estimated_delivery",
+       "value": "2026-11-10"
+      },
+      {
+       "id": 358,
+       "key": "_order_number",
+       "value": "1040"
+      },
+      {
+       "id": 359,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 362,
+       "key": "_shipped_at",
+       "value": "2026-11-06"
+      },
+      {
+       "id": 360,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 361,
+       "key": "_tracking_number",
+       "value": "BL4410403520"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 60,
+       "name": "Expeditionszelt Gipfel 3P",
+       "product_id": 12,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "249.00",
+       "subtotal_tax": "0.00",
+       "total": "249.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-TENT-003",
+       "global_unique_id": "",
+       "price": 249,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1041": {
+   "status": 200,
+   "body": [
+    {
+     "id": 85,
+     "status": "completed",
+     "date_created": "2026-11-07T12:00:00",
+     "shipping_total": "0.00",
+     "total": "129.00",
+     "billing": {
+      "first_name": "Ryan",
+      "last_name": "Cooper",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "ryan.cooper@example.org",
+      "phone": "+44 7700 18243679"
+     },
+     "number": "1041",
+     "meta_data": [
+      {
+       "id": 373,
+       "key": "_delivered_at",
+       "value": "2026-11-12"
+      },
+      {
+       "id": 372,
+       "key": "_estimated_delivery",
+       "value": "2026-11-12"
+      },
+      {
+       "id": 367,
+       "key": "_order_number",
+       "value": "1041"
+      },
+      {
+       "id": 368,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 371,
+       "key": "_shipped_at",
+       "value": "2026-11-08"
+      },
+      {
+       "id": 369,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 370,
+       "key": "_tracking_number",
+       "value": "BL4410413533"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 61,
+       "name": "Trailrunner Leicht",
+       "product_id": 22,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "129.00",
+       "subtotal_tax": "0.00",
+       "total": "129.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-BOOT-013",
+       "global_unique_id": "",
+       "price": 129,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1042": {
+   "status": 200,
+   "body": [
+    {
+     "id": 86,
+     "status": "completed",
+     "date_created": "2026-11-09T12:00:00",
+     "shipping_total": "0.00",
+     "total": "64.90",
+     "billing": {
+      "first_name": "Stefan",
+      "last_name": "Braun",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "stefan.braun@example.com",
+      "phone": "+49 151 18251598"
+     },
+     "number": "1042",
+     "meta_data": [
+      {
+       "id": 382,
+       "key": "_delivered_at",
+       "value": "2026-11-14"
+      },
+      {
+       "id": 381,
+       "key": "_estimated_delivery",
+       "value": "2026-11-14"
+      },
+      {
+       "id": 376,
+       "key": "_order_number",
+       "value": "1042"
+      },
+      {
+       "id": 377,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 380,
+       "key": "_shipped_at",
+       "value": "2026-11-10"
+      },
+      {
+       "id": 378,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 379,
+       "key": "_tracking_number",
+       "value": "BL4410423546"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 62,
+       "name": "Benzinkocher Expedition",
+       "product_id": 29,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "64.90",
+       "subtotal_tax": "0.00",
+       "total": "64.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-STOVE-020",
+       "global_unique_id": "",
+       "price": 64.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1043": {
+   "status": 200,
+   "body": [
+    {
+     "id": 87,
+     "status": "completed",
+     "date_created": "2026-11-26T12:00:00",
+     "shipping_total": "0.00",
+     "total": "129.90",
+     "billing": {
+      "first_name": "Lena",
+      "last_name": "Hoffmann",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "lena.hoffmann@example.org",
+      "phone": "+49 151 18259517"
+     },
+     "number": "1043",
+     "meta_data": [
+      {
+       "id": 390,
+       "key": "_estimated_delivery",
+       "value": "2026-12-03"
+      },
+      {
+       "id": 385,
+       "key": "_order_number",
+       "value": "1043"
+      },
+      {
+       "id": 386,
+       "key": "_shipment_status",
+       "value": "shipped"
+      },
+      {
+       "id": 389,
+       "key": "_shipped_at",
+       "value": "2026-11-27"
+      },
+      {
+       "id": 387,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 388,
+       "key": "_tracking_number",
+       "value": "BL4410430017"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 63,
+       "name": "Trekkingzelt Alpin 2P",
+       "product_id": 11,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "129.90",
+       "subtotal_tax": "0.00",
+       "total": "129.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-TENT-002",
+       "global_unique_id": "",
+       "price": 129.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1044": {
+   "status": 200,
+   "body": [
+    {
+     "id": 88,
+     "status": "completed",
+     "date_created": "2026-11-27T12:00:00",
+     "shipping_total": "0.00",
+     "total": "89.00",
+     "billing": {
+      "first_name": "Oliver",
+      "last_name": "Grant",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "oliver.grant@example.com",
+      "phone": "+44 7700 18267436"
+     },
+     "number": "1044",
+     "meta_data": [
+      {
+       "id": 398,
+       "key": "_estimated_delivery",
+       "value": "2026-12-02"
+      },
+      {
+       "id": 393,
+       "key": "_order_number",
+       "value": "1044"
+      },
+      {
+       "id": 394,
+       "key": "_shipment_status",
+       "value": "shipped"
+      },
+      {
+       "id": 397,
+       "key": "_shipped_at",
+       "value": "2026-11-28"
+      },
+      {
+       "id": 395,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 396,
+       "key": "_tracking_number",
+       "value": "BL4410443572"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 64,
+       "name": "Rucksack Tour 45L",
+       "product_id": 17,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "89.00",
+       "subtotal_tax": "0.00",
+       "total": "89.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-PACK-008",
+       "global_unique_id": "",
+       "price": 89,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1045": {
+   "status": 200,
+   "body": [
+    {
+     "id": 89,
+     "status": "completed",
+     "date_created": "2026-11-18T12:00:00",
+     "shipping_total": "0.00",
+     "total": "99.00",
+     "billing": {
+      "first_name": "Sabine",
+      "last_name": "Krüger",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "sabine.krueger@example.org",
+      "phone": "+49 151 18275355"
+     },
+     "number": "1045",
+     "meta_data": [
+      {
+       "id": 407,
+       "key": "_delivered_at",
+       "value": "2026-11-23"
+      },
+      {
+       "id": 406,
+       "key": "_estimated_delivery",
+       "value": "2026-11-23"
+      },
+      {
+       "id": 401,
+       "key": "_order_number",
+       "value": "1045"
+      },
+      {
+       "id": 402,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 405,
+       "key": "_shipped_at",
+       "value": "2026-11-20"
+      },
+      {
+       "id": 403,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 404,
+       "key": "_tracking_number",
+       "value": "BL4410453585"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 65,
+       "name": "Schlafsack Winter -15",
+       "product_id": 14,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "99.00",
+       "subtotal_tax": "0.00",
+       "total": "99.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-SLEEP-005",
+       "global_unique_id": "",
+       "price": 99,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1046": {
+   "status": 200,
+   "body": [
+    {
+     "id": 90,
+     "status": "completed",
+     "date_created": "2026-11-23T12:00:00",
+     "shipping_total": "0.00",
+     "total": "80.00",
+     "billing": {
+      "first_name": "Sophie",
+      "last_name": "Turner",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "sophie.turner@example.com",
+      "phone": "+44 7700 18283274"
+     },
+     "number": "1046",
+     "meta_data": [
+      {
+       "id": 415,
+       "key": "_estimated_delivery",
+       "value": "2026-11-27"
+      },
+      {
+       "id": 410,
+       "key": "_order_number",
+       "value": "1046"
+      },
+      {
+       "id": 411,
+       "key": "_shipment_status",
+       "value": "shipped"
+      },
+      {
+       "id": 414,
+       "key": "_shipped_at",
+       "value": "2026-11-24"
+      },
+      {
+       "id": 412,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 413,
+       "key": "_tracking_number",
+       "value": "BL4410463598"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 66,
+       "name": "Fleecejacke Wald",
+       "product_id": 16,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "80.00",
+       "subtotal_tax": "0.00",
+       "total": "80.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-JACK-007",
+       "global_unique_id": "",
+       "price": 80,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1047": {
+   "status": 200,
+   "body": [
+    {
+     "id": 91,
+     "status": "completed",
+     "date_created": "2026-11-22T12:00:00",
+     "shipping_total": "0.00",
+     "total": "149.00",
+     "billing": {
+      "first_name": "Anna",
+      "last_name": "Schmidt",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "anna.schmidt@example.org",
+      "phone": "+49 151 18291193"
+     },
+     "number": "1047",
+     "meta_data": [
+      {
+       "id": 424,
+       "key": "_delivered_at",
+       "value": "2026-11-26"
+      },
+      {
+       "id": 423,
+       "key": "_estimated_delivery",
+       "value": "2026-11-26"
+      },
+      {
+       "id": 418,
+       "key": "_order_number",
+       "value": "1047"
+      },
+      {
+       "id": 419,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 422,
+       "key": "_shipped_at",
+       "value": "2026-11-23"
+      },
+      {
+       "id": 420,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 421,
+       "key": "_tracking_number",
+       "value": "BL4410473611"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 67,
+       "name": "Bergstiefel Fels",
+       "product_id": 21,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "149.00",
+       "subtotal_tax": "0.00",
+       "total": "149.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-BOOT-012",
+       "global_unique_id": "",
+       "price": 149,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1048": {
+   "status": 200,
+   "body": [
+    {
+     "id": 92,
+     "status": "completed",
+     "date_created": "2026-11-11T12:00:00",
+     "shipping_total": "0.00",
+     "total": "80.00",
+     "billing": {
+      "first_name": "Kevin",
+      "last_name": "Price",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "kevin.price@example.com",
+      "phone": "+44 7700 18299112"
+     },
+     "number": "1048",
+     "meta_data": [
+      {
+       "id": 433,
+       "key": "_delivered_at",
+       "value": "2026-11-16"
+      },
+      {
+       "id": 432,
+       "key": "_estimated_delivery",
+       "value": "2026-11-16"
+      },
+      {
+       "id": 427,
+       "key": "_order_number",
+       "value": "1048"
+      },
+      {
+       "id": 428,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 431,
+       "key": "_shipped_at",
+       "value": "2026-11-12"
+      },
+      {
+       "id": 429,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 430,
+       "key": "_tracking_number",
+       "value": "BL4410483624"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 68,
+       "name": "Fleecejacke Wald",
+       "product_id": 16,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "80.00",
+       "subtotal_tax": "0.00",
+       "total": "80.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-JACK-007",
+       "global_unique_id": "",
+       "price": 80,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1049": {
+   "status": 200,
+   "body": [
+    {
+     "id": 93,
+     "status": "completed",
+     "date_created": "2026-10-15T12:00:00",
+     "shipping_total": "4.90",
+     "total": "39.80",
+     "billing": {
+      "first_name": "Monika",
+      "last_name": "Schmidt",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "monika.schmidt@example.org",
+      "phone": "+49 151 18307031"
+     },
+     "number": "1049",
+     "meta_data": [
+      {
+       "id": 442,
+       "key": "_delivered_at",
+       "value": "2026-10-19"
+      },
+      {
+       "id": 441,
+       "key": "_estimated_delivery",
+       "value": "2026-10-19"
+      },
+      {
+       "id": 436,
+       "key": "_order_number",
+       "value": "1049"
+      },
+      {
+       "id": 437,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 440,
+       "key": "_shipped_at",
+       "value": "2026-10-16"
+      },
+      {
+       "id": 438,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 439,
+       "key": "_tracking_number",
+       "value": "BL4410493637"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 69,
+       "name": "Gaskocher Mini",
+       "product_id": 27,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "34.90",
+       "subtotal_tax": "0.00",
+       "total": "34.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-STOVE-018",
+       "global_unique_id": "",
+       "price": 34.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1050": {
+   "status": 200,
+   "body": [
+    {
+     "id": 94,
+     "status": "completed",
+     "date_created": "2026-11-27T12:00:00",
+     "shipping_total": "0.00",
+     "total": "139.00",
+     "billing": {
+      "first_name": "Jonas",
+      "last_name": "Becker",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "jonas.becker@example.com",
+      "phone": "+49 151 18314950"
+     },
+     "number": "1050",
+     "meta_data": [
+      {
+       "id": 450,
+       "key": "_estimated_delivery",
+       "value": "2026-12-03"
+      },
+      {
+       "id": 445,
+       "key": "_order_number",
+       "value": "1050"
+      },
+      {
+       "id": 446,
+       "key": "_shipment_status",
+       "value": "shipped"
+      },
+      {
+       "id": 449,
+       "key": "_shipped_at",
+       "value": "2026-11-28"
+      },
+      {
+       "id": 447,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 448,
+       "key": "_tracking_number",
+       "value": "BL4410503650"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 71,
+       "name": "Wanderschuh Trail GTX",
+       "product_id": 20,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "139.00",
+       "subtotal_tax": "0.00",
+       "total": "139.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-BOOT-011",
+       "global_unique_id": "",
+       "price": 139,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1051": {
+   "status": 200,
+   "body": [
+    {
+     "id": 95,
+     "status": "processing",
+     "date_created": "2026-11-30T12:00:00",
+     "shipping_total": "4.90",
+     "total": "29.80",
+     "billing": {
+      "first_name": "Emily",
+      "last_name": "Carter",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "emily.carter@example.org",
+      "phone": "+44 7700 18322869"
+     },
+     "number": "1051",
+     "meta_data": [
+      {
+       "id": 453,
+       "key": "_order_number",
+       "value": "1051"
+      },
+      {
+       "id": 454,
+       "key": "_shipment_status",
+       "value": "processing"
+      },
+      {
+       "id": 455,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 72,
+       "name": "Stirnlampe 400",
+       "product_id": 33,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "24.90",
+       "subtotal_tax": "0.00",
+       "total": "24.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-LAMP-024",
+       "global_unique_id": "",
+       "price": 24.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1052": {
+   "status": 200,
+   "body": [
+    {
+     "id": 96,
+     "status": "completed",
+     "date_created": "2026-11-27T12:00:00",
+     "shipping_total": "0.00",
+     "total": "65.80",
+     "billing": {
+      "first_name": "Hannah",
+      "last_name": "Lewis",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "hannah.lewis@example.com",
+      "phone": "+44 7700 18330788"
+     },
+     "number": "1052",
+     "meta_data": [
+      {
+       "id": 463,
+       "key": "_estimated_delivery",
+       "value": "2026-12-02"
+      },
+      {
+       "id": 458,
+       "key": "_order_number",
+       "value": "1052"
+      },
+      {
+       "id": 459,
+       "key": "_shipment_status",
+       "value": "shipped"
+      },
+      {
+       "id": 462,
+       "key": "_shipped_at",
+       "value": "2026-11-28"
+      },
+      {
+       "id": 460,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 461,
+       "key": "_tracking_number",
+       "value": "BL4410523676"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 74,
+       "name": "Campinglaterne",
+       "product_id": 37,
+       "variation_id": 0,
+       "quantity": 2,
+       "tax_class": "",
+       "subtotal": "65.80",
+       "subtotal_tax": "0.00",
+       "total": "65.80",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-LAMP-028",
+       "global_unique_id": "",
+       "price": 32.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1053": {
+   "status": 200,
+   "body": [
+    {
+     "id": 97,
+     "status": "completed",
+     "date_created": "2026-11-24T12:00:00",
+     "shipping_total": "4.90",
+     "total": "44.80",
+     "billing": {
+      "first_name": "Petra",
+      "last_name": "Neumann",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "petra.neumann@example.org",
+      "phone": "+49 151 18338707"
+     },
+     "number": "1053",
+     "meta_data": [
+      {
+       "id": 472,
+       "key": "_delivered_at",
+       "value": "2026-11-28"
+      },
+      {
+       "id": 471,
+       "key": "_estimated_delivery",
+       "value": "2026-11-28"
+      },
+      {
+       "id": 466,
+       "key": "_order_number",
+       "value": "1053"
+      },
+      {
+       "id": 467,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 470,
+       "key": "_shipped_at",
+       "value": "2026-11-25"
+      },
+      {
+       "id": 468,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 469,
+       "key": "_tracking_number",
+       "value": "BL4410533689"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 75,
+       "name": "Trekkingstöcke Alu",
+       "product_id": 26,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "39.90",
+       "subtotal_tax": "0.00",
+       "total": "39.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-POLE-017",
+       "global_unique_id": "",
+       "price": 39.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1054": {
+   "status": 200,
+   "body": [
+    {
+     "id": 98,
+     "status": "completed",
+     "date_created": "2026-11-28T12:00:00",
+     "shipping_total": "0.00",
+     "total": "79.00",
+     "billing": {
+      "first_name": "Andreas",
+      "last_name": "Koch",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "andreas.koch@example.com",
+      "phone": "+49 151 18346626"
+     },
+     "number": "1054",
+     "meta_data": [
+      {
+       "id": 480,
+       "key": "_estimated_delivery",
+       "value": "2026-12-04"
+      },
+      {
+       "id": 475,
+       "key": "_order_number",
+       "value": "1054"
+      },
+      {
+       "id": 476,
+       "key": "_shipment_status",
+       "value": "shipped"
+      },
+      {
+       "id": 479,
+       "key": "_shipped_at",
+       "value": "2026-11-29"
+      },
+      {
+       "id": 477,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 478,
+       "key": "_tracking_number",
+       "value": "BL4410543702"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 77,
+       "name": "Schlafsack Daune -5",
+       "product_id": 13,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "79.00",
+       "subtotal_tax": "0.00",
+       "total": "79.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-SLEEP-004",
+       "global_unique_id": "",
+       "price": 79,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1055": {
+   "status": 200,
+   "body": [
+    {
+     "id": 99,
+     "status": "completed",
+     "date_created": "2026-11-27T12:00:00",
+     "shipping_total": "0.00",
+     "total": "129.90",
+     "billing": {
+      "first_name": "Mark",
+      "last_name": "Davies",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "mark.davies@example.org",
+      "phone": "+44 7700 18354545"
+     },
+     "number": "1055",
+     "meta_data": [
+      {
+       "id": 488,
+       "key": "_estimated_delivery",
+       "value": "2026-12-02"
+      },
+      {
+       "id": 483,
+       "key": "_order_number",
+       "value": "1055"
+      },
+      {
+       "id": 484,
+       "key": "_shipment_status",
+       "value": "shipped"
+      },
+      {
+       "id": 487,
+       "key": "_shipped_at",
+       "value": "2026-11-28"
+      },
+      {
+       "id": 485,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 486,
+       "key": "_tracking_number",
+       "value": "BL4410553715"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 78,
+       "name": "Trekkingzelt Alpin 2P",
+       "product_id": 11,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "129.90",
+       "subtotal_tax": "0.00",
+       "total": "129.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-TENT-002",
+       "global_unique_id": "",
+       "price": 129.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1056": {
+   "status": 200,
+   "body": [
+    {
+     "id": 100,
+     "status": "processing",
+     "date_created": "2026-11-30T12:00:00",
+     "shipping_total": "0.00",
+     "total": "89.00",
+     "billing": {
+      "first_name": "Lucy",
+      "last_name": "Walker",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "lucy.walker@example.com",
+      "phone": "+44 7700 18362464"
+     },
+     "number": "1056",
+     "meta_data": [
+      {
+       "id": 491,
+       "key": "_order_number",
+       "value": "1056"
+      },
+      {
+       "id": 492,
+       "key": "_shipment_status",
+       "value": "processing"
+      },
+      {
+       "id": 493,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 79,
+       "name": "Rucksack Tour 45L",
+       "product_id": 17,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "89.00",
+       "subtotal_tax": "0.00",
+       "total": "89.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-PACK-008",
+       "global_unique_id": "",
+       "price": 89,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1057": {
+   "status": 200,
+   "body": [
+    {
+     "id": 101,
+     "status": "completed",
+     "date_created": "2026-11-09T12:00:00",
+     "shipping_total": "0.00",
+     "total": "151.90",
+     "billing": {
+      "first_name": "Jonas",
+      "last_name": "Carter",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "jonas.carter@example.org",
+      "phone": "+49 151 18370383"
+     },
+     "number": "1057",
+     "meta_data": [
+      {
+       "id": 502,
+       "key": "_delivered_at",
+       "value": "2026-11-13"
+      },
+      {
+       "id": 501,
+       "key": "_estimated_delivery",
+       "value": "2026-11-13"
+      },
+      {
+       "id": 496,
+       "key": "_order_number",
+       "value": "1057"
+      },
+      {
+       "id": 497,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 500,
+       "key": "_shipped_at",
+       "value": "2026-11-10"
+      },
+      {
+       "id": 498,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 499,
+       "key": "_tracking_number",
+       "value": "BL4410573741"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 80,
+       "name": "Hardshelljacke Sturm",
+       "product_id": 15,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "119.00",
+       "subtotal_tax": "0.00",
+       "total": "119.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-JACK-006",
+       "global_unique_id": "",
+       "price": 119,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 81,
+       "name": "Campinglaterne",
+       "product_id": 37,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "32.90",
+       "subtotal_tax": "0.00",
+       "total": "32.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-LAMP-028",
+       "global_unique_id": "",
+       "price": 32.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1058": {
+   "status": 200,
+   "body": [
+    {
+     "id": 102,
+     "status": "completed",
+     "date_created": "2026-10-30T12:00:00",
+     "shipping_total": "0.00",
+     "total": "54.90",
+     "billing": {
+      "first_name": "Anna",
+      "last_name": "Krüger",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "anna.krueger@example.com",
+      "phone": "+49 151 18378302"
+     },
+     "number": "1058",
+     "meta_data": [
+      {
+       "id": 511,
+       "key": "_delivered_at",
+       "value": "2026-11-03"
+      },
+      {
+       "id": 510,
+       "key": "_estimated_delivery",
+       "value": "2026-11-03"
+      },
+      {
+       "id": 505,
+       "key": "_order_number",
+       "value": "1058"
+      },
+      {
+       "id": 506,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 509,
+       "key": "_shipped_at",
+       "value": "2026-10-31"
+      },
+      {
+       "id": 507,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 508,
+       "key": "_tracking_number",
+       "value": "BL4410583754"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 82,
+       "name": "Rucksack Kids 15L",
+       "product_id": 19,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "54.90",
+       "subtotal_tax": "0.00",
+       "total": "54.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-PACK-010",
+       "global_unique_id": "",
+       "price": 54.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1059": {
+   "status": 200,
+   "body": [
+    {
+     "id": 103,
+     "status": "cancelled",
+     "date_created": "2026-10-04T12:00:00",
+     "shipping_total": "0.00",
+     "total": "75.00",
+     "billing": {
+      "first_name": "Maria",
+      "last_name": "Price",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "maria.price@example.org",
+      "phone": "+49 151 18386221"
+     },
+     "number": "1059",
+     "meta_data": [
+      {
+       "id": 514,
+       "key": "_order_number",
+       "value": "1059"
+      },
+      {
+       "id": 515,
+       "key": "_shipment_status",
+       "value": "cancelled"
+      },
+      {
+       "id": 516,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 83,
+       "name": "Trinkflasche Edelstahl 1L",
+       "product_id": 30,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "30.00",
+       "subtotal_tax": "0.00",
+       "total": "30.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-ACC-021",
+       "global_unique_id": "",
+       "price": 30,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      },
+      {
+       "id": 84,
+       "name": "Kochset Duo",
+       "product_id": 28,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "45.00",
+       "subtotal_tax": "0.00",
+       "total": "45.00",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-STOVE-019",
+       "global_unique_id": "",
+       "price": 45,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1060": {
+   "status": 200,
+   "body": [
+    {
+     "id": 104,
+     "status": "completed",
+     "date_created": "2026-10-20T12:00:00",
+     "shipping_total": "0.00",
+     "total": "129.90",
+     "billing": {
+      "first_name": "Sabine",
+      "last_name": "Krüger",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "DE",
+      "email": "sabine.krueger@example.com",
+      "phone": "+49 151 18394140"
+     },
+     "number": "1060",
+     "meta_data": [
+      {
+       "id": 525,
+       "key": "_delivered_at",
+       "value": "2026-10-24"
+      },
+      {
+       "id": 524,
+       "key": "_estimated_delivery",
+       "value": "2026-10-24"
+      },
+      {
+       "id": 519,
+       "key": "_order_number",
+       "value": "1060"
+      },
+      {
+       "id": 520,
+       "key": "_shipment_status",
+       "value": "delivered"
+      },
+      {
+       "id": 523,
+       "key": "_shipped_at",
+       "value": "2026-10-21"
+      },
+      {
+       "id": 521,
+       "key": "_tracking_carrier",
+       "value": "Beispiel Logistik"
+      },
+      {
+       "id": 522,
+       "key": "_tracking_number",
+       "value": "BL4410603780"
+      }
+     ],
+     "line_items": [
+      {
+       "id": 85,
+       "name": "Trekkingzelt Alpin 2P",
+       "product_id": 11,
+       "variation_id": 0,
+       "quantity": 1,
+       "tax_class": "",
+       "subtotal": "129.90",
+       "subtotal_tax": "0.00",
+       "total": "129.90",
+       "total_tax": "0.00",
+       "taxes": [],
+       "meta_data": [],
+       "sku": "BO-TENT-002",
+       "global_unique_id": "",
+       "price": 129.9,
+       "image": {
+        "id": "",
+        "src": ""
+       },
+       "parent_name": null
+      }
+     ]
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=1061": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=2023": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=2025": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=2026": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=2302": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=3704": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=7700": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/orders?_fields=id%2Cnumber%2Cstatus%2Cdate_created%2Ctotal%2Cshipping_total%2Cbilling%2Cline_items%2Cmeta_data&order_number=9999": {
+   "status": 200,
+   "body": []
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-ACC-021": {
+   "status": 200,
+   "body": [
+    {
+     "id": 30,
+     "sku": "BO-ACC-021",
+     "name": "Trinkflasche Edelstahl 1L",
+     "description": "Isolierte Edelstahlflasche.",
+     "regular_price": "30.00",
+     "price": "30.00",
+     "categories": [
+      {
+       "id": 24,
+       "name": "accessories",
+       "slug": "accessories"
+      }
+     ],
+     "stock_quantity": 25,
+     "meta_data": [
+      {
+       "id": 423,
+       "key": "_name_en",
+       "value": "Steel Water Bottle 1L"
+      },
+      {
+       "id": 424,
+       "key": "_description_en",
+       "value": "Insulated steel bottle."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-ACC-022": {
+   "status": 200,
+   "body": [
+    {
+     "id": 31,
+     "sku": "BO-ACC-022",
+     "name": "Mikrofaserhandtuch",
+     "description": "Schnell trocknendes Handtuch.",
+     "regular_price": "19.90",
+     "price": "19.90",
+     "categories": [
+      {
+       "id": 24,
+       "name": "accessories",
+       "slug": "accessories"
+      }
+     ],
+     "stock_quantity": 32,
+     "meta_data": [
+      {
+       "id": 443,
+       "key": "_name_en",
+       "value": "Microfibre Towel"
+      },
+      {
+       "id": 444,
+       "key": "_description_en",
+       "value": "Quick-drying towel."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-ACC-023": {
+   "status": 200,
+   "body": [
+    {
+     "id": 32,
+     "sku": "BO-ACC-023",
+     "name": "Erste-Hilfe-Set",
+     "description": "Erste-Hilfe-Set für Touren.",
+     "regular_price": "25.90",
+     "price": "25.90",
+     "categories": [
+      {
+       "id": 24,
+       "name": "accessories",
+       "slug": "accessories"
+      }
+     ],
+     "stock_quantity": 9,
+     "meta_data": [
+      {
+       "id": 463,
+       "key": "_name_en",
+       "value": "First Aid Kit"
+      },
+      {
+       "id": 464,
+       "key": "_description_en",
+       "value": "First aid kit for trips."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-ACC-025": {
+   "status": 200,
+   "body": [
+    {
+     "id": 34,
+     "sku": "BO-ACC-025",
+     "name": "Packsack-Set",
+     "description": "Drei wasserdichte Packsäcke.",
+     "regular_price": "21.00",
+     "price": "21.00",
+     "categories": [
+      {
+       "id": 24,
+       "name": "accessories",
+       "slug": "accessories"
+      }
+     ],
+     "stock_quantity": 23,
+     "meta_data": [
+      {
+       "id": 503,
+       "key": "_name_en",
+       "value": "Dry Bag Set"
+      },
+      {
+       "id": 504,
+       "key": "_description_en",
+       "value": "Three waterproof dry bags."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-ACC-026": {
+   "status": 200,
+   "body": [
+    {
+     "id": 35,
+     "sku": "BO-ACC-026",
+     "name": "Kompass Klassik",
+     "description": "Plattenkompass.",
+     "regular_price": "14.90",
+     "price": "14.90",
+     "categories": [
+      {
+       "id": 24,
+       "name": "accessories",
+       "slug": "accessories"
+      }
+     ],
+     "stock_quantity": 30,
+     "meta_data": [
+      {
+       "id": 523,
+       "key": "_name_en",
+       "value": "Classic Compass"
+      },
+      {
+       "id": 524,
+       "key": "_description_en",
+       "value": "Baseplate compass."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-ACC-027": {
+   "status": 200,
+   "body": [
+    {
+     "id": 36,
+     "sku": "BO-ACC-027",
+     "name": "Regenhülle Rucksack",
+     "description": "Regenhülle für 30–50 Liter.",
+     "regular_price": "22.90",
+     "price": "22.90",
+     "categories": [
+      {
+       "id": 24,
+       "name": "accessories",
+       "slug": "accessories"
+      }
+     ],
+     "stock_quantity": 7,
+     "meta_data": [
+      {
+       "id": 543,
+       "key": "_name_en",
+       "value": "Backpack Rain Cover"
+      },
+      {
+       "id": 544,
+       "key": "_description_en",
+       "value": "Rain cover for 30–50 litres."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-ACC-029": {
+   "status": 200,
+   "body": [
+    {
+     "id": 38,
+     "sku": "BO-ACC-029",
+     "name": "Thermobecher",
+     "description": "Doppelwandiger Becher.",
+     "regular_price": "18.90",
+     "price": "18.90",
+     "categories": [
+      {
+       "id": 24,
+       "name": "accessories",
+       "slug": "accessories"
+      }
+     ],
+     "stock_quantity": 21,
+     "meta_data": [
+      {
+       "id": 583,
+       "key": "_name_en",
+       "value": "Thermo Mug"
+      },
+      {
+       "id": 584,
+       "key": "_description_en",
+       "value": "Double-walled mug."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-ACC-030": {
+   "status": 200,
+   "body": [
+    {
+     "id": 39,
+     "sku": "BO-ACC-030",
+     "name": "Sitzkissen",
+     "description": "Faltbares Sitzkissen.",
+     "regular_price": "12.90",
+     "price": "12.90",
+     "categories": [
+      {
+       "id": 24,
+       "name": "accessories",
+       "slug": "accessories"
+      }
+     ],
+     "stock_quantity": 28,
+     "meta_data": [
+      {
+       "id": 603,
+       "key": "_name_en",
+       "value": "Sit Pad"
+      },
+      {
+       "id": 604,
+       "key": "_description_en",
+       "value": "Foldable sit pad."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-BOOT-011": {
+   "status": 200,
+   "body": [
+    {
+     "id": 20,
+     "sku": "BO-BOOT-011",
+     "name": "Wanderschuh Trail GTX",
+     "description": "Wasserdichter Wanderschuh mit Membran.",
+     "regular_price": "139.00",
+     "price": "139.00",
+     "categories": [
+      {
+       "id": 20,
+       "name": "boots",
+       "slug": "boots"
+      }
+     ],
+     "stock_quantity": 15,
+     "meta_data": [
+      {
+       "id": 223,
+       "key": "_name_en",
+       "value": "Trail GTX Hiking Boot"
+      },
+      {
+       "id": 224,
+       "key": "_description_en",
+       "value": "Waterproof hiking boot with a membrane."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-BOOT-012": {
+   "status": 200,
+   "body": [
+    {
+     "id": 21,
+     "sku": "BO-BOOT-012",
+     "name": "Bergstiefel Fels",
+     "description": "Steigeisenfester Bergstiefel.",
+     "regular_price": "149.00",
+     "price": "149.00",
+     "categories": [
+      {
+       "id": 20,
+       "name": "boots",
+       "slug": "boots"
+      }
+     ],
+     "stock_quantity": 22,
+     "meta_data": [
+      {
+       "id": 243,
+       "key": "_name_en",
+       "value": "Rock Mountain Boot"
+      },
+      {
+       "id": 244,
+       "key": "_description_en",
+       "value": "Crampon-compatible mountain boot."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-BOOT-013": {
+   "status": 200,
+   "body": [
+    {
+     "id": 22,
+     "sku": "BO-BOOT-013",
+     "name": "Trailrunner Leicht",
+     "description": "Leichter Trailrunning-Schuh.",
+     "regular_price": "129.00",
+     "price": "129.00",
+     "categories": [
+      {
+       "id": 20,
+       "name": "boots",
+       "slug": "boots"
+      }
+     ],
+     "stock_quantity": 29,
+     "meta_data": [
+      {
+       "id": 263,
+       "key": "_name_en",
+       "value": "Light Trail Runner"
+      },
+      {
+       "id": 264,
+       "key": "_description_en",
+       "value": "Lightweight trail running shoe."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-JACK-006": {
+   "status": 200,
+   "body": [
+    {
+     "id": 15,
+     "sku": "BO-JACK-006",
+     "name": "Hardshelljacke Sturm",
+     "description": "Wasserdichte Jacke mit Kapuze.",
+     "regular_price": "119.00",
+     "price": "119.00",
+     "categories": [
+      {
+       "id": 18,
+       "name": "jackets",
+       "slug": "jackets"
+      }
+     ],
+     "stock_quantity": 10,
+     "meta_data": [
+      {
+       "id": 123,
+       "key": "_name_en",
+       "value": "Storm Hardshell Jacket"
+      },
+      {
+       "id": 124,
+       "key": "_description_en",
+       "value": "Waterproof jacket with hood."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-JACK-007": {
+   "status": 200,
+   "body": [
+    {
+     "id": 16,
+     "sku": "BO-JACK-007",
+     "name": "Fleecejacke Wald",
+     "description": "Warme Fleecejacke aus recyceltem Polyester.",
+     "regular_price": "80.00",
+     "price": "80.00",
+     "categories": [
+      {
+       "id": 18,
+       "name": "jackets",
+       "slug": "jackets"
+      }
+     ],
+     "stock_quantity": 17,
+     "meta_data": [
+      {
+       "id": 143,
+       "key": "_name_en",
+       "value": "Forest Fleece Jacket"
+      },
+      {
+       "id": 144,
+       "key": "_description_en",
+       "value": "Warm fleece jacket made of recycled polyester."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-LAMP-024": {
+   "status": 200,
+   "body": [
+    {
+     "id": 33,
+     "sku": "BO-LAMP-024",
+     "name": "Stirnlampe 400",
+     "description": "Stirnlampe mit 400 Lumen.",
+     "regular_price": "24.90",
+     "price": "24.90",
+     "categories": [
+      {
+       "id": 25,
+       "name": "lamps",
+       "slug": "lamps"
+      }
+     ],
+     "stock_quantity": 0,
+     "meta_data": [
+      {
+       "id": 483,
+       "key": "_name_en",
+       "value": "Headlamp 400"
+      },
+      {
+       "id": 484,
+       "key": "_description_en",
+       "value": "400-lumen headlamp."
+      }
+     ],
+     "stock_status": "outofstock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-LAMP-028": {
+   "status": 200,
+   "body": [
+    {
+     "id": 37,
+     "sku": "BO-LAMP-028",
+     "name": "Campinglaterne",
+     "description": "Akku-Laterne.",
+     "regular_price": "32.90",
+     "price": "32.90",
+     "categories": [
+      {
+       "id": 25,
+       "name": "lamps",
+       "slug": "lamps"
+      }
+     ],
+     "stock_quantity": 14,
+     "meta_data": [
+      {
+       "id": 563,
+       "key": "_name_en",
+       "value": "Camping Lantern"
+      },
+      {
+       "id": 564,
+       "key": "_description_en",
+       "value": "Rechargeable lantern."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-MAT-014": {
+   "status": 200,
+   "body": [
+    {
+     "id": 23,
+     "sku": "BO-MAT-014",
+     "name": "Isomatte Komfort",
+     "description": "Selbstaufblasende Isomatte.",
+     "regular_price": "49.90",
+     "price": "49.90",
+     "categories": [
+      {
+       "id": 21,
+       "name": "mats",
+       "slug": "mats"
+      }
+     ],
+     "stock_quantity": 6,
+     "meta_data": [
+      {
+       "id": 283,
+       "key": "_name_en",
+       "value": "Comfort Sleeping Mat"
+      },
+      {
+       "id": 284,
+       "key": "_description_en",
+       "value": "Self-inflating sleeping mat."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-MAT-015": {
+   "status": 200,
+   "body": [
+    {
+     "id": 24,
+     "sku": "BO-MAT-015",
+     "name": "Isomatte Ultraleicht",
+     "description": "Ultraleichte Isomatte, 380 g.",
+     "regular_price": "64.90",
+     "price": "64.90",
+     "categories": [
+      {
+       "id": 21,
+       "name": "mats",
+       "slug": "mats"
+      }
+     ],
+     "stock_quantity": 13,
+     "meta_data": [
+      {
+       "id": 303,
+       "key": "_name_en",
+       "value": "Ultralight Sleeping Mat"
+      },
+      {
+       "id": 304,
+       "key": "_description_en",
+       "value": "Ultralight sleeping mat, 380 g."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-PACK-008": {
+   "status": 200,
+   "body": [
+    {
+     "id": 17,
+     "sku": "BO-PACK-008",
+     "name": "Rucksack Tour 45L",
+     "description": "Trekkingrucksack mit 45 Litern.",
+     "regular_price": "89.00",
+     "price": "89.00",
+     "categories": [
+      {
+       "id": 19,
+       "name": "packs",
+       "slug": "packs"
+      }
+     ],
+     "stock_quantity": 24,
+     "meta_data": [
+      {
+       "id": 163,
+       "key": "_name_en",
+       "value": "Tour Backpack 45L"
+      },
+      {
+       "id": 164,
+       "key": "_description_en",
+       "value": "45-litre trekking backpack."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-PACK-009": {
+   "status": 200,
+   "body": [
+    {
+     "id": 18,
+     "sku": "BO-PACK-009",
+     "name": "Rucksack Tag 25L",
+     "description": "Tagesrucksack mit 25 Litern.",
+     "regular_price": "69.00",
+     "price": "69.00",
+     "categories": [
+      {
+       "id": 19,
+       "name": "packs",
+       "slug": "packs"
+      }
+     ],
+     "stock_quantity": 31,
+     "meta_data": [
+      {
+       "id": 183,
+       "key": "_name_en",
+       "value": "Day Backpack 25L"
+      },
+      {
+       "id": 184,
+       "key": "_description_en",
+       "value": "25-litre day backpack."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-PACK-010": {
+   "status": 200,
+   "body": [
+    {
+     "id": 19,
+     "sku": "BO-PACK-010",
+     "name": "Rucksack Kids 15L",
+     "description": "Kinderrucksack mit 15 Litern.",
+     "regular_price": "54.90",
+     "price": "54.90",
+     "categories": [
+      {
+       "id": 19,
+       "name": "packs",
+       "slug": "packs"
+      }
+     ],
+     "stock_quantity": 8,
+     "meta_data": [
+      {
+       "id": 203,
+       "key": "_name_en",
+       "value": "Kids Backpack 15L"
+      },
+      {
+       "id": 204,
+       "key": "_description_en",
+       "value": "15-litre kids backpack."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-POLE-016": {
+   "status": 200,
+   "body": [
+    {
+     "id": 25,
+     "sku": "BO-POLE-016",
+     "name": "Trekkingstöcke Carbon",
+     "description": "Leichte Carbonstöcke, Paar.",
+     "regular_price": "59.90",
+     "price": "59.90",
+     "categories": [
+      {
+       "id": 22,
+       "name": "poles",
+       "slug": "poles"
+      }
+     ],
+     "stock_quantity": 20,
+     "meta_data": [
+      {
+       "id": 323,
+       "key": "_name_en",
+       "value": "Carbon Trekking Poles"
+      },
+      {
+       "id": 324,
+       "key": "_description_en",
+       "value": "Light carbon poles, pair."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-POLE-017": {
+   "status": 200,
+   "body": [
+    {
+     "id": 26,
+     "sku": "BO-POLE-017",
+     "name": "Trekkingstöcke Alu",
+     "description": "Robuste Alustöcke, Paar.",
+     "regular_price": "39.90",
+     "price": "39.90",
+     "categories": [
+      {
+       "id": 22,
+       "name": "poles",
+       "slug": "poles"
+      }
+     ],
+     "stock_quantity": 27,
+     "meta_data": [
+      {
+       "id": 343,
+       "key": "_name_en",
+       "value": "Aluminium Trekking Poles"
+      },
+      {
+       "id": 344,
+       "key": "_description_en",
+       "value": "Sturdy aluminium poles, pair."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-SLEEP-004": {
+   "status": 200,
+   "body": [
+    {
+     "id": 13,
+     "sku": "BO-SLEEP-004",
+     "name": "Schlafsack Daune -5",
+     "description": "Daunenschlafsack, Komfort bis -5 Grad.",
+     "regular_price": "79.00",
+     "price": "79.00",
+     "categories": [
+      {
+       "id": 17,
+       "name": "sleeping",
+       "slug": "sleeping"
+      }
+     ],
+     "stock_quantity": 26,
+     "meta_data": [
+      {
+       "id": 83,
+       "key": "_name_en",
+       "value": "Down Sleeping Bag -5"
+      },
+      {
+       "id": 84,
+       "key": "_description_en",
+       "value": "Down sleeping bag, comfort to -5 degrees."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-SLEEP-005": {
+   "status": 200,
+   "body": [
+    {
+     "id": 14,
+     "sku": "BO-SLEEP-005",
+     "name": "Schlafsack Winter -15",
+     "description": "Winterschlafsack, Komfort bis -15 Grad.",
+     "regular_price": "99.00",
+     "price": "99.00",
+     "categories": [
+      {
+       "id": 17,
+       "name": "sleeping",
+       "slug": "sleeping"
+      }
+     ],
+     "stock_quantity": 33,
+     "meta_data": [
+      {
+       "id": 103,
+       "key": "_name_en",
+       "value": "Winter Sleeping Bag -15"
+      },
+      {
+       "id": 104,
+       "key": "_description_en",
+       "value": "Winter sleeping bag, comfort to -15 degrees."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-STOVE-018": {
+   "status": 200,
+   "body": [
+    {
+     "id": 27,
+     "sku": "BO-STOVE-018",
+     "name": "Gaskocher Mini",
+     "description": "Kompakter Gaskocher.",
+     "regular_price": "34.90",
+     "price": "34.90",
+     "categories": [
+      {
+       "id": 23,
+       "name": "stoves",
+       "slug": "stoves"
+      }
+     ],
+     "stock_quantity": 34,
+     "meta_data": [
+      {
+       "id": 363,
+       "key": "_name_en",
+       "value": "Mini Gas Stove"
+      },
+      {
+       "id": 364,
+       "key": "_description_en",
+       "value": "Compact gas stove."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-STOVE-019": {
+   "status": 200,
+   "body": [
+    {
+     "id": 28,
+     "sku": "BO-STOVE-019",
+     "name": "Kochset Duo",
+     "description": "Kochset für 2 Personen.",
+     "regular_price": "45.00",
+     "price": "45.00",
+     "categories": [
+      {
+       "id": 23,
+       "name": "stoves",
+       "slug": "stoves"
+      }
+     ],
+     "stock_quantity": 11,
+     "meta_data": [
+      {
+       "id": 383,
+       "key": "_name_en",
+       "value": "Duo Cook Set"
+      },
+      {
+       "id": 384,
+       "key": "_description_en",
+       "value": "Cook set for 2 people."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-STOVE-020": {
+   "status": 200,
+   "body": [
+    {
+     "id": 29,
+     "sku": "BO-STOVE-020",
+     "name": "Benzinkocher Expedition",
+     "description": "Mehrstoffkocher für Expeditionen.",
+     "regular_price": "64.90",
+     "price": "64.90",
+     "categories": [
+      {
+       "id": 23,
+       "name": "stoves",
+       "slug": "stoves"
+      }
+     ],
+     "stock_quantity": 18,
+     "meta_data": [
+      {
+       "id": 403,
+       "key": "_name_en",
+       "value": "Expedition Multi-Fuel Stove"
+      },
+      {
+       "id": 404,
+       "key": "_description_en",
+       "value": "Multi-fuel stove for expeditions."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-TENT-001": {
+   "status": 200,
+   "body": [
+    {
+     "id": 10,
+     "sku": "BO-TENT-001",
+     "name": "Familienzelt Weite 4P",
+     "description": "Geräumiges Zelt für 4 Personen mit zwei Apsiden.",
+     "regular_price": "199.00",
+     "price": "199.00",
+     "categories": [
+      {
+       "id": 16,
+       "name": "tents",
+       "slug": "tents"
+      }
+     ],
+     "stock_quantity": 5,
+     "meta_data": [
+      {
+       "id": 23,
+       "key": "_name_en",
+       "value": "Family Tent Wide 4P"
+      },
+      {
+       "id": 24,
+       "key": "_description_en",
+       "value": "Spacious tent for 4 people with two vestibules."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-TENT-002": {
+   "status": 200,
+   "body": [
+    {
+     "id": 11,
+     "sku": "BO-TENT-002",
+     "name": "Trekkingzelt Alpin 2P",
+     "description": "Leichtes Zelt für 2 Personen, 2,1 kg.",
+     "regular_price": "129.90",
+     "price": "129.90",
+     "categories": [
+      {
+       "id": 16,
+       "name": "tents",
+       "slug": "tents"
+      }
+     ],
+     "stock_quantity": 12,
+     "meta_data": [
+      {
+       "id": 43,
+       "key": "_name_en",
+       "value": "Alpine Trekking Tent 2P"
+      },
+      {
+       "id": 44,
+       "key": "_description_en",
+       "value": "Lightweight tent for 2 people, 2.1 kg."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-TENT-003": {
+   "status": 200,
+   "body": [
+    {
+     "id": 12,
+     "sku": "BO-TENT-003",
+     "name": "Expeditionszelt Gipfel 3P",
+     "description": "Sturmfestes Zelt für 3 Personen.",
+     "regular_price": "249.00",
+     "price": "249.00",
+     "categories": [
+      {
+       "id": 16,
+       "name": "tents",
+       "slug": "tents"
+      }
+     ],
+     "stock_quantity": 19,
+     "meta_data": [
+      {
+       "id": 63,
+       "key": "_name_en",
+       "value": "Summit Expedition Tent 3P"
+      },
+      {
+       "id": 64,
+       "key": "_description_en",
+       "value": "Storm-proof tent for 3 people."
+      }
+     ],
+     "stock_status": "instock"
+    }
+   ]
+  },
+  "GET /wp-json/wc/v3/products?_fields=id%2Csku%2Cname%2Cdescription%2Cregular_price%2Cprice%2Ccategories%2Cstock_status%2Cstock_quantity%2Cmeta_data&context=edit&sku=BO-TENT-999": {
+   "status": 200,
+   "body": []
+  }
+ }
+}

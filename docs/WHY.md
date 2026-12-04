@@ -36,6 +36,7 @@ their AI handles on its own.
 ## What those platforms do better
 - **Autonomous resolution.** They can close routine tickets without anyone looking; this project never does.
 - **Maintained integrations.** Gorgias connects to the shop platforms out of the box. Here the shop data comes from
-  synthetic fixtures today, and a WooCommerce adapter is in progress; anything else would need to be built.
+  synthetic fixtures by default; a read-only WooCommerce client exists but has been tested only against a local
+  Docker store, not a real shop; anything else would need to be built.
 - **No hosting.** They are hosted services with support. This project has to be run and updated by you or someone
   you pay.

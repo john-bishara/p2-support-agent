@@ -292,3 +292,29 @@ def test_a_non_utf8_export_names_the_file_and_says_to_save_it_as_utf8(tmp_path: 
     latin1.write_bytes("ticket_id,body\n1,Rückgabe bitte\n".encode("latin-1"))
     with pytest.raises(ValueError, match=r"legacy\.csv .*save it as UTF-8"):
         backtest.read_export(latin1)
+
+
+def test_the_shop_label_follows_the_configured_backend() -> None:
+    fixtures = backtest.shop_label(Settings(shop_backend="fixtures"))
+    assert "fixtures/orders.json" in fixtures and "WooCommerce store at" not in fixtures
+    woo = backtest.shop_label(Settings(shop_backend="woocommerce", woo_base_url="https://shop.example.com/",
+                                       woo_consumer_key="ck_label"))
+    assert "the WooCommerce store at shop.example.com" in woo and "fixtures/orders.json" not in woo
+    assert "ck_label" not in woo  # the report never shows the key
+    for label in (fixtures, woo):
+        assert "edit config/policy.yaml for your shop first" in label
+
+
+def test_a_woocommerce_backtest_says_it_read_the_store(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from test_shop_contract import recorded_woo
+
+    from support_agent import pipeline
+
+    monkeypatch.setattr(pipeline, "build_shop_client", lambda _settings: recorded_woo())
+    settings = _settings(tmp_path).with_overrides(shop_backend="woocommerce", woo_base_url="http://localhost:8088")
+    out = tmp_path / "woo.html"
+    summary = backtest.generate(SAMPLE_CSV, out, settings)
+    html = unescape(out.read_text(encoding="utf-8"))
+    assert "order data: the WooCommerce store at localhost:8088" in html and "fixtures/orders.json" not in html
+    fixture_run = backtest.generate(SAMPLE_CSV, tmp_path / "fix.html", _settings(tmp_path))
+    assert summary == fixture_run  # the replayed store gives the fixture shop's answers
