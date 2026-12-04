@@ -109,7 +109,9 @@ def reply_approval_refusal(message: dict[str, Any], role: str, store: ApprovalSt
     # (review finding 2).
     needed = policy_guard.required_role(reply, actions, store.policy)
     if store.role_rank(role) < store.policy.roles[needed]:
-        return Refusal(403, f"this reply states an amount above the €{store.policy.refund_cap_eur:.0f} cap: "
+        cap = store.policy.refund_cap_eur
+        shown = f"{cap:.0f}" if cap == cap.to_integral_value() else f"{cap:.2f}"  # €50, or €49.99: never rounded
+        return Refusal(403, f"this reply states an amount above the €{shown} cap: "
                             "supervisor required",
                        {"message_id": message["id"], "role": role, "required_role": "supervisor"})
     # A reply that talks about a refund must not go out while its refund request is undecided, or after it was

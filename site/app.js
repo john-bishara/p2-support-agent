@@ -67,8 +67,14 @@ function startFlow(f) {
 }
 
 function act(action, args, okText) {
-  const out = JSON.parse(demo.call(flow, action, JSON.stringify(args)));
-  states[flow] = out.state;
+  let out;
+  try {
+    out = JSON.parse(demo.call(flow, action, JSON.stringify(args)));
+  } catch (err) {
+    flash(`Something went wrong in the checks: ${err && err.message ? err.message.split("\n").pop() : err}`, true);
+    return null;
+  }
+  if (out.state) states[flow] = out.state;
   if (out.result && out.result.ok === false) flash(`Refused: ${out.result.error}`, true);
   else flash(okText);
   render();

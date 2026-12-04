@@ -192,7 +192,26 @@ def build_engine_zip(out: Path) -> dict[str, str]:
     return hashes
 
 
+def safe_output_dir(out: Path) -> Path:
+    """The build deletes its output folder first, so the folder must be inside the repository, must not be the
+    repository, site/ (the sources), inside site/ or an ancestor of either, and if it exists it must be an earlier
+    build (it has the build's manifest.json)."""
+    resolved, root, sources = out.resolve(), ROOT.resolve(), SITE_SRC.resolve()
+    reasons = []
+    if root not in resolved.parents:
+        reasons.append("it is not inside the repository")
+    if resolved in (root, sources) or resolved in root.parents or resolved in sources.parents \
+            or sources in resolved.parents:
+        reasons.append("it is the repository, site/ or contains them")
+    if resolved.exists() and not (resolved / "manifest.json").is_file():
+        reasons.append("it exists and is not an earlier build")
+    if reasons:
+        raise SystemExit(f"refusing to build into {out}: {'; '.join(reasons)}. Use a folder such as _site.")
+    return resolved
+
+
 def main(out: Path) -> int:
+    out = safe_output_dir(out)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)

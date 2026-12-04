@@ -241,6 +241,9 @@ def start(data_json: str, flow: str) -> str:
     data = json.loads(data_json)
     desk = Desk(policy_from_dict(data["policy"]), data["known_names"], flow)
     desk.ingest(data["tickets"], data["replays"][flow])
+    old = _DESKS.get(flow)
+    if old is not None:
+        old.db.close()
     _DESKS[flow] = desk
     return _dump(desk.state())
 
@@ -272,9 +275,11 @@ def _checked_args(desk: Desk, action: str, args_json: str) -> dict[str, Any]:
         return {"refusal": _refuse(404, "unknown message id")}
     if "approval_id" in args:
         value = args["approval_id"]
-        if isinstance(value, bool) or not isinstance(value, int | str) or not str(value).isdigit():
+        text = str(value) if isinstance(value, int | str) and not isinstance(value, bool) else ""
+        # ASCII digits only ("²".isdigit() is true) and below SQLite's integer limit.
+        if not (text.isascii() and text.isdigit()) or int(text) >= 2**63:
             return {"refusal": _refuse(400, "approval id must be a whole number")}
-        args["approval_id"] = int(value)
+        args["approval_id"] = int(text)
     for name in ("role", "reply"):
         if name in args and not isinstance(args[name], str):
             return {"refusal": _refuse(400, f"{name} must be text")}
@@ -293,7 +298,10 @@ def call(flow: str, action: str, args_json: str) -> str:
                 "reject_reply": lambda: desk.reject_reply(args["message_id"], args["role"]),
                 "approve_request": lambda: desk.approve_request(args["approval_id"], args["role"]),
                 "reject_request": lambda: desk.reject_request(args["approval_id"], args["role"])}
-    result = handlers[action]()
+    try:
+        result = handlers[action]()
+    except Exception as exc:  # the page shows a message, never a Python traceback
+        result = _refuse(500, f"unexpected error ({type(exc).__name__})")
     return _dump({"result": result, "state": desk.state()})
 
 

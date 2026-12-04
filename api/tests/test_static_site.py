@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -69,10 +70,12 @@ def corpus(tmp_path_factory: pytest.TempPathFactory) -> dict[str, dict[str, Any]
 
 
 @pytest.fixture(scope="module")
-def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    out = tmp_path_factory.mktemp("site") / "_site"
+def site() -> Iterator[Path]:
+    """Built inside the repository's ignored .cache/ folder: the build refuses to delete anything outside it."""
+    out = build_site.ROOT / ".cache" / f"test-site-{os.getpid()}"
     build_site.main(out)
-    return out
+    yield out
+    shutil.rmtree(out, ignore_errors=True)
 
 
 def _cpython(data: dict[str, Any], flow: str, steps: list[Any] = ()) -> dict[str, Any]:  # type: ignore[assignment]
@@ -350,6 +353,10 @@ def test_bad_calls_get_a_clear_error_instead_of_an_exception() -> None:
              ("edit_reply", {"message_id": None, "reply": "x"}, 404, "unknown message id"),
              ("approve_request", {"approval_id": "abc", "role": "agent"}, 400, "approval id must be a whole number"),
              ("reject_request", {"approval_id": 1.5, "role": "agent"}, 400, "approval id must be a whole number"),
+             ("approve_request", {"approval_id": "²", "role": "agent"}, 400, "approval id must be a whole number"),
+             ("approve_request", {"approval_id": 10**20, "role": "agent"}, 400, "approval id must be a whole number"),
+             ("reject_request", {"approval_id": str(2**63), "role": "agent"}, 400,
+              "approval id must be a whole number"),
              ("approve_request", {"approval_id": 999, "role": "agent"}, 404, "approval request not found"),
              ("delete_everything", {}, 400, "unknown action"),
              ("approve_reply", {"message_id": "msg-001"}, 400, "missing argument: role")]
@@ -361,6 +368,60 @@ def test_bad_calls_get_a_clear_error_instead_of_an_exception() -> None:
     assert bad_json["result"]["status_code"] == 400
     no_desk = json.loads(browser_demo.call("nope", "approve_reply", "{}"))
     assert no_desk == {"result": {"ok": False, "status_code": 400, "error": "unknown mode"}, "state": None}
+
+
+def test_an_unexpected_error_in_a_handler_becomes_a_500_result(monkeypatch: pytest.MonkeyPatch) -> None:
+    data = json.loads(json.dumps(build_site.site_data(), default=str))
+    browser_demo.start(json.dumps(data), "pipeline")
+
+    def boom(self: browser_demo.Desk, message_id: str, role: str) -> dict[str, Any]:
+        raise RuntimeError("disk full")
+    monkeypatch.setattr(browser_demo.Desk, "approve_reply", boom)
+    out = json.loads(browser_demo.call("pipeline", "approve_reply", json.dumps({"message_id": "msg-001",
+                                                                                "role": "agent"})))
+    assert out["result"] == {"ok": False, "status_code": 500, "error": "unexpected error (RuntimeError)"}
+    assert out["state"] is not None
+    js = (SITE / "app.js").read_text(encoding="utf-8")
+    act = js.split("function act(", 1)[1].split("\n}\n", 1)[0]
+    assert "try {" in act and "catch (err)" in act and "flash(" in act.split("catch (err)", 1)[1]
+
+
+def test_start_closes_the_previous_desks_database() -> None:
+    data = json.dumps(build_site.site_data(), default=str)
+    browser_demo.start(data, "pipeline")
+    old = browser_demo._DESKS["pipeline"]
+    browser_demo.start(data, "pipeline")
+    assert browser_demo._DESKS["pipeline"] is not old
+    with pytest.raises(Exception, match="closed"):
+        old.db.query("SELECT 1")
+
+
+def test_build_refuses_to_delete_anything_but_a_build_folder_inside_the_repository(tmp_path: Path) -> None:
+    root = build_site.ROOT
+    for bad in (root, root.parent, root / "site", root / "site" / "x", root / "api", tmp_path / "out",
+                Path(root.anchor)):
+        with pytest.raises(SystemExit, match="refusing"):
+            build_site.safe_output_dir(bad)
+    for good in (root / "_site", root / ".cache" / "test-site"):
+        assert build_site.safe_output_dir(good) == good.resolve()
+    with pytest.raises(SystemExit, match="refusing"):
+        build_site.main(tmp_path / "elsewhere")
+
+
+def test_the_refund_cap_message_shows_the_exact_cap() -> None:
+    from decimal import Decimal
+    from types import SimpleNamespace
+
+    from support_agent import review
+
+    for cap, shown in ((Decimal("50.00"), "€50 cap"), (Decimal("49.99"), "€49.99 cap"),
+                       (Decimal("50.5"), "€50.50 cap")):
+        policy = SimpleNamespace(refund_cap_eur=cap, roles={"agent": 1, "supervisor": 2})
+        store = SimpleNamespace(policy=policy, role_rank=lambda role: policy.roles[role])
+        message = {"id": "m", "status": "ready_to_approve",
+                   "draft": {"reply": "We refund € 60,00 for order #1001.", "actions": []}}
+        refusal = review.reply_approval_refusal(message, "agent", store)  # type: ignore[arg-type]
+        assert refusal is not None and refusal.status_code == 403 and shown in refusal.message, (cap, refusal)
 
 
 def test_serve_site_sends_javascript_and_wasm_with_the_right_types() -> None:
