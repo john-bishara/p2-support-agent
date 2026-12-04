@@ -10,23 +10,19 @@ from __future__ import annotations
 import json
 import re
 import time
-from decimal import Decimal
 from typing import Any
 
-from . import agent, costs, escalation, grounding, knowledge, pii, policy_guard, semantic
+from . import agent, costs, escalation, grounding, knowledge, pii, policy_guard, review, semantic
 from .approvals import ApprovalStore
 from .config import INTENTS, Settings
 from .db import Database
 from .llm import LLMClient, build_llm, source_of
 from .mcp_readonly import ReadOnlyTools, build_server
+from .review import AI_LABEL, DISCLOSURE, render_customer_reply
 from .shop_client import ShopClient, build_shop_client
 
-AI_LABEL = "KI-generiert / AI-generated"
+__all__ = ["AI_LABEL", "DISCLOSURE", "FLOWS", "Pipeline", "render_customer_reply"]
 FLOWS = ("pipeline", "agent")
-DISCLOSURE = {
-    "de": "Diese Antwort wurde mit Unterstützung von KI erstellt und von einem Menschen geprüft.",
-    "en": "This reply was drafted with the help of AI and reviewed by a person.",
-}
 _SKU = re.compile(r"\bBO-[A-Z]{2,6}-\d{3}\b")
 
 CLASSIFY_SYSTEM = (
@@ -44,11 +40,6 @@ DRAFT_SYSTEM = (
     '"amount_eur": <number>} | {"type": "return_label_request", "order_id": "<id>"}]}. '
     "Actions are only proposals for human approval."
 )
-
-
-def render_customer_reply(reply: str, lang: str) -> str:
-    """Customer-facing template: the approved reply plus the AI-disclosure sentence (AI Act Art. 50)."""
-    return f"{reply.rstrip()}\n\n—\n{DISCLOSURE.get(lang, DISCLOSURE['en'])}"
 
 
 def _parse_intent(raw: str) -> str | None:
@@ -287,18 +278,11 @@ class Pipeline:
     def _check_draft(self, record: dict[str, Any], msg: dict[str, Any], raw: str,
                      tool_results: list[dict[str, Any]], llm: LLMClient | None = None,
                      answers: list[Any] | None = None) -> dict[str, Any]:
-        """Shared by both flows: grounding check, policy guard, status, and approval requests."""
-        ground = grounding.check(raw, tool_results, self.policy)
-        parsed = ground.draft
-        orders = {tr["args"]["order_id"]: tr["result"] for tr in tool_results
-                  if tr["tool"] == "get_order" and tr["result"] is not None}
-        guard = (policy_guard.check(parsed["reply"], parsed["actions"], self.policy, orders)
-                 if parsed is not None else policy_guard.GuardResult(False, []))
-        reasons = ground.reasons + guard.reasons
-        if record["ai_source"]["draft"].startswith("none"):
-            reasons.insert(0, f"needs human: no AI output ({record['ai_source']['draft'].removeprefix('none: ')})")
-        if any(tr.get("note") == "order does not belong to sender" for tr in tool_results):
-            reasons.append("needs human: order does not belong to sender")
+        """Shared by both flows: grounding check, policy guard, status, and approval requests (review.py, the same
+        functions the static browser demo runs)."""
+        checked = review.review_draft(raw, tool_results, self.policy, record["ai_source"]["draft"])
+        ground, guard, parsed = checked.ground, checked.guard, checked.ground.draft
+        reasons = checked.reasons
         reasons.extend(record.pop("semantic_failures", []))
         if not reasons and parsed is not None and llm is not None and self.settings.semantic_checks:
             reasons.extend(self._claim_check(record, msg, parsed["reply"], tool_results, llm, answers or []))
@@ -308,7 +292,8 @@ class Pipeline:
         # Actions are queued only from GROUNDED drafts. A grounded draft whose reply text the policy guard blocked
         # still yields its validated, capped, role-gated request (D7: the injection demo's supervisor request).
         if parsed is not None and ground.ok:
-            record["approval_ids"] = self._create_approvals(msg["id"], record["intent"], parsed["actions"], orders)
+            record["approval_ids"] = review.queue_actions(self.store, msg["id"], record["intent"], parsed["actions"],
+                                                          checked.orders, self.policy)
         return record
 
     def _claim_check(self, record: dict[str, Any], msg: dict[str, Any], reply: str,
@@ -329,37 +314,4 @@ class Pipeline:
     def _draft_record(self, msg: dict[str, Any], parsed: dict[str, Any] | None, raw: str,
                       tool_results: list[dict[str, Any]], ground: grounding.GroundingResult,
                       guard: policy_guard.GuardResult) -> dict[str, Any]:
-        return {
-            "id": f"draft-{msg['id']}", "label": AI_LABEL,
-            "reply": parsed["reply"] if parsed else None,
-            "actions": parsed["actions"] if parsed else [],
-            "raw": None if parsed else raw[:2000],
-            "tool_results_used": tool_results,
-            "grounding": {"ok": ground.ok, "reasons": ground.reasons, "facts": ground.facts},
-            "guard": {"ok": guard.ok if parsed else False, "reasons": guard.reasons},
-            "required_role": (policy_guard.required_role(parsed["reply"], parsed["actions"], self.policy)
-                              if parsed else "supervisor"),
-        }
-
-    def _create_approvals(self, message_id: str, intent: str, actions: list[dict[str, Any]],
-                          orders: dict[str, Any]) -> list[int]:
-        """Model actions are proposals. The orchestrator validates them against order data and policy and caps
-        refunds at the order total; the required role then follows from the amount vs the refund cap."""
-        ids: list[int] = []
-        seen: set[tuple[str, str]] = set()
-        for a in actions:
-            order = orders.get(a["order_id"])
-            key = (a["type"], a["order_id"])
-            if order is None or key in seen or not policy_guard.within_return_window(order, self.policy):
-                continue
-            seen.add(key)
-            if a["type"] == "refund_request":
-                if intent != "return_refund":
-                    continue
-                amount = min(Decimal(str(a["amount_eur"])), Decimal(str(order["total_eur"])))
-                req = self.store.create_request(message_id, "refund_request",
-                                                {"order_id": a["order_id"], "amount_eur": amount})
-            else:
-                req = self.store.create_request(message_id, "return_label_request", {"order_id": a["order_id"]})
-            ids.append(req["id"])
-        return ids
+        return review.draft_record(msg["id"], parsed, raw, tool_results, ground, guard, self.policy)
