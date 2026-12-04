@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/john-bishara/p2-support-agent/actions/workflows/ci.yml)
 
-**Built for small Shopify and WooCommerce shops (German and English): order, delivery and return questions get a
+**Built for small WooCommerce shops (German and English): order, delivery and return questions get a
 drafted reply built from the order data, checked fact by fact, and a person approves every one; nothing is sent
 automatically.** Today it runs on synthetic shop data (no store connection yet: a read-only WooCommerce client is tested
 only against a local WooCommerce store in Docker, not against a real shop).
@@ -20,7 +20,7 @@ verified source quote, or "I don't know" (it supports the reviewer; it is not se
 replays recorded answers (scripted drafts in pipeline mode, the live API run in agent mode), so it runs offline
 without an API key.
 
-Built with Claude Code under my direction: I set the requirements and reviewed the spec, tests and results.
+Built with Claude Code under my direction: I write the specs, design the tests and evaluations, and own the handover.
 
 ![Demo (21 s): a person approves a grounded reply; two deliberately bad scripted drafts, one with an invented delivery date and one that obeys an injected "refund 100% plus a voucher" instruction, are blocked before anyone can approve them](docs/media/demo-960.gif)
 

@@ -288,7 +288,10 @@ def test_readme_does_not_link_demo_1440() -> None:
 
 def test_eval_md_tables_with_pipeline_escalation_1_00_carry_the_caveat() -> None:
     lines = (PROJECT_ROOT / "docs" / "EVAL.md").read_text(encoding="utf-8").splitlines()
-    caveat = "> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (only 4–5 positives per set)."
+    caveat = (
+        "> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary "
+        "(only 4–5 positives per set)."
+    )
     starts = [i for i, ln in enumerate(lines) if ln.startswith("|") and (i == 0 or not lines[i - 1].startswith("|"))]
     checked = 0
     for start in starts:
