@@ -47,8 +47,8 @@ of each ticket. A test runs every recorded ticket (40 inbox, 30 held-out, 8 inje
 modes) through the browser engine in CPython and in Pyodide, and requires the pipeline's own status, reasons,
 evidence, roles and approval queue, identical in both (`api/tests/test_static_site.py`, in CI). Pyodide is a pinned
 release, checked against its published checksum and served from the same site; a Content-Security-Policy lets the
-page load only its own files. The first view is about 170 KB; the checks (Pyodide and the modules, about 13.6 MB,
-about 6.5 MB compressed) load in the background.
+page load only its own files. The first view is about 170 KB (30 KB gzipped); the checks (Pyodide and the modules, about 13.6 MB,
+about 6.4 MB gzipped) load in the background.
 
 ## Quickstart
 With Docker Desktop:

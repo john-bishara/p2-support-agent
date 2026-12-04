@@ -21,6 +21,7 @@ import shutil
 import sys
 import tarfile
 import tempfile
+import time
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -117,8 +118,15 @@ def pyodide_tarball() -> bytes:
     path = CACHE / f"pyodide-{PYODIDE_VERSION}.tgz"
     if not path.exists():
         CACHE.mkdir(exist_ok=True)
-        with urllib.request.urlopen(PYODIDE_URL, timeout=120) as r:  # noqa: S310 (fixed https URL)
-            path.write_bytes(r.read())
+        for attempt in range(3):  # fixed https URL; 3 tries with backoff (2 s, 4 s)
+            try:
+                with urllib.request.urlopen(PYODIDE_URL, timeout=120) as r:
+                    path.write_bytes(r.read())
+                break
+            except OSError as e:
+                if attempt == 2:
+                    raise SystemExit(f"could not download pyodide {PYODIDE_VERSION} from npm: {e}") from e
+                time.sleep(2 ** (attempt + 1))
     data = path.read_bytes()
     digest = base64.b64encode(hashlib.sha512(data).digest()).decode()
     if digest != PYODIDE_SHA512:

@@ -288,4 +288,4 @@ channel still sends nothing.
   pipeline's own masking, status, reasons, evidence, roles and approval queue, and identical results in both, also
   after approve, reject and edit steps. The page's results card is checked number by number against `docs/eval`.
   Pyodide is pinned and checked against its published checksum; a Content-Security-Policy lets the page load only
-  its own files. The first view is about 170 KB; the checks (about 6.5 MB compressed) load in the background.
+  its own files. The first view is about 170 KB (30 KB gzipped); the checks (about 6.4 MB gzipped) load in the background.

@@ -144,8 +144,9 @@ class Desk:
     def edit_reply(self, message_id: str, reply: str) -> dict[str, Any]:
         """Re-run every check on a reply the visitor edited. The proposed actions stay as drafted."""
         record = self.records[message_id]
-        if record["draft"] is None or record["status"] == "escalated" or self._decided(message_id):
-            return {"ok": False, "error": "only an undecided draft can be edited"}
+        if record["draft"] is None or record["draft"]["reply"] is None or record["status"] == "escalated" \
+                or self._decided(message_id):
+            return {"ok": False, "status_code": 409, "error": "only an undecided, valid draft can be edited"}
         actions = record["draft"]["actions"]
         raw = json.dumps({"reply": reply, "actions": actions}, ensure_ascii=False)
         self.store.clear_pending_for(message_id)
@@ -188,6 +189,8 @@ class Desk:
             self.store.role_rank(role)
         except ApprovalError as e:
             return {"ok": False, "status_code": e.status_code, "error": str(e)}
+        if m["draft"] is None:
+            return {"ok": False, "status_code": 404, "error": "draft not found"}
         if m["status"] in ("approved", "rejected"):
             return {"ok": False, "status_code": 409, "error": f"draft already {m['status']}"}
         m["status"] = "rejected"

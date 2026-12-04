@@ -22,7 +22,7 @@ from support_agent.eval_modes import load_set
 from support_agent.llm import RecordedLLM
 
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
-import build_site  # noqa: E402
+import build_site
 
 SITE = PROJECT_ROOT / "site"
 FLOWS = ("pipeline", "agent")
@@ -85,6 +85,28 @@ def _cpython(data: dict[str, Any], flow: str, steps: list[Any] = ()) -> dict[str
     return {"state": state, "results": results}
 
 
+def _steps(data: dict[str, Any], flow: str) -> tuple[list[Any], list[bool]]:
+    """An agent refused and a supervisor approving an above-cap request (if the flow has one), an edit, a reply
+    approved, a request and a reply rejected; with the expected ok of each step."""
+    state = _cpython(data, flow)["state"]
+    requests = state["approvals"]
+    supervisor = [a for a in requests if a["required_role"] == "supervisor"]
+    ready = [r["id"] for r in state["records"] if r["status"] == "ready_to_approve" and r["draft"]["reply"]
+             and not any(a["message_id"] == r["id"] for a in requests)]
+    steps: list[Any] = []
+    expected: list[bool] = []
+    if supervisor:
+        steps += [["approve_request", {"approval_id": supervisor[0]["id"], "role": "agent"}],
+                  ["approve_request", {"approval_id": supervisor[0]["id"], "role": "supervisor"}]]
+        expected += [False, True]
+    steps += [["edit_reply", {"message_id": ready[0], "reply": "Ihre Bestellung kommt am 05.12.2026."}],
+              ["approve_reply", {"message_id": ready[1], "role": "agent"}],
+              ["reject_request", {"approval_id": requests[-1]["id"], "role": "agent"}],
+              ["reject_reply", {"message_id": ready[2], "role": "supervisor"}]]
+    expected += [True, True, True, True]
+    return steps, expected
+
+
 def test_the_corpus_covers_every_set_and_the_model_answers_are_there(corpus: dict[str, dict[str, Any]]) -> None:
     sizes = {k: len(v["records"]) for k, v in corpus.items()}
     assert sizes == {f"{n}/{f}": c for n, c in (("inbox", 40), ("heldout", 30), ("injection", 8),
@@ -130,14 +152,11 @@ def test_pyodide_gives_identical_results_on_every_ticket_and_every_action(
             pytest.fail("node is needed for the Pyodide parity test in CI")
         pytest.skip("node not installed")
     demo = json.loads((site / "tickets.json").read_text(encoding="utf-8"))
-    steps = [["approve_request", {"approval_id": 6, "role": "agent"}],
-             ["approve_request", {"approval_id": 6, "role": "supervisor"}],
-             ["edit_reply", {"message_id": "msg-001", "reply": "Ihre Bestellung #1043 kommt am 05.12.2026."}],
-             ["approve_reply", {"message_id": "msg-002", "role": "agent"}],
-             ["reject_request", {"approval_id": 1, "role": "agent"}],
-             ["reject_reply", {"message_id": "msg-004", "role": "supervisor"}]]
     cases = {key: {"data": c["data"], "flow": c["flow"], "steps": []} for key, c in corpus.items()}
-    cases.update({f"site/{f}": {"data": demo, "flow": f, "steps": steps} for f in FLOWS})
+    for f in FLOWS:  # steps chosen per flow so each one really runs (checked here before comparing engines)
+        steps, expected = _steps(demo, f)
+        assert [r.get("ok", True) for r in _cpython(demo, f, steps)["results"]] == expected, f
+        cases[f"site/{f}"] = {"data": demo, "flow": f, "steps": steps}
     path = tmp_path / "cases.json"
     path.write_text(json.dumps(cases), encoding="utf-8")
     run = subprocess.run([node, str(SITE / "parity.mjs"), str(site), str(path)],
@@ -265,7 +284,7 @@ def test_pages_workflow_is_gated_until_pages_is_switched_on() -> None:
     assert "workflow_dispatch" in wf and "branches: [main]" in wf
     assert "actions/upload-pages-artifact" in wf and "actions/deploy-pages" in wf
     assert "pages: write" in wf and "id-token: write" in wf and "name: github-pages" in wf
-    assert "if: vars.PAGES_ENABLED == 'true'" in wf
+    assert "if: vars.PAGES_ENABLED == 'true' && github.ref == 'refs/heads/main'" in wf
     assert "tests/test_static_site.py" in wf
     deploy = (PROJECT_ROOT / "docs" / "DEPLOY.md").read_text(encoding="utf-8")
     assert "Source: GitHub Actions" in deploy and "PAGES_ENABLED" in deploy
