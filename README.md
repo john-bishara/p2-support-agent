@@ -7,7 +7,8 @@ drafted reply built from the order data, checked fact by fact, and a person appr
 automatically.** Today it runs on synthetic shop data (no store connection yet; a WooCommerce adapter is in progress).
 
 **Try it:** [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
-open it in a browser) · [87-second walkthrough video](docs/media/demo-1440.mp4) ·
+open it in a browser) · [60-second demo video](docs/demo/upwork-demo.mp4) ·
+[87-second walkthrough video](docs/media/demo-1440.mp4) ·
 [why this instead of Intercom Fin or Gorgias](docs/WHY.md) · [backtest your own export](#backtest-your-own-tickets)
 
 An AI assistant for the customer-service teams of small DACH/EU online shops and B2B suppliers (DE/EN). It drafts

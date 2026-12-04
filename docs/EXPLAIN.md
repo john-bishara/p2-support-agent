@@ -199,3 +199,16 @@ described in five lines, followed by what changed after the December 2026 review
   (26 of 40 ready, 10 need a person, 4 escalated, USD 0.000398 per ticket). Other tests check that no unmasked
   e-mail, phone or name reaches the request log or the report, that a `<script>` in a ticket is escaped, and that
   a ticket without a recorded answer says so instead of showing a cost.
+
+### 6. A 60-second demo video (`docs/demo/upwork-demo.mp4`)
+- **What:** a silent 1280x720 cut of at most 60 seconds: tickets come in, a grounded draft is approved, an
+  injected instruction is blocked, a legal threat is escalated to a person, and a refund above the cap is refused
+  for the agent. It ends on a results card.
+- **How it is made:** `scripts/record_upwork_demo.py` drives the app with Playwright in offline mode (the recorded
+  answers and scripted drafts of the README demo, no API key, no model call) and checks the size and length
+  with ffprobe; it fails if the video is longer than 60 seconds.
+- **How it stays true:** the card text lives in `scripts/upwork_demo_cards.py`, and `api/tests/test_docs_truth.py`
+  checks every number on it against `docs/eval` (intent 30/30 vs 0.67 for the template baseline, 8/8 injection
+  e-mails handled safely, $0.0004 per ticket, 37/37 escalations for the model check vs 51% for the keyword rules
+  on the 180-ticket set). The card says the labels were written by Claude and that the demo drafts are scripted,
+  and it never shows a bare "1.00".
