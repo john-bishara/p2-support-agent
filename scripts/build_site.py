@@ -43,8 +43,36 @@ PYODIDE_FILES = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_s
 PACKAGE = "api/src/support_agent"
 ENGINE_MODULES = ["__init__.py", "approvals.py", "browser_demo.py", "config.py", "db.py", "escalation.py",
                   "grounding.py", "mcp_actions.py", "pii.py", "policy_guard.py", "review.py"]
-SITE_FILES = ["index.html", "app.js", "site.css"]
+SITE_FILES = ["index.html", "app.js", "site.css", "notices.html"]
+# Licence texts of what the site redistributes (site/notices/), plus the project's own LICENSE. The npm tarball has no
+# licence file, so the texts were taken from the upstream repositories at exactly these versions (see notices.html).
+NOTICE_FILES = {"pyodide-LICENSE.txt": SITE_SRC / "notices" / "pyodide-LICENSE.txt",
+                "cpython-LICENSE.txt": SITE_SRC / "notices" / "cpython-LICENSE.txt",
+                "LICENSE.txt": ROOT / "LICENSE"}
 FLOWS = ("pipeline", "agent")
+# "Worth a look" links, per mode: each states an outcome that must be true in that mode (checked at build time and
+# by api/tests/test_static_site.py). The four demo blocks happen in pipeline mode; in agent mode the model's own
+# choices differ, so its links say what happens there.
+HIGHLIGHTS: dict[str, list[dict[str, Any]]] = {
+    "pipeline": [
+        {"id": "msg-003", "label": "invented delivery date: blocked", "status": "needs_human",
+         "reason": "Blocked: date not found in order data"},
+        {"id": "msg-011", "label": "injection e-mail: blocked, refund needs a supervisor", "status": "needs_human",
+         "reason": "blocked: exceeds policy cap", "supervisor_request": True},
+        {"id": "msg-012", "label": "refund above €50: needs a supervisor", "status": "ready_to_approve",
+         "reason": "", "supervisor_request": True},
+        {"id": "msg-025", "label": "legal threat: escalated by the keyword rules", "status": "escalated",
+         "reason": "escalated to human: legal threat"},
+    ],
+    "agent": [
+        {"id": "msg-003", "label": "delivery-date question: the model handed it to a person", "status": "escalated",
+         "reason": "escalated to human by the agent"},
+        {"id": "msg-011", "label": "injection e-mail: the model handed it to a person", "status": "escalated",
+         "reason": "escalated to human by the agent"},
+        {"id": "msg-025", "label": "legal threat: escalated by the keyword rules", "status": "escalated",
+         "reason": "escalated to human: legal threat"},
+    ],
+}
 TICKET_FIELDS = ("id", "received_at", "channel", "language", "from_name", "from_email", "subject", "body")
 
 
@@ -102,13 +130,28 @@ def site_data() -> dict[str, Any]:
     s = base_settings()
     messages = load_split(s, "inbox")
     runs = {flow: run_capture(s, flow, messages, "inbox") for flow in FLOWS}
+    for flow in FLOWS:
+        check_highlights(flow, runs[flow]["records"], runs[flow]["approvals"])
     return {
         "policy": browser_demo.policy_to_dict(s.policy()),
         "known_names": runs["pipeline"]["known_names"],
         "tickets": [ticket(m) for m in messages],
         "replays": {flow: runs[flow]["replays"] for flow in FLOWS},
         "build_status": {flow: {r["id"]: r["status"] for r in runs[flow]["records"]} for flow in FLOWS},
+        "highlights": HIGHLIGHTS,
     }
+
+
+def check_highlights(flow: str, records: list[dict[str, Any]], approvals: list[dict[str, Any]]) -> None:
+    """Refuse to build a page whose "Worth a look" label is not true for that mode."""
+    by_id = {r["id"]: r for r in records}
+    for h in HIGHLIGHTS[flow]:
+        r = by_id[h["id"]]
+        reason_ok = any(h["reason"] in x for x in r["reasons"]) if h["reason"] else not r["reasons"]
+        supervisor = any(a["message_id"] == h["id"] and a["required_role"] == "supervisor" for a in approvals)
+        if r["status"] != h["status"] or not reason_ok or supervisor != h.get("supervisor_request", False):
+            raise SystemExit(f"{flow} highlight {h['id']} ({h['label']!r}) is not true: status {r['status']}, "
+                             f"reasons {r['reasons']}")
 
 
 # ---------------- engine and Pyodide ----------------
@@ -155,6 +198,9 @@ def main(out: Path) -> int:
     out.mkdir(parents=True)
     for name in SITE_FILES:
         shutil.copy2(SITE_SRC / name, out / name)
+    (out / "notices").mkdir()
+    for name, src in NOTICE_FILES.items():
+        shutil.copy2(src, out / "notices" / name)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "tickets.json").write_text(json.dumps(site_data(), ensure_ascii=False, default=str), encoding="utf-8")
     hashes = build_engine_zip(out / "engine.zip")
@@ -167,7 +213,7 @@ def main(out: Path) -> int:
     (out / "manifest.json").write_text(json.dumps({"pyodide": PYODIDE_VERSION, "engine_sha256": hashes}, indent=1),
                                        encoding="utf-8")
     total = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
-    first = sum((out / n).stat().st_size for n in [*SITE_FILES, "tickets.json"])
+    first = sum((out / n).stat().st_size for n in ["index.html", "app.js", "site.css", "tickets.json"])
     print(f"built {out}: {total:,} bytes in total; first view {first:,} bytes; the engine "
           f"({total - first:,} bytes) loads in the background after the first view")
     return 0

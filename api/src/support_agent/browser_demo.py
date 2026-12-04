@@ -25,6 +25,8 @@ from .db import Database
 from .mcp_actions import ActionTools
 
 EDITED_SOURCE = "edited in your browser"
+MAX_REPLY_CHARS = 5000  # an edited draft; the page's textarea has the same maxlength
+MAX_TEXT_CHARS = 5000  # a typed customer message (check_text)
 NOTHING_SENT = "Approved reply stored in the outbox. Nothing was sent."
 
 
@@ -142,7 +144,11 @@ class Desk:
         return any(r["message_id"] == message_id and r["status"] != "pending" for r in self.store.list_requests())
 
     def edit_reply(self, message_id: str, reply: str) -> dict[str, Any]:
-        """Re-run every check on a reply the visitor edited. The proposed actions stay as drafted."""
+        """Re-run every check on a reply the visitor edited. The proposed actions stay as drafted. A reply longer
+        than MAX_REPLY_CHARS is refused before any check runs, so a huge paste cannot freeze the page."""
+        if len(reply) > MAX_REPLY_CHARS:
+            return {"ok": False, "status_code": 413,
+                    "error": f"a draft may have at most {MAX_REPLY_CHARS:,} characters"}
         record = self.records[message_id]
         if record["draft"] is None or record["draft"]["reply"] is None or record["status"] == "escalated" \
                 or self._decided(message_id):
@@ -239,17 +245,57 @@ def start(data_json: str, flow: str) -> str:
     return _dump(desk.state())
 
 
+_ACTIONS: dict[str, tuple[str, ...]] = {  # action -> its arguments
+    "edit_reply": ("message_id", "reply"), "approve_reply": ("message_id", "role"),
+    "reject_reply": ("message_id", "role"), "approve_request": ("approval_id", "role"),
+    "reject_request": ("approval_id", "role")}
+
+
+def _refuse(status_code: int, error: str) -> dict[str, Any]:
+    return {"ok": False, "status_code": status_code, "error": error}
+
+
+def _checked_args(desk: Desk, action: str, args_json: str) -> dict[str, Any]:
+    """The call's arguments, or {"refusal": ...} with a clear error (the page never sees a Python exception)."""
+    if action not in _ACTIONS:
+        return {"refusal": _refuse(400, "unknown action")}
+    try:
+        args = json.loads(args_json)
+    except ValueError:
+        return {"refusal": _refuse(400, "arguments are not valid JSON")}
+    if not isinstance(args, dict):
+        return {"refusal": _refuse(400, "arguments are not valid JSON")}
+    for name in _ACTIONS[action]:
+        if name not in args:
+            return {"refusal": _refuse(400, f"missing argument: {name}")}
+    if "message_id" in args and not (isinstance(args["message_id"], str) and args["message_id"] in desk.records):
+        return {"refusal": _refuse(404, "unknown message id")}
+    if "approval_id" in args:
+        value = args["approval_id"]
+        if isinstance(value, bool) or not isinstance(value, int | str) or not str(value).isdigit():
+            return {"refusal": _refuse(400, "approval id must be a whole number")}
+        args["approval_id"] = int(value)
+    for name in ("role", "reply"):
+        if name in args and not isinstance(args[name], str):
+            return {"refusal": _refuse(400, f"{name} must be text")}
+    return args
+
+
 def call(flow: str, action: str, args_json: str) -> str:
-    desk = _DESKS[flow]
-    args = json.loads(args_json)
+    desk = _DESKS.get(flow)
+    if desk is None:
+        return _dump({"result": _refuse(400, "unknown mode"), "state": None})
+    args = _checked_args(desk, action, args_json)
+    if "refusal" in args:
+        return _dump({"result": args["refusal"], "state": desk.state()})
     handlers = {"edit_reply": lambda: desk.edit_reply(args["message_id"], args["reply"]),
                 "approve_reply": lambda: desk.approve_reply(args["message_id"], args["role"]),
                 "reject_reply": lambda: desk.reject_reply(args["message_id"], args["role"]),
-                "approve_request": lambda: desk.approve_request(int(args["approval_id"]), args["role"]),
-                "reject_request": lambda: desk.reject_request(int(args["approval_id"]), args["role"])}
+                "approve_request": lambda: desk.approve_request(args["approval_id"], args["role"]),
+                "reject_request": lambda: desk.reject_request(args["approval_id"], args["role"])}
     result = handlers[action]()
     return _dump({"result": result, "state": desk.state()})
 
 
 def check_text(text: str, known_names_json: str) -> str:
-    return _dump(try_message(text[:5000], json.loads(known_names_json)))
+    return _dump(try_message(text[:MAX_TEXT_CHARS], json.loads(known_names_json)))

@@ -274,7 +274,7 @@ def test_page_loads_nothing_from_other_hosts() -> None:
 
 def test_build_writes_only_into_its_output_folder(site: Path) -> None:
     assert {p.name for p in site.iterdir()} == {".nojekyll", "index.html", "app.js", "site.css", "tickets.json",
-                                                "engine.zip", "pyodide", "manifest.json"}
+                                                "engine.zip", "pyodide", "manifest.json", "notices.html", "notices"}
     assert json.loads((site / "manifest.json").read_text(encoding="utf-8"))["pyodide"] == build_site.PYODIDE_VERSION
     assert {p.name for p in (site / "pyodide").iterdir()} == set(build_site.PYODIDE_FILES)
 
@@ -288,3 +288,89 @@ def test_pages_workflow_is_gated_until_pages_is_switched_on() -> None:
     assert "tests/test_static_site.py" in wf
     deploy = (PROJECT_ROOT / "docs" / "DEPLOY.md").read_text(encoding="utf-8")
     assert "Source: GitHub Actions" in deploy and "PAGES_ENABLED" in deploy
+
+
+def test_built_site_ships_the_licence_notices_of_what_it_redistributes(site: Path) -> None:
+    """Pyodide (MPL-2.0) and the CPython standard library (PSF) are redistributed: their licence texts, the
+    project's own licence and where to get the source are in the built site, linked from the page."""
+    notices = (site / "notices.html").read_text(encoding="utf-8")
+    pyodide = (site / "notices" / "pyodide-LICENSE.txt").read_text(encoding="utf-8")
+    cpython = (site / "notices" / "cpython-LICENSE.txt").read_text(encoding="utf-8")
+    assert pyodide.startswith("Mozilla Public License Version 2.0")
+    assert "PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2" in cpython
+    assert "MIT License" in (site / "notices" / "LICENSE.txt").read_text(encoding="utf-8")
+    for needle in ("notices/pyodide-LICENSE.txt", "notices/cpython-LICENSE.txt", "notices/LICENSE.txt",
+                   f"https://github.com/pyodide/pyodide/tree/{build_site.PYODIDE_VERSION}", build_site.PYODIDE_URL,
+                   "https://github.com/python/cpython/tree/v3.14.2", "https://github.com/john-bishara/p2-support-agent",
+                   "MPL-2.0", build_site.PYODIDE_VERSION):
+        assert needle in notices, needle
+    assert "default-src 'self'" in notices
+    assert 'href="notices.html"' in (site / "index.html").read_text(encoding="utf-8")
+
+
+def test_every_highlight_label_is_true_for_its_mode(site: Path) -> None:
+    """The "Worth a look" links differ per mode; each one's stated outcome is what the engine gives in that mode."""
+    data = json.loads((site / "tickets.json").read_text(encoding="utf-8"))
+    assert set(data["highlights"]) == set(FLOWS)
+    for flow in FLOWS:
+        state = _cpython(data, flow)["state"]
+        rec = {r["id"]: r for r in state["records"]}
+        assert data["highlights"][flow], flow
+        for h in data["highlights"][flow]:
+            r = rec[h["id"]]
+            assert r["status"] == h["status"], (flow, h)
+            assert any(h["reason"] in x for x in r["reasons"]) if h["reason"] else r["reasons"] == [], (flow, h)
+            supervisor = any(a["message_id"] == h["id"] and a["required_role"] == "supervisor"
+                             for a in state["approvals"])
+            assert supervisor == h.get("supervisor_request", False), (flow, h)
+            assert data["build_status"][flow][h["id"]] == h["status"]
+    assert "HIGHLIGHTS" not in (SITE / "app.js").read_text(encoding="utf-8")  # labels come only from the build
+
+
+def test_an_over_long_edit_is_refused_and_changes_nothing() -> None:
+    data = json.loads(json.dumps(build_site.site_data(), default=str))
+    before = json.loads(browser_demo.start(json.dumps(data), "pipeline"))
+    for size in (browser_demo.MAX_REPLY_CHARS + 1, 100_000):
+        out = json.loads(browser_demo.call("pipeline", "edit_reply",
+                                           json.dumps({"message_id": "msg-001", "reply": "x" * size})))
+        assert out["result"] == {"ok": False, "status_code": 413,
+                                 "error": f"a draft may have at most {browser_demo.MAX_REPLY_CHARS:,} characters"}
+        assert _strip(out["state"]["records"]) == _strip(before["records"])
+    ok = json.loads(browser_demo.call("pipeline", "edit_reply", json.dumps(
+        {"message_id": "msg-001", "reply": "Ihre Bestellung #1043 kommt am 03.12.2026. " + "x" * 4000})))
+    assert ok["result"]["ok"] is True
+    assert browser_demo.MAX_REPLY_CHARS == 5000
+    assert re.search(r'maxlength: "?5000"?', (SITE / "app.js").read_text(encoding="utf-8"))
+
+
+def test_bad_calls_get_a_clear_error_instead_of_an_exception() -> None:
+    data = json.loads(json.dumps(build_site.site_data(), default=str))
+    browser_demo.start(json.dumps(data), "pipeline")
+    cases = [("approve_reply", {"message_id": "msg-999", "role": "agent"}, 404, "unknown message id"),
+             ("edit_reply", {"message_id": None, "reply": "x"}, 404, "unknown message id"),
+             ("approve_request", {"approval_id": "abc", "role": "agent"}, 400, "approval id must be a whole number"),
+             ("reject_request", {"approval_id": 1.5, "role": "agent"}, 400, "approval id must be a whole number"),
+             ("approve_request", {"approval_id": 999, "role": "agent"}, 404, "approval request not found"),
+             ("delete_everything", {}, 400, "unknown action"),
+             ("approve_reply", {"message_id": "msg-001"}, 400, "missing argument: role")]
+    for action, args, code, error in cases:
+        out = json.loads(browser_demo.call("pipeline", action, json.dumps(args)))
+        assert out["result"] == {"ok": False, "status_code": code, "error": error}, (action, args)
+        assert out["state"] is not None
+    bad_json = json.loads(browser_demo.call("pipeline", "approve_reply", "not json"))
+    assert bad_json["result"]["status_code"] == 400
+    no_desk = json.loads(browser_demo.call("nope", "approve_reply", "{}"))
+    assert no_desk == {"result": {"ok": False, "status_code": 400, "error": "unknown mode"}, "state": None}
+
+
+def test_serve_site_sends_javascript_and_wasm_with_the_right_types() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("serve_site", PROJECT_ROOT / "scripts" / "serve_site.py")
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    types = mod.Handler.extensions_map
+    assert types[".mjs"] == types[".js"] == "text/javascript" and types[".wasm"] == "application/wasm"
+    assert mod.HOST == "127.0.0.1"
+    assert "scripts/serve_site.py" in (PROJECT_ROOT / "docs" / "DEPLOY.md").read_text(encoding="utf-8")

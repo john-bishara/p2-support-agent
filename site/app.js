@@ -4,12 +4,7 @@
 // is sent anywhere.
 
 const $ = (id) => document.getElementById(id);
-const HIGHLIGHTS = [
-  ["msg-003", "invented delivery date"],
-  ["msg-011", "injection e-mail"],
-  ["msg-012", "refund above €50"],
-  ["msg-025", "legal threat"],
-];
+const MAX_REPLY_CHARS = 5000;  // same cap as browser_demo.MAX_REPLY_CHARS
 const STATUS_TEXT = { ready_to_approve: "ready to approve", needs_human: "needs a person", escalated: "escalated",
   approved: "approved", rejected: "rejected" };
 
@@ -86,7 +81,15 @@ function badge(status) {
   return el("span", { class: `badge ${status}` }, STATUS_TEXT[status] || status);
 }
 
+function renderHighlights() {
+  // Per mode, from tickets.json: the build refuses a label that is not true for that mode.
+  $("highlights-mode").textContent = `${flow} mode`;
+  $("highlights").replaceChildren(...data.highlights[flow].flatMap((h) => [
+    el("button", { type: "button", class: "link", onclick: () => select(h.id) }, `${h.id} (${h.label})`), " "]));
+}
+
 function renderInbox() {
+  renderHighlights();
   const list = $("inbox");
   list.replaceChildren();
   const counts = {};
@@ -153,7 +156,7 @@ function renderDetail() {
   }
   const d = r.draft;
   if (d && d.reply !== null) {
-    const area = el("textarea", { id: "draft-text", rows: 9, spellcheck: "false" });
+    const area = el("textarea", { id: "draft-text", rows: 9, spellcheck: "false", maxlength: "5000" });
     area.value = d.reply;
     const editable = !["approved", "rejected", "escalated"].includes(r.status);
     area.disabled = !editable;
@@ -162,6 +165,7 @@ function renderDetail() {
     parts.push(section(`Draft reply (${d.label}; ${source})`, area,
       el("div", { class: "row" },
         el("button", { type: "button", disabled: !editable, onclick: () => {
+          if (area.value.length > MAX_REPLY_CHARS) return flash(`A draft may have at most ${MAX_REPLY_CHARS.toLocaleString("en")} characters.`, true);
           const res = act("edit_reply", { message_id: t.id, reply: area.value }, "Checks re-run on your edited reply.");
           if (res && res.ok) flash(`Checks re-run on your edited reply: ${STATUS_TEXT[recordById(t.id).status]}.`);
         } }, "Re-run the checks on this text"),
@@ -237,9 +241,6 @@ function tryMessage() {
 }
 
 async function init() {
-  for (const [id, label] of HIGHLIGHTS) {
-    $("highlights").append(el("button", { type: "button", class: "link", onclick: () => select(id) }, `${id} (${label})`), " ");
-  }
   document.querySelectorAll("input[name=flow]").forEach((i) => i.addEventListener("change", () => switchFlow(i.value)));
   document.querySelectorAll("input[name=role]").forEach((i) => i.addEventListener("change", render));
   $("reset").addEventListener("click", () => { startFlow(flow); flash(`${flow} mode reset.`); render(); });

@@ -28,8 +28,10 @@ gh variable set PAGES_ENABLED --body true --repo john-bishara/p2-support-agent
 gh workflow run pages.yml --repo john-bishara/p2-support-agent
 ```
 
-Build and look at it locally: `uv run --project api python scripts/build_site.py`, then serve `_site/` with any
-static server that sends `.mjs` files as JavaScript and `.wasm` as `application/wasm`.
+Build and look at it locally: `uv run --project api python scripts/build_site.py`, then
+`uv run --project api python scripts/serve_site.py` and open http://127.0.0.1:8000/. Use this server rather than
+`python -m http.server`: it sends `.mjs` as JavaScript and `.wasm` as `application/wasm` (Windows can map `.mjs`
+to text/plain, and the page then cannot load Pyodide).
 
 ## The server demo (Docker)
 

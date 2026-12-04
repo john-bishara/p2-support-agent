@@ -289,3 +289,18 @@ channel still sends nothing.
   after approve, reject and edit steps. The page's results card is checked number by number against `docs/eval`.
   Pyodide is pinned and checked against its published checksum; a Content-Security-Policy lets the page load only
   its own files. The first view is about 170 KB (30 KB gzipped); the checks (about 6.4 MB gzipped) load in the background.
+- **What the demo guarantees** (each point is checked by `api/tests/test_static_site.py`; none depends on SPEC.md,
+  which does not list this demo):
+  - The checks are the project's own modules, shipped byte for byte, and on every recorded ticket they give the
+    server pipeline's results, in CPython and in Pyodide.
+  - No model is called. Drafts are replayed and labelled so: scripted in pipeline mode, the first live API run in
+    agent mode.
+  - Nothing leaves the browser: the page loads only its own files (Content-Security-Policy), renders text only and
+    has no analytics. Nothing is sent: approved items go to the in-page outbox.
+  - An agent cannot approve a refund above the €50 cap; a supervisor can. The approval uses the real single-use token.
+  - The "Worth a look" links are per mode and must be true for that mode; the build refuses a false one.
+  - An edited draft is capped at 5,000 characters (the textarea and the engine both refuse more), and a bad call
+    gets a clear error instead of an exception.
+  - The results card shows only numbers that match `docs/eval`.
+  - The site ships the licence texts of Pyodide (MPL-2.0), CPython (PSF License) and this project, with links to
+    their source code (`notices.html`).

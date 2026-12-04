@@ -61,12 +61,6 @@ code; the repo ships the code, tests with simulators, and a TODO.
 - [ ] **F (now: code + docs; John-gated: deploy)** Public demo mode (`SUPPORT_AGENT_PUBLIC_DEMO=1`): forced offline (no
   API key is read, no model call possible), read-only (every state change refused), per-IP rate limit (429).
   docs/DEPLOY.md with one deploy command.
-- [ ] **F2 (now: code + docs; John-gated: switching Pages on)** Static in-browser demo on GitHub Pages: the 40
-  sample tickets; masking, escalation keywords, grounding, policy guard, roles and the approval queue run in the
-  browser as the project's own Python (Pyodide); drafts are replayed (scripted in pipeline mode, the first live API
-  run in agent mode) and labelled so; a visitor can edit a draft and re-run the checks; no request leaves the page's
-  own origin. A test requires the pipeline's own results on every recorded ticket in CPython and in Pyodide. The
-  deploy job stays off until John sets `PAGES_ENABLED`.
 - [ ] **G (now)** CI runs the tests and the offline evals; README shows the badge.
 - [ ] **H (now)** docs/EXPLAIN.md: per main module, 5 lines on what it does; docs/INTERVIEW.md: 10 interview Q&As (kept out of the README's links).
 - [ ] **Safety (now)** No path sends a message or writes to Intercom without a logged-in human approval.
