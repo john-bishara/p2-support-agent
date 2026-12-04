@@ -19,7 +19,7 @@ from .config import INTENTS, Settings
 from .db import Database
 from .llm import LLMClient, build_llm, source_of
 from .mcp_readonly import ReadOnlyTools, build_server
-from .shop_client import FixtureShopClient
+from .shop_client import ShopClient, build_shop_client
 
 AI_LABEL = "KI-generiert / AI-generated"
 FLOWS = ("pipeline", "agent")
@@ -63,11 +63,11 @@ def _parse_intent(raw: str) -> str | None:
 
 class Pipeline:
     def __init__(self, settings: Settings, recordings: str = "inbox", llm: LLMClient | None = None,
-                 agent_model: agent.AgentModel | None = None) -> None:
+                 agent_model: agent.AgentModel | None = None, shop: ShopClient | None = None) -> None:
         self.settings = settings
         self.policy = settings.policy()
         self.db = Database(settings.db_path)
-        self.shop = FixtureShopClient(settings.fixtures_dir)
+        self.shop = shop or build_shop_client(settings)
         self.tools = ReadOnlyTools(self.shop)
         self.store = ApprovalStore(self.db, self.policy, settings.outbox_dir)
         kb_dir = settings.fixtures_dir / "kb"

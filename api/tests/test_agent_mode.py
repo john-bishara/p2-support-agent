@@ -165,6 +165,26 @@ def test_unknown_tool_and_bad_arguments_return_an_error_to_the_model(settings: S
     assert "invalid" in model.seen[2]["messages"][-1]["content"][0]["content"]
 
 
+@pytest.mark.parametrize(("name", "args"), [("get_product", {"sku": None}), ("search_policy", {"query": None}),
+                                            ("get_order", {"order_id": None})])
+def test_a_null_required_argument_is_an_error_result_and_the_model_can_recover(
+        settings: Settings, name: str, args: dict[str, Any]) -> None:
+    rec, model = run(settings, [[tool_use(name, args)], [tool_use("get_order", {"order_id": "1043"}, "t2")],
+                                [text(GOOD_REPLY)]])
+    first = model.seen[1]["messages"][-1]["content"][0]
+    assert first["is_error"] is True and "invalid arguments" in first["content"]
+    assert "tool error" not in " ".join(rec["reasons"])  # not a store failure: the ticket goes on
+    assert rec["status"] == "ready_to_approve", rec["reasons"]
+
+
+def test_an_unknown_sku_reaches_the_model_and_the_ticket_can_still_get_a_draft(settings: Settings) -> None:
+    rec, model = run(settings, [[tool_use("get_product", {"sku": "NOPE-999"})],
+                                [tool_use("get_order", {"order_id": "1043"}, "t2")], [text(GOOD_REPLY)]])
+    first = model.seen[1]["messages"][-1]["content"][0]
+    assert first["is_error"] is False and "product not found" in first["content"]
+    assert rec["status"] == "ready_to_approve", rec["reasons"]
+
+
 def test_no_model_output_fails_closed(settings: Settings) -> None:
     rec, _ = run(settings, [])
     assert rec["status"] == "needs_human"

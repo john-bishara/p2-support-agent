@@ -117,6 +117,15 @@ class McpToolbox:
         return anyio.run(_call)
 
 
+class ToolFailedError(RuntimeError):
+    """A tool raised inside the MCP server (e.g. the shop is down). Never shown to the model as a result: an error
+    it could read as "not found" ends the ticket with a person instead."""
+
+    def __init__(self, tool: str, detail: str) -> None:
+        super().__init__(f"{tool} failed: {detail}" if detail else f"{tool} failed")
+        self.tool = tool
+
+
 class GuardedTools:
     """The tool layer the model talks to. Deterministic rules the model cannot change:
     - order tools only return orders whose customer e-mail is the sender's (checked against the shop data);
@@ -137,9 +146,11 @@ class GuardedTools:
             return f"unknown tool: {name}"
         if not isinstance(args, dict):
             return "invalid arguments: expected an object"
-        missing = [k for k in schema.get("required", []) if k not in args]
-        wrong = [k for k, v in args.items() if k in schema.get("properties", {}) and v is not None
-                 and not isinstance(v, str)]
+        required = schema.get("required", [])
+        missing = [k for k in required if k not in args]
+        # Required arguments must be strings; optional ones may also be null (e.g. search_policy's lang).
+        wrong = [k for k, v in args.items() if k in schema.get("properties", {}) and not isinstance(v, str)
+                 and (v is not None or k in required)]
         if missing or wrong or set(args) - set(schema.get("properties", {})):
             return f"invalid arguments for {name}: every argument must be a string; required {schema.get('required')}"
         return None
@@ -160,6 +171,8 @@ class GuardedTools:
                 # Same answer for "no such order" and "someone else's order": the model learns nothing.
                 return record, json.dumps({"error": "order not found for this customer"}), False
         data, is_error = self.toolbox.call(name, args)
+        if is_error:  # arguments were checked above, so the tool itself failed (e.g. the shop is down)
+            raise ToolFailedError(name, str((data or {}).get("error", "")) if isinstance(data, dict) else "")
         if name == "search_policy" and isinstance(data, dict):
             result: Any = data.get("results", [])
         else:

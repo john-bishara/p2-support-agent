@@ -111,6 +111,20 @@ described in five lines, followed by what changed after the December 2026 review
 4. Writes one static HTML report: outcomes, intents, block reasons, masked text, measured cost, ROI estimates.
 5. Every value in the page is escaped and the page loads nothing from outside; the sample is regenerated in a test.
 
+**woocommerce.py** (the real shop client)
+1. Chosen with `SUPPORT_AGENT_SHOP_BACKEND=woocommerce`; reads orders and products over the WooCommerce REST API v3, GET only.
+2. Maps the store's fields and meta (tracking, shipment status, English names) to exactly the dicts the fixture client returns.
+3. Over https it uses basic auth; plain http (signed OAuth 1.0a) only for a loopback host or an explicit opt-in.
+4. Timeouts, 429 and 5xx are retried with backoff; 401/403 are not. A failure raises an error, never "not found".
+5. A contract test runs the same checks on the fixtures, on recorded store answers and (marker `docker`) on a live local store.
+
+**jobs.py** (crash-safe WhatsApp messages)
+1. A SQLite jobs table: each incoming message is stored before it is processed, keyed by channel and message id.
+2. A re-delivered message hits the unique key, so it is stored and processed once.
+3. A claim takes a lease; a crash leaves the job to be picked up again after the lease or at the next start.
+4. A failing job is retried with backoff and marked failed after 3 attempts; only the run holding the claim may finish it.
+5. A background worker started with the API keeps draining the queue and survives handler errors; every step is audited.
+
 ## What changed after the December 2026 review
 
 ### 1. Honesty fixes
@@ -199,3 +213,29 @@ described in five lines, followed by what changed after the December 2026 review
   (26 of 40 ready, 10 need a person, 4 escalated, USD 0.000398 per ticket). Other tests check that no unmasked
   e-mail, phone or name reaches the request log or the report, that a `<script>` in a ticket is escaped, and that
   a ticket without a recorded answer says so instead of showing a cost.
+
+### 5. A real shop API (WooCommerce) and messages that survive a crash
+Until now the agent only ever read orders from JSON files. There is now a second shop backend: a client for the
+WooCommerce REST API, the shop system many small European online shops use. It only reads (no request changes
+anything in the shop), and it is switched on with one setting (`SUPPORT_AGENT_SHOP_BACKEND=woocommerce`); the JSON
+files stay the default.
+
+To test it without any account, `scripts/seed_woocommerce.py` starts a throwaway WooCommerce shop in Docker on the
+developer's own machine and fills it with the same 60 orders and 30 products as the JSON files. WooCommerce has no
+fields for tracking numbers or for "shipped / delivered / returned", so those values are stored as extra order data
+(meta), the way shipment-tracking plugins do it. A test then asks both backends for every order and product and
+checks the answers are character-for-character the same. That matters because the recorded model answers are tied to
+the exact prompt: if WooCommerce returned "89" where the files say "89.0", every recording would stop matching. The
+held-out tickets are replayed through both backends and the prompts, drafts and statuses come out identical. CI has
+no Docker, so it replays answers recorded once from the real local shop.
+
+The second change is about WhatsApp. Before, a message was processed directly when it arrived; if the server crashed
+in the middle, the message was lost, because its id had already been marked as seen. Now every message is first
+written to a small job table in the database, and only then processed. If the processing step itself fails (for
+example the database), it is tried again after a short wait (2 s, then 4 s); if the server crashed, the unfinished
+job is picked up again at the next start. A shop or model outage does not trigger a retry: as before, the ticket goes
+to a person. A message that was already fully handled before the crash is recognised and not handled a second time, so a customer never gets
+two drafts for one message. Two tests simulate exactly these crashes.
+
+What is still simulated: the WooCommerce client has never talked to a real shop with real customers, and the WhatsApp
+channel still sends nothing.

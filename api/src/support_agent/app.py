@@ -5,7 +5,8 @@ from __future__ import annotations
 import hmac
 import json
 import secrets
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 from typing import Annotated, Any, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
@@ -16,6 +17,7 @@ from starlette.concurrency import run_in_threadpool
 from . import auth, intercom, intercom_webhook, knowledge, pii, policy_guard, whatsapp
 from .approvals import ApprovalError
 from .config import Settings, load_settings
+from .jobs import JobQueue, Worker
 from .mcp_actions import ActionTools
 from .pipeline import Pipeline, render_customer_reply
 from .ratelimit import RateLimiter
@@ -99,7 +101,22 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
     pipeline = Pipeline(settings)
     store = pipeline.store
     actions = ActionTools(store)
-    app = FastAPI(title="Guarded Support & Order Agent", docs_url=None, redoc_url=None, openapi_url=None)
+    # Inbound channel events are stored before they are processed (jobs.py). A job left `processing` by a crash or
+    # restart goes back to pending here (one API process, as for the write-back recovery below).
+    jobs = JobQueue(pipeline.db)
+    jobs.recover_interrupted()
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        worker = Worker(jobs, handle_whatsapp_job)  # retries, backoff and recovered jobs run here
+        worker.start()
+        try:
+            yield
+        finally:
+            worker.stop()
+
+    app = FastAPI(title="Guarded Support & Order Agent", docs_url=None, redoc_url=None, openapi_url=None,
+                  lifespan=lifespan)
     secret = settings.session_secret or secrets.token_hex(32)  # random: sessions end when the process restarts
     password_hashes = {"agent": settings.agent_password_hash, "supervisor": settings.supervisor_password_hash}
     if settings.demo_logins:  # local demo only: known passwords for users without a configured hash
@@ -109,6 +126,7 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
     app.state.session_secret = secret
     app.state.public_demo = settings.public_demo
     app.state.pipeline = pipeline
+    app.state.jobs = jobs
     app.state.intercom = intercom_client or build_intercom_client(settings)
     allowed_hosts = set(settings.host_allowlist)
     orders = json.loads((settings.fixtures_dir / "orders.json").read_text(encoding="utf-8"))
@@ -213,7 +231,8 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
                  "claude-cli": "LIVE (Claude Code CLI, developer's own subscription: local testing only)"}.get(
             settings.mode, "OFFLINE (recorded AI)")
         return {"mode": settings.mode, "label": label, "note": settings.mode_note, "flow": settings.flow,
-                "demo_logins": settings.demo_logins, "public_demo": settings.public_demo}
+                "demo_logins": settings.demo_logins, "public_demo": settings.public_demo,
+                "shop_backend": settings.shop_backend}
 
     @app.post("/api/messages/ingest")
     def ingest(session: SessionRole, body: IngestIn) -> dict[str, Any]:
@@ -456,28 +475,55 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
         except ValueError:
             return JSONResponse({"detail": "invalid JSON"}, status_code=400)
         inbound, statuses = whatsapp.parse_webhook(payload)
-        processed, duplicates = await run_in_threadpool(process_whatsapp, inbound)
+        processed, queued, duplicates = await run_in_threadpool(process_whatsapp, inbound)
         pipeline.db.audit("whatsapp_webhook", {"messages": len(inbound), "processed": len(processed),
-                                               "duplicates": duplicates, "status_updates": statuses})
-        # Always 200 for a verified delivery, so Meta does not retry what was already handled.
-        return JSONResponse({"received": len(inbound), "processed": processed, "duplicates": duplicates,
-                             "status_updates_ignored": statuses})
+                                               "queued": len(queued), "duplicates": duplicates,
+                                               "status_updates": statuses})
+        # Always 200 for a verified delivery: every message is stored by now, so Meta need not retry. A job whose
+        # handler failed (e.g. a database error) stays queued and the worker retries it. Shop or model errors do not
+        # fail the job: the pipeline turns them into a "needs human" ticket.
+        return JSONResponse({"received": len(inbound), "processed": processed, "queued": queued,
+                             "duplicates": duplicates, "status_updates_ignored": statuses})
 
-    def process_whatsapp(inbound: list[whatsapp.InboundMessage]) -> tuple[list[dict[str, Any]], int]:
-        """Synchronous part (runs in a worker thread: a live model call must not block the event loop)."""
-        processed: list[dict[str, Any]] = []
+    def process_whatsapp(inbound: list[whatsapp.InboundMessage]) -> tuple[list[dict[str, Any]],
+                                                                          list[dict[str, Any]], int]:
+        """Store every message first (idempotency key = the WhatsApp message id), then process the new ones right
+        away. Runs in a worker thread: a live model call must not block the event loop."""
+        stored = []
         duplicates = 0
         for msg in inbound:
             internal = whatsapp.to_pipeline_message(msg, customers_by_phone)
-            if not pipeline.db.claim_channel_event("whatsapp", msg.wamid, internal["id"]):
+            job, created = jobs.enqueue("whatsapp", msg.wamid, {"type": msg.type, "message": internal})
+            if not created:
                 duplicates += 1  # Meta retries deliveries: acknowledge, never process twice
                 continue
-            if msg.type != "text" or not msg.text.strip():
-                record = pipeline.hand_off(internal, f"unsupported WhatsApp message type ({msg.type[:30]})")
+            stored.append(job)
+        processed: list[dict[str, Any]] = []
+        queued: list[dict[str, Any]] = []
+        for job in stored:
+            claimed = jobs.claim(job.id)
+            done = jobs.run(claimed, handle_whatsapp_job) if claimed is not None else jobs.get(job.id)
+            if done is not None and done.status == "done" and done.result is not None:
+                processed.append({"message_id": done.result["message_id"], "status": done.result["status"]})
             else:
-                record = pipeline.ingest([internal])[0]
-            processed.append({"message_id": record["id"], "status": record["status"]})
-        return processed, duplicates
+                queued.append({"message_id": job.payload["message"]["id"],
+                               "job_status": done.status if done is not None else "pending"})
+        return processed, queued, duplicates
+
+    def handle_whatsapp_job(payload: dict[str, Any]) -> dict[str, Any]:
+        """Process one stored WhatsApp message. Idempotent: a message that is already stored (processed before a
+        crash, but the job was not marked done) is not processed again."""
+        internal = payload["message"]
+        existing = pipeline.db.get_message(internal["id"])
+        if existing is not None:
+            return {"message_id": existing["id"], "status": existing["status"]}
+        if payload["type"] != "text" or not str(internal["body"]).strip():
+            record = pipeline.hand_off(internal, f"unsupported WhatsApp message type ({str(payload['type'])[:30]})")
+        else:
+            record = pipeline.ingest([internal])[0]
+        return {"message_id": record["id"], "status": record["status"]}
+
+    app.state.whatsapp_handler = handle_whatsapp_job
 
     @app.head("/api/channels/intercom/webhook")
     def intercom_head() -> Response:

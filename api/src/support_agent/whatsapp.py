@@ -4,8 +4,8 @@ Offline and mocked: no Meta account, no access token, no network call. What it d
 - GET handshake (hub.mode / hub.verify_token / hub.challenge) for webhook registration.
 - POST: verifies X-Hub-Signature-256 (HMAC-SHA256 of the RAW body with the app secret, constant-time compare) and
   fails closed when no secret is configured.
-- Idempotency: Meta retries deliveries, so every WhatsApp message id (wamid) is claimed once in the database before
-  processing; a repeat delivery is acknowledged and not processed again.
+- Idempotency: Meta retries deliveries, so every WhatsApp message is stored once in the jobs table (jobs.py, key =
+  the wamid) before processing; a repeat delivery is acknowledged and not stored or processed again.
 - Sender resolution: the WhatsApp number is matched against the shop's customer phone numbers. Only a matched
   customer gets order data (the pipeline's ownership check); the number itself never reaches the model.
 - Status callbacks are ignored; non-text messages (images, audio, locations ...) go to a human.

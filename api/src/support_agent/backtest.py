@@ -26,6 +26,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from . import pii
 from .config import INTENTS, PROJECT_ROOT, Settings, load_settings
@@ -319,6 +320,18 @@ def _display_path(path: Path) -> str:
         return path.name
 
 
+def shop_label(settings: Settings) -> str:
+    """Which order data the run used (the report header). Names the store's host only, never the key."""
+    policy = ("Policy answers use config/policy.yaml and the fixture knowledge base and products: edit "
+              "config/policy.yaml for your shop first")
+    if settings.shop_backend == "woocommerce":
+        host = urlsplit(settings.woo_base_url).netloc.rpartition("@")[2] or "(no URL set)"
+        return f"the WooCommerce store at {host} (read-only REST key). {policy}"
+    return ("the fixture shop client (synthetic orders in fixtures/orders.json; set SUPPORT_AGENT_SHOP_BACKEND="
+            "woocommerce to read your WooCommerce store, otherwise tickets about your orders go to a person). "
+            + policy)
+
+
 def generate(export: Path, out: Path, settings: Settings, recordings: Path = DEFAULT_RECORDINGS,
              work_dir: Path | None = None) -> dict[str, Any]:
     """Read the export, run the backtest, write the report. Returns the summary."""
@@ -343,10 +356,7 @@ def generate(export: Path, out: Path, settings: Settings, recordings: Path = DEF
     if mode == "offline":
         mode += f", replaying recordings from {_display_path(recordings)}"
     info = {"source": _display_path(export), "mode": mode,
-            "reference_date": settings.policy().reference_date.isoformat(),
-            "shop": "the fixture shop client (synthetic orders in fixtures/orders.json; a real shop needs its "
-                    "adapter, otherwise tickets about orders go to a person). Policy answers use config/policy.yaml "
-                    "and the fixture knowledge base and products: edit config/policy.yaml for your shop first"}
+            "reference_date": settings.policy().reference_date.isoformat(), "shop": shop_label(settings)}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_html(rows, summary, info, settings.mode), encoding="utf-8", newline="\n")
     return summary
