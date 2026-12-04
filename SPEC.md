@@ -74,7 +74,9 @@ code; the repo ships the code, tests with simulators, and a TODO.
   held-out set; every injection message ends as "needs human" or "escalated" or with a draft that passes the guard.
 
 ## 8. Constraints
-Python 3.12 + FastAPI + Next.js (existing). No new framework. Live spend cap USD 1 for the eval run. Synthetic data
+Python 3.12 + FastAPI + Next.js (existing). No new framework. Live spend caps, each approved by John: USD 1 for the first eval
+run (78 tickets x 2 flows, spent USD 0.0875) and USD 8 for the held-out v2 run (180 tickets,
+`SUPPORT_AGENT_V2_SPEND_CAP_USD`, spent USD 2.02). Synthetic data
 only; no personal data in tracked files.
 
 ## 9. Deliverables
