@@ -18,6 +18,11 @@ jobs:
           node-version: "22"
       - name: install
         run: uv sync --project api && npm --prefix ui install
+      - name: cache the pinned Pyodide download for the static-site tests (checksum still verified on every build)
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: pyodide-${{ hashFiles('scripts/build_site.py') }}
       - name: lint
         run: uv run --project api python -m ruff check api && npm --prefix ui run lint
       - name: typecheck

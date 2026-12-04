@@ -125,6 +125,20 @@ described in five lines, followed by what changed after the December 2026 review
 4. A failing job is retried with backoff and marked failed after 3 attempts; only the run holding the claim may finish it.
 5. A background worker started with the API keeps draining the queue and survives handler errors; every step is audited.
 
+**review.py** (the model-free review steps)
+1. Checks one draft: the grounding check, the policy guard, and the hand-off reasons that need no model.
+2. Builds the draft record the reviewer sees: reply, evidence ledger, block reasons, the role that may approve it.
+3. Queues a grounded draft's proposed refund and return-label requests, capped at the order total.
+4. Decides whether a role may approve a reply now (supervisor above the cap; refund requests decided first).
+5. The pipeline and the approve endpoint call it, and the browser demo runs the same file in Pyodide.
+
+**browser_demo.py** (the engine of the in-browser demo)
+1. Runs the review desk without a server, inside the visitor's browser through Pyodide.
+2. Replays the model's part of each ticket (intent, draft, tool results) exported at build time; no model is called.
+3. Runs masking, escalation keywords, review.py, the approval store and the action tools on an in-memory database.
+4. Approve and reject go through the same role checks and single-use tokens as the API; nothing is sent.
+5. A test runs all 258 recorded tickets in both modes through it, in CPython and in Pyodide, against the pipeline's results.
+
 ## What changed after the December 2026 review
 
 ### 1. Honesty fixes
@@ -252,3 +266,41 @@ channel still sends nothing.
   e-mails handled safely, $0.0004 per ticket, 37/37 escalations for the model check vs 51% for the keyword rules
   on the 180-ticket set). The card says the labels were written by Claude and that the demo drafts are scripted,
   and it never shows a bare "1.00".
+
+### 7. A free in-browser demo on GitHub Pages (`site/`, `scripts/build_site.py`)
+- **What:** a static page (https://john-bishara.github.io/p2-support-agent/, live once GitHub Pages is switched on)
+  with the 40 sample tickets. A visitor opens a ticket and sees the draft, the evidence check (every amount, date,
+  order number and tracking ID looked up in the order data or the policy) and any block. They can edit the draft and
+  run the checks again, approve or reject as agent or supervisor, and watch the approval queue, the outbox and the
+  audit log change. Nothing is sent, and nothing the visitor types leaves the browser.
+- **Route: Pyodide, not a JavaScript port.** Pyodide is Python compiled to WebAssembly. The page loads the
+  project's own modules unchanged (`review.py`, `grounding.py`, `policy_guard.py`, `escalation.py`, `pii.py`,
+  `approvals.py`, `db.py`, `mcp_actions.py`, `config.py`) and runs them on an in-memory SQLite database. Only two
+  imports are stubbed (`site/browser_stubs.py`): `yaml`, because the policy arrives as JSON, and `mcp`, because the
+  page calls the action tool's methods directly. A port would be a second copy of the rules that could drift; this
+  way the page runs the code that the tests and the evals measure. To make that possible, the draft checks and the
+  approval queue moved out of `pipeline.py` into `review.py`, which the server and the page now share.
+- **Live or replayed:** the checks, roles, tokens, outbox and audit log run live in the browser. The model's part is
+  replayed: demo drafts are scripted (pipeline mode), and agent mode replays the first live API run. The build gets
+  that part by running the real pipeline offline on those recordings; no model is called.
+- **How it stays true:** `api/tests/test_static_site.py` runs every recorded ticket (40 inbox, 30 held-out, 8
+  injection, 180 held-out v2, both modes) through the browser engine in CPython and in Pyodide. It requires the
+  pipeline's own masking, status, reasons, evidence, roles and approval queue, and identical results in both, also
+  after approve, reject and edit steps. The page's results card is checked number by number against `docs/eval`.
+  Pyodide is pinned and checked against its published checksum; a Content-Security-Policy lets the page load only
+  its own files. The first view is about 170 KB (30 KB gzipped); the checks (about 6.4 MB gzipped) load in the background.
+- **What the demo guarantees** (each point is checked by `api/tests/test_static_site.py`; none depends on SPEC.md,
+  which does not list this demo):
+  - The checks are the project's own modules, shipped byte for byte, and on every recorded ticket they give the
+    server pipeline's results, in CPython and in Pyodide.
+  - No model is called. Drafts are replayed and labelled so: scripted in pipeline mode, the first live API run in
+    agent mode.
+  - Nothing leaves the browser: the page loads only its own files (Content-Security-Policy), renders text only and
+    has no analytics. Nothing is sent: approved items go to the in-page outbox.
+  - An agent cannot approve a refund above the €50 cap; a supervisor can. The approval uses the real single-use token.
+  - The "Worth a look" links are per mode and must be true for that mode; the build refuses a false one.
+  - An edited draft is capped at 5,000 characters (the textarea and the engine both refuse more), and a bad call
+    gets a clear error instead of an exception.
+  - The results card shows only numbers that match `docs/eval`.
+  - The site ships the licence texts of Pyodide (MPL-2.0), CPython (PSF License) and this project, with links to
+    their source code (`notices.html`).

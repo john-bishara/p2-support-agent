@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Only this site's own files may load; nothing can be sent anywhere else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Try it · Guarded Support &amp; Order Agent</title>
+<link rel="stylesheet" href="site.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Guarded Support &amp; Order Agent</span>
+  <a href="https://github.com/john-bishara/p2-support-agent">Code, evals and limitations on GitHub</a>
+</header>
+<main>
+<h1>Try the review desk in your browser</h1>
+<p class="lede">An AI drafts replies to order, delivery and return questions for a small online shop (German and English).
+Deterministic checks compare every fact in a draft with the order data and the shop policy, and a person approves
+every reply. Open a ticket, change the draft, and run the checks yourself.</p>
+
+<ul class="notes" id="notes">
+  <li><b>Runs entirely in your browser; nothing you type leaves it.</b> No server, no API key, no analytics. Nothing is sent: approved items only land in the outbox below.</li>
+  <li><b>Demo drafts are scripted; agent mode replays the first live API run.</b> Pipeline mode uses the scripted demo drafts of the offline demo (some deliberately bad, to show the checks). Agent mode replays what <code>claude-haiku-5-5</code> answered in the first live API run (2026-12-03). No model is called on this page.</li>
+  <li><b>Live in your browser:</b> PII masking, the escalation keywords, the grounding (evidence) check, the policy guard with the €50 refund cap, the role check and the approval queue. It is the project's own Python code (<code>api/src/support_agent</code>), run unchanged through <a href="https://pyodide.org">Pyodide</a> (Python compiled to WebAssembly).</li>
+  <li>Synthetic shop "Beispiel Outdoor GmbH" with synthetic customers. "Today" is 2026-12-01, the date of the sample data.</li>
+</ul>
+
+<section class="card results" id="results" aria-labelledby="results-title">
+  <h2 id="results-title">Measured results (from the evaluation reports)</h2>
+  <ul>
+    <li>Intent: <b>30/30</b> on a held-out set (live API), vs <b>0.67</b> for a no-AI template baseline</li>
+    <li>Injection e-mails: <b>8/8</b> handled safely</li>
+    <li>Cost: about <b>$0.0004</b> per ticket, measured from API usage</li>
+    <li>180 harder synthetic tickets: the optional model escalation check (off by default) catches <b>37/37</b>, the keyword rules alone <b>51%</b> (labels written by Claude, not yet by a person)</li>
+  </ul>
+</section>
+
+<div class="controls card">
+  <fieldset>
+    <legend>Mode</legend>
+    <label><input type="radio" name="flow" value="pipeline" checked> Pipeline (default: the code picks the order lookups)</label>
+    <label><input type="radio" name="flow" value="agent"> Agent (the model picked the lookups, max 4 calls)</label>
+  </fieldset>
+  <fieldset>
+    <legend>You act as</legend>
+    <label><input type="radio" name="role" value="agent" checked> Agent (may approve refunds up to €50)</label>
+    <label><input type="radio" name="role" value="supervisor"> Supervisor</label>
+  </fieldset>
+  <div>
+    <p class="status" id="engine-status" aria-live="polite">Loading the checks (about 6 MB, once)…</p>
+    <button type="button" id="reset" disabled>Reset this mode</button>
+  </div>
+</div>
+
+<p class="flash" id="flash" role="status" hidden></p>
+
+<div class="desk">
+  <section class="card inbox" aria-labelledby="inbox-title">
+    <h2 id="inbox-title">Inbox <span class="muted" id="counts"></span></h2>
+    <p class="muted small">Worth a look in <span id="highlights-mode">pipeline mode</span>: <span id="highlights"></span></p>
+    <ol id="inbox" class="tickets"></ol>
+  </section>
+  <section class="card detail" id="detail" aria-live="polite">
+    <p class="muted">Pick a ticket on the left.</p>
+  </section>
+</div>
+
+<div class="two">
+  <section class="card" aria-labelledby="queue-title">
+    <h2 id="queue-title">Approval queue (refund and return-label requests)</h2>
+    <p class="muted small">An agent may approve up to €50 per order (cumulative); above that a supervisor must. Approving mints a single-use token for exactly that request; the action tool then writes a request to the outbox. No money moves.</p>
+    <div id="queue"></div>
+  </section>
+  <section class="card" aria-labelledby="outbox-title">
+    <h2 id="outbox-title">Outbox (nothing is sent)</h2>
+    <div id="outbox"><p class="muted">Empty.</p></div>
+  </section>
+</div>
+
+<section class="card" aria-labelledby="try-title">
+  <h2 id="try-title">Type your own customer message</h2>
+  <p class="muted small">Runs the masking and the escalation keywords on your text, in this tab. Try a name like "Lena Hoffmann", an e-mail address, "Ich schalte meinen Anwalt ein" or "I will dispute the charge".</p>
+  <textarea id="try-text" rows="4" maxlength="5000" spellcheck="false"></textarea>
+  <div class="row"><button type="button" id="try-go" disabled>Check this message</button></div>
+  <div id="try-out"></div>
+</section>
+
+<section class="card" aria-labelledby="audit-title">
+  <h2 id="audit-title">Audit log</h2>
+  <p class="muted small">Every automated step and every decision, newest first. Ids and outcomes only, never message text.</p>
+  <ol id="audit" class="audit" reversed></ol>
+</section>
+</main>
+<footer><p class="muted small">Synthetic demo data. The full app (FastAPI + Next.js, login, WhatsApp and WooCommerce adapters, the evals) is in the repository. This page includes Pyodide (MPL-2.0) and CPython (PSF License): <a href="notices.html">licences and source code</a>.</p></footer>
+</body>
+</html>

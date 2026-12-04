@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Licences and source · Guarded Support &amp; Order Agent</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Guarded Support &amp; Order Agent</span>
+  <a href="index.html">Back to the demo</a>
+</header>
+<main>
+<h1>Licences and source code</h1>
+<p class="lede">This page redistributes the third-party software below, unmodified. Each is under its own licence;
+the full texts are linked here and served with the site.</p>
+
+<section class="card">
+  <h2>Pyodide 314.0.8 (MPL-2.0)</h2>
+  <p>Python compiled to WebAssembly. Files served from <code>pyodide/</code>: <code>pyodide.mjs</code>,
+  <code>pyodide.asm.mjs</code>, <code>pyodide.asm.wasm</code>, <code>python_stdlib.zip</code> and
+  <code>pyodide-lock.json</code>, copied unmodified from the npm release
+  <a href="https://registry.npmjs.org/pyodide/-/pyodide-314.0.8.tgz">https://registry.npmjs.org/pyodide/-/pyodide-314.0.8.tgz</a>
+  (checked against npm's published sha512 at build time).</p>
+  <p>Licence: Mozilla Public License 2.0, <a href="notices/pyodide-LICENSE.txt">full text</a>.
+  Source code of this exact release: <a href="https://github.com/pyodide/pyodide/tree/314.0.8">https://github.com/pyodide/pyodide/tree/314.0.8</a>.</p>
+</section>
+
+<section class="card">
+  <h2>CPython 3.14.2 and its standard library (PSF License)</h2>
+  <p>Pyodide 314.0.8 contains CPython 3.14.2: the interpreter is compiled into <code>pyodide.asm.wasm</code>
+  and the standard library is in <code>python_stdlib.zip</code>.</p>
+  <p>Licence: Python Software Foundation License Version 2 and the other terms in CPython's LICENSE file,
+  <a href="notices/cpython-LICENSE.txt">full text</a>. Source code:
+  <a href="https://github.com/python/cpython/tree/v3.14.2">https://github.com/python/cpython/tree/v3.14.2</a>.</p>
+  <p class="muted small">Pyodide's npm release ships no licence files, so both texts above were taken from the
+  upstream repositories at exactly these versions.</p>
+</section>
+
+<section class="card">
+  <h2>This project (MIT)</h2>
+  <p>The page, <code>engine.zip</code> (the project's own Python modules) and <code>tickets.json</code> (synthetic
+  sample data): MIT License, <a href="notices/LICENSE.txt">full text</a>. Source code:
+  <a href="https://github.com/john-bishara/p2-support-agent">https://github.com/john-bishara/p2-support-agent</a>.</p>
+</section>
+</main>
+</body>
+</html>

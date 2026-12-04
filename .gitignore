@@ -34,3 +34,5 @@ Thumbs.db
 # playwright MCP scratch
 .playwright-mcp/
 
+.cache/
+_site/

@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 
-from . import auth, intercom, intercom_webhook, knowledge, pii, policy_guard, whatsapp
+from . import auth, intercom, intercom_webhook, knowledge, pii, review, whatsapp
 from .approvals import ApprovalError
 from .config import Settings, load_settings
 from .jobs import JobQueue, Worker
@@ -271,27 +271,12 @@ def create_app(settings: Settings | None = None, intercom_client: intercom.Inter
         role = check_role(session)
         with pipeline.db.lock:  # check-then-act under one lock (review finding: approval race)
             m = message_for_draft(draft_id)
-            if m["status"] != "ready_to_approve":
-                raise HTTPException(409, f"draft is not approvable (status {m['status']})")
-            # Supervisor whenever the reply states ANY amount above the cap, whatever the verb, or proposes a refund
-            # above it (review finding 2). Recomputed from the stored reply text here, never trusted from the record.
-            needed = policy_guard.required_role(m["draft"]["reply"], m["draft"]["actions"], store.policy)
-            if store.role_rank(role) < store.policy.roles[needed]:
-                pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
-                                                            "required_role": "supervisor"})
-                raise HTTPException(403, "this reply states an amount above the €50 cap: supervisor required")
-            # A reply that talks about a refund must not go out while its refund request is undecided, or after
-            # it was rejected (review finding 10).
-            if policy_guard.mentions_refund(m["draft"]["reply"]):
-                refunds = [a for a in store.list_requests()
-                           if a["message_id"] == m["id"] and a["kind"] == "refund_request"]
-                if any(a["status"] == "rejected" for a in refunds):
-                    pipeline.db.audit("draft_approval_denied", {"message_id": m["id"], "role": role,
-                                                                "reason": "refund request rejected"})
-                    raise HTTPException(409, "the refund request for this message was rejected: a reply "
-                                             "about a refund cannot be approved")
-                if any(a["status"] in ("pending", "executing") for a in refunds):
-                    raise HTTPException(409, "decide the refund request for this message first")
+            # Role (supervisor above the cap) and refund-request gates, shared with the browser demo (review.py).
+            refusal = review.reply_approval_refusal(m, role, store)
+            if refusal is not None:
+                if refusal.audit is not None:
+                    pipeline.db.audit("draft_approval_denied", refusal.audit)
+                raise HTTPException(refusal.status_code, refusal.message)
             reply = m["draft"]["reply"].replace("[NAME]", m["from_name"] or "")  # unmasked locally, after the LLM
             record = {"kind": "reply", "message_id": m["id"], "to": m["from_email"], "subject": f"Re: {m['subject']}",
                       "reply": render_customer_reply(reply, m["language"] or "en"), "label": m["draft"]["label"],
