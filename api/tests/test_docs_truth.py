@@ -122,7 +122,9 @@ def test_readme_headline_numbers_match_the_recorded_live_run_cell_by_cell() -> N
     n = pipe["n"]
     expected = {
         "Intent accuracy": [_rate(r["intent_accuracy"], n) for r in (pipe, agent, base)],
-        "Escalation precision / recall": [_escalation(r) for r in (pipe, agent, base)],
+        # pipeline cell withdrawn: keyword rules on their own vocabulary (n=5), not a model result
+        "Escalation precision / recall": ["not reported: keyword rules on their own vocabulary, n=5 (see v2)",
+                                          *(_escalation(r) for r in (agent, base))],
         "Right actions proposed": [_rate(r["allowed_action_accuracy"], n) for r in (pipe, agent, base)],
         "Ready to approve": [f"{n - pipe['handed_to_person']}/{n}", f"{n - agent['handed_to_person']}/{n}",
                              f"{base['status_counts']['ready_to_approve']}/{n}"],
@@ -255,3 +257,17 @@ def test_upwork_demo_results_card_uses_only_published_numbers() -> None:
     assert "1.00" not in card and "Demo drafts are scripted" in card
     assert "Demo drafts are scripted" in mod.INTRO
     assert "W, H = 1280, 720" in recorder and "MAX_SECONDS = 60" in recorder
+
+
+def test_readme_has_no_current_precision_100() -> None:
+    """The pipeline escalation 1.00 (5/5) was keyword rules on their own vocabulary: withdrawn as a headline."""
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    row = next(line for line in readme.splitlines() if line.startswith("| Escalation precision / recall"))
+    assert "1.00 (5/5) / 1.00 (5/5)" not in row
+    assert "not reported" in row.split("|")[2]
+
+
+def test_readme_does_not_link_demo_1440() -> None:
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "demo-1440" not in readme
+    assert "docs/demo/upwork-demo.mp4" in readme

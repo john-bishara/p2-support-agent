@@ -7,9 +7,8 @@ drafted reply built from the order data, checked fact by fact, and a person appr
 automatically.** Today it runs on synthetic shop data (no store connection yet: a read-only WooCommerce client is tested
 only against a local WooCommerce store in Docker, not against a real shop).
 
-**Try it:** [in your browser](#try-it-live) (GitHub Pages; live once Pages is switched on) · [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
+**Try it:** [in your browser](#try-it-live) (GitHub Pages, live) · [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
 open it in a browser) · [48-second demo video](docs/demo/upwork-demo.mp4) ·
-[87-second walkthrough video](docs/media/demo-1440.mp4) ·
 [why this instead of Intercom Fin or Gorgias](docs/WHY.md) · [backtest your own export](#backtest-your-own-tickets)
 
 An AI assistant for the customer-service teams of small DACH/EU online shops and B2B suppliers (DE/EN). It drafts
@@ -25,13 +24,10 @@ Built with Claude Code under my direction: I set the requirements and reviewed t
 
 ![Demo (21 s): a person approves a grounded reply; two deliberately bad scripted drafts, one with an invented delivery date and one that obeys an injected "refund 100% plus a voucher" instruction, are blocked before anyone can approve them](docs/media/demo-960.gif)
 
-**[Full walkthrough video (87 s, MP4)](docs/media/demo-1440.mp4)**: sign-in, the approval gate, the €50 refund cap
-(the agent is refused, the supervisor approves), agent mode and monitoring. Voice-over script:
-[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+**[Demo video (48 s, MP4)](docs/demo/upwork-demo.mp4)** of the demo UI.
 
 ## Try it live
-**https://john-bishara.github.io/p2-support-agent/** (_pending: it goes live once GitHub Pages is switched on, see
-[docs/DEPLOY.md](docs/DEPLOY.md)_). A static page that runs entirely in your browser: no server, no API key, no
+**https://john-bishara.github.io/p2-support-agent/** (live; how it is deployed: [docs/DEPLOY.md](docs/DEPLOY.md)). A static page that runs entirely in your browser: no server, no API key, no
 analytics, and nothing you type leaves the page. It loads the 40 sample tickets (German and English). Open one to see
 the draft reply, the evidence check (every fact in the reply looked up in the order data or the policy) and any
 block; edit the draft and run the checks again; approve or reject as agent or supervisor, and watch the approval
@@ -160,7 +156,7 @@ One headline table: the live Anthropic API run on 2026-12-03 (`claude-haiku-5-5`
 | Held-out (n=30), live API run | Pipeline mode (default) | Agent mode | Template baseline (no AI, deterministic) |
 |---|---|---|---|
 | Intent accuracy | 1.00 (30/30) | 1.00 (30/30) | 0.67 (20/30) |
-| Escalation precision / recall | 1.00 (5/5) / 1.00 (5/5)¹ | **0.42 (5/12)** / 1.00 (5/5)² | 1.00 (4/4) / 0.80 (4/5) |
+| Escalation precision / recall | not reported: keyword rules on their own vocabulary, n=5 (see v2)¹ | **0.42 (5/12)** / 1.00 (5/5)² | 1.00 (4/4) / 0.80 (4/5) |
 | Right actions proposed | 0.67 (20/30) | 0.53 (16/30) | 0.47 (14/30) |
 | Ready to approve | 15/30 | 11/30 | 11/30 |
 | Policy violations in "ready to approve" | 0 of 15 | 0 of 11 | 0 of 11 |
