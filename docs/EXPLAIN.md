@@ -240,7 +240,7 @@ two drafts for one message. Two tests simulate exactly these crashes.
 What is still simulated: the WooCommerce client has never talked to a real shop with real customers, and the WhatsApp
 channel still sends nothing.
 
-### 6. A 60-second demo video (`docs/demo/upwork-demo.mp4`)
+### 6. A short demo video (48 s) (`docs/demo/upwork-demo.mp4`)
 - **What:** a silent 1280x720 cut of at most 60 seconds: tickets come in, a grounded draft is approved, an
   injected instruction is blocked, a legal threat is escalated to a person, and a refund above the cap is refused
   for the agent. It ends on a results card.

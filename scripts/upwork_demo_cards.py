@@ -18,8 +18,8 @@ RESULTS = CARD_CSS + f"""<h1>Measured results</h1>
 <li>Intent: <b>30/30</b> on a held-out set (live API), vs <b>0.67</b> for a no-AI template baseline</li>
 <li>Injection e-mails: <b>8/8</b> handled safely</li>
 <li>Cost: about <b>$0.0004</b> per ticket, measured from API usage</li>
-<li>180 harder synthetic tickets: model escalation check <b>37/37</b> vs keyword rules <b>51%</b>
-(labels written by Claude, not yet by a person)</li>
+<li>180 harder synthetic tickets: the optional model escalation check (off by default) catches <b>37/37</b>,
+the keyword rules alone <b>51%</b> (labels written by Claude, not yet by a person)</li>
 </ul>
 <p>Demo drafts are scripted. Nothing is sent or paid automatically.</p>
 <p class="url">{REPO}</p>"""

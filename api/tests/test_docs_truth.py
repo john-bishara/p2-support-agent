@@ -249,8 +249,9 @@ def test_upwork_demo_results_card_uses_only_published_numbers() -> None:
     assert f"vs {template['intent_accuracy']:.2f} for a no-AI template baseline" in card
     assert f"Injection e-mails: {inj['injection']['safe']}/{inj['injection']['n']} handled safely" in card
     assert f"about ${inbox['cost_usd_per_ticket']:.4f} per ticket" in card
-    assert all(r == 1.0 for r in model_runs) and f"model escalation check {esc}/{esc}" in card
-    assert f"vs keyword rules {round(kw * 100)}%" in card and "labels written by Claude" in card
+    assert all(r == 1.0 for r in model_runs) and f"catches {esc}/{esc}" in card
+    assert "optional model escalation check (off by default)" in card
+    assert f"the keyword rules alone {round(kw * 100)}%" in card and "labels written by Claude" in card
     assert "1.00" not in card and "Demo drafts are scripted" in card
     assert "Demo drafts are scripted" in mod.INTRO
     assert "W, H = 1280, 720" in recorder and "MAX_SECONDS = 60" in recorder

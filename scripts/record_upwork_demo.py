@@ -94,7 +94,7 @@ def main() -> int:
         return 2
     work = Path(tempfile.mkdtemp(prefix="upwork-demo-"))
     env = dict(os.environ, API_URL="http://127.0.0.1:8002", NEXT_TELEMETRY_DISABLED="1",
-               SUPPORT_AGENT_MODE="offline", SUPPORT_AGENT_DEMO_LOGINS="1",
+               SUPPORT_AGENT_MODE="offline", SUPPORT_AGENT_DEMO_LOGINS="1", SUPPORT_AGENT_SHOP_BACKEND="fixtures",
                SUPPORT_AGENT_REFERENCE_DATE="2026-12-01", SUPPORT_AGENT_DATA_DIR=str(work / "data"),
                SUPPORT_AGENT_OUTBOX_DIR=str(work / "outbox"))
     env.pop("ANTHROPIC_API_KEY", None)

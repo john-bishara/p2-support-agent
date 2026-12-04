@@ -8,7 +8,7 @@ automatically.** Today it runs on synthetic shop data (no store connection yet: 
 only against a local WooCommerce store in Docker, not against a real shop).
 
 **Try it:** [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
-open it in a browser) · [60-second demo video](docs/demo/upwork-demo.mp4) ·
+open it in a browser) · [48-second demo video](docs/demo/upwork-demo.mp4) ·
 [87-second walkthrough video](docs/media/demo-1440.mp4) ·
 [why this instead of Intercom Fin or Gorgias](docs/WHY.md) · [backtest your own export](#backtest-your-own-tickets)
 
