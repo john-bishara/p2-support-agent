@@ -1,5 +1,38 @@
 # Deploying the public demo
 
+There are two public demos. The static in-browser demo on GitHub Pages is free and needs no server; the
+server demo below needs a host and a domain.
+
+## In-browser demo on GitHub Pages (free, static)
+
+**Status: not deployed yet.** It goes live at https://john-bishara.github.io/p2-support-agent/ once Pages is
+switched on. The page is `site/`, built by `scripts/build_site.py` into `_site/`. It runs the project's own check
+modules in the visitor's browser through Pyodide and replays the recorded drafts; it has no server, no API key and
+no analytics. `.github/workflows/pages.yml` builds it and runs its tests on every push to `main` (and on
+**Actions → pages → Run workflow**). Its deploy job is skipped until the repository variable `PAGES_ENABLED` is
+`true`, so `main` stays green before Pages exists.
+
+**The owner's steps (two settings, both in the repository on GitHub):**
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. **Settings → Secrets and variables → Actions → Variables → New repository variable:** name `PAGES_ENABLED`,
+   value `true`.
+3. Deploy: **Actions → pages → Run workflow** on `main` (or push to `main`). The page is then at
+   https://john-bishara.github.io/p2-support-agent/.
+
+The same from the command line with an existing `gh` login (not run by Claude):
+
+```bash
+gh api -X POST repos/john-bishara/p2-support-agent/pages -f build_type=workflow
+gh variable set PAGES_ENABLED --body true --repo john-bishara/p2-support-agent
+gh workflow run pages.yml --repo john-bishara/p2-support-agent
+```
+
+Build and look at it locally: `uv run --project api python scripts/build_site.py`, then serve `_site/` with any
+static server that sends `.mjs` files as JavaScript and `.wasm` as `application/wasm`.
+
+## The server demo (Docker)
+
 **Status: not deployed.** Everything below is ready; the owner deploys it (it needs a host and a domain).
 
 ## What the public demo is
@@ -45,6 +78,8 @@ compose.public.yaml down`.
 
 ## Owner TODOs (not done by Claude)
 
+- [ ] In-browser demo: Settings → Pages → Source: GitHub Actions, set the variable `PAGES_ENABLED` = `true`, then
+  run the `pages` workflow (steps at the top of this file).
 - [ ] Choose a host (any small VPS with Docker) and a domain; create the DNS record.
 - [ ] Run the command above. Open the site, check the read-only banner, and that "Approve reply" is disabled.
 - [ ] Put the link at the top of the README.

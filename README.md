@@ -7,7 +7,7 @@ drafted reply built from the order data, checked fact by fact, and a person appr
 automatically.** Today it runs on synthetic shop data (no store connection yet: a read-only WooCommerce client is tested
 only against a local WooCommerce store in Docker, not against a real shop).
 
-**Try it:** [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
+**Try it:** [in your browser](#try-it-live) (GitHub Pages; live once Pages is switched on) · [backtest sample report](docs/backtest-sample.html) (40 sample tickets, draft only; download the file and
 open it in a browser) · [48-second demo video](docs/demo/upwork-demo.mp4) ·
 [87-second walkthrough video](docs/media/demo-1440.mp4) ·
 [why this instead of Intercom Fin or Gorgias](docs/WHY.md) · [backtest your own export](#backtest-your-own-tickets)
@@ -28,6 +28,27 @@ Built with Claude Code under my direction: I set the requirements and reviewed t
 **[Full walkthrough video (87 s, MP4)](docs/media/demo-1440.mp4)**: sign-in, the approval gate, the €50 refund cap
 (the agent is refused, the supervisor approves), agent mode and monitoring. Voice-over script:
 [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+
+## Try it live
+**https://john-bishara.github.io/p2-support-agent/** (_pending: it goes live once GitHub Pages is switched on, see
+[docs/DEPLOY.md](docs/DEPLOY.md)_). A static page that runs entirely in your browser: no server, no API key, no
+analytics, and nothing you type leaves the page. It loads the 40 sample tickets (German and English). Open one to see
+the draft reply, the evidence check (every fact in the reply looked up in the order data or the policy) and any
+block; edit the draft and run the checks again; approve or reject as agent or supervisor, and watch the approval
+queue, the outbox and the audit log change. Nothing is sent.
+
+| On the page | What runs | Live or replayed |
+|---|---|---|
+| Masking, escalation keywords, grounding (evidence) check, policy guard and €50 refund cap, required role, approval queue with single-use tokens, outbox and audit log | The project's own Python modules (`review.py`, `grounding.py`, `policy_guard.py`, `escalation.py`, `pii.py`, `approvals.py`, `db.py`, `mcp_actions.py`), unchanged, through [Pyodide](https://pyodide.org) (Python compiled to WebAssembly), with an in-memory SQLite database | **Live, in your browser**, also on a draft you edit |
+| Drafts, intents and the tools each draft was given | Pipeline mode: the scripted demo drafts of the offline demo (some deliberately bad). Agent mode: the first live API run (`fixtures/llm_recordings/live/agent/inbox`) | **Replayed**: demo drafts are scripted; agent mode replays the first live API run. No model is called |
+
+How it stays honest: the build runs the real pipeline offline on those recordings and exports only the model's part
+of each ticket. A test runs every recorded ticket (40 inbox, 30 held-out, 8 injection and 180 held-out v2, in both
+modes) through the browser engine in CPython and in Pyodide, and requires the pipeline's own status, reasons,
+evidence, roles and approval queue, identical in both (`api/tests/test_static_site.py`, in CI). Pyodide is a pinned
+release, checked against its published checksum and served from the same site; a Content-Security-Policy lets the
+page load only its own files. The first view is about 170 KB; the checks (Pyodide and the modules, about 13.6 MB,
+about 6.5 MB compressed) load in the background.
 
 ## Quickstart
 With Docker Desktop:
@@ -90,6 +111,7 @@ replies in it are invented and marked so).
 | Intercom | Client and write-back real code, tested against a local simulator; never run against a real workspace yet. The inbound webhook receiver is not written yet (left to write by hand) |
 | WhatsApp channel | Simulated: Cloud API webhook format and signature, nothing is sent. Deliveries are stored in a SQLite job table before processing and retried after handler errors or a restart |
 | Login and roles | Real: two users with hashed passwords and a signed session cookie (known demo passwords in the local demo) |
+| In-browser demo (GitHub Pages) | Real check code running in the browser (Pyodide) on replayed drafts; built and tested in CI, live once Pages is switched on (see Try it live) |
 | Hosted public demo | Ready to deploy (read-only, scripted demo drafts, rate limited; `compose.public.yaml`), not deployed yet |
 | Sending replies / paying refunds | Never: approved items are written to `outbox/` only |
 
