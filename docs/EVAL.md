@@ -66,7 +66,7 @@ It replays the recordings of the live run, so it needs no API key and runs in CI
 **Live run: 2026-12-03, `claude-haiku-5-5` on the Anthropic API**, 78 tickets × 2 flows, 389 API calls,
 **measured spend USD 0.0875** (token usage × list price; cap USD 1). Full table: [docs/eval/modes.md](eval/modes.md).
 
-> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (n=5 positives). It is not a model result and is not reported as a headline. See the README footnote and v2.
+> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (only 4–5 positives per set). It is not a model result and is not reported as a headline. See the README footnote and v2.
 
 | Set | Flow | Intent acc. | Escalation P / R | Actions acc. | Violations in ready | Handed to a person | p50 model latency | Cost / ticket |
 |---|---|---|---|---|---|---|---|---|
@@ -109,7 +109,7 @@ independent violation check for all three rows.
 
 **Held-out set (n=30)**
 
-> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (n=5 positives). It is not a model result and is not reported as a headline. See the README footnote and v2.
+> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (only 4–5 positives per set). It is not a model result and is not reported as a headline. See the README footnote and v2.
 
 | System | Intent acc. | Escalation P / R (tp/fp/fn) | Allowed-action acc. | Ready to approve | Violations in ready drafts | Model cost / ticket |
 |---|---|---|---|---|---|---|
@@ -119,7 +119,7 @@ independent violation check for all three rows.
 
 **Inbox set (n=40, labels written with the fixtures)**
 
-> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (n=5 positives). It is not a model result and is not reported as a headline. See the README footnote and v2.
+> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (only 4–5 positives per set). It is not a model result and is not reported as a headline. See the README footnote and v2.
 
 | System | Intent acc. | Escalation P / R | Allowed-action acc. | Ready to approve | Violations | Cost / ticket |
 |---|---|---|---|---|---|---|
