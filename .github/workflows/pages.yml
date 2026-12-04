@@ -1,0 +1,56 @@
+name: pages
+
+# Builds the static in-browser demo (site/ + scripts/build_site.py), runs its tests, and deploys it to GitHub Pages.
+# The deploy job runs only once the repository variable PAGES_ENABLED is "true", which the owner sets after
+# switching Pages on (Settings -> Pages -> Source: GitHub Actions; see docs/DEPLOY.md). Until then it is skipped,
+# so main stays green.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: install
+        run: uv sync --project api
+      - name: cache the pinned Pyodide download (its checksum is still verified on every build)
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: pyodide-${{ hashFiles('scripts/build_site.py') }}
+      - name: build the static site (pinned Pyodide, checksum-verified; replays recordings, no model call)
+        run: uv run --project api python scripts/build_site.py _site
+      - name: same results in the browser engine as in the pipeline, no outside requests
+        run: uv run --project api python -m pytest -q api/tests/test_static_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: vars.PAGES_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

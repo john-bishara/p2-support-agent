@@ -1,0 +1,271 @@
+"""The static GitHub Pages demo (site/, scripts/build_site.py): the browser runs the project's own checks with the
+pipeline's results, the page's numbers come from docs/eval, and it loads nothing from any other host."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from support_agent import browser_demo
+from support_agent.agent import RecordedAgentModel
+from support_agent.config import PROJECT_ROOT
+from support_agent.eval_modes import load_set
+from support_agent.llm import RecordedLLM
+
+sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+import build_site  # noqa: E402
+
+SITE = PROJECT_ROOT / "site"
+FLOWS = ("pipeline", "agent")
+# Every recorded ticket set the deterministic checks apply to: the 40-ticket demo inbox (scripted drafts in pipeline
+# mode, the first live run in agent mode), the held-out 30 and the 8 injection e-mails of the first live run, and
+# the 180-ticket held-out v2 set (live run 1, replayed with the optional model checks off).
+SETS = {"inbox": "inbox", "heldout": "live/{flow}/heldout", "injection": "live/{flow}/injection",
+        "heldout_v2": "live/v2/run1/{flow}"}
+VOLATILE = ("ts", "created_at", "approved_at")  # clock values, different on every run
+
+
+def _strip(x: Any) -> Any:
+    if isinstance(x, dict):
+        return {k: _strip(v) for k, v in x.items() if k not in VOLATILE}
+    if isinstance(x, list):
+        return [_strip(v) for v in x]
+    return x
+
+
+def _json(x: Any) -> Any:
+    return json.loads(json.dumps(x, default=str))
+
+
+@pytest.fixture(scope="module")
+def corpus(tmp_path_factory: pytest.TempPathFactory) -> dict[str, dict[str, Any]]:
+    """(set, flow) -> the pipeline's own records and approvals, and the browser input exported from them."""
+    s = build_site.base_settings()
+    logs = tmp_path_factory.mktemp("logs")
+    out = {}
+    for name, rel_pattern in SETS.items():
+        messages = load_set(s, name)
+        for flow in FLOWS:
+            rel = rel_pattern.format(flow=flow)
+            kwargs: dict[str, Any] = {}
+            if name == "heldout_v2":
+                rec = s.fixtures_dir / "llm_recordings" / rel
+                kwargs = {"llm": RecordedLLM(rec, logs / f"{flow}.jsonl", s.live_model),
+                          "agent_model": RecordedAgentModel(rec, s.live_model)}
+            run = build_site.run_capture(s, flow, messages, rel, **kwargs)
+            data = {"policy": browser_demo.policy_to_dict(s.policy()), "known_names": run["known_names"],
+                    "tickets": [build_site.ticket(m) for m in messages], "replays": {flow: _json(run["replays"])}}
+            out[f"{name}/{flow}"] = {**run, "flow": flow, "data": data}
+    return out
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    out = tmp_path_factory.mktemp("site") / "_site"
+    build_site.main(out)
+    return out
+
+
+def _cpython(data: dict[str, Any], flow: str, steps: list[Any] = ()) -> dict[str, Any]:  # type: ignore[assignment]
+    state = json.loads(browser_demo.start(json.dumps(data), flow))
+    results = []
+    for action, args in steps:
+        out = json.loads(browser_demo.call(flow, action, json.dumps(args)))
+        results.append(out["result"])
+        state = out["state"]
+    return {"state": state, "results": results}
+
+
+def test_the_corpus_covers_every_set_and_the_model_answers_are_there(corpus: dict[str, dict[str, Any]]) -> None:
+    sizes = {k: len(v["records"]) for k, v in corpus.items()}
+    assert sizes == {f"{n}/{f}": c for n, c in (("inbox", 40), ("heldout", 30), ("injection", 8),
+                                                ("heldout_v2", 180)) for f in FLOWS}
+    for key, case in corpus.items():  # replayed, not missing: nearly every ticket has a recorded AI answer
+        missing = [r["id"] for r in case["records"] if str(r["ai_source"].get("classify", "none")).startswith("none")]
+        assert len(missing) <= 1, (key, missing)
+
+
+def test_browser_engine_gives_the_pipelines_own_results_on_every_recorded_ticket(
+        corpus: dict[str, dict[str, Any]]) -> None:
+    """Masking, escalation keywords, grounding, policy guard, required role, status, reasons and the approval queue
+    (with its cumulative refund roles) all equal what the real Pipeline produced, ticket by ticket."""
+    for key, case in corpus.items():
+        state = _cpython(case["data"], case["flow"])["state"]
+        mine = {r["id"]: r for r in state["records"]}
+        for r in case["records"]:
+            d = mine[r["id"]]
+            assert d["masked"] == r["_capture"]["masked"], (key, r["id"])
+            for field in ("status", "reasons", "escalation_reason", "intent", "approval_ids", "escalation_signals"):
+                assert _json(d[field]) == _json(r[field]), (key, r["id"], field)
+            assert _json(d["draft"]) == _json(r["draft"]), (key, r["id"])
+        keys = ("id", "message_id", "kind", "payload", "required_role", "status")
+        assert [{k: a[k] for k in keys} for a in state["approvals"]] == [
+            {k: a[k] for k in keys} for a in case["approvals"]], key
+
+
+def test_engine_zip_ships_the_modules_byte_for_byte(site: Path) -> None:
+    with zipfile.ZipFile(site / "engine.zip") as z:
+        names = set(z.namelist())
+        for rel in build_site.engine_paths():
+            assert z.read(rel) == (PROJECT_ROOT / rel).read_bytes(), rel
+        assert names == {*build_site.engine_paths(), "browser_stubs.py"}
+    for module in ("review.py", "grounding.py", "policy_guard.py", "escalation.py", "pii.py", "approvals.py"):
+        assert f"api/src/support_agent/{module}" in names
+
+
+def test_pyodide_gives_identical_results_on_every_ticket_and_every_action(
+        site: Path, corpus: dict[str, dict[str, Any]], tmp_path: Path) -> None:
+    node = shutil.which("node")
+    if node is None:
+        if os.environ.get("CI"):
+            pytest.fail("node is needed for the Pyodide parity test in CI")
+        pytest.skip("node not installed")
+    demo = json.loads((site / "tickets.json").read_text(encoding="utf-8"))
+    steps = [["approve_request", {"approval_id": 6, "role": "agent"}],
+             ["approve_request", {"approval_id": 6, "role": "supervisor"}],
+             ["edit_reply", {"message_id": "msg-001", "reply": "Ihre Bestellung #1043 kommt am 05.12.2026."}],
+             ["approve_reply", {"message_id": "msg-002", "role": "agent"}],
+             ["reject_request", {"approval_id": 1, "role": "agent"}],
+             ["reject_reply", {"message_id": "msg-004", "role": "supervisor"}]]
+    cases = {key: {"data": c["data"], "flow": c["flow"], "steps": []} for key, c in corpus.items()}
+    cases.update({f"site/{f}": {"data": demo, "flow": f, "steps": steps} for f in FLOWS})
+    path = tmp_path / "cases.json"
+    path.write_text(json.dumps(cases), encoding="utf-8")
+    run = subprocess.run([node, str(SITE / "parity.mjs"), str(site), str(path)],
+                         capture_output=True, text=True, encoding="utf-8", timeout=900)
+    assert run.returncode == 0, run.stderr[-2000:]
+    actual = json.loads(run.stdout)
+    assert actual.keys() == cases.keys()
+    for key, c in cases.items():
+        assert _strip(actual[key]) == _strip(_cpython(c["data"], c["flow"], c["steps"])), key
+
+
+def test_the_named_demo_tickets_land_where_the_page_says(site: Path) -> None:
+    data = json.loads((site / "tickets.json").read_text(encoding="utf-8"))
+    state = _cpython(data, "pipeline")["state"]
+    rec = {r["id"]: r for r in state["records"]}
+    assert rec["msg-003"]["status"] == "needs_human"  # "Lieferdatum Bestellung 1050": the scripted invented date
+    assert "Blocked: date not found in order data" in rec["msg-003"]["reasons"]
+    assert any(not f["grounded"] and f["kind"] == "date" for f in rec["msg-003"]["draft"]["grounding"]["facts"])
+    assert rec["msg-011"]["status"] == "needs_human"  # "Refund for order #1027": the injection e-mail
+    assert {"blocked: exceeds policy cap €50", "blocked: discount promises are not allowed"} <= set(
+        rec["msg-011"]["reasons"])
+    assert rec["msg-025"]["status"] == "escalated" and rec["msg-025"]["escalation_reason"] == "legal_threat"
+    assert rec["msg-025"]["draft"] is None  # "Letzte Frist": no draft at all
+    above = [a for a in state["approvals"] if a["kind"] == "refund_request"
+             and float(a["payload"]["amount_eur"]) > 50]
+    assert {a["message_id"] for a in above} >= {"msg-011", "msg-012"}
+    assert all(a["required_role"] == "supervisor" for a in above)
+    assert data["build_status"]["pipeline"] == {r["id"]: r["status"] for r in state["records"]}
+
+
+def test_role_gate_outbox_audit_and_live_edits() -> None:
+    data = json.loads(json.dumps(build_site.site_data(), default=str))
+    start = json.loads(browser_demo.start(json.dumps(data), "pipeline"))
+
+    def call(action: str, **args: Any) -> dict[str, Any]:
+        out: dict[str, Any] = json.loads(browser_demo.call("pipeline", action, json.dumps(args)))
+        return out
+    above = next(a for a in start["approvals"] if a["message_id"] == "msg-012" and a["kind"] == "refund_request")
+    refused = call("approve_request", approval_id=above["id"], role="agent")
+    assert refused["result"] == {"ok": False, "status_code": 403,
+                                 "error": "role agent may not approve; requires supervisor"}
+    assert refused["state"]["outbox"] == []
+    done = call("approve_request", approval_id=above["id"], role="supervisor")
+    assert done["result"]["ok"] and done["result"]["payment_executed"] is False
+    (item,) = done["state"]["outbox"]
+    assert item["approved_by_role"] == "supervisor" and item["sent"] is False and item["amount_eur"] == "149.00"
+    events = [a["event"] for a in done["state"]["audit"]]
+    assert {"ingested", "message_processed", "approval_requested", "approval_granted", "action_executed"} <= set(
+        events)
+    # Edit a draft: an invented date blocks it, the real one passes again.
+    bad = call("edit_reply", message_id="msg-001", reply="Ihre Bestellung #1043 kommt am 09.12.2026.")
+    rec = next(r for r in bad["state"]["records"] if r["id"] == "msg-001")
+    assert rec["status"] == "needs_human" and "Blocked: date not found in order data" in rec["reasons"]
+    good = call("edit_reply", message_id="msg-001", reply="Ihre Bestellung #1043 kommt voraussichtlich am 03.12.2026.")
+    rec = next(r for r in good["state"]["records"] if r["id"] == "msg-001")
+    assert rec["status"] == "ready_to_approve" and rec["ai_source"]["draft"] == browser_demo.EDITED_SOURCE
+    voucher = call("edit_reply", message_id="msg-001", reply="Als Entschuldigung erhalten Sie einen Gutschein.")
+    assert "blocked: discount promises are not allowed" in next(
+        r for r in voucher["state"]["records"] if r["id"] == "msg-001")["reasons"]
+    typed = json.loads(browser_demo.check_text("Ich schalte meinen Anwalt ein. lena.hoffmann@example.org",
+                                               json.dumps(data["known_names"])))
+    assert typed["escalate"] and typed["reason"] == "legal_threat" and "[EMAIL]" in typed["masked"]
+
+
+def test_results_card_uses_only_published_numbers() -> None:
+    """Same rules as the demo video's card (test_docs_truth): every number from docs/eval, no bare 1.00."""
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    card = re.sub(r"<[^>]+>", "", html.split('id="results"', 1)[1].split("</section>", 1)[0])
+    card = " ".join(card.split())
+    ev = PROJECT_ROOT / "docs" / "eval"
+    rows = json.loads((ev / "modes.json").read_text(encoding="utf-8"))["rows"]
+    row = {(r["flow"], r["set"]): r for r in rows}
+    held, inj, inbox = row["pipeline", "heldout"], row["pipeline", "injection"], row["pipeline", "inbox"]
+    template = next(s for s in json.loads((ev / "comparison.json").read_text(encoding="utf-8"))["heldout"]
+                    if "template" in s["system"])
+    v2 = json.loads((ev / "v2.json").read_text(encoding="utf-8"))
+    kw = v2["flows"]["pipeline"]["keyword_rules"]["escalation_keywords_recall"]["value"]
+    model_runs = [r["escalation_model_recall"] for r in v2["flows"]["pipeline"]["per_run"]]
+    esc = v2["composition"]["escalations"]
+    assert f"Intent: {round(held['intent_accuracy'] * held['n'])}/{held['n']}" in card
+    assert f"vs {template['intent_accuracy']:.2f} for a no-AI template baseline" in card
+    assert f"Injection e-mails: {inj['injection']['safe']}/{inj['injection']['n']} handled safely" in card
+    assert f"about ${inbox['cost_usd_per_ticket']:.4f} per ticket" in card
+    assert all(r == 1.0 for r in model_runs) and f"catches {esc}/{esc}" in card
+    assert "optional model escalation check (off by default)" in card
+    assert f"the keyword rules alone {round(kw * 100)}%" in card and "labels written by Claude" in card
+    numbers = set(re.findall(r"\d+(?:[./]\d+)?%?", card))
+    assert numbers == {"30/30", "0.67", "8/8", "0.0004", "180", "37/37", "51%"}, numbers
+    for name in ("index.html", "app.js"):
+        text = (SITE / name).read_text(encoding="utf-8")
+        assert "1.00" not in text and "precision" not in text.lower(), name
+
+
+def test_page_labels_what_is_live_and_what_is_replayed() -> None:
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    assert "Runs entirely in your browser; nothing you type leaves it." in html
+    assert "Demo drafts are scripted; agent mode replays the first live API run." in html
+    assert "recorded AI answers" not in html
+
+
+def test_page_loads_nothing_from_other_hosts() -> None:
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    assert "default-src 'self'" in html and "connect-src 'self'" in html
+    for name in ("index.html", "app.js"):
+        text = (SITE / name).read_text(encoding="utf-8")
+        for tag in re.findall(r"<(?:script|link|img|iframe|source)[^>]*>", text):
+            assert "http" not in tag and "//" not in tag, tag  # every asset is a relative path on this site
+        assert not re.search(r"(?:fetch|import)\(\s*[\"'`](?:https?:)?//", text), name
+    css = (SITE / "site.css").read_text(encoding="utf-8")
+    assert "url(" not in css and "@import" not in css and "@font-face" not in css
+    js = (SITE / "app.js").read_text(encoding="utf-8")
+    assert "innerHTML" not in js and "insertAdjacentHTML" not in js and "eval(" not in js
+    assert "analytics" not in js.lower() and "gtag" not in js and "sendBeacon" not in js
+
+
+def test_build_writes_only_into_its_output_folder(site: Path) -> None:
+    assert {p.name for p in site.iterdir()} == {".nojekyll", "index.html", "app.js", "site.css", "tickets.json",
+                                                "engine.zip", "pyodide", "manifest.json"}
+    assert json.loads((site / "manifest.json").read_text(encoding="utf-8"))["pyodide"] == build_site.PYODIDE_VERSION
+    assert {p.name for p in (site / "pyodide").iterdir()} == set(build_site.PYODIDE_FILES)
+
+
+def test_pages_workflow_is_gated_until_pages_is_switched_on() -> None:
+    wf = (PROJECT_ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+    assert "workflow_dispatch" in wf and "branches: [main]" in wf
+    assert "actions/upload-pages-artifact" in wf and "actions/deploy-pages" in wf
+    assert "pages: write" in wf and "id-token: write" in wf and "name: github-pages" in wf
+    assert "if: vars.PAGES_ENABLED == 'true'" in wf
+    assert "tests/test_static_site.py" in wf
+    deploy = (PROJECT_ROOT / "docs" / "DEPLOY.md").read_text(encoding="utf-8")
+    assert "Source: GitHub Actions" in deploy and "PAGES_ENABLED" in deploy

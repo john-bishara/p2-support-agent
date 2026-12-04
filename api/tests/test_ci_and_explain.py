@@ -44,7 +44,7 @@ def test_explain_covers_every_main_module_in_five_lines() -> None:
     modules = ["pipeline.py", "agent.py", "llm.py", "costs.py", "grounding.py", "policy_guard.py", "escalation.py",
                "pii.py", "approvals.py", "mcp_actions.py", "auth.py", "intercom.py", "intercom_webhook.py", "app.py",
                "eval.py", "eval_modes.py", "comparison.py", "semantic.py", "eval_v2.py", "backtest.py",
-               "woocommerce.py", "jobs.py"]
+               "woocommerce.py", "jobs.py", "review.py", "browser_demo.py"]
     walkthrough = EXPLAIN.partition(QA_HEADING)[0]  # the Q&A heading, if it ever comes back, ends the walkthrough
     sections = re.split(r"\n(?=\*\*[a-z0-9_]+\.py\*\*)", walkthrough)
     for module in modules:
