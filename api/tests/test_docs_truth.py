@@ -259,15 +259,44 @@ def test_upwork_demo_results_card_uses_only_published_numbers() -> None:
     assert "W, H = 1280, 720" in recorder and "MAX_SECONDS = 60" in recorder
 
 
+_WITHDRAWN = re.compile(r"withdrawn|not reported|historical", re.I)
+
+
 def test_readme_has_no_current_precision_100() -> None:
     """The pipeline escalation 1.00 (5/5) was keyword rules on their own vocabulary: withdrawn as a headline."""
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    for line in readme.splitlines():
+        if re.search(r"precision.{0,20}1\.00", line, re.I) and not _WITHDRAWN.search(line):
+            raise AssertionError(f"README line matches the withdrawn escalation figure without saying so: {line[:120]}")
     row = next(line for line in readme.splitlines() if line.startswith("| Escalation precision / recall"))
     assert "1.00 (5/5) / 1.00 (5/5)" not in row
     assert "not reported" in row.split("|")[2]
+
+
+def test_readme_live_demo_link_is_not_pending() -> None:
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    i = readme.index("https://john-bishara.github.io/p2-support-agent/")
+    assert "pending" not in readme[i:i + 300].lower()
+    assert "pending" not in readme.split("**Try it:**")[1].splitlines()[0].lower()
 
 
 def test_readme_does_not_link_demo_1440() -> None:
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
     assert "demo-1440" not in readme
     assert "docs/demo/upwork-demo.mp4" in readme
+
+
+def test_eval_md_tables_with_pipeline_escalation_1_00_carry_the_caveat() -> None:
+    lines = (PROJECT_ROOT / "docs" / "EVAL.md").read_text(encoding="utf-8").splitlines()
+    caveat = "> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (n=5 positives)."
+    starts = [i for i, ln in enumerate(lines) if ln.startswith("|") and (i == 0 or not lines[i - 1].startswith("|"))]
+    checked = 0
+    for start in starts:
+        end = start
+        while end + 1 < len(lines) and lines[end + 1].startswith("|"):
+            end += 1
+        if any(re.search(r"1\.00 / 1\.00", ln) for ln in lines[start:end + 1]):
+            checked += 1
+            above = next(ln for ln in reversed(lines[:start]) if ln.strip())
+            assert above.startswith(caveat), f"EVAL.md table at line {start + 1} lacks the caveat"
+    assert checked >= 3

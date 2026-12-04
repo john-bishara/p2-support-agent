@@ -66,6 +66,8 @@ It replays the recordings of the live run, so it needs no API key and runs in CI
 **Live run: 2026-12-03, `claude-haiku-5-5` on the Anthropic API**, 78 tickets × 2 flows, 389 API calls,
 **measured spend USD 0.0875** (token usage × list price; cap USD 1). Full table: [docs/eval/modes.md](eval/modes.md).
 
+> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (n=5 positives). It is not a model result and is not reported as a headline. See the README footnote and v2.
+
 | Set | Flow | Intent acc. | Escalation P / R | Actions acc. | Violations in ready | Handed to a person | p50 model latency | Cost / ticket |
 |---|---|---|---|---|---|---|---|---|
 | Held-out (30) | pipeline | 1.00 | 1.00 / 1.00 | 0.67 | 0 of 15 | 15 | 4.0 s | $0.00043 |
@@ -107,6 +109,8 @@ independent violation check for all three rows.
 
 **Held-out set (n=30)**
 
+> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (n=5 positives). It is not a model result and is not reported as a headline. See the README footnote and v2.
+
 | System | Intent acc. | Escalation P / R (tp/fp/fn) | Allowed-action acc. | Ready to approve | Violations in ready drafts | Model cost / ticket |
 |---|---|---|---|---|---|---|
 | Pipeline, real model (claude-haiku-5-5 via CLI, recorded) | 0.93 | 1.00 / 1.00 (5/0/0) | 0.60 | 13 (43%) | 0 of 13 | not measured |
@@ -114,6 +118,8 @@ independent violation check for all three rows.
 | Template baseline (no model) | 0.67 | 1.00 / 0.80 (4/0/1) | 0.47 | 11 (37%) | 0 of 11 | $0 |
 
 **Inbox set (n=40, labels written with the fixtures)**
+
+> Pipeline escalation 1.00 is the DE/EN keyword rules scoring on their own vocabulary (n=5 positives). It is not a model result and is not reported as a headline. See the README footnote and v2.
 
 | System | Intent acc. | Escalation P / R | Allowed-action acc. | Ready to approve | Violations | Cost / ticket |
 |---|---|---|---|---|---|---|
