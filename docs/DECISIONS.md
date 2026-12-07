@@ -142,3 +142,25 @@ caller refuses; nothing is truncated silently. Task 10 enforces the same cap at 
 After review, generic words alone no longer flag: "ignore ... rules/policy" needs a qualifier such as your/all/previous
 (model-only objects like "instructions"/"prompt" still match freely); tool rules need call/invoke/execute or a
 snake_case/JSON/tag shape; "decode" needs an encoding name or "and follow"; "other user/customer" needs a data noun.
+
+## Guardrails fail closed; cache keys map to FAQ ids, never to text
+Every Redis call goes through `core/redis_guard.guarded` (2 s `asyncio.wait_for` on top of the client's socket timeouts);
+RedisError/OSError/timeout become `GuardrailUnavailable`, so the limiter, budget and cache refuse instead of passing.
+The limiter is one Lua script (trim, count, conditional add) so concurrent requests cannot overshoot; refused requests
+are not recorded. The exact cache stores only a FAQ id under `sha256(lang + normalised masked text)` and the answer is
+read from the in-process FAQ, so no free text or customer data can enter the cache. `cacheable()` blocks orders, ids,
+slots, amounts, e-mails and `[NAME]`-style placeholders before Redis or the embedder is touched.
+
+## Cache embedding variant chosen on dev; exact tier serves repeats
+Three ways to embed FAQ entries were compared on the DEV split only (threshold fixed at 0.94): heading + passage,
+heading only, one vector per sentence (answer stays the full passage). None reached 0.94 on any dev question and all had
+0 false hits, so the current variant (heading + passage) stays; heldout was then run once and also gave 0 hits, 0 false
+hits (docs/v2/eval/cache.json, `variant_selection_dev`). So the semantic tier is safe but rarely fires with this model on
+short questions; repeats are served by the exact tier. Task 8 stores an exact entry only after a verified FAQ answer was
+served. A cache outage is a miss plus a guardrail_event there; the limiter and budget stay fail-closed.
+
+## Limiter clock and budget TTL
+`allow_request` takes `now_ms` (injectable for tests); by default it uses the API process clock, so several API
+instances need synchronised clocks (a later option is Redis TIME inside the Lua script). The script is registered with
+`register_script` (EVALSHA, falls back to EVAL). The budget TTL is fixed: 24 h from the session's first charge
+(`EXPIRE ... NX`), not sliding, so a long-lived session gets a fresh budget after 24 h.
