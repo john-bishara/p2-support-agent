@@ -164,3 +164,24 @@ served. A cache outage is a miss plus a guardrail_event there; the limiter and b
 instances need synchronised clocks (a later option is Redis TIME inside the Lua script). The script is registered with
 `register_script` (EVALSHA, falls back to EVAL). The budget TTL is fixed: 24 h from the session's first charge
 (`EXPIRE ... NX`), not sliding, so a long-lived session gets a fresh budget after 24 h.
+
+## Agent tools: identity from the server context, strict arguments, token only to a notifier
+Tool schemas (descriptions in `agent/prompts/tools.yaml`; `pyyaml` added as a direct dependency) have no identity
+parameter, and `run_tool` refuses any key outside the schema, so a model-supplied `customer_id` never reaches a query.
+Ownership sits in every SQL WHERE clause. A missing order and someone else's order give the identical result, with no
+order id in it. `ok` is False exactly when `data` has an "error"; busy/unknown DB outcomes are never retried in a tool.
+
+## Refund tool: per-session key, "already_exists" and a simulated approval outbox
+The idempotency key is `"<session_id>:<order_id>"`, so repeats in one chat dedupe. Any existing row (same key, or the
+order's active refund) is reported as `already_exists` with `new_refund_created: false`, so the model cannot word it as
+a new approval. A same-session retry after an admin rejection also returns `already_exists` (existing status "rejected"):
+a new request needs a new chat session. The plaintext token goes only to an `ApprovalNotifier`. The default
+`OutboxApprovalNotifier` is SIMULATED e-mail (`data/approval_outbox/<ledger_id>.json`, gitignored). The order amount is
+read before the write, so nothing can fail between the commit and the notice. If the notice fails, the refund stays
+pending and the event is flagged `needs_human`.
+
+## Tool event shape, slot availability, unavailable backends
+The WS `tool_result` payload is `{tool, ok, needs_human, summary}`: `needs_human` flags outcome-unknown writes, failed
+approval notices and backend outages. Booking takes `now` and the locking SELECT treats `starts_at <= now` as missing.
+At the tool layer, taken, missing and past slots all answer `slot_unavailable`, so nobody can probe others' bookings.
+Other DB errors and OSError become `{"error": "temporarily unavailable"}`; only the exception type is logged.

@@ -1,0 +1,37 @@
+# Tool descriptions shown to the model (prompts live in files, per the project rules).
+# Every tool acts ONLY on the orders of the person signed in to this chat; the server decides who that is.
+# Do not add an identity parameter or wording that suggests one can be chosen: tests reject it.
+
+lookup_order:
+  description: >-
+    Look up one order of the signed-in user: status, amount in EUR, delivery date and the booked delivery slot.
+    Works only for the signed-in user's own orders; any other order number answers "order not found".
+  order_id: The 4-digit order number, for example "1001".
+
+evaluate_refund:
+  description: >-
+    Check, without changing anything, whether the signed-in user's order can be refunded: "standard" (refund
+    allowed now), "needs_approval" (a person must approve it) or "refused", with the reason and amount.
+    Use this before request_refund. It does not request a refund.
+  order_id: The 4-digit order number, for example "1001".
+
+request_refund:
+  description: >-
+    Request a full refund of one of the signed-in user's own orders. Read "status" and "new_refund_created" in
+    the result: "approved" = refund recorded; "pending_approval" = a person must approve it first, so do not say
+    it is approved; "already_exists" = a refund for this order was requested before and NO new refund was created;
+    "refused" = not refundable; "not_found" = no such order for this user. Never promise money or dates.
+  order_id: The 4-digit order number, for example "1001".
+
+list_free_slots:
+  description: >-
+    List up to 10 free future delivery slots (slot_id and start time in UTC) that can be used with
+    reschedule_delivery_slot.
+  # takes no arguments
+
+reschedule_delivery_slot:
+  description: >-
+    Move the delivery of one of the signed-in user's own orders to a free slot from list_free_slots. Only
+    orders that are still on their way (processing or shipped) can be rescheduled.
+  order_id: The 4-digit order number, for example "1001".
+  slot_id: The slot_id of a free slot returned by list_free_slots.
