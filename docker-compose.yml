@@ -8,7 +8,7 @@ services:
     environment:
       # Local development only: throwaway credentials, bound to 127.0.0.1.
       POSTGRES_USER: p2v2
-      POSTGRES_PASSWORD: p2v2
+      POSTGRES_PASSWORD: p2v2  # local-only dev password  # pragma: allowlist secret
       POSTGRES_DB: p2v2
     ports:
       - "127.0.0.1:55432:5432"
@@ -40,7 +40,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     environment:
-      P2V2_DATABASE_URL: postgresql+asyncpg://p2v2:p2v2@postgres:5432/p2v2
+      P2V2_DATABASE_URL: postgresql+asyncpg://p2v2:p2v2@postgres:5432/p2v2  # pragma: allowlist secret
       P2V2_REDIS_URL: redis://redis:6379/0
       P2V2_JWT_SECRET: ${P2V2_JWT_SECRET:-dev-only-change-me}
     ports:

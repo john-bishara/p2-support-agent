@@ -17,7 +17,7 @@ class MissingApiKeyError(RuntimeError):
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="P2V2_", extra="ignore")
 
-    database_url: str = "postgresql+asyncpg://p2v2:p2v2@127.0.0.1:55432/p2v2"
+    database_url: str = "postgresql+asyncpg://p2v2:p2v2@127.0.0.1:55432/p2v2"  # pragma: allowlist secret
     redis_url: str = "redis://127.0.0.1:56379/0"
     jwt_secret: str  # required: no default, so a missing secret fails at startup
     reference_date: date | None = None

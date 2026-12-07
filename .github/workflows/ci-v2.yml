@@ -18,7 +18,7 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_USER: p2v2
-          POSTGRES_PASSWORD: p2v2
+          POSTGRES_PASSWORD: p2v2  # local-only dev password  # pragma: allowlist secret
           POSTGRES_DB: p2v2_test
         ports:
           - 55432:5432
@@ -33,7 +33,7 @@ jobs:
           --health-cmd "redis-cli ping"
           --health-interval 3s --health-timeout 3s --health-retries 20
     env:
-      P2V2_JWT_SECRET: ci-only-secret
+      P2V2_JWT_SECRET: ci-only-secret  # throwaway CI value  # pragma: allowlist secret
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

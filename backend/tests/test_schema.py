@@ -30,6 +30,9 @@ async def test_downgrade_then_upgrade_creates_eight_tables(db_engine: AsyncEngin
             assert types.all() == []
     finally:
         await run_alembic("upgrade", "head")
+        # The enum type was recreated with a new OID; pooled connections cache the old one
+        # ("cache lookup failed for type"), so drop them and let the pool reconnect.
+        await db_engine.dispose()
     async with db_engine.connect() as conn:
         assert await conn.run_sync(_table_names) == TABLES
         uniques = await conn.run_sync(lambda c: inspect(c).get_unique_constraints("refund_ledger"))

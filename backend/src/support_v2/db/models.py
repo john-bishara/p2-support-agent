@@ -11,12 +11,14 @@ from sqlalchemy import (
     DateTime,
     Enum,
     ForeignKey,
+    Index,
     Integer,
     Numeric,
     String,
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -62,7 +64,16 @@ class DeliverySlot(Base):
 
 class RefundLedger(Base):
     __tablename__ = "refund_ledger"
-    __table_args__ = (UniqueConstraint("order_id", "idempotency_key", name="uq_refund_order_idempotency"),)
+    __table_args__ = (
+        UniqueConstraint("order_id", "idempotency_key", name="uq_refund_order_idempotency"),
+        # At most one active (approved or pending) refund per order; added in migration 0002.
+        Index(
+            "uq_refund_one_active_per_order",
+            "order_id",
+            unique=True,
+            postgresql_where=text("status <> 'rejected'"),
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     order_id: Mapped[str] = mapped_column(ForeignKey("orders.id"), index=True)
