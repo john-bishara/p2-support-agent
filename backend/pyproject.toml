@@ -70,3 +70,7 @@ python_version = "3.12"
 strict = true
 ignore_missing_imports = true
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["support_agent", "support_agent.*"]  # v1 path dependency has no py.typed; check our use of its annotations
+follow_untyped_imports = true

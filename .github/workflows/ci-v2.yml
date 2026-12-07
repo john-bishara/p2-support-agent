@@ -42,7 +42,7 @@ jobs:
           cache-dependency-glob: backend/uv.lock
       - run: uv sync --project backend --locked
       - run: uv run --project backend ruff check backend
-      - run: uv run --project backend mypy backend/src
+      - run: uv run --project backend mypy --config-file backend/pyproject.toml backend/src
       - run: uv run --project backend pytest backend/tests -q
 
   # Task 11 adds the frontend job (npm ci, lint, vitest, build) here.
