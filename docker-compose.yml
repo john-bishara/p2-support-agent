@@ -1,0 +1,57 @@
+# v2 stack. Always pass the file: docker compose -f docker-compose.yml ...
+# (v1's compose.yaml sits next to this file and docker prefers it by default.)
+name: p2v2
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      # Local development only: throwaway credentials, bound to 127.0.0.1.
+      POSTGRES_USER: p2v2
+      POSTGRES_PASSWORD: p2v2
+      POSTGRES_DB: p2v2
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Creates the p2v2_test database on first start of an empty volume.
+      - ./backend/docker/init-databases.sh:/docker-entrypoint-initdb.d/10-init-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U p2v2 -d p2v2"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    # TODO(Task 10): remove `profiles` and set the command to run the FastAPI app on 8022.
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      P2V2_DATABASE_URL: postgresql+asyncpg://p2v2:p2v2@postgres:5432/p2v2
+      P2V2_REDIS_URL: redis://redis:6379/0
+      P2V2_JWT_SECRET: ${P2V2_JWT_SECRET:-dev-only-change-me}
+    ports:
+      - "127.0.0.1:8022:8022"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # Task 12 adds the Langfuse stack here under `profiles: ["observability"]` (port 3022).
+
+volumes:
+  pgdata:
