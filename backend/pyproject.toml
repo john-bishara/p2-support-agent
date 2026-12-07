@@ -59,6 +59,9 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "B", "UP", "S", "RUF"]
 ignore = ["S101", "RUF001", "RUF002", "RUF003"]
 
+[tool.ruff.lint.isort]
+known-third-party = ["alembic"]  # backend/alembic/ (migrations) would otherwise look first-party
+
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "B"]
 
