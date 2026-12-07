@@ -86,3 +86,14 @@ Audit rows are written in the action's transaction. The matching log line is emi
 (which rewrote and fsynced every table file: seconds per test on Docker Desktop). Each run's database also has
 `synchronous_commit = off`; that is safe only because test data is throwaway. The full suite went from 247 s
 (165 s on a quiet machine) to 15 s.
+
+## Approvals API fails closed and validates the token shape first
+The approvals endpoints answer 503 when `P2V2_ADMIN_TOKEN` is unset (never "open by default"); the bearer is compared
+with `hmac.compare_digest`. The path token must match 43 urlsafe-base64 characters or the request is a 404 before any DB
+call, so junk cannot reach Postgres. Tokens are never logged or echoed. `OutcomeUnknownError` maps to 503 "check the
+refund state before retrying" (the commit may have happened); `DatabaseBusyError` maps to a retryable 503.
+
+### Approvals API: known gaps
+The token sits in the URL path, so uvicorn's access log would record it; Task 10 adds a redacting filter on
+`uvicorn.access`. There is no brute-force throttle on the admin bearer yet: it is a long random value, and the Task 10
+limiter may cover this router.

@@ -3,7 +3,7 @@
 import os
 from datetime import date
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://p2v2:p2v2@127.0.0.1:55432/p2v2"  # pragma: allowlist secret
     redis_url: str = "redis://127.0.0.1:56379/0"
+    admin_token: str | None = None  # P2V2_ADMIN_TOKEN; unset = approvals API answers 503 (fail closed)
     jwt_secret: str  # required: no default, so a missing secret fails at startup
     reference_date: date | None = None
     anthropic_model: str = "claude-haiku-5-5"
@@ -47,4 +48,7 @@ class Settings(BaseSettings):
 
 
 def load_settings() -> Settings:
-    return Settings()  # type: ignore[call-arg]  # jwt_secret comes from the environment
+    # jwt_secret (required) comes from the environment; passing no keyword arguments keeps mypy from treating it as
+    # a missing constructor argument, with or without its incremental cache.
+    from_env: dict[str, Any] = {}
+    return Settings(**from_env)
