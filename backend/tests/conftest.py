@@ -243,15 +243,15 @@ def make_app(clean_db, redis_client, redis_prefix, tmp_path):  # type: ignore[no
     """Return a factory for the real app on this run's database and Redis prefix.
 
     The app builds its OWN engine and Redis client in its lifespan (TestClient runs it on another thread and event
-    loop). Offline template model and HashEmbedder by default; the retry worker loop is off (tests call `run_due`).
+    loop). Offline template model by default; the retry worker loop is off (tests call `run_due`).
     """
     from support_v2.app import AppOverrides, create_app
-    from support_v2.cache.embedder import HashEmbedder
     from support_v2.core.config import Settings
 
     def _make(chat_model=None, run_retry_worker: bool = False, learned_guard=None, **settings_kw):  # type: ignore[no-untyped-def]
-        # The learned injection layer needs MiniLM, which tests never load: off unless a test passes a scorer
-        # (test_redteam passes the recorded real-model scores).
+        # The learned injection layer is ON in production (Wolf small, ~600 MB, not in CI). Tests never load it, and
+        # arbitrary test text is not in its replay recording, so it is off here unless a test passes a scorer
+        # (test_redteam passes the recorded real-model scores; test_wolf_guard passes fakes).
         values = {
             "learned_guard": learned_guard is not None,
             "jwt_secret": APP_JWT_SECRET,
@@ -267,7 +267,6 @@ def make_app(clean_db, redis_client, redis_prefix, tmp_path):  # type: ignore[no
         } | settings_kw
         overrides = AppOverrides(
             chat_model=chat_model,
-            embedder=HashEmbedder(),
             learned_guard=learned_guard,
             redis_prefix=redis_prefix,
             run_retry_worker=run_retry_worker,

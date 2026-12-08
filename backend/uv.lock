@@ -1680,6 +1680,7 @@ dependencies = [
     { name = "langfuse" },
     { name = "langgraph" },
     { name = "numpy" },
+    { name = "onnxruntime" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "pyjwt" },
@@ -1687,6 +1688,7 @@ dependencies = [
     { name = "redis" },
     { name = "sqlalchemy", extra = ["asyncio"] },
     { name = "support-agent" },
+    { name = "tokenizers" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -1713,6 +1715,7 @@ requires-dist = [
     { name = "langfuse", specifier = ">=2.50" },
     { name = "langgraph", specifier = ">=0.2" },
     { name = "numpy", specifier = ">=1.26" },
+    { name = "onnxruntime", specifier = "==1.32.0" },
     { name = "pydantic", specifier = ">=2.9" },
     { name = "pydantic-settings", specifier = ">=2.6" },
     { name = "pyjwt", specifier = ">=2.9" },
@@ -1720,6 +1723,7 @@ requires-dist = [
     { name = "redis", specifier = ">=5.0" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0" },
     { name = "support-agent", editable = "../api" },
+    { name = "tokenizers", specifier = "==0.23.3" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
 

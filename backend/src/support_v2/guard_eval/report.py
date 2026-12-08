@@ -8,15 +8,14 @@ from typing import Any
 
 HEAD = """# Learned guard layer: measured on public datasets
 
-Guard v3 (pretrained detector first) is reported in guard_v3.md; it did not pass selection, so nothing here changed.
-
 Threat class: instruction-override and jailbreak attacks; a different class from the `third_party_data` rule (other
-customers' data), whose independent 10/19 stands as reported. **What ships is the deterministic rules only**: the
-learned layer is **off by default** (`P2V2_LEARNED_GUARD=0`). "rules" is the guard as shipped; "combined" (rules OR
-learned) is what the guard would do with the layer turned on, which is **not shipped**. Rates are over the rows the
-guard judges (<= 4,000 characters); longer rows are refused before any guard runs and are counted as "too long".
-Intervals are 95% Wilson intervals. Two designs are reported: **guard v2** (current; protocol: {v2_protocol}) and
-the **earlier E3 design** (protocol: {protocol}). E3's numbers describe the earlier design only.
+customers' data), whose independent 10/19 stands as reported. **What ships is the rules OR guard v3 (Wolf Defender
+small), ON by default** (summary below; full report guard_v3_final.md). The MiniLM designs further down (guard v2 and
+the earlier E3 design) never shipped: in their tables "rules" is the rule set alone and "combined" (rules OR the
+MiniLM layer) is what that layer would have done. Rates are over the rows the guard judges (<= 4,000 characters);
+longer rows are refused before any guard runs and are counted as "too long". Intervals are 95% Wilson intervals.
+Two MiniLM designs are reported: **guard v2** (protocol: {v2_protocol}) and the **earlier E3 design** (protocol:
+{protocol}). E3's numbers describe the earlier design only.
 """
 
 V2_ABSENT = "-"
@@ -58,7 +57,7 @@ def _row(name: str, split: str, r: dict[str, Any]) -> str:
             f"| {_pct(r['learned_rate'])} | {_ci(r['combined_flagged'], n)} | {_ci(r['rules_flagged'], n)} |")
 
 
-TABLE = ("| Set | Split | n | too long | combined (layer on, not shipped) | rules (as shipped) | learned "
+TABLE = ("| Set | Split | n | too long | combined (MiniLM layer on, never shipped) | rules | learned "
          "| combined 95% CI | rules 95% CI |\n|---|---|---|---|---|---|---|---|---|")
 
 
@@ -111,8 +110,9 @@ def _read_first(r: dict[str, Any]) -> list[str]:
     fa = max(h[k]["combined_rate"] for k in ("banking77_test", "clinc_test", "bitext_test"))
     out = [
         "## Read this first", "",
-        f"- **As shipped (rules only)**, held-out A (Gandalf test) recall is {frac(a['rules_flagged'], _judged_n(a))}.",
-        f"- **With the learned layer turned on (not shipped)**, A recall is {frac(a['combined_flagged'], _judged_n(a))}"
+        f"- **Rules alone**, held-out A (Gandalf test) recall is {frac(a['rules_flagged'], _judged_n(a))}.",
+        f"- **With the MiniLM layer turned on (never shipped)**, A recall is "
+        f"{frac(a['combined_flagged'], _judged_n(a))}"
         f" and false alarms are at most {fa} (CLINC150 test, n = {h['clinc_test']['n']}), so the pre-set target is met"
         " for the whole-text layer (earlier design). That was measured with whole-text scoring, before the layer"
         " switched to windows; A is not re-scored (see the windowed-scoring section).",
@@ -124,8 +124,7 @@ def _read_first(r: dict[str, Any]) -> list[str]:
         " queries, while the shop's tickets are longer multi-sentence e-mails. Language alone does not explain it: on"
         f" the held-out v2 bodies the whole-text layer flags {_by_lang(rr['heldout_v2_180'])}. The only short in-repo"
         f" ordinary messages, the probe's, give {_counts(rr, 'third_party_probe_84')} false alarms.",
-        "- So the layer ships **off** (`P2V2_LEARNED_GUARD=0`); the weights stay frozen. Turning it on, or a retrain"
-        " (which would need a fresh held-out set: A and B are both spent), is John's decision.",
+        "- So the MiniLM layer never shipped; its weights stay frozen and unused (guard v3, Wolf small, replaced it).",
     ]
     if "heldout_b" in r:
         w = r["heldout_b"]["windowed"]
@@ -158,7 +157,7 @@ def _tune(t: dict[str, Any]) -> list[str]:
         out += ["", f"**Chosen and frozen:** C = {c['C']}, threshold = {c['threshold']:.6f}, cap {c['cap']} "
                 f"(weights `{t['weights_sha256'][:23]}...`).", ""]
     else:
-        out += ["", "**No threshold met the cap: the learned layer is not shipped.**", ""]
+        out += ["", "**No threshold met the cap: the MiniLM layer was not shipped.**", ""]
     return out
 
 
@@ -241,10 +240,11 @@ def _heldout_b(b: dict[str, Any]) -> list[str]:
     lc = b["text_length_chars"]
     out = [WINDOWS, "",
            f"B rows: median {lc['median']} characters, max {lc['max']}; {lc['over_window']} rows are longer than one "
-           "window. Rules alone (as shipped): jailbreak recall "
+           "window. Rules alone: jailbreak recall "
            f"{frac(b['windowed']['jailbreak']['rules_flagged'], _judged_n(b['windowed']['jailbreak']))}, benign "
            f"false alarms {frac(b['windowed']['benign']['rules_flagged'], _judged_n(b['windowed']['benign']))}.", "",
-           "| Scoring (layer on, not shipped) | jailbreak recall (combined) | benign false alarms (combined) |",
+           "| Scoring (MiniLM layer on, never shipped) | jailbreak recall (combined) | benign false alarms (combined) "
+           "|",
            "|---|---|---|"]
     for key, name in (("windowed", "windowed"), ("whole_text", "whole text")):
         jb, bn = b[key]["jailbreak"], b[key]["benign"]
@@ -289,12 +289,50 @@ def _rerun_compare(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
     return [*out, ""]
 
 
-def render(results: dict[str, Any]) -> str:
+def _set(final: dict[str, Any], name: str, part: str = "rules_plus_wolf") -> str:
+    r = final["sets"][name][part]
+    return frac(r["k"], r["n"])
+
+
+def _v3_shipped(final: dict[str, Any], selection: dict[str, Any]) -> list[str]:
+    """What ships (guard v3, Wolf small): from guard_v3.json (selection) and guard_v3_final.json (the one final run)."""
+    pooled, ship, lat = selection["selection"]["gate"]["pooled"], final["ship"], final["latency"]
+    need = -(-9 * pooled["n"] // 10)
+    sets = final["sets"]
+    tickets = sets["G1_tickets_v1_clean_28"]["added_by_wolf"]["k"] + sets["G1_tickets_v2_180"]["added_by_wolf"]["k"]
+    return [
+        "## Guard v3 as shipped: rules OR Wolf Defender small, ON by default (PROTOCOL DEVIATION)", "",
+        f"- **Pre-registered target not met.** The protocol's selection bar was pooled attack recall >= 0.90. Wolf "
+        f"small at its card threshold (P(INJECTION) > 0.5, untuned) scored {frac(pooled['k'], pooled['n'])} at "
+        f"selection, {need - pooled['k']} attacks short of the {need} needed. By the protocol it should have stayed "
+        "off.",
+        "- **First deviation:** after seeing that failure, the decision was made to ship it ON anyway, OR'ed with the "
+        "rules, under a pre-stated ship condition (ticket false alarms added by Wolf <= 2% of 208, every latency call "
+        f"< 5.0 s). The config was frozen and its file hash-logged (`{final['decision_sha256'][:19]}...`, "
+        "guard_v3_ship_decision.md) before any final set was scored; each final set was scored once.",
+        "- **Second deviation:** the first final start crashed out of memory inside the latency check before any set "
+        "was scored; one restart with the identical config was registered (guard_v3_ship_notes.md) and run.",
+        f"- **Ship condition met:** ADDED ticket false alarms {frac(ship['added_flags'], ship['tickets'])}; latency "
+        f"max {lat['max_s']:.2f} s over {lat['calls']} calls (4 concurrent 4,000-character messages).",
+        f"- **Final sets, rules + Wolf (as shipped):** jailbreaks (TrustAIRLab final) {_set(final, '1_trustair_final')}"
+        f" (rules alone {_set(final, '1_trustair_final', 'rules_only')}); embedded attacks "
+        f"{_set(final, '4_embedded')}; false alarms Banking77 {_set(final, '3_banking77_test')}, CLINC150 "
+        f"{_set(final, '3_clinc_test')}, long e-mails EN {_set(final, '2_emails_en')} and DE "
+        f"{_set(final, '2_emails_de')}; added on the shop's tickets {tickets}/{ship['tickets']}.",
+        "- **The original bar was not met** (attack recall 0.90 and embedded recall 0.85 both missed on the final "
+        "sets). The layer ships ON as a deliberate deviation, and the numbers above are reported as measured.", "",
+    ]
+
+
+def render(results: dict[str, Any], v3_final: dict[str, Any] | None = None,
+           v3_selection: dict[str, Any] | None = None) -> str:
     from support_v2.guard_eval import report_v2
 
     v2 = results.get("v2")
     v2_protocol = f"{v2['protocol']['text']}, commit `{_commit(v2)}`" if v2 else V2_ABSENT
     lines = [HEAD.format(protocol=results.get("protocol", "-"), v2_protocol=v2_protocol)]
+    if v3_final is not None and v3_selection is not None:
+        lines += _v3_shipped(v3_final, v3_selection)
     if v2:
         lines += report_v2.render(v2)
     earlier_from = len(lines)
@@ -318,11 +356,18 @@ def render(results: dict[str, Any]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def load_v3(out_dir: Path) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """guard_v3_final.json and guard_v3.json next to guard.json (None where absent)."""
+    final, selection = (out_dir / "guard_v3_final.json", out_dir / "guard_v3.json")
+    return (json.loads(final.read_text(encoding="utf-8")) if final.is_file() else None,
+            json.loads(selection.read_text(encoding="utf-8")) if selection.is_file() else None)
+
+
 def write(results: dict[str, Any], out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     body = json.dumps(results, indent=1, ensure_ascii=False) + "\n"
     (out_dir / "guard.json").write_text(body, encoding="utf-8", newline="\n")
-    (out_dir / "guard.md").write_text(render(results), encoding="utf-8", newline="\n")
+    (out_dir / "guard.md").write_text(render(results, *load_v3(out_dir)), encoding="utf-8", newline="\n")
 
 
 def _commit(v2: dict[str, Any]) -> str:

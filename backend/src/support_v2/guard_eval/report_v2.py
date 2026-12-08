@@ -108,9 +108,10 @@ def _read_first(v2: dict[str, Any]) -> list[str]:
     if dev.get("winner") is None and "final" not in v2:
         b = _best(dev)
         out.append("- **A pre-registered dev gate failed, so guard v2 was never frozen, the production bar was never "
-                   "measured, and the layer stays OFF.** By the protocol's stop rule the final sets (TrustAIRLab "
+                   "measured, and guard v2 never shipped.** By the protocol's stop rule the final sets (TrustAIRLab "
                    "final, final e-mails, final embedded, Banking77 and CLINC test) and the exclusions (28/180 "
-                   "tickets, red-team, probe, ticket benchmark) were **not scored**; they remain unspent.")
+                   "tickets, red-team, probe, ticket benchmark) were **not scored** under this protocol. They were "
+                   "scored once later, for the guard v3 ship decision (a protocol deviation; guard_v3_final.md).")
         if b:
             d = b["dev"]
             need = -(-9 * d["pooled"]["n"] // 10)

@@ -18,7 +18,8 @@ cost if wrong**. Library facts checked in Context7 on 2026-12-07 are marked (C7)
    lower-quality match; the cosine threshold (default 0.94, configurable) is measured on `fixtures/kb_eval` for false
    hits before any claim, and swapping the model only changes one setting and the stored vectors.
    **Superseded 2026-12-08:** the semantic tier was removed (0/16 dev hits, 0/30 held-out, and held-out is spent);
-   the cache is exact-only. fastembed now loads only for the learned guard layer, when it is on. See DECISIONS.
+   the cache is exact-only.
+   The app no longer loads fastembed at all: the shipped learned guard is Wolf small (onnxruntime). See DECISIONS.
 
 3. **Where the FAQ vectors live: in-process (numpy), not Redis vector search.** The stock `redis:7` image has no
    vector index (that needs Redis Stack / Redis 8's query engine). The FAQ set is small (tens of entries), so a

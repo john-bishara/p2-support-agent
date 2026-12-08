@@ -56,7 +56,10 @@ services:
       P2V2_RPM_LIMIT: ${P2V2_RPM_LIMIT:-20}
       P2V2_TOKEN_BUDGET: ${P2V2_TOKEN_BUDGET:-30000}
       P2V2_TURN_DEADLINE_S: ${P2V2_TURN_DEADLINE_S:-60}
-      P2V2_LEARNED_GUARD: ${P2V2_LEARNED_GUARD:-0}
+      # The learned injection guard (Wolf small, guard v3) is ON by default. Its model files are bind-mounted read-only
+      # below and sha256-checked at startup: a missing or changed file stops the api (it never runs rules only).
+      P2V2_LEARNED_GUARD: ${P2V2_LEARNED_GUARD:-1}
+      P2V2_GUARD_MODEL_DIR: /models/wolf_defender_small  # the mount target, not the host path
       P2V2_LEARNED_GUARD_TIMEOUT_S: ${P2V2_LEARNED_GUARD_TIMEOUT_S:-5}
       # Local demo only (ports bind to 127.0.0.1): demo login for the synthetic customers.
       P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-1}
@@ -83,6 +86,15 @@ services:
       - ./data/spend:/repo/data/spend
       - ./SPEND.md:/repo/SPEND.md
       - fastembed_cache:/home/app/.cache/fastembed
+      # Wolf Defender small (Apache-2.0, rev 1e522b77), about 600 MB, never in git or the image. Fetch it with
+      # `uv run --project backend python -I backend/scripts/fetch_wolf_guard.py` (no token, never the GPL l2/ folder).
+      # P2V2_GUARD_MODEL_DIR in .env is the HOST folder here; inside the container it is always the target below.
+      - type: bind
+        source: ${P2V2_GUARD_MODEL_DIR:-G:/datasets/p2/_models/wolf_defender_small}
+        target: /models/wolf_defender_small
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - default
       - proxy

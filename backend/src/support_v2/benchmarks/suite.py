@@ -114,9 +114,10 @@ def fast_sets_report(settings: Settings, llm_factory: LlmFactory | None = None) 
 
 def learned_guard_note() -> str:
     """What the learned-layer benchmark replays, and why its numbers are post hoc (DECISIONS, E3 fix round 1)."""
-    return (f"Learned layer on: E3 learned layer after the rules, replaying recorded real-model scores (off in the "
-            f"app). Scoring: {SCORING}. These numbers are post hoc (design changed after held-out A was scored); "
-            "the earlier whole-text run gave held-out action accuracy 0.50 and 10 ready drafts.")
+    return (f"Learned layer on: E3 learned layer after the rules, replaying recorded real-model scores (never "
+            f"shipped; the app's learned layer is Wolf small). Scoring: {SCORING}. These numbers are post hoc "
+            "(design changed after held-out A was scored); the earlier whole-text run gave held-out action accuracy "
+            "0.50 and 10 ready drafts.")
 
 
 def full_report(

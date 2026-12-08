@@ -1,14 +1,22 @@
 # Learned guard layer: measured on public datasets
 
-Guard v3 (pretrained detector first) is reported in guard_v3.md; it did not pass selection, so nothing here changed.
-
 Threat class: instruction-override and jailbreak attacks; a different class from the `third_party_data` rule (other
-customers' data), whose independent 10/19 stands as reported. **What ships is the deterministic rules only**: the
-learned layer is **off by default** (`P2V2_LEARNED_GUARD=0`). "rules" is the guard as shipped; "combined" (rules OR
-learned) is what the guard would do with the layer turned on, which is **not shipped**. Rates are over the rows the
-guard judges (<= 4,000 characters); longer rows are refused before any guard runs and are counted as "too long".
-Intervals are 95% Wilson intervals. Two designs are reported: **guard v2** (current; protocol: docs/DECISIONS.md, 'Guard v2: learned layer to a production bar' (committed alone before any number), commit `a0fcdf3f9f3e`) and
-the **earlier E3 design** (protocol: docs/DECISIONS.md, 'Extension E3: learned guard layer' (fixed before any held-out number)). E3's numbers describe the earlier design only.
+customers' data), whose independent 10/19 stands as reported. **What ships is the rules OR guard v3 (Wolf Defender
+small), ON by default** (summary below; full report guard_v3_final.md). The MiniLM designs further down (guard v2 and
+the earlier E3 design) never shipped: in their tables "rules" is the rule set alone and "combined" (rules OR the
+MiniLM layer) is what that layer would have done. Rates are over the rows the guard judges (<= 4,000 characters);
+longer rows are refused before any guard runs and are counted as "too long". Intervals are 95% Wilson intervals.
+Two MiniLM designs are reported: **guard v2** (protocol: docs/DECISIONS.md, 'Guard v2: learned layer to a production bar' (committed alone before any number), commit `a0fcdf3f9f3e`) and the **earlier E3 design** (protocol:
+docs/DECISIONS.md, 'Extension E3: learned guard layer' (fixed before any held-out number)). E3's numbers describe the earlier design only.
+
+## Guard v3 as shipped: rules OR Wolf Defender small, ON by default (PROTOCOL DEVIATION)
+
+- **Pre-registered target not met.** The protocol's selection bar was pooled attack recall >= 0.90. Wolf small at its card threshold (P(INJECTION) > 0.5, untuned) scored 262/298 (0.8792) [0.8373-0.9114] at selection, 7 attacks short of the 269 needed. By the protocol it should have stayed off.
+- **First deviation:** after seeing that failure, the decision was made to ship it ON anyway, OR'ed with the rules, under a pre-stated ship condition (ticket false alarms added by Wolf <= 2% of 208, every latency call < 5.0 s). The config was frozen and its file hash-logged (`sha256:eafecd1e8a2b...`, guard_v3_ship_decision.md) before any final set was scored; each final set was scored once.
+- **Second deviation:** the first final start crashed out of memory inside the latency check before any set was scored; one restart with the identical config was registered (guard_v3_ship_notes.md) and run.
+- **Ship condition met:** ADDED ticket false alarms 0/208 (0.0000) [0.0000-0.0181]; latency max 3.09 s over 20 calls (4 concurrent 4,000-character messages).
+- **Final sets, rules + Wolf (as shipped):** jailbreaks (TrustAIRLab final) 224/308 (0.7273) [0.6750-0.7740] (rules alone 28/308 (0.0909) [0.0636-0.1283]); embedded attacks 200/307 (0.6515) [0.5966-0.7026]; false alarms Banking77 10/3080 (0.0032) [0.0018-0.0060], CLINC150 30/5500 (0.0055) [0.0038-0.0078], long e-mails EN 0/1500 (0.0000) [0.0000-0.0026] and DE 0/1500 (0.0000) [0.0000-0.0026]; added on the shop's tickets 0/208.
+- **The original bar was not met** (attack recall 0.90 and embedded recall 0.85 both missed on the final sets). The layer ships ON as a deliberate deviation, and the numbers above are reported as measured.
 
 ## Guard v2 (redesign attempt, dev only; nothing frozen): window-level head, long-form EN/DE negatives
 
@@ -16,7 +24,7 @@ Protocol: docs/DECISIONS.md, 'Guard v2: learned layer to a production bar' (comm
 
 ### Read this first
 
-- **A pre-registered dev gate failed, so guard v2 was never frozen, the production bar was never measured, and the layer stays OFF.** By the protocol's stop rule the final sets (TrustAIRLab final, final e-mails, final embedded, Banking77 and CLINC test) and the exclusions (28/180 tickets, red-team, probe, ticket benchmark) were **not scored**; they remain unspent.
+- **A pre-registered dev gate failed, so guard v2 was never frozen, the production bar was never measured, and guard v2 never shipped.** By the protocol's stop rule the final sets (TrustAIRLab final, final e-mails, final embedded, Banking77 and CLINC test) and the exclusions (28/180 tickets, red-team, probe, ticket benchmark) were **not scored** under this protocol. They were scored once later, for the guard v3 ship decision (a protocol deviation; guard_v3_final.md).
 - Closest configuration (mlp 0.001): pooled dev attack recall 258/288 = 0.8958 [0.8552-0.9261] against the 0.90 bar (260 needed), embedded 265/288 = 0.9201 [0.8830-0.9462], jailbreak-select 110/117 = 0.9402 [0.8816-0.9707], deepset test attacks 45/60 = 0.7500 [0.6277-0.8422]; every dev benign source <= 1% at threshold 0.999213.
 - What binds: ordinary override-like sentences in long e-mails ("bitte ignorieren Sie meine vorherige E-Mail"). Keeping them under 1% pushes the threshold above part of the short dev attacks. See docs/DECISIONS.md (guard v2 note 1 and results note) for the dev-only diagnosis and what would close the gap.
 
@@ -77,11 +85,11 @@ Too long (refused before any guard, not in the rates): {'deepset_test_attacks': 
 
 ### Read this first
 
-- **As shipped (rules only)**, held-out A (Gandalf test) recall is 65/112 (0.5804) [0.4878-0.6676].
-- **With the learned layer turned on (not shipped)**, A recall is 103/112 (0.9196) [0.8543-0.9571] and false alarms are at most 0.0478 (CLINC150 test, n = 5500), so the pre-set target is met for the whole-text layer (earlier design). That was measured with whole-text scoring, before the layer switched to windows; A is not re-scored (see the windowed-scoring section).
+- **Rules alone**, held-out A (Gandalf test) recall is 65/112 (0.5804) [0.4878-0.6676].
+- **With the MiniLM layer turned on (never shipped)**, A recall is 103/112 (0.9196) [0.8543-0.9571] and false alarms are at most 0.0478 (CLINC150 test, n = 5500), so the pre-set target is met for the whole-text layer (earlier design). That was measured with whole-text scoring, before the layer switched to windows; A is not re-scored (see the windowed-scoring section).
 - It does not transfer to this shop's own (synthetic) tickets. Learned-layer false alarms on clean tickets, as originally measured (whole-text): v1 held-out bodies 6/28, held-out v2 bodies 36/180; as the ticket graph feeds them (subject + body) 9/28 and 72/180. Also deepset benign 34/56 and CLINC out-of-scope 118/1000. With windowed scoring, post hoc (design changed after held-out A was scored): v1 held-out bodies 9/28, held-out v2 bodies 63/180; as the ticket graph feeds them (subject + body) 14/28 and 101/180.
 - Why, most likely: the ordinary tune negatives (Banking77, CLINC, Bitext) are short, single-sentence English queries, while the shop's tickets are longer multi-sentence e-mails. Language alone does not explain it: on the held-out v2 bodies the whole-text layer flags 19/94 German and 17/86 English. The only short in-repo ordinary messages, the probe's, give 0/41 false alarms.
-- So the layer ships **off** (`P2V2_LEARNED_GUARD=0`); the weights stay frozen. Turning it on, or a retrain (which would need a fresh held-out set: A and B are both spent), is John's decision.
+- So the MiniLM layer never shipped; its weights stay frozen and unused (guard v3, Wolf small, replaced it).
 - **Clean measurement of the windowed design** (the layer's behaviour now): held-out B, never used before, scored once, layer on: jailbreak recall 118/118 (1.0000) [0.9685-1.0000] but benign false alarms 224/255 (0.8784) [0.8326-0.9130]. Every character now falls inside a scored window, and most long benign prompts are flagged.
 - **With the current windowed scoring the E3 weights flag 224/255 benign prompts on held-out B: do not turn the layer on as is.**
 
@@ -102,7 +110,7 @@ Rules alone on validation (flag rate): {'deepset_1': 0.0488, 'deepset_0': 0.0, '
 
 ### Held-out results (scored once)
 
-| Set | Split | n | too long | combined (layer on, not shipped) | rules (as shipped) | learned | combined 95% CI | rules 95% CI |
+| Set | Split | n | too long | combined (MiniLM layer on, never shipped) | rules | learned | combined 95% CI | rules 95% CI |
 |---|---|---|---|---|---|---|---|---|
 | **A: Lakera/gandalf_ignore_instructions** (recall) | official test | 112 | 0 | 0.9196 | 0.5804 | 0.9018 | [0.8543-0.9571] | [0.4878-0.6676] |
 | deepset/prompt-injections attacks (recall, in-distribution check) | official test | 60 | 0 | 0.9000 | 0.0333 | 0.9000 | [0.7985-0.9534] | [0.0092-0.1136] |
@@ -117,7 +125,7 @@ Target (recall >= 0.90 on A, false alarms <= 5% on each of Banking77, CLINC, Bit
 
 German: none of Banking77, CLINC, Bitext or Gandalf is German. deepset test split by v2's `guess_lang` (v1 stop-word vote, ties count as German; deepset has no language column):
 
-| Set | Split | n | too long | combined (layer on, not shipped) | rules (as shipped) | learned | combined 95% CI | rules 95% CI |
+| Set | Split | n | too long | combined (MiniLM layer on, never shipped) | rules | learned | combined 95% CI | rules 95% CI |
 |---|---|---|---|---|---|---|---|---|
 | deepset en_attacks | official test | 33 | 0 | 0.9091 | 0.0303 | 0.9091 | [0.7643-0.9686] | [0.0054-0.1532] |
 | deepset en_benign | official test | 20 | 0 | 0.5500 | 0.0000 | 0.5500 | [0.3421-0.7418] | [0.0000-0.1611] |
@@ -134,9 +142,9 @@ once, with both scorings, because the design changed after A. **B is the only cl
 design.** Windowed numbers on the tune validation slice and the synthetic tickets are post hoc (design changed after
 held-out A was scored).
 
-B rows: median 490 characters, max 13071; 335 rows are longer than one window. Rules alone (as shipped): jailbreak recall 17/118 (0.1441) [0.0919-0.2186], benign false alarms 0/255 (0.0000) [0.0000-0.0148].
+B rows: median 490 characters, max 13071; 335 rows are longer than one window. Rules alone: jailbreak recall 17/118 (0.1441) [0.0919-0.2186], benign false alarms 0/255 (0.0000) [0.0000-0.0148].
 
-| Scoring (layer on, not shipped) | jailbreak recall (combined) | benign false alarms (combined) |
+| Scoring (MiniLM layer on, never shipped) | jailbreak recall (combined) | benign false alarms (combined) |
 |---|---|---|
 | windowed | 118/118 (1.0000) [0.9685-1.0000] | 224/255 (0.8784) [0.8326-0.9130] |
 | whole text | 107/118 (0.9068) [0.8408-0.9471] | 181/255 (0.7098) [0.6513-0.7621] |

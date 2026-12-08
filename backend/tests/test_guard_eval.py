@@ -123,7 +123,9 @@ def test_report_renders_every_stage_from_synthetic_results(tmp_path) -> None:  #
     assert "| windowed | 118/118 (1.0000) [0.9685-1.0000] | 224/255 (0.8784) [" in md
     assert "| whole text | 107/118" in md
     assert "| banking77 | 1,999 | 3 |" in md
-    assert "rules only" in md and "not shipped" in md
+    # The MiniLM columns stay labelled as never shipped (wording changed when guard v3 shipped ON: "rules only" /
+    # "not shipped" became "Rules alone" / "never shipped"; the rules-alone column is still reported).
+    assert "Rules alone" in md and "| rules |" in md and "never shipped" in md and "as shipped" not in md
     assert "post hoc (design changed after held-out A was scored)" in md
     assert "only clean measurement of the windowed" in md
 
@@ -151,8 +153,13 @@ def test_committed_guard_md_is_the_rendering_of_guard_json() -> None:
 
     out = REPO_ROOT / "docs" / "v2" / "eval"
     results = json.loads((out / "guard.json").read_text(encoding="utf-8"))
-    assert report.render(results) == (out / "guard.md").read_text(encoding="utf-8")
-    assert "## Read this first" in report.render(results)
+    rendered = report.render(results, *report.load_v3(out))
+    assert rendered == (out / "guard.md").read_text(encoding="utf-8")
+    assert "## Read this first" in rendered
+    # guard v3 ships ON (guard_v3_final.md): the page says so, with the deviation and the unmet bar, never "off"
+    assert "rules OR Wolf Defender small, ON by default (PROTOCOL DEVIATION)" in rendered
+    assert "262/298" in rendered and "224/308" in rendered and "The original bar was not met" in rendered
+    assert "P2V2_LEARNED_GUARD=0" not in rendered and "stays OFF" not in rendered
 
 
 def test_windowed_scores_take_the_max_over_each_texts_windows(tmp_path) -> None:  # type: ignore[no-untyped-def]

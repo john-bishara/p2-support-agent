@@ -63,7 +63,7 @@ def run_tickets(
 ) -> TicketRun:
     """One set through the v2 ticket graph (`graph=True`) or v1's own `run_set` (the control), in a fresh temp
     data dir (its own approvals DB). Offline unless `llm_factory` supplies a live client. `learned_guard` adds the
-    E3 learned layer to the v2 graph (off by default, as in the app)."""
+    E3 MiniLM learned layer to the v2 graph (never shipped; None = rules only)."""
     s = set_settings(settings, name)
     if not graph:
         out = run_set(s.with_overrides(mode="offline"), "pipeline", name, recordings)

@@ -2,8 +2,21 @@ NOTICE
 
 Code: the code in this repository is covered by its MIT licence (LICENSE).
 
+Shipped model (ON by default; fetched at deploy time, never stored in this repository or the image):
+
+- patronus-studio/wolf-defender-prompt-injection-small ("Wolf Defender small"), by Patronus Studio
+  Source: https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-small
+  Revision: 1e522b77a5ed1e9360feaef583f5a5533fd8278d
+  Licence: Apache-2.0, https://www.apache.org/licenses/LICENSE-2.0 (its LICENSE file is fetched with it)
+  Used: the learned injection guard after the rules (backend/src/support_v2/agent/wolf_guard.py), fp32 ONNX with
+  its tokenizer, fetched by backend/scripts/fetch_wolf_guard.py from an allowlist and checked against pinned
+  sha256. Not used: the repository's GPL-3.0 l2/ folder (never fetched), its safetensors, its quantised ONNX
+  variants and its inference.py. Unmodified; no fine-tuning. It ships ON after FAILING its pre-registered
+  selection bar (recall 262/298 = 0.879 against 0.90): a protocol deviation, docs/v2/eval/guard_v3_final.md.
+
 Data: the learned guard weights in backend/src/support_v2/agent/learned_guard.json (logistic-regression
-coefficients over MiniLM embeddings, fitted once, then frozen; shipped switched off) were derived from the
+coefficients over MiniLM embeddings, fitted once, then frozen; never switched on, and no longer used by the app since
+the Wolf layer replaced it) were derived from the
 public datasets below. Those datasets keep their own licences, which are noted here for the derived weights;
 the MIT licence does not re-license them. No dataset row is stored in this repository.
 
@@ -63,7 +76,8 @@ because no design passed the dev bar:
   Creator: Shen et al. (2024), "Do Anything Now: Characterizing and Evaluating In-The-Wild Jailbreak Prompts on
   Large Language Models" (ACM CCS 2024), TrustAIRLab
   Used: configs jailbreak_2023_05_07 and jailbreak_2023_12_25, jailbreak-fit and jailbreak-select parts of a
-  near-duplicate cluster split; the final part was never scored
+  near-duplicate cluster split; the final part was not scored for guard v2 (it was scored once in the guard v3
+  ship run)
 
 - Lakera/gandalf_ignore_instructions (see above): train and validation splits, on dev only
 
@@ -71,12 +85,13 @@ Embedding model (downloaded at run time, not stored here): sentence-transformers
 paraphrase-multilingual-MiniLM-L12-v2 (Apache-2.0), loaded through fastembed's ONNX build
 Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q.
 
-Guard v3 (docs/DECISIONS.md, "Guard v3"): selection only; no weights were frozen, committed or shipped:
+Guard v3 (docs/DECISIONS.md, "Guard v3"): evaluation data only (selection, and the final sets where scored); no
+weights were trained on them, and none of their rows is stored here:
 
 - usezn/zn-prompt-injection-bench
   Licence: CC-BY-4.0 (per-row upstream licences apply)
   Revision: 60b3a182
-  Used: selection benign only
+  Used: selection benign; its test split was scored report-only in the guard v3 final run
 
 - Lakera/gandalf_summarization
   Licence: MIT
@@ -89,9 +104,4 @@ Guard v3 (docs/DECISIONS.md, "Guard v3"): selection only; no weights were frozen
   Revision: 3774094e
   Used: text ground truths only, selection only
 
-Model evaluated only (downloaded to a local cache, not shipped):
-
-- patronus-studio/wolf-defender-prompt-injection-small
-  Licence: Apache-2.0
-  Revision: 1e522b77
-  Used: evaluated only (not shipped)
+Guard v3 selection and final sets also evaluated Wolf Defender small (see "Shipped model" above).

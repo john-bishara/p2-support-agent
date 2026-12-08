@@ -47,16 +47,17 @@ class Settings(BaseSettings):
     rpm_limit: int = 20
     token_budget: int = 30000
     turn_deadline_s: float = 60.0  # P2V2_TURN_DEADLINE_S: whole model/tool loop of one chat turn
-    # P2V2_LEARNED_GUARD=1: the learned injection layer (E3) after the rules. It loads its own MiniLM (about 0.22 GB,
-    # downloaded on first start; nothing else uses it since the semantic cache was removed). OFF by default: on the
-    # synthetic shop tickets it flags 36/180 clean held-out v2 bodies (docs/v2/eval/guard.md; 63/180 post hoc with
-    # windowed scoring). With the current windowed scoring it flags
-    # 224/255 = 0.88 benign prompts on held-out B: do not turn it on as is. Guard v2 (a retrain) failed a dev gate,
-    # so its production bar was never measured and nothing was frozen (guard.md). The turn's deadline clock starts
-    # before this layer, so its time counts inside P2V2_TURN_DEADLINE_S; its call times out after
-    # P2V2_LEARNED_GUARD_TIMEOUT_S or at the turn deadline, whichever comes first. A timeout or error refuses the turn
-    # (fail closed).
-    learned_guard: bool = False
+    # P2V2_LEARNED_GUARD (ON by default): the learned injection layer after the rules, Wolf Defender small
+    # (agent/wolf_guard.py), OR'ed with the rules. PROTOCOL DEVIATION: it failed its pre-registered selection bar
+    # (262/298 = 0.879 against 0.90) and ships ON by a decision made after that (docs/v2/eval/guard_v3_ship_decision.md;
+    # final sets: docs/v2/eval/guard_v3_final.md). The model files (about 600 MB, not in git) are read from
+    # P2V2_GUARD_MODEL_DIR (default <P2V2_DATASETS_DIR or G:/datasets/p2>/_models/wolf_defender_small) and checked
+    # against pinned sha256 at startup: a missing or changed file stops the app; it never runs rules only. The turn's
+    # deadline clock starts before this layer, so its time counts inside P2V2_TURN_DEADLINE_S; its call times out
+    # after P2V2_LEARNED_GUARD_TIMEOUT_S or at the turn deadline, whichever comes first. A timeout or error refuses
+    # the turn (fail closed).
+    learned_guard: bool = True
+    guard_model_dir: Path | None = None
     learned_guard_timeout_s: float = 5.0
     langfuse_public_key: str | None = None
     langfuse_secret_key: str | None = None
@@ -93,6 +94,15 @@ class Settings(BaseSettings):
             if value is not None and len(value.encode()) < MIN_SECRET_BYTES:
                 raise ValueError(f"{name} must be at least {MIN_SECRET_BYTES} bytes when P2V2_PUBLIC_DEPLOY=1")
         return self
+
+    def guard_model_path(self) -> Path:
+        """Where the Wolf model files are: P2V2_GUARD_MODEL_DIR, else under the dataset root."""
+        if self.guard_model_dir is not None:
+            return self.guard_model_dir
+        from support_v2.agent.wolf_guard import FOLDER
+        from support_v2.datasets.paths import data_root
+
+        return data_root() / "_models" / FOLDER
 
     def learned_guard_effective_timeout_s(self) -> float:
         return min(self.learned_guard_timeout_s, self.turn_deadline_s)

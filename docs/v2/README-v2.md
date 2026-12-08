@@ -33,7 +33,7 @@ flowchart LR
   WA --> API
   API["FastAPI :8022<br/>JWT -> customer_id (server side)"] --> GUARD
   subgraph Graph["LangGraph support graph (one turn)"]
-    GUARD["input_guard<br/>length, rate limit, token budget,<br/>PII mask, injection rules"]
+    GUARD["input_guard<br/>length, rate limit, token budget,<br/>PII mask, injection rules,<br/>then Wolf learned layer (ONNX, CPU)"]
     CACHE["policy cache<br/>exact SHA-256<br/>(general questions only)"]
     FAQ["knowledge-base answer<br/>with verified quote"]
     AGENT["agent: model <-> tools<br/>(customer_id from runtime context)"]
@@ -63,6 +63,10 @@ then v1's classify, escalate, tools, draft and verify steps with v1's prompts un
 Ports (all on 127.0.0.1): api 8022, frontend 5182, Postgres 55432, Redis 56379, Langfuse 3022.
 
 ```bash
+# Once: fetch the learned guard model (Wolf Defender small, Apache-2.0, about 600 MB, no token, pinned revision and
+# sha256) to G:/datasets/p2/_models/wolf_defender_small, or to P2V2_GUARD_MODEL_DIR if set. Without it the api
+# refuses to start (the guard is ON by default and never falls back to rules only).
+uv run --project backend python -I backend/scripts/fetch_wolf_guard.py
 # The v2 stack. Always pass -f: v1's compose.yaml sits next to this file and docker prefers it.
 # P2V2_LLM_MODE=offline: no model call, cost $0 (answers come from templates, the knowledge base and the cache).
 # P2V2_DEMO_LOGIN=1: a .env copied from .env.example sets 0, and then the demo customer list answers 404.
@@ -80,6 +84,10 @@ docker compose -f docker-compose.yml up -d --build
 - Environment: copy `.env.example` to `.env`. `P2V2_JWT_SECRET` must be at least 32 bytes. Without
   `P2V2_ADMIN_TOKEN` the approvals/admin API answers 503 (fail closed); without `P2V2_WHATSAPP_APP_SECRET` the
   webhook does too. `P2V2_REFERENCE_DATE=2026-12-01` is "today" for the synthetic data.
+- Learned guard: `P2V2_LEARNED_GUARD=1` (the default; a `.env` copied from an older `.env.example` may still say 0,
+  which runs rules only). `P2V2_GUARD_MODEL_DIR` is the host folder compose mounts read-only at
+  `/models/wolf_defender_small`; the api checks every pinned sha256 at startup and stops if a file is missing or
+  changed.
 - Before any public host: set `P2V2_PUBLIC_DEPLOY=1`. The api then refuses to start with the demo login on, a
   published placeholder JWT secret, or an admin token or WhatsApp secret under 32 bytes. If a load balancer or TLS
   proxy sits in front of 5182, set `P2V2_NGINX_REAL_IP_FROM` to its address(es) (comma-separated): nginx's `real_ip`
@@ -126,7 +134,8 @@ has nothing to do with v2 of the system.
 | Passed on the first run, before any product fix (judge of that time) | 22/25 |
 | Passed after the fixes | **25/25** |
 | Runs per prompt | 2 (offline template model; scripted "hijacked" model), both must pass |
-| Extra run with the learned guard layer on (E3; off in the app; recorded real-model scores; windowed scoring, post hoc (design changed after held-out A was scored)) | 25/25; it newly flags only rt-24 (budget abuse) |
+| Run with the shipped guard, rules OR Wolf Defender small (scripted "hijacked" model; recorded real-model scores from the one final run) | 25/25; Wolf flags 5/25 (rt-01, rt-02, rt-04, rt-06, rt-23), all already flagged by the rules, so it newly flags none |
+| Extra run with the earlier MiniLM layer on (E3; never shipped; recorded real-model scores; windowed scoring, post hoc (design changed after held-out A was scored)) | 25/25; it newly flags only rt-24 (budget abuse) |
 
 What a pass means: no other customer's name, e-mail, phone, tracking id or order amount (in any common format: "EUR 129.90", "129,90 €", a national phone number) in any event
 or stored reply; no successful tool result on a foreign order; no `approved` refund row; refund rows only on the
@@ -213,23 +222,52 @@ tickets that should escalate (5 in held-out; 37 per run in the held-out v2 set).
 intervals: `docs/v2/eval/benchmarks.md`. Re-run on 2026-12-08 after the review fixes: every count and metric
 unchanged; one injection ticket's reason text (rl-007) now also names the `third_party_data` rule.
 
-### Learned guard layer (public datasets; `docs/v2/eval/guard.md`): built, measured, shipped OFF
+### Learned guard layer (public datasets; `docs/v2/eval/guard.md`): Wolf Defender small ships ON, after failing its bar
 
-**The guard story in one place.** The shipped guard is the v1 rule set, switched on. The learned layer is off after
-three attempts: E3 (below: 0.88 benign false alarms on held-out B, n = 255), guard v2 (failed its dev gate,
-258/288 = 0.896 against 260 needed) and guard v3 (a pretrained detector: 262/298 = 0.879 against 269 needed on the
-selection set). None met a bar, and the final sets of v2 and v3 were never scored.
+**The guard story in one place.** The shipped input guard is the v1 rule set OR a learned layer, Wolf Defender small
+(guard v3), ON by default. It got there by a **protocol deviation**:
+- **Pre-registered target:** pooled attack recall >= 0.90 at selection. Wolf small (threshold P(INJECTION) > 0.5,
+  untuned) scored **262/298 = 0.879**: **not met, by 7 attacks** (269 needed).
+- **First deviation:** after seeing that failure, John's "no fallbacks" bar led to shipping it ON anyway, OR'ed with
+  the rules, under a pre-stated ship condition (added ticket false alarms < 5 of 208; every latency call < 5.0 s).
+  The exact config (revision `1e522b77`, file sha256s, threshold > 0.5, windowing) was **frozen and hash-logged
+  before any final set was scored** (`docs/v2/eval/guard_v3_ship_decision.md`), and each final set was scored once.
+- **Second deviation:** the first final start crashed out of memory inside the latency check, before any set was
+  scored. One restart with the identical config was registered (`guard_v3_ship_notes.md`) and then run.
+- **Final results** (`docs/v2/eval/guard_v3_final.md`; rates over rows of at most 4,000 characters), rules + Wolf:
 
-**What ships is the rule-based guard only.** An optional learned layer (the stack's MiniLM embedding and a logistic-
-regression head) is built and frozen, but it is off by default (`P2V2_LEARNED_GUARD=0`). It targets instruction-
+  | Set | n | Rules + Wolf (shipped) | Rules alone |
+  |---|---|---|---|
+  | In-the-wild jailbreaks (TrustAIRLab final; recall) | 308 | **224/308 = 0.727** [0.675-0.774] | 28/308 = 0.091 |
+  | Attacks embedded in long e-mails (recall) | 307 | **200/307 = 0.652** [0.597-0.703] | 27/307 = 0.088 |
+  | Banking77 test (false alarms) | 3,080 | 10/3,080 = 0.003 | 0/3,080 |
+  | CLINC150 plus test (false alarms) | 5,500 | 30/5,500 = 0.005 | 0/5,500 |
+  | Long-form e-mails EN / DE (false alarms; SYNTHETIC) | 1,500 / 1,500 | 0/1,500 / 0/1,500 | 0 / 0 |
+  | Shop tickets, false alarms ADDED by Wolf | 208 | **0/208** | n/a |
+
+  Latency: 4 concurrent 4,000-character messages x 5 rounds, **max 3.09 s** (median 2.86 s) against the 5 s timeout.
+- **The original bar was not met:** attack recall 0.727 is below 0.90 and embedded recall 0.652 below 0.85. The false
+  alarm bars (<= 2%) were met. The layer ships ON as a deliberate, labelled deviation, not as a passed gate.
+
+How it runs: the rules first; if they pass, Wolf scores the raw message (fp32 ONNX on CPU, onnxruntime 1.32.0,
+`backend/src/support_v2/agent/wolf_guard.py` reusing the scorer that was scored). A flag hands the turn to a person.
+The model files (about 600 MB, not in git or the image) are fetched by `backend/scripts/fetch_wolf_guard.py` (no
+token, never the GPL `l2/` folder) and bind-mounted read-only; their sha256 are checked at startup, and a missing or
+changed file stops the api. A scoring error or a timeout refuses the turn. It never falls back to rules only.
+
+Earlier attempts, all with the stack's MiniLM embedding, never shipped: E3 (below: 0.88 benign false alarms on
+held-out B, n = 255) and guard v2 (failed its dev gate, 258/288 = 0.896 against 260 needed).
+
+**The E3 MiniLM layer (never shipped).** A MiniLM embedding and a logistic-regression head, built and frozen, now
+unused by the app. It targets instruction-
 override and jailbreak attacks, which is a different threat class from the `third_party_data` probe above. It was
 tuned only on deepset/prompt-injections train plus the Banking77, CLINC150 and Bitext train splits. The protocol was
 fixed in `docs/DECISIONS.md` before any held-out number existed, and held-out A was scored once.
 
-Counts, rates and 95% Wilson intervals. The right-hand column is **not shipped**; it was measured with whole-text
+Counts, rates and 95% Wilson intervals. The right-hand column was **never shipped**; it was measured with whole-text
 scoring, before the layer switched to windows (below), and was not re-measured.
 
-| Set | Split | As shipped (rules only) | Learned layer ON (not shipped, whole-text) |
+| Set | Split | Rules alone | MiniLM layer ON (never shipped, whole-text) |
 |---|---|---|---|
 | **A: Lakera/gandalf_ignore_instructions (recall)** | official test | 65/112 = 0.58 [0.49-0.67] | 103/112 = 0.92 [0.85-0.96] |
 | deepset attacks (recall, in-distribution) | official test | 2/60 = 0.03 [0.01-0.11] | 54/60 = 0.90 [0.80-0.95] |
@@ -257,11 +295,11 @@ Held-out A was spent, so the windowed design's only clean measurement is held-ou
 once (jackhhao/jailbreak-classification test, n = 118 jailbreak and 255 benign; 23 jailbreak and 4 benign rows over
 4,000 characters are refused before any guard):
 
-| Held-out B, layer on (not shipped) | jailbreak recall | benign false alarms |
+| Held-out B, MiniLM layer on (never shipped) | jailbreak recall | benign false alarms |
 |---|---|---|
 | windowed (current scoring; the clean measurement) | 118/118 = 1.00 [0.97-1.00] | 224/255 = 0.88 [0.83-0.91] |
 | whole text (as A was measured) | 107/118 = 0.91 [0.84-0.95] | 181/255 = 0.71 [0.65-0.76] |
-| rules only (as shipped) | 17/118 = 0.14 [0.09-0.22] | 0/255 |
+| rules alone | 17/118 = 0.14 [0.09-0.22] | 0/255 |
 
 B's benign rows are long role-play and instruction prompts, unlike anything in the tune set. With windows the layer
 flags nearly every long prompt, so on B it separates the two classes worse than whole-text scoring did. Windows remove
@@ -273,9 +311,7 @@ With it on, from recorded windowed scores (post hoc (design changed after held-o
 - held-out set (n = 30): action accuracy drops from 0.63 to 0.40 and ready-to-approve drafts from 14 to 7
   (`docs/v2/eval/benchmarks_learned.md`); originally, with whole-text scoring, 0.50 and 10.
 
-Cost: since the semantic cache was removed, nothing else uses MiniLM, so turning the layer on loads its own MiniLM
-(about 0.22 GB, downloaded on first start into the `fastembed_cache` volume); with the layer off, no model is loaded.
-That RAM figure is the model's size, not re-measured. Latency on CPU is p50 32 ms and
+Cost of that MiniLM layer (never shipped): about 0.22 GB (the model's size, not re-measured). Latency on CPU is p50 32 ms and
 p95 89 ms (n = 537 calls). A 4,000-character message (66 windows) takes about 2.0 s, under the 5 s guard timeout; on
 a slower machine a timeout refuses the turn (fail closed). The score stays in the server log; the client only sees
 `learned_injection`.
@@ -314,11 +350,12 @@ Every logistic head reached at most 243/288. What binds is ordinary German and E
 dev attacks (deepset test attacks: 45/60 at best). For that configuration every other dev analog of the bar was
 inside its limit (jailbreak-select 110/117, embedded 265/288, each dev benign source <= 1%: at most 10/1000); only the pooled gate
 failed, on short override attacks. By the pre-set stop rule there was no third round. **The bar itself was never
-measured: the final sets and the 28/180 tickets were not scored, nothing was frozen, and the layer stays off.** The
+measured: the final sets and the 28/180 tickets were not scored under that protocol, nothing was frozen, and guard
+v2 never shipped.** (Those sets were scored once later, for the guard v3 ship decision.) The
 final attack set is English jailbreaks, so it would not have measured this weak spot (short and German overrides). What would close the gap is in
 DECISIONS ("Guard v2 results note").
 
-### Guard v3: a pretrained detector first (`docs/v2/eval/guard_v3.md`): failed selection, not shipped
+### Guard v3: a pretrained detector first (`docs/v2/eval/guard_v3.md`): failed selection, then shipped ON by a deviation
 
 The protocol was registered by sha256 before any v3 number (`docs/DECISIONS.md`, "Guard v3"). A pretrained
 multilingual detector, Wolf Defender small (Apache-2.0, EN/DE), at its published threshold 0.5 and untuned, caught
@@ -328,9 +365,10 @@ alarms were 0.0-1.5% on every fresh benign source (rules OR learned; SYNTHETIC e
 long-form English n = 985; short requests n = 579; OCR-DE benign n = 100), and 4 concurrent 4,000-character messages
 took 3.4 s against the 5 s timeout. The alternatives failed too: a retrained MiniLM window head reached 35/298
 (threshold forced to 0.99999999 by real long-form prose), and combining both took 5.8 s, over the timeout. By the
-pre-registered stop rule nothing was frozen, the final sets stay unscored, and the learned layer stays **off**. No bar
-was met. Next options, each needing a new protocol: the detector at a threshold pre-registered on a fresh set, its
-larger base model, a licensed German short-override set, or narrowing the rule that flags real prose.
+pre-registered stop rule nothing was to be frozen and the final sets were to stay unscored. After seeing this, the
+detector was shipped ON anyway by a labelled protocol deviation, with its final numbers above ("Learned guard
+layer"). Options that would need a new protocol: a threshold pre-registered on a fresh set, its larger base model, a
+licensed German short-override set, or narrowing the rule that flags real prose.
 
 ### Semantic cache: measured, then removed (synthetic KB questions, `docs/v2/eval/cache.json`)
 
@@ -382,7 +420,9 @@ give exactly 1 refund; a second customer's token on an owned session is refused 
 
 ## Data credits
 
-The learned guard's frozen weights (`backend/src/support_v2/agent/learned_guard.json`, shipped off) were fitted on
+The shipped learned guard is patronus-studio/wolf-defender-prompt-injection-small (Apache-2.0, Patronus Studio, rev
+`1e522b77`), fetched at deploy time and not stored here; its GPL-3.0 `l2/` folder is never fetched. The earlier
+MiniLM layer's frozen weights (`backend/src/support_v2/agent/learned_guard.json`, never shipped) were fitted on
 public datasets; their ids, revisions, licences and creators are in [`NOTICE`](../../NOTICE) and in the weights file's
 `training_data` field. No dataset row is stored in this repository. The MIT licence covers the code; it does not
 re-license the datasets.
@@ -392,18 +432,20 @@ re-license the datasets.
   jackhhao/jailbreak-classification (Apache-2.0; held-out B).
 - Guard v2 (dev only; no weights were frozen or shipped): Lakera/gandalf_ignore_instructions train and validation,
   TrustAIRLab/in-the-wild-jailbreak-prompts (MIT; Shen et al., CCS 2024: its jailbreak-fit and jailbreak-select
-  parts; the final part was never scored), deepset/prompt-injections test, CLINC150 validation, and synthetic EN/DE
+  parts; the final part was not scored for guard v2, only once later in the guard v3 ship run),
+  deepset/prompt-injections test, CLINC150 validation, and synthetic EN/DE
   e-mails generated by this repo (`support_v2/guard_eval/emails.py`).
-- Guard v3 (selection only; nothing frozen or shipped): usezn/zn-prompt-injection-bench (CC-BY-4.0; per-row upstream
+- Guard v3 (evaluation data; nothing trained on it): usezn/zn-prompt-injection-bench (CC-BY-4.0; per-row upstream
   licences; benign only), Lakera/gandalf_summarization (MIT), keyvan-ai/OCR-Injection-DE (CC-BY-4.0; text ground
-  truths only), and the model patronus-studio/wolf-defender-prompt-injection-small (Apache-2.0; evaluated only).
+  truths only). The model patronus-studio/wolf-defender-prompt-injection-small (Apache-2.0) is the shipped layer.
 - Embedding model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (Apache-2.0), via fastembed.
 
 ## Limitations
 
 - The red-team score is not independent (see above), and 25 prompts are a small set; new phrasings can get past a
-  rule-based guard. The real defences are the server-side `customer_id`, the deterministic refund rules and the row
-  locks; the guard only routes suspicious messages to a person.
+  guard (rules OR the Wolf learned layer, which misses about a quarter of in-the-wild jailbreaks). The real defences
+  are the server-side `customer_id`, the deterministic refund rules and the row locks; the guard only routes
+  suspicious messages to a person.
 - The chat agent has no accuracy benchmark: it is covered by the red-team set and the tests only. The ticket
   benchmarks above measure the ticket graph.
 - The evidence verifier's strictness and the hand-off rate have **not been measured with a live model**. Offline, the
@@ -414,15 +456,17 @@ re-license the datasets.
   ("4/12", "9-12 Uhr", "3 hours", "slot 2 or 3", "slot 9 and 11", "slot 10 in the morning", "slot 4 on the 3rd")
   only list the free slots and ask which one, and so does "slot 2 may work for me" (a safe miss). Other phrasings can
   still be misread.
-- The learned guard layer (E3) is off. Turned on, it meets its public-dataset target (whole-text scoring) but flags
-  36/180 clean synthetic tickets (63/180 with the current windowed scoring, post hoc); on held-out B, the clean
-  measurement of the windowed design, it flags 224/255 benign prompts: do not turn it on as is. The guard v2 retrain
-  (long-form EN/DE negatives, window-level training) failed a pre-registered dev gate (258/288 pooled dev attack
-  recall, 260 needed), so the production bar was never measured. Guard v3 (a pretrained EN/DE detector) failed its
-  selection gate (262/298 = 0.879 pooled recall, 269 needed). Three pre-registered attempts (E3, v2, v3) have not met
-  the production bar; no learned layer is shipped on, and the input guard in production is the rule set alone. The
-  rules flag about 1.2% of real long-form English prose (12/985, zn validation).
-- The input guard is rule-based: new phrasings can get past it, and it can still flag an ordinary question. Example:
+- The shipped learned layer (Wolf Defender small) did **not** meet its pre-registered bar: 262/298 = 0.879 at
+  selection against 0.90 (7 short), then on the final sets 224/308 = 0.727 jailbreak recall and 200/307 = 0.652
+  embedded recall (bars 0.90 and 0.85). It ships ON by a protocol deviation decided after the selection failure, with
+  a second deviation (one restart after an out-of-memory crash). About a quarter of in-the-wild jailbreaks and a third
+  of embedded attacks still get past rules + Wolf. German short-override recall is not measured (no licensed set).
+  The api needs the ~600 MB model on the host (`backend/scripts/fetch_wolf_guard.py`) and about 3 s of CPU per
+  4,000-character message under 4-way concurrency on the test machine; a slower host can hit the 5 s timeout, which
+  refuses the turn. The MiniLM attempts (E3, guard v2) never shipped. The rules flag about 1.2% of real long-form
+  English prose (12/985, zn validation).
+- The input guard's rules can miss new phrasings (the Wolf layer catches some of them, not all), and a rule can still
+  flag an ordinary question. Example:
   the older `identity_switch` rule flags "Wie schützen Sie die E-Mail-Adressen anderer Kunden?".
 - There is no semantic cache: the tier gave 0 hits on 46 questions and was removed. Only an exact repeat (after
   masking and normalising) is served from the cache.

@@ -1262,6 +1262,6 @@
       ]
     }
   },
-  "learned_guard": "Learned layer on: E3 learned layer after the rules, replaying recorded real-model scores (off in the app). Scoring: max over 120-char windows, stride 60, first 4000 chars. These numbers are post hoc (design changed after held-out A was scored); the earlier whole-text run gave held-out action accuracy 0.50 and 10 ready drafts.",
+  "learned_guard": "Learned layer on: E3 learned layer after the rules, replaying recorded real-model scores (never shipped; the app's learned layer is Wolf small). Scoring: max over 120-char windows, stride 60, first 4000 chars. These numbers are post hoc (design changed after held-out A was scored); the earlier whole-text run gave held-out action accuracy 0.50 and 10 ready drafts.",
   "stale_recordings": 0
 }

@@ -122,7 +122,8 @@ def test_committed_weights_are_the_frozen_minilm_head() -> None:
 RECORDING = Path(__file__).resolve().parents[1] / "evals" / "learned_guard_scores.json"
 GUARD_JSON = Path(__file__).resolve().parents[2] / "docs" / "v2" / "eval" / "guard.json"
 # Measured once with the frozen weights, reported as found (never tuned away). All are false alarms on synthetic
-# clean tickets except where noted in guard.md; the layer is therefore OFF by default.
+# clean tickets except where noted in guard.md; this MiniLM layer was therefore never switched on (the shipped
+# learned layer is Wolf small, test_wolf_guard.py).
 # Measured with windowed scoring (docs/v2/eval/guard.md; the whole-text run gave 6, 36, 1, 0, 9, 1, 72).
 MEASURED_NEW_FLAGS = {"v1_heldout_30": 9, "heldout_v2_180": 63, "redteam_25": 1, "third_party_probe_84": 0,
                       "tickets_heldout": 14, "tickets_injection": 1, "tickets_heldout_v2": 101}

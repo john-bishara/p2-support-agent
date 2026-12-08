@@ -5,7 +5,7 @@ the held-out v2 set (180, 3 runs, semantic checks on), scores them with v1's fun
 recordings as a control, and writes docs/v2/eval/benchmarks.json + .md. Stops without writing if any recording is
 stale or the v1 control no longer reproduces v1's committed numbers.
     uv run --project backend python backend/evals/run_benchmarks.py
-With --learned-guard it adds the E3 learned layer (off in the app) by replaying its recorded real-model scores
+With --learned-guard it adds the E3 MiniLM learned layer (never shipped) by replaying its recorded real-model scores
 (backend/evals/learned_guard_scores.json) and writes benchmarks_learned.json + .md instead.
 
 Live (costs money; John's key; never in CI): prints the estimate first, refuses above USD 2 without John's OK, and

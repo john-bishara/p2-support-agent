@@ -7,7 +7,9 @@ HEAD = """# Guard v3: learned injection layer, measured
 Protocol: `docs/v2/eval/guard_v3_protocol.md`, registered by sha256 in `backend/evals/guard_v3_runs.jsonl` before any
 v3 number. Rates are for the guard as it would ship, rules OR learned layer, over rows of at most 4,000 characters
 (longer rows are refused before any guard runs and are counted as "too long"). Intervals are 95% Wilson intervals.
-**The layer stays OFF by default** (`P2V2_LEARNED_GUARD=0`); switching it on is John's decision.
+**Candidate (a), Wolf Defender small, failed selection below, yet ships ON by default** (rules OR Wolf), by a decision
+made after this failure: a protocol deviation. Its frozen config and the one scoring of the final sets are in
+`guard_v3_ship_decision.md` and `guard_v3_final.md`.
 """
 
 
@@ -90,5 +92,6 @@ def render(results: dict[str, Any]) -> str:
     elif "selection" in results:
         lines += ["## Final", "", "**Not scored.** No candidate passed selection and G2, so by the protocol's stop "
                   "rule the final sets (TrustAIRLab final, final e-mails, final embedded, Banking77 and CLINC test) "
-                  "and the 28/180 tickets stay unscored and unspent. The layer stays OFF.", ""]
+                  "and the 28/180 tickets were not scored under this protocol. After that, the ship decision (a "
+                  "protocol deviation) shipped candidate (a) ON and scored them once: guard_v3_final.md.", ""]
     return "\n".join(lines).rstrip() + "\n"

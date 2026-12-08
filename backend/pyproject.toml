@@ -16,6 +16,10 @@ dependencies = [
     "anthropic>=0.40",
     "fastembed>=0.4",
     "numpy>=1.26",
+    # The shipped learned guard (agent/wolf_guard.py): pinned to the versions its frozen config was scored with
+    # (docs/v2/eval/guard_v3_ship_decision.md). Change only with a new scoring run.
+    "onnxruntime==1.32.0",
+    "tokenizers==0.23.3",
     "pyjwt>=2.9",
     "langfuse>=2.50",
     "httpx>=0.27",

@@ -1,9 +1,9 @@
 """The FastAPI app. Run: `uvicorn support_v2.app:create_app --factory --host 0.0.0.0 --port 8022`.
 
 `create_app(settings)` builds the routes; the lifespan builds the per-process objects once: database engine, Redis
-client, exact policy cache, chat model and graph (with the learned guard's embedder only when that layer is on), ONE
-Langfuse Tracer (flushed and shut down on exit), the auth throttle, the simulated approval notifier and the webhook
-retry worker. Settings are read when the app is created, not on import.
+client, exact policy cache, chat model and graph (with the learned injection guard, ON by default, loaded and
+sha256-checked before serving), ONE Langfuse Tracer (flushed and shut down on exit), the auth throttle, the simulated
+approval notifier and the webhook retry worker. Settings are read when the app is created, not on import.
 """
 
 import asyncio
@@ -18,11 +18,11 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 from support_v2.agent.graph import build_graph
-from support_v2.agent.learned_guard import InjectionScorer, LearnedGuard, default_weights
+from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.agent.llm import ChatModel, make_chat_model
 from support_v2.agent.notifier import ApprovalNotifier, OutboxApprovalNotifier
+from support_v2.agent.wolf_guard import WolfGuard
 from support_v2.api.v1 import admin, approvals, metrics, sessions
-from support_v2.cache.embedder import Embedder, FastEmbedder
 from support_v2.cache.faq import load_faq
 from support_v2.cache.redis_policy_cache import PolicyCache
 from support_v2.channels import whatsapp_webhook, ws_chat
@@ -43,11 +43,10 @@ HEALTH_TIMEOUT_S = 2.0
 
 @dataclass(frozen=True)
 class AppOverrides:
-    """Test seams. Production uses the defaults (live/offline model from settings, fastembed, worker on)."""
+    """Test seams. Production uses the defaults (live/offline model from settings, Wolf guard, worker on)."""
 
     chat_model: ChatModel | None = None
-    embedder: Embedder | None = None
-    learned_guard: InjectionScorer | None = None  # replaces the default (MiniLM head on `embedder`)
+    learned_guard: InjectionScorer | None = None  # replaces the default (WolfGuard on P2V2_GUARD_MODEL_DIR)
     notifier: ApprovalNotifier | None = None
     redis_prefix: str = DEFAULT_PREFIX
     run_retry_worker: bool = True
@@ -78,8 +77,8 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
             model = overrides.chat_model or make_chat_model(settings)  # live mode without a key fails here
             learned = _learned_guard(settings, overrides)
             if learned is not None and hasattr(learned, "warm"):
-                # Load MiniLM before serving (review I3): no turn waits on, or times out during, the first load. A
-                # weights/embedder mismatch stops the app here instead of refusing every turn later (M5).
+                # Load the model before serving (review I3): no turn waits on, or times out during, the first load.
+                # A missing folder, a sha256 mismatch or a load error stops the app here (M5): never rules only.
                 await asyncio.to_thread(learned.warm)
             graph = build_graph(
                 model, cache, redis, settings, redis_prefix=overrides.redis_prefix, learned_guard=learned
@@ -113,12 +112,11 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
 
 
 def _learned_guard(settings: Settings, overrides: AppOverrides) -> InjectionScorer | None:
-    """The learned injection layer (E3). Its MiniLM embedder is built only when the layer is on (the policy cache has
-    no embedding tier), so an app with the layer off never loads or downloads the model."""
+    """The learned injection layer (guard v3, Wolf small; ON by default). Off only with P2V2_LEARNED_GUARD=0."""
     if not settings.learned_guard:
-        log.info("learned injection guard off (P2V2_LEARNED_GUARD=0)")
+        log.warning("learned injection guard OFF (P2V2_LEARNED_GUARD=0): rules only")
         return None
-    return overrides.learned_guard or LearnedGuard(default_weights(), overrides.embedder or FastEmbedder())
+    return overrides.learned_guard or WolfGuard(settings.guard_model_path())
 
 
 async def health(request: Request) -> JSONResponse:

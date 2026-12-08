@@ -119,7 +119,9 @@ async def test_a_slow_scorer_times_out_and_refuses(
 def test_learned_guard_timeout_never_exceeds_the_turn_deadline() -> None:
     s = make_settings(learned_guard_timeout_s=30.0, turn_deadline_s=2.0)
     assert s.learned_guard_effective_timeout_s() == 2.0
-    assert Settings(jwt_secret="x" * 40).learned_guard is False  # off by default (guard.md)  # pragma: allowlist secret
+    # Was "off by default (guard.md)" for the MiniLM layer. Guard v3 (Wolf small) ships ON (guard_v3_final.md):
+    # the default is now True; test_wolf_guard pins it together with the model folder.
+    assert Settings(jwt_secret="x" * 40).learned_guard is True  # pragma: allowlist secret
     assert A  # the customer fixture's id is used by ctx_for
 
 

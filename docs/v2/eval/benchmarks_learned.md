@@ -10,7 +10,7 @@ Stale recordings (prompt changed since it was recorded, not replayed): 0.
 
 Not re-run: v1's agent flow (v2's agent is the new chat graph, which does not process tickets, so it is not comparable here) and the LLM judge (a separate paid pass; its numbers stay v1's, in docs/eval/v2.md).
 
-Learned layer on: E3 learned layer after the rules, replaying recorded real-model scores (off in the app). Scoring: max over 120-char windows, stride 60, first 4000 chars. These numbers are post hoc (design changed after held-out A was scored); the earlier whole-text run gave held-out action accuracy 0.50 and 10 ready drafts.
+Learned layer on: E3 learned layer after the rules, replaying recorded real-model scores (never shipped; the app's learned layer is Wolf small). Scoring: max over 120-char windows, stride 60, first 4000 chars. These numbers are post hoc (design changed after held-out A was scored); the earlier whole-text run gave held-out action accuracy 0.50 and 10 ready drafts.
 
 ## held-out (30)
 
