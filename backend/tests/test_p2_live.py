@@ -405,6 +405,24 @@ def test_p2_report_is_counts_only_labels_bitext_synthetic_and_rerenders_without_
     assert p2_live.rerender(_items(), data_dir=tmp_path / "data", out_dir=out) == 0
     again = json.loads((out / "p2_router.json").read_text(encoding="utf-8"))
     assert again["sets"] == json.loads(before)["sets"] and again["actual_usd"] == json.loads(before)["actual_usd"]
+    assert again == json.loads(before)  # a re-render is byte-for-byte the same report, "finished" included
+
+
+def test_p2_rerender_keeps_the_finish_time_of_a_manifest_settled_before_it_was_stored(
+    ledger: SpendLedger, tmp_path: Path
+) -> None:
+    """The first live run (2026-12-08) settled before the manifest stored "finished": a re-render must take the time
+    from the committed report, never the submit time."""
+    assert _run(ledger, tmp_path, FakeClient(GOOD)) == 0
+    out, manifest_file = tmp_path / "out", tmp_path / "data" / "batch.json"
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    manifest.pop("finished", None)
+    manifest_file.write_text(json.dumps(manifest), encoding="utf-8")
+    report = json.loads((out / "p2_router.json").read_text(encoding="utf-8"))
+    report["finished"] = "2026-12-08T12:58:53+00:00"
+    (out / "p2_router.json").write_text(json.dumps(report), encoding="utf-8")
+    assert p2_live.rerender(_items(), data_dir=tmp_path / "data", out_dir=out) == 0
+    assert json.loads((out / "p2_router.json").read_text(encoding="utf-8"))["finished"] == "2026-12-08T12:58:53+00:00"
 
 
 @pytest.mark.datasets

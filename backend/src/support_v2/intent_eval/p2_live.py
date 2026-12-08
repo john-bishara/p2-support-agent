@@ -370,11 +370,12 @@ def settle_and_report(
     actual = actual_cost_usd(results, model)
     budget.settle(Reservation(reserved), actual)
     manifest["settled"] = True  # a later --resume must never settle (and double count) again
+    manifest["finished"] = datetime.now(UTC).isoformat(timespec="seconds")  # a re-render reuses it
     _write_manifest(manifest_path, manifest)
     run = {"model": model, "max_tokens": p2_design.BATCH_MAX_TOKENS, "batch_id": manifest["batch_id"],
            "ledger_entry": manifest["ledger_entry"], "estimate_usd": manifest["estimate_usd"],
            "reserved_usd": reserved, "actual_usd": round(actual, 6), "max_cost_usd": manifest["max_cost_usd"],
-           "mapping_sha256": _mapping_sha(mapping_path), "finished": datetime.now(UTC).isoformat(timespec="seconds")}
+           "mapping_sha256": _mapping_sha(mapping_path), "finished": manifest["finished"]}
     report = build_report(items, results, run)
     bad = {k: v for k, v in report["requests"]["by_result"].items() if k != "succeeded"}
     reason = None
@@ -507,6 +508,19 @@ def print_estimate(est: dict[str, Any], max_cost: float) -> None:
           f"reserved USD {est['reserve_usd']:.4f} (per-request UTF-8 bytes bound); --max-cost USD {max_cost:.2f}")
 
 
+def _finished(manifest: dict[str, Any], out_dir: Path) -> Any:
+    """When the batch was settled: the manifest's own record, else the committed report's (a run settled before the
+    manifest stored it), else the submit time as a last resort."""
+    if manifest.get("finished"):
+        return manifest["finished"]
+    report_file = out_dir / "p2_router.json"
+    if report_file.exists():
+        previous = json.loads(report_file.read_text(encoding="utf-8")).get("finished")
+        if previous:
+            return previous
+    return manifest.get("submitted")
+
+
 def rerender(items: list[Item], *, data_dir: Path, out_dir: Path, mapping_path: Path = MAPPING_FILE) -> int:
     """Re-score the stored raw answers: no API call, no ledger change."""
     manifest_file = data_dir / "batch.json"
@@ -519,7 +533,7 @@ def rerender(items: list[Item], *, data_dir: Path, out_dir: Path, mapping_path: 
            "ledger_entry": manifest["ledger_entry"], "estimate_usd": manifest["estimate_usd"],
            "reserved_usd": manifest["reserved_usd"], "actual_usd": round(actual_cost_usd(results, model), 6),
            "max_cost_usd": manifest["max_cost_usd"], "mapping_sha256": _mapping_sha(mapping_path),
-           "finished": manifest.get("submitted")}
+           "finished": _finished(manifest, out_dir)}
     report = build_report(items, results, run)
     reason = None if report["complete"] and not report["requests"]["missing"] else "not every request succeeded"
     stem = write_report(report, out_dir, reason)

@@ -23,6 +23,20 @@
       "status": "history",
       "note": "before the ledger; max_cost is v1's own cap (SUPPORT_AGENT_V2_SPEND_CAP_USD), not a --max-cost; source data/v2_live_spend.json",
       "id": 2
+    },
+    {
+      "id": 3,
+      "date": "2026-12-08T12:51:29+00:00",
+      "run": "p2 router --live (Batch)",
+      "estimate_usd": 0.351543,
+      "max_cost_usd": 1.25,
+      "actual_usd": 0.17013885,
+      "reserved_usd": 0.0,
+      "johns_ok": true,
+      "status": "done",
+      "calls": 1,
+      "note": "Batch, 6875 requests, max_tokens 512",
+      "finished": "2026-12-08T12:58:53+00:00"
     }
   ]
 }
