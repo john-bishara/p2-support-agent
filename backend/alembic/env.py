@@ -18,7 +18,8 @@ def database_url() -> str:
     url = configured or os.environ.get("P2V2_DATABASE_URL")
     if not url:
         raise RuntimeError(
-            "Set P2V2_DATABASE_URL (e.g. postgresql+asyncpg://user:pass@127.0.0.1:55432/p2v2) to run migrations."  # pragma: allowlist secret
+            "Set P2V2_DATABASE_URL to run migrations, "
+            "e.g. postgresql+asyncpg://user:pass@127.0.0.1:55432/p2v2."  # pragma: allowlist secret
         )
     return url
 
