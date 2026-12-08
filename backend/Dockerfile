@@ -14,11 +14,22 @@ COPY api/src api/src
 COPY backend/pyproject.toml backend/uv.lock backend/
 COPY backend/src backend/src
 RUN uv sync --project backend --frozen --no-dev --no-editable
+COPY backend/alembic backend/alembic
+COPY backend/alembic.ini backend/alembic.ini
 COPY fixtures fixtures
 COPY config config
 
+# Writable state for the app user: the SIMULATED approval outbox and fastembed's model cache (both volumes in compose).
+RUN mkdir -p /repo/data/approval_outbox /home/app/.cache/fastembed \
+    && chown -R app:app /repo/data /home/app/.cache
+
 USER app
 ENV PATH="/repo/backend/.venv/bin:$PATH"
-ENV P2V2_V1_FIXTURES_DIR=/repo/fixtures
+ENV P2V2_V1_FIXTURES_DIR=/repo/fixtures \
+    P2V2_APPROVAL_OUTBOX_DIR=/repo/data/approval_outbox \
+    FASTEMBED_CACHE_PATH=/home/app/.cache/fastembed
 EXPOSE 8022
-# Task 10 sets the real command (uvicorn support_v2.app:app --host 0.0.0.0 --port 8022).
+HEALTHCHECK --interval=5s --timeout=4s --start-period=60s --retries=12 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8022/api/health', timeout=3)"]
+# Migrate, seed (idempotent, synthetic data), then serve. The factory reads settings at start-up, not on import.
+CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && python -m support_v2.db.seed && exec uvicorn support_v2.app:create_app --factory --host 0.0.0.0 --port 8022"]

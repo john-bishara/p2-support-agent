@@ -5,7 +5,10 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Literal
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from support_v2.core.jwt_auth import MIN_SECRET_BYTES
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
@@ -15,7 +18,8 @@ class MissingApiKeyError(RuntimeError):
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="P2V2_", extra="ignore")
+    # hide_input_in_errors: a validation error must never print a secret's value.
+    model_config = SettingsConfigDict(env_prefix="P2V2_", extra="ignore", hide_input_in_errors=True)
 
     database_url: str = "postgresql+asyncpg://p2v2:p2v2@127.0.0.1:55432/p2v2"  # pragma: allowlist secret
     redis_url: str = "redis://127.0.0.1:56379/0"
@@ -33,6 +37,20 @@ class Settings(BaseSettings):
     langfuse_secret_key: str | None = None
     langfuse_host: str | None = None
     v1_fixtures_dir: Path = REPO_ROOT / "fixtures"
+    demo_login: bool = False  # P2V2_DEMO_LOGIN=1: POST /api/v1/sessions/demo issues JWTs for synthetic customers
+    whatsapp_app_secret: str | None = None  # P2V2_WHATSAPP_APP_SECRET; unset = the webhook answers 503 (fail closed)
+    approval_outbox_dir: Path = REPO_ROOT / "data" / "approval_outbox"  # simulated admin e-mail
+
+    @field_validator("jwt_secret")
+    @classmethod
+    def _secret_long_enough(cls, value: str) -> str:
+        # Never echo the value: the error names only the length.
+        if len(value.encode()) < MIN_SECRET_BYTES:
+            raise ValueError(
+                f"P2V2_JWT_SECRET must be at least {MIN_SECRET_BYTES} bytes (got {len(value.encode())}); "
+                'make one with: python -c "import secrets; print(secrets.token_hex(32))"'
+            )
+        return value
 
     def anthropic_api_key(self) -> str:
         """Return the API key for live mode; raise a clear error if it is missing.

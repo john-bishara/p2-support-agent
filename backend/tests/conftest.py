@@ -212,3 +212,44 @@ def make_slots(domain_factory: async_sessionmaker[AsyncSession]):  # type: ignor
         return list(range(1, n + 1))
 
     return _make
+
+
+# --- the FastAPI app (Task 10) ---------------------------------------------------------------------------------
+APP_JWT_SECRET = "app-test-jwt-secret-" + "x" * 24  # >= 32 bytes, throwaway  # pragma: allowlist secret
+APP_WHATSAPP_SECRET = "whatsapp-test-app-secret"  # throwaway  # pragma: allowlist secret
+APP_ADMIN_TOKEN = "admin-test-token"  # pragma: allowlist secret
+
+
+@pytest.fixture
+def make_app(clean_db, redis_client, redis_prefix, tmp_path):  # type: ignore[no-untyped-def]
+    """Return a factory for the real app on this run's database and Redis prefix.
+
+    The app builds its OWN engine and Redis client in its lifespan (TestClient runs it on another thread and event
+    loop). Offline template model and HashEmbedder by default; the retry worker loop is off (tests call `run_due`).
+    """
+    from support_v2.app import AppOverrides, create_app
+    from support_v2.cache.embedder import HashEmbedder
+    from support_v2.core.config import Settings
+
+    def _make(chat_model=None, run_retry_worker: bool = False, **settings_kw):  # type: ignore[no-untyped-def]
+        values = {
+            "jwt_secret": APP_JWT_SECRET,
+            "database_url": TEST_DATABASE_URL,
+            "redis_url": TEST_REDIS_URL,
+            "reference_date": date(2026, 12, 1),
+            "approval_outbox_dir": tmp_path / "outbox",
+            "whatsapp_app_secret": APP_WHATSAPP_SECRET,
+            "admin_token": APP_ADMIN_TOKEN,
+            "demo_login": True,
+            "langfuse_public_key": None,
+            "langfuse_secret_key": None,
+        } | settings_kw
+        overrides = AppOverrides(
+            chat_model=chat_model,
+            embedder=HashEmbedder(),
+            redis_prefix=redis_prefix,
+            run_retry_worker=run_retry_worker,
+        )
+        return create_app(Settings(**values), overrides=overrides)
+
+    return _make

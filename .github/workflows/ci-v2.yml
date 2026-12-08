@@ -33,7 +33,7 @@ jobs:
           --health-cmd "redis-cli ping"
           --health-interval 3s --health-timeout 3s --health-retries 20
     env:
-      P2V2_JWT_SECRET: ci-only-secret  # throwaway CI value  # pragma: allowlist secret
+      P2V2_JWT_SECRET: ci-only-throwaway-secret-at-least-32-bytes  # throwaway CI value  # pragma: allowlist secret
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

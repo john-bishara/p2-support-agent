@@ -69,6 +69,14 @@ tool_failed:
   en: "Sorry, I could not complete that right now. Please try again in a moment."
   de: "Das hat gerade leider nicht geklappt. Bitte versuchen Sie es gleich noch einmal."
 
+# Replies stored for the SIMULATED WhatsApp channel (never sent).
+whatsapp_unknown_sender:
+  en: "We could not match this number to a customer account. A colleague will look at your message and get back to you."
+  de: "Wir konnten diese Nummer keinem Kundenkonto zuordnen. Eine Kollegin oder ein Kollege sieht sich Ihre Nachricht an und meldet sich bei Ihnen."
+whatsapp_unsupported:
+  en: "I can only read text messages here. A colleague will look at your message and get back to you."
+  de: "Hier kann ich nur Textnachrichten lesen. Eine Kollegin oder ein Kollege sieht sich Ihre Nachricht an und meldet sich bei Ihnen."
+
 # Messages of `error` events (shown by the chat UI; English only).
 errors:
   input_too_long: "Your message is too long. Please shorten it and send it again."
@@ -79,3 +87,4 @@ errors:
   turn_timeout: "The answer took too long. Please try again."
   session_mismatch: "This chat session is not valid. Please reload the page."
   internal: "Something went wrong. Please try again later."
+  bad_request: "That message could not be read. Send JSON like {\"text\": \"your question\"}."

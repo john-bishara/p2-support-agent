@@ -171,9 +171,9 @@ async def _request_refund(args: dict[str, Any], ctx: ToolContext) -> _Outcome:
     if amount is None:
         return _not_found(action=True)
     key = f"{ctx.session_id}:{order_id}"  # repeated calls in one chat session dedupe on this key
-    out = await refund_service.request_refund(
-        ctx.session_factory, ctx.customer_id, order_id, key, ctx.today, now=ctx.now
-    )
+    # `today` (business date) drives the refund rules; the token is stamped on REAL UTC time (now=None), so its
+    # 15-minute life never depends on P2V2_REFERENCE_DATE.
+    out = await refund_service.request_refund(ctx.session_factory, ctx.customer_id, order_id, key, ctx.today)
     if out.status == "not_found":
         return _not_found(action=True)
     if out.reason in _EXISTING:

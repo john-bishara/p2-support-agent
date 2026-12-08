@@ -119,13 +119,19 @@ class AuditLog(Base):
 
 class WebhookEvent(Base):
     __tablename__ = "webhook_events"
-    __table_args__ = (UniqueConstraint("channel", "external_id", name="uq_webhook_channel_external"),)
+    __table_args__ = (
+        UniqueConstraint("channel", "external_id", name="uq_webhook_channel_external"),
+        Index("ix_webhook_events_due", "status", "next_attempt_at"),  # migration 0003
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     channel: Mapped[str] = mapped_column(String(32))
     external_id: Mapped[str] = mapped_column(String(128))
     payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    # received -> processing -> processed | failed (retried) -> ... -> dead (after the last attempt)
     status: Mapped[str] = mapped_column(String(16), default="received", server_default="received")
     attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     last_error: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
+    next_attempt_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # migration 0003
+    reply_masked: Mapped[str | None] = mapped_column(Text)  # the reply that WOULD be sent (simulated), masked

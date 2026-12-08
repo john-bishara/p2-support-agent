@@ -34,17 +34,27 @@ services:
       retries: 20
 
   api:
-    # TODO(Task 10): remove `profiles` and set the command to run the FastAPI app on 8022.
-    profiles: ["app"]
+    # FastAPI on 8022. The image's command runs `alembic upgrade head`, the (idempotent, synthetic) seed, then uvicorn.
     build:
       context: .
       dockerfile: backend/Dockerfile
     environment:
       P2V2_DATABASE_URL: postgresql+asyncpg://p2v2:p2v2@postgres:5432/p2v2  # pragma: allowlist secret
       P2V2_REDIS_URL: redis://redis:6379/0
-      P2V2_JWT_SECRET: ${P2V2_JWT_SECRET:-dev-only-change-me}
+      P2V2_JWT_SECRET: ${P2V2_JWT_SECRET:-dev-only-change-me-not-a-real-secret-32b}  # pragma: allowlist secret
+      P2V2_REFERENCE_DATE: ${P2V2_REFERENCE_DATE:-2026-12-01}
+      P2V2_LLM_MODE: ${P2V2_LLM_MODE:-offline}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Local demo only (ports bind to 127.0.0.1): demo login for the synthetic customers.
+      P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-1}
+      # Unset = approvals/admin API and the WhatsApp webhook answer 503 (fail closed).
+      P2V2_ADMIN_TOKEN: ${P2V2_ADMIN_TOKEN:-}
+      P2V2_WHATSAPP_APP_SECRET: ${P2V2_WHATSAPP_APP_SECRET:-}
     ports:
       - "127.0.0.1:8022:8022"
+    volumes:
+      - approval_outbox:/repo/data/approval_outbox
+      - fastembed_cache:/home/app/.cache/fastembed
     depends_on:
       postgres:
         condition: service_healthy
@@ -55,3 +65,5 @@ services:
 
 volumes:
   pgdata:
+  approval_outbox:
+  fastembed_cache:

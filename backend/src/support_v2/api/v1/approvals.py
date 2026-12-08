@@ -42,6 +42,7 @@ async def redeem(token: str, factory: Annotated[SessionFactory, Depends(get_sess
     if not TOKEN_SHAPE.fullmatch(token):
         raise HTTPException(404, _MESSAGE_FOR_STATUS["unknown"])
     try:
+        # Real UTC time, as at issue: token lifetimes never use the business clock (P2V2_REFERENCE_DATE).
         result = await redeem_token(factory, token, datetime.now(UTC))
     except OutcomeUnknownError:
         raise HTTPException(503, "outcome unknown: check the refund state before retrying") from None

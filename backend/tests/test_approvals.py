@@ -20,7 +20,7 @@ from support_v2.domain.tx import DatabaseBusyError, OutcomeUnknownError
 
 ADMIN = "admin-test-token"  # pragma: allowlist secret
 AUTH = {"Authorization": f"Bearer {ADMIN}"}
-SECRET = "jwt-test-secret-not-real"  # pragma: allowlist secret
+SECRET = "jwt-test-secret-not-real-" + "x" * 16  # >= 32 bytes  # pragma: allowlist secret
 
 
 def _app(factory: async_sessionmaker[AsyncSession], admin_token: str | None) -> FastAPI:

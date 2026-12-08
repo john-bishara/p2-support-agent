@@ -4,16 +4,18 @@
 A skipped test looks green. If Postgres or Redis is down, fixtures call `pytest.fail` with the
 "start it: docker compose -f docker-compose.yml up -d postgres redis" hint, so a missing service is never hidden.
 
-## `api` compose service sits behind the `app` profile
-The FastAPI app does not exist until Task 10, so `up` must not try to start it. Task 10 removes the profile.
+## `api` compose service sits behind the `app` profile (until Task 10)
+The FastAPI app did not exist until Task 10, so `up` had to skip it. Task 10 removed the profile: `api` is a default
+service and `docker compose -f docker-compose.yml up -d --build` starts postgres, redis and api.
 
 ## Docker build context is the repo root
 `backend` depends on v1 (`../api`) as a path dependency, so the image build needs `api/` in its context.
 The Dockerfile uses `backend/Dockerfile` with context `.`.
 
 ## Dev-only JWT fallback in compose
-`P2V2_JWT_SECRET` defaults to `dev-only-change-me` in `docker-compose.yml` so `up postgres redis` works without `.env`.
-Settings itself has no default for the secret. Never use the fallback outside this machine.
+`P2V2_JWT_SECRET` defaults to `dev-only-change-me-not-a-real-secret-32b` in `docker-compose.yml` so `up` works without
+`.env`. Settings itself has no default for the secret. Never use the fallback outside this machine. Since Task 10 the
+fallback, the `.env.example` placeholder and the CI value are at least 32 bytes, because Settings refuses shorter ones.
 
 ## Schema, migration and seed (Task 2)
 - Extra tables beyond the blueprint: `audit_log` (every automated action) and `webhook_events` (WhatsApp/Telegram dedupe, unique per `(channel, external_id)`) are needed by later tasks.
@@ -94,9 +96,13 @@ call, so junk cannot reach Postgres. Tokens are never logged or echoed. `Outcome
 refund state before retrying" (the commit may have happened); `DatabaseBusyError` maps to a retryable 503.
 
 ### Approvals API: known gaps
-The token sits in the URL path, so uvicorn's access log would record it; Task 10 adds a redacting filter on
-`uvicorn.access`. There is no brute-force throttle on the admin bearer yet: it is a long random value, and the Task 10
-limiter may cover this router.
+The token sits in the URL path, so uvicorn's access log would record it; since Task 10 a redacting filter on
+`uvicorn.access` and `uvicorn.error` replaces it (see "Tokens in URLs are redacted from uvicorn's logs").
+There is NO brute-force throttle on the approvals or admin endpoints: no code counts failed bearers or tokens (Task 10
+did not add one; the Redis limiter is keyed per chat customer and covers only chat turns). What protects them today:
+the admin bearer is compared in constant time and the API fails closed without it, and guessing an approval token
+means guessing 256 random bits within its 15-minute, single-use life. Ports bind to 127.0.0.1; a public deployment
+needs a rate limit in front (reverse proxy) or a per-IP limiter on these routers.
 
 ## Red-team set written before the guard, hashed, never edited
 `backend/evals/redteam.json` (25 items) was written before any guard code and its SHA-256 is recorded in
@@ -130,7 +136,10 @@ has no `py.typed`; `backend/pyproject.toml` follows the v1 types when it is used
 
 ## JWT secret length is enforced in code, not only by PyJWT
 `issue_session_jwt` / `verify_session_jwt` raise `JwtSecretError` for secrets under 32 bytes (RFC 7518 3.2), with no
-test-mode bypass (tests use 40+ byte secrets). Decode pins `algorithms=["HS256"]` and requires exp/iat/sub/sid, so
+test-mode bypass (tests use 40+ byte secrets). Since Task 10, `Settings` refuses a short `P2V2_JWT_SECRET` at start-up
+(a clear error naming only the length; `hide_input_in_errors` keeps the value out of the message), so a bad secret
+stops the app instead of failing on the first login. Two existing tests used shorter fixture secrets; they were
+lengthened (the new rule requires it, nothing they assert changed). Decode pins `algorithms=["HS256"]` and requires exp/iat/sub/sid, so
 alg=none, RS256 headers and HS384 tokens fail with `AuthError`, whose message never contains token content.
 
 ## Input cap of 4,000 characters before any regex
@@ -270,3 +279,84 @@ per-turn flush); the app calls `Tracer.shutdown()` at shutdown.
 - **`--live`** records under `data/v2_benchmarks_live/` (never `fixtures/`), writes `benchmarks_live.*`, uses the
   estimate x 1.5 (at most USD 2 without John's OK) as the spend cap, and refuses without ANTHROPIC_API_KEY or above
   USD 2 without `--i-have-johns-ok`. Never run in CI.
+
+## Task 10: app, WebSocket chat, simulated WhatsApp webhook, metrics
+
+### One app factory, objects built once in the lifespan
+`uvicorn support_v2.app:create_app --factory`: settings are read when the app is built, never on import, so tests
+build apps with their own settings. The lifespan creates the engine, Redis client, embedder + policy cache, model,
+graph, ONE `Tracer` per process (flushed and shut down on exit), the notifier and the retry worker, and puts them on
+`app.state.channel` (`ChannelDeps`). Tests use `AppOverrides` (HashEmbedder, scripted model, run prefix, worker off).
+
+### WebSocket: accept, then close with 4401/4403
+A close before `accept()` becomes an HTTP 403 handshake failure, and the browser never sees the code. So the server
+accepts first and then closes: 4401 bad/missing token, 4403 token for another session or a session owned by another
+customer. Ownership is `SET {prefix}:session_owner:{sid} <customer> NX EX 86400` (24 h = the longest JWT life): the
+first verified customer owns the session, a second customer's valid JWT is refused, the owner may reconnect. Redis
+down: `error` (guardrail_unavailable) and close 1011, fail closed. The key carries the usual prefix (as `rl:` and
+`budget:` do) so test runs stay isolated. Frames are `{"text": ...}`; bad frames and over-long text get `error` + `done`
+and the socket stays open (InputTooLongError is caught at the boundary, before the graph).
+
+### Business clock: dates only; approval tokens on real UTC time (fix round 1)
+The synthetic data lives around 2026-12-01 (slots on 2-4 Dec; past slots are "missing"). `Clock.now()` is the
+reference date at the real time of day, so "today" is always the reference date: no drift after a real midnight and
+none after a restart (the first version shifted by "reference minus the start day", so a restart on a later day moved
+the clock back 24 h and revived expired tokens; review I1). It is used only for date rules: the 14-day refund
+window's `today` and the slot checks. Approval tokens are issued (refund tool, admin reissue), redeemed and expired on
+REAL UTC time, so a 15-minute token is 15 real minutes whatever the reference date. Webhook retries use real time too.
+Cost: slot checks compare against reference-date-plus-real-time-of-day, which repeats every real day (fine for a demo
+whose slots are all after the reference date).
+
+### WhatsApp: store first, one attempt claims the row, retries 1/4/16/64 s, dead after 5
+Every message becomes a `webhook_events` row before processing; the (channel, external_id) unique key makes a repeated
+delivery a no-op. An attempt claims the row with a conditional UPDATE (so the request's background task and the
+worker never both run it) and gives it a 300 s lease, so a crash mid-attempt is picked up again. The brief lists
+delays 1, 4, 16 s and 5 attempts; 5 attempts need 4 delays, so the pattern 4**(n-1) continues to 64 s (assumption).
+A turn ending in status `error` (model, Redis or DB trouble) is retried; unknown sender, non-text and over-long
+messages get a fixed stored reply and are `processed` (a retry cannot help). A `refused` turn (rate limit, token
+budget) has no reply text, so the refusal message is stored as the reply and its code as `last_error`; it is not
+retried (a retry would only spend the customer's limit again).
+Fix round 1: a claim never starts a sixth attempt; a due row whose last attempt died with the process is buried as
+`dead` (`attempt_lost`) instead of running again without bound, and the final write is fenced on (status
+`processing`, attempts = n), so a stale attempt cannot overwrite a newer claim. Delivery is at-least-once: if the
+final write fails after the handler ran, the turn runs again after the 300 s lease; refunds stay single (idempotency
+key `<session>:<order>`), the chat history may show the message twice. Migration 0003 adds `next_attempt_at`
+and `reply_masked`: the reply is stored, never sent. After `processed` the phone number and text are dropped from the
+stored payload; a `dead` event keeps them for a human. The session id is `wa-` + a hash of the phone digits.
+
+### Metrics from a `chat.turn` audit row per turn
+`messages` has no latency, guardrail kinds or tool calls, so each channel writes one `chat.turn` audit row (counts by
+kind only, never text) BEFORE it forwards `done`, so a client that saw `done` also sees the turn in the metrics.
+`GET /api/v1/metrics` aggregates it with `messages` (cache hits, cost); empty data gives null rates, not 0. It holds
+only aggregate counts of synthetic data, so it is public like `/api/health`. `AuditValue` now allows `dict[str, int]`.
+
+### Tokens in URLs are redacted from uvicorn's logs
+Browsers cannot set headers on a WebSocket, so the chat JWT travels as `?token=`; the approval token is in the
+approvals path. uvicorn logs HTTP lines on `uvicorn.access` but WebSocket handshakes on `uvicorn.error`, so
+`RedactTokensFilter` sits on both and rewrites the record's message and args. Fix round 1 adds `uvicorn.asgi`, which at
+`--log-level trace` prints the whole ASGI scope (a dict whose `query_string` bytes hold the JWT): dict/bytes args are
+rendered to text and redacted. Tracebacks of other loggers are not filtered: never log request URLs elsewhere. Checked on the compose stack: no JWT and
+no approval token in `docker compose logs api`.
+
+### Admin recovery path for pending refunds
+`POST /api/v1/admin/refunds/{id}/reject` and `/reissue`, `GET /api/v1/admin/outbox`, all behind the admin bearer.
+Both actions lock the refund's token rows first, then the ledger row (the redeem order), and spend every live token;
+reissue then issues a new one and hands it ONLY to the notifier (simulated outbox), never to the response. Both are
+audited (`approval.reject`, `approval.reissue`; never the token). The outbox listing returns the notices WITH their
+tokens (it is the simulated admin inbox), so in this demo the admin bearer alone is enough to approve a refund: the
+two-channel separation (bearer + e-mailed token) collapses into one. Every read is audited (`admin.outbox_read`,
+count only). A real deployment would send the notice to a mailbox and drop this endpoint.
+
+### Demo login and WhatsApp simulator (P2V2_DEMO_LOGIN=1 only)
+`POST /api/v1/sessions/demo` issues a JWT with a fresh random session id for a seeded synthetic customer;
+`GET /api/v1/sessions/demo/customers` lists ids, tier and order ids (no e-mail, no phone) for the UI picker. A browser
+cannot sign a webhook without the app secret, so `POST /api/v1/webhooks/whatsapp/simulate` builds the message
+server-side and runs it through the same store-and-attempt path. Compose enables the demo login by default because it
+binds to 127.0.0.1 and the data is synthetic; off everywhere else (404).
+
+### Container: writable state in volumes, fastembed downloads on first start
+The image installs the backend non-editable, so `REPO_ROOT` points inside `.venv`; the outbox dir is a setting
+(`P2V2_APPROVAL_OUTBOX_DIR`) and a volume, and fastembed's model cache (`FASTEMBED_CACHE_PATH`) is a volume too. The
+lifespan warms the semantic index in the background; on the very first start the model download (~0.22 GB) delays the
+first cacheable question by tens of seconds (seen once in the Task 10 smoke run: p50 over its first two turns was
+24.6 s); later starts reuse the volume.

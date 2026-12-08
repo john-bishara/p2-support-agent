@@ -10,7 +10,10 @@ from support_v2.core.config import MissingApiKeyError, load_settings
 def _clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in ("P2V2_CACHE_COSINE", "P2V2_LLM_MODE", "P2V2_REFERENCE_DATE", "ANTHROPIC_API_KEY"):
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("P2V2_JWT_SECRET", "test-secret")
+    # >= 32 bytes: Settings refuses shorter HS256 secrets (Task 10).
+    monkeypatch.setenv("P2V2_JWT_SECRET", "test-secret-" + "x" * 24)  # pragma: allowlist secret
+    for name in ("P2V2_DEMO_LOGIN", "P2V2_WHATSAPP_APP_SECRET", "P2V2_APPROVAL_OUTBOX_DIR"):
+        monkeypatch.delenv(name, raising=False)
 
 
 def test_defaults() -> None:
@@ -56,3 +59,33 @@ def test_dev_default_fixtures_dir_exists() -> None:
     d = load_settings().v1_fixtures_dir
     assert d.is_dir()
     assert (d / "orders.json").is_file()
+
+
+def test_short_jwt_secret_is_refused_with_a_clear_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("P2V2_JWT_SECRET", "x" * 31)  # pragma: allowlist secret
+    with pytest.raises(ValidationError, match="at least 32 bytes") as caught:
+        load_settings()
+    assert "x" * 31 not in str(caught.value)  # the value itself is never echoed
+    monkeypatch.setenv("P2V2_JWT_SECRET", "x" * 32)  # pragma: allowlist secret
+    assert len(load_settings().jwt_secret) == 32
+
+
+def test_channel_settings_default_closed() -> None:
+    s = load_settings()
+    assert s.demo_login is False  # demo login endpoint answers 404 unless P2V2_DEMO_LOGIN=1
+    assert s.whatsapp_app_secret is None  # webhook answers 503 unless set
+    assert s.approval_outbox_dir.name == "approval_outbox"
+
+
+def test_compose_dev_jwt_default_is_long_enough() -> None:
+    import re
+
+    from support_v2.core.config import REPO_ROOT
+    from support_v2.core.jwt_auth import MIN_SECRET_BYTES
+
+    compose = (REPO_ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    defaults = re.findall(r"P2V2_JWT_SECRET:-([^}]+)}", compose)
+    assert defaults and all(len(d.encode()) >= MIN_SECRET_BYTES for d in defaults)
+    example = (REPO_ROOT / ".env.example").read_bytes().decode("utf-8")
+    placeholder = re.search(r"^P2V2_JWT_SECRET=(\S*)", example, re.M)
+    assert placeholder and len(placeholder.group(1).encode()) >= MIN_SECRET_BYTES

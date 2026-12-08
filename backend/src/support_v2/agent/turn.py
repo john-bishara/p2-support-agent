@@ -9,7 +9,7 @@ Both sides of the turn are stored in `messages`: masked text only, cache_hit, co
 
 import asyncio
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import suppress
 from decimal import Decimal
 from typing import Any
@@ -32,7 +32,7 @@ def _event(kind: str, payload: dict[str, Any]) -> dict[str, Any]:
 
 async def run_turn(
     graph: Any, ctx: TurnContext, session_id: str, user_text: str, tracer: Tracer | None = None
-) -> AsyncIterator[dict[str, Any]]:
+) -> AsyncGenerator[dict[str, Any]]:
     if session_id != ctx.tool.session_id:  # a wiring error: refuse the turn, never run it for another session
         log.error("turn refused: session id does not match the turn context")
         yield _event("error", {"code": "session_mismatch", "message": error_text("session_mismatch")})

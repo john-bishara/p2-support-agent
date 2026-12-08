@@ -15,7 +15,7 @@ from support_v2.db.models import AuditLog
 
 log = logging.getLogger("support_v2.audit")
 
-AuditValue = str | int | None
+AuditValue = str | int | None | dict[str, int]  # dict: counts by kind (chat.turn guardrails, tools)
 _PENDING = "audit_pending_log_lines"
 
 
