@@ -6,8 +6,8 @@ token usage the API reported x list price; a call that never reported usage coun
 
 - **Total spent (incl. held):** at least USD 2.2784 (v1's eval_modes file kept only its last run)
 - **v1 (before the ledger):** USD 2.1083; **v2 paid runs:** USD 0.1701
-- **Lifetime cap:** USD 10.00 (only John may raise it)
-- **Left under the cap:** USD 7.7216
+- **Lifetime cap:** USD 17.28 (only John may raise it)
+- **Left under the cap:** USD 15.0016
 
 Held = worst cases reserved by calls that have not settled (a crashed run keeps them until John closes it
 with `python -m support_v2.spend --close <id> --actual <usd>`). History rows show v1's own cap, not a

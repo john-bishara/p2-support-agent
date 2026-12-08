@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lifetime_cap_usd": 10.0,
+  "lifetime_cap_usd": 17.28,
   "runs": [
     {
       "date": "2026-12-03",
@@ -38,5 +38,6 @@
       "note": "Batch, 6875 requests, max_tokens 512",
       "finished": "2026-12-08T12:58:53+00:00"
     }
-  ]
+  ],
+  "cap_note": "Raised from 10.00 to 17.28 by John's typed OK on 2026-12-08: up to USD 15 more for the remaining P2 paid runs"
 }
