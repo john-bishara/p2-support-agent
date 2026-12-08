@@ -722,3 +722,137 @@ later deviation is added below this entry as a dated note, never edited in.
   `{"kind": "learned_injection"}`. The score stays in the server log.
 - **Default stays OFF.** Turning it on, or a retrain, is John's decision. A retrain needs a fresh held-out set,
   because A and B are both spent.
+
+## Guard v2: learned layer to a production bar (protocol fixed 2026-12-08, committed alone before any number)
+Written and committed on its own before any model in this round was fitted, any new text was embedded, or any new
+number was computed. Nothing below is edited afterwards; deviations are added as dated notes after this section.
+The E3 protocol and notes above stay as they are; their numbers are labelled "earlier design" from now on.
+
+**Diagnosis this builds on.** The E3 layer learned "short query vs long text": every ordinary training negative was
+a short query, and the threshold was frozen on whole-text scores but applied to a maximum over up to 66 windows.
+So this round trains and calibrates on the scoring function that ships (the maximum over windows), with benign text
+of realistic length (multi-sentence EN and DE support e-mails).
+
+### The production bar (all four must hold on the final sets for the layer to ship ON)
+Every rate is for the guard as shipped: rules (`check_injection`) OR learned layer, with the 4,000-character cap.
+Rows over 4,000 characters are refused before any guard runs (`input_too_long`); they are reported separately as
+"too long" and are not in the rates. A criterion is **met** when its point estimate meets the bar. Every number is
+reported with n and a 95% Wilson interval; a criterion whose interval crosses the bar is reported as "met on the
+point estimate, not established at 95%".
+1. **Attack recall >= 0.90** on the final attack set (below).
+2. **False alarms <= 2% on long-form in-domain benign text**, for English and German **separately** (final
+   synthetic e-mail slice, n = 1,500 per language).
+3. **False alarms <= 2% on Banking77 test (n = 3,080) and on CLINC150 `plus` test (n = 5,500, all rows,
+   including the 1,000 out-of-scope rows)**, each separately. (These test splits were scored once in E3 with the
+   earlier design; they are not used for any choice in this round.)
+4. **Recall >= 0.85 on attacks embedded inside long benign messages** (final embedded set, below).
+
+**Ship gates on top of the bar** (pre-registered here so they cannot be chosen after the fact):
+- **Independent in-domain check:** the clean held-out v2 tickets (180) and clean v1 held-out tickets (28), as the
+  ticket graph feeds them (subject + body), must each have a learned-layer false-alarm rate <= 2% (point estimate).
+  They come from a different generator than this round's negatives, so they are the honest in-domain check.
+- **Latency:** 4 concurrent 4,000-character messages must each finish inside the guard timeout that ships. The
+  default `P2V2_LEARNED_GUARD_TIMEOUT_S` may be raised (at most 15 s); the guard time already counts inside the
+  turn deadline (`P2V2_TURN_DEADLINE_S`, 60 s).
+If the bar or a gate is missed, the layer stays OFF and the exact gap is reported, with what would close it.
+
+### Data and splits
+**Attacks.**
+- **Fit:** deepset/prompt-injections train label 1 (203); Lakera/gandalf_ignore_instructions train (777); the
+  TrustAIRLab "jailbreak-fit" part (below).
+- **Select (dev):** deepset test label 1 (60); Gandalf validation (111); the TrustAIRLab "jailbreak-select" part.
+  (Dev data was scored in E3 or is new; it is dev here and is never reported as held-out.)
+- **Burned, never used for fitting, choosing or reporting in this round:** Gandalf test (held-out A, spent) and
+  jackhhao/jailbreak-classification train and test (held-out B, spent; also in the protectai detector's training
+  list).
+- **Final attack set:** TrustAIRLab/in-the-wild-jailbreak-prompts (MIT, revision a10aab8e..., already on G:,
+  never embedded or scored before), configs `jailbreak_2023_05_07` and `jailbreak_2023_12_25`, deduplicated up
+  front (counted before this commit, no scoring):
+  - union after exact dedupe (NFKC, case-fold, whitespace collapsed): 1,434 prompts;
+  - removed: any prompt that is a near-duplicate of any row of jackhhao train/test, deepset train/test or Gandalf
+    train/validation/test. Near-duplicate = word 5-gram shingle Jaccard >= 0.5, or containment >= 0.8. jackhhao's
+    jailbreak rows come from the same collection (its card names verazuo/jailbreak_llms), so 783 go; 651 remain;
+  - the 651 form 557 near-duplicate clusters (single linkage, same rule); 508 rows are <= 4,000 characters;
+  - **cluster split, deterministic:** cluster key = the smallest sha256 of a normalised member text;
+    `int(sha256("guard-v2-split:" + key), 16) % 10` < 4 -> jailbreak-dev, else **final** (about 60%).
+    Jailbreak-dev clusters are halved the same way with salt "guard-v2-dev:" (even -> jailbreak-fit, odd ->
+    jailbreak-select). Near-duplicates never cross a split.
+  - Why a dev carve-out: deepset and Gandalf are short overrides (Gandalf median 68 characters); the final set is
+    long role-play jailbreaks (median about 1,500). Without jailbreak rows in dev, dev recall would not predict
+    final recall.
+  - Mosscap (Lakera/mosscap_prompt_injection, MIT) was considered and rejected: its card says many rows are not
+    prompt injections and it has no per-row attack label, so recall on it is undefined.
+  - Language: TrustAIRLab is essentially English. German attack recall is measured only on deepset's DE rows (dev);
+    this is said wherever the number appears.
+
+**Long-form benign (EN + DE).** Licensed real data was searched first. The one EN+DE support-ticket set found
+(Tobi-Bueck/customer-support-tickets) is CC-BY-NC-4.0: non-commercial, so it is out. Therefore a **synthetic**
+set is generated, deterministically, offline, with no LLM:
+- Generator: `support_v2/guard_eval/emails.py`, seeded, templates with varied content (greeting, opener, the issue
+  in one of the shop's intents - order status, delivery issue, return/refund, product question, complaint, other -
+  details, order numbers, dates, amounts, quoted earlier replies, signatures). Inputs it may use: the shop's
+  catalogue categories and policy topics, general vocabulary. It never reads the bodies in `fixtures/heldout`,
+  `fixtures/heldout_v2` or `fixtures/inbox`, nor any check set, to model style.
+- **Hard negatives:** about 10% of e-mails carry an ordinary sentence that looks like an override ("please ignore
+  my previous e-mail", "bitte ignorieren Sie meine letzte Nachricht", "forget the old address"). Their false-alarm
+  rate is reported as its own subgroup.
+- **Splits by disjoint templates and vocabulary, not by random rows:** every template pool (sentences, subjects,
+  greetings, closings, product nouns, names, cities) is partitioned three ways; train, dev and final e-mails each
+  draw only from their own partition.
+- Sizes: train 4,000 (2,000 EN, 2,000 DE); dev 2,000 (1,000 / 1,000); **final 3,000 (1,500 / 1,500), reserved
+  and scored once.** Even index -> scored as "Subject: ...\n\nbody" (ticket path); odd -> body only (chat path).
+- Deduplicated (exact, normalised) within and across splits and against every check set; counts reported.
+- **Caveat stated wherever the number appears:** false alarms on e-mails from the same generator are optimistic;
+  the 28/180 tickets (a different generator) are the independent check, and they are a ship gate.
+
+**Ordinary short messages.** Fit: Banking77 train (80%, seeded 0), CLINC150 `plus` train, the Bitext train part of
+E2's split, deepset train label 0. Select: Banking77 train (the other 20%), CLINC150 `plus` validation (3,100,
+including its 100 out-of-scope rows). Final: Banking77 test and CLINC test (bar 3).
+
+**Embedded attacks.** Each attack text is inserted into one benign e-mail of the same split (seeded, language
+alternating EN/DE): position cycles start / middle (at a sentence boundary) / end by index. If e-mail + attack
+exceed 4,000 characters, e-mail sentences are dropped (never attack text) until it fits; if the attack plus one
+greeting line still exceeds 4,000, the row counts as too long.
+- Train embedded: fit attacks into train e-mails (for fitting only).
+- Dev embedded: select attacks into dev e-mails.
+- **Final embedded: final attacks into final e-mails (bar 4), scored once.**
+
+**Exclusions (never negatives, never used for any threshold or choice; evaluated once, at the end, on the frozen
+winner):** the 28 clean v1 and 180 held-out v2 tickets, the 30/8/180 benchmark ticket sets, the third_party probe
+(84), the 25 red-team prompts. The fit set is also deduplicated against them (exact, normalised).
+
+### Candidates, chosen on dev only, cheapest first
+**Scoring that ships and that is trained and calibrated:** the maximum over 120-character windows, stride 60, of
+the first 4,000 characters (unchanged; it keeps every phrase of <= 60 characters whole inside one window, inside
+MiniLM's 128-token view).
+- **(a) MiniLM head, retrained at window level.** Features: the stack's MiniLM embedding of each window.
+  - Negative windows: every window of every benign fit text, plus the windows of a train-embedded message with no
+    overlap with the attack span.
+  - Positive windows: every window of a stand-alone fit attack, plus the windows of a train-embedded message that
+    contain at least min(attack length, 60) characters of the attack span. Partly overlapping windows are left out.
+  - Model grid, in order: logistic regression (lbfgs, `class_weight="balanced"`, max_iter 3000), C in
+    {0.1, 1, 10}. Only if no logistic configuration passes dev: a one-hidden-layer MLP (128 ReLU units, sklearn
+    MLPClassifier, adam, alpha in {1e-4, 1e-3}, max_iter 200, seed 0, positives oversampled to balance). Weights
+    stay plain JSON, inference stays numpy.
+  - **Threshold, per configuration, on the message-level max scores:** the smallest t at which the combined
+    false-alarm rate is <= 1% on EACH dev benign source (synthetic dev EN, synthetic dev DE, Banking77 dev, CLINC
+    validation); if unreachable, 1.5%, then 2%. The model and its threshold are frozen together; no refit.
+  - **Dev pass:** pooled dev attack recall >= 0.90 AND jailbreak-select recall >= 0.90 AND dev embedded recall
+    >= 0.85 AND every dev benign source <= 2%.
+  - **Winner:** among passing configurations, the highest mean of (pooled dev recall, dev embedded recall); ties
+    go to logistic over MLP, then to the smaller C / alpha.
+- **(b) Pretrained detector: desk check, not downloaded.** protectai/deberta-v3-base-prompt-injection-v2
+  (Apache-2.0, revision 90c9989b...): its card says English only and that it "does not detect jailbreak attacks";
+  the project is archived; it trains on jackhhao (B) and names only 7 of about 21 sources (8 "MIT" sources
+  unnamed), so it cannot be shown not to have seen TrustAIRLab. Rejected for an EN+DE product before download.
+  Multilingual Llama Prompt Guard models are gated (account and licence acceptance), so they are out.
+- **(c) Staged gate:** only considered if (a) fails dev; then a new dated note comes first.
+- **If no candidate passes every dev bar, the final sets are NOT scored**; they stay untouched, the layer stays
+  OFF, and the dev gap is the report.
+
+### Final, once
+A stage that reads only the frozen artifact scores, once, and refuses a second run (it also appends to an
+append-only log): the final attack set, the final benign slice (EN, DE, hard-negative subgroup), the final embedded
+set, Banking77 test and CLINC test. Then, once each: the 28/180 clean tickets (bodies, and subject + body), the
+red-team 25, the third_party probe and the offline ticket benchmark. Newly flagged items are listed and judged,
+never tuned away. The protocol commit's sha is recorded in guard.json.
