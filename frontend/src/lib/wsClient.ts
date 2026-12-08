@@ -1,8 +1,11 @@
 /**
- * Chat WebSocket client. The JWT goes ONLY into the query string the server requires (browsers cannot set headers on
- * a WebSocket); it is never logged, stored or put anywhere else.
+ * Chat WebSocket client. The JWT is sent as the FIRST frame (`{"token": ...}`), never in the URL, so no proxy or
+ * server log can record it; it lives only in memory and is never logged or stored.
  *
- * The server accepts, then closes with a code, so `onopen` fires even for refused connections:
+ * The chat is "open" only after the server's `ready` event (its auth verdict): `onopen` fires even for connections
+ * the server is about to refuse, so Send stays disabled until then. `reauth(token)` sends a newer token on the open
+ * socket (the server answers with a new `ready`) and is used for every later reconnect.
+ * The server accepts, then closes with a code:
  * - 4401 (bad or expired token) and 4403 (token for another session / session owned by another customer) are final:
  *   a clear message, no reconnect; the user starts a new session.
  * - Anything else unexpected (1006, 1011 ...) reconnects with exponential backoff and jitter, up to `maxAttempts`.
@@ -25,7 +28,9 @@ export interface SocketLike {
 
 export type ChatSocketOptions = {
   url: string;
+  token: string;
   onEvent: (event: ChatEvent) => void;
+  onReady?: (expiresAt: number) => void;
   onStatus: (status: SocketStatus, message?: string) => void;
   onConnectionLost?: () => void;
   createSocket?: (url: string) => SocketLike;
@@ -46,9 +51,22 @@ export const CLOSE_MESSAGES: Record<number, string> = {
 };
 const GAVE_UP = "Connection lost. The server did not come back; start a new session to try again.";
 
-export function chatUrl(location: { protocol: string; host: string }, sessionId: string, jwt: string): string {
+export function chatUrl(location: { protocol: string; host: string }, sessionId: string): string {
   const scheme = location.protocol === "https:" ? "wss" : "ws";
-  return `${scheme}://${location.host}/ws/v1/chat/${encodeURIComponent(sessionId)}?token=${encodeURIComponent(jwt)}`;
+  return `${scheme}://${location.host}/ws/v1/chat/${encodeURIComponent(sessionId)}`;
+}
+
+/** The server's auth verdict: `{"type": "ready", "payload": {"expires_at": <unix seconds>}}`, or null. */
+function readyAt(raw: unknown): number | null {
+  if (typeof raw !== "string") return null;
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (typeof data !== "object" || data === null || (data as { type?: unknown }).type !== "ready") return null;
+    const at = ((data as { payload?: { expires_at?: unknown } }).payload ?? {}).expires_at;
+    return typeof at === "number" && Number.isFinite(at) ? at : null;
+  } catch {
+    return null;
+  }
 }
 
 const browserSocket = (url: string): SocketLike => new WebSocket(url) as unknown as SocketLike;
@@ -59,7 +77,10 @@ export class ChatSocket {
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
   private stableTimer: ReturnType<typeof setTimeout> | null = null;
   private stopped = false;
-  private readonly opts: Required<Omit<ChatSocketOptions, "onConnectionLost">> & Pick<ChatSocketOptions, "onConnectionLost">;
+  private ready = false;
+  private token: string;
+  private readonly opts: Required<Omit<ChatSocketOptions, "onConnectionLost" | "onReady">> &
+    Pick<ChatSocketOptions, "onConnectionLost" | "onReady">;
 
   constructor(options: ChatSocketOptions) {
     // `??` rather than spread defaults: an option passed as `undefined` must not erase its default.
@@ -72,6 +93,7 @@ export class ChatSocket {
       stableAfterMs: options.stableAfterMs ?? 5_000,
       random: options.random ?? Math.random,
     };
+    this.token = options.token;
   }
 
   connect(): void {
@@ -80,13 +102,20 @@ export class ChatSocket {
   }
 
   send(text: string): boolean {
-    if (!this.socket || this.socket.readyState !== OPEN) return false;
+    if (!this.ready || !this.socket || this.socket.readyState !== OPEN) return false;
     this.socket.send(JSON.stringify({ text }));
     return true;
   }
 
+  /** A newer token for the same session: sent now if the chat is open, and used for every later reconnect. */
+  reauth(token: string): void {
+    this.token = token;
+    if (this.ready && this.socket && this.socket.readyState === OPEN) this.socket.send(JSON.stringify({ token }));
+  }
+
   close(): void {
     this.stopped = true;
+    this.ready = false;
     this.clearTimers();
     if (this.socket) {
       this.detach(this.socket);
@@ -100,11 +129,10 @@ export class ChatSocket {
     this.opts.onStatus(status);
     const socket = this.opts.createSocket(this.opts.url);
     this.socket = socket;
-    socket.onopen = () => {
-      this.opts.onStatus("open");
-      this.stableTimer = setTimeout(() => (this.attempts = 0), this.opts.stableAfterMs);
-    };
+    socket.onopen = () => socket.send(JSON.stringify({ token: this.token }));
     socket.onmessage = (e) => {
+      const expiresAt = readyAt(e.data);
+      if (expiresAt !== null) return this.onReady(expiresAt);
       const event = typeof e.data === "string" ? parseEvent(e.data) : null;
       if (event) this.opts.onEvent(event);
     };
@@ -112,7 +140,17 @@ export class ChatSocket {
     socket.onerror = () => undefined; // a close event always follows; handled there
   }
 
+  private onReady(expiresAt: number): void {
+    if (!this.ready) {
+      this.ready = true;
+      this.opts.onStatus("open");
+      this.stableTimer = setTimeout(() => (this.attempts = 0), this.opts.stableAfterMs);
+    }
+    this.opts.onReady?.(expiresAt);
+  }
+
   private onClose(code: number): void {
+    this.ready = false;
     this.clearTimers();
     if (this.socket) this.detach(this.socket);
     this.socket = null;

@@ -4,8 +4,9 @@ recorded usage of the chosen sets x list price), refuses without ANTHROPIC_API_K
 (`support_v2.spend`): refused if the estimate is above `--max-cost`, and every call reserves its worst case first, so
 no call is made that could cross `--max-cost` (PLAN-EXT E1; fixes T9 review M7a).
 
-Live answers are recorded under data/ (never fixtures/: v1's recordings stay as they are) and the report goes to
-docs/v2/eval/benchmarks_live.{json,md}, apart from the offline replay.
+Live answers are recorded under data/v2_benchmarks_live/entry-<n>/ (never fixtures/: v1's recordings stay as they
+are) and the report goes to docs/v2/eval/benchmarks_live.{json,md} (benchmarks_live_partial for some sets), apart
+from the offline replay.
 """
 
 import os
@@ -57,14 +58,20 @@ PARTIAL_BANNER = (
 
 
 def write_live_report(
-    report: dict[str, Any], budget: RunBudget, out_dir: Path, writer: Callable[[dict[str, Any], Path, str], Any]
+    report: dict[str, Any],
+    budget: RunBudget,
+    out_dir: Path,
+    writer: Callable[[dict[str, Any], Path, str], Any],
+    all_sets: bool = True,
 ) -> str:
-    """Write the live report; a run stopped at --max-cost goes to `benchmarks_live_PARTIAL.*` with a banner on top,
+    """Write the live report. A run of only some sets (`--sets`) goes to `benchmarks_live_partial.*`, so it never
+    overwrites a full live report (T9 review M7c). A run stopped at --max-cost gets `_PARTIAL` and a banner on top,
     so partial results never look complete (review I4). Returns the stem written."""
+    base = "benchmarks_live" if all_sets else "benchmarks_live_partial"
     if not budget.stopped:
-        writer(report, out_dir, "benchmarks_live")
-        return "benchmarks_live"
-    stem = "benchmarks_live_PARTIAL"
+        writer(report, out_dir, base)
+        return base
+    stem = f"{base}_PARTIAL"
     report["stopped_at_cap"] = {"ledger_entry": budget.entry_id, "max_cost_usd": budget.max_cost_usd}
     writer(report, out_dir, stem)
     md = out_dir / f"{stem}.md"
@@ -97,9 +104,10 @@ def live_settings(settings: Settings, max_cost: float, entry_id: int) -> Setting
 
 
 class BudgetedLLM:
-    """v1's live client with the run budget in front: each call reserves its worst case (prompt at ~3 chars per token
-    plus max_tokens of output) and settles the measured cost. A call that could cross --max-cost is not made; it
-    returns an empty answer, which v1 treats as "no model output" (fails closed)."""
+    """v1's live client with the run budget in front: each call reserves its worst case (`worst_case_usd`: one input
+    token per UTF-8 byte of the prompt, an upper bound, plus max_tokens of output) and settles the measured cost. A
+    call that could cross --max-cost is not made; it returns an empty answer, which v1 treats as "no model output"
+    (fails closed)."""
 
     mode = "live"
 
@@ -148,12 +156,19 @@ def _actual_usd(answer: Any, worst: float, model: str) -> float:
     return worst  # an error after the request may still be billed: never under-count
 
 
-def llm_factory(budget: RunBudget, record_root: Path = LIVE_DIR) -> Any:
-    """(settings, recordings) -> v1 AnthropicLLM behind the run budget; every answer is recorded under data/ for a
-    later offline replay."""
+def record_root_for(entry_id: int) -> Path:
+    """Each live run records into a directory of its own (its ledger entry), so a later offline replay of that run
+    never mixes in answers from an earlier one (T9 review M7b). Nothing is deleted."""
+    return LIVE_DIR / f"entry-{entry_id}"
+
+
+def llm_factory(budget: RunBudget, record_root: Path | None = None) -> Any:
+    """(settings, recordings) -> v1 AnthropicLLM behind the run budget; every answer is recorded under
+    data/v2_benchmarks_live/entry-<ledger entry>/ for a later offline replay."""
+    root = record_root or record_root_for(budget.entry_id)
 
     def make(settings: Settings, recordings: str) -> BudgetedLLM:
-        inner = AnthropicLLM(settings, record_dir=record_root / recordings, max_tokens=V1_MAX_TOKENS)
+        inner = AnthropicLLM(settings, record_dir=root / recordings, max_tokens=V1_MAX_TOKENS)
         return BudgetedLLM(inner, budget, str(settings.live_model))
 
     return make

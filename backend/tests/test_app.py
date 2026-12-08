@@ -3,7 +3,7 @@
 import logging
 from typing import Any
 
-from conftest import APP_JWT_SECRET
+from conftest import APP_JWT_SECRET, chat_socket
 from fastapi.testclient import TestClient
 
 from support_v2 import app as app_module
@@ -78,7 +78,7 @@ async def test_demo_login_issues_a_session_jwt_for_a_synthetic_customer(make_app
         body = resp.json()
         claims = verify_session_jwt(body["jwt"], APP_JWT_SECRET)
         assert (claims.customer_id, claims.session_id) == (A, body["session_id"])
-        with client.websocket_connect(f"/ws/v1/chat/{body['session_id']}?token={body['jwt']}") as ws:
+        with chat_socket(client, body['session_id'], body['jwt']) as ws:
             ws.send_json({"text": "Where is my order 1001?"})
             while (event := ws.receive_json())["type"] != "done":
                 pass

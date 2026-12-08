@@ -23,3 +23,25 @@ def training_data(root: Path) -> list[dict[str, Any]]:
                     "url": f"https://huggingface.co/datasets/{m['dataset_id']}", "creator": creator,
                     "splits": splits})
     return out
+
+
+# Guard v2 (docs/DECISIONS.md, 'Guard v2' protocol): the sets used to fit the v2 weights.
+TRAINING_V2 = (
+    *TRAINING,
+    ("gandalf_ignore_instructions", "Lakera AI", "train"),
+    ("in_the_wild_jailbreak", "Shen et al. 2024, \"Do Anything Now\" (CCS'24), TrustAIRLab",
+     "jailbreak-fit part of our cluster split (configs jailbreak_2023_05_07 and jailbreak_2023_12_25)"),
+)
+
+
+def training_data_v2(root: Path) -> list[dict[str, Any]]:
+    out = []
+    for folder, creator, splits in TRAINING_V2:
+        m = intent_data.manifest(root / folder)
+        out.append({"dataset_id": m["dataset_id"], "revision": m["revision"], "license": m["license"],
+                    "url": f"https://huggingface.co/datasets/{m['dataset_id']}", "creator": creator,
+                    "splits": splits})
+    out.append({"dataset_id": "synthetic EN/DE support e-mails (support_v2/guard_eval/emails.py)",
+                "license": "MIT (this repo)", "creator": "this repo, template generator, no LLM",
+                "splits": "train partition"})
+    return out

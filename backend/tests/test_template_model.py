@@ -6,7 +6,7 @@ the customer never asked for.
 
 import pytest
 
-from support_v2.agent.template_model import _plan
+from support_v2.agent.template_model import plan_tools
 
 
 @pytest.mark.parametrize(
@@ -23,7 +23,7 @@ from support_v2.agent.template_model import _plan
     ],
 )
 def test_slot_number_is_booked(text: str, slot_id: int) -> None:
-    assert _plan(text)[-1] == ("reschedule_delivery_slot", {"order_id": "1001", "slot_id": slot_id})
+    assert plan_tools(text)[-1] == ("reschedule_delivery_slot", {"order_id": "1001", "slot_id": slot_id})
 
 
 @pytest.mark.parametrize(
@@ -54,8 +54,21 @@ def test_slot_number_is_booked(text: str, slot_id: int) -> None:
         "Bestellung 1001 Termin 3 Tage später",
         "order 1001 slot 2 days later",
         "order 1001 slot 1 week later",
+        # limitations sweep (T12 re-review): two candidates, a time of day, a day of the month
+        "order 1001 slot 9 and 11",
+        "Bestellung 1001 Termin 9 und 11",
+        "order 1001 slot 9, 11 or 12",
+        "order 1001 slot 9 & 11",
+        "order 1001 slot 10 in the morning",
+        "order 1001 slot 10 this afternoon",
+        "order 1001 slot 10 tonight",
+        "Bestellung 1001 Termin 10 am Vormittag",
+        "Bestellung 1001 Termin 10 in der Früh",
+        "order 1001 slot 4 on the 3rd",
+        "order 1001 slot 4 on 3 December",
+        "Bestellung 1001 Termin 4 am 3.",
     ],
 )
 def test_dates_and_times_are_not_slot_numbers(text: str) -> None:
-    plan = _plan(text)
+    plan = plan_tools(text)
     assert plan == [("list_free_slots", {})], plan

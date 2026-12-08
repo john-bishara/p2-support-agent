@@ -25,6 +25,11 @@ services:
 
   redis:
     image: redis:7-alpine
+    # AOF on a named volume: token budgets, budget latches, session owners and auth-throttle windows survive a
+    # recreated container (otherwise every session would get a fresh 30,000-token budget).
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
     ports:
       - "127.0.0.1:56379:6379"
     healthcheck:
@@ -48,7 +53,6 @@ services:
       # Limits and model settings: passed through from .env so a value set there is not silently ignored.
       P2V2_ANTHROPIC_MODEL: ${P2V2_ANTHROPIC_MODEL:-claude-haiku-5-5}
       P2V2_SPEND_CAP_USD: ${P2V2_SPEND_CAP_USD:-1.0}
-      P2V2_CACHE_COSINE: ${P2V2_CACHE_COSINE:-0.94}
       P2V2_RPM_LIMIT: ${P2V2_RPM_LIMIT:-20}
       P2V2_TOKEN_BUDGET: ${P2V2_TOKEN_BUDGET:-30000}
       P2V2_TURN_DEADLINE_S: ${P2V2_TURN_DEADLINE_S:-60}
@@ -56,6 +60,13 @@ services:
       P2V2_LEARNED_GUARD_TIMEOUT_S: ${P2V2_LEARNED_GUARD_TIMEOUT_S:-5}
       # Local demo only (ports bind to 127.0.0.1): demo login for the synthetic customers.
       P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-1}
+      # uvicorn takes the client address from X-Forwarded-For only from this peer: the frontend's nginx at its fixed
+      # address on the `proxy` network (it overwrites the header). A direct caller on 8022 arrives from a Docker
+      # gateway address, which is not trusted, so it cannot set its own address. The auth throttle keys on it.
+      FORWARDED_ALLOW_IPS: ${P2V2_FORWARDED_ALLOW_IPS:-10.222.22.10}
+      # 1 on any host others can reach: start-up then refuses demo login, the published placeholder JWT secrets and
+      # admin/WhatsApp secrets under 32 bytes (docs/v2/README-v2.md, "How to run it", "Before any public host").
+      P2V2_PUBLIC_DEPLOY: ${P2V2_PUBLIC_DEPLOY:-0}
       # Unset = approvals/admin API and the WhatsApp webhook answer 503 (fail closed).
       P2V2_ADMIN_TOKEN: ${P2V2_ADMIN_TOKEN:-}
       P2V2_WHATSAPP_APP_SECRET: ${P2V2_WHATSAPP_APP_SECRET:-}
@@ -72,6 +83,9 @@ services:
       - ./data/spend:/repo/data/spend
       - ./SPEND.md:/repo/SPEND.md
       - fastembed_cache:/home/app/.cache/fastembed
+    networks:
+      - default
+      - proxy
     depends_on:
       postgres:
         condition: service_healthy
@@ -82,6 +96,14 @@ services:
     # React inspector served by nginx on 5182; nginx proxies /api and /ws (WebSocket upgrade) to the api service.
     build:
       context: ./frontend
+    environment:
+      # Empty (the default): nginx trusts no X-Forwarded-For, so the api sees each browser's own address. Behind an
+      # outer load balancer or TLS proxy, set it to that proxy's address(es), comma-separated: nginx's real_ip module
+      # then takes the client from the proxy's X-Forwarded-For (docs/v2/README-v2.md, "Before any public host").
+      P2V2_NGINX_REAL_IP_FROM: ${P2V2_NGINX_REAL_IP_FROM:-}
+    networks:
+      proxy:
+        ipv4_address: 10.222.22.10  # the api's FORWARDED_ALLOW_IPS; change both together
     ports:
       - "127.0.0.1:5182:5182"
     depends_on:
@@ -222,8 +244,18 @@ services:
       retries: 20
       start_period: 5s
 
+networks:
+  # nginx -> api only. A fixed subnet so the frontend has a fixed address that the api alone trusts for
+  # X-Forwarded-For. If 10.222.22.0/24 collides with a network on your host, change the subnet, the frontend's
+  # ipv4_address and P2V2_FORWARDED_ALLOW_IPS together.
+  proxy:
+    ipam:
+      config:
+        - subnet: 10.222.22.0/24
+
 volumes:
   pgdata:
+  redis_data:
   approval_outbox:
   fastembed_cache:
   langfuse_pgdata:

@@ -34,7 +34,9 @@ def _claims(**over: object) -> dict[str, object]:
 
 def test_round_trip_returns_customer_and_session() -> None:
     token = issue_session_jwt("c-4083483169", "s-1", SECRET)
-    assert verify_session_jwt(token, SECRET) == SessionClaims(customer_id="c-4083483169", session_id="s-1")
+    claims = verify_session_jwt(token, SECRET)
+    assert (claims.customer_id, claims.session_id) == ("c-4083483169", "s-1")
+    assert claims.expires_at - claims.auth_time == 3600 and isinstance(claims, SessionClaims)
 
 
 def test_token_carries_sub_sid_iat_exp_and_hs256_header() -> None:
@@ -134,3 +136,27 @@ def test_empty_ids_refused() -> None:
         issue_session_jwt("", "s-1", SECRET)
     with pytest.raises(ValueError):
         issue_session_jwt("c-1", "", SECRET)
+
+
+# --- refresh support (limitations sweep 2026-12-08, T10 M5) -------------------------------------------------------
+def test_a_refreshed_token_keeps_auth_time_and_never_outlives_a_day() -> None:
+    import time
+
+    first_login = int(time.time()) - (24 * 3600 - 120)  # logged in almost a day ago
+    token = issue_session_jwt("c-1", "s-1", SECRET, ttl_s=3600, auth_time=first_login)
+    claims = verify_session_jwt(token, SECRET)
+    assert claims.auth_time == first_login
+    assert claims.expires_at == first_login + 24 * 3600  # capped: 120 s left, not a fresh hour
+
+
+def test_a_session_older_than_a_day_cannot_be_refreshed() -> None:
+    import time
+
+    with pytest.raises(ValueError, match="log in again"):
+        issue_session_jwt("c-1", "s-1", SECRET, auth_time=int(time.time()) - 24 * 3600)
+
+
+def test_a_token_without_auth_time_counts_from_iat() -> None:
+    now = int(time.time())
+    token = jwt.encode(_claims(iat=now - 5, exp=now + 600), SECRET, algorithm="HS256")
+    assert verify_session_jwt(token, SECRET).auth_time == now - 5

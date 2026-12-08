@@ -15,19 +15,26 @@ P2V2_LLM_MODE=offline P2V2_DEMO_LOGIN=1 docker compose -f docker-compose.yml up 
 # open http://127.0.0.1:5182
 ```
 
+The command above is bash (Git Bash). In PowerShell, set the two values first:
+
+```powershell
+$env:P2V2_LLM_MODE = "offline"; $env:P2V2_DEMO_LOGIN = "1"
+docker compose -f docker-compose.yml up -d --build
+```
+
 **Live mode costs real money.** With `P2V2_LLM_MODE=live` and `ANTHROPIC_API_KEY` set, every message the agent
-answers with the model is a paid Claude call. Spend is capped by `P2V2_SPEND_CAP_USD` (default $1). The meter is kept
-in the `live_spend` volume, so recreating the api container does not reset it; `docker compose down -v` does. Use live
-mode only with John's OK. The inspector's cost meter then reads "real Claude API spend", and each answer is labelled
+answers with the model is a paid Claude call. Spend is capped by `P2V2_SPEND_CAP_USD` (default $1). The meter and
+the cumulative spend ledger live in the repo's `data/spend/` (bind-mounted), so neither recreating the api container
+nor `docker compose down -v` resets them. Use live mode only with John's OK. The inspector's cost meter then reads "real Claude API spend", and each answer is labelled
 with its source (Claude, offline template, knowledge base or cache).
 
 nginx serves the build and proxies `/api` and `/ws` (with the WebSocket upgrade headers) to the `api` service. It
-re-resolves `api` every 10 s, so recreating the api container needs no frontend restart. Tokens in URLs stay out of
-nginx's logs:
-- The access log records the path only, never the query string, so the chat token (`/ws/...?token=`) is not logged.
-  Approval-token paths (`/api/v1/approvals/<token>`) have no access log at all.
-- nginx's error log always writes the full request line, so `/ws/` and `/api/v1/approvals/` log errors at `crit`
-  only. An unreachable api is therefore NOT logged for those two paths; see the api's own logs (which redact tokens).
+re-resolves `api` every 10 s, so recreating the api container needs no frontend restart.
+- No token travels in a URL any more: the chat token is the WebSocket's first frame, and an approval token is
+  redeemed in a POST body. Both nginx logs therefore keep their normal levels (the access log still records `$uri`
+  only, never the query string).
+- The admin surfaces (`/api/v1/approvals`, `/api/v1/admin`, `/api/v1/metrics`) answer 404 on this port: they are
+  used on the api port 8022 only, with the admin bearer.
 
 ## Develop
 
@@ -46,7 +53,12 @@ npm run build
 - Server text is rendered as text only. The user's own message is shown only after the server's input guard reports no
   personal data. If the guard masked something, the bubble shows the masked kinds and counts instead. If the turn
   was refused before the guard ran, the text is not shown.
-- The session JWT lives in memory and in the WebSocket URL (`?token=`, which the server requires). It is never stored.
-- Close codes 4401 (bad or expired token) and 4403 (token for another session) stop the client and show a message.
-  Other drops reconnect with exponential backoff.
+- The session JWT lives in memory only, never in storage or a URL. After the WebSocket opens, the client sends
+  `{"token": ...}` as its first frame; the server answers `ready` (with the token's `expires_at`) and only then may
+  messages be sent. No first frame within 10 s closes the socket with 4401.
+- The token is refreshed at 80% of its life (`POST /api/v1/sessions/refresh`, bearer = the current token) and handed
+  to the open socket as a new `{"token": ...}` frame. A session lasts at most 24 h from login; then the user logs in
+  again. At the token's expiry the server closes the socket with 4401.
+- Close codes 4401 (bad, missing or expired token) and 4403 (token for another session or customer) stop the client
+  and show a message. Other drops reconnect with exponential backoff.
 - The inspector shows the web chat only; simulated WhatsApp turns show their stored reply and status in their own tab.

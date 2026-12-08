@@ -333,3 +333,68 @@ async def test_concurrent_duplicate_deliveries_store_one_event_processed_once(ma
     [event] = await events(domain_factory)
     assert (event.status, event.attempts) == ("processed", 1)
     assert len(await messages(domain_factory)) == 2  # the graph ran once
+
+
+# --- limitations sweep 2026-12-08 ---------------------------------------------------------------------------------
+
+
+async def test_a_retried_turn_is_stored_once_in_the_history(make_app, domain_factory, alice) -> None:  # type: ignore[no-untyped-def]
+    """T10 M2: the failed first attempt stored the user message (and an empty reply); the retry must replace those
+    rows, not add a second copy that the model would see twice in its history."""
+    app = make_app(chat_model=FailingModel(failures=1))
+    with TestClient(app) as client:
+        post(client, payload(message("wamid.once")))
+        [event] = await events(domain_factory)
+        assert client.portal is not None
+        client.portal.call(run_due, app.state.channel, event.next_attempt_at + timedelta(seconds=0.1))
+    [event] = await events(domain_factory)
+    assert (event.status, event.attempts) == ("processed", 2)
+    stored = await messages(domain_factory)
+    assert [m.role for m in stored] == ["user", "assistant"]
+    assert stored[0].content_masked == "Where is my order 1001?" and "1001" in stored[1].content_masked
+    assert {m.turn_ref for m in stored} == {"whatsapp:wamid.once"}
+
+
+async def test_a_web_turn_has_no_turn_ref_and_is_never_merged(domain_factory, alice) -> None:  # type: ignore[no-untyped-def]
+    async with domain_factory() as s, s.begin():
+        s.add_all([Message(session_id="s", customer_id=A, role="user", content_masked=t) for t in ("a", "a")])
+    assert [m.turn_ref for m in await messages(domain_factory)] == [None, None]
+
+
+def test_whatsapp_sessions_are_per_sender_and_utc_day() -> None:
+    """T10 M8: one session per phone per UTC day (the token budget and its latch last 24 h), never a phone forever."""
+    from support_v2.channels.whatsapp_webhook import session_id_for
+
+    today, tomorrow = session_id_for(DIGITS, "2026-12-08"), session_id_for(DIGITS, "2026-12-09")
+    assert today != tomorrow and today == session_id_for(DIGITS, "2026-12-08")
+    assert today.startswith("wa-") and DIGITS not in today
+    assert session_id_for("4915100000000", "2026-12-08") != today
+
+
+async def test_the_session_day_is_fixed_at_receipt_so_retries_stay_in_one_session(
+    make_app, domain_factory, alice
+) -> None:  # type: ignore[no-untyped-def]
+    with TestClient(make_app()) as client:
+        post(client, payload(message("wamid.day")))
+    [event] = await events(domain_factory)
+    stored = await messages(domain_factory)
+    from support_v2.channels.whatsapp_webhook import session_id_for
+
+    assert stored[0].session_id == session_id_for(DIGITS, event.created_at.astimezone(UTC).date().isoformat())
+
+
+async def test_a_dead_event_keeps_masked_text_and_no_phone_number(make_app, domain_factory, alice) -> None:  # type: ignore[no-untyped-def]
+    """final-review m11: a dead row is kept for a human, but not as raw personal data."""
+    app = make_app(chat_model=FailingModel(failures=99))
+    text = "Where is my order 1001? Mail me at alice@example.test"
+    with TestClient(app) as client:
+        post(client, payload(message("wamid.deadpii", text=text)))
+        assert client.portal is not None
+        for _ in range(MAX_ATTEMPTS - 1):
+            [event] = await events(domain_factory)
+            client.portal.call(run_due, app.state.channel, event.next_attempt_at + timedelta(seconds=0.1))
+    [event] = await events(domain_factory)
+    assert event.status == "dead"
+    dumped = json.dumps(event.payload)
+    assert DIGITS not in dumped and "alice@example.test" not in dumped
+    assert "Where is my order 1001?" in event.payload["text"] and "[EMAIL]" in event.payload["text"]

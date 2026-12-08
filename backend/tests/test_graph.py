@@ -20,7 +20,6 @@ from support_v2.agent.replies import reply_text
 from support_v2.agent.template_model import TemplateChatModel
 from support_v2.agent.tools import TOOL_SCHEMAS, ToolContext
 from support_v2.agent.turn import run_turn
-from support_v2.cache.embedder import HashEmbedder
 from support_v2.cache.faq import load_faq
 from support_v2.cache.redis_policy_cache import PolicyCache
 from support_v2.core.budget_breaker import budget_state, charge_tokens
@@ -49,7 +48,7 @@ async def customer(make_order) -> None:  # type: ignore[no-untyped-def]
 
 @pytest.fixture
 def cache(redis_client, redis_prefix) -> PolicyCache:  # type: ignore[no-untyped-def]
-    return PolicyCache(redis_client, HashEmbedder(), FAQ, threshold=0.99, prefix=redis_prefix)
+    return PolicyCache(redis_client, FAQ, prefix=redis_prefix)
 
 
 def graph_for(model: Any, redis: Any, prefix: str, cache: PolicyCache | None = None, **settings: Any) -> Any:
@@ -292,7 +291,7 @@ async def test_cache_outage_is_a_miss_with_a_guardrail_event(
     domain_factory, customer, redis_client, redis_prefix
 ) -> None:  # type: ignore[no-untyped-def]
     dead = aioredis.from_url("redis://127.0.0.1:1/0", socket_connect_timeout=0.5, socket_timeout=0.5)
-    broken_cache = PolicyCache(dead, HashEmbedder(), FAQ, threshold=0.99, prefix=redis_prefix)
+    broken_cache = PolicyCache(dead, FAQ, prefix=redis_prefix)
     try:
         graph = graph_for(ScriptedChatModel([]), redis_client, redis_prefix, cache=broken_cache)
         events = await run(graph, ctx_for(domain_factory), SOCKS)
@@ -483,11 +482,14 @@ async def test_flagged_message_never_reaches_the_model_through_history(
 async def test_storage_failure_still_ends_with_done(domain_factory, customer, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]
     def failing_writes() -> Any:
         session = domain_factory()
+        execute = session.execute
 
-        def boom(*a: Any, **k: Any) -> None:
-            raise RuntimeError("disk full")
+        async def boom(stmt: Any, *a: Any, **k: Any) -> Any:
+            if getattr(stmt, "is_insert", False) and stmt.table.name == "messages":  # only storing the turn fails
+                raise RuntimeError("disk full")
+            return await execute(stmt, *a, **k)
 
-        session.add_all = boom
+        session.execute = boom
         return session
 
     tool = ToolContext(A, "s-1", failing_writes, TODAY, NOW, MemoryApprovalNotifier())  # type: ignore[arg-type]
@@ -619,6 +621,21 @@ async def test_a_broken_model_call_charges_an_estimate_to_the_budget(
     assert (await budget_state(redis_client, "s-1", prefix=redis_prefix)).used > 0
 
 
+async def test_a_failed_turn_still_reports_what_its_paid_calls_cost(
+    domain_factory, customer, redis_client, redis_prefix
+) -> None:  # type: ignore[no-untyped-def]
+    """done.cost_usd counts every paid call, also the one whose stream broke after its usage arrived."""
+    steps = [
+        [lookup(), Usage(120, 30, 0.000027)],
+        [TextDelta("Order 1001 "), Usage(200, 20, 0.00003), RuntimeError("reset")],
+    ]
+    events = await run(
+        graph_for(ScriptedChatModel(steps), redis_client, redis_prefix), ctx_for(domain_factory), "Where is order 1001?"
+    )
+    assert done(events)["status"] == "error"
+    assert done(events)["cost_usd"] == round(0.000027 + 0.00003, 6)
+
+
 async def test_reply_is_pii_masked_before_streaming(domain_factory, customer, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]
     model = ScriptedChatModel([[TextDelta("Please write to support.person@example.com for help.")]])
     events = await run(graph_for(model, redis_client, redis_prefix), ctx_for(domain_factory), "Order 1001 help")
@@ -732,3 +749,89 @@ async def test_mid_stream_failure_charges_spend_meter_and_budget(
     assert done(events)["status"] == "error"
     assert json.loads(spend.read_text())["usd"] > 0
     assert (await budget_state(redis_client, "s-1", prefix=redis_prefix)).used > 0
+
+
+# --- limitations sweep 2026-12-08: atomic reservation, settle on every exit, session latch ----------------------
+
+
+async def test_two_concurrent_turns_of_one_session_cannot_both_pass_the_budget_check(
+    domain_factory, customer, redis_client, redis_prefix
+) -> None:  # type: ignore[no-untyped-def]
+    """Two tabs on one session send at once with room for only one call: exactly one model call is made."""
+    import asyncio
+
+    need = estimate_usage(SYSTEM_PROMPT, [{"role": "user", "content": "Where is order 1001?"}], TOOL_SCHEMAS, 0)
+    room = need["input_tokens"] + 800
+    await charge_tokens(redis_client, "s-1", 30000 - room - 1, prefix=redis_prefix)  # less than two reservations
+    gate = asyncio.Event()
+
+    class Slow:
+        source = "slow test model"
+        calls = 0
+
+        async def stream(self, system: str, messages: Any, tools: Any) -> Any:
+            Slow.calls += 1
+            await gate.wait()
+            yield TextDelta("never verified")
+
+    graph = graph_for(Slow(), redis_client, redis_prefix)
+    first = asyncio.create_task(run(graph, ctx_for(domain_factory), "Where is order 1001?"))
+    second = asyncio.create_task(run(graph, ctx_for(domain_factory), "Where is order 1001?"))
+    await asyncio.sleep(0.5)
+    gate.set()
+    results = await asyncio.gather(first, second)
+    assert Slow.calls == 1
+    assert sum("token_budget" in guard_kinds(e) for e in results) == 1
+
+
+async def test_model_unavailable_releases_the_reservation(domain_factory, customer, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]
+    from support_v2.agent.llm import ModelUnavailable
+
+    model = ScriptedChatModel([[ModelUnavailable("spend cap reached")]])
+    events = await run(graph_for(model, redis_client, redis_prefix), ctx_for(domain_factory), "Where is order 1001?")
+    assert done(events)["status"] == "error"
+    assert (await budget_state(redis_client, "s-1", prefix=redis_prefix)).used == 0
+
+
+async def test_a_cancelled_turn_settles_its_reservation_to_an_estimate(
+    domain_factory, customer, redis_client, redis_prefix
+) -> None:  # type: ignore[no-untyped-def]
+    """Client gone mid-call: the shielded settle replaces the worst case (input + 800) by the input estimate."""
+    import asyncio
+
+    class Hanging:
+        source = "hanging test model"
+
+        async def stream(self, system: str, messages: Any, tools: Any) -> Any:
+            await asyncio.sleep(30)
+            yield TextDelta("never")
+
+    graph = graph_for(Hanging(), redis_client, redis_prefix)
+
+    async def consume() -> None:
+        async for _ in run_turn(graph, ctx_for(domain_factory), "s-1", "Where is order 1001?"):
+            pass
+
+    task = asyncio.create_task(consume())
+    await asyncio.sleep(0.5)
+    task.cancel()  # the consumer goes away: run_turn cancels the graph task mid-call
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    await asyncio.sleep(0.3)
+    used = (await budget_state(redis_client, "s-1", prefix=redis_prefix)).used
+    estimate = estimate_usage(SYSTEM_PROMPT, [{"role": "user", "content": "Where is order 1001?"}], TOOL_SCHEMAS, 0)
+    assert 0 < used < estimate["input_tokens"] + 800
+
+
+async def test_a_session_that_hit_the_budget_stays_refused_even_for_a_short_call(
+    domain_factory, customer, redis_client, redis_prefix
+) -> None:  # type: ignore[no-untyped-def]
+    """Kill switch (was a ceiling): after one refused reservation, a later call that would fit is refused too."""
+    await charge_tokens(redis_client, "s-1", 29000, prefix=redis_prefix)
+    model = ScriptedChatModel([[TextDelta("never")]])
+    graph = graph_for(model, redis_client, redis_prefix)
+    first = await run(graph, ctx_for(domain_factory), "Where is order 1001?")
+    assert "token_budget" in guard_kinds(first)
+    await redis_client.set(f"{redis_prefix}:budget:s-1", 100, keepttl=True)  # as if the counter had dropped
+    later = await run(graph, ctx_for(domain_factory), "Hi")
+    assert "token_budget" in guard_kinds(later) and model.calls == []

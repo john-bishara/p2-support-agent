@@ -22,7 +22,15 @@ from support_agent import costs  # type: ignore[import-untyped, unused-ignore]  
 from support_agent.llm import SpendMeter, usage_dict  # type: ignore[import-untyped, unused-ignore]
 
 from support_v2.core.config import Settings
-from support_v2.spend.ledger import CapReached, RunBudget, SpendLedger, SpendRefused, usage_cost_usd, worst_case_usd
+from support_v2.spend.ledger import (
+    CapReached,
+    CapRefused,
+    RunBudget,
+    SpendLedger,
+    SpendRefused,
+    usage_cost_usd,
+    worst_case_usd,
+)
 
 CHAT_RUN = "live-chat"  # one cumulative ledger entry across restarts (never a fresh budget per process)
 
@@ -121,7 +129,8 @@ class AnthropicChatModel:
         self._cap = settings.spend_cap_usd if max_cost_usd is None else max_cost_usd
         self._johns_ok = johns_ok
         self._budget: RunBudget | None = None
-        self._refused: str | None = None  # a refused start is remembered: no new ledger row per message (M2)
+        # A cap refusal is remembered (no new ledger row per message, M2); a lock or file error is not (e1e2 R6).
+        self._refused: str | None = None
         self.source = f"anthropic {self._model}"
 
     def _reserve(self, worst: float) -> tuple[RunBudget, Any]:
@@ -133,7 +142,7 @@ class AnthropicChatModel:
                 self._budget = self._ledger.start_run(
                     self._run_name, 0.0, self._cap, johns_ok=self._johns_ok, resume=self._run_name == CHAT_RUN
                 )
-            except SpendRefused as exc:
+            except CapRefused as exc:
                 self._refused = str(exc)
                 raise
         return self._budget, self._budget.reserve(worst)

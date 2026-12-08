@@ -1,9 +1,9 @@
-"""Redact secrets that travel in URLs from uvicorn's log lines.
+"""Redact token-shaped values in URLs from uvicorn's log lines (defence in depth).
 
-Two secrets sit in URLs: the chat JWT (`/ws/v1/chat/{sid}?token=...`, browsers cannot set WebSocket headers) and the
-approval token (`POST /api/v1/approvals/{token}`). uvicorn logs HTTP requests on "uvicorn.access" and WebSocket
-handshakes on "uvicorn.error" (and "uvicorn.asgi" prints the whole scope at --log-level trace), so the filter sits on
-all three. It rewrites the record's message and args; it never drops
+Since 2026-12-08 no secret travels in a URL: the chat JWT is the WebSocket's first frame and the approval token is in
+the redeem request's body. A client may still put one there by mistake (an old client sending `?token=`, a hand-made
+`/api/v1/approvals/<token>` request), so the filter stays on "uvicorn.access", "uvicorn.error" (WebSocket handshakes)
+and "uvicorn.asgi" (the whole scope at --log-level trace). It rewrites the record's message and args; it never drops
 a line.
 """
 

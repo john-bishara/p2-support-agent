@@ -4,7 +4,10 @@ The graph runs in its own task and hands events over through a queue. That task 
 itself (OpenTelemetry context must not cross a `yield`), and whatever happens there, it delivers an `error` (on
 failure) and then `done`. If the consumer stops early, the task is cancelled (a running tool call is shielded and
 finishes). Spans are exported in the background; call `Tracer.shutdown()` at app shutdown to flush them.
-Both sides of the turn are stored in `messages`: masked text only, cache_hit, cost_usd and the trace id.
+Both sides of the turn are stored in `messages`: masked text only, cache_hit, cost_usd and the trace id. A turn with
+a `turn_ref` (a WhatsApp delivery, which the retry worker may run again) UPSERTS its two rows on (turn_ref, role): a
+retry replaces the failed attempt's text in place (same ids, so the history order holds) and adds its cost, so the
+model never sees one message twice.
 """
 
 import asyncio
@@ -14,6 +17,7 @@ from contextlib import suppress
 from decimal import Decimal
 from typing import Any
 
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from support_v2.agent.graph import TurnContext
@@ -133,23 +137,33 @@ async def _store(ctx: TurnContext, final: dict[str, Any], failed: bool, trace_id
     reply = "" if failed else mask_reply(str(final.get("reply", "")), ctx.customer_names)
     cost = Decimal(str(round(float(final.get("cost_usd", 0.0)), 6)))
 
-    def row(role: str, content: str, cache_hit: bool, cost_usd: Decimal) -> Message:
-        return Message(
-            session_id=tool.session_id,
-            customer_id=tool.customer_id,
-            role=role,
-            content_masked=content,
-            cache_hit=cache_hit,
-            cost_usd=cost_usd,
-            langfuse_trace_id=trace_id,
-        )
+    def row(role: str, content: str, cache_hit: bool, cost_usd: Decimal) -> dict[str, Any]:
+        return {
+            "session_id": tool.session_id,
+            "customer_id": tool.customer_id,
+            "role": role,
+            "content_masked": content,
+            "cache_hit": cache_hit,
+            "cost_usd": cost_usd,
+            "langfuse_trace_id": trace_id,
+            "turn_ref": ctx.turn_ref,
+        }
+
+    rows = [row("user", user_content, False, Decimal(0)), row("assistant", reply, bool(final.get("cache_hit")), cost)]
 
     async def write(session: AsyncSession) -> None:
-        session.add_all(
-            [
-                row("user", user_content, False, Decimal(0)),
-                row("assistant", reply, bool(final.get("cache_hit")), cost),
-            ]
-        )
+        stmt = insert(Message).values(rows)
+        if ctx.turn_ref is not None:
+            stmt = stmt.on_conflict_do_update(
+                index_elements=[Message.turn_ref, Message.role],
+                index_where=Message.turn_ref.is_not(None),
+                set_={
+                    "content_masked": stmt.excluded.content_masked,
+                    "cache_hit": stmt.excluded.cache_hit,
+                    "cost_usd": Message.cost_usd + stmt.excluded.cost_usd,  # every attempt's spend stays counted
+                    "langfuse_trace_id": stmt.excluded.langfuse_trace_id,
+                },
+            )
+        await session.execute(stmt)
 
     await run_in_transaction(tool.session_factory, write)

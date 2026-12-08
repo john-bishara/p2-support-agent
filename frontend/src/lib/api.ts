@@ -35,7 +35,7 @@ const BACKOFF_MS = 300;
 
 /** `notFoundMeansDemoOff`: only the customer list's 404 means P2V2_DEMO_LOGIN is off (login and simulate also 404
  * for an unknown customer). */
-type Request = { method: "GET" | "POST"; body?: unknown; timeoutMs: number; notFoundMeansDemoOff?: boolean };
+type Request = { method: "GET" | "POST"; body?: unknown; timeoutMs: number; notFoundMeansDemoOff?: boolean; bearer?: string };
 
 const MAX_DETAIL = 200;
 
@@ -85,10 +85,13 @@ export function makeApi({ fetchImpl = (...a) => fetch(...a), sleep = (ms) => new
       let res: Response;
       let text: string;
       try {
+        const headers: Record<string, string> = {};
+        if (req.body !== undefined) headers["content-type"] = "application/json";
+        if (req.bearer !== undefined) headers.authorization = `Bearer ${req.bearer}`;
         res = await fetchImpl(path, {
           method: req.method,
           signal: controller.signal,
-          headers: req.body === undefined ? undefined : { "content-type": "application/json" },
+          headers: Object.keys(headers).length ? headers : undefined,
           body: req.body === undefined ? undefined : JSON.stringify(req.body),
         });
         text = await res.text(); // still inside the timeout: a stalled body is aborted too
@@ -127,6 +130,11 @@ export function makeApi({ fetchImpl = (...a) => fetch(...a), sleep = (ms) => new
       const body = { customer_id: customerId };
       const data = await call("/api/v1/sessions/demo", { method: "POST", body, timeoutMs: LOGIN_TIMEOUT_MS });
       return expect(data, isSession, "the demo login");
+    },
+    /** A new JWT for the SAME session (the current one must still be valid). The token goes in a header only. */
+    async refresh(jwt: string): Promise<DemoSession> {
+      const data = await call("/api/v1/sessions/refresh", { method: "POST", timeoutMs: LOGIN_TIMEOUT_MS, bearer: jwt });
+      return expect(data, isSession, "the session refresh");
     },
     async simulateWhatsApp(customerId: string, text: string): Promise<SimulatedReply> {
       const body = { customer_id: customerId, text };

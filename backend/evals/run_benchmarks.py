@@ -77,14 +77,15 @@ def _live(settings: Settings, sets: tuple[str, ...], johns_ok: bool, max_cost: f
     except SpendRefused as exc:
         raise SystemExit(str(exc)) from exc
     s = live.live_settings(settings, max_cost, budget.entry_id)
-    print(f"LIVE run, --max-cost USD {max_cost:g} (ledger entry {budget.entry_id}); answers under {live.LIVE_DIR}.")
+    answers = live.record_root_for(budget.entry_id)
+    print(f"LIVE run, --max-cost USD {max_cost:g} (ledger entry {budget.entry_id}); answers under {answers}.")
     try:
         report = suite.full_report(s, sets, llm_factory=live.llm_factory(budget))
     except BaseException:
         budget.finish("failed")
         raise
     budget.finish()
-    stem = live.write_live_report(report, budget, OUT, write_outputs)
+    stem = live.write_live_report(report, budget, OUT, write_outputs, all_sets=sets == ALL_SETS)
     print(f"wrote docs/v2/eval/{stem}.json and .md; spend recorded in SPEND.md")
     return 2 if budget.stopped else 0
 

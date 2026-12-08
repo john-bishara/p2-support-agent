@@ -8,6 +8,7 @@ import json
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pytest
@@ -17,18 +18,27 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from support_v2.agent.notifier import MemoryApprovalNotifier, OutboxApprovalNotifier
 from support_v2.api.v1 import admin, approvals
+from support_v2.core.auth_throttle import AuthThrottle
 from support_v2.core.config import Settings
 from support_v2.db.models import ApprovalToken, AuditLog, RefundLedger
 from support_v2.domain.approval_tokens import issue_token
+from support_v2.domain.tx import DatabaseBusyError, OutcomeUnknownError
 
 ADMIN = "admin-test-token"  # pragma: allowlist secret
 AUTH = {"Authorization": f"Bearer {ADMIN}"}
 SECRET = "jwt-test-secret-" + "x" * 32  # pragma: allowlist secret
 
 
-def _app(factory: async_sessionmaker[AsyncSession], outbox: Path, admin_token: str | None = ADMIN) -> FastAPI:
+def _app(
+    factory: async_sessionmaker[AsyncSession],
+    outbox: Path,
+    admin_token: str | None = ADMIN,
+    redis: Any = None,
+    prefix: str = "p2v2",
+) -> FastAPI:
     app = FastAPI()
     app.state.session_factory = factory
+    app.state.auth_throttle = AuthThrottle(redis, factory, prefix)
     app.state.settings = Settings(jwt_secret=SECRET, admin_token=admin_token, approval_outbox_dir=outbox)
     app.state.notifier = MemoryApprovalNotifier()
     app.include_router(approvals.router)
@@ -42,8 +52,8 @@ async def _client(app: FastAPI) -> AsyncIterator[httpx.AsyncClient]:
 
 
 @pytest.fixture
-def app(domain_factory, tmp_path) -> FastAPI:  # type: ignore[no-untyped-def]
-    return _app(domain_factory, tmp_path / "outbox")
+def app(domain_factory, tmp_path, redis_client, redis_prefix) -> FastAPI:  # type: ignore[no-untyped-def]
+    return _app(domain_factory, tmp_path / "outbox", redis=redis_client, prefix=redis_prefix)
 
 
 @pytest.fixture
@@ -102,7 +112,7 @@ async def test_reject_pending_refund_spends_its_token(client, domain_factory, ma
     assert resp.json() == {"status": "rejected", "refund_id": refund_id}
     assert await _status(domain_factory, refund_id) == "rejected"
     # The old token can no longer approve it.
-    assert (await client.post(f"/api/v1/approvals/{token}", headers=AUTH)).status_code == 409
+    assert (await client.post("/api/v1/approvals/redeem", json={"token": token}, headers=AUTH)).status_code == 409
     assert await _status(domain_factory, refund_id) == "rejected"
     assert ("approval.reject", {"refund_id": refund_id, "result": "rejected"}) in await _audit(domain_factory)
 
@@ -133,8 +143,8 @@ async def test_reissue_replaces_the_lost_token(app, client, domain_factory, make
     assert [(n.ledger_id, n.order_id, n.amount_cents) for n in sent] == [(refund_id, "o-200", 8900)]
     new = sent[0].token
     assert new != old and new not in resp.text  # the token goes to the notifier, never into the response
-    assert (await client.post(f"/api/v1/approvals/{old}", headers=AUTH)).status_code == 409
-    approved = await client.post(f"/api/v1/approvals/{new}", headers=AUTH)
+    assert (await client.post("/api/v1/approvals/redeem", json={"token": old}, headers=AUTH)).status_code == 409
+    approved = await client.post("/api/v1/approvals/redeem", json={"token": new}, headers=AUTH)
     assert approved.json() == {"status": "approved", "refund_id": refund_id}
     async with domain_factory() as s:
         live = (await s.execute(select(ApprovalToken).where(ApprovalToken.used_at.is_(None)))).scalars().all()
@@ -173,3 +183,19 @@ async def test_outbox_empty_when_missing(client) -> None:  # type: ignore[no-unt
     resp = await client.get("/api/v1/admin/outbox", headers=AUTH)
     assert resp.status_code == 200 and resp.json() == []
     assert json.loads(resp.text) == []
+
+
+@pytest.mark.parametrize("error", [DatabaseBusyError, OutcomeUnknownError])
+async def test_an_outbox_read_that_cannot_be_audited_is_refused(  # type: ignore[no-untyped-def]
+    client, tmp_path, monkeypatch, error
+) -> None:
+    """The inbox holds live tokens: if its read cannot be audited, it is not served (T10 M12)."""
+    await OutboxApprovalNotifier(tmp_path / "outbox").notify(1, "o-1", 8900, "tok-one")
+
+    async def audit_fails(*args: Any, **kwargs: Any) -> None:
+        raise error("audit write failed")
+
+    monkeypatch.setattr(admin, "run_in_transaction", audit_fails)
+    resp = await client.get("/api/v1/admin/outbox", headers=AUTH)
+    assert resp.status_code == 503 and resp.headers["Retry-After"] == "2"
+    assert "tok-one" not in resp.text

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -29,6 +29,7 @@ function fakeApi(): Api {
       { customer_id: "C002", tier: "standard", order_ids: [] },
     ]),
     login: vi.fn().mockResolvedValue({ session_id: "sess1", jwt: "h.p.s", expires_in: 3600 }),
+    refresh: vi.fn(),
     simulateWhatsApp: vi.fn(),
   };
 }
@@ -46,12 +47,14 @@ describe("App", () => {
     expect(api.login).toHaveBeenCalledWith("C002");
 
     const ws = sockets.at(-1)!;
-    expect(ws.url).toBe("ws://127.0.0.1:5182/ws/v1/chat/sess1?token=h.p.s");
+    expect(ws.url).toBe("ws://127.0.0.1:5182/ws/v1/chat/sess1");
     ws.readyState = 1;
     ws.onopen?.();
+    expect(ws.sent).toEqual([JSON.stringify({ token: "h.p.s" })]);
+    act(() => ws.onmessage?.({ data: JSON.stringify({ type: "ready", payload: { expires_at: 2_000_000_000 } }) }));
 
     await user.type(await screen.findByRole("textbox", { name: /message/i }), "What is the return window?{Enter}");
-    expect(ws.sent).toEqual([JSON.stringify({ text: "What is the return window?" })]);
+    expect(ws.sent).toEqual([JSON.stringify({ token: "h.p.s" }), JSON.stringify({ text: "What is the return window?" })]);
 
     const frames = [
       { type: "cache_hit", payload: { kind: "policy", faq_id: "returns", score: 0.98 } },

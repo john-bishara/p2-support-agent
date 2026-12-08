@@ -275,3 +275,19 @@ def make_app(clean_db, redis_client, redis_prefix, tmp_path):  # type: ignore[no
         return create_app(Settings(**values), overrides=overrides)
 
     return _make
+
+
+# --- WebSocket chat helpers (2026-12-08: the token travels in the first frame, never in the URL) ----------------
+from collections.abc import Iterator  # noqa: E402
+from contextlib import contextmanager  # noqa: E402
+from typing import Any  # noqa: E402
+
+
+@contextmanager
+def chat_socket(client: Any, session_id: str, token: str) -> Iterator[Any]:
+    """Open `/ws/v1/chat/{session_id}`, authenticate with a `{"token": ...}` frame and wait for `ready`."""
+    with client.websocket_connect(f"/ws/v1/chat/{session_id}") as ws:
+        ws.send_json({"token": token})
+        ready = ws.receive_json()
+        assert ready["type"] == "ready", ready
+        yield ws

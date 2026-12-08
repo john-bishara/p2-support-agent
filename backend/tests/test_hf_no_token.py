@@ -59,7 +59,7 @@ def test_eval_clis_set_the_env_before_importing_the_hub_or_fastembed() -> None:
 
 
 def test_the_app_embedder_never_sends_an_hf_token(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Re-review N1: the api's FastEmbedder (and measure_cache) load fastembed outside the eval CLIs."""
+    """Re-review N1: the api's FastEmbedder (used by the learned guard) loads fastembed outside the eval CLIs."""
     import types
 
     from support_v2.cache import embedder

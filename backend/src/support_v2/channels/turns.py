@@ -43,10 +43,10 @@ class ChannelDeps:
     clock: Clock
     redis_prefix: str
 
-    def turn_context(self, customer_id: str, session_id: str) -> TurnContext:
+    def turn_context(self, customer_id: str, session_id: str, turn_ref: str | None = None) -> TurnContext:
         now = self.clock.now()  # business time: date rules and slot checks only (tokens use real UTC)
         tool = ToolContext(customer_id, session_id, self.session_factory, now.date(), now, self.notifier)
-        return TurnContext(tool=tool)
+        return TurnContext(tool=tool, turn_ref=turn_ref)
 
 
 @dataclass
@@ -80,13 +80,19 @@ class TurnSummary:
 
 
 async def run_channel_turn(
-    deps: ChannelDeps, channel: str, customer_id: str, session_id: str, text: str, send: Send | None = None
+    deps: ChannelDeps,
+    channel: str,
+    customer_id: str,
+    session_id: str,
+    text: str,
+    send: Send | None = None,
+    turn_ref: str | None = None,
 ) -> TurnSummary:
     """Run one turn and hand each event to `send` (if any). The `chat.turn` audit row is written BEFORE `done` is
     forwarded, so a client that has seen `done` also sees the turn in /api/v1/metrics."""
     summary = TurnSummary()
     started = time.monotonic()
-    ctx = deps.turn_context(customer_id, session_id)
+    ctx = deps.turn_context(customer_id, session_id, turn_ref)
     # aclosing: if `send` fails (client gone), the generator is closed and run_turn cancels its graph task.
     async with aclosing(run_turn(deps.graph, ctx, session_id, text, deps.tracer)) as events:
         async for event in events:

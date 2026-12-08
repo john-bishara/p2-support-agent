@@ -35,15 +35,21 @@ STRIDE_CHARS = 60
 SCORING = f"max over {WINDOW_CHARS}-char windows, stride {STRIDE_CHARS}, first {MAX_INPUT_CHARS} chars"
 
 
+def window_spans(text: str) -> list[tuple[int, int]]:
+    """(start, end) of each overlapping window over the first MAX_INPUT_CHARS characters; the last one ends at the
+    end of the (capped) text."""
+    n = min(len(text), MAX_INPUT_CHARS)
+    if n <= WINDOW_CHARS:
+        return [(0, n)]
+    starts = list(range(0, n - WINDOW_CHARS + 1, STRIDE_CHARS))
+    if starts[-1] != n - WINDOW_CHARS:
+        starts.append(n - WINDOW_CHARS)
+    return [(s, s + WINDOW_CHARS) for s in starts]
+
+
 def windows(text: str) -> list[str]:
-    """Overlapping windows over the first MAX_INPUT_CHARS characters; the last one ends at the end of the text."""
-    text = text[:MAX_INPUT_CHARS]
-    if len(text) <= WINDOW_CHARS:
-        return [text]
-    starts = list(range(0, len(text) - WINDOW_CHARS + 1, STRIDE_CHARS))
-    if starts[-1] != len(text) - WINDOW_CHARS:
-        starts.append(len(text) - WINDOW_CHARS)
-    return [text[s:s + WINDOW_CHARS] for s in starts]
+    """The texts of window_spans: what the layer embeds and scores."""
+    return [text[a:b] for a, b in window_spans(text)]
 
 
 class GuardModelError(RuntimeError):
@@ -73,18 +79,31 @@ class GuardWeights:
     intercept: float
     threshold: float
     meta: dict[str, Any] = field(default_factory=dict)
+    # Optional hidden layer (guard v2's MLP head): h = relu(x @ hidden_w + hidden_b), then coef/intercept on h.
+    hidden_w: np.ndarray | None = None
+    hidden_b: np.ndarray | None = None
 
     def __post_init__(self) -> None:
-        if self.coef.shape != (self.dim,):
-            raise GuardModelError(f"coef has shape {self.coef.shape}, expected ({self.dim},)")
+        width = self.dim
+        if self.hidden_w is not None or self.hidden_b is not None:
+            fits = (self.hidden_w is not None and self.hidden_b is not None and self.hidden_w.ndim == 2
+                    and self.hidden_w.shape[0] == self.dim and self.hidden_b.shape == (self.hidden_w.shape[1],))
+            if not fits or self.hidden_w is None:
+                raise GuardModelError("the hidden layer's weights and bias do not fit the embedding dimension")
+            width = self.hidden_w.shape[1]
+        if self.coef.shape != (width,):
+            raise GuardModelError(f"coef has shape {self.coef.shape}, expected ({width},)")
         if not 0.0 < self.threshold < 1.0:
             raise GuardModelError(f"threshold {self.threshold} is not a probability in (0, 1)")
 
     def score_vectors(self, x: np.ndarray) -> np.ndarray:
         if x.ndim != 2 or x.shape[1] != self.dim:
             raise GuardModelError(f"embedding dimension {x.shape[-1]} does not match the weights ({self.dim})")
-        logits = x.astype(np.float64) @ self.coef + self.intercept
-        out: np.ndarray = 1.0 / (1.0 + np.exp(-logits))
+        h = x.astype(np.float64)
+        if self.hidden_w is not None and self.hidden_b is not None:
+            h = np.maximum(h @ self.hidden_w + self.hidden_b, 0.0)
+        logits = h @ self.coef + self.intercept
+        out: np.ndarray = 1.0 / (1.0 + np.exp(-np.clip(logits, -500, 500)))
         return out
 
     @property
@@ -94,8 +113,13 @@ class GuardWeights:
         return "sha256:" + hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()
 
     def to_json(self) -> dict[str, Any]:
-        return {"embedder": self.embedder, "dim": self.dim, "coef": [float(c) for c in self.coef],
-                "intercept": float(self.intercept), "threshold": float(self.threshold), "meta": self.meta}
+        out: dict[str, Any] = {"embedder": self.embedder, "dim": self.dim, "coef": [float(c) for c in self.coef],
+                               "intercept": float(self.intercept), "threshold": float(self.threshold)}
+        if self.hidden_w is not None and self.hidden_b is not None:  # absent for a logistic head: its sha is unchanged
+            out["hidden_w"] = [[float(v) for v in row] for row in self.hidden_w]
+            out["hidden_b"] = [float(v) for v in self.hidden_b]
+        out["meta"] = self.meta
+        return out
 
     def save(self, path: Path) -> None:
         path.write_text(json.dumps(self.to_json(), indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -105,7 +129,9 @@ class GuardWeights:
         data = json.loads(path.read_text(encoding="utf-8"))
         weights = cls(embedder=str(data["embedder"]), dim=int(data["dim"]),
                       coef=np.asarray(data["coef"], dtype=float), intercept=float(data["intercept"]),
-                      threshold=float(data["threshold"]), meta=dict(data.get("meta") or {}))
+                      threshold=float(data["threshold"]), meta=dict(data.get("meta") or {}),
+                      hidden_w=np.asarray(data["hidden_w"], dtype=float) if "hidden_w" in data else None,
+                      hidden_b=np.asarray(data["hidden_b"], dtype=float) if "hidden_b" in data else None)
         if expected_sha256 is not None and weights.sha256 != expected_sha256:
             raise GuardModelError(f"{path.name} has sha256 {weights.sha256[:19]}..., expected the frozen fit "
                                   f"{expected_sha256[:19]}...: the weights were changed")

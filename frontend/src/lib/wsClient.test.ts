@@ -18,9 +18,17 @@ class FakeSocket implements SocketLike {
   close() {
     this.readyState = 3;
   }
+  /** The transport opens and the server accepts the token frame (`ready`). */
   open() {
+    this.connectOnly();
+    this.ready();
+  }
+  connectOnly() {
     this.readyState = 1;
     this.onopen?.();
+  }
+  ready(expiresAt = 2_000_000_000) {
+    this.message(JSON.stringify({ type: "ready", payload: { expires_at: expiresAt } }));
   }
   message(data: unknown) {
     this.onmessage?.({ data });
@@ -38,7 +46,8 @@ function makeSocket(overrides: Partial<ConstructorParameters<typeof ChatSocket>[
   const events: unknown[] = [];
   const lost = vi.fn();
   const socket = new ChatSocket({
-    url: "ws://host/ws/v1/chat/s1?token=JWT",
+    url: "ws://host/ws/v1/chat/s1",
+    token: "JWT",
     createSocket: (url) => new FakeSocket(url),
     onEvent: (e) => events.push(e),
     onStatus: (status, message) => statuses.push({ status, message }),
@@ -56,9 +65,9 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("chatUrl", () => {
-  it("puts the JWT only in the query string and follows the page's scheme", () => {
-    expect(chatUrl({ protocol: "https:", host: "demo.test" }, "s/1", "a.b.c")).toBe("wss://demo.test/ws/v1/chat/s%2F1?token=a.b.c");
-    expect(chatUrl({ protocol: "http:", host: "127.0.0.1:5182" }, "s1", "x")).toBe("ws://127.0.0.1:5182/ws/v1/chat/s1?token=x");
+  it("never carries the JWT and follows the page's scheme", () => {
+    expect(chatUrl({ protocol: "https:", host: "demo.test" }, "s/1")).toBe("wss://demo.test/ws/v1/chat/s%2F1");
+    expect(chatUrl({ protocol: "http:", host: "127.0.0.1:5182" }, "s1")).toBe("ws://127.0.0.1:5182/ws/v1/chat/s1");
   });
 });
 
@@ -79,7 +88,7 @@ describe("ChatSocket", () => {
     expect(socket.send("early")).toBe(false);
     last().open();
     expect(socket.send("hello")).toBe(true);
-    expect(last().sent).toEqual([JSON.stringify({ text: "hello" })]);
+    expect(last().sent).toEqual([JSON.stringify({ token: "JWT" }), JSON.stringify({ text: "hello" })]);
   });
 
   it.each([
@@ -179,7 +188,34 @@ describe("ChatSocket", () => {
     const { socket } = makeSocket({ createSocket: undefined });
     socket.connect();
     expect(FakeSocket.all).toHaveLength(1);
-    expect(last().url).toBe("ws://host/ws/v1/chat/s1?token=JWT");
+    expect(last().url).toBe("ws://host/ws/v1/chat/s1");
     vi.unstubAllGlobals();
+  });
+
+  it("sends the token as the first frame and reports open only after the server's ready", () => {
+    const readies: number[] = [];
+    const { socket, statuses } = makeSocket({ onReady: (at) => readies.push(at) });
+    socket.connect();
+    last().connectOnly();
+    expect(last().sent).toEqual([JSON.stringify({ token: "JWT" })]);
+    expect(statuses.map((s) => s.status)).toEqual(["connecting"]);
+    expect(socket.send("too early")).toBe(false); // the server has not judged the token yet
+    last().ready(1234);
+    expect(statuses.map((s) => s.status)).toEqual(["connecting", "open"]);
+    expect(readies).toEqual([1234]);
+    expect(socket.send("now")).toBe(true);
+  });
+
+  it("reauth sends a newer token on the open socket and uses it for the next reconnect", () => {
+    const { socket } = makeSocket({ baseDelayMs: 10 });
+    socket.connect();
+    last().open();
+    socket.reauth("JWT2");
+    expect(last().sent.at(-1)).toBe(JSON.stringify({ token: "JWT2" }));
+    last().drop(1006);
+    vi.advanceTimersByTime(20);
+    last().connectOnly();
+    expect(last().sent).toEqual([JSON.stringify({ token: "JWT2" })]);
+    expect(FakeSocket.all.every((s) => !s.url.includes("JWT"))).toBe(true);
   });
 });

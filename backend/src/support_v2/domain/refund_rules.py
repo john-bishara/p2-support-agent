@@ -32,12 +32,15 @@ def evaluate_refund(
     """Standard = delivered at most `window_days` ago AND amount <= `cap_cents`; else needs a human approval.
 
     Only status "delivered" with a delivery date qualifies (returned/shipped/cancelled/processing are refused).
+    A delivery date after `today` is a data error and goes to a human.
     The refund amount is always the full order amount (partial refunds are out of scope).
     """
     amount = order.amount_cents
     if order.status != "delivered" or order.delivered_at is None:
         return RefundDecision("refused", f"order status is {order.status!r}, not delivered", amount)
     age_days = (today - order.delivered_at).days
+    if age_days < 0:  # a data error, never "within the window"
+        return RefundDecision("needs_approval", f"delivery date {order.delivered_at} is after today {today}", amount)
     if age_days > window_days:
         return RefundDecision("needs_approval", f"delivered {age_days} days ago (window {window_days})", amount)
     if amount > cap_cents:

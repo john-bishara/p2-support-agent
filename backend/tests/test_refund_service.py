@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from support_v2.db.models import ApprovalToken, AuditLog, RefundLedger
+from support_v2.db.models import ApprovalToken, AuditLog, Order, RefundLedger
 from support_v2.domain.approval_tokens import hash_token, redeem_token
 from support_v2.domain.refund_service import request_refund
 
@@ -102,13 +102,50 @@ async def test_second_key_same_order_returns_existing_row(domain_factory, make_o
     assert await _count(domain_factory, ApprovalToken) == 1
 
 
-async def test_new_refund_allowed_after_rejection(domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]
+async def test_a_request_after_a_rejection_goes_to_a_human_not_auto_approved(domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]
+    """Controller ruling (sweep fix round 1, review I3): after an admin rejected a refund, a new request on that order
+    (new session, new key) is neither auto-approved nor blocked forever: it goes to the human-approval path, and the
+    reviewer sees the earlier rejection. The order (4000 cents, delivered 11 days ago) would be "standard" on the
+    rules alone, so this test fails if the rejection is ignored."""
+    await make_order("o-1", amount_cents=4000, delivered_at=date(2026, 11, 20))
+    first = await request_refund(domain_factory, "c-test-1", "o-1", "k1", TODAY, now=NOW)
+    assert first.status == "approved"
+    async with domain_factory() as s, s.begin():
+        (await s.get_one(RefundLedger, first.ledger_id)).status = "rejected"
+    again = await request_refund(domain_factory, "c-test-1", "o-1", "k2", TODAY, now=NOW)
+    assert again.status == "pending_approval" and again.approval_token and again.ledger_id != first.ledger_id
+    assert again.reason == f"an earlier refund for this order was rejected (refund {first.ledger_id}): a person decides"
+    assert await _count(domain_factory, RefundLedger) == 2
+    assert await _count(domain_factory, ApprovalToken) == 1
+    repeat = await request_refund(domain_factory, "c-test-1", "o-1", "k3", TODAY, now=NOW)  # still one active row
+    assert (repeat.status, repeat.ledger_id, repeat.approval_token) == ("pending_approval", again.ledger_id, None)
+    async with domain_factory() as s:
+        audits = [r.detail for r in (await s.execute(select(AuditLog).where(AuditLog.event == "refund.request")))
+                  .scalars()]  # fmt: skip
+    assert {"order_id": "o-1", "ledger_id": again.ledger_id, "result": "pending_approval",
+            "prior_rejected": first.ledger_id} in audits  # fmt: skip
+
+
+async def test_a_rule_refusal_still_wins_over_an_earlier_rejection(domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]
+    """Escalation never turns a refund the rules refuse (here: the order was returned since) into a pending one."""
     await make_order("o-1", amount_cents=4000, delivered_at=date(2026, 11, 20))
     first = await request_refund(domain_factory, "c-test-1", "o-1", "k1", TODAY, now=NOW)
     async with domain_factory() as s, s.begin():
         (await s.get_one(RefundLedger, first.ledger_id)).status = "rejected"
-    second = await request_refund(domain_factory, "c-test-1", "o-1", "k2", TODAY, now=NOW)
-    assert second.status == "approved" and second.ledger_id != first.ledger_id
+        (await s.get_one(Order, "o-1")).status = "returned"
+    later = await request_refund(domain_factory, "c-test-1", "o-1", "k2", TODAY, now=NOW)
+    assert later.status == "refused" and later.approval_token is None
+    assert await _count(domain_factory, RefundLedger) == 1
+
+
+async def test_a_rejection_on_one_order_does_not_block_another(domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]
+    await make_order("o-1", amount_cents=4000, delivered_at=date(2026, 11, 20))
+    await make_order("o-2", amount_cents=4000, delivered_at=date(2026, 11, 20))
+    first = await request_refund(domain_factory, "c-test-1", "o-1", "k1", TODAY, now=NOW)
+    async with domain_factory() as s, s.begin():
+        (await s.get_one(RefundLedger, first.ledger_id)).status = "rejected"
+    other = await request_refund(domain_factory, "c-test-1", "o-2", "k1", TODAY, now=NOW)
+    assert other.status == "approved"
 
 
 async def test_concurrency_ten_keys_one_order_one_row(domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]

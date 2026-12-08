@@ -2,7 +2,7 @@
 
 from datetime import UTC, date, datetime, timedelta
 
-from conftest import APP_ADMIN_TOKEN
+from conftest import APP_ADMIN_TOKEN, chat_socket
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
@@ -48,7 +48,7 @@ async def test_token_expired_in_real_time_stays_expired_after_a_restart(make_app
     auth = {"Authorization": f"Bearer {APP_ADMIN_TOKEN}"}
     for _ in range(2):
         with TestClient(make_app()) as client:
-            assert client.post(f"/api/v1/approvals/{token}", headers=auth).status_code == 410
+            assert client.post("/api/v1/approvals/redeem", json={"token": token}, headers=auth).status_code == 410
 
 
 async def test_chat_issued_token_expires_fifteen_real_minutes_later(make_app, make_order, domain_factory) -> None:  # type: ignore[no-untyped-def]
@@ -60,7 +60,7 @@ async def test_chat_issued_token_expires_fifteen_real_minutes_later(make_app, ma
     before = datetime.now(UTC)
     with TestClient(make_app()) as client:
         jwt_value = issue_session_jwt("c-alice", "s-c", APP_JWT_SECRET)
-        with client.websocket_connect(f"/ws/v1/chat/s-c?token={jwt_value}") as ws:
+        with chat_socket(client, "s-c", jwt_value) as ws:
             ws.send_json({"text": "I want a refund for order 1002"})
             while ws.receive_json()["type"] != "done":
                 pass

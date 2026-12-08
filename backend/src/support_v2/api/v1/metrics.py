@@ -1,7 +1,8 @@
 """`GET /api/v1/metrics`: aggregates over stored turns (synthetic data). Empty data gives null rates, not zeros.
 
 Sources: `messages` (assistant rows: cache hits, cost) and the `chat.turn` audit rows (latency, guardrail kinds,
-tool calls), plus webhook event states. Counts only: no text, no customer ids. Public like /api/health.
+tool calls), plus webhook event states. Counts only: no text, no customer ids. Behind the admin bearer (with the
+same brute-force throttle as the approvals API): the aggregates scan whole tables, so they are not public.
 """
 
 from typing import Annotated, Any
@@ -11,9 +12,10 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from support_v2.api.deps import get_session_factory
+from support_v2.api.v1.approvals import require_admin
 from support_v2.domain.tx import DatabaseBusyError, OutcomeUnknownError, SessionFactory, run_in_transaction
 
-router = APIRouter(prefix="/api/v1", tags=["metrics"])
+router = APIRouter(prefix="/api/v1", tags=["metrics"], dependencies=[Depends(require_admin)])
 
 _TURNS = text(
     "SELECT count(*), percentile_cont(0.5) WITHIN GROUP (ORDER BY (detail->>'latency_ms')::int) "

@@ -18,19 +18,23 @@ def database_url() -> str:
     url = configured or os.environ.get("P2V2_DATABASE_URL")
     if not url:
         raise RuntimeError(
-            "Set P2V2_DATABASE_URL (e.g. postgresql+asyncpg://user:pass@127.0.0.1:55432/p2v2) to run migrations."
+            "Set P2V2_DATABASE_URL (e.g. postgresql+asyncpg://user:pass@127.0.0.1:55432/p2v2) to run migrations."  # pragma: allowlist secret
         )
     return url
 
 
 def run_migrations_offline() -> None:
-    context.configure(url=database_url(), target_metadata=target_metadata, literal_binds=True)
+    context.configure(
+        url=database_url(), target_metadata=target_metadata, literal_binds=True, transaction_per_migration=True
+    )
     with context.begin_transaction():
         context.run_migrations()
 
 
 def _run(connection: Connection) -> None:
-    context.configure(connection=connection, target_metadata=target_metadata)
+    # One transaction per migration file: a migration with an autocommit block (0004, CREATE INDEX CONCURRENTLY)
+    # then commits only its own earlier steps, never half of a multi-file upgrade.
+    context.configure(connection=connection, target_metadata=target_metadata, transaction_per_migration=True)
     with context.begin_transaction():
         context.run_migrations()
 

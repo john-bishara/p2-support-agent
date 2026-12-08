@@ -96,6 +96,11 @@ class ApprovalToken(Base):
 
 class Message(Base):
     __tablename__ = "messages"
+    __table_args__ = (  # migration 0004: a retried delivery updates its own rows instead of adding copies
+        Index(
+            "uq_messages_turn_ref_role", "turn_ref", "role", unique=True, postgresql_where=text("turn_ref IS NOT NULL")
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     session_id: Mapped[str] = mapped_column(String(64), index=True)
@@ -105,6 +110,8 @@ class Message(Base):
     cache_hit: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     cost_usd: Mapped[Decimal] = mapped_column(Numeric(10, 6), default=Decimal(0), server_default="0")
     langfuse_trace_id: Mapped[str | None] = mapped_column(String(64))
+    # "<channel>:<external id>" for a channel delivery that may be retried (WhatsApp); None for a web chat turn
+    turn_ref: Mapped[str | None] = mapped_column(String(160))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
 
 

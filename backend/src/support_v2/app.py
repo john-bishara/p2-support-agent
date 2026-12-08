@@ -1,8 +1,9 @@
 """The FastAPI app. Run: `uvicorn support_v2.app:create_app --factory --host 0.0.0.0 --port 8022`.
 
 `create_app(settings)` builds the routes; the lifespan builds the per-process objects once: database engine, Redis
-client, embedder + policy cache, chat model and graph, ONE Langfuse Tracer (flushed and shut down on exit), the
-simulated approval notifier and the webhook retry worker. Settings are read when the app is created, not on import.
+client, exact policy cache, chat model and graph (with the learned guard's embedder only when that layer is on), ONE
+Langfuse Tracer (flushed and shut down on exit), the auth throttle, the simulated approval notifier and the webhook
+retry worker. Settings are read when the app is created, not on import.
 """
 
 import asyncio
@@ -27,6 +28,7 @@ from support_v2.cache.redis_policy_cache import PolicyCache
 from support_v2.channels import whatsapp_webhook, ws_chat
 from support_v2.channels.retry_worker import run_forever
 from support_v2.channels.turns import ChannelDeps
+from support_v2.core.auth_throttle import AuthThrottle, fingerprint_key_from
 from support_v2.core.clock import Clock
 from support_v2.core.config import Settings, load_settings
 from support_v2.core.log_redaction import install_log_redaction
@@ -37,7 +39,6 @@ from support_v2.db.session import make_engine, session_factory
 log = logging.getLogger("support_v2.app")
 
 HEALTH_TIMEOUT_S = 2.0
-WARM_UP_QUESTION = "How long is the return window?"
 
 
 @dataclass(frozen=True)
@@ -46,7 +47,7 @@ class AppOverrides:
 
     chat_model: ChatModel | None = None
     embedder: Embedder | None = None
-    learned_guard: InjectionScorer | None = None  # replaces the default (MiniLM head on the cache's embedder)
+    learned_guard: InjectionScorer | None = None  # replaces the default (MiniLM head on `embedder`)
     notifier: ApprovalNotifier | None = None
     redis_prefix: str = DEFAULT_PREFIX
     run_retry_worker: bool = True
@@ -73,16 +74,9 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
         tracer = Tracer(settings)  # one per process
         tasks: list[asyncio.Task[None]] = []
         try:
-            embedder = overrides.embedder or FastEmbedder()
-            cache = PolicyCache(
-                redis,
-                embedder,
-                load_faq(settings.v1_fixtures_dir / "kb"),
-                threshold=settings.cache_cosine,
-                prefix=overrides.redis_prefix,
-            )
+            cache = PolicyCache(redis, load_faq(settings.v1_fixtures_dir / "kb"), prefix=overrides.redis_prefix)
             model = overrides.chat_model or make_chat_model(settings)  # live mode without a key fails here
-            learned = _learned_guard(settings, overrides, embedder)
+            learned = _learned_guard(settings, overrides)
             if learned is not None and hasattr(learned, "warm"):
                 # Load MiniLM before serving (review I3): no turn waits on, or times out during, the first load. A
                 # weights/embedder mismatch stops the app here instead of refusing every turn later (M5).
@@ -97,8 +91,10 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
             app.state.session_factory = factory
             app.state.redis = redis
             app.state.notifier = notifier
+            app.state.auth_throttle = AuthThrottle(
+                redis, factory, overrides.redis_prefix, fingerprint_key=fingerprint_key_from(settings.jwt_secret)
+            )
             app.state.channel = deps
-            tasks.append(asyncio.create_task(_warm_up(cache)))
             if overrides.run_retry_worker:
                 tasks.append(asyncio.create_task(run_forever(deps)))
             log.info("app ready: llm_mode=%s, reference_date=%s", settings.llm_mode, settings.reference_date)
@@ -116,20 +112,13 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
     return lifespan
 
 
-def _learned_guard(settings: Settings, overrides: AppOverrides, embedder: Embedder) -> InjectionScorer | None:
-    """The learned injection layer (E3) on the SAME embedder instance as the policy cache: one model in memory."""
+def _learned_guard(settings: Settings, overrides: AppOverrides) -> InjectionScorer | None:
+    """The learned injection layer (E3). Its MiniLM embedder is built only when the layer is on (the policy cache has
+    no embedding tier), so an app with the layer off never loads or downloads the model."""
     if not settings.learned_guard:
         log.info("learned injection guard off (P2V2_LEARNED_GUARD=0)")
         return None
-    return overrides.learned_guard or LearnedGuard(default_weights(), embedder)
-
-
-async def _warm_up(cache: PolicyCache) -> None:
-    """Build the semantic index in the background (fastembed downloads its model on first use); never fatal."""
-    try:
-        await cache.best_match(WARM_UP_QUESTION, "en")
-    except Exception as exc:
-        log.warning("policy cache warm-up failed (first cache lookups will retry): %s", type(exc).__name__)
+    return overrides.learned_guard or LearnedGuard(default_weights(), overrides.embedder or FastEmbedder())
 
 
 async def health(request: Request) -> JSONResponse:

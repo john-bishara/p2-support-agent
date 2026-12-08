@@ -4,6 +4,8 @@
   `hmac.compare_digest`. No secret configured -> 503 (fail closed); bad or missing signature -> 401.
 - Each message is stored as a `webhook_events` row BEFORE processing; the unique (channel, external_id) makes a
   repeated delivery a no-op ("duplicates"). Processing runs after the response; failures go to the retry worker.
+- Session: one per sender per UTC day of receipt (`session_id_for`). A retried delivery replaces its own stored turn
+  (messages.turn_ref), so the history never holds a message twice.
 - Sender: the phone digits are matched against the seeded customer phones. Unknown sender, non-text message or a
   too-long text get a fixed reply and no graph run. The reply is stored on the event (masked), never sent.
 - `POST /api/v1/webhooks/whatsapp/simulate` (P2V2_DEMO_LOGIN=1 only): the demo UI's simulator; it builds the message
@@ -55,9 +57,10 @@ def digits(phone: str) -> str:
     return re.sub(r"\D", "", phone)
 
 
-def session_id_for(phone_digits: str) -> str:
-    """One chat session per sender; the phone number itself never appears in ids or logs."""
-    return "wa-" + hashlib.sha256(phone_digits.encode()).hexdigest()[:20]
+def session_id_for(phone_digits: str, day: str) -> str:
+    """One chat session per sender per UTC day (`day` = the ISO date the message was received), so the 24 h token
+    budget and its latch never bind a phone for longer than a day. The phone number never appears in ids or logs."""
+    return "wa-" + hashlib.sha256(f"{phone_digits}:{day}".encode()).hexdigest()[:20]
 
 
 def parse_messages(payload: Any) -> list[dict[str, Any]]:
@@ -98,10 +101,12 @@ async def store_messages(factory: SessionFactory, messages: list[dict[str, Any]]
     now = datetime.now(UTC)
 
     async def write(session: AsyncSession) -> list[int]:
+        day = now.date().isoformat()  # fixed at receipt: a retry after midnight stays in the same session
         rows = [
-            {"channel": CHANNEL, "external_id": m["id"], "payload": m, "status": "received", "next_attempt_at": now}
+            {"channel": CHANNEL, "external_id": m["id"], "payload": {**m, "day": day}, "status": "received",
+             "next_attempt_at": now}
             for m in messages
-        ]
+        ]  # fmt: skip
         stmt = insert(WebhookEvent).values(rows).on_conflict_do_nothing().returning(WebhookEvent.id)
         return list((await session.execute(stmt)).scalars())
 
@@ -130,7 +135,10 @@ async def handle_message(deps: ChannelDeps, message: dict[str, Any]) -> HandlerR
     customer_id = await customer_for_phone(deps.session_factory, sender)
     if customer_id is None:
         return HandlerResult(reply_text("whatsapp_unknown_sender", guess_lang(text)), "unknown_sender")
-    summary = await run_channel_turn(deps, CHANNEL, customer_id, session_id_for(sender), text)
+    day = str(message.get("day") or datetime.now(UTC).date().isoformat())
+    session_id = session_id_for(sender, day)
+    turn_ref = f"{CHANNEL}:{message.get('id', '')}"  # a retry of this delivery replaces its stored rows
+    summary = await run_channel_turn(deps, CHANNEL, customer_id, session_id, text, turn_ref=turn_ref)
     if summary.status == "error":  # model/Redis/DB trouble: try again later
         return HandlerResult(None, f"turn_error:{summary.error_code or 'internal'}", retry=True)
     if summary.status == "refused" or not summary.reply:  # rate limit, token budget: no reply text, the refusal is it

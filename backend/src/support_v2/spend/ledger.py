@@ -40,6 +40,11 @@ class SpendRefused(RuntimeError):
     """The run may not start (or the ledger cannot be updated). Nothing was called."""
 
 
+class CapRefused(SpendRefused):
+    """A policy refusal (estimate above --max-cost, the lifetime cap, a missing OK): it stays true until a person acts,
+    so a caller may remember it. Lock and file errors stay plain SpendRefused: they may pass."""
+
+
 class CapReached(RuntimeError):
     """The next call could cross the run's `--max-cost` (or the lifetime cap). That call is not made."""
 
@@ -215,7 +220,7 @@ class SpendLedger:
                 entry.update(max_cost_usd=max_cost_usd, status="open" if resume else "running")
         self.write_report(data)
         if reason or entry is None:
-            raise SpendRefused(reason + ". Nothing was called.")
+            raise CapRefused(reason + ". Nothing was called.")
         return RunBudget(self, int(entry["id"]), max_cost_usd)
 
 

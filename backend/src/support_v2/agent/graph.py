@@ -7,7 +7,8 @@ input_guard -> policy_cache -> faq_answer -> agent -> evidence_verifier -> route
 - policy_cache: only for general questions (`cacheable`); an outage is a miss plus a guardrail_event.
 - faq_answer: v1's deterministic extractive answer with a verified quote; stored in the exact cache.
 - agent: model <-> tools loop, at most MAX_TOOL_CALLS tool calls. Text is buffered, never streamed unverified.
-  Before each model call the budget must still hold that call's estimated input plus its output cap.
+  Before each model call, that call's estimated input plus its output cap is reserved atomically in Redis and
+  settled to the real usage afterwards; a session that once hit the budget stays refused (latch).
 - evidence_verifier: every fact in the reply must be in this turn's tool data (else hand-off).
 - route: refund turns get fixed sentences only (refund_reply.py), approval_queued (never the token), then the reply
   as `token` events.
@@ -43,7 +44,7 @@ from support_v2.agent.tools import TOOL_SCHEMAS, ToolContext, run_tool
 from support_v2.cache.faq import FaqEntry, load_faq
 from support_v2.cache.rate_limiter import allow_request
 from support_v2.cache.redis_policy_cache import PolicyCache, cacheable
-from support_v2.core.budget_breaker import budget_state, charge_tokens
+from support_v2.core.budget_breaker import budget_state, reserve_tokens, settle_tokens
 from support_v2.core.config import Settings
 from support_v2.core.limits import InputTooLongError, check_input_length
 from support_v2.core.pii_masker import mask_text
@@ -64,6 +65,7 @@ class TurnContext:
 
     tool: ToolContext
     customer_names: tuple[str, ...] = ()  # known names to mask (the schema stores none yet)
+    turn_ref: str | None = None  # "<channel>:<delivery id>" for a retried delivery: its stored rows are replaced
 
 
 class ChatState(TypedDict, total=False):
@@ -246,19 +248,19 @@ class _Nodes:
         # With the learned layer on, input_guard started the turn's clock; otherwise it starts here.
         deadline = state.get("deadline") or loop.time() + self.settings.turn_deadline_s
         while True:
-            stop = await self._reserve(ctx, messages, run)
-            if stop is not None:
-                return stop
+            reserved = await self._reserve(ctx, messages, run)
+            if isinstance(reserved, dict):
+                return reserved
             try:
                 async with asyncio.timeout_at(deadline):
-                    step = await self._model_step(messages, ctx)
+                    step = await self._model_step(messages, ctx, reserved, run)
             except TimeoutError:
                 return self._fail(run, ctx, "turn_timeout")
             except Exception as exc:  # API error, spend cap: the type only (messages may echo input)
                 log.error("turn session=%s model failed: %s", ctx.session_id, type(exc).__name__)
                 return self._fail(run, ctx, "model_failed")
             run.cost += step.cost
-            stop = await self._charge(ctx, step.tokens, run)
+            stop = await self._settle(ctx, reserved, step.tokens, run)
             if stop is not None:
                 return stop
             if not step.uses:
@@ -282,8 +284,13 @@ class _Nodes:
         run.events.append(emit("error", {"code": code, "message": error_text(code)}))
         return run.update(status="error", reply="", source=self.model.source)
 
-    async def _model_step(self, messages: list[dict[str, Any]], ctx: ToolContext) -> _Step:
-        """One complete model call. Tools run only after the call finished cleanly (never from a partial stream)."""
+    async def _model_step(
+        self, messages: list[dict[str, Any]], ctx: ToolContext, reserved: int, run: _Run
+    ) -> _Step:
+        """One complete model call. Tools run only after the call finished cleanly (never from a partial stream).
+        On a failure the reservation is settled here (shielded, so a cancelled turn still settles): to the reported
+        usage, to an estimate if the call may have run, or to 0 if no call was made (ModelUnavailable). A reported
+        cost is added to `run` before re-raising, so a failed turn's `done.cost_usd` still counts the call."""
         step, parts = _Step(), []
         try:
             async for event in self.model.stream(SYSTEM_PROMPT, messages, TOOL_SCHEMAS):
@@ -295,52 +302,59 @@ class _Nodes:
                     step.tokens += event.input_tokens + event.output_tokens
                     step.cost += event.cost_usd
         except BaseException as exc:  # failure, timeout or disconnect mid-call: the tokens may still count
-            if step.tokens == 0 and not isinstance(exc, ModelUnavailable):
-                await self._charge_estimate(ctx, messages, sum(len(p) for p in parts))
+            run.cost += step.cost
+            if step.tokens > 0:
+                actual = step.tokens
+            elif isinstance(exc, ModelUnavailable):
+                actual = 0  # no call was made: release the reservation
+            else:
+                usage = estimate_usage(SYSTEM_PROMPT, messages, TOOL_SCHEMAS, sum(len(p) for p in parts))
+                actual = usage["input_tokens"] + usage["output_tokens"]
+                log.info("turn session=%s settles an estimate of %d tokens (broken call)", ctx.session_id, actual)
+            await self._settle_quietly(ctx, reserved, actual)
             raise
         step.text = "".join(parts)
         return step
 
-    async def _charge_estimate(self, ctx: ToolContext, messages: list[dict[str, Any]], output_chars: int) -> None:
-        usage = estimate_usage(SYSTEM_PROMPT, messages, TOOL_SCHEMAS, output_chars)
-        tokens = usage["input_tokens"] + usage["output_tokens"]
+    async def _settle_quietly(self, ctx: ToolContext, reserved: int, actual: int) -> None:
+        """Settle after a failed call; the turn is already failing, so Redis trouble is only logged."""
         try:  # shielded: a cancelled turn still records what it may have used
             await asyncio.shield(
-                charge_tokens(self.redis, ctx.session_id, tokens, self.settings.token_budget, self.prefix)
-            )
-            log.info(
-                "turn session=%s charged an estimate of %d tokens after a broken model call", ctx.session_id, tokens
+                settle_tokens(self.redis, ctx.session_id, reserved, actual, self.settings.token_budget, self.prefix)
             )
         except GuardrailUnavailable:
-            log.error("turn session=%s could not charge the token estimate (Redis unavailable)", ctx.session_id)
+            log.error("turn session=%s could not settle the token reservation (Redis unavailable)", ctx.session_id)
 
-    async def _reserve(self, ctx: ToolContext, messages: list[dict[str, Any]], run: _Run) -> Update | None:
-        """Before every model call: refuse if this call could take the session past the budget (its estimated input
-        plus the output cap). A soft ceiling: if the real input is larger than the estimate (~3 chars per token, no
-        tool-use overhead, not measured live), the crossing call overshoots by its excess and the after-call charge
-        stops the turn. The check is not atomic, so two concurrent turns on one session can each overshoot once."""
+    async def _reserve(self, ctx: ToolContext, messages: list[dict[str, Any]], run: _Run) -> int | Update:
+        """Before every model call: atomically reserve this call's estimated input plus its output cap (one Lua script,
+        so concurrent turns of one session cannot both use the same headroom). Returns the reserved tokens, or the
+        refusal update if it does not fit or the session's latch is set. If the real input is larger than the estimate
+        (~3 chars per token, not measured live), the crossing call overshoots by its excess, the settle sets the
+        latch and the session stays refused."""
         need = estimate_usage(SYSTEM_PROMPT, messages, TOOL_SCHEMAS, 0)["input_tokens"] + MAX_TOKENS
         try:
-            budget = await budget_state(self.redis, ctx.session_id, self.settings.token_budget, self.prefix)
+            held = await reserve_tokens(self.redis, ctx.session_id, need, self.settings.token_budget, self.prefix)
         except GuardrailUnavailable:
             refusal = _refuse("guardrail_unavailable", "error")
         else:
-            if budget.used + need <= self.settings.token_budget:
-                return None
+            if held.granted:
+                return held.tokens
             log.info("turn session=%s refused: next call could pass the token budget", ctx.session_id)
             refusal = _refuse("token_budget", "refused")
         run.events.extend(refusal.pop("events"))
         return run.update(**refusal)
 
-    async def _charge(self, ctx: ToolContext, tokens: int, run: _Run) -> Update | None:
-        if tokens <= 0:
-            return None
+    async def _settle(self, ctx: ToolContext, reserved: int, tokens: int, run: _Run) -> Update | None:
         try:
-            budget = await charge_tokens(self.redis, ctx.session_id, tokens, self.settings.token_budget, self.prefix)
+            budget = await asyncio.shield(
+                settle_tokens(self.redis, ctx.session_id, reserved, tokens, self.settings.token_budget, self.prefix)
+            )
         except GuardrailUnavailable:
             refusal = _refuse("guardrail_unavailable", "error")
         else:
-            if not budget.exceeded:
+            # Only THIS call's overshoot stops the turn here. A latch set by a concurrent turn refuses this turn's
+            # next reservation instead, so an answer already paid for is not thrown away.
+            if budget.used <= self.settings.token_budget:
                 return None
             refusal = _refuse("token_budget", "refused")
         run.events.extend(refusal.pop("events"))

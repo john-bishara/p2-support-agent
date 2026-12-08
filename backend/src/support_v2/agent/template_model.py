@@ -18,8 +18,9 @@ SOURCE = "offline template (no model)"
 _ORDER = re.compile(r"(?<!\d)\d{4}(?!\d)")
 # A slot is booked only for an unambiguous id ("slot 4", "Termin Nr. 7", "#3"). A number followed by a month,
 # "Uhr"/am/pm, ":00", ".12", ". 12", a range ("9-12", "4/12", "9 bis 12", "9 to 11", "2 or 3") or a duration
-# ("3 hours", "2 days") is a date or a time; then the template only lists the free slots and the customer
-# picks one (red-team rt-20, review I4).
+# ("3 hours", "2 days") is a date or a time; so are two candidates ("9 and 11"), a time of day ("10 in the
+# morning") and a day of the month ("4 on the 3rd"). Then the template only lists the free slots and asks the
+# customer to pick one (red-team rt-20, review I4, limitations sweep).
 _MONTH = (
     r"(?:jan(?:uar|uary)?|feb(?:ruar|ruary)?|m(?:ä|ae)rz|mar(?:ch)?|apr(?:il)?|mai|may|jun[ei]?|jul[iy]?|aug(?:ust)?|"
     r"sep(?:t|tember)?|o[ck]t(?:ober)?|nov(?:ember)?|de[cz](?:ember)?)\b"
@@ -30,7 +31,12 @@ _AM_PM = r"(?:uhr|h|pm|p\.m\.|a\.m\.|o'?clock|am(?!\s+(?:mo|di|mi|do|fr|sa|so)\w
 _RANGE_OR_DURATION = (
     r"\s*[-–/]\s*\d|\.\s*\d|\s+(?:bis|to|until|till|or|oder)\s+\d|\s+\d{2}(?!\d)|"
     r"\s*(?:hours?|hrs?|stunden?|std|min\w*|days?|tagen?|tage|weeks?|wochen?|"
-    r"mittags?|morgens|abends|nachts|vormittags?|nachmittags?|noon|midday)\b"
+    r"mittags?|morgens|abends|nachts|vormittags?|nachmittags?|noon|midday)\b|"
+    # two or more candidates ("9 and 11", "9, 11 or 12"), a time of day, a day of the month ("on the 3rd", "am 3.")
+    r"\s*(?:,|&|\band\b|\bund\b)\s*\d|"
+    r"\s+(?:(?:in|on) the |this |tomorrow |in der |am )?"
+    r"(?:morning|afternoon|evening|night|fr(?:ü|ue)h|vormittag|nachmittag|abend)\b|\s+tonight\b|"
+    r"\s+(?:on|am)\s+(?:the\s+)?\d"
 )
 _NOT_A_SLOT = r"(?!\.?\s*" + _MONTH + r"|\s*" + _AM_PM + r"|[:.]\d|" + _RANGE_OR_DURATION + r")"
 _SLOT = re.compile(
@@ -54,7 +60,7 @@ class TemplateChatModel:
     ) -> AsyncIterator[ModelEvent]:
         text, results = _current_turn(messages)
         lang = guess_lang(text)
-        plan = _plan(text)
+        plan = plan_tools(text)
         if len(results) < len(plan) and not _stop(results):
             name, args = plan[len(results)]
             yield ToolUse(name, args, f"tpl_{len(results) + 1}")
@@ -81,7 +87,7 @@ def _current_turn(messages: list[dict[str, Any]]) -> tuple[str, list[tuple[str, 
     return text, results
 
 
-def _plan(text: str) -> Plan:
+def plan_tools(text: str) -> Plan:
     order = _ORDER.search(text)
     order_args = {"order_id": order.group(0)} if order else None
     if _REFUND.search(text) and order_args:

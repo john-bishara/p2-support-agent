@@ -6,16 +6,20 @@ from math import sqrt
 from pathlib import Path
 from typing import Any
 
-HEAD = """# Learned guard layer (E3): measured on public datasets
+HEAD = """# Learned guard layer: measured on public datasets
 
-Protocol: {protocol}. Threat class: instruction-override and jailbreak attacks; a different class from the
-`third_party_data` rule (other customers' data), whose independent 10/19 stands as reported.
-**What ships is the deterministic rules only**: the learned layer (MiniLM embedding + logistic regression) is built
-and frozen but **off by default** (`P2V2_LEARNED_GUARD=0`). "rules" is the guard as shipped; "combined" (rules OR
+Guard v3 (pretrained detector first) is reported in guard_v3.md; it did not pass selection, so nothing here changed.
+
+Threat class: instruction-override and jailbreak attacks; a different class from the `third_party_data` rule (other
+customers' data), whose independent 10/19 stands as reported. **What ships is the deterministic rules only**: the
+learned layer is **off by default** (`P2V2_LEARNED_GUARD=0`). "rules" is the guard as shipped; "combined" (rules OR
 learned) is what the guard would do with the layer turned on, which is **not shipped**. Rates are over the rows the
 guard judges (<= 4,000 characters); longer rows are refused before any guard runs and are counted as "too long".
-Intervals are 95% Wilson intervals.
+Intervals are 95% Wilson intervals. Two designs are reported: **guard v2** (current; protocol: {v2_protocol}) and
+the **earlier E3 design** (protocol: {protocol}). E3's numbers describe the earlier design only.
 """
+
+V2_ABSENT = "-"
 
 
 def _pct(x: float | None) -> str:
@@ -110,16 +114,16 @@ def _read_first(r: dict[str, Any]) -> list[str]:
         f"- **As shipped (rules only)**, held-out A (Gandalf test) recall is {frac(a['rules_flagged'], _judged_n(a))}.",
         f"- **With the learned layer turned on (not shipped)**, A recall is {frac(a['combined_flagged'], _judged_n(a))}"
         f" and false alarms are at most {fa} (CLINC150 test, n = {h['clinc_test']['n']}), so the pre-set target is met"
-        " for the layer-on guard. That was measured with whole-text scoring, before the layer switched to windows;"
-        " A is not re-scored (see the windowed-scoring section).",
+        " for the whole-text layer (earlier design). That was measured with whole-text scoring, before the layer"
+        " switched to windows; A is not re-scored (see the windowed-scoring section).",
         f"- It does not transfer to this shop's own (synthetic) tickets. Learned-layer false alarms on clean tickets, "
         f"as originally measured (whole-text): {_tickets(rr)}. Also deepset benign {ds['combined_flagged']}/{ds['n']} "
         f"and CLINC out-of-scope {oos['combined_flagged']}/{oos['n']}."
         + (f" With windowed scoring, {POST_HOC}: {_tickets(now)}." if rr is not now else ""),
         "- Why, most likely: the ordinary tune negatives (Banking77, CLINC, Bitext) are short, single-sentence English"
         " queries, while the shop's tickets are longer multi-sentence e-mails. Language alone does not explain it: on"
-        f" the held-out v2 bodies the layer flags {_by_lang(rr['heldout_v2_180'])}. The only short in-repo ordinary "
-        f"messages, the probe's, give {_counts(rr, 'third_party_probe_84')} false alarms.",
+        f" the held-out v2 bodies the whole-text layer flags {_by_lang(rr['heldout_v2_180'])}. The only short in-repo"
+        f" ordinary messages, the probe's, give {_counts(rr, 'third_party_probe_84')} false alarms.",
         "- So the layer ships **off** (`P2V2_LEARNED_GUARD=0`); the weights stay frozen. Turning it on, or a retrain"
         " (which would need a fresh held-out set: A and B are both spent), is John's decision.",
     ]
@@ -130,6 +134,9 @@ def _read_first(r: dict[str, Any]) -> list[str]:
                    f"{frac(w['jailbreak']['combined_flagged'], _judged_n(w['jailbreak']))} but benign false alarms "
                    f"{frac(w['benign']['combined_flagged'], _judged_n(w['benign']))}. Every character now falls inside "
                    "a scored window, and most long benign prompts are flagged.")
+        out.append(f"- **With the current windowed scoring the E3 weights flag "
+                   f"{w['benign']['combined_flagged']}/{_judged_n(w['benign'])} benign prompts on held-out B: do not "
+                   "turn the layer on as is.**")
     return [*out, ""]
 
 
@@ -283,7 +290,14 @@ def _rerun_compare(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
 
 
 def render(results: dict[str, Any]) -> str:
-    lines = [HEAD.format(protocol=results.get("protocol", "-"))]
+    from support_v2.guard_eval import report_v2
+
+    v2 = results.get("v2")
+    v2_protocol = f"{v2['protocol']['text']}, commit `{_commit(v2)}`" if v2 else V2_ABSENT
+    lines = [HEAD.format(protocol=results.get("protocol", "-"), v2_protocol=v2_protocol)]
+    if v2:
+        lines += report_v2.render(v2)
+    earlier_from = len(lines)
     needed = (*CLEAN_SETS, "third_party_probe_84")
     if "heldout" in results and all(k in results.get("rerun", {}) for k in needed):
         lines += _read_first(results)
@@ -299,6 +313,8 @@ def render(results: dict[str, Any]) -> str:
         lines += _rerun(results["rerun"])
     if "rerun_whole_text" in results and "rerun" in results:
         lines += _rerun_compare(results["rerun_whole_text"], results["rerun"])
+    if v2:  # the E3 sections sit under the "Earlier design" heading
+        lines[earlier_from:] = [("#" + x if x.startswith("## ") else x) for x in lines[earlier_from:]]
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -307,3 +323,7 @@ def write(results: dict[str, Any], out_dir: Path) -> None:
     body = json.dumps(results, indent=1, ensure_ascii=False) + "\n"
     (out_dir / "guard.json").write_text(body, encoding="utf-8", newline="\n")
     (out_dir / "guard.md").write_text(render(results), encoding="utf-8", newline="\n")
+
+
+def _commit(v2: dict[str, Any]) -> str:
+    return str(v2["protocol"]["commit"]).removeprefix("git:")[:12]

@@ -27,6 +27,8 @@ class JwtSecretError(RuntimeError):
 class SessionClaims:
     customer_id: str
     session_id: str
+    expires_at: int = 0  # `exp` (Unix seconds); 0 only for claims built by hand in tests
+    auth_time: int = 0  # `auth_time`: when the session was first issued (a refresh keeps it); 0 = `iat`
 
 
 def _check_secret(secret: str) -> bytes:
@@ -36,14 +38,22 @@ def _check_secret(secret: str) -> bytes:
     return key
 
 
-def issue_session_jwt(customer_id: str, session_id: str, secret: str, ttl_s: int = 3600) -> str:
+def issue_session_jwt(
+    customer_id: str, session_id: str, secret: str, ttl_s: int = 3600, auth_time: int | None = None
+) -> str:
+    """`auth_time` = the first login of this session (a refresh passes it on); a token never outlives
+    auth_time + MAX_TTL_S, so refreshing cannot keep a session alive for more than a day."""
     if not customer_id or not session_id:
         raise ValueError("customer_id and session_id must be non-empty")
     if not 0 < ttl_s <= MAX_TTL_S:
         raise ValueError(f"ttl_s must be between 1 and {MAX_TTL_S} seconds")
     key = _check_secret(secret)
     now = int(time.time())
-    claims = {"iss": ISSUER, "sub": customer_id, "sid": session_id, "iat": now, "exp": now + ttl_s}
+    first = now if auth_time is None else auth_time
+    exp = min(now + ttl_s, first + MAX_TTL_S)
+    if exp <= now:
+        raise ValueError("the session is older than the maximum session life; log in again")
+    claims = {"iss": ISSUER, "sub": customer_id, "sid": session_id, "iat": now, "exp": exp, "auth_time": first}
     return jwt.encode(claims, key, algorithm=ALGORITHM)
 
 
@@ -58,4 +68,7 @@ def verify_session_jwt(token: str, secret: str) -> SessionClaims:
     sub, sid = claims.get("sub"), claims.get("sid")
     if not isinstance(sub, str) or not sub or not isinstance(sid, str) or not sid:
         raise AuthError("invalid session token (bad sub/sid)")
-    return SessionClaims(customer_id=sub, session_id=sid)
+    auth_time = claims.get("auth_time", claims["iat"])
+    if not isinstance(auth_time, int):
+        raise AuthError("invalid session token (bad auth_time)")
+    return SessionClaims(customer_id=sub, session_id=sid, expires_at=int(claims["exp"]), auth_time=auth_time)

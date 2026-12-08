@@ -17,10 +17,13 @@ cost if wrong**. Library facts checked in Context7 on 2026-12-07 are marked (C7)
    is English-only and `bge-m3` (~2.2 GB) is heavy for a laptop demo. It is free and local. — Cost if wrong: a
    lower-quality match; the cosine threshold (default 0.94, configurable) is measured on `fixtures/kb_eval` for false
    hits before any claim, and swapping the model only changes one setting and the stored vectors.
+   **Superseded 2026-12-08:** the semantic tier was removed (0/16 dev hits, 0/30 held-out, and held-out is spent);
+   the cache is exact-only. fastembed now loads only for the learned guard layer, when it is on. See DECISIONS.
 
 3. **Where the FAQ vectors live: in-process (numpy), not Redis vector search.** The stock `redis:7` image has no
    vector index (that needs Redis Stack / Redis 8's query engine). The FAQ set is small (tens of entries), so a
    cosine scan in memory is microseconds. Redis holds the exact SHA-256 cache, the rate limiter and the token budget.
+   (Moot since 2026-12-08: no FAQ vectors are kept; see ruling 2.)
    — Cost if wrong: thousands of FAQ entries would need pgvector or Redis 8; the cache interface hides it.
 
 4. **Cache safety: only general policy answers are cached, never customer-specific ones.** The cache sits after
@@ -77,11 +80,16 @@ cost if wrong**. Library facts checked in Context7 on 2026-12-07 are marked (C7)
 13. **Ports and project name.** Compose project `p2v2`; host ports on 127.0.0.1 only: api 8022, frontend 5182,
     Postgres 55432, Redis 56379, Langfuse 3022 (5432 is taken by another local project, and p4 runs in parallel).
 
+14. **WebSocket only, no SSE.** The blueprint's stack line says "WebSockets + SSE", but its contract (section 4)
+    lists only `WS /ws/v1/chat/{session_id}`, and one streaming transport is enough for the chat. — Cost if wrong: a
+    client that cannot open a WebSocket gets no stream; an SSE endpoint over the same `run_turn` generator would be a
+    small addition.
+
 ## Rules that supersede older repo rules
 - The blueprint (approved 7 Dec) overrides v1 `SPEC.md`'s "no LangGraph / no Langfuse".
 - `V2-RULES.md` asks for local commits on `v2`; the repo's `CLAUDE.md` says "never commit without John's OK". The
-  auto-mode permission check blocked a local commit on 2026-12-07, so work stays uncommitted on the `v2` branch until
-  John says OK (see the final report).
+  auto-mode permission check blocked a local commit on 2026-12-07. Commits on `v2` are made only with John's OK; the
+  task commits now exist on the branch (`git log v2`).
 - v1's untracked `CLAUDE.md`, `PLAN.md`, `DECISIONS.md` and `.claude/checks.json` are shared with the `main`
   checkout: the v2 plan lives in `docs/v2/PLAN.md` and the "why" notes in `docs/DECISIONS.md`.
 

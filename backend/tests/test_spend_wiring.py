@@ -278,3 +278,53 @@ async def test_a_refused_chat_model_does_not_retry_the_ledger(tmp_path: Path) ->
         with pytest.raises(ModelUnavailable, match="lifetime"):
             _ = [e async for e in model.stream("S", [{"role": "user", "content": "hi"}], [])]
     assert sum(r["status"] == "refused" for r in led.load()["runs"]) == 1
+
+
+# ---- limitations sweep: live housekeeping (T9 review M7b, M7c) ----
+
+
+def test_each_live_run_records_its_answers_in_a_directory_of_its_own(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A later offline replay of one live run must never mix in answers from an earlier run (M7b)."""
+    made: list[Path] = []
+
+    class _Recorder:
+        def __init__(self, settings: Any, record_dir: Path, max_tokens: int) -> None:
+            made.append(record_dir)
+
+    monkeypatch.setattr(live, "AnthropicLLM", _Recorder)
+    first = _ledger(tmp_path).start_run("bench", estimate_usd=0.0, max_cost_usd=0.5, johns_ok=True)
+    second = _ledger(tmp_path).start_run("bench", estimate_usd=0.0, max_cost_usd=0.5, johns_ok=True)
+    for budget in (first, second):
+        live.llm_factory(budget)(SimpleNamespace(live_model="m"), "live/pipeline/heldout")
+    assert made[0] != made[1]
+    assert made[0] == live.LIVE_DIR / f"entry-{first.entry_id}" / "live/pipeline/heldout"
+
+
+def test_a_live_run_of_some_sets_never_overwrites_the_full_live_report(tmp_path: Path) -> None:
+    """`--live --sets heldout` writes benchmarks_live_partial.*, like the offline benchmarks_partial (M7c)."""
+    run = _ledger(tmp_path).start_run("bench", estimate_usd=0.0, max_cost_usd=0.5, johns_ok=True)
+    assert live.write_live_report({}, run, tmp_path, lambda r, o, s: None, all_sets=False) == "benchmarks_live_partial"
+    assert live.write_live_report({}, run, tmp_path, lambda r, o, s: None, all_sets=True) == "benchmarks_live"
+
+
+async def test_a_transient_ledger_error_does_not_disable_live_chat(tmp_path: Path) -> None:
+    """Only a cap refusal is remembered. A lock or I/O error on the first message must not turn live chat off until
+    a restart (e1e2 review R6): the next message tries the ledger again."""
+    led = _ledger(tmp_path)
+    real_start = led.start_run
+    failures = iter([SpendRefused("spend ledger could not be updated (OSError)")])
+
+    def flaky_start(*args: Any, **kwargs: Any) -> Any:
+        for exc in failures:
+            raise exc
+        return real_start(*args, **kwargs)
+
+    led.start_run = flaky_start  # type: ignore[method-assign]
+    settings = Settings(jwt_secret=SECRET)
+    model = AnthropicChatModel(settings, client=_Client(), spend_file=tmp_path / "m.json", ledger=led)
+    with pytest.raises(ModelUnavailable, match="could not be updated"):
+        _ = [e async for e in model.stream("S", [{"role": "user", "content": "hi"}], [])]
+    events = [e async for e in model.stream("S", [{"role": "user", "content": "hi"}], [])]
+    assert events  # the second message was answered

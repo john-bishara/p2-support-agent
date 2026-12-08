@@ -4,7 +4,7 @@ An event row is stored BEFORE processing (`received`, due now). One attempt clai
 UPDATE, so the request's background task and the worker can never both run it), runs the channel's handler and ends:
 - `processed`: the reply is stored and the message text/phone are dropped from the stored payload;
 - `failed`: retried after 1, 4, 16, 64 s (the delay after attempt n is 4**(n-1) s);
-- `dead` after attempt 5 (MAX_ATTEMPTS): the payload is kept for a human.
+- `dead` after attempt 5 (MAX_ATTEMPTS): kept for a human, with the text PII-masked and the sender as a hash only.
 A claimed row gets a lease (`next_attempt_at` = now + LEASE_S): if the process dies mid-attempt, the worker picks the
 row up again when the lease runs out. A claim never starts a sixth attempt: a row whose last attempt died is buried as
 `dead` ("attempt_lost"). The final write is fenced on (status 'processing', attempts = n), so an attempt that outlived
@@ -13,6 +13,7 @@ handler ran, the turn runs again after the lease. Retry timing uses real time, n
 """
 
 import asyncio
+import hashlib
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
@@ -23,6 +24,8 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from support_v2.channels.turns import ChannelDeps
+from support_v2.core.limits import MAX_INPUT_CHARS
+from support_v2.core.pii_masker import mask_text
 from support_v2.db.models import WebhookEvent
 from support_v2.domain.audit import record
 from support_v2.domain.tx import SessionFactory, run_in_transaction
@@ -96,11 +99,13 @@ async def _bury(session: AsyncSession, event_id: int, now: datetime) -> bool:
         .where(WebhookEvent.id == event_id, WebhookEvent.status.in_(ACTIVE), WebhookEvent.next_attempt_at <= now)
         .where(WebhookEvent.attempts >= MAX_ATTEMPTS)
         .values(status="dead", next_attempt_at=None, last_error=func.coalesce(WebhookEvent.last_error, "attempt_lost"))
-        .returning(WebhookEvent.attempts)
+        .returning(WebhookEvent.attempts, WebhookEvent.payload)
     )
-    attempts = (await session.execute(stmt)).scalar_one_or_none()
-    if attempts is None:
+    row = (await session.execute(stmt)).one_or_none()
+    if row is None:
         return False
+    attempts, payload = row
+    await session.execute(update(WebhookEvent).where(WebhookEvent.id == event_id).values(payload=for_a_human(payload)))
     record(session, "webhook.attempt", event_id=event_id, attempt=attempts, result="dead", error="attempt_lost")
     return True
 
@@ -114,6 +119,7 @@ async def _finish(
         values |= {"reply_masked": result.reply, "payload": _redacted(payload)}
     elif attempts >= MAX_ATTEMPTS:
         status = "dead"
+        values["payload"] = for_a_human(payload)
     else:
         status = "failed"
         values["next_attempt_at"] = now + timedelta(seconds=RETRY_DELAYS_S[attempts - 1])
@@ -126,6 +132,17 @@ async def _finish(
         return "superseded"
     record(session, "webhook.attempt", event_id=event_id, attempt=attempts, result=status, error=result.error)
     return status
+
+
+def for_a_human(payload: dict[str, Any]) -> dict[str, Any]:
+    """A dead event is kept so a person can follow up, but not as raw personal data: the text is PII-masked (as in
+    `messages`) and the sender's number is replaced by a hash prefix (enough to match repeated failures)."""
+    out = {k: v for k, v in payload.items() if k not in ("from", "text")}
+    if "text" in payload:
+        out["text"] = mask_text(str(payload["text"])[:MAX_INPUT_CHARS], []).text
+    if "from" in payload:
+        out["sender_hash"] = hashlib.sha256(str(payload["from"]).encode()).hexdigest()[:20]
+    return out
 
 
 def _redacted(payload: dict[str, Any]) -> dict[str, Any]:

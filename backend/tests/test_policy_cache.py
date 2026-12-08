@@ -1,7 +1,6 @@
 import pytest
 import redis.asyncio as aioredis
 
-from support_v2.cache.embedder import HashEmbedder
 from support_v2.cache.faq import FaqEntry, load_faq
 from support_v2.cache.redis_policy_cache import PolicyCache, cacheable
 from support_v2.core.config import REPO_ROOT
@@ -35,7 +34,7 @@ FAQ = [
 
 @pytest.fixture
 def cache(redis_client, redis_prefix):
-    return PolicyCache(redis_client, HashEmbedder(), FAQ, threshold=0.9, prefix=redis_prefix)
+    return PolicyCache(redis_client, FAQ, prefix=redis_prefix)
 
 
 @pytest.mark.parametrize(
@@ -71,26 +70,22 @@ def test_not_cacheable_when_specific(text):
 
 async def test_exact_hit_on_same_masked_text(cache):
     q = "What is the return window?"
-    await cache.store_exact(q, FAQ[1])  # deliberately a different entry: exact beats semantic
+    await cache.store_exact(q, FAQ[1])  # deliberately a different entry: the stored FAQ id wins
     hit = await cache.lookup("  what IS the   return window? ", "en")
     assert hit is not None and hit.kind == "exact" and hit.faq_id == FAQ[1].id and hit.answer == FAQ[1].answer
 
 
 async def test_exact_key_includes_lang(cache, redis_client, redis_prefix):
     await cache.store_exact("Return window", FAQ[0])
-    hit = await cache.lookup("Return window", "de")
-    assert hit is None or hit.kind != "exact"
+    assert await cache.lookup("Return window", "de") is None
 
 
-async def test_order_text_never_touches_redis_or_embedder(redis_prefix):
+async def test_order_text_never_touches_redis(redis_prefix):
     class Boom:
-        def embed(self, texts):
-            raise AssertionError("embedder used")
-
         def __getattr__(self, name):
             raise AssertionError("redis used")
 
-    c = PolicyCache(Boom(), Boom(), FAQ, prefix=redis_prefix)  # type: ignore[arg-type]
+    c = PolicyCache(Boom(), FAQ, prefix=redis_prefix)  # type: ignore[arg-type]
     assert await c.lookup("Bestellung 1043 return window", "en") is None
 
 
@@ -99,19 +94,11 @@ async def test_cached_looking_order_question_gets_no_hit_even_if_stored_text_mat
     assert await cache.lookup("What is the return window for order 1043?", "en") is None
 
 
-async def test_semantic_hit_and_miss_with_hash_embedder(redis_client, redis_prefix):
-    c = PolicyCache(redis_client, HashEmbedder(), FAQ, threshold=0.6, prefix=redis_prefix)
-    hit = await c.lookup("Return window items within 30 days", "en")
-    assert hit is not None and hit.kind == "semantic" and hit.faq_id == FAQ[0].id and hit.score >= 0.6
-    assert await c.lookup("tent pole guarantee", "en") is None
-
-
-async def test_semantic_never_crosses_language(redis_client, redis_prefix):
-    c = PolicyCache(redis_client, HashEmbedder(), FAQ, threshold=0.5, prefix=redis_prefix)
-    hit = await c.lookup("Sie können Artikel innerhalb von 30 Tagen zurückgeben Rückgabefrist", "en")
-    assert hit is None or hit.faq_id.startswith("en/")
-    de = await c.lookup("Sie können Artikel innerhalb von 30 Tagen zurückgeben Rückgabefrist", "de")
-    assert de is not None and de.faq_id.startswith("de/")
+async def test_no_semantic_tier_a_paraphrase_is_a_miss(cache):
+    """The embedding tier was removed (0/46 hits at 0.94, held-out spent): only an exact repeat is a hit."""
+    await cache.store_exact("What is the return window?", FAQ[0])
+    assert await cache.lookup("How long is the return window?", "en") is None
+    assert not hasattr(cache, "semantic_lookup") and not hasattr(cache, "best_match")
 
 
 async def test_store_exact_ttl_and_key_layout(cache, redis_client, redis_prefix):
@@ -123,7 +110,7 @@ async def test_store_exact_ttl_and_key_layout(cache, redis_client, redis_prefix)
 
 async def test_redis_down_fails_closed():
     dead = aioredis.from_url("redis://127.0.0.1:1/0", socket_connect_timeout=0.5, socket_timeout=0.5)
-    c = PolicyCache(dead, HashEmbedder(), FAQ)
+    c = PolicyCache(dead, FAQ)
     with pytest.raises(GuardrailUnavailable, match="policy cache"):
         await c.lookup("What is the return window?", "en")
     await dead.aclose()
@@ -145,15 +132,4 @@ def test_not_cacheable_long_numbers_and_bare_amounts(text):
 async def test_corrupt_exact_value_is_a_miss(cache, redis_client, redis_prefix, raw):
     q = "What is the return window?"
     await redis_client.set(cache._key(q, "en"), raw)
-    hit = await cache.lookup(q, "en")  # falls through to semantic, never crashes
-    assert hit is None or hit.kind == "semantic"
-
-
-def test_index_texts_modes():
-    e = FAQ[0]
-    from support_v2.cache.redis_policy_cache import index_texts
-
-    assert index_texts(e, "heading") == ["Return window"]
-    assert index_texts(e, "heading_passage") == ["Return window You can return items within 30 days."]
-    two = FaqEntry("x", "en", "H", "First one. Second one.", "x")
-    assert index_texts(two, "sentences") == ["First one.", "Second one."]
+    assert await cache.lookup(q, "en") is None  # a miss, never a crash

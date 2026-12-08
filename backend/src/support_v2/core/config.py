@@ -5,12 +5,21 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from support_v2.core.jwt_auth import MIN_SECRET_BYTES
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
+
+# Secrets published in this repository (compose's dev fallback, .env.example's placeholder): anyone can forge session
+# JWTs with them, so P2V2_PUBLIC_DEPLOY=1 refuses them. test_config checks this list against both files.
+PUBLISHED_JWT_PLACEHOLDERS = frozenset(
+    {
+        "dev-only-change-me-not-a-real-secret-32b",  # pragma: allowlist secret
+        "change-me-to-a-random-string-of-at-least-32-bytes",  # pragma: allowlist secret
+    }
+)
 
 
 class MissingApiKeyError(RuntimeError):
@@ -35,14 +44,16 @@ class Settings(BaseSettings):
     # P2V2_SPEND_LEDGER_FILE / P2V2_SPEND_REPORT_FILE: the cumulative ledger of every paid run (support_v2.spend).
     spend_ledger_file: Path = REPO_ROOT / "data" / "spend" / "ledger.json"
     spend_report_file: Path = REPO_ROOT / "SPEND.md"
-    cache_cosine: float = 0.94
     rpm_limit: int = 20
     token_budget: int = 30000
     turn_deadline_s: float = 60.0  # P2V2_TURN_DEADLINE_S: whole model/tool loop of one chat turn
-    # P2V2_LEARNED_GUARD=1: the learned injection layer (E3) after the rules. It reuses the policy cache's MiniLM, so it
-    # adds no model or image size. OFF by default: on the synthetic shop tickets it flags 36/180 clean held-out v2
-    # bodies (docs/v2/eval/guard.md; 63/180 post hoc with windowed scoring). The turn's deadline clock starts before
-    # this layer, so its time counts inside P2V2_TURN_DEADLINE_S; its call times out after
+    # P2V2_LEARNED_GUARD=1: the learned injection layer (E3) after the rules. It loads its own MiniLM (about 0.22 GB,
+    # downloaded on first start; nothing else uses it since the semantic cache was removed). OFF by default: on the
+    # synthetic shop tickets it flags 36/180 clean held-out v2 bodies (docs/v2/eval/guard.md; 63/180 post hoc with
+    # windowed scoring). With the current windowed scoring it flags
+    # 224/255 = 0.88 benign prompts on held-out B: do not turn it on as is. Guard v2 (a retrain) failed a dev gate,
+    # so its production bar was never measured and nothing was frozen (guard.md). The turn's deadline clock starts
+    # before this layer, so its time counts inside P2V2_TURN_DEADLINE_S; its call times out after
     # P2V2_LEARNED_GUARD_TIMEOUT_S or at the turn deadline, whichever comes first. A timeout or error refuses the turn
     # (fail closed).
     learned_guard: bool = False
@@ -54,6 +65,9 @@ class Settings(BaseSettings):
     demo_login: bool = False  # P2V2_DEMO_LOGIN=1: POST /api/v1/sessions/demo issues JWTs for synthetic customers
     whatsapp_app_secret: str | None = None  # P2V2_WHATSAPP_APP_SECRET; unset = the webhook answers 503 (fail closed)
     approval_outbox_dir: Path = REPO_ROOT / "data" / "approval_outbox"  # simulated admin e-mail
+    # P2V2_PUBLIC_DEPLOY=1: the host is reachable by others. Start-up then refuses the demo login, the published
+    # placeholder JWT secrets, and an admin token or WhatsApp app secret shorter than 32 bytes.
+    public_deploy: bool = False
 
     @field_validator("jwt_secret")
     @classmethod
@@ -65,6 +79,20 @@ class Settings(BaseSettings):
                 'make one with: python -c "import secrets; print(secrets.token_hex(32))"'
             )
         return value
+
+    @model_validator(mode="after")
+    def _safe_for_a_public_host(self) -> "Settings":
+        if not self.public_deploy:
+            return self
+        if self.demo_login:
+            raise ValueError("P2V2_PUBLIC_DEPLOY=1 refuses P2V2_DEMO_LOGIN=1 (it issues tokens for any demo customer)")
+        if self.jwt_secret in PUBLISHED_JWT_PLACEHOLDERS:
+            raise ValueError("P2V2_PUBLIC_DEPLOY=1 refuses a published placeholder P2V2_JWT_SECRET: set a random one")
+        secrets = (("P2V2_ADMIN_TOKEN", self.admin_token), ("P2V2_WHATSAPP_APP_SECRET", self.whatsapp_app_secret))
+        for name, value in secrets:
+            if value is not None and len(value.encode()) < MIN_SECRET_BYTES:
+                raise ValueError(f"{name} must be at least {MIN_SECRET_BYTES} bytes when P2V2_PUBLIC_DEPLOY=1")
+        return self
 
     def learned_guard_effective_timeout_s(self) -> float:
         return min(self.learned_guard_timeout_s, self.turn_deadline_s)

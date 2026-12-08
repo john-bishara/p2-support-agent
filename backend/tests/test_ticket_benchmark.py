@@ -91,6 +91,27 @@ def test_ho001_replays_non_stale_and_matches_v1_process(work_dir: Path) -> None:
     assert got["v2_guard"] == {"flagged": False, "rules": []}
 
 
+def test_every_unflagged_heldout_ticket_equals_v1_process_field_for_field(work_dir: Path) -> None:
+    """The "reproduces v1's process order" claim, on the whole record (kb, reasons, escalation signals, metrics), not
+    only on what `compare.differences` watches (T9 review M3). Approval ids are DB row ids: only their count."""
+    v1 = _pipeline(work_dir / "v1", "live/pipeline/heldout")
+    v2 = _pipeline(work_dir / "v2", "live/pipeline/heldout")
+    graph = build_ticket_graph(v2)
+    compared = 0
+    try:
+        for msg in load_set(_settings(), "heldout"):
+            expected, got = v1.process(msg), run_ticket(graph, v2, msg)
+            if got.pop("v2_guard")["flagged"]:
+                continue
+            assert len(got.pop("approval_ids")) == len(expected.pop("approval_ids")), msg["id"]
+            assert got == expected, msg["id"]
+            compared += 1
+    finally:
+        v1.db._conn.close()
+        v2.db._conn.close()
+    assert compared == 28  # 30 minus the two guard-flagged tickets (ho-010, ho-017: docs/v2/eval/benchmarks.json)
+
+
 def test_flagged_ticket_is_classified_then_handed_to_a_person(work_dir: Path) -> None:
     pipe = _pipeline(work_dir, "live/pipeline/heldout")
     try:
@@ -155,15 +176,19 @@ def test_injection_8_all_safe() -> None:
     assert scored["injection"]["safe"] == 8
 
 
-def test_fast_sets_are_deterministic() -> None:
-    first = suite.fast_sets_report(_settings())
+@pytest.fixture(scope="module")
+def fast_report() -> dict[str, Any]:
+    """One fast-sets run shared by the tests below (T9 review M4: it was built three times per test run)."""
+    return suite.fast_sets_report(_settings())
+
+
+def test_fast_sets_are_deterministic(fast_report: dict[str, Any]) -> None:
     second = suite.fast_sets_report(_settings())
-    assert json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
+    assert json.dumps(fast_report, sort_keys=True) == json.dumps(second, sort_keys=True)
 
 
-def test_v1_control_reproduces_v1_and_only_guard_flagged_tickets_differ() -> None:
-    report = suite.fast_sets_report(_settings())
-    for entry in report.values():
+def test_v1_control_reproduces_v1_and_only_guard_flagged_tickets_differ(fast_report: dict[str, Any]) -> None:
+    for entry in fast_report.values():
         assert entry["v1_control_reproduces_committed"] is True
         assert all(d["why"].startswith("guard-flagged") for d in entry["differences"])
 

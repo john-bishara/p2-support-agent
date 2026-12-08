@@ -44,3 +44,11 @@ def test_amount_is_the_full_order_amount() -> None:
 def test_cap_and_window_are_parameters() -> None:
     view = order(8900, date(2026, 11, 1))
     assert evaluate_refund(view, TODAY, cap_cents=10000, window_days=30).kind == "standard"
+
+
+def test_a_delivery_date_after_today_goes_to_a_human() -> None:
+    """A future delivery date is a data error (age < 0): it must not pass as "within the window"."""
+    decision = evaluate_refund(order(4000, date(2026, 12, 2)), TODAY)
+    assert decision.kind == "needs_approval"
+    assert "after today" in decision.reason
+    assert evaluate_refund(order(4000, TODAY), TODAY).kind == "standard"  # delivered today is still age 0

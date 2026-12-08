@@ -2,9 +2,12 @@
 
 standard -> ledger 'approved'; needs_approval -> ledger 'pending_approval' + single-use token (same transaction);
 refused -> no ledger row. At most ONE active (approved or pending) refund per order: a request with another key
-gets the existing row back. The order row is locked FOR UPDATE, so concurrent requests for one order run one at a
-time; the unique (order_id, idempotency_key) constraint and the partial unique index on active rows (migration 0002)
-are the DB backstop, used through ON CONFLICT DO NOTHING.
+gets the existing row back. After a REJECTED refund, a new request on that order (a new session, so a new key) is never
+auto-approved and never blocked for good: if the rules would grant it at all, it goes to the human-approval path
+(pending + token), and the reviewer sees the earlier rejection (approvals list, audit row). A rules refusal still wins.
+A same-key repeat gets the rejected row back ("already exists"). The order row is locked FOR UPDATE, so
+concurrent requests for one order run one at a time; the unique (order_id, idempotency_key) constraint and the
+partial unique index on active rows (migration 0002) are the DB backstop, used through ON CONFLICT DO NOTHING.
 """
 
 from dataclasses import dataclass, field
@@ -17,7 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from support_v2.db.models import Order, RefundLedger
 from support_v2.domain.approval_tokens import issue_token
-from support_v2.domain.audit import record
+from support_v2.domain.audit import AuditValue, record
 from support_v2.domain.refund_rules import OrderView, evaluate_refund
 from support_v2.domain.tx import SessionFactory, run_in_transaction
 
@@ -38,6 +41,7 @@ class RefundOutcome:
     # plaintext, only on the request that created it; the caller decides who sees it. Kept out of repr/logs.
     approval_token: str | None = field(repr=False)
     reason: str = ""
+    prior_rejected: int | None = None  # the latest rejected refund on this order, when this request escalated
 
 
 def order_view(order: Order) -> OrderView:
@@ -64,7 +68,10 @@ async def _request(
     session: AsyncSession, customer_id: str, order_id: str, key: str, today: date, now: datetime
 ) -> RefundOutcome:
     outcome = await _decide(session, customer_id, order_id, key, today, now)
-    record(session, "refund.request", order_id=order_id, ledger_id=outcome.ledger_id, result=outcome.status)
+    detail: dict[str, AuditValue] = {"order_id": order_id, "ledger_id": outcome.ledger_id, "result": outcome.status}
+    if outcome.prior_rejected is not None:
+        detail["prior_rejected"] = outcome.prior_rejected
+    record(session, "refund.request", **detail)
     return outcome
 
 
@@ -81,12 +88,18 @@ async def _decide(
     decision = evaluate_refund(order_view(order), today)
     if decision.kind == "refused":
         return RefundOutcome("refused", None, None, decision.reason)
-    status: RefundStatus = "approved" if decision.kind == "standard" else "pending_approval"
+    rejected = await _latest_rejected(session, order_id)
+    status: RefundStatus = "approved" if decision.kind == "standard" and rejected is None else "pending_approval"
     ledger_id = await _insert_ledger(session, order_id, key, decision.amount_cents, status)
     if ledger_id is None:  # hit a unique backstop (the order lock normally prevents this)
         return await _conflicting_row(session, order_id, key)
     token = await issue_token(session, ledger_id, now) if status == "pending_approval" else None
-    return RefundOutcome(status, ledger_id, token, decision.reason)
+    reason = decision.reason if rejected is None else prior_rejection_reason(rejected)
+    return RefundOutcome(status, ledger_id, token, reason, prior_rejected=rejected)
+
+
+def prior_rejection_reason(rejected_id: int) -> str:
+    return f"an earlier refund for this order was rejected (refund {rejected_id}): a person decides"
 
 
 async def _find_by_key(session: AsyncSession, order_id: str, key: str) -> RefundOutcome | None:
@@ -97,6 +110,16 @@ async def _find_by_key(session: AsyncSession, order_id: str, key: str) -> Refund
 async def _find_active(session: AsyncSession, order_id: str) -> RefundOutcome | None:
     stmt = select(RefundLedger).where(RefundLedger.order_id == order_id, RefundLedger.status.in_(ACTIVE_STATUSES))
     return _outcome((await session.execute(stmt)).scalar_one_or_none(), ALREADY_EXISTS)
+
+
+async def _latest_rejected(session: AsyncSession, order_id: str) -> int | None:
+    stmt = (
+        select(RefundLedger.id)
+        .where(RefundLedger.order_id == order_id, RefundLedger.status == "rejected")
+        .order_by(RefundLedger.id.desc())
+        .limit(1)
+    )
+    return (await session.execute(stmt)).scalar_one_or_none()
 
 
 def _outcome(row: RefundLedger | None, reason: str) -> RefundOutcome | None:
