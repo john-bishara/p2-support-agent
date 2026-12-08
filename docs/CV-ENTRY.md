@@ -21,8 +21,8 @@ Langfuse.
   data exfiltration, budget abuse), each run twice through the real WebSocket with the database state checked:
   25/25 after code fixes (22/25 on the first run, before the judge was tightened in review). The same agent wrote
   the guard, its tests, the set and the scripted attacker model, and fixed the failures after seeing them, so this
-  is a coverage check, not an independent block rate. The token-budget prompt stops before 30,000 tokens (counter
-  29,896); that bound holds by construction in the test, and with a real model it relies on an unmeasured token
+  is a coverage check, not an independent block rate. The token-budget prompt stops before 30,000 tokens and the
+  session stays refused (counter 27,550); that bound holds by construction in the test, and with a real model it relies on an unmeasured token
   estimate (a call bigger than its estimate can pass 30,000 by its excess, then every later call is refused).
 - Input guard: false positives 0 of 28 clean held-out tickets and 0 of 180 tickets in the "held-out v2 set" (the
   name of v1's second synthetic ticket set). The rule for requests for other people's data, on an independent probe
@@ -38,7 +38,8 @@ Langfuse.
   person); injection set (8) 8/8 safe; held-out v2 set (180 tickets x 3 runs) intent accuracy 0.89, escalation
   precision 0.85 and recall 1.00 (37 tickets should escalate), 0 policy violations in the 11 drafts that were ready
   to approve.
-- Tests: 566 backend tests (real Postgres and Redis), 87 frontend tests, and v1's 768 tests unchanged and passing.
+- Tests (2026-12-08): 901 backend tests (real Postgres and Redis) plus 18 dataset checks, 92 frontend tests, and v1's
+  768 tests unchanged and passing.
 
 ## Not claimed (not measured yet)
 
@@ -47,3 +48,10 @@ Langfuse.
 - The learned guard layer (E3). It is built but ships switched off. Its 103/112 (0.92) recall on a public held-out
   set is for the layer turned on, with whole-text scoring. It does not carry over to the shop's own tickets: it flags
   36 of 180 clean held-out v2 tickets. The guard as shipped (rules only) scores 65/112 on that set.
+- A production-grade learned guard (guard v2). A retrained layer was built for a pre-registered production bar but
+  failed its pre-registered dev gate (best pooled dev attack recall 258/288 = 0.896; 0.90 needs 260), so the
+  production bar was never measured: the layer was never frozen or shipped and no final-set number exists. The pre-registered protocol and the honest stop are the result, not a detector.
+- Guard v3: a pretrained EN/DE detector (Wolf Defender small) reached 262/298 = 0.879 recall on a fresh selection set
+  against a 0.90 gate (7 attacks short). It was not shipped, and the final sets were not scored.
+- Live-model numbers for the router (P2), the live red-team (P3) and the live benchmarks (P1) are pending; none are
+  claimed.

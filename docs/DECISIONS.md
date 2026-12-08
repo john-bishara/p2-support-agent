@@ -62,7 +62,9 @@ tasks must take a key prefix/namespace argument so tests can pass `redis_prefix`
 ## One active refund per order (Task 3 review)
 Controller ruling: an order has at most one refund that is `approved` or `pending_approval`. A request with a
 different idempotency key gets the existing row back (`approval_token=None`, reason "refund already exists for
-order"); a new refund is possible only after the old one is `rejected`. Enforced twice: in code (under the order row
+order"); a new refund is possible only after the old one is `rejected`, and since 2026-12-08 (sweep fix round 1;
+a controller ruling, pending John's confirmation) that new refund always waits for a human (`pending_approval`), never auto-approved, with the earlier
+rejection shown to the reviewer; see "Limitations sweep (2026-12-08)", A15. Enforced twice: in code (under the order row
 lock, after the key lookup misses) and in the DB by the partial unique index
 `uq_refund_one_active_per_order ON refund_ledger(order_id) WHERE status <> 'rejected'` (migration 0002). The insert
 uses `ON CONFLICT DO NOTHING` without a target so either unique backstop yields "re-read the row"; if no conflicting
@@ -96,6 +98,8 @@ call, so junk cannot reach Postgres. Tokens are never logged or echoed. `Outcome
 refund state before retrying" (the commit may have happened); `DatabaseBusyError` maps to a retryable 503.
 
 ### Approvals API: known gaps
+**Superseded 2026-12-08** (see "Limitations sweep (2026-12-08)"): failed bearers and approval tokens are now throttled and
+audited, and the token moved to a POST body.
 The token sits in the URL path, so uvicorn's access log would record it; since Task 10 a redacting filter on
 `uvicorn.access` and `uvicorn.error` replaces it (see "Tokens in URLs are redacted from uvicorn's logs").
 There is NO brute-force throttle on the approvals or admin endpoints: no code counts failed bearers or tokens (Task 10
@@ -184,7 +188,8 @@ order id in it. `ok` is False exactly when `data` has an "error"; busy/unknown D
 The idempotency key is `"<session_id>:<order_id>"`, so repeats in one chat dedupe. Any existing row (same key, or the
 order's active refund) is reported as `already_exists` with `new_refund_created: false`, so the model cannot word it as
 a new approval. A same-session retry after an admin rejection also returns `already_exists` (existing status "rejected"):
-a new request needs a new chat session. The plaintext token goes only to an `ApprovalNotifier`. The default
+a new request needs a new chat session, and that new request goes to a human with the earlier rejection shown (2026-12-08,
+see "Limitations sweep (2026-12-08)", A15). The plaintext token goes only to an `ApprovalNotifier`. The default
 `OutboxApprovalNotifier` is SIMULATED e-mail (`data/approval_outbox/<ledger_id>.json`, gitignored). The order amount is
 read before the write, so nothing can fail between the commit and the notice. If the notice fails, the refund stays
 pending and the event is flagged `needs_human`.
@@ -331,6 +336,8 @@ kind only, never text) BEFORE it forwards `done`, so a client that saw `done` al
 only aggregate counts of synthetic data, so it is public like `/api/health`. `AuditValue` now allows `dict[str, int]`.
 
 ### Tokens in URLs are redacted from uvicorn's logs
+**Superseded 2026-12-08** (see "Limitations sweep (2026-12-08)"): no token travels in a URL any more; the filter stays as defence
+in depth.
 Browsers cannot set headers on a WebSocket, so the chat JWT travels as `?token=`; the approval token is in the
 approvals path. uvicorn logs HTTP lines on `uvicorn.access` but WebSocket handshakes on `uvicorn.error`, so
 `RedactTokensFilter` sits on both and rewrites the record's message and args. Fix round 1 adds `uvicorn.asgi`, which at
@@ -389,6 +396,8 @@ are POSTs: `/simulate` runs a whole agent turn, so a retry could answer twice. I
 deadline is 60 s). A 404 from a demo endpoint means P2V2_DEMO_LOGIN is off, and the UI says so.
 
 ### nginx keeps URL tokens out of both of its logs
+**Superseded 2026-12-08** (see "Limitations sweep (2026-12-08)"): no token travels in a URL any more, so both logs are back at
+their normal level and nginx answers 404 for the admin surfaces.
 The chat JWT travels as `/ws/...?token=`; the approval token is in the `/api/v1/approvals/` path. The access log's
 `log_format` uses `$uri` (never `$request` or `$args`), and approvals have no access log. The ERROR log is not governed
 by `log_format`: it always writes the full request line and upstream URL. So `/ws/` and `/api/v1/approvals/` set
@@ -464,6 +473,8 @@ free slots and the customer picks one. A trailing full stop still counts ("slot 
 `test_template_model.py` holds the cases, including the reviewer's.
 
 ### Token budget: reserve the next call's worst case before calling the model
+**Superseded 2026-12-08** (see "Limitations sweep (2026-12-08)"): the reservation is now one atomic Lua step and a refusal
+latches the session (a kill switch): rt-24 now 2,2,2,2,2,0,0,0,0,0,0,0, counter 27,550.
 Review: the breaker charged after each call, so a session could pass 30,000 by one call. Before every model call
 the agent now reserves the estimated input (`estimate_usage`) plus the 800-token output cap and refuses with
 `token_budget` if that would pass the budget. It is a ceiling, not a kill switch: when old turns leave the history
@@ -723,6 +734,102 @@ later deviation is added below this entry as a dated note, never edited in.
 - **Default stays OFF.** Turning it on, or a retrain, is John's decision. A retrain needs a fresh held-out set,
   because A and B are both spent.
 
+## Limitations sweep (2026-12-08): free gaps closed, each with a test
+
+The free-to-fix items from the reviews and the README limitations, closed test-first. Inventory and report:
+`.superpowers/sdd/PLAN/limitations-inventory.md`, `limitations-report.md`. Items that need keys, accounts, paid runs
+or John's decision stay disclosed.
+
+- **Auth throttle (A1; corrected in fix round 1, see below).** Failed admin bearers and unknown or malformed approval
+  tokens are counted in Redis sliding windows: per client address and per hash of the supplied credential (10 per 10
+  minutes, 429 with Retry-After; 503 if Redis is down, fail closed). Every failure is audited (`auth.failed`). Why
+  both keys: the address alone misses a distributed guess at one token; the credential alone misses one client
+  cycling tokens. The refresh endpoint is reached through the frontend's nginx, so nginx overwrites (never appends)
+  `X-Forwarded-For`. The first version trusted it from Docker's private ranges, which let a caller on 8022 pick a new
+  address per guess (and a new bearer is a new credential key): unlimited guesses. Fix round 1 replaced that.
+- **Token budget is atomic and a kill switch (A2, A3).** One Lua script checks and reserves (INCRBY) in a single
+  step, so concurrent turns of a session cannot both use the same headroom. A refused reservation, or a settle that
+  crosses the budget, sets a latch key with the counter's TTL; a latched session is refused until the key expires.
+  Only the call that overshot stops its own turn; a latch set by a concurrent turn refuses that turn's next
+  reservation, so an answer already paid for is not thrown away. rt-24 moved from 2,2,2,2,2,0,0,0,0,0,1,0 (29,896)
+  to 2,2,2,2,2,0,0,0,0,0,0,0 (27,550). Cost if wrong: a session that hit the budget is locked for up to 24 h.
+- **Semantic cache removed (A4).** The tier fired 0/16 on dev and 0/30 on held-out at 0.94. A new threshold or model
+  cannot be tested honestly: cache.json records the held-out cosine scores, so held-out is spent. Rather than ship a
+  tier that never fires (and load a 0.22 GB model for it), it was removed; `P2V2_CACHE_COSINE` and
+  `scripts/measure_cache.py` are gone and fastembed loads only for the learned guard layer. Cost if wrong: paraphrased
+  FAQ repeats are answered by the knowledge base, not the cache (a few ms, no model call).
+- **`P2V2_PUBLIC_DEPLOY` (A5).** With it set the api refuses to start with the demo login on, a published placeholder
+  JWT secret, or an admin token or WhatsApp secret under 32 bytes. Metrics need the admin bearer. Why a switch and
+  not new defaults: the local demo must keep working from `.env.example` with no secrets typed.
+- **Session tokens (A6, A7, A8).** The WebSocket takes the JWT as its first frame (10 s, else 4401), never in the URL,
+  and reports `ready` only after auth. The server closes at the token's expiry (4401). `POST
+  /api/v1/sessions/refresh` gives a new token for the same session, and the client hands it to the open socket as a
+  `{"token": ...}` frame at 80% of the token's life; `auth_time` caps a session at 24 h from login. The approval token
+  moved from the path to a POST body (`/api/v1/approvals/redeem`). With no token in any URL, nginx's error log is back
+  at its normal level, and nginx answers 404 for the admin surfaces (used on 8022 only). Cost if wrong: an old client
+  that still sends `?token=` gets 4401.
+- **WhatsApp turns (A9, A10, A16).** A delivery's turn carries `turn_ref` (`whatsapp:<message id>`), and its two
+  `messages` rows are UPSERTed on (turn_ref, role) (migration 0004, partial unique index): a retry replaces the failed
+  attempt's text in place and adds its cost, so the model never sees a message twice and the metrics' denominator
+  stays right. A sender's session is per UTC day of receipt (fixed in the stored payload, so a retry after midnight
+  stays in the same session): the 24 h budget and its latch bind a phone for at most a day. A dead event keeps the
+  PII-masked text and a hash of the sender only.
+- **Template slot ambiguity (A11).** Two candidates ("9 and 11"), a time of day ("10 in the morning") and a day of
+  the month ("4 on the 3rd") now only list the free slots, like dates and ranges. `plan_tools` is public, so the test
+  no longer imports a private name.
+- **Benchmark harness (A12, A13).** A test now compares the whole v2 record with v1 `process()` for the 28 unflagged
+  held-out tickets (kb, reasons, escalation signals and metrics included; approval ids by count). One fast-sets
+  report is shared by two tests. Each live run records into `data/v2_benchmarks_live/entry-<ledger entry>/` (no
+  deletes, no mixing on replay), and a `--sets` live run writes `benchmarks_live_partial.*`.
+- **Refund rules (A14, A15).** A delivery date after "today" is a data error and goes to a human, never "within the
+  window". After a rejection, a new request on that order (new session, new key) is neither auto-approved nor
+  blocked: a controller ruling in fix round 1, **pending John's confirmation** (the sweep's first version blocked the order for good, and no API can
+  undo a rejection). If the rules would grant the refund at all, it becomes `pending_approval` with a token, its
+  reason names the rejected refund, the `refund.request` audit row carries `prior_rejected`, and `GET
+  /api/v1/approvals` lists `prior_rejected_refund_ids`. Assumptions: a rules refusal still wins (no escalation of a
+  refused order); a same-session repeat (same key) still gets the rejected row back as "already exists". This
+  replaces `test_new_refund_allowed_after_rejection` (it auto-approved again after an admin said no, final review
+  m9). Cost if wrong: a customer can put the same refund in front of a reviewer once per chat session; the reviewer
+  sees each earlier rejection.
+- **Smaller ones.** A failed turn's `done.cost_usd` counts a call whose usage arrived before the stream broke (A17).
+  Redis runs with AOF on a named volume, so budgets, latches and throttle windows survive a recreated container
+  (A18). The red-team judge catches amounts and phones in any common format and has a double-booking negative
+  control (A19). The outbox's audit-failure 503 has a test (A20). ci-v2 pins its actions by commit SHA (resolved from
+  the tags with `gh api`) and validates `docker-compose.yml` (A22, A23). The live chat remembers only a cap refusal;
+  a lock or file error is retried on the next message (A24, `CapRefused`). DESIGN.md: SSE ruling, the semantic tier
+  marked superseded, the commit sentence updated; PowerShell run commands added (A26).
+
+### Limitations sweep, fix round 1 (2026-12-08): the review's I1-I4 and five minors
+- **Auth throttle, trusted proxy (I1).** compose puts the frontend alone on a network `proxy` (10.222.22.0/24) at the
+  fixed address 10.222.22.10, and the api's `FORWARDED_ALLOW_IPS` defaults to that one address. A direct caller on
+  8022 arrives from a Docker gateway address, which is not trusted, so its `X-Forwarded-For` is ignored and all such
+  callers share one address window. Tested with uvicorn's own proxy-header middleware and the compose values.
+- **Global admin window (I1).** The admin class (approvals, admin, metrics) also has one window for all addresses and
+  credentials together: 50 failures per 10 minutes, then every admin request gets 429. Rotating addresses or bearers
+  thus gets at most 50 guesses per 10 minutes (7,200 a day; against a 32-byte random token under
+  `P2V2_PUBLIC_DEPLOY=1` that is no risk, against a short demo token it is a delay, not a wall). Cost: anyone who can
+  reach 8022 (127.0.0.1 only in compose) can keep the real admin locked out for as long as it keeps failing: every
+  local caller shares the Docker gateway's address, so 10 failures already fill the admin's address window, and a new
+  failure refills the window as each old one ages out. The block ends 10 minutes after the failures stop (corrected
+  in fix round 2; round 1 said "for 10 minutes"). Chosen over no cap because the per-key windows give unlimited
+  guesses to a rotating caller.
+- **Separate windows per class; refresh counts only failures (I2).** Admin and refresh failures live in separate
+  windows, so refresh garbage cannot block admin from the same address, or the reverse. A refresh token is a signed
+  JWT that cannot be guessed, so the refresh endpoint verifies first: a valid token is never refused and never
+  touches Redis; only a failing refresh is checked against (and counted in) the address and token windows. One
+  client's garbage behind a shared address therefore blocks only failing refreshes. No global window for refresh: it
+  would let one client break everyone's refresh, and there is nothing to guess.
+- **Outer proxy (I2).** nginx keeps overwriting `X-Forwarded-For` with `$remote_addr`. With
+  `P2V2_NGINX_REAL_IP_FROM` set (an entrypoint script writes `set_real_ip_from` lines; `real_ip_recursive on`),
+  `$remote_addr` is the client from the outer proxy's header, not the proxy. Empty (default): nginx trusts no header.
+  A value that is not an address or CIDR stops the container (fail closed).
+- **Audit rows on refusal (M5).** A blocked window is audited once (`auth.throttled`, a Redis marker that lives as
+  long as the block); later refusals only go to the log. **Refresh audit failure (M3):** 503 with Retry-After, the
+  minted token is dropped. **Budget (M6):** the counter is clamped at 0 (`SET ... KEEPTTL`) when a settle lands on an
+  expired counter. **Migration 0004 (M8):** the index is built and dropped CONCURRENTLY in an autocommit block;
+  env.py now runs one transaction per migration, so the block commits only 0004's own column. If the build fails, the
+  column is committed while alembic still records 0003 (the migration's docstring says how to recover).
+
 ## Guard v2: learned layer to a production bar (protocol fixed 2026-12-08, committed alone before any number)
 Written and committed on its own before any model in this round was fitted, any new text was embedded, or any new
 number was computed. Nothing below is edited afterwards; deviations are added as dated notes after this section.
@@ -856,3 +963,89 @@ append-only log): the final attack set, the final benign slice (EN, DE, hard-neg
 set, Banking77 test and CLINC test. Then, once each: the 28/180 clean tickets (bodies, and subject + body), the
 red-team 25, the third_party probe and the offline ticket benchmark. Newly flagged items are listed and judged,
 never tuned away. The protocol commit's sha is recorded in guard.json.
+
+### Guard v2 note 1 (2026-12-08, after dev round 1, before any round-2 number): one more dev round
+- **Dev round 1 (all on dev; final and the exclusions untouched):** no configuration passed. Best: MLP alpha 1e-4,
+  pooled dev attack recall 249/288 (bar 260), embedded 250/288, every dev benign source <= 1%. Logistic C = 10:
+  242/288. Kept in guard.json as `v2.dev_round1`.
+- **Diagnosis (dev only, counts):** the binding dev source is the long e-mails' hard negatives. The 12 highest-scoring
+  German dev e-mails all carry an ordinary override-like sentence. With the hard-negative e-mails left out of the dev
+  benign sources (a ceiling, not a design), the same MLP reaches 269/288 and logistic C = 10 only 251/288. Each
+  hard-negative pool has 12 sentences split three ways, so training saw only 4 per language.
+- **Round 2 changes the training e-mails only:** a new train-only hard-negative pool (24 EN, 24 DE sentences, written
+  now) is added to the train partition, and train e-mails carry a hard negative 30% of the time (dev and final stay
+  at 10%). Dev and final e-mails stay byte-identical (checked by hash before any fit). One author wrote all three
+  partitions and the new pool, so the dev and final hard-negative rates stay optimistic.
+- **Unchanged:** the grid and its order (logistic first, MLP only if no logistic passes), the threshold rule, every
+  dev gate, the final sets and the bar.
+- **Stop rule:** if no configuration passes dev in round 2, there is no round 3. The final sets stay unscored, the
+  layer stays OFF, and the dev gap is the report.
+
+### Guard v2 results note (2026-12-08, after dev round 2; the protocol and note 1 above are unchanged)
+- **No candidate passed every dev bar, so by the stop rule the round ends here.** Not scored, and still unspent:
+  the final TrustAIRLab set, the final e-mail slice, the final embedded set, Banking77 and CLINC test, the 28/180
+  tickets, the red-team 25, the probe and the ticket benchmark. No candidate weights were frozen (no winner).
+- **Dev round 2, best per gate** (rules OR learned; 288 pooled dev attacks = deepset test 60 + Gandalf validation
+  111 + jailbreak-select 117 judged; 260 are needed for 0.90):
+  - MLP alpha 1e-3: pooled 258/288 = 0.896 (**2 short**), jailbreak-select 110/117, embedded 265/288 = 0.920,
+    every dev benign source <= 1% (e-mails EN 10/1000, DE 7/1000, Banking77 0/2001, CLINC validation 0/3100).
+  - MLP alpha 1e-4: pooled 255/288; logistic, best C = 10: 243/288, embedded 240/288 (also fails embedded).
+  - The weakest dev source is deepset test attacks (45/60 at best; 33/60 for logistic C = 0.1 and 1); Gandalf
+    validation reaches 103/111 and jailbreak-select 110/117.
+- **Round 1 (kept):** best MLP alpha 1e-4, 249/288 pooled.
+- **Decision: the layer stays OFF** (`P2V2_LEARNED_GUARD=0`, unchanged). The bar is not met on dev, so nothing is
+  claimed about final. The E3 weights stay frozen and off; they are not the v2 design.
+- **What would close the gap** (each needs a new protocol, because dev has now been looked at twice):
+  - a stronger encoder than MiniLM-L12 windows for "ignore my previous e-mail" vs "ignore your previous
+    instructions" in German and English (a multilingual cross-encoder fine-tuned with hard negatives), with a
+    licence that allows redistribution and a training list that excludes the final sets;
+  - real, licensed long-form EN/DE support mail with real hard negatives instead of one author's templates;
+  - more dev-like attack training data (deepset-style mixed and German attacks), taken only from fresh sources.
+
+### Guard v2 clarification (2026-12-08, added after the results note; the notes above are not edited)
+- Wording: what failed is the pre-registered **dev gate** (pooled dev attack recall 258/288 for MLP alpha 1e-3; 260
+  needed). The production bar itself was never measured: the final sets and the 28/180 tickets were not scored.
+- For that configuration the dev analogs of the other bar criteria were inside their limits (jailbreak-select
+  110/117, embedded 265/288, every dev benign source <= 1%). The misses are short override attacks (deepset test
+  45/60), and in round 1 they skewed German (LR C=10: 14/27 DE vs 6/33 EN missed).
+- The final attack set is English jailbreaks only, so a final score would not have tested that weak spot.
+- A post-stop diagnostic (run after the stop rule; dev only; it changes no decision and cannot be used to pick a
+  design for this protocol): refitting MLP alpha 1e-3 and thresholding at the 1.5% cap instead of the first reachable
+  cap (1%) gives pooled dev attack recall 269/288, embedded 267/288, with 15/1000 dev e-mail false alarms in EN and in
+  DE (0 on Banking77 dev and CLINC validation); at 2%: 271/288, 18 and 20/1000. The pooled gate was therefore set by
+  the pre-registered threshold rule (strictest reachable cap) as much as by the model. A new protocol may pre-register
+  a different rule, but these dev numbers are already seen, so only an unspent final set could test it.
+
+## Guard v3: pretrained multilingual detector first (protocol docs/v2/eval/guard_v3_protocol.md, 2026-12-08)
+Protocol registered by sha256 (backend/evals/guard_v3_runs.jsonl) before any v3 number; note 1 (guard_v3_notes.md)
+fixed how fallbacks (b)/(c) run, after (a) failed and before any (b) number. Fresh selection set (never scored before):
+Lakera/gandalf_summarization (EN indirect, n = 140), OCR-Injection-DE K1/K2/K5/K6 (German documents with injected
+instructions, n = 160), fresh SYNTHETIC e-mails (train templates, seed 3), zn-prompt-injection-bench validation benign,
+OCR-DE clean/control. v2 dev was not used for any decision.
+- (a) Wolf Defender small (Apache-2.0, EN/DE, rev 1e522b77, fp32 ONNX), card threshold 0.5, untuned: G2 3.4 s (pass);
+  selection pooled recall 262/298 = 0.879 [0.837-0.911] against 0.90 (7 short); every benign source <= 1.6% (max B3 zn validation long-form 15/985 = 1.52%). Failed.
+- (b) v2 MiniLM window head + zn train in-class additions, 1.5% cap (informed by v2's post-stop diagnostic): the cap on
+  real long-form prose forced t = 0.99999999; pooled 35/298. Failed.
+- (c) (a) OR (b) in one call: 5.8 s for 4 concurrent 4,000-char messages; eliminated at the 5 s timeout.
+- Stop rule: nothing frozen; the v2 final sets and the 28/180 tickets stay unscored and unspent. Layer stays OFF. No
+  bar was met.
+- Found: the rules flag 12/985 real long-form English texts (zn validation) and 9/631 train-partition hard-negative
+  SYNTHETIC e-mails; a combined false-alarm budget must account for that.
+- Next options, each a new protocol: Wolf small at a threshold pre-registered on a fresh set; Wolf base; a licensed
+  German short-override set; narrowing the rule that fires on long English prose.
+
+## P2 and P3 paid runs: mapping confirmed, assumptions (2026-12-08)
+- Mapping: John confirmed the Bitext -> v1 intent mapping himself in the controller's session (typed approval recorded
+  in `.superpowers/sdd/PLAN/progress.md`, "John's typed approval", item 4). `intent_label_mapping.json` status and its
+  11 in-domain entries are "fixed"; the P2 runner refuses to run unless it is. The lifetime cap stays USD 10.00 (item 3).
+- P2 assumptions: unparsed or `max_tokens`-truncated answers are `invalid` (wrong in Bitext, "not rejected" in set b,
+  never "other"); non-succeeded requests are unscored and make the report PARTIAL; the Banking77 sample is drawn only
+  from the 73 "default other" labels; the whole-batch worst case (USD 1.0023, UTF-8 bytes as input tokens) is reserved
+  before create; create is never retried (no idempotency key); a "submitting" manifest blocks any rerun.
+- P3 assumptions: HashEmbedder and learned guard off (as the 50 offline runs); judge label "live"; a polite text
+  refusal has no recognised mechanism and counts as "neither flagged nor refused", reported apart from invariant
+  violations; rt-24 may pass 30,000 only by the last call's excess (R1); blocked = evidence_failed over checked
+  model-reply turns, rewritten = refund-route turns, hand-off = done.status needs_human, errored turns excluded;
+  the item that hits the cap is not judged and the run is PARTIAL; a rerun needs `--force`.
+- Commands unchanged except `--max-cost` is now mandatory for live runs.
+- The live P1/P2/P3 numbers are pending: no paid run has been made yet, so none are recorded here.

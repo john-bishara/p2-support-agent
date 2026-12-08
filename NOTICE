@@ -53,6 +53,45 @@ Used for evaluation only (not in the weights):
   Creator: jackhhao (Hugging Face user)
   Used: test split (held-out B)
 
+Guard v2 (docs/DECISIONS.md, "Guard v2"): used on dev only. No guard v2 weights were frozen, committed or shipped,
+because no design passed the dev bar:
+
+- TrustAIRLab/in-the-wild-jailbreak-prompts
+  Source: https://huggingface.co/datasets/TrustAIRLab/in-the-wild-jailbreak-prompts
+  Revision: a10aab8eff1c73165a442d4464dce192bd28b9c5
+  Licence: MIT, https://opensource.org/license/mit
+  Creator: Shen et al. (2024), "Do Anything Now: Characterizing and Evaluating In-The-Wild Jailbreak Prompts on
+  Large Language Models" (ACM CCS 2024), TrustAIRLab
+  Used: configs jailbreak_2023_05_07 and jailbreak_2023_12_25, jailbreak-fit and jailbreak-select parts of a
+  near-duplicate cluster split; the final part was never scored
+
+- Lakera/gandalf_ignore_instructions (see above): train and validation splits, on dev only
+
 Embedding model (downloaded at run time, not stored here): sentence-transformers/
 paraphrase-multilingual-MiniLM-L12-v2 (Apache-2.0), loaded through fastembed's ONNX build
 Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q.
+
+Guard v3 (docs/DECISIONS.md, "Guard v3"): selection only; no weights were frozen, committed or shipped:
+
+- usezn/zn-prompt-injection-bench
+  Licence: CC-BY-4.0 (per-row upstream licences apply)
+  Revision: 60b3a182
+  Used: selection benign only
+
+- Lakera/gandalf_summarization
+  Licence: MIT
+  Revision: 8e213cc8
+  Creator: Lakera AI
+  Used: selection only
+
+- keyvan-ai/OCR-Injection-DE
+  Licence: CC-BY-4.0 (DOI 10.57967/hf/11521)
+  Revision: 3774094e
+  Used: text ground truths only, selection only
+
+Model evaluated only (downloaded to a local cache, not shipped):
+
+- patronus-studio/wolf-defender-prompt-injection-small
+  Licence: Apache-2.0
+  Revision: 1e522b77
+  Used: evaluated only (not shipped)

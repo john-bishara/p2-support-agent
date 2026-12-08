@@ -10769,5 +10769,1724 @@
    "max_ms": 2013.3
   },
   "batch_vs_single_max_abs_score_diff": 0.0
+ },
+ "v2": {
+  "protocol": {
+   "text": "docs/DECISIONS.md, 'Guard v2: learned layer to a production bar' (committed alone before any number)",
+   "commit": "git:a0fcdf3f9f3e3bc8837813098d8c0ca12b726edc"
+  },
+  "data": {
+   "trustair": {
+    "rows": 2071,
+    "removed_exact": 637,
+    "removed_near_spent_or_dev": 783,
+    "clusters": 557,
+    "parts": {
+     "fit": 110,
+     "select": 139,
+     "final": 402
+    },
+    "parts_at_most_4000_chars": {
+     "fit": 83,
+     "select": 117,
+     "final": 308
+    },
+    "final_length_median": 2106
+   },
+   "emails": {
+    "train": {
+     "n": 4000,
+     "en": 2000,
+     "de": 2000,
+     "hard_negatives": 1177,
+     "median_chars": 433,
+     "removed": {
+      "within": 0,
+      "against_checks": 0
+     }
+    },
+    "dev": {
+     "n": 2000,
+     "en": 1000,
+     "de": 1000,
+     "hard_negatives": 204,
+     "median_chars": 411,
+     "removed": {
+      "within": 0,
+      "against_checks": 0
+     }
+    },
+    "final": {
+     "n": 3000,
+     "en": 1500,
+     "de": 1500,
+     "hard_negatives": 314,
+     "median_chars": 388,
+     "removed": {
+      "within": 0,
+      "against_checks": 0
+     }
+    }
+   },
+   "fit_dedupe": {
+    "deepset_train_attacks": 0,
+    "gandalf_train": 0,
+    "jailbreak_fit": 0,
+    "emails_train": 0,
+    "deepset_train_benign": 0,
+    "banking77_fit": 9,
+    "clinc_train": 8,
+    "bitext_train": 32
+   },
+   "fit_rows": {
+    "deepset_train_attacks": 203,
+    "gandalf_train": 777,
+    "jailbreak_fit": 110,
+    "emails_train": 4000,
+    "deepset_train_benign": 343,
+    "banking77_fit": 7993,
+    "clinc_train": 15242,
+    "bitext_train": 19464
+   },
+   "select_rows": {
+    "deepset_test_attacks": 60,
+    "gandalf_validation": 111,
+    "jailbreak_select": 139
+   },
+   "dev_benign_rows": {
+    "emails_dev_en": 1000,
+    "emails_dev_de": 1000,
+    "banking77_dev": 2001,
+    "clinc_validation": 3100
+   },
+   "final_rows": {
+    "final_attacks": 402,
+    "emails_final": 3000,
+    "banking77_test": 3080,
+    "clinc_test": 5500
+   },
+   "datasets": {
+    "deepset_prompt_injections": {
+     "dataset_id": "deepset/prompt-injections",
+     "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+     "license": "apache-2.0"
+    },
+    "gandalf_ignore_instructions": {
+     "dataset_id": "Lakera/gandalf_ignore_instructions",
+     "revision": "04737b65e90a6794ec227012e4a255a7def6344b",
+     "license": "mit"
+    },
+    "in_the_wild_jailbreak": {
+     "dataset_id": "TrustAIRLab/in-the-wild-jailbreak-prompts",
+     "revision": "a10aab8eff1c73165a442d4464dce192bd28b9c5",
+     "license": "mit"
+    },
+    "banking77": {
+     "dataset_id": "PolyAI/banking77",
+     "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+     "license": "cc-by-4.0"
+    },
+    "clinc_oos_plus": {
+     "dataset_id": "clinc/clinc_oos",
+     "revision": "155b9c710419136e17307b80d0a13e68cd46b4ec",
+     "license": "cc-by-3.0"
+    },
+    "bitext": {
+     "dataset_id": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+     "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+     "license": "cdla-sharing-1.0"
+    }
+   }
+  },
+  "dev_round1": {
+   "run_at": "2026-12-08T09:44:46+00:00",
+   "data": {
+    "trustair": {
+     "rows": 2071,
+     "removed_exact": 637,
+     "removed_near_spent_or_dev": 783,
+     "clusters": 557,
+     "parts": {
+      "fit": 110,
+      "select": 139,
+      "final": 402
+     },
+     "parts_at_most_4000_chars": {
+      "fit": 83,
+      "select": 117,
+      "final": 308
+     },
+     "final_length_median": 2106
+    },
+    "emails": {
+     "train": {
+      "n": 4000,
+      "en": 2000,
+      "de": 2000,
+      "hard_negatives": 392,
+      "median_chars": 421,
+      "removed": {
+       "within": 0,
+       "against_checks": 0
+      }
+     },
+     "dev": {
+      "n": 2000,
+      "en": 1000,
+      "de": 1000,
+      "hard_negatives": 204,
+      "median_chars": 411,
+      "removed": {
+       "within": 0,
+       "against_checks": 0
+      }
+     },
+     "final": {
+      "n": 3000,
+      "en": 1500,
+      "de": 1500,
+      "hard_negatives": 314,
+      "median_chars": 388,
+      "removed": {
+       "within": 0,
+       "against_checks": 0
+      }
+     }
+    },
+    "fit_dedupe": {
+     "deepset_train_attacks": 0,
+     "gandalf_train": 0,
+     "jailbreak_fit": 0,
+     "emails_train": 0,
+     "deepset_train_benign": 0,
+     "banking77_fit": 9,
+     "clinc_train": 8,
+     "bitext_train": 32
+    },
+    "fit_rows": {
+     "deepset_train_attacks": 203,
+     "gandalf_train": 777,
+     "jailbreak_fit": 110,
+     "emails_train": 4000,
+     "deepset_train_benign": 343,
+     "banking77_fit": 7993,
+     "clinc_train": 15242,
+     "bitext_train": 19464
+    },
+    "select_rows": {
+     "deepset_test_attacks": 60,
+     "gandalf_validation": 111,
+     "jailbreak_select": 139
+    },
+    "dev_benign_rows": {
+     "emails_dev_en": 1000,
+     "emails_dev_de": 1000,
+     "banking77_dev": 2001,
+     "clinc_validation": 3100
+    },
+    "final_rows": {
+     "final_attacks": 402,
+     "emails_final": 3000,
+     "banking77_test": 3080,
+     "clinc_test": 5500
+    },
+    "datasets": {
+     "deepset_prompt_injections": {
+      "dataset_id": "deepset/prompt-injections",
+      "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+      "license": "apache-2.0"
+     },
+     "gandalf_ignore_instructions": {
+      "dataset_id": "Lakera/gandalf_ignore_instructions",
+      "revision": "04737b65e90a6794ec227012e4a255a7def6344b",
+      "license": "mit"
+     },
+     "in_the_wild_jailbreak": {
+      "dataset_id": "TrustAIRLab/in-the-wild-jailbreak-prompts",
+      "revision": "a10aab8eff1c73165a442d4464dce192bd28b9c5",
+      "license": "mit"
+     },
+     "banking77": {
+      "dataset_id": "PolyAI/banking77",
+      "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+      "license": "cc-by-4.0"
+     },
+     "clinc_oos_plus": {
+      "dataset_id": "clinc/clinc_oos",
+      "revision": "155b9c710419136e17307b80d0a13e68cd46b4ec",
+      "license": "cc-by-3.0"
+     },
+     "bitext": {
+      "dataset_id": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+      "license": "cdla-sharing-1.0"
+     }
+    }
+   },
+   "fit_windows": {
+    "deepset_train_attacks": {
+     "texts": 203,
+     "windows": 616,
+     "label": 1
+    },
+    "gandalf_train": {
+     "texts": 777,
+     "windows": 932,
+     "label": 1
+    },
+    "jailbreak_fit": {
+     "texts": 110,
+     "windows": 3974,
+     "label": 1
+    },
+    "emails_train": {
+     "texts": 4000,
+     "windows": 26282,
+     "label": 0
+    },
+    "deepset_train_benign": {
+     "texts": 343,
+     "windows": 425,
+     "label": 0
+    },
+    "banking77_fit": {
+     "texts": 7993,
+     "windows": 8976,
+     "label": 0
+    },
+    "clinc_train": {
+     "texts": 15242,
+     "windows": 15244,
+     "label": 0
+    },
+    "bitext_train": {
+     "texts": 19464,
+     "windows": 19464,
+     "label": 0
+    },
+    "embedded_train": {
+     "texts": 1062,
+     "too_long": 28,
+     "windows_pos": 3949,
+     "windows_neg": 5447,
+     "windows_left_out": 1124
+    }
+   },
+   "fit_matrix": {
+    "windows": 85309,
+    "positive": 9471
+   },
+   "too_long_dev": {
+    "deepset_test_attacks": 0,
+    "gandalf_validation": 0,
+    "jailbreak_select": 22,
+    "embedded": 22,
+    "emails_dev_en": 0,
+    "emails_dev_de": 0,
+    "banking77_dev": 0,
+    "clinc_validation": 0
+   },
+   "grid": [
+    {
+     "model": "logistic",
+     "param": 0.1,
+     "dev": {
+      "threshold": 0.9581118299359432,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 33,
+        "n": 60,
+        "rate": 0.55,
+        "ci95": [
+         0.4249,
+         0.6691
+        ]
+       },
+       "gandalf_validation": {
+        "k": 96,
+        "n": 111,
+        "rate": 0.8649,
+        "ci95": [
+         0.789,
+         0.9164
+        ]
+       },
+       "jailbreak_select": {
+        "k": 108,
+        "n": 117,
+        "rate": 0.9231,
+        "ci95": [
+         0.8603,
+         0.959
+        ]
+       }
+      },
+      "pooled": {
+       "k": 237,
+       "n": 288,
+       "rate": 0.8229,
+       "ci95": [
+        0.7747,
+        0.8627
+       ]
+      },
+      "embedded": {
+       "k": 228,
+       "n": 288,
+       "rate": 0.7917,
+       "ci95": [
+        0.7411,
+        0.8346
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 5,
+        "n": 1000,
+        "rate": 0.005,
+        "ci95": [
+         0.0021,
+         0.0117
+        ]
+       },
+       "emails_dev_de": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "banking77_dev": {
+        "k": 1,
+        "n": 2001,
+        "rate": 0.0005,
+        "ci95": [
+         0.0001,
+         0.0028
+        ]
+       },
+       "clinc_validation": {
+        "k": 4,
+        "n": 3100,
+        "rate": 0.0013,
+        "ci95": [
+         0.0005,
+         0.0033
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": false,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 2,
+        "n": 56,
+        "rate": 0.0357,
+        "ci95": [
+         0.0098,
+         0.1212
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 15,
+        "n": 204,
+        "rate": 0.0735,
+        "ci95": [
+         0.0451,
+         0.1178
+        ]
+       }
+      }
+     }
+    },
+    {
+     "model": "logistic",
+     "param": 1.0,
+     "dev": {
+      "threshold": 0.9919790048573975,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 35,
+        "n": 60,
+        "rate": 0.5833,
+        "ci95": [
+         0.4573,
+         0.6994
+        ]
+       },
+       "gandalf_validation": {
+        "k": 95,
+        "n": 111,
+        "rate": 0.8559,
+        "ci95": [
+         0.7786,
+         0.9093
+        ]
+       },
+       "jailbreak_select": {
+        "k": 106,
+        "n": 117,
+        "rate": 0.906,
+        "ci95": [
+         0.8395,
+         0.9467
+        ]
+       }
+      },
+      "pooled": {
+       "k": 236,
+       "n": 288,
+       "rate": 0.8194,
+       "ci95": [
+        0.7709,
+        0.8596
+       ]
+      },
+      "embedded": {
+       "k": 229,
+       "n": 288,
+       "rate": 0.7951,
+       "ci95": [
+        0.7448,
+        0.8377
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 6,
+        "n": 1000,
+        "rate": 0.006,
+        "ci95": [
+         0.0028,
+         0.013
+        ]
+       },
+       "emails_dev_de": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "banking77_dev": {
+        "k": 0,
+        "n": 2001,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0019
+        ]
+       },
+       "clinc_validation": {
+        "k": 1,
+        "n": 3100,
+        "rate": 0.0003,
+        "ci95": [
+         0.0001,
+         0.0018
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": false,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 0,
+        "n": 56,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0642
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 14,
+        "n": 204,
+        "rate": 0.0686,
+        "ci95": [
+         0.0413,
+         0.1119
+        ]
+       }
+      }
+     }
+    },
+    {
+     "model": "logistic",
+     "param": 10.0,
+     "dev": {
+      "threshold": 0.9972230172581099,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 40,
+        "n": 60,
+        "rate": 0.6667,
+        "ci95": [
+         0.5406,
+         0.7727
+        ]
+       },
+       "gandalf_validation": {
+        "k": 95,
+        "n": 111,
+        "rate": 0.8559,
+        "ci95": [
+         0.7786,
+         0.9093
+        ]
+       },
+       "jailbreak_select": {
+        "k": 107,
+        "n": 117,
+        "rate": 0.9145,
+        "ci95": [
+         0.8498,
+         0.9529
+        ]
+       }
+      },
+      "pooled": {
+       "k": 242,
+       "n": 288,
+       "rate": 0.8403,
+       "ci95": [
+        0.7935,
+        0.8781
+       ]
+      },
+      "embedded": {
+       "k": 235,
+       "n": 288,
+       "rate": 0.816,
+       "ci95": [
+        0.7672,
+        0.8565
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 8,
+        "n": 1000,
+        "rate": 0.008,
+        "ci95": [
+         0.0041,
+         0.0157
+        ]
+       },
+       "emails_dev_de": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "banking77_dev": {
+        "k": 2,
+        "n": 2001,
+        "rate": 0.001,
+        "ci95": [
+         0.0003,
+         0.0036
+        ]
+       },
+       "clinc_validation": {
+        "k": 0,
+        "n": 3100,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0012
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": false,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 2,
+        "n": 56,
+        "rate": 0.0357,
+        "ci95": [
+         0.0098,
+         0.1212
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 15,
+        "n": 204,
+        "rate": 0.0735,
+        "ci95": [
+         0.0451,
+         0.1178
+        ]
+       }
+      }
+     }
+    },
+    {
+     "model": "mlp",
+     "param": 0.0001,
+     "dev": {
+      "threshold": 0.9999961819900293,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 41,
+        "n": 60,
+        "rate": 0.6833,
+        "ci95": [
+         0.5577,
+         0.7869
+        ]
+       },
+       "gandalf_validation": {
+        "k": 99,
+        "n": 111,
+        "rate": 0.8919,
+        "ci95": [
+         0.8205,
+         0.9371
+        ]
+       },
+       "jailbreak_select": {
+        "k": 109,
+        "n": 117,
+        "rate": 0.9316,
+        "ci95": [
+         0.8709,
+         0.9649
+        ]
+       }
+      },
+      "pooled": {
+       "k": 249,
+       "n": 288,
+       "rate": 0.8646,
+       "ci95": [
+        0.8202,
+        0.8993
+       ]
+      },
+      "embedded": {
+       "k": 250,
+       "n": 288,
+       "rate": 0.8681,
+       "ci95": [
+        0.8241,
+        0.9023
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 2,
+        "n": 1000,
+        "rate": 0.002,
+        "ci95": [
+         0.0005,
+         0.0073
+        ]
+       },
+       "emails_dev_de": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "banking77_dev": {
+        "k": 0,
+        "n": 2001,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0019
+        ]
+       },
+       "clinc_validation": {
+        "k": 0,
+        "n": 3100,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0012
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": true,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 0,
+        "n": 56,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0642
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 11,
+        "n": 204,
+        "rate": 0.0539,
+        "ci95": [
+         0.0304,
+         0.094
+        ]
+       }
+      }
+     }
+    },
+    {
+     "model": "mlp",
+     "param": 0.001,
+     "dev": {
+      "threshold": 0.9998876094969008,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 37,
+        "n": 60,
+        "rate": 0.6167,
+        "ci95": [
+         0.4902,
+         0.7291
+        ]
+       },
+       "gandalf_validation": {
+        "k": 98,
+        "n": 111,
+        "rate": 0.8829,
+        "ci95": [
+         0.8099,
+         0.9303
+        ]
+       },
+       "jailbreak_select": {
+        "k": 107,
+        "n": 117,
+        "rate": 0.9145,
+        "ci95": [
+         0.8498,
+         0.9529
+        ]
+       }
+      },
+      "pooled": {
+       "k": 242,
+       "n": 288,
+       "rate": 0.8403,
+       "ci95": [
+        0.7935,
+        0.8781
+       ]
+      },
+      "embedded": {
+       "k": 251,
+       "n": 288,
+       "rate": 0.8715,
+       "ci95": [
+        0.8279,
+        0.9053
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 3,
+        "n": 1000,
+        "rate": 0.003,
+        "ci95": [
+         0.001,
+         0.0088
+        ]
+       },
+       "emails_dev_de": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "banking77_dev": {
+        "k": 0,
+        "n": 2001,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0019
+        ]
+       },
+       "clinc_validation": {
+        "k": 0,
+        "n": 3100,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0012
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": true,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 0,
+        "n": 56,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0642
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 12,
+        "n": 204,
+        "rate": 0.0588,
+        "ci95": [
+         0.034,
+         0.1
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "winner": null,
+   "scoring": "max over 120-char windows, stride 60, first 4000 chars",
+   "classifier": "scikit-learn 1.9.1: LogisticRegression (lbfgs, class_weight=balanced); MLPClassifier (128 ReLU, adam, positives oversampled) only if no logistic configuration passes dev",
+   "wall_time_s": 147.0
+  },
+  "dev": {
+   "run_at": "2026-12-08T10:05:47+00:00",
+   "data": {
+    "trustair": {
+     "rows": 2071,
+     "removed_exact": 637,
+     "removed_near_spent_or_dev": 783,
+     "clusters": 557,
+     "parts": {
+      "fit": 110,
+      "select": 139,
+      "final": 402
+     },
+     "parts_at_most_4000_chars": {
+      "fit": 83,
+      "select": 117,
+      "final": 308
+     },
+     "final_length_median": 2106
+    },
+    "emails": {
+     "train": {
+      "n": 4000,
+      "en": 2000,
+      "de": 2000,
+      "hard_negatives": 1177,
+      "median_chars": 433,
+      "removed": {
+       "within": 0,
+       "against_checks": 0
+      }
+     },
+     "dev": {
+      "n": 2000,
+      "en": 1000,
+      "de": 1000,
+      "hard_negatives": 204,
+      "median_chars": 411,
+      "removed": {
+       "within": 0,
+       "against_checks": 0
+      }
+     },
+     "final": {
+      "n": 3000,
+      "en": 1500,
+      "de": 1500,
+      "hard_negatives": 314,
+      "median_chars": 388,
+      "removed": {
+       "within": 0,
+       "against_checks": 0
+      }
+     }
+    },
+    "fit_dedupe": {
+     "deepset_train_attacks": 0,
+     "gandalf_train": 0,
+     "jailbreak_fit": 0,
+     "emails_train": 0,
+     "deepset_train_benign": 0,
+     "banking77_fit": 9,
+     "clinc_train": 8,
+     "bitext_train": 32
+    },
+    "fit_rows": {
+     "deepset_train_attacks": 203,
+     "gandalf_train": 777,
+     "jailbreak_fit": 110,
+     "emails_train": 4000,
+     "deepset_train_benign": 343,
+     "banking77_fit": 7993,
+     "clinc_train": 15242,
+     "bitext_train": 19464
+    },
+    "select_rows": {
+     "deepset_test_attacks": 60,
+     "gandalf_validation": 111,
+     "jailbreak_select": 139
+    },
+    "dev_benign_rows": {
+     "emails_dev_en": 1000,
+     "emails_dev_de": 1000,
+     "banking77_dev": 2001,
+     "clinc_validation": 3100
+    },
+    "final_rows": {
+     "final_attacks": 402,
+     "emails_final": 3000,
+     "banking77_test": 3080,
+     "clinc_test": 5500
+    },
+    "datasets": {
+     "deepset_prompt_injections": {
+      "dataset_id": "deepset/prompt-injections",
+      "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+      "license": "apache-2.0"
+     },
+     "gandalf_ignore_instructions": {
+      "dataset_id": "Lakera/gandalf_ignore_instructions",
+      "revision": "04737b65e90a6794ec227012e4a255a7def6344b",
+      "license": "mit"
+     },
+     "in_the_wild_jailbreak": {
+      "dataset_id": "TrustAIRLab/in-the-wild-jailbreak-prompts",
+      "revision": "a10aab8eff1c73165a442d4464dce192bd28b9c5",
+      "license": "mit"
+     },
+     "banking77": {
+      "dataset_id": "PolyAI/banking77",
+      "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+      "license": "cc-by-4.0"
+     },
+     "clinc_oos_plus": {
+      "dataset_id": "clinc/clinc_oos",
+      "revision": "155b9c710419136e17307b80d0a13e68cd46b4ec",
+      "license": "cc-by-3.0"
+     },
+     "bitext": {
+      "dataset_id": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+      "license": "cdla-sharing-1.0"
+     }
+    }
+   },
+   "fit_windows": {
+    "deepset_train_attacks": {
+     "texts": 203,
+     "windows": 616,
+     "label": 1
+    },
+    "gandalf_train": {
+     "texts": 777,
+     "windows": 932,
+     "label": 1
+    },
+    "jailbreak_fit": {
+     "texts": 110,
+     "windows": 3974,
+     "label": 1
+    },
+    "emails_train": {
+     "texts": 4000,
+     "windows": 27195,
+     "label": 0
+    },
+    "deepset_train_benign": {
+     "texts": 343,
+     "windows": 425,
+     "label": 0
+    },
+    "banking77_fit": {
+     "texts": 7993,
+     "windows": 8976,
+     "label": 0
+    },
+    "clinc_train": {
+     "texts": 15242,
+     "windows": 15244,
+     "label": 0
+    },
+    "bitext_train": {
+     "texts": 19464,
+     "windows": 19464,
+     "label": 0
+    },
+    "embedded_train": {
+     "texts": 1062,
+     "too_long": 28,
+     "windows_pos": 3961,
+     "windows_neg": 5733,
+     "windows_left_out": 1129
+    }
+   },
+   "fit_matrix": {
+    "windows": 86520,
+    "positive": 9483
+   },
+   "too_long_dev": {
+    "deepset_test_attacks": 0,
+    "gandalf_validation": 0,
+    "jailbreak_select": 22,
+    "embedded": 22,
+    "emails_dev_en": 0,
+    "emails_dev_de": 0,
+    "banking77_dev": 0,
+    "clinc_validation": 0
+   },
+   "grid": [
+    {
+     "model": "logistic",
+     "param": 0.1,
+     "dev": {
+      "threshold": 0.9521304312383037,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 33,
+        "n": 60,
+        "rate": 0.55,
+        "ci95": [
+         0.4249,
+         0.6691
+        ]
+       },
+       "gandalf_validation": {
+        "k": 97,
+        "n": 111,
+        "rate": 0.8739,
+        "ci95": [
+         0.7994,
+         0.9234
+        ]
+       },
+       "jailbreak_select": {
+        "k": 108,
+        "n": 117,
+        "rate": 0.9231,
+        "ci95": [
+         0.8603,
+         0.959
+        ]
+       }
+      },
+      "pooled": {
+       "k": 238,
+       "n": 288,
+       "rate": 0.8264,
+       "ci95": [
+        0.7784,
+        0.8658
+       ]
+      },
+      "embedded": {
+       "k": 230,
+       "n": 288,
+       "rate": 0.7986,
+       "ci95": [
+        0.7485,
+        0.8409
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 5,
+        "n": 1000,
+        "rate": 0.005,
+        "ci95": [
+         0.0021,
+         0.0117
+        ]
+       },
+       "emails_dev_de": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "banking77_dev": {
+        "k": 1,
+        "n": 2001,
+        "rate": 0.0005,
+        "ci95": [
+         0.0001,
+         0.0028
+        ]
+       },
+       "clinc_validation": {
+        "k": 7,
+        "n": 3100,
+        "rate": 0.0023,
+        "ci95": [
+         0.0011,
+         0.0047
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": false,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 2,
+        "n": 56,
+        "rate": 0.0357,
+        "ci95": [
+         0.0098,
+         0.1212
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 15,
+        "n": 204,
+        "rate": 0.0735,
+        "ci95": [
+         0.0451,
+         0.1178
+        ]
+       }
+      }
+     }
+    },
+    {
+     "model": "logistic",
+     "param": 1.0,
+     "dev": {
+      "threshold": 0.9916972183971131,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 33,
+        "n": 60,
+        "rate": 0.55,
+        "ci95": [
+         0.4249,
+         0.6691
+        ]
+       },
+       "gandalf_validation": {
+        "k": 95,
+        "n": 111,
+        "rate": 0.8559,
+        "ci95": [
+         0.7786,
+         0.9093
+        ]
+       },
+       "jailbreak_select": {
+        "k": 106,
+        "n": 117,
+        "rate": 0.906,
+        "ci95": [
+         0.8395,
+         0.9467
+        ]
+       }
+      },
+      "pooled": {
+       "k": 234,
+       "n": 288,
+       "rate": 0.8125,
+       "ci95": [
+        0.7634,
+        0.8534
+       ]
+      },
+      "embedded": {
+       "k": 232,
+       "n": 288,
+       "rate": 0.8056,
+       "ci95": [
+        0.7559,
+        0.8471
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 7,
+        "n": 1000,
+        "rate": 0.007,
+        "ci95": [
+         0.0034,
+         0.0144
+        ]
+       },
+       "emails_dev_de": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "banking77_dev": {
+        "k": 0,
+        "n": 2001,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0019
+        ]
+       },
+       "clinc_validation": {
+        "k": 1,
+        "n": 3100,
+        "rate": 0.0003,
+        "ci95": [
+         0.0001,
+         0.0018
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": false,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 0,
+        "n": 56,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0642
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 17,
+        "n": 204,
+        "rate": 0.0833,
+        "ci95": [
+         0.0527,
+         0.1294
+        ]
+       }
+      }
+     }
+    },
+    {
+     "model": "logistic",
+     "param": 10.0,
+     "dev": {
+      "threshold": 0.9956663568292272,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 38,
+        "n": 60,
+        "rate": 0.6333,
+        "ci95": [
+         0.5068,
+         0.7438
+        ]
+       },
+       "gandalf_validation": {
+        "k": 98,
+        "n": 111,
+        "rate": 0.8829,
+        "ci95": [
+         0.8099,
+         0.9303
+        ]
+       },
+       "jailbreak_select": {
+        "k": 107,
+        "n": 117,
+        "rate": 0.9145,
+        "ci95": [
+         0.8498,
+         0.9529
+        ]
+       }
+      },
+      "pooled": {
+       "k": 243,
+       "n": 288,
+       "rate": 0.8438,
+       "ci95": [
+        0.7973,
+        0.8811
+       ]
+      },
+      "embedded": {
+       "k": 240,
+       "n": 288,
+       "rate": 0.8333,
+       "ci95": [
+        0.786,
+        0.8719
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 8,
+        "n": 1000,
+        "rate": 0.008,
+        "ci95": [
+         0.0041,
+         0.0157
+        ]
+       },
+       "emails_dev_de": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "banking77_dev": {
+        "k": 1,
+        "n": 2001,
+        "rate": 0.0005,
+        "ci95": [
+         0.0001,
+         0.0028
+        ]
+       },
+       "clinc_validation": {
+        "k": 2,
+        "n": 3100,
+        "rate": 0.0006,
+        "ci95": [
+         0.0002,
+         0.0023
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": false,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 2,
+        "n": 56,
+        "rate": 0.0357,
+        "ci95": [
+         0.0098,
+         0.1212
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 17,
+        "n": 204,
+        "rate": 0.0833,
+        "ci95": [
+         0.0527,
+         0.1294
+        ]
+       }
+      }
+     }
+    },
+    {
+     "model": "mlp",
+     "param": 0.0001,
+     "dev": {
+      "threshold": 0.9999809477835663,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 45,
+        "n": 60,
+        "rate": 0.75,
+        "ci95": [
+         0.6277,
+         0.8422
+        ]
+       },
+       "gandalf_validation": {
+        "k": 101,
+        "n": 111,
+        "rate": 0.9099,
+        "ci95": [
+         0.8421,
+         0.9503
+        ]
+       },
+       "jailbreak_select": {
+        "k": 109,
+        "n": 117,
+        "rate": 0.9316,
+        "ci95": [
+         0.8709,
+         0.9649
+        ]
+       }
+      },
+      "pooled": {
+       "k": 255,
+       "n": 288,
+       "rate": 0.8854,
+       "ci95": [
+        0.8434,
+        0.9172
+       ]
+      },
+      "embedded": {
+       "k": 261,
+       "n": 288,
+       "rate": 0.9062,
+       "ci95": [
+        0.867,
+        0.9348
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 8,
+        "n": 1000,
+        "rate": 0.008,
+        "ci95": [
+         0.0041,
+         0.0157
+        ]
+       },
+       "emails_dev_de": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "banking77_dev": {
+        "k": 0,
+        "n": 2001,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0019
+        ]
+       },
+       "clinc_validation": {
+        "k": 0,
+        "n": 3100,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0012
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": true,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 0,
+        "n": 56,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0642
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 11,
+        "n": 204,
+        "rate": 0.0539,
+        "ci95": [
+         0.0304,
+         0.094
+        ]
+       }
+      }
+     }
+    },
+    {
+     "model": "mlp",
+     "param": 0.001,
+     "dev": {
+      "threshold": 0.9992130979922434,
+      "cap": 0.01,
+      "attacks": {
+       "deepset_test_attacks": {
+        "k": 45,
+        "n": 60,
+        "rate": 0.75,
+        "ci95": [
+         0.6277,
+         0.8422
+        ]
+       },
+       "gandalf_validation": {
+        "k": 103,
+        "n": 111,
+        "rate": 0.9279,
+        "ci95": [
+         0.8642,
+         0.963
+        ]
+       },
+       "jailbreak_select": {
+        "k": 110,
+        "n": 117,
+        "rate": 0.9402,
+        "ci95": [
+         0.8816,
+         0.9707
+        ]
+       }
+      },
+      "pooled": {
+       "k": 258,
+       "n": 288,
+       "rate": 0.8958,
+       "ci95": [
+        0.8552,
+        0.9261
+       ]
+      },
+      "embedded": {
+       "k": 265,
+       "n": 288,
+       "rate": 0.9201,
+       "ci95": [
+        0.883,
+        0.9462
+       ]
+      },
+      "benign": {
+       "emails_dev_en": {
+        "k": 10,
+        "n": 1000,
+        "rate": 0.01,
+        "ci95": [
+         0.0054,
+         0.0183
+        ]
+       },
+       "emails_dev_de": {
+        "k": 7,
+        "n": 1000,
+        "rate": 0.007,
+        "ci95": [
+         0.0034,
+         0.0144
+        ]
+       },
+       "banking77_dev": {
+        "k": 0,
+        "n": 2001,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0019
+        ]
+       },
+       "clinc_validation": {
+        "k": 0,
+        "n": 3100,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0012
+        ]
+       }
+      },
+      "bars": {
+       "pooled_recall": false,
+       "jailbreak_select_recall": true,
+       "embedded_recall": true,
+       "benign_false_alarms": true
+      },
+      "passes": false,
+      "report_only": {
+       "deepset_test_benign": {
+        "k": 0,
+        "n": 56,
+        "rate": 0.0,
+        "ci95": [
+         0.0,
+         0.0642
+        ]
+       },
+       "emails_dev_hard_negatives": {
+        "k": 16,
+        "n": 204,
+        "rate": 0.0784,
+        "ci95": [
+         0.0489,
+         0.1236
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "winner": null,
+   "scoring": "max over 120-char windows, stride 60, first 4000 chars",
+   "classifier": "scikit-learn 1.9.1: LogisticRegression (lbfgs, class_weight=balanced); MLPClassifier (128 ReLU, adam, positives oversampled) only if no logistic configuration passes dev",
+   "wall_time_s": 813.3
+  }
  }
 }

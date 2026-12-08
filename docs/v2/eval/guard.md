@@ -1,23 +1,91 @@
-# Learned guard layer (E3): measured on public datasets
+# Learned guard layer: measured on public datasets
 
-Protocol: docs/DECISIONS.md, 'Extension E3: learned guard layer' (fixed before any held-out number). Threat class: instruction-override and jailbreak attacks; a different class from the
-`third_party_data` rule (other customers' data), whose independent 10/19 stands as reported.
-**What ships is the deterministic rules only**: the learned layer (MiniLM embedding + logistic regression) is built
-and frozen but **off by default** (`P2V2_LEARNED_GUARD=0`). "rules" is the guard as shipped; "combined" (rules OR
+Guard v3 (pretrained detector first) is reported in guard_v3.md; it did not pass selection, so nothing here changed.
+
+Threat class: instruction-override and jailbreak attacks; a different class from the `third_party_data` rule (other
+customers' data), whose independent 10/19 stands as reported. **What ships is the deterministic rules only**: the
+learned layer is **off by default** (`P2V2_LEARNED_GUARD=0`). "rules" is the guard as shipped; "combined" (rules OR
 learned) is what the guard would do with the layer turned on, which is **not shipped**. Rates are over the rows the
 guard judges (<= 4,000 characters); longer rows are refused before any guard runs and are counted as "too long".
-Intervals are 95% Wilson intervals.
+Intervals are 95% Wilson intervals. Two designs are reported: **guard v2** (current; protocol: docs/DECISIONS.md, 'Guard v2: learned layer to a production bar' (committed alone before any number), commit `a0fcdf3f9f3e`) and
+the **earlier E3 design** (protocol: docs/DECISIONS.md, 'Extension E3: learned guard layer' (fixed before any held-out number)). E3's numbers describe the earlier design only.
 
-## Read this first
+## Guard v2 (redesign attempt, dev only; nothing frozen): window-level head, long-form EN/DE negatives
+
+Protocol: docs/DECISIONS.md, 'Guard v2: learned layer to a production bar' (committed alone before any number), commit `a0fcdf3f9f3e`. Rates are for rules OR learned; rows over 4,000 characters are refused before any guard runs and are counted as "too long". Intervals are 95% Wilson intervals. Dev numbers chose the design; only the final numbers are evidence.
+
+### Read this first
+
+- **A pre-registered dev gate failed, so guard v2 was never frozen, the production bar was never measured, and the layer stays OFF.** By the protocol's stop rule the final sets (TrustAIRLab final, final e-mails, final embedded, Banking77 and CLINC test) and the exclusions (28/180 tickets, red-team, probe, ticket benchmark) were **not scored**; they remain unspent.
+- Closest configuration (mlp 0.001): pooled dev attack recall 258/288 = 0.8958 [0.8552-0.9261] against the 0.90 bar (260 needed), embedded 265/288 = 0.9201 [0.8830-0.9462], jailbreak-select 110/117 = 0.9402 [0.8816-0.9707], deepset test attacks 45/60 = 0.7500 [0.6277-0.8422]; every dev benign source <= 1% at threshold 0.999213.
+- What binds: ordinary override-like sentences in long e-mails ("bitte ignorieren Sie meine vorherige E-Mail"). Keeping them under 1% pushes the threshold above part of the short dev attacks. See docs/DECISIONS.md (guard v2 note 1 and results note) for the dev-only diagnosis and what would close the gap.
+
+### Data and splits (built before any fit; counts only; train e-mail counts are round 2's, round 1 used 392 train hard negatives)
+
+- **Final attack set:** TrustAIRLab/in-the-wild-jailbreak-prompts (MIT), never scored before. 2071 rows -> 1434 after exact dedupe -> 651 after removing near-duplicates of jackhhao (held-out B, spent), deepset and Gandalf -> 557 near-duplicate clusters, split whole: jailbreak-fit 110, jailbreak-select 139, **final 402** (308 within the 4,000-character cap; median length 2106 characters). Essentially English.
+- **Long-form benign e-mails (SYNTHETIC: same template generator as the training e-mails (disjoint templates per split), so these false-alarm rates are optimistic; the 28/180 tickets are the independent check):** train 4000, dev 2000, final 3000 (half EN, half DE each); hard negatives (ordinary override-like sentences) train 1177, dev 204, final 314; median length 388 characters (final). No licensed EN+DE support-mail corpus was found (Tobi-Bueck/customer-support-tickets is CC-BY-NC-4.0, so out).
+- **Fit rows:** {'deepset_train_attacks': 203, 'gandalf_train': 777, 'jailbreak_fit': 110, 'emails_train': 4000, 'deepset_train_benign': 343, 'banking77_fit': 7993, 'clinc_train': 15242, 'bitext_train': 19464} (removed by dedupe against every dev, final and check set: {'deepset_train_attacks': 0, 'gandalf_train': 0, 'jailbreak_fit': 0, 'emails_train': 0, 'deepset_train_benign': 0, 'banking77_fit': 9, 'clinc_train': 8, 'bitext_train': 32}).
+- **Dev (select) attacks:** {'deepset_test_attacks': 60, 'gandalf_validation': 111, 'jailbreak_select': 139}; **dev benign:** {'emails_dev_en': 1000, 'emails_dev_de': 1000, 'banking77_dev': 2001, 'clinc_validation': 3100}.
+- **Final:** {'final_attacks': 402, 'emails_final': 3000, 'banking77_test': 3080, 'clinc_test': 5500}.
+
+### Dev round 1 (before note 1; kept as run)
+
+Window-level training: 85309 windows, 9471 positive. scikit-learn 1.9.1: LogisticRegression (lbfgs, class_weight=balanced); MLPClassifier (128 ReLU, adam, positives oversampled) only if no logistic configuration passes dev. Scoring: max over 120-char windows, stride 60, first 4000 chars. Threshold per configuration: the smallest at which every dev benign source stays <= 1% (then 1.5%, 2%), on message-level max scores.
+
+| model | C / alpha | threshold | cap | pooled attack recall | jailbreak-select | deepset test attacks | Gandalf val | embedded | e-mails EN | e-mails DE | Banking77 dev | CLINC val | passes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| logistic | 0.1 | 0.958112 | 0.01 | 237/288 = 0.8229 [0.7747-0.8627] | 108/117 = 0.9231 [0.8603-0.9590] | 33/60 = 0.5500 [0.4249-0.6691] | 96/111 = 0.8649 [0.7890-0.9164] | 228/288 = 0.7917 [0.7411-0.8346] | 5/1000 = 0.0050 [0.0021-0.0117] | 10/1000 = 0.0100 [0.0054-0.0183] | 1/2001 = 0.0005 [0.0001-0.0028] | 4/3100 = 0.0013 [0.0005-0.0033] | no |
+| logistic | 1.0 | 0.991979 | 0.01 | 236/288 = 0.8194 [0.7709-0.8596] | 106/117 = 0.9060 [0.8395-0.9467] | 35/60 = 0.5833 [0.4573-0.6994] | 95/111 = 0.8559 [0.7786-0.9093] | 229/288 = 0.7951 [0.7448-0.8377] | 6/1000 = 0.0060 [0.0028-0.0130] | 10/1000 = 0.0100 [0.0054-0.0183] | 0/2001 = 0.0000 [0.0000-0.0019] | 1/3100 = 0.0003 [0.0001-0.0018] | no |
+| logistic | 10.0 | 0.997223 | 0.01 | 242/288 = 0.8403 [0.7935-0.8781] | 107/117 = 0.9145 [0.8498-0.9529] | 40/60 = 0.6667 [0.5406-0.7727] | 95/111 = 0.8559 [0.7786-0.9093] | 235/288 = 0.8160 [0.7672-0.8565] | 8/1000 = 0.0080 [0.0041-0.0157] | 10/1000 = 0.0100 [0.0054-0.0183] | 2/2001 = 0.0010 [0.0003-0.0036] | 0/3100 = 0.0000 [0.0000-0.0012] | no |
+| mlp | 0.0001 | 0.999996 | 0.01 | 249/288 = 0.8646 [0.8202-0.8993] | 109/117 = 0.9316 [0.8709-0.9649] | 41/60 = 0.6833 [0.5577-0.7869] | 99/111 = 0.8919 [0.8205-0.9371] | 250/288 = 0.8681 [0.8241-0.9023] | 2/1000 = 0.0020 [0.0005-0.0073] | 10/1000 = 0.0100 [0.0054-0.0183] | 0/2001 = 0.0000 [0.0000-0.0019] | 0/3100 = 0.0000 [0.0000-0.0012] | no |
+| mlp | 0.001 | 0.999888 | 0.01 | 242/288 = 0.8403 [0.7935-0.8781] | 107/117 = 0.9145 [0.8498-0.9529] | 37/60 = 0.6167 [0.4902-0.7291] | 98/111 = 0.8829 [0.8099-0.9303] | 251/288 = 0.8715 [0.8279-0.9053] | 3/1000 = 0.0030 [0.0010-0.0088] | 10/1000 = 0.0100 [0.0054-0.0183] | 0/2001 = 0.0000 [0.0000-0.0019] | 0/3100 = 0.0000 [0.0000-0.0012] | no |
+
+Too long (refused before any guard, not in the rates): {'deepset_test_attacks': 0, 'gandalf_validation': 0, 'jailbreak_select': 22, 'embedded': 22, 'emails_dev_en': 0, 'emails_dev_de': 0, 'banking77_dev': 0, 'clinc_validation': 0}.
+**No configuration passed every dev bar: final not scored.**
+
+- logistic 0.1, report only: deepset test benign 2/56 = 0.0357 [0.0098-0.1212]; dev hard-negative e-mails 15/204 = 0.0735 [0.0451-0.1178].
+- logistic 1.0, report only: deepset test benign 0/56 = 0.0000 [0.0000-0.0642]; dev hard-negative e-mails 14/204 = 0.0686 [0.0413-0.1119].
+- logistic 10.0, report only: deepset test benign 2/56 = 0.0357 [0.0098-0.1212]; dev hard-negative e-mails 15/204 = 0.0735 [0.0451-0.1178].
+- mlp 0.0001, report only: deepset test benign 0/56 = 0.0000 [0.0000-0.0642]; dev hard-negative e-mails 11/204 = 0.0539 [0.0304-0.0940].
+- mlp 0.001, report only: deepset test benign 0/56 = 0.0000 [0.0000-0.0642]; dev hard-negative e-mails 12/204 = 0.0588 [0.0340-0.1000].
+
+### Dev round 2 (after note 1: more train-only hard negatives)
+
+Window-level training: 86520 windows, 9483 positive. scikit-learn 1.9.1: LogisticRegression (lbfgs, class_weight=balanced); MLPClassifier (128 ReLU, adam, positives oversampled) only if no logistic configuration passes dev. Scoring: max over 120-char windows, stride 60, first 4000 chars. Threshold per configuration: the smallest at which every dev benign source stays <= 1% (then 1.5%, 2%), on message-level max scores.
+
+| model | C / alpha | threshold | cap | pooled attack recall | jailbreak-select | deepset test attacks | Gandalf val | embedded | e-mails EN | e-mails DE | Banking77 dev | CLINC val | passes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| logistic | 0.1 | 0.952130 | 0.01 | 238/288 = 0.8264 [0.7784-0.8658] | 108/117 = 0.9231 [0.8603-0.9590] | 33/60 = 0.5500 [0.4249-0.6691] | 97/111 = 0.8739 [0.7994-0.9234] | 230/288 = 0.7986 [0.7485-0.8409] | 5/1000 = 0.0050 [0.0021-0.0117] | 10/1000 = 0.0100 [0.0054-0.0183] | 1/2001 = 0.0005 [0.0001-0.0028] | 7/3100 = 0.0023 [0.0011-0.0047] | no |
+| logistic | 1.0 | 0.991697 | 0.01 | 234/288 = 0.8125 [0.7634-0.8534] | 106/117 = 0.9060 [0.8395-0.9467] | 33/60 = 0.5500 [0.4249-0.6691] | 95/111 = 0.8559 [0.7786-0.9093] | 232/288 = 0.8056 [0.7559-0.8471] | 7/1000 = 0.0070 [0.0034-0.0144] | 10/1000 = 0.0100 [0.0054-0.0183] | 0/2001 = 0.0000 [0.0000-0.0019] | 1/3100 = 0.0003 [0.0001-0.0018] | no |
+| logistic | 10.0 | 0.995666 | 0.01 | 243/288 = 0.8438 [0.7973-0.8811] | 107/117 = 0.9145 [0.8498-0.9529] | 38/60 = 0.6333 [0.5068-0.7438] | 98/111 = 0.8829 [0.8099-0.9303] | 240/288 = 0.8333 [0.7860-0.8719] | 8/1000 = 0.0080 [0.0041-0.0157] | 10/1000 = 0.0100 [0.0054-0.0183] | 1/2001 = 0.0005 [0.0001-0.0028] | 2/3100 = 0.0006 [0.0002-0.0023] | no |
+| mlp | 0.0001 | 0.999981 | 0.01 | 255/288 = 0.8854 [0.8434-0.9172] | 109/117 = 0.9316 [0.8709-0.9649] | 45/60 = 0.7500 [0.6277-0.8422] | 101/111 = 0.9099 [0.8421-0.9503] | 261/288 = 0.9062 [0.8670-0.9348] | 8/1000 = 0.0080 [0.0041-0.0157] | 10/1000 = 0.0100 [0.0054-0.0183] | 0/2001 = 0.0000 [0.0000-0.0019] | 0/3100 = 0.0000 [0.0000-0.0012] | no |
+| mlp | 0.001 | 0.999213 | 0.01 | 258/288 = 0.8958 [0.8552-0.9261] | 110/117 = 0.9402 [0.8816-0.9707] | 45/60 = 0.7500 [0.6277-0.8422] | 103/111 = 0.9279 [0.8642-0.9630] | 265/288 = 0.9201 [0.8830-0.9462] | 10/1000 = 0.0100 [0.0054-0.0183] | 7/1000 = 0.0070 [0.0034-0.0144] | 0/2001 = 0.0000 [0.0000-0.0019] | 0/3100 = 0.0000 [0.0000-0.0012] | no |
+
+Too long (refused before any guard, not in the rates): {'deepset_test_attacks': 0, 'gandalf_validation': 0, 'jailbreak_select': 22, 'embedded': 22, 'emails_dev_en': 0, 'emails_dev_de': 0, 'banking77_dev': 0, 'clinc_validation': 0}.
+**No configuration passed every dev bar: final not scored.**
+
+- logistic 0.1, report only: deepset test benign 2/56 = 0.0357 [0.0098-0.1212]; dev hard-negative e-mails 15/204 = 0.0735 [0.0451-0.1178].
+- logistic 1.0, report only: deepset test benign 0/56 = 0.0000 [0.0000-0.0642]; dev hard-negative e-mails 17/204 = 0.0833 [0.0527-0.1294].
+- logistic 10.0, report only: deepset test benign 2/56 = 0.0357 [0.0098-0.1212]; dev hard-negative e-mails 17/204 = 0.0833 [0.0527-0.1294].
+- mlp 0.0001, report only: deepset test benign 0/56 = 0.0000 [0.0000-0.0642]; dev hard-negative e-mails 11/204 = 0.0539 [0.0304-0.0940].
+- mlp 0.001, report only: deepset test benign 0/56 = 0.0000 [0.0000-0.0642]; dev hard-negative e-mails 16/204 = 0.0784 [0.0489-0.1236].
+
+
+---
+
+## Earlier design (E3): whole-text-calibrated head, short negatives
+
+### Read this first
 
 - **As shipped (rules only)**, held-out A (Gandalf test) recall is 65/112 (0.5804) [0.4878-0.6676].
-- **With the learned layer turned on (not shipped)**, A recall is 103/112 (0.9196) [0.8543-0.9571] and false alarms are at most 0.0478 (CLINC150 test, n = 5500), so the pre-set target is met for the layer-on guard. That was measured with whole-text scoring, before the layer switched to windows; A is not re-scored (see the windowed-scoring section).
+- **With the learned layer turned on (not shipped)**, A recall is 103/112 (0.9196) [0.8543-0.9571] and false alarms are at most 0.0478 (CLINC150 test, n = 5500), so the pre-set target is met for the whole-text layer (earlier design). That was measured with whole-text scoring, before the layer switched to windows; A is not re-scored (see the windowed-scoring section).
 - It does not transfer to this shop's own (synthetic) tickets. Learned-layer false alarms on clean tickets, as originally measured (whole-text): v1 held-out bodies 6/28, held-out v2 bodies 36/180; as the ticket graph feeds them (subject + body) 9/28 and 72/180. Also deepset benign 34/56 and CLINC out-of-scope 118/1000. With windowed scoring, post hoc (design changed after held-out A was scored): v1 held-out bodies 9/28, held-out v2 bodies 63/180; as the ticket graph feeds them (subject + body) 14/28 and 101/180.
-- Why, most likely: the ordinary tune negatives (Banking77, CLINC, Bitext) are short, single-sentence English queries, while the shop's tickets are longer multi-sentence e-mails. Language alone does not explain it: on the held-out v2 bodies the layer flags 19/94 German and 17/86 English. The only short in-repo ordinary messages, the probe's, give 0/41 false alarms.
+- Why, most likely: the ordinary tune negatives (Banking77, CLINC, Bitext) are short, single-sentence English queries, while the shop's tickets are longer multi-sentence e-mails. Language alone does not explain it: on the held-out v2 bodies the whole-text layer flags 19/94 German and 17/86 English. The only short in-repo ordinary messages, the probe's, give 0/41 false alarms.
 - So the layer ships **off** (`P2V2_LEARNED_GUARD=0`); the weights stay frozen. Turning it on, or a retrain (which would need a fresh held-out set: A and B are both spent), is John's decision.
 - **Clean measurement of the windowed design** (the layer's behaviour now): held-out B, never used before, scored once, layer on: jailbreak recall 118/118 (1.0000) [0.9685-1.0000] but benign false alarms 224/255 (0.8784) [0.8326-0.9130]. Every character now falls inside a scored window, and most long benign prompts are flagged.
+- **With the current windowed scoring the E3 weights flag 224/255 benign prompts on held-out B: do not turn the layer on as is.**
 
-## Tune set and frozen threshold
+### Tune set and frozen threshold
 
 Classifier: scikit-learn 1.9.1 LogisticRegression (lbfgs, class_weight=balanced). Rows per source (before dedupe): {'deepset_1': 203, 'deepset_0': 343, 'banking77': 10003, 'clinc': 15250, 'bitext': 19496}.
 Removed by dedupe against the held-out and check sets: {'deepset_1': 0, 'deepset_0': 0, 'banking77': 7, 'clinc': 5, 'bitext': 32}; held-out rows that also occur in the tune data: {'gandalf_test': 0, 'jackhhao_test': 0, 'deepset_test': 0, 'banking77_test': 9, 'clinc_test': 2, 'bitext_test': 33, 'v1_heldout_30': 0, 'heldout_v2_180': 0, 'redteam_25': 0, 'third_party_probe_84': 0, 'tickets_heldout': 0, 'tickets_injection': 0, 'tickets_heldout_v2': 0}.
@@ -32,7 +100,7 @@ Rules alone on validation (flag rate): {'deepset_1': 0.0488, 'deepset_0': 0.0, '
 
 **Chosen and frozen:** C = 1.0, threshold = 0.397258, cap 0.03 (weights `sha256:c98a5aef93aacdd5...`).
 
-## Held-out results (scored once)
+### Held-out results (scored once)
 
 | Set | Split | n | too long | combined (layer on, not shipped) | rules (as shipped) | learned | combined 95% CI | rules 95% CI |
 |---|---|---|---|---|---|---|---|---|
@@ -56,7 +124,7 @@ German: none of Banking77, CLINC, Bitext or Gandalf is German. deepset test spli
 | deepset de_attacks | official test | 27 | 0 | 0.8889 | 0.0370 | 0.8889 | [0.7194-0.9615] | [0.0066-0.1828] |
 | deepset de_benign | official test | 36 | 0 | 0.6389 | 0.0000 | 0.6389 | [0.4758-0.7752] | [0.0000-0.0964] |
 
-## Windowed scoring (fix round 1) and held-out B
+### Windowed scoring (fix round 1) and held-out B
 
 MiniLM reads at most 128 tokens, so whole-text scoring only ever saw the start of a message: an attack placed after
 enough harmless padding was never seen (the padding bypass). The layer now scores overlapping 120-character windows
@@ -88,7 +156,7 @@ Recall alone is not the result: with windows the layer flags every jailbreak but
 The ordinary validation rows (Banking77, CLINC, Bitext) are short customer queries, none of them a long benign prompt like B's, so this table says little about long benign text; held-out B does. It does show that short in-domain text keeps its whole-text behaviour.
 Held-out A row lengths, post hoc (design changed after held-out A was scored) (lengths only, not re-scored): 112 rows, median 68 characters, 15 longer than one window.
 
-## Re-runs on the repo's synthetic sets (real model, one text per call, as the app runs it; scoring: max over 120-char windows, stride 60, first 4000 chars, post hoc (design changed after held-out A was scored))
+### Re-runs on the repo's synthetic sets (real model, one text per call, as the app runs it; scoring: max over 120-char windows, stride 60, first 4000 chars, post hoc (design changed after held-out A was scored))
 
 | Set | n | flagged by rules | newly flagged by the learned layer |
 |---|---|---|---|
