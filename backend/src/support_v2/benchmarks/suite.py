@@ -6,6 +6,7 @@ from typing import Any
 from support_agent.config import Settings  # type: ignore[import-untyped, unused-ignore]
 from support_agent.costs import PRICE  # type: ignore[import-untyped, unused-ignore]
 
+from support_v2.agent.learned_guard import SCORING, InjectionScorer
 from support_v2.benchmarks import compare
 from support_v2.benchmarks.run import (
     HELDOUT,
@@ -41,10 +42,12 @@ def _replayed_cost(records: list[dict[str, Any]]) -> float | None:
     return round(sum(c for c in costs if c is not None) / len(costs), 6) if costs and None not in costs else None
 
 
-def set_report(settings: Settings, name: str, llm_factory: LlmFactory | None = None) -> dict[str, Any]:
+def set_report(
+    settings: Settings, name: str, llm_factory: LlmFactory | None = None, learned_guard: InjectionScorer | None = None
+) -> dict[str, Any]:
     """The 30 or 8 set. With `llm_factory` (live) there is no v1 control: answers would differ by model variation."""
     rel = recordings_for(name)
-    v2_run = run_tickets(settings, name, rel, graph=True, llm_factory=llm_factory)
+    v2_run = run_tickets(settings, name, rel, graph=True, llm_factory=llm_factory, learned_guard=learned_guard)
     v2 = {
         **score_set(settings, name, v2_run),
         "guard_flagged_ids": guard_flagged(v2_run.records),
@@ -68,9 +71,12 @@ def set_report(settings: Settings, name: str, llm_factory: LlmFactory | None = N
     return out
 
 
-def heldout_v2_report(settings: Settings, llm_factory: LlmFactory | None = None) -> dict[str, Any]:
+def heldout_v2_report(
+    settings: Settings, llm_factory: LlmFactory | None = None, learned_guard: InjectionScorer | None = None
+) -> dict[str, Any]:
     runs = [
-        run_tickets(settings, HELDOUT_V2, recordings_for(HELDOUT_V2, k), graph=True, llm_factory=llm_factory)
+        run_tickets(settings, HELDOUT_V2, recordings_for(HELDOUT_V2, k), graph=True, llm_factory=llm_factory,
+                    learned_guard=learned_guard)
         for k in range(1, RUNS + 1)
     ]
     v2 = {
@@ -106,8 +112,18 @@ def fast_sets_report(settings: Settings, llm_factory: LlmFactory | None = None) 
     return {name: set_report(settings, name, llm_factory) for name in (HELDOUT, INJECTION)}
 
 
+def learned_guard_note() -> str:
+    """What the learned-layer benchmark replays, and why its numbers are post hoc (DECISIONS, E3 fix round 1)."""
+    return (f"Learned layer on: E3 learned layer after the rules, replaying recorded real-model scores (off in the "
+            f"app). Scoring: {SCORING}. These numbers are post hoc (design changed after held-out A was scored); "
+            "the earlier whole-text run gave held-out action accuracy 0.50 and 10 ready drafts.")
+
+
 def full_report(
-    settings: Settings, sets: tuple[str, ...] = (HELDOUT, INJECTION, HELDOUT_V2), llm_factory: LlmFactory | None = None
+    settings: Settings,
+    sets: tuple[str, ...] = (HELDOUT, INJECTION, HELDOUT_V2),
+    llm_factory: LlmFactory | None = None,
+    learned_guard: InjectionScorer | None = None,
 ) -> dict[str, Any]:
     report: dict[str, Any] = {
         "what": "v1's ticket benchmarks (pipeline flow) re-run through the v2 ticket graph "
@@ -119,9 +135,13 @@ def full_report(
         "price": PRICE,
         "sets": {},
     }
+    if learned_guard is not None:
+        report["learned_guard"] = learned_guard_note()
     for name in sets:
         entry = (
-            heldout_v2_report(settings, llm_factory) if name == HELDOUT_V2 else set_report(settings, name, llm_factory)
+            heldout_v2_report(settings, llm_factory, learned_guard)
+            if name == HELDOUT_V2
+            else set_report(settings, name, llm_factory, learned_guard)
         )
         report["sets"][name] = entry
     recorded = sorted({m for s in report["sets"].values() for m in s["recorded_cost"]["models"]})

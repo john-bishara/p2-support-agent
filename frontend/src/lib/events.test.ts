@@ -23,6 +23,13 @@ describe("parseEvent", () => {
     expect(parseEvent(frame(type, payload))).toEqual({ type, payload });
   });
 
+  it("drops a score even if a server sent one (the learned layer's score is server-side only)", () => {
+    expect(parseEvent(frame("guardrail_event", { kind: "learned_injection", score: 0.93 }))).toEqual({
+      type: "guardrail_event",
+      payload: { kind: "learned_injection" },
+    });
+  });
+
   it("accepts guardrail kinds without extras (refusal codes arrive as kinds)", () => {
     expect(parseEvent(frame("guardrail_event", { kind: "rate_limited" }))).not.toBeNull();
   });

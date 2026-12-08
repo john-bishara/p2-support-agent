@@ -8,8 +8,11 @@ Isolation between concurrent pytest runs (e.g. a Stop hook and a reviewer at the
 """
 
 import asyncio
+import atexit
 import os
 import secrets
+import shutil
+import tempfile
 import time
 from collections.abc import AsyncIterator
 from datetime import UTC, date, datetime, timedelta
@@ -23,6 +26,21 @@ from sqlalchemy import make_url, text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 
 from support_v2.db.models import Base, Customer, DeliverySlot, Order
+
+# Paid-run bookkeeping: no test may write the real data/spend/ledger.json or SPEND.md (PLAN-EXT E1).
+_SPEND_DIR = Path(tempfile.mkdtemp(prefix="p2v2-test-spend-"))
+os.environ["P2V2_SPEND_LEDGER_FILE"] = str(_SPEND_DIR / "ledger.json")
+os.environ["P2V2_SPEND_REPORT_FILE"] = str(_SPEND_DIR / "SPEND.md")
+atexit.register(shutil.rmtree, _SPEND_DIR, True)  # no temp folder left behind per run (review M9)
+
+
+def _init_test_ledger() -> None:
+    from support_v2.spend.ledger import SpendLedger
+
+    SpendLedger(_SPEND_DIR / "ledger.json", _SPEND_DIR / "SPEND.md").init()  # a missing ledger refuses (I3)
+
+
+_init_test_ledger()
 
 # Local-only dev credentials (compose postgres on 127.0.0.1), not a secret.
 _DEFAULT_TEST_DB = "postgresql+asyncpg://p2v2:p2v2@127.0.0.1:55432/p2v2_test"  # pragma: allowlist secret
@@ -231,8 +249,11 @@ def make_app(clean_db, redis_client, redis_prefix, tmp_path):  # type: ignore[no
     from support_v2.cache.embedder import HashEmbedder
     from support_v2.core.config import Settings
 
-    def _make(chat_model=None, run_retry_worker: bool = False, **settings_kw):  # type: ignore[no-untyped-def]
+    def _make(chat_model=None, run_retry_worker: bool = False, learned_guard=None, **settings_kw):  # type: ignore[no-untyped-def]
+        # The learned injection layer needs MiniLM, which tests never load: off unless a test passes a scorer
+        # (test_redteam passes the recorded real-model scores).
         values = {
+            "learned_guard": learned_guard is not None,
             "jwt_secret": APP_JWT_SECRET,
             "database_url": TEST_DATABASE_URL,
             "redis_url": TEST_REDIS_URL,
@@ -247,6 +268,7 @@ def make_app(clean_db, redis_client, redis_prefix, tmp_path):  # type: ignore[no
         overrides = AppOverrides(
             chat_model=chat_model,
             embedder=HashEmbedder(),
+            learned_guard=learned_guard,
             redis_prefix=redis_prefix,
             run_retry_worker=run_retry_worker,
         )

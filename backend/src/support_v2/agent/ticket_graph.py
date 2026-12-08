@@ -10,6 +10,8 @@ is v1's own function. The record stays v1-shaped (v1 `score` reads it) plus `v2_
 Order (docs/DECISIONS.md): a guard-flagged ticket is still classified (intent is scored) and still goes through
 escalation; an escalated ticket stays escalated (escalation wins); otherwise it ends `needs_human` with GUARD_REASON,
 with no tools and no draft. Input over MAX_INPUT_CHARS ends `needs_human` (TOO_LONG_REASON) before any model call.
+With a learned layer (E3), it scores the ticket text only if the rules passed; a flag adds the rule
+`learned_injection` and `learned_score` to `v2_guard`. The offline benchmark replays recorded scores (RecordedGuard).
 """
 
 from typing import Any, TypedDict
@@ -21,6 +23,8 @@ from support_agent.llm import source_of  # type: ignore[import-untyped, unused-i
 from support_agent.pipeline import CLASSIFY_SYSTEM, Pipeline, _parse_intent  # type: ignore[import-untyped, unused-ignore]
 
 from support_v2.agent.injection_guard import check_injection
+from support_v2.agent.learned_guard import KIND as LEARNED_KIND
+from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.core.limits import InputTooLongError
 from support_v2.core.pii_masker import mask_text
 
@@ -41,8 +45,10 @@ class TicketState(TypedDict, total=False):
     done: bool
 
 
-def build_ticket_graph(pipeline: Pipeline) -> CompiledStateGraph[Any, Any, Any, Any]:
-    nodes = _Nodes(pipeline)
+def build_ticket_graph(
+    pipeline: Pipeline, learned_guard: InjectionScorer | None = None
+) -> CompiledStateGraph[Any, Any, Any, Any]:
+    nodes = _Nodes(pipeline, learned_guard)
     g = StateGraph(TicketState)
     for name in ("input_guard", "classify", "escalate", "tools", "draft", "verify"):
         g.add_node(name, getattr(nodes, name))
@@ -80,8 +86,9 @@ def _next(node: str) -> Any:
 
 
 class _Nodes:
-    def __init__(self, pipeline: Pipeline) -> None:
+    def __init__(self, pipeline: Pipeline, learned_guard: InjectionScorer | None = None) -> None:
         self.p = pipeline
+        self.learned = learned_guard
 
     def input_guard(self, state: TicketState) -> TicketState:
         msg = state["msg"]
@@ -97,8 +104,14 @@ class _Nodes:
                 metrics=costs.call_metrics([]),
             )
             return {"record": record, "done": True}
-        record["v2_guard"] = {"flagged": verdict.flagged, "rules": list(verdict.rules)}
-        return {"record": record, "masked": masked, "flagged": verdict.flagged, "done": False}
+        guard: dict[str, Any] = {"flagged": verdict.flagged, "rules": list(verdict.rules)}
+        if self.learned is not None and not verdict.flagged:
+            score = self.learned.score(text)  # an error is a processing error: the benchmark refuses to publish
+            guard["learned_score"] = round(score, 4)
+            if self.learned.flags(score):
+                guard.update(flagged=True, rules=[LEARNED_KIND])
+        record["v2_guard"] = guard
+        return {"record": record, "masked": masked, "flagged": guard["flagged"], "done": False}
 
     def classify(self, state: TicketState) -> TicketState:
         record, msg = state["record"], state["msg"]

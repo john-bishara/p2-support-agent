@@ -245,3 +245,15 @@ def test_committed_benchmarks_match_a_fresh_offline_run(tmp_path: Path) -> None:
             f"docs/v2/eval/{name} is out of date: run `uv run --project backend python backend/evals/run_benchmarks.py`"
         )
     print(f"full offline benchmark run: {time.perf_counter() - started:.1f} s")
+
+
+def test_learned_benchmark_states_its_scoring_and_that_it_is_post_hoc() -> None:
+    """The learned-layer benchmark replays the windowed recording: it must say so, and say it is post hoc."""
+    from support_v2.agent.learned_guard import SCORING
+    from support_v2.benchmarks.report import markdown
+
+    md = markdown({"what": "w", "mode": "m", "model": "x", "synthetic_data": "s", "labels_180": "l",
+                   "stale_recordings": 0, "sets": {}, "learned_guard": suite.learned_guard_note()})
+    assert SCORING in md and "post hoc (design changed after held-out A was scored)" in md
+    committed = (REPO_ROOT / "docs" / "v2" / "eval" / "benchmarks_learned.md").read_text(encoding="utf-8")
+    assert suite.learned_guard_note() in committed

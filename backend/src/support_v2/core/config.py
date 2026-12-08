@@ -32,10 +32,21 @@ class Settings(BaseSettings):
     # P2V2_LIVE_SPEND_FILE: the live chat's spend meter. The api image points it at a compose volume, so the cap
     # survives container recreation (the default resolves inside .venv in the installed image).
     live_spend_file: Path = REPO_ROOT / "data" / "v2_chat_live_spend.json"
+    # P2V2_SPEND_LEDGER_FILE / P2V2_SPEND_REPORT_FILE: the cumulative ledger of every paid run (support_v2.spend).
+    spend_ledger_file: Path = REPO_ROOT / "data" / "spend" / "ledger.json"
+    spend_report_file: Path = REPO_ROOT / "SPEND.md"
     cache_cosine: float = 0.94
     rpm_limit: int = 20
     token_budget: int = 30000
     turn_deadline_s: float = 60.0  # P2V2_TURN_DEADLINE_S: whole model/tool loop of one chat turn
+    # P2V2_LEARNED_GUARD=1: the learned injection layer (E3) after the rules. It reuses the policy cache's MiniLM, so it
+    # adds no model or image size. OFF by default: on the synthetic shop tickets it flags 36/180 clean held-out v2
+    # bodies (docs/v2/eval/guard.md; 63/180 post hoc with windowed scoring). The turn's deadline clock starts before
+    # this layer, so its time counts inside P2V2_TURN_DEADLINE_S; its call times out after
+    # P2V2_LEARNED_GUARD_TIMEOUT_S or at the turn deadline, whichever comes first. A timeout or error refuses the turn
+    # (fail closed).
+    learned_guard: bool = False
+    learned_guard_timeout_s: float = 5.0
     langfuse_public_key: str | None = None
     langfuse_secret_key: str | None = None
     langfuse_host: str | None = None
@@ -54,6 +65,9 @@ class Settings(BaseSettings):
                 'make one with: python -c "import secrets; print(secrets.token_hex(32))"'
             )
         return value
+
+    def learned_guard_effective_timeout_s(self) -> float:
+        return min(self.learned_guard_timeout_s, self.turn_deadline_s)
 
     def anthropic_api_key(self) -> str:
         """Return the API key for live mode; raise a clear error if it is missing.

@@ -98,8 +98,11 @@ def test_live_spend_file_env_override(monkeypatch: pytest.MonkeyPatch, tmp_path:
 
 
 def test_api_image_keeps_live_spend_in_a_compose_volume() -> None:
-    """The $1 live cap must survive container recreation: the image points the meter at the mounted directory."""
+    """The $1 live cap must survive container recreation, and the container must write the repo's own ledger
+    (one cumulative total and lifetime cap; review I2): the repo's data/spend is bind-mounted."""
     dockerfile = (REPO_ROOT / "backend" / "Dockerfile").read_text(encoding="utf-8")
     compose = (REPO_ROOT / "docker-compose.yml").read_text(encoding="utf-8")
     assert "P2V2_LIVE_SPEND_FILE=/repo/data/spend/v2_chat_live_spend.json" in dockerfile
-    assert "live_spend:/repo/data/spend" in compose
+    assert "P2V2_SPEND_LEDGER_FILE=/repo/data/spend/ledger.json" in dockerfile  # the ledger shares the volume
+    assert "./data/spend:/repo/data/spend" in compose and "./SPEND.md:/repo/SPEND.md" in compose
+    assert "P2V2_SPEND_REPORT_FILE=/repo/SPEND.md" in dockerfile

@@ -56,6 +56,7 @@ export const PRE_GUARD_REFUSALS: ReadonlySet<string> = new Set([
 /** Guardrail kinds the server emits only after the input guard masked the text (graph.py). */
 export const POST_GUARD_KINDS: ReadonlySet<string> = new Set([
   "injection_suspected",
+  "learned_injection",
   "cache_unavailable",
   "tool_limit",
   "evidence_failed",

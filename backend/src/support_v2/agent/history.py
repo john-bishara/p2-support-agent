@@ -17,6 +17,7 @@ from support_v2.domain.tx import run_in_transaction
 HISTORY_MESSAGES = 10
 NOT_STORED = "[not stored: refused before masking]"
 WITHHELD = "[withheld: flagged as prompt injection]"
+NOT_JUDGED = "[withheld: not judged (guard unavailable)]"  # the learned guard failed or timed out (review M7)
 
 
 async def load_history(tool: ToolContext, limit: int = HISTORY_MESSAGES) -> list[dict[str, Any]]:
@@ -39,7 +40,7 @@ def _alternate(rows: Iterable[tuple[str, str]]) -> list[dict[str, Any]]:
     """The model API needs user/assistant alternation starting with user: merge repeats, drop empty rows."""
     out: list[dict[str, Any]] = []
     for role, content in rows:
-        if not content.strip() or content in (NOT_STORED, WITHHELD) or role not in ("user", "assistant"):
+        if not content.strip() or content in (NOT_STORED, WITHHELD, NOT_JUDGED) or role not in ("user", "assistant"):
             continue
         if not out and role == "assistant":
             continue

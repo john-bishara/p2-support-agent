@@ -35,6 +35,8 @@ def markdown(report: dict[str, Any]) -> str:
         "docs/eval/v2.md).",
         "",
     ]
+    if "learned_guard" in report:
+        lines += [report["learned_guard"], ""]
     for name, s in report["sets"].items():
         lines += _set_section(name, s)
     return "\n".join(lines).rstrip("\n") + "\n"

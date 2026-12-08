@@ -44,3 +44,6 @@ Langfuse.
 
 - Any live-model number for v2 (waits on John's API key; estimated $0.39 for the benchmark run).
 - Real WhatsApp delivery (the channel is simulated until Meta keys exist).
+- The learned guard layer (E3). It is built but ships switched off. Its 103/112 (0.92) recall on a public held-out
+  set is for the layer turned on, with whole-text scoring. It does not carry over to the shop's own tickets: it flags
+  36 of 180 clean held-out v2 tickets. The guard as shipped (rules only) scores 65/112 on that set.

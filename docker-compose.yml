@@ -52,6 +52,8 @@ services:
       P2V2_RPM_LIMIT: ${P2V2_RPM_LIMIT:-20}
       P2V2_TOKEN_BUDGET: ${P2V2_TOKEN_BUDGET:-30000}
       P2V2_TURN_DEADLINE_S: ${P2V2_TURN_DEADLINE_S:-60}
+      P2V2_LEARNED_GUARD: ${P2V2_LEARNED_GUARD:-0}
+      P2V2_LEARNED_GUARD_TIMEOUT_S: ${P2V2_LEARNED_GUARD_TIMEOUT_S:-5}
       # Local demo only (ports bind to 127.0.0.1): demo login for the synthetic customers.
       P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-1}
       # Unset = approvals/admin API and the WhatsApp webhook answer 503 (fail closed).
@@ -65,8 +67,10 @@ services:
       - "127.0.0.1:8022:8022"
     volumes:
       - approval_outbox:/repo/data/approval_outbox
-      # Live spend meter (P2V2_SPEND_CAP_USD, default $1): persisted so recreating the container does not reset it.
-      - live_spend:/repo/data/spend
+      # Live spend: the REPO's data/spend (bind mount), so the api writes the same cumulative ledger as host runs
+      # (one lifetime cap, one SPEND.md; PLAN-EXT E1, review I2). The chat meter file lives there too.
+      - ./data/spend:/repo/data/spend
+      - ./SPEND.md:/repo/SPEND.md
       - fastembed_cache:/home/app/.cache/fastembed
     depends_on:
       postgres:
@@ -221,7 +225,6 @@ services:
 volumes:
   pgdata:
   approval_outbox:
-  live_spend:
   fastembed_cache:
   langfuse_pgdata:
   langfuse_clickhouse_data:

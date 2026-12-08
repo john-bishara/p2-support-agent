@@ -6,7 +6,8 @@
 
 export type TokenPayload = { text: string };
 export type CacheHitPayload = { kind: string; faq_id: string; score: number };
-/** `kind` is e.g. pii_masked, injection_suspected, cache_unavailable, tool_limit, evidence_failed, or a refusal code. */
+/** `kind` is e.g. pii_masked, injection_suspected, learned_injection, cache_unavailable, tool_limit, evidence_failed,
+ * or a refusal code. The learned layer's score stays on the server. */
 export type GuardrailPayload = {
   kind: string;
   counts?: Record<string, number>;

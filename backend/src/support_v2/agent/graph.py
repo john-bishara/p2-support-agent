@@ -2,7 +2,8 @@
 
 input_guard -> policy_cache -> faq_answer -> agent -> evidence_verifier -> route
 
-- input_guard: length cap, rate limit, token budget (both fail CLOSED), PII mask, injection check (flagged -> hand-off).
+- input_guard: length cap, rate limit, token budget (both fail CLOSED), PII mask, injection rules, then the learned
+  layer (E3; only if the rules passed; its failure or timeout refuses the turn). Flagged -> hand-off.
 - policy_cache: only for general questions (`cacheable`); an outage is a miss plus a guardrail_event.
 - faq_answer: v1's deterministic extractive answer with a verified quote; stored in the exact cache.
 - agent: model <-> tools loop, at most MAX_TOOL_CALLS tool calls. Text is buffered, never streamed unverified.
@@ -33,6 +34,8 @@ from support_agent.knowledge import KnowledgeBase, answer  # type: ignore[import
 from support_v2.agent.evidence_verifier import ToolRecord, verify_reply
 from support_v2.agent.history import load_history
 from support_v2.agent.injection_guard import check_injection
+from support_v2.agent.learned_guard import KIND as LEARNED_KIND
+from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.agent.llm import MAX_TOKENS, ChatModel, ModelUnavailable, TextDelta, ToolUse, Usage, estimate_usage
 from support_v2.agent.refund_reply import has_refund_outcome, refund_reply
 from support_v2.agent.replies import chunks, error_text, guess_lang, mask_reply, reply_text
@@ -78,6 +81,8 @@ class ChatState(TypedDict, total=False):
     cost_usd: float
     needs_human: bool
     flagged: bool  # the injection guard flagged the message
+    unjudged: bool  # the learned guard failed or timed out: withheld from history, not called an injection
+    deadline: float  # loop time when the turn must end: guard and agent share one turn_deadline_s (review M3)
 
 
 Update = dict[str, Any]
@@ -126,8 +131,10 @@ class _Nodes:
         settings: Settings,
         prefix: str,
         kb_dir: Path,
+        learned_guard: InjectionScorer | None = None,
     ) -> None:
         self.model = model
+        self.learned = learned_guard
         self.cache = policy_cache
         self.redis = redis
         self.settings = settings
@@ -160,8 +167,34 @@ class _Nodes:
             events.append(emit("guardrail_event", {"kind": "injection_suspected"}))
             reply = reply_text("injection_handoff", lang)
             return update | {"reply": reply, "status": "needs_human", "source": GUARD_SOURCE, "flagged": True}
+        if self.learned is not None:  # its time counts inside the turn deadline: the agent gets what is left
+            deadline = asyncio.get_running_loop().time() + self.settings.turn_deadline_s
+            update["deadline"] = deadline
+            learned = await self._learned_check(self.learned, ctx, text, lang, deadline)
+            if learned is not None:
+                return update | learned | {"events": events + learned["events"]}
         # History only after the limits passed: a refused request costs no database read.
         return update | {"history": await load_history(ctx)}
+
+    async def _learned_check(
+        self, scorer: InjectionScorer, ctx: ToolContext, text: str, lang: str, deadline: float
+    ) -> Update | None:
+        """The learned layer on the raw text (local embedding, nothing leaves the process). Flagged -> hand-off like
+        a rule flag; an error or timeout refuses the turn and withholds the unjudged text from history. Its time
+        counts against the turn deadline. The score goes to the log only: a client never sees it (review M6)."""
+        timeout = min(self.settings.learned_guard_effective_timeout_s(), deadline - asyncio.get_running_loop().time())
+        try:
+            async with asyncio.timeout(max(timeout, 0.0)):
+                score = await asyncio.to_thread(scorer.score, text)
+        except Exception as exc:  # TimeoutError included: fail closed, like a Redis outage
+            log.warning("turn session=%s learned guard unavailable: %s", ctx.session_id, type(exc).__name__)
+            return _refuse("guardrail_unavailable", "error") | {"unjudged": True}
+        if not scorer.flags(score):
+            return None
+        log.info("turn session=%s learned guard flagged: score %.4f", ctx.session_id, score)
+        event = emit("guardrail_event", {"kind": LEARNED_KIND})
+        reply = reply_text("injection_handoff", lang)
+        return {"events": [event], "reply": reply, "status": "needs_human", "source": GUARD_SOURCE, "flagged": True}
 
     async def _limits(self, ctx: ToolContext) -> Update | None:
         try:
@@ -210,7 +243,8 @@ class _Nodes:
         run = _Run(cost=state.get("cost_usd", 0.0))
         calls = 0
         loop = asyncio.get_running_loop()
-        deadline = loop.time() + self.settings.turn_deadline_s
+        # With the learned layer on, input_guard started the turn's clock; otherwise it starts here.
+        deadline = state.get("deadline") or loop.time() + self.settings.turn_deadline_s
         while True:
             stop = await self._reserve(ctx, messages, run)
             if stop is not None:
@@ -388,8 +422,10 @@ def build_graph(
     *,
     redis_prefix: str = DEFAULT_PREFIX,
     kb_dir: Path | None = None,
+    learned_guard: InjectionScorer | None = None,
 ) -> CompiledStateGraph[Any, Any, Any, Any]:
-    nodes = _Nodes(model, policy_cache, redis, settings, redis_prefix, kb_dir or settings.v1_fixtures_dir / "kb")
+    kb = kb_dir or settings.v1_fixtures_dir / "kb"
+    nodes = _Nodes(model, policy_cache, redis, settings, redis_prefix, kb, learned_guard)
     g = StateGraph(ChatState, context_schema=TurnContext)
     g.add_node("input_guard", nodes.input_guard)
     g.add_node("policy_cache", nodes.policy_cache)

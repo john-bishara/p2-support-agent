@@ -61,6 +61,21 @@ describe("InspectorPanel", () => {
     expect(within(turn).getByText("lookup_order: order A1 is shipped")).toBeInTheDocument();
   });
 
+  it("shows a learned-layer flag (its score stays on the server)", () => {
+    render(
+      <InspectorPanel
+        chat={state(
+          { kind: "user_sent", text: "x" },
+          ev({ type: "guardrail_event", payload: { kind: "learned_injection" } }),
+          ev(done(0, "needs_human")),
+        )}
+      />,
+    );
+    const turn = screen.getByRole("region", { name: /turn 1/i });
+    expect(within(turn).getByText("Prompt injection suspected (learned layer)")).toBeInTheDocument();
+    expect(within(turn).queryByText(/score/)).toBeNull();
+  });
+
   it("lists queued approvals with order and amount, never a token", () => {
     render(
       <InspectorPanel

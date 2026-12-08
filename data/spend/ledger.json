@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "lifetime_cap_usd": 10.0,
+  "runs": [
+    {
+      "date": "2026-12-03",
+      "run": "v1 eval_modes --live (78 tickets x 2 flows)",
+      "estimate_usd": null,
+      "max_cost_usd": 1.0,
+      "actual_usd": 0.087476,
+      "johns_ok": null,
+      "status": "history",
+      "note": "before the ledger; max_cost is v1's own cap, not a --max-cost; source data/live_eval_spend.json, which v1 clears at each run, so this is the last run only (a lower bound)",
+      "id": 1
+    },
+    {
+      "date": "2026-12-03",
+      "run": "v1 eval_v2 --live (180 tickets x 2 flows x 3 runs + judge)",
+      "estimate_usd": null,
+      "max_cost_usd": 8.0,
+      "actual_usd": 2.020809,
+      "johns_ok": null,
+      "status": "history",
+      "note": "before the ledger; max_cost is v1's own cap (SUPPORT_AGENT_V2_SPEND_CAP_USD), not a --max-cost; source data/v2_live_spend.json",
+      "id": 2
+    }
+  ]
+}

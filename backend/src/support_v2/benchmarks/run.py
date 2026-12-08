@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from support_agent.agent import UnavailableAgentModel  # type: ignore[import-untyped, unused-ignore]
 from support_agent.config import Settings  # type: ignore[import-untyped, unused-ignore]
 from support_agent.eval import _labels, score  # type: ignore[import-untyped, unused-ignore]
 from support_agent.eval_modes import (  # type: ignore[import-untyped, unused-ignore]
@@ -27,6 +28,7 @@ from support_agent.eval_modes import (  # type: ignore[import-untyped, unused-ig
 from support_agent.eval_v2 import _per_ticket, with_intervals  # type: ignore[import-untyped, unused-ignore]
 from support_agent.pipeline import Pipeline  # type: ignore[import-untyped, unused-ignore]
 
+from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.agent.ticket_graph import PROCESSING_ERROR, build_ticket_graph, run_ticket
 
 HELDOUT, INJECTION, HELDOUT_V2 = "heldout", "injection", "heldout_v2"
@@ -52,19 +54,32 @@ class TicketRun:
 
 
 def run_tickets(
-    settings: Settings, name: str, recordings: str, graph: bool, llm_factory: LlmFactory | None = None
+    settings: Settings,
+    name: str,
+    recordings: str,
+    graph: bool,
+    llm_factory: LlmFactory | None = None,
+    learned_guard: InjectionScorer | None = None,
 ) -> TicketRun:
     """One set through the v2 ticket graph (`graph=True`) or v1's own `run_set` (the control), in a fresh temp
-    data dir (its own approvals DB). Offline unless `llm_factory` supplies a live client."""
+    data dir (its own approvals DB). Offline unless `llm_factory` supplies a live client. `learned_guard` adds the
+    E3 learned layer to the v2 graph (off by default, as in the app)."""
     s = set_settings(settings, name)
     if not graph:
         out = run_set(s.with_overrides(mode="offline"), "pipeline", name, recordings)
         return TicketRun(records=out[:-1], approvals=out[-1]["_approvals"])
     work = Path(tempfile.mkdtemp(prefix=f"p2v2-bench-{name}-"))
     ws = s.with_overrides(data_dir=work / "data", outbox_dir=work / "outbox", mode="live" if llm_factory else "offline")
-    pipe = Pipeline(ws, recordings=recordings, llm=llm_factory(ws, recordings) if llm_factory else None)
+    # Live: v1 would build an unbudgeted LiveAgentModel; the pipeline flow never calls it, and this refusing model
+    # makes sure no future path can spend outside the ledger (review M5).
+    pipe = Pipeline(
+        ws,
+        recordings=recordings,
+        llm=llm_factory(ws, recordings) if llm_factory else None,
+        agent_model=UnavailableAgentModel() if llm_factory else None,
+    )
     try:
-        ticket_graph = build_ticket_graph(pipe)
+        ticket_graph = build_ticket_graph(pipe, learned_guard)
         records = [run_ticket(ticket_graph, pipe, msg) for msg in load_set(settings, name)]
         approvals = pipe.store.list_requests()
     finally:

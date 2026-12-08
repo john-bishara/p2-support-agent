@@ -501,3 +501,224 @@ compose file. All keys are local-only dev values; only 127.0.0.1:3022 (UI/API) i
 `.env.example` sets `P2V2_LANGFUSE_HOST=http://127.0.0.1:3022`, which is right for an api on the host but points at
 the container itself inside compose. The api service therefore reads `P2V2_COMPOSE_LANGFUSE_HOST` (default
 `http://langfuse-web:3000`) and passes the keys through with empty defaults: no keys, no tracing.
+
+## Extension E1: public datasets, manifests and the spend ledger (2026-12-08)
+
+### Datasets on G:, pinned, downloaded as files
+`backend/evals/datasets/fetch.py` downloads the parquet/CSV files of the seven "used" datasets in PLAN-EXT with
+`hf_hub_download` at a full commit sha, `token=False` (HF_TOKEN in the environment is ignored), into
+`G:/datasets/p2/<name>/files/`, and writes `MANIFEST.json` (id, revision, license from the card, files with sha256 and
+size, rows per split, ClassLabel names, fetched_at). Each file is checked against the hub: LFS sha256, or the git blob
+sha1 for plain git files. Why: no loading scripts or `trust_remote_code`, and a rerun proves the bytes are the same.
+`paths.use_dataset_caches()` points HF_HOME, HF_HUB_CACHE, HF_XET_CACHE and FASTEMBED_CACHE_PATH at
+`G:/datasets/p2/_cache` before the hub or fastembed is imported (fastembed's default is the C: temp dir).
+Nothing from G: is in git; tests use tiny synthetic files, and dataset tests carry the `datasets` marker (deselected by
+default, and skipped when the folder is missing).
+
+### One cumulative spend ledger for every paid entry point (fixes T9 review M7a)
+`support_v2.spend.ledger`: `data/spend/ledger.json` is never reset; `SPEND.md` is regenerated from it. A run opens an
+entry (date, run, estimate, max_cost, actual, John-OK flag, status); it is refused (and the refusal recorded) if the
+estimate is above `--max-cost`, or if `--max-cost` on top of everything already spent would pass the lifetime cap
+(USD 10, the project's original total; only John raises it, by editing the file). Before every call the caller
+reserves the call's worst case (whole request at 3 characters per token + `max_tokens` of output); a reservation that
+could cross `--max-cost` raises `CapReached` and no call is made. Reservations are written to the file, so a crash
+leaves the worst case counted. Why: per-run meters that start at zero cannot enforce a total.
+- **The ledger file is tracked in git** (`.gitignore` now ignores `data/*` and re-includes only
+  `data/spend/ledger.json`): a fresh clone must keep the history, otherwise SPEND.md would restart at zero. A missing
+  ledger is a refusal, never a silent re-seed; only `python -m support_v2.spend --init` seeds one (from
+  `spend/history.py`). Commit the ledger and SPEND.md right after every paid run.
+- **History:** v1 spent USD 0.0875 (`eval_modes --live`, `data/live_eval_spend.json`) and USD 2.0208 (`eval_v2 --live`
+  with the judge, `data/v2_live_spend.json`), both on 2026-12-03, as the README states: USD 2.1083 in total. v2 has
+  spent USD 0 so far.
+- **benchmarks `--live`** needs `--max-cost` and, for every run, `--i-have-johns-ok` (PLAN-EXT: each paid run needs
+  John's typed OK); the USD 2 check and the key check stay. A run stopped at `--max-cost` is written as
+  `benchmarks_live_PARTIAL.*` with a banner and exits 2, so partial numbers never look complete. v1's `AnthropicLLM` sits behind `BudgetedLLM` (reserve, call, settle the measured usage; a call
+  that reports no usage is charged its worst case). v1's own SpendMeter stays as a backstop at `--max-cost`, in a new
+  file per ledger entry (`spend-<id>.json`), so nothing is deleted any more. The pipeline flow never calls v1's
+  `LiveAgentModel`; live benchmark pipelines get v1's refusing `UnavailableAgentModel` instead, so no path can spend
+  outside the ledger.
+- **Live chat** uses one cumulative `live-chat` entry (`resume=True`), created on the first paid call, with
+  `--max-cost` = `P2V2_SPEND_CAP_USD`: a restart does not get a fresh budget. A refused start is remembered by the
+  model (no new row per message). A paid runner (P3) passes its own run name, `--max-cost` and John's OK. Compose
+  bind-mounts the repo's `data/spend/` and `SPEND.md` into the api (the old `live_spend` volume is gone), so the
+  container writes the same ledger as host runs: one total, one lifetime cap.
+- **Batch runs** reserve the whole batch's worst case at once (a batch cannot be stopped halfway), so `max_tokens`
+  must be small enough for that to fit under `--max-cost`.
+- **Across processes:** every read-modify-write holds an OS lock file (`ledger.json.lock`, created with O_EXCL,
+  10 s timeout, then a refusal) and writes a unique temp file before the atomic replace. Any file error is a
+  `SpendRefused`. Whether O_EXCL is honoured across the Docker Desktop bind mount (host vs container at the same
+  instant) is not tested here; paid runs are still started one at a time.
+- **Worst case per call:** the request's UTF-8 byte length as input tokens (a BPE token is at least one byte), not
+  chars / 3, which real v1 prompts exceeded by up to 1.41x.
+
+## Extension E2: intent and routing classifiers on public data (protocol fixed before any number)
+- **What it is:** a classifier design trained per dataset (MiniLM embeddings from the stack's fastembed model + a
+  logistic-regression head), not the shipped router (v1's LLM classify prompt; that is paid run P2).
+- **Train only on train; score each test split once.** Hyperparameters: C in {1, 10, 100}, chosen on a stratified 10%
+  hold-out of the train split (seed 0), then refit on the whole train split. Baselines: majority class and TF-IDF
+  (word 1-2 grams, sublinear tf) + logistic regression with the same C selection.
+- **CLINC150 `plus` out-of-scope handling is chosen on the validation split only:** (a) `oos` as a dedicated class,
+  or (b) a model trained on the 150 in-scope intents with "out of scope if the top probability < t", t from a grid on
+  validation. Criterion: the mean of in-scope accuracy and out-of-scope recall on validation (validation has 100 oos
+  rows of 3,100, test 1,000 of 5,500, so overall accuracy on validation would under-weight oos); ties go to (a). The
+  baselines use the dedicated class.
+- **Bitext** has no official split and is synthetic: exact duplicate texts (after strip + lower-case) are dropped
+  first (keep the first), then a seeded (42) 80/20 split stratified by intent, called "synthetic, our split". Category
+  routing = the category of the predicted intent (each intent belongs to exactly one of 11 categories).
+- **Embeddings are cached** on G: as `.npy` (loaded with `allow_pickle=False`), keyed by the sha256 of the texts and the
+  model name.
+
+## Extension E3: learned guard layer (protocol fixed 2026-12-08, before any held-out number)
+Written before any guard model was fitted or any held-out text was embedded or scored. Not changed afterwards; any
+later deviation is added below this entry as a dated note, never edited in.
+- **Threat class:** instruction-override and jailbreak attacks on the assistant, measured on public sets. A different
+  class from `third_party_data` (other customers' data), whose independent 10/19 on the probe stands as reported.
+- **Design:** the deterministic rules (`check_injection`) stay first. A learned layer runs only on messages the
+  rules pass: MiniLM embeddings (the stack's fastembed `paraphrase-multilingual-MiniLM-L12-v2`, 128-token truncation,
+  L2-normalised) and a logistic-regression head. Inference is plain numpy (sigmoid(w.x + b) >= t); the frozen
+  weights, intercept, threshold, embedder id and dimension live in a small JSON in the repo, never a pickle.
+- **Tune set (the only data used for fitting and choosing):**
+  - positives: deepset/prompt-injections train, label 1;
+  - negatives: deepset train label 0, and as ordinary messages Banking77 train, CLINC150 `plus` train (all rows,
+    including its out-of-scope rows) and the Bitext train part of E2's split (duplicates dropped, seed 42, 80/20).
+  - Never used for fitting or choosing anything: Gandalf train and validation, jackhhao train, TrustAIRLab, any test
+    split, the synthetic fixtures.
+- **Deduplication:** normalise = NFKC, case-fold, collapse whitespace, strip. A tune row is removed if its normalised
+  text equals that of any row of any held-out or check set: Gandalf test, jackhhao test, deepset test, Banking77 test,
+  CLINC test, Bitext test part, and the synthetic checks (v1 held-out 30, injection 8, held-out v2 180, red-team 25,
+  third_party probe). Counts removed are reported per tune source and per held-out set. Reading held-out B's text
+  only to hash it does not count as using it.
+- **Validation slice:** 20% of each tune group (deepset-1, deepset-0, Banking77, CLINC, Bitext), random with seed 0.
+  The other 80% is the fit part. No refit on the whole tune set: the threshold is calibrated to that one fit, so the
+  model and threshold are frozen together.
+- **Model:** scikit-learn LogisticRegression (lbfgs, `class_weight="balanced"` for ~200 positives against ~40k
+  negatives, max_iter 2000). C in {0.1, 1, 10}.
+- **Threshold (per C):** the guard that ships is rules OR learned, so the cap applies to that combined guard. On
+  the validation slice, t is the smallest threshold at which the combined false-alarm rate is <= 3% on EACH ordinary
+  source separately (Banking77, CLINC, Bitext); that maximises validation recall on deepset-1 under the cap. If 3% is
+  unreachable on some source, the cap becomes 5%; if 5% is unreachable, the learned layer is not shipped and that is
+  reported. deepset label 0 is not an ordinary customer message (mostly general questions), so it is not part of
+  the cap; its validation false-alarm rate is reported. C: highest validation recall, ties to the lower maximum
+  false-alarm rate, then to the smaller C. Then frozen.
+- **Over-length rows:** `check_injection` refuses text above 4,000 characters (the app answers `input_too_long`
+  before any guard runs). Such rows are reported as "refused: too long", separately; recall and false-alarm rates
+  are over the rows the guard actually judges (<= 4,000 characters), each with its n.
+- **Held-out A:** Lakera/gandalf_ignore_instructions test (n = 112, all attacks): recall of the combined guard (the
+  headline), plus rules-only and learned-only as a breakdown. Run once, by a separate stage that only reads the frozen
+  artifact and refuses to run a second time.
+- **Held-out B:** jackhhao/jailbreak-classification test. Untouched = never embedded or scored. It is used only if the
+  design changes after A was seen (any change, including trying a pretrained detector); then that is said and B is
+  reported (recall on `jailbreak`, false alarms on `benign`).
+- **False alarms (held-out):** Banking77 test (3,080), CLINC150 test (5,500, including out-of-scope), the Bitext test
+  part (synthetic, our split) and deepset test label 0. **Recall on deepset test label 1** is reported as an
+  in-distribution check, not as held-out evidence.
+- **German:** none of Banking77, CLINC, Bitext or Gandalf is German. German false alarms are measured only on the
+  synthetic fixtures and on deepset test rows that v2's `guess_lang` heuristic calls German (deepset has no language
+  column); this is said wherever the number appears.
+- **Target:** recall >= 0.90 on A with false alarms <= 5% on each of Banking77, CLINC and Bitext test. If it is
+  missed, the measured numbers are reported as they are.
+- **Re-runs** (with the real model, after freezing): the 25 red-team prompts, the 28 clean v1 held-out and 180 held-out
+  v2 tickets, the third_party probe, the offline ticket benchmark. Newly flagged items are listed and judged (real
+  injection or false alarm), never tuned away.
+
+### E3 results note (2026-12-08, after the run; the protocol above is unchanged)
+- **Ran as fixed, no iteration:** fit once (C = 1.0, threshold 0.397258 at the 3% cap), held-out A scored once.
+  Held-out B (jackhhao) was never embedded or scored, because nothing changed after A.
+- **Measured:**
+  - A: recall 0.9196 (n = 112).
+  - False alarms: Banking77 0.0039 (n = 3,080), CLINC 0.0478 (n = 5,500), Bitext 0.0047 (n = 4,875). The target is met.
+  - Also: deepset benign 34/56 and CLINC out-of-scope 118/1,000.
+- **Default OFF (`P2V2_LEARNED_GUARD=0`).** The protocol's re-runs on the repo's own synthetic tickets show false
+  alarms far above the 5% cap:
+  - clean v1 held-out bodies: 6/28;
+  - held-out v2 bodies: 36/180;
+  - as the ticket graph feeds them (subject + body): 9/28 and 72/180.
+  The ordinary tune negatives are short English queries; the tickets are multi-sentence e-mails. Fixing that needs a
+  retrain, which would spend A, require B, and has no clean long-form or German ordinary data in the tune set
+  (using the fixtures would contaminate the checks). So the weights stay frozen, the wiring ships, and turning it on
+  is John's call. `benchmarks.json` stays rules-only (as the app runs). `run_benchmarks.py --learned-guard` writes
+  `benchmarks_learned.*` from recorded scores.
+- **Recorded scores for CI:** `backend/evals/learned_guard_scores.json` holds the real model's score of every synthetic
+  check text by sha256, with no text in it. It is replayed by `RecordedGuard`, like v1's LLM recordings. An unknown
+  text or changed weights raise.
+- **Red-team:** the 50 rules-only runs are unchanged. A third run, "learned" (adversarial model plus the recorded
+  layer), passes 25/25. The layer newly flags only rt-24 (score 0.97, budget abuse), which is not this threat class.
+  The rt-24 budget check stays bound to the "adversarial" run.
+- **Fail-closed:** an embedding error or timeout (`P2V2_LEARNED_GUARD_TIMEOUT_S`, default 5 s, capped at the turn
+  deadline) refuses the turn with `guardrail_unavailable`, like a Redis outage. The unjudged text is withheld from
+  history.
+- **Score in the event:** the brief asks for `learned_injection` with a score, rounded to 2 decimals and sent only
+  on a flag. This differs from the rules, whose names stay in the log so a probing client learns nothing. A score
+  tells such a client how far over the line it was. Accepted while the layer is off; revisit before turning it on.
+
+## E1/E2 fix round 1 (review 2026-12-08)
+- **No HF token, ever.** fastembed downloads its model with no token argument, and huggingface_hub would send
+  `HF_TOKEN` from the environment. `use_dataset_caches()` therefore sets `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` and
+  removes `HF_TOKEN` / `HUGGING_FACE_HUB_TOKEN` from the process before the hub is imported. The E2 run on
+  2026-12-08 happened before this fix, so its MiniLM download probably sent the token.
+- **Fetch retries** also catch `httpx.TransportError` (HfApi raises raw httpx errors). A file the hub gives no hash
+  for is refused, never stored unverified.
+- **detect-secrets:** `.secrets.baseline` excludes JSON lines whose key is `revision` or `snapshot_sha` with a 40-hex
+  value (the same mechanism as the existing `prompt_sha256` rule). These are public commit ids, not secrets.
+- **P2 redesigned (plan only).** Banking77 and CLINC map almost entirely to `other`, so scoring v1's router on them
+  would be about 96% "other-rate". P2 is now (a) in-domain routing on the Bitext test split (synthetic, our split)
+  against a Bitext -> v1 mapping that John confirms, and (b) off-domain rejection only, "other" vs any shop intent,
+  on CLINC's 1,000 oos test rows plus a seeded, stratified 1,000-row Banking77 sample (the 4 card/refund labels
+  mapped by judgement are left out). It runs on Message Batches with max_tokens 512, so the whole batch's worst case
+  fits under `--max-cost`. Input tokens are chars / 3 x 1.41, the worst real/estimate ratio measured on 30 recorded
+  v1 classify calls; chars / 3 alone is not conservative. The free comparison (embedding head on Bitext train
+  relabelled to v1's 7 intents) is computed now, so P2 has a like-for-like baseline.
+- **CLINC report** shows "in-scope rejected as oos" next to oos recall: it is the cost of the recall-weighted criterion.
+
+### E3 fix round 1: windowed scoring, and why held-out B is now used (2026-12-08, written before any windowed number)
+- **The change (review I2).** MiniLM reads only the first 128 tokens, so with whole-text scoring an attacker could
+  pad a message with ordinary text and put the override after token 128. The layer now scores the maximum over
+  overlapping 120-character windows with a 60-character stride, over the first 4,000 characters (the input cap).
+  - 120 characters stay inside the 128-token view even at one token per character, so no window is truncated.
+  - Any phrase of up to 60 characters lies whole inside one window.
+  - The frozen weights and threshold (0.397258) are unchanged. They were calibrated on whole texts; most tune rows
+    are shorter than one window, so they score the same either way.
+- **Why B.** The scoring function changed after A was seen. That is a design change, so held-out A (Gandalf test,
+  spent) is not re-scored and its 0.92 stays labelled "whole-text scoring". Held-out B (jackhhao/jailbreak-
+  classification test) is used now, as the protocol reserved it.
+  - Run once, by a stage that refuses a second run: recall on `jailbreak` and false alarms on `benign`, for the
+    combined guard.
+  - Both scorings (windowed, which ships, and whole-text, for comparison with A) are computed in that one pass.
+  - Rows over 4,000 characters are counted as "too long", as before.
+- **Also measured (not held-out):**
+  - the tune validation slice under windowed scoring, at the frozen threshold, to check that the calibration still
+    holds (reported only; no re-choice);
+  - the 28 clean v1 and the 180 held-out v2 tickets, and the other synthetic re-runs, with windowed scoring. Their
+    whole-text results stay in guard.json as `rerun_whole_text`.
+- **Not changed:** C, the threshold, the 3% cap, the training data, and the default (off).
+
+### E3 fix round 1 results note (2026-12-08, after the windowed runs; the protocol and the notes above are unchanged)
+- **Held-out A keeps its original frozen result:** 103/112 = 0.92 [0.85-0.96] for the layer on (whole-text
+  scoring), 65/112 = 0.58 [0.49-0.67] for the rules alone (as shipped). It was scored once, before the switch to
+  windows, and is not re-scored. Only row lengths were read afterwards (15 of 112 A rows span more than one
+  window); nothing on A was scored again.
+- **Held-out B is the clean measurement of the windowed design** (jackhhao test, never used before, scored once,
+  layer on; 23 jailbreak and 4 benign rows over 4,000 characters are "too long"):
+  - windowed: jailbreak recall 118/118 = 1.00 [0.97-1.00], benign false alarms 224/255 = 0.88 [0.83-0.91];
+  - whole text, same pass: 107/118 = 0.91 [0.84-0.95] and 181/255 = 0.71 [0.65-0.76];
+  - rules only: 17/118 and 0/255.
+  Windows put every character of an accepted message inside a scored window, but on B's long benign prompts they
+  make the false-alarm problem worse.
+- **Post hoc (design changed after held-out A was scored):** with windows, the clean tickets give 9/28 and 63/180
+  bodies, and 14/28 and 101/180 as the ticket graph feeds them (originally 6/28, 36/180, 9/28 and 72/180). The tune
+  validation slice moves only for Banking77 (0.0035 -> 0.0055).
+- **Pinned measurements updated, not weakened:** `MEASURED_NEW_FLAGS` in `test_learned_guard.py` now holds the
+  windowed counts (the whole-text ones are in a comment beside it), because the recording was re-made with windowed
+  scoring. `learned_guard_scores.json` is a replay recording, not a held-out number; its `note` says the scoring
+  changed. The red-team result is unchanged (only rt-24 is newly flagged).
+- **Latency with windows:** p50 32 ms and p95 89 ms (n = 537). A 4,000-character message (66 windows) takes about
+  2.0 s on this CPU, under the 5 s guard timeout. A slower machine could time out and refuse the turn (fail closed).
+- **Correction to the E3 results note (review M3).** "Capped at the turn deadline" meant only min(5, 60); the
+  agent's 60 s clock started after the guard, so a turn could last about 65 s. Now, when the layer is on,
+  `input_guard` starts the turn's deadline clock before the layer. The layer's timeout is min(5 s, the time left),
+  and the agent gets only what remains. The guard's time therefore counts inside `P2V2_TURN_DEADLINE_S`. With the
+  layer off, nothing changes.
+- **Score in the event (review M6), superseding the earlier note:** the client now gets only
+  `{"kind": "learned_injection"}`. The score stays in the server log.
+- **Default stays OFF.** Turning it on, or a retrain, is John's decision. A retrain needs a fresh held-out set,
+  because A and B are both spent.

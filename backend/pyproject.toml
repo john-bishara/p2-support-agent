@@ -30,6 +30,9 @@ dev = [
     "ruff>=0.8",
     "mypy>=1.13",
     "types-pyyaml>=6.0",
+    "scikit-learn>=1.5",
+    "pyarrow>=17",
+    "huggingface-hub>=0.26",
 ]
 
 [tool.uv.sources]
@@ -50,8 +53,9 @@ asyncio_default_test_loop_scope = "session"
 markers = [
     "live: needs ANTHROPIC_API_KEY; never run in CI",
     "slow: takes over ~60 s (full offline benchmark re-run); deselect with -m \"not slow\"",
+    "datasets: needs the public datasets on G:/datasets/p2 (PLAN-EXT E1); deselected by default, run with -m datasets",
 ]
-addopts = "-p no:cacheprovider"
+addopts = "-p no:cacheprovider -m \"not datasets\""
 
 [tool.ruff]
 line-length = 120

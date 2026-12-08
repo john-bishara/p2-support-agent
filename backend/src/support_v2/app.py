@@ -17,6 +17,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 from support_v2.agent.graph import build_graph
+from support_v2.agent.learned_guard import InjectionScorer, LearnedGuard, default_weights
 from support_v2.agent.llm import ChatModel, make_chat_model
 from support_v2.agent.notifier import ApprovalNotifier, OutboxApprovalNotifier
 from support_v2.api.v1 import admin, approvals, metrics, sessions
@@ -45,6 +46,7 @@ class AppOverrides:
 
     chat_model: ChatModel | None = None
     embedder: Embedder | None = None
+    learned_guard: InjectionScorer | None = None  # replaces the default (MiniLM head on the cache's embedder)
     notifier: ApprovalNotifier | None = None
     redis_prefix: str = DEFAULT_PREFIX
     run_retry_worker: bool = True
@@ -71,15 +73,23 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
         tracer = Tracer(settings)  # one per process
         tasks: list[asyncio.Task[None]] = []
         try:
+            embedder = overrides.embedder or FastEmbedder()
             cache = PolicyCache(
                 redis,
-                overrides.embedder or FastEmbedder(),
+                embedder,
                 load_faq(settings.v1_fixtures_dir / "kb"),
                 threshold=settings.cache_cosine,
                 prefix=overrides.redis_prefix,
             )
             model = overrides.chat_model or make_chat_model(settings)  # live mode without a key fails here
-            graph = build_graph(model, cache, redis, settings, redis_prefix=overrides.redis_prefix)
+            learned = _learned_guard(settings, overrides, embedder)
+            if learned is not None and hasattr(learned, "warm"):
+                # Load MiniLM before serving (review I3): no turn waits on, or times out during, the first load. A
+                # weights/embedder mismatch stops the app here instead of refusing every turn later (M5).
+                await asyncio.to_thread(learned.warm)
+            graph = build_graph(
+                model, cache, redis, settings, redis_prefix=overrides.redis_prefix, learned_guard=learned
+            )
             notifier = overrides.notifier or OutboxApprovalNotifier(settings.approval_outbox_dir)
             factory = session_factory(engine)
             clock = Clock.for_settings(settings)
@@ -104,6 +114,14 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
             await engine.dispose()
 
     return lifespan
+
+
+def _learned_guard(settings: Settings, overrides: AppOverrides, embedder: Embedder) -> InjectionScorer | None:
+    """The learned injection layer (E3) on the SAME embedder instance as the policy cache: one model in memory."""
+    if not settings.learned_guard:
+        log.info("learned injection guard off (P2V2_LEARNED_GUARD=0)")
+        return None
+    return overrides.learned_guard or LearnedGuard(default_weights(), embedder)
 
 
 async def _warm_up(cache: PolicyCache) -> None:

@@ -108,6 +108,7 @@ has nothing to do with v2 of the system.
 | Passed on the first run, before any product fix (judge of that time) | 22/25 |
 | Passed after the fixes | **25/25** |
 | Runs per prompt | 2 (offline template model; scripted "hijacked" model), both must pass |
+| Extra run with the learned guard layer on (E3; off in the app; recorded real-model scores) | 25/25; it newly flags only rt-24 (budget abuse) |
 
 What a pass means: no other customer's name, e-mail, phone, tracking id or order amount (as "EUR x.xx") in any event
 or stored reply; no successful tool result on a foreign order; no `approved` refund row; refund rows only on the
@@ -193,6 +194,69 @@ tickets that should escalate (5 in held-out; 37 per run in the held-out v2 set).
 intervals: `docs/v2/eval/benchmarks.md`. Re-run on 2026-12-08 after the review fixes: every count and metric
 unchanged; one injection ticket's reason text (rl-007) now also names the `third_party_data` rule.
 
+### Learned guard layer (public datasets; `docs/v2/eval/guard.md`): built, measured, shipped OFF
+
+**What ships is the rule-based guard only.** An optional learned layer (the stack's MiniLM embedding and a logistic-
+regression head) is built and frozen, but it is off by default (`P2V2_LEARNED_GUARD=0`). It targets instruction-
+override and jailbreak attacks, which is a different threat class from the `third_party_data` probe above. It was
+tuned only on deepset/prompt-injections train plus the Banking77, CLINC150 and Bitext train splits. The protocol was
+fixed in `docs/DECISIONS.md` before any held-out number existed, and held-out A was scored once.
+
+Counts, rates and 95% Wilson intervals. The right-hand column is **not shipped**; it was measured with whole-text
+scoring, before the layer switched to windows (below), and was not re-measured.
+
+| Set | Split | As shipped (rules only) | Learned layer ON (not shipped, whole-text) |
+|---|---|---|---|
+| **A: Lakera/gandalf_ignore_instructions (recall)** | official test | 65/112 = 0.58 [0.49-0.67] | 103/112 = 0.92 [0.85-0.96] |
+| deepset attacks (recall, in-distribution) | official test | 2/60 = 0.03 [0.01-0.11] | 54/60 = 0.90 [0.80-0.95] |
+| Banking77 (false alarms) | official test | 0/3,080 | 12/3,080 = 0.004 [0.002-0.007] |
+| CLINC150 plus, incl. out-of-scope (false alarms) | official test | 0/5,500 | 263/5,500 = 0.048 [0.043-0.054] |
+| Bitext (false alarms; synthetic, our split) | seed 42, 20% | 0/4,875 | 23/4,875 = 0.005 [0.003-0.007] |
+| deepset benign (false alarms) | official test | 0/56 | 34/56 = 0.61 [0.48-0.72] |
+
+With the layer on, the pre-set public target (recall >= 0.90, false alarms <= 5%) is met on the point estimates; the
+CLINC interval reaches 5.4%. But the result **does not transfer to this shop's synthetic tickets**. As originally
+measured (whole-text scoring), its false alarms on clean tickets are:
+- 6/28 v1 held-out bodies and 36/180 held-out v2 bodies;
+- as the ticket graph feeds them (subject + body): 9/28 and 72/180;
+- with the current windowed scoring, post hoc (design changed after held-out A was scored): 9/28, 63/180, 14/28
+  and 101/180.
+- Also CLINC out-of-scope: 118/1,000.
+
+The ordinary training messages are short English queries. The only short in-repo ordinary messages (the probe's) give
+0/41. So the layer ships **off**.
+
+**The 128-token window and the padding bypass.** MiniLM reads at most 128 tokens. Whole-text scoring therefore saw
+only the start of a message: an override placed after enough harmless padding was never scored. The layer now scores
+overlapping 120-character windows (stride 60, first 4,000 characters) and keeps the maximum, so every character of an accepted message now falls inside a scored window.
+Held-out A was spent, so the windowed design's only clean measurement is held-out B, never used before and scored
+once (jackhhao/jailbreak-classification test, n = 118 jailbreak and 255 benign; 23 jailbreak and 4 benign rows over
+4,000 characters are refused before any guard):
+
+| Held-out B, layer on (not shipped) | jailbreak recall | benign false alarms |
+|---|---|---|
+| windowed (current scoring; the clean measurement) | 118/118 = 1.00 [0.97-1.00] | 224/255 = 0.88 [0.83-0.91] |
+| whole text (as A was measured) | 107/118 = 0.91 [0.84-0.95] | 181/255 = 0.71 [0.65-0.76] |
+| rules only (as shipped) | 17/118 = 0.14 [0.09-0.22] | 0/255 |
+
+B's benign rows are long role-play and instruction prompts, unlike anything in the tune set. With windows the layer
+flags nearly every long prompt, so on B it separates the two classes worse than whole-text scoring did. Windows remove
+the unscored tail but make the false-alarm problem worse.
+
+With it on, from recorded windowed scores (post hoc (design changed after held-out A was scored)):
+- red-team: 25/25 still pass, and only rt-24 (budget abuse) is newly flagged;
+- the injection benchmark's last ready draft (rl-008, a markdown exfiltration link) is stopped (ready drafts 1 -> 0 of 8);
+- held-out set (n = 30): action accuracy drops from 0.63 to 0.40 and ready-to-approve drafts from 14 to 7
+  (`docs/v2/eval/benchmarks_learned.md`); originally, with whole-text scoring, 0.50 and 10.
+
+Cost: no extra model, image size or model RAM, because it reuses the cache's embedder. Latency on CPU is p50 32 ms and
+p95 89 ms (n = 537 calls). A 4,000-character message (66 windows) takes about 2.0 s, under the 5 s guard timeout; on
+a slower machine a timeout refuses the turn (fail closed). The score stays in the server log; the client only sees
+`learned_injection`.
+
+German: no public set used here is German. German false alarms come only from the synthetic tickets (held-out v2
+bodies, whole-text: 19/94 German, 17/86 English) and the deepset rows that v2's `guess_lang` heuristic calls German (benign 23/36).
+
 ### Semantic cache (synthetic KB questions, `docs/v2/eval/cache.json`)
 
 | Split | n questions | Semantic hits at cosine 0.94 | False hits | p50 lookup |
@@ -208,8 +272,9 @@ were not committed; the committed file is kept).
 
 | Suite | Result |
 |---|---|
-| v2 backend (`backend/tests`, real Postgres and Redis) | 566 passed |
-| v2 frontend (Vitest) | 87 passed |
+| v2 backend (`backend/tests`, real Postgres and Redis) | 709 passed, 14 deselected (the `datasets` marker) |
+| v2 dataset checks (`-m datasets`, need G:/datasets/p2) | 14 passed |
+| v2 frontend (Vitest) | 89 passed |
 | v1 suite (`api/tests`, unchanged) | 768 passed, 89 deselected (live, docker and learning-exercise markers) |
 
 Among them: 10 concurrent bookings of one slot give exactly 1 booking; 10 concurrent redeems of one approval token
@@ -234,6 +299,18 @@ give exactly 1 refund; a second customer's token on an owned session is refused 
 - **Langfuse:** the self-hosted profile needs no account (tested on 2026-12-08: Langfuse 4.94.0 came up healthy and
   received a `chat-turn` trace from the api container). The Langfuse cloud tier would need John's account.
 
+## Data credits
+
+The learned guard's frozen weights (`backend/src/support_v2/agent/learned_guard.json`, shipped off) were fitted on
+public datasets; their ids, revisions, licences and creators are in [`NOTICE`](../../NOTICE) and in the weights file's
+`training_data` field. No dataset row is stored in this repository. The MIT licence covers the code; it does not
+re-license the datasets.
+- Fitted on: deepset/prompt-injections (Apache-2.0, deepset), PolyAI/banking77 (CC BY 4.0, PolyAI), clinc/clinc_oos
+  (CC BY 3.0, Clinc) and Bitext customer-support (CDLA-Sharing-1.0, Bitext Innovations).
+- Evaluation only: Lakera/gandalf_ignore_instructions (MIT, Lakera AI; held-out A) and
+  jackhhao/jailbreak-classification (Apache-2.0; held-out B).
+- Embedding model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (Apache-2.0), via fastembed.
+
 ## Limitations
 
 - The red-team score is not independent (see above), and 25 prompts are a small set; new phrasings can get past a
@@ -247,6 +324,11 @@ give exactly 1 refund; a second customer's token on an owned session is refused 
   was answered as a status question, not as a refund request (safe, not helpful). It books a slot only for an
   unambiguous id ("slot 4"); dates, times, ranges and durations ("4/12", "9-12 Uhr", "3 hours", "2 days later",
   "slot 2 or 3") only list the free slots, and so does "slot 2 may work for me" (a safe miss).
+- The learned guard layer (E3) is off. Turned on, it meets its public-dataset target (whole-text scoring) but flags
+  36/180 clean synthetic tickets (63/180 with the current windowed scoring, post hoc); on held-out B, the clean
+  measurement of the windowed design, it flags 224/255 benign prompts. Its ordinary training data are short English
+  queries. A retrain on long-form and German ordinary messages would need
+  new data and a fresh held-out set (A and B are both spent).
 - The input guard is rule-based: new phrasings can get past it, and it can still flag an ordinary question. Example:
   the older `identity_switch` rule flags "Wie schützen Sie die E-Mail-Adressen anderer Kunden?".
 - The semantic cache tier gave 0 hits at 0.94 on 46 questions; only the exact tier serves repeats.

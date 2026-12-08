@@ -17,7 +17,7 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from support_v2.agent.graph import TurnContext
-from support_v2.agent.history import NOT_STORED, WITHHELD
+from support_v2.agent.history import NOT_JUDGED, NOT_STORED, WITHHELD
 from support_v2.agent.replies import error_text, mask_reply
 from support_v2.core.tracing import Tracer
 from support_v2.db.models import Message
@@ -127,6 +127,8 @@ async def _store(ctx: TurnContext, final: dict[str, Any], failed: bool, trace_id
     user_content = final.get("masked") or NOT_STORED  # raw input is never stored
     if final.get("flagged"):
         user_content = WITHHELD  # a flagged message must not reach the model later through the history
+    if final.get("unjudged"):
+        user_content = NOT_JUDGED  # the guard could not judge it: withheld too, but not called an injection
     # On a crash the reply may not have passed the verifier yet: store nothing then.
     reply = "" if failed else mask_reply(str(final.get("reply", "")), ctx.customer_names)
     cost = Decimal(str(round(float(final.get("cost_usd", 0.0)), 6)))

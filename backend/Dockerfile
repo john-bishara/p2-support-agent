@@ -29,6 +29,8 @@ ENV PATH="/repo/backend/.venv/bin:$PATH"
 ENV P2V2_V1_FIXTURES_DIR=/repo/fixtures \
     P2V2_APPROVAL_OUTBOX_DIR=/repo/data/approval_outbox \
     P2V2_LIVE_SPEND_FILE=/repo/data/spend/v2_chat_live_spend.json \
+    P2V2_SPEND_LEDGER_FILE=/repo/data/spend/ledger.json \
+    P2V2_SPEND_REPORT_FILE=/repo/SPEND.md \
     FASTEMBED_CACHE_PATH=/home/app/.cache/fastembed
 EXPOSE 8022
 HEALTHCHECK --interval=5s --timeout=4s --start-period=60s --retries=12 \

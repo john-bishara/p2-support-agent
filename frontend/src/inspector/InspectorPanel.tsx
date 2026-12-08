@@ -9,6 +9,7 @@ type Row = { key: string; rail: Rail; title: string; code?: string; detail?: str
 const GUARD_TITLES: Record<string, string> = {
   pii_masked: "Personal data masked",
   injection_suspected: "Prompt injection suspected",
+  learned_injection: "Prompt injection suspected (learned layer)",
   cache_unavailable: "Cache unavailable",
   tool_limit: "Tool call limit reached",
   evidence_failed: "Reply not backed by tool data",

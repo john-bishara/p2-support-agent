@@ -1,7 +1,9 @@
 """Chat models behind one small protocol: `stream(system, messages, tools)` yields text deltas, tool calls and usage.
 
 - `AnthropicChatModel`: the streaming Messages API (timeout 30 s, the SDK retries twice before the first event),
-  with v1's SpendMeter as a hard spend cap (`data/v2_live_spend.json`). Over the cap: no call, `ModelUnavailable`.
+  with v1's SpendMeter as a hard spend cap (`Settings.live_spend_file`) and the cumulative spend ledger
+  (`support_v2.spend`): one "live-chat" entry with `--max-cost` = the cap; every call reserves its worst case first.
+  Over either cap: no call, `ModelUnavailable`.
 - `TemplateChatModel` (template_model.py): offline and deterministic, no key.
 - `ScriptedChatModel`: replays fixed steps, for tests.
 Messages use the Anthropic format (tool_use / tool_result blocks) for every model.
@@ -20,6 +22,9 @@ from support_agent import costs  # type: ignore[import-untyped, unused-ignore]  
 from support_agent.llm import SpendMeter, usage_dict  # type: ignore[import-untyped, unused-ignore]
 
 from support_v2.core.config import Settings
+from support_v2.spend.ledger import CapReached, RunBudget, SpendLedger, SpendRefused, usage_cost_usd, worst_case_usd
+
+CHAT_RUN = "live-chat"  # one cumulative ledger entry across restarts (never a fresh budget per process)
 
 log = logging.getLogger("support_v2.llm")
 
@@ -98,20 +103,52 @@ class AnthropicChatModel:
         client: Any = None,
         spend_file: Path | None = None,
         max_tokens: int = MAX_TOKENS,
+        ledger: SpendLedger | None = None,
+        run_name: str = CHAT_RUN,
+        max_cost_usd: float | None = None,
+        johns_ok: bool = False,
     ) -> None:
+        """Default: the app's cumulative `live-chat` ledger entry, capped at P2V2_SPEND_CAP_USD. A paid runner (P3)
+        passes its own run_name, --max-cost and John's OK, and gets an entry of its own (review M6)."""
         self._model = settings.anthropic_model
         self._client: Any = client or anthropic.AsyncAnthropic(
             api_key=settings.anthropic_api_key() or None, timeout=TIMEOUT_S, max_retries=MAX_RETRIES
         )
         self._meter = SpendMeter(spend_file or settings.live_spend_file, settings.spend_cap_usd)
         self._max_tokens = max_tokens
+        self._ledger = ledger or SpendLedger(settings.spend_ledger_file, settings.spend_report_file)
+        self._run_name = run_name
+        self._cap = settings.spend_cap_usd if max_cost_usd is None else max_cost_usd
+        self._johns_ok = johns_ok
+        self._budget: RunBudget | None = None
+        self._refused: str | None = None  # a refused start is remembered: no new ledger row per message (M2)
         self.source = f"anthropic {self._model}"
+
+    def _reserve(self, worst: float) -> tuple[RunBudget, Any]:
+        """Blocking (file I/O): run in a thread. The ledger entry is created on the first paid call only."""
+        if self._refused is not None:
+            raise SpendRefused(self._refused)
+        if self._budget is None:
+            try:
+                self._budget = self._ledger.start_run(
+                    self._run_name, 0.0, self._cap, johns_ok=self._johns_ok, resume=self._run_name == CHAT_RUN
+                )
+            except SpendRefused as exc:
+                self._refused = str(exc)
+                raise
+        return self._budget, self._budget.reserve(worst)
 
     async def stream(
         self, system: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]]
     ) -> AsyncIterator[ModelEvent]:
         if await asyncio.to_thread(self._meter.over_cap):
             raise ModelUnavailable(f"live spend cap (USD {self._meter.cap:g}) reached; no model call made")
+        request = system + json.dumps(messages, ensure_ascii=False) + json.dumps(tools)
+        worst = worst_case_usd(request, self._max_tokens, self._model)
+        try:
+            budget, held = await asyncio.to_thread(self._reserve, worst)
+        except (CapReached, SpendRefused) as exc:
+            raise ModelUnavailable(f"spend ledger: {exc}") from exc
         seen = 0  # characters of output received so far (for the estimate if the stream breaks)
         try:
             async with self._client.messages.stream(
@@ -125,7 +162,9 @@ class AnthropicChatModel:
                 final = await stream.get_final_message()
         except BaseException as exc:  # error, cancel or early close: the call may still be billed, so count it
             # Synchronous on purpose: an async generator must not await after GeneratorExit / cancellation.
-            self._meter.add(estimate_usage(system, messages, tools, seen), self._model)
+            broken = estimate_usage(system, messages, tools, seen)
+            self._meter.add(broken, self._model)
+            budget.settle(held, usage_cost_usd(broken, self._model))
             log.error("anthropic stream ended early (%s); estimated usage charged", type(exc).__name__)
             if isinstance(exc, anthropic.APIError):  # the type only: API error bodies may echo the prompt
                 raise ModelError(f"model call failed ({type(exc).__name__})") from exc
@@ -133,14 +172,15 @@ class AnthropicChatModel:
         usage = usage_dict(final.usage)
         await asyncio.to_thread(self._meter.add, usage, self._model)
         cost = float(costs.usage_cost_usd(usage, self._model))
+        await asyncio.to_thread(budget.settle, held, cost)
         yield Usage(int(costs.input_tokens(usage)), int(usage.get("output_tokens", 0)), cost)
 
 
 def estimate_usage(
     system: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]], output_chars: int
 ) -> dict[str, int]:
-    """Over-estimate of a call's tokens when the API never reported usage: about 3 characters per token for the
-    whole request (never under-count) and for the output seen so far."""
+    """Estimate of a call's tokens when the API never reported usage: about 3 characters per token for the whole
+    request and for the output seen so far. Not an upper bound: real v1 prompts measured up to 1.41x this."""
     request_chars = len(system) + len(json.dumps(messages, ensure_ascii=False)) + len(json.dumps(tools))
     return {"input_tokens": request_chars // CHARS_PER_TOKEN + 1, "output_tokens": output_chars // CHARS_PER_TOKEN + 1}
 
