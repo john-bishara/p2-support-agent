@@ -45,6 +45,13 @@ services:
       P2V2_REFERENCE_DATE: ${P2V2_REFERENCE_DATE:-2026-12-01}
       P2V2_LLM_MODE: ${P2V2_LLM_MODE:-offline}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Limits and model settings: passed through from .env so a value set there is not silently ignored.
+      P2V2_ANTHROPIC_MODEL: ${P2V2_ANTHROPIC_MODEL:-claude-haiku-5-5}
+      P2V2_SPEND_CAP_USD: ${P2V2_SPEND_CAP_USD:-1.0}
+      P2V2_CACHE_COSINE: ${P2V2_CACHE_COSINE:-0.94}
+      P2V2_RPM_LIMIT: ${P2V2_RPM_LIMIT:-20}
+      P2V2_TOKEN_BUDGET: ${P2V2_TOKEN_BUDGET:-30000}
+      P2V2_TURN_DEADLINE_S: ${P2V2_TURN_DEADLINE_S:-60}
       # Local demo only (ports bind to 127.0.0.1): demo login for the synthetic customers.
       P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-1}
       # Unset = approvals/admin API and the WhatsApp webhook answer 503 (fail closed).
