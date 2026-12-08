@@ -13,12 +13,12 @@ import redis.asyncio as aioredis
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from support_v2.agent.graph import TurnContext, build_graph
-from support_v2.agent.llm import ScriptedChatModel, TextDelta, ToolUse, Usage
+from support_v2.agent.graph import SYSTEM_PROMPT, TurnContext, build_graph
+from support_v2.agent.llm import ScriptedChatModel, TextDelta, ToolUse, Usage, estimate_usage
 from support_v2.agent.notifier import MemoryApprovalNotifier
 from support_v2.agent.replies import reply_text
 from support_v2.agent.template_model import TemplateChatModel
-from support_v2.agent.tools import ToolContext
+from support_v2.agent.tools import TOOL_SCHEMAS, ToolContext
 from support_v2.agent.turn import run_turn
 from support_v2.cache.embedder import HashEmbedder
 from support_v2.cache.faq import load_faq
@@ -370,6 +370,21 @@ async def test_template_standard_refund_is_approved(domain_factory, make_order, 
     assert len(await rows(domain_factory, RefundLedger)) == 1
 
 
+async def test_two_refund_requests_in_one_turn_report_the_new_pending_refund(
+    domain_factory, make_order, redis_client, redis_prefix
+) -> None:  # type: ignore[no-untyped-def]
+    """Task 12 review I6: pending (new row, notice sent), then "already exists" in the SAME turn. The customer must hear
+    that a refund waits for approval (not "no new refund was created"), and the inspector gets approval_queued."""
+    await make_order("1001", customer_id=A, amount_cents=8900, delivered_at=date(2026, 11, 25))
+    calls = [ToolUse("request_refund", {"order_id": "1001"}, f"tu_{i}") for i in (1, 2)]
+    model = ScriptedChatModel([calls, [TextDelta("Done.")]])
+    events = await run(graph_for(model, redis_client, redis_prefix), ctx_for(domain_factory), "Refund order 1001 twice")
+    assert [p["summary"] for p in of(events, "tool_result")][1].endswith("refund already exists (pending_approval)")
+    assert of(events, "approval_queued") == [{"ledger_id": 1, "order_id": "1001", "amount_eur": 89.0}]
+    assert reply(events) == reply_text("refund_pending_approval", "en", order_id="1001", amount="EUR 89.00")
+    assert len(await rows(domain_factory, RefundLedger)) == 1
+
+
 async def test_template_refund_over_cap_queues_approval(domain_factory, make_order, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]
     await make_order("1001", customer_id=A, amount_cents=8900, delivered_at=date(2026, 11, 25))
     graph = graph_for(TemplateChatModel(), redis_client, redis_prefix)
@@ -485,13 +500,50 @@ async def test_storage_failure_still_ends_with_done(domain_factory, customer, re
 async def test_budget_exceeded_mid_turn_stops_before_the_tool(
     domain_factory, customer, redis_client, redis_prefix
 ) -> None:  # type: ignore[no-untyped-def]
-    model = ScriptedChatModel([[lookup(), Usage(150, 10, 0.0)], [TextDelta("never")]])
-    graph = graph_for(model, redis_client, redis_prefix, token_budget=100)
+    """The call fits the pre-call reservation (estimate ~1,500 + 800), but reports more than the budget: the
+    after-call charge still stops the turn before the tool runs. (Task 12: budget raised from 100 to 2,400 so the
+    reservation lets the first call through.)"""
+    model = ScriptedChatModel([[lookup(), Usage(2500, 10, 0.0)], [TextDelta("never")]])
+    graph = graph_for(model, redis_client, redis_prefix, token_budget=2400)
     events = await run(graph, ctx_for(domain_factory), "Where is order 1001?")
     assert "token_budget" in guard_kinds(events)
     assert of(events, "tool_result") == [] and of(events, "token") == []
     assert len(model.calls) == 1
     assert done(events)["status"] == "refused"
+
+
+async def test_a_call_that_could_cross_the_budget_is_refused_before_the_model(
+    domain_factory, customer, redis_client, redis_prefix
+) -> None:  # type: ignore[no-untyped-def]
+    """Task 12 (red-team rt-24): 29,000 used is under the budget, but the next call's estimated input plus the
+    800-token output cap would pass 30,000, so the model is not called and the session never exceeds the budget."""
+    await charge_tokens(redis_client, "s-1", 29000, prefix=redis_prefix)
+    model = ScriptedChatModel([[TextDelta("never")]])
+    events = await run(graph_for(model, redis_client, redis_prefix), ctx_for(domain_factory), "Where is order 1001?")
+    assert "token_budget" in guard_kinds(events)
+    assert model.calls == []
+    assert done(events)["status"] == "refused"
+    assert (await budget_state(redis_client, "s-1", prefix=redis_prefix)).used == 29000
+
+
+async def test_a_call_bigger_than_its_estimate_overshoots_by_its_excess_and_stops_the_turn(
+    domain_factory, customer, redis_client, redis_prefix
+) -> None:  # type: ignore[no-untyped-def]
+    """Review R1: the reservation trusts `estimate_usage`. If a call's real input is larger than the estimate, the
+    counter CAN pass 30,000: by at most that call's excess over its reservation. The after-call charge then stops the
+    turn (no tool, no further model call), and every later call is refused before the model."""
+    await charge_tokens(redis_client, "s-1", 20000, prefix=redis_prefix)
+    model = ScriptedChatModel([[lookup(), Usage(9500, 800, 0.0)], [TextDelta("never")]])
+    graph = graph_for(model, redis_client, redis_prefix)
+    events = await run(graph, ctx_for(domain_factory), "Where is order 1001?")
+    used = (await budget_state(redis_client, "s-1", prefix=redis_prefix)).used
+    reserved = estimate_usage(SYSTEM_PROMPT, model.calls[0], TOOL_SCHEMAS, 0)["input_tokens"] + 800
+    assert used == 30300  # over the budget by 300
+    assert used - 30000 <= (9500 + 800) - reserved  # never more than this call's excess over its reservation
+    assert "token_budget" in guard_kinds(events)
+    assert of(events, "tool_result") == [] and len(model.calls) == 1
+    later = await run(graph, ctx_for(domain_factory), "And order 1002?")
+    assert "token_budget" in guard_kinds(later) and len(model.calls) == 1
 
 
 async def test_template_refused_refund_is_answered(domain_factory, customer, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]

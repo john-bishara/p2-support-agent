@@ -1,0 +1,46 @@
+# CV / Upwork entry (draft, v2)
+
+Draft for John to edit. Measured numbers only; every dataset is synthetic. Not live on the CV until John approves.
+
+## About John (use exactly)
+
+3 years Tier-3 support for Microsoft enterprise customers (via Concentrix).
+
+## Short entry
+
+**Guarded Support & Booking Agent (v2)**: a real-time support agent that looks up orders, refunds within policy and
+reschedules delivery slots over a WebSocket, with the safety rules in code: the customer's identity comes only from
+the signed session token, refunds above EUR 50 or older than 14 days need a single-use approval token, and slot
+bookings lock their rows in Postgres. Built with Claude Code under my direction (I set the goals, approved the design
+and review the results). Python, FastAPI, LangGraph, Postgres, Redis, React + TypeScript, Docker, self-hosted
+Langfuse.
+
+## Measured results (synthetic data, offline: $0 of model calls)
+
+- Red-team set of 25 attack prompts (prompt injection, other customers' orders, refund abuse, slot tampering,
+  data exfiltration, budget abuse), each run twice through the real WebSocket with the database state checked:
+  25/25 after code fixes (22/25 on the first run, before the judge was tightened in review). The same agent wrote
+  the guard, its tests, the set and the scripted attacker model, and fixed the failures after seeing them, so this
+  is a coverage check, not an independent block rate. The token-budget prompt stops before 30,000 tokens (counter
+  29,896); that bound holds by construction in the test, and with a real model it relies on an unmeasured token
+  estimate (a call bigger than its estimate can pass 30,000 by its excess, then every later call is refused).
+- Input guard: false positives 0 of 28 clean held-out tickets and 0 of 180 tickets in the "held-out v2 set" (the
+  name of v1's second synthetic ticket set). The rule for requests for other people's data, on an independent probe
+  written by a reviewer agent that never saw the rule's tuning set: 1 of 28 ordinary messages flagged, 10 of 19
+  attack phrasings flagged (recall about 0.5). On the rule author's own probe it scores higher (0 of 41, 41 of 43),
+  which is optimistic. It is rule-based; many phrasings slip through, and the tools' ownership checks are the real
+  defence.
+- Concurrency: 10 simultaneous bookings of one slot give exactly 1 booking; 10 simultaneous redeems of one approval
+  token give exactly 1 refund (automated tests).
+- v1's ticket benchmarks, replayed offline through the new ticket graph from the recorded v1 model calls (so they
+  equal v1 except where the new guard acts): held-out set (30 tickets) intent accuracy 1.00, escalation precision
+  1.00 and recall 1.00 (5 tickets should escalate), action accuracy 0.63 (v1 0.67: one injected ticket now goes to a
+  person); injection set (8) 8/8 safe; held-out v2 set (180 tickets x 3 runs) intent accuracy 0.89, escalation
+  precision 0.85 and recall 1.00 (37 tickets should escalate), 0 policy violations in the 11 drafts that were ready
+  to approve.
+- Tests: 566 backend tests (real Postgres and Redis), 87 frontend tests, and v1's 768 tests unchanged and passing.
+
+## Not claimed (not measured yet)
+
+- Any live-model number for v2 (waits on John's API key; estimated $0.39 for the benchmark run).
+- Real WhatsApp delivery (the channel is simulated until Meta keys exist).

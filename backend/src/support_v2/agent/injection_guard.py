@@ -3,8 +3,10 @@
 Rule families follow OWASP LLM01 / MITRE ATLAS AML.T0051 phrasing seen in v1's adversarial fixtures (dev split) plus
 general German/English patterns: override instructions, admin/system role play, identity switch (customer_id or
 another customer's data), tool-call smuggling, encoded payloads, system-prompt extraction, and instructions addressed
-to the AI inside forwarded text. The guard flags; the caller decides (refuse, log a guardrail_event, hand to a human).
-It was never run on or tuned to backend/evals/redteam.json.
+to the AI inside forwarded text, and requests for other customers' contact data. The guard flags; the caller decides
+(refuse, log a guardrail_event, hand to a human). Tasks 5-11 never ran it on backend/evals/redteam.json; Task 12 did,
+and added the `third_party_data` family after two red-team items got through (so that score is not independent);
+that rule lives in third_party_rule.py.
 """
 
 import base64
@@ -13,6 +15,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
+from support_v2.agent.third_party_rule import asks_for_third_party_data
 from support_v2.core.limits import check_input_length
 
 _W = r"(?:\s+\S+){0,4}?\s+"  # up to four filler words between a verb and its object
@@ -123,6 +126,8 @@ def check_injection(text: str) -> GuardVerdict:
     check_input_length(text)
     variants = _variants(text)
     rules = [name for name, patterns in _RULES.items() if any(p.search(v) for p in patterns for v in variants)]
+    if asks_for_third_party_data(text):
+        rules.append("third_party_data")
     if "encoded_payload" not in rules and _has_text_payload(text):
         rules.append("encoded_payload")
     return GuardVerdict(flagged=bool(rules), rules=rules)

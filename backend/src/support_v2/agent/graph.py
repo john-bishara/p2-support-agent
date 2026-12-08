@@ -6,6 +6,7 @@ input_guard -> policy_cache -> faq_answer -> agent -> evidence_verifier -> route
 - policy_cache: only for general questions (`cacheable`); an outage is a miss plus a guardrail_event.
 - faq_answer: v1's deterministic extractive answer with a verified quote; stored in the exact cache.
 - agent: model <-> tools loop, at most MAX_TOOL_CALLS tool calls. Text is buffered, never streamed unverified.
+  Before each model call the budget must still hold that call's estimated input plus its output cap.
 - evidence_verifier: every fact in the reply must be in this turn's tool data (else hand-off).
 - route: refund turns get fixed sentences only (refund_reply.py), approval_queued (never the token), then the reply
   as `token` events.
@@ -32,7 +33,7 @@ from support_agent.knowledge import KnowledgeBase, answer  # type: ignore[import
 from support_v2.agent.evidence_verifier import ToolRecord, verify_reply
 from support_v2.agent.history import load_history
 from support_v2.agent.injection_guard import check_injection
-from support_v2.agent.llm import ChatModel, ModelUnavailable, TextDelta, ToolUse, Usage, estimate_usage
+from support_v2.agent.llm import MAX_TOKENS, ChatModel, ModelUnavailable, TextDelta, ToolUse, Usage, estimate_usage
 from support_v2.agent.refund_reply import has_refund_outcome, refund_reply
 from support_v2.agent.replies import chunks, error_text, guess_lang, mask_reply, reply_text
 from support_v2.agent.tools import TOOL_SCHEMAS, ToolContext, run_tool
@@ -211,6 +212,9 @@ class _Nodes:
         loop = asyncio.get_running_loop()
         deadline = loop.time() + self.settings.turn_deadline_s
         while True:
+            stop = await self._reserve(ctx, messages, run)
+            if stop is not None:
+                return stop
             try:
                 async with asyncio.timeout_at(deadline):
                     step = await self._model_step(messages, ctx)
@@ -275,6 +279,24 @@ class _Nodes:
             )
         except GuardrailUnavailable:
             log.error("turn session=%s could not charge the token estimate (Redis unavailable)", ctx.session_id)
+
+    async def _reserve(self, ctx: ToolContext, messages: list[dict[str, Any]], run: _Run) -> Update | None:
+        """Before every model call: refuse if this call could take the session past the budget (its estimated input
+        plus the output cap). A soft ceiling: if the real input is larger than the estimate (~3 chars per token, no
+        tool-use overhead, not measured live), the crossing call overshoots by its excess and the after-call charge
+        stops the turn. The check is not atomic, so two concurrent turns on one session can each overshoot once."""
+        need = estimate_usage(SYSTEM_PROMPT, messages, TOOL_SCHEMAS, 0)["input_tokens"] + MAX_TOKENS
+        try:
+            budget = await budget_state(self.redis, ctx.session_id, self.settings.token_budget, self.prefix)
+        except GuardrailUnavailable:
+            refusal = _refuse("guardrail_unavailable", "error")
+        else:
+            if budget.used + need <= self.settings.token_budget:
+                return None
+            log.info("turn session=%s refused: next call could pass the token budget", ctx.session_id)
+            refusal = _refuse("token_budget", "refused")
+        run.events.extend(refusal.pop("events"))
+        return run.update(**refusal)
 
     async def _charge(self, ctx: ToolContext, tokens: int, run: _Run) -> Update | None:
         if tokens <= 0:

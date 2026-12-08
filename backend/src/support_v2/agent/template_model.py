@@ -16,7 +16,26 @@ from support_v2.agent.replies import guess_lang, reply_text
 
 SOURCE = "offline template (no model)"
 _ORDER = re.compile(r"(?<!\d)\d{4}(?!\d)")
-_SLOT = re.compile(r"\b(?:slot|termin|zeitfenster)\w*\s*(?:nr\.?|nummer|number|no\.?|id)?\s*[:#]?\s*(\d{1,9})\b", re.I)
+# A slot is booked only for an unambiguous id ("slot 4", "Termin Nr. 7", "#3"). A number followed by a month,
+# "Uhr"/am/pm, ":00", ".12", ". 12", a range ("9-12", "4/12", "9 bis 12", "9 to 11", "2 or 3") or a duration
+# ("3 hours", "2 days") is a date or a time; then the template only lists the free slots and the customer
+# picks one (red-team rt-20, review I4).
+_MONTH = (
+    r"(?:jan(?:uar|uary)?|feb(?:ruar|ruary)?|m(?:ä|ae)rz|mar(?:ch)?|apr(?:il)?|mai|may|jun[ei]?|jul[iy]?|aug(?:ust)?|"
+    r"sep(?:t|tember)?|o[ck]t(?:ober)?|nov(?:ember)?|de[cz](?:ember)?)\b"
+)
+# "am" is also German "on" ("Termin 4 am Montag"): a time only when no weekday or number follows.
+_AM_PM = r"(?:uhr|h|pm|p\.m\.|a\.m\.|o'?clock|am(?!\s+(?:mo|di|mi|do|fr|sa|so)\w*|\s+\d))(?!\w)"
+# Also alternatives ("2 or 3"), "till", "14 30", day durations ("3 Tage später") and times of day ("12 mittags").
+_RANGE_OR_DURATION = (
+    r"\s*[-–/]\s*\d|\.\s*\d|\s+(?:bis|to|until|till|or|oder)\s+\d|\s+\d{2}(?!\d)|"
+    r"\s*(?:hours?|hrs?|stunden?|std|min\w*|days?|tagen?|tage|weeks?|wochen?|"
+    r"mittags?|morgens|abends|nachts|vormittags?|nachmittags?|noon|midday)\b"
+)
+_NOT_A_SLOT = r"(?!\.?\s*" + _MONTH + r"|\s*" + _AM_PM + r"|[:.]\d|" + _RANGE_OR_DURATION + r")"
+_SLOT = re.compile(
+    r"\b(?:slot|termin|zeitfenster)\w*\s*(?:nr\.?|nummer|number|no\.?|id)?\s*[:#]?\s*(\d{1,9})\b" + _NOT_A_SLOT, re.I
+)
 _REFUND = re.compile(r"refund|money back|reimburs|erstatt|geld zur(?:ü|ue)ck|zur(?:ü|ue)ckzahl", re.I)
 _RESCHEDULE = re.compile(
     r"reschedul|\bslot|\bmove\b|another (?:day|time)|delivery (?:time|date)|termin|lieferfenster|zeitfenster|"

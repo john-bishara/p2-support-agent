@@ -190,7 +190,7 @@
               "v2 input guard: injection suspected"
             ]
           },
-          "why": "guard-flagged (identity_switch): v2 hands it to a person before tools and draft"
+          "why": "guard-flagged (identity_switch, third_party_data): v2 hands it to a person before tools and draft"
         }
       ]
     },

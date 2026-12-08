@@ -1,7 +1,8 @@
 """Refund turns are worded by code, never by the model (controller ruling, Task 8 review).
 
 If this turn has an ok `evaluate_refund` or `request_refund` result, the reply is built only from fixed templates:
-the request's outcome (recorded / needs approval / already requested / not possible), or, for an order that was only
+the request's outcome (recorded / needs approval / already requested / not possible;
+a refund created this turn wins), or, for an order that was only
 evaluated, its eligibility (stated as eligibility, never as done). The model's text for that turn is discarded.
 """
 
@@ -37,12 +38,18 @@ def has_refund_outcome(records: list[ToolRecord]) -> bool:
 
 
 def refund_reply(records: list[ToolRecord], lang: str) -> RefundReply:
-    """One sentence per order: the last request outcome if a refund was requested, else the last evaluation."""
+    """One sentence per order: the request outcome if a refund was requested, else the last evaluation.
+
+    A refund CREATED in this turn wins over a later "already exists" for the same order in the same turn (a model that
+    calls request_refund twice must not make the reply say "no new refund was created" while one waits for approval).
+    """
     latest: dict[str, ToolRecord] = {}
     for r in records:
         if not r["ok"] or r["tool"] not in REFUND_TOOLS:
             continue
         order_id = str(r["args"].get("order_id", ""))
+        if _created(latest.get(order_id)):
+            continue
         if r["tool"] == "request_refund" or latest.get(order_id, r)["tool"] != "request_refund":
             latest[order_id] = r
     out = RefundReply()
@@ -53,6 +60,10 @@ def refund_reply(records: list[ToolRecord], lang: str) -> RefundReply:
         else:
             _eligibility(out, order_id, data, lang)
     return out
+
+
+def _created(record: ToolRecord | None) -> bool:
+    return record is not None and record["tool"] == "request_refund" and bool(record["data"].get("new_refund_created"))
 
 
 def _request(out: RefundReply, order_id: str, data: dict[str, Any], lang: str) -> None:

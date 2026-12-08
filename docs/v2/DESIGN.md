@@ -28,7 +28,8 @@ cost if wrong**. Library facts checked in Context7 on 2026-12-07 are marked (C7)
    from the FAQ/knowledge base with a verified quote. — Why: an exact-hash hit on an order answer would leak one
    customer's data to another. — Cost if wrong: a lower hit rate (fine).
 
-5. **Langfuse: self-hosted in Docker, behind the compose profile `observability`, off by default.** Langfuse v3
+5. **Langfuse: self-hosted in Docker, behind the compose profile `observability`, off by default.** (Task 12: the
+   profile runs Langfuse **v4**, because the installed SDK 5.x needs a v4 server; see docs/DECISIONS.md.) Langfuse v3
    self-hosted needs web + worker + Postgres + ClickHouse + Redis + MinIO; headless initialisation
    (`LANGFUSE_INIT_*`) creates a local org, project and API keys at start-up, so no account sign-up is needed (C7).
    Tracing is a no-op when `LANGFUSE_PUBLIC_KEY` is unset. — Why: John has no budget and the cloud tier needs his

@@ -50,6 +50,10 @@ services:
       # Unset = approvals/admin API and the WhatsApp webhook answer 503 (fail closed).
       P2V2_ADMIN_TOKEN: ${P2V2_ADMIN_TOKEN:-}
       P2V2_WHATSAPP_APP_SECRET: ${P2V2_WHATSAPP_APP_SECRET:-}
+      # Empty keys = tracing is a no-op. With the observability profile, see the langfuse-web comment below.
+      P2V2_LANGFUSE_PUBLIC_KEY: ${P2V2_LANGFUSE_PUBLIC_KEY:-}
+      P2V2_LANGFUSE_SECRET_KEY: ${P2V2_LANGFUSE_SECRET_KEY:-}
+      P2V2_LANGFUSE_HOST: ${P2V2_COMPOSE_LANGFUSE_HOST:-http://langfuse-web:3000}
     ports:
       - "127.0.0.1:8022:8022"
     volumes:
@@ -73,10 +77,146 @@ services:
       api:
         condition: service_healthy
 
-  # Task 12 adds the Langfuse stack here under `profiles: ["observability"]` (port 3022).
+  # --- Langfuse v4, self-hosted, OFF by default: docker compose -f docker-compose.yml --profile observability up -d
+  # UI on http://127.0.0.1:3022. Every value below is a LOCAL-ONLY dev value (nothing here is exposed beyond
+  # 127.0.0.1); headless init creates the org, project, API keys and a login, so no account sign-up is needed.
+  # Python SDK 5.x needs a Langfuse v4 server (>= 4.59.0), hence the :4 tags. Own Postgres, ClickHouse, Redis
+  # and MinIO: the app's postgres/redis stay untouched. To trace, set in .env:
+  #   P2V2_LANGFUSE_PUBLIC_KEY=pk-lf-p2v2-local  P2V2_LANGFUSE_SECRET_KEY=sk-lf-p2v2-local  # pragma: allowlist secret
+  # The api container then sends to http://langfuse-web:3000 (P2V2_COMPOSE_LANGFUSE_HOST overrides it); an api run
+  # on the host uses P2V2_LANGFUSE_HOST=http://127.0.0.1:3022.
+  langfuse-web:
+    # Pinned to the image tested on 2026-12-08 (Langfuse 4.94.0); change tag and digest together.
+    image: langfuse/langfuse:4@sha256:6a08d0f90e11e05149197117602735d9aaa98c30eeeb445bc1844538f499aa67
+    profiles: ["observability"]
+    depends_on: &langfuse-depends-on
+      langfuse-postgres:
+        condition: service_healthy
+      langfuse-clickhouse:
+        condition: service_healthy
+      langfuse-redis:
+        condition: service_healthy
+      langfuse-minio:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3022:3000"
+    environment:
+      <<: &langfuse-env
+        DATABASE_URL: postgresql://langfuse:langfuse@langfuse-postgres:5432/langfuse  # pragma: allowlist secret
+        NEXTAUTH_URL: http://127.0.0.1:3022
+        SALT: local-only-dev-salt  # pragma: allowlist secret
+        ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"  # pragma: allowlist secret
+        TELEMETRY_ENABLED: "false"
+        CLICKHOUSE_MIGRATION_URL: clickhouse://langfuse-clickhouse:9000
+        CLICKHOUSE_URL: http://langfuse-clickhouse:8123
+        CLICKHOUSE_USER: clickhouse
+        CLICKHOUSE_PASSWORD: clickhouse  # pragma: allowlist secret
+        CLICKHOUSE_CLUSTER_ENABLED: "false"
+        REDIS_HOST: langfuse-redis
+        REDIS_PORT: "6379"
+        REDIS_AUTH: local-only-redis  # pragma: allowlist secret
+        LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+        LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+        LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+        LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: local-only-miniosecret  # pragma: allowlist secret
+        LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://langfuse-minio:9000
+        LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+        LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+        LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+        LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+        LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+        LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: local-only-miniosecret  # pragma: allowlist secret
+        LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://langfuse-minio:9000
+        LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+        LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+      NEXTAUTH_SECRET: local-only-nextauth-secret  # pragma: allowlist secret
+      LANGFUSE_INIT_ORG_ID: p2v2-local
+      LANGFUSE_INIT_ORG_NAME: p2v2 local
+      LANGFUSE_INIT_PROJECT_ID: p2v2-support-agent
+      LANGFUSE_INIT_PROJECT_NAME: p2v2 support agent
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-p2v2-local  # pragma: allowlist secret
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-p2v2-local  # pragma: allowlist secret
+      LANGFUSE_INIT_USER_EMAIL: dev@example.test
+      LANGFUSE_INIT_USER_NAME: local dev
+      LANGFUSE_INIT_USER_PASSWORD: local-only-password  # pragma: allowlist secret
+
+  langfuse-worker:
+    image: langfuse/langfuse-worker:4@sha256:32b94b87c99ad51375e5dddf15c57f572e3d8a59aa602c63e68158c014caad8d
+    profiles: ["observability"]
+    depends_on: *langfuse-depends-on
+    # No published port: only 3022 (web) is in the project's port list; the worker needs none from the host.
+    environment:
+      <<: *langfuse-env
+
+  langfuse-postgres:
+    image: postgres:16-alpine
+    profiles: ["observability"]
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: langfuse  # local-only dev password  # pragma: allowlist secret
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse -d langfuse"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  langfuse-clickhouse:
+    # Langfuse v4 needs ClickHouse >= 25.12 (digest as tested on 2026-12-08)
+    image: clickhouse/clickhouse-server:25.12@sha256:8a790dd3468db22b1d4e7b18a176f378ff5ff6053b9c48dd4ea1fa71a24c5ba6
+    profiles: ["observability"]
+    user: "101:101"
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: clickhouse  # pragma: allowlist secret
+    volumes:
+      - langfuse_clickhouse_data:/var/lib/clickhouse
+      - langfuse_clickhouse_logs:/var/log/clickhouse-server
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  langfuse-redis:
+    image: redis:7-alpine
+    profiles: ["observability"]
+    command: ["redis-server", "--requirepass", "local-only-redis", "--maxmemory-policy", "noeviction"]  # pragma: allowlist secret
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "local-only-redis", "ping"]  # pragma: allowlist secret
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  langfuse-minio:
+    # As in Langfuse's own compose file (minio/minio is gone from Docker Hub); digest as tested on 2026-12-08.
+    image: cgr.dev/chainguard/minio:latest@sha256:b76ffa2ab2e8ce1e2616995370c6c512c8acca40643f3c4240be6b1a67ae504c
+    profiles: ["observability"]
+    entrypoint: sh
+    # The bucket is a directory: create it, then start the server.
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: local-only-miniosecret  # pragma: allowlist secret
+    volumes:
+      - langfuse_minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
 
 volumes:
   pgdata:
   approval_outbox:
   live_spend:
   fastembed_cache:
+  langfuse_pgdata:
+  langfuse_clickhouse_data:
+  langfuse_clickhouse_logs:
+  langfuse_minio_data:
