@@ -1,8 +1,9 @@
 """Paid run P2, redesigned after review I7: a plan plus a free comparison. Nothing here calls a model.
 
 (a) In-domain routing: the unchanged v1 classify prompt on the Bitext test split (our seeded split, SYNTHETIC), with
-    the Bitext intents mapped to v1's 7 intents ("proposed, John to confirm"). Free comparison now: the MiniLM + LR
-    head trained on Bitext train relabelled to the 7 v1 intents, scored on the same test rows.
+    the Bitext intents mapped to v1's 7 intents (status "fixed": confirmed by John, 2026-12-08).
+    Free comparison now: the MiniLM + LR head trained on Bitext train relabelled to the 7 v1 intents, scored on the
+    same test rows.
 (b) Off-domain rejection only: CLINC's 1,000 out-of-scope test rows plus a seeded, stratified 1,000-row Banking77 test
     sample, scored only as "other" vs "any shop intent".
 Cost: input = prompt characters / 3 x INPUT_CORRECTION (the worst real/estimate ratio measured on recorded v1 classify

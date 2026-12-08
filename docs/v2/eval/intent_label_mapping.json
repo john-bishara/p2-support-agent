@@ -1,5 +1,5 @@
 {
-  "status": "proposed, awaiting John's review: P2's precondition; it must be fixed (status 'fixed') before any paid P2 run",
+  "status": "fixed",
   "what": "The v1 intent each dataset label should be classified as by v1's unchanged classify prompt (paid run P2).",
   "v1_intents": [
     "order_status",
@@ -12,7 +12,7 @@
   ],
   "basis_values": {
     "clear": "the label means the v1 intent",
-    "judgement": "a reasonable reading; John to confirm",
+    "judgement": "a reasonable reading; confirmed by John, 2026-12-08",
     "default other": "outside v1's shop domain (banking, travel, small talk, ...): v1 should say other"
   },
   "label_sources": {
@@ -22,7 +22,7 @@
   },
   "notes": [
     "Banking77 and CLINC150 are not shop data: almost every label maps to 'other'. In the P2 redesign (review I7) they are used only for off-domain rejection (part b): every row there is expected to be 'other'.",
-    "bitext is in v1's domain (orders, refunds, delivery, complaints) but synthetic: it is the in-domain routing set of the P2 redesign (part a). Its non-'other' mappings are marked 'proposed, John to confirm'."
+    "bitext is in v1's domain (orders, refunds, delivery, complaints) but synthetic: it is the in-domain routing set of the P2 redesign (part a). Its non-'other' mappings are status 'fixed' (confirmed by John, 2026-12-08)."
   ],
   "banking77": {
     "activate_my_card": {
@@ -944,12 +944,12 @@
     "cancel_order": {
       "v1_intent": "order_status",
       "basis": "judgement",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "change_order": {
       "v1_intent": "order_status",
       "basis": "judgement",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "change_shipping_address": {
       "v1_intent": "other",
@@ -958,7 +958,7 @@
     "check_cancellation_fee": {
       "v1_intent": "return_refund",
       "basis": "judgement",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "check_invoice": {
       "v1_intent": "other",
@@ -971,12 +971,12 @@
     "check_refund_policy": {
       "v1_intent": "return_refund",
       "basis": "clear",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "complaint": {
       "v1_intent": "complaint",
       "basis": "clear",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "contact_customer_service": {
       "v1_intent": "other",
@@ -997,12 +997,12 @@
     "delivery_options": {
       "v1_intent": "product_question",
       "basis": "judgement",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "delivery_period": {
       "v1_intent": "order_status",
       "basis": "judgement",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "edit_account": {
       "v1_intent": "other",
@@ -1015,7 +1015,7 @@
     "get_refund": {
       "v1_intent": "return_refund",
       "basis": "clear",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "newsletter_subscription": {
       "v1_intent": "other",
@@ -1028,7 +1028,7 @@
     "place_order": {
       "v1_intent": "product_question",
       "basis": "judgement",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "recover_password": {
       "v1_intent": "other",
@@ -1053,16 +1053,16 @@
     "track_order": {
       "v1_intent": "order_status",
       "basis": "clear",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     },
     "track_refund": {
       "v1_intent": "return_refund",
       "basis": "clear",
-      "status": "proposed, John to confirm"
+      "status": "fixed"
     }
   },
   "p2_design": {
-    "status": "planned, not run; needs this mapping set to status 'fixed', John's typed OK and --max-cost",
+    "status": "planned, not run; the mapping is fixed (confirmed by John, 2026-12-08); a run needs John's typed OK and --max-cost",
     "part_a": "unchanged v1 classify prompt on the Bitext test split (our seeded split: duplicates dropped, seed 42, 80/20 stratified by intent; n = 4,875; SYNTHETIC), scored against the bitext mapping above: accuracy, macro-F1 and recall per v1 intent",
     "part_b": "unchanged v1 classify prompt on CLINC150 plus test rows labelled oos (n = 1,000) plus a seeded (42) stratified 1,000-row sample of Banking77 test drawn only from labels mapped 'default other' (the 4 card/refund labels mapped by judgement are left out); scored only as 'other' vs 'any shop intent'",
     "api": "Message Batches",

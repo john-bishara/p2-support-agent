@@ -61,9 +61,9 @@ def test_free_comparison_relabels_train_and_scores_per_v1_intent() -> None:
     assert 0 <= got["accuracy"] <= 1 and 0 <= got["macro_f1"] <= 1
 
 
-def test_mapping_marks_the_in_domain_bitext_mappings_for_john() -> None:
+def test_mapping_is_fixed_and_every_in_domain_bitext_entry_is_confirmed() -> None:
     m = json.loads(MAPPING.read_text(encoding="utf-8"))
-    assert m["status"].startswith(("proposed", "fixed"))  # P2 runner must require "fixed" (review M11)
+    assert m["status"] == "fixed"  # John confirmed the mapping (2026-12-08); the P2 runner requires "fixed" (M11)
     in_domain = {k: v for k, v in m["bitext"].items() if v["v1_intent"] != "other"}
-    assert in_domain and all(v["status"] == "proposed, John to confirm" for v in in_domain.values())
+    assert in_domain and all(v["status"] == "fixed" for v in in_domain.values())
     assert m["p2_design"]["batch_max_tokens"] == 512

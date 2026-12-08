@@ -87,7 +87,9 @@ def p2_redesign() -> int:
     results["p2_design"] = {
         "cost": p2_design.cost(chars, mean, p95),
         "part_a_free_comparison": {**free, "what": "MiniLM + LR trained on Bitext train relabelled to v1's 7 intents "
-                                   "(proposed mapping), scored once on the Bitext test split (SYNTHETIC, our split)"},
+                                   "(fixed mapping, confirmed by John 2026-12-08), scored once on the Bitext test "
+                                   "split "
+                                   "(SYNTHETIC, our split)"},
         "part_b_sets": {"clinc_oos_test": len(oos_texts), "banking77_sample": len(b77_texts),
                         "banking77_pool_labels": len({b77.labels[i] for i in pool}), "seed": 42},
         "output_tokens_basis": {"n": len(outs), "mean": round(mean, 1), "p95": p95},

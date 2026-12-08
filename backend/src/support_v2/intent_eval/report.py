@@ -89,7 +89,7 @@ def _p2_design(p: dict[str, Any]) -> list[str]:
         "## Paid run P2, redesigned (review I7): plan and estimate; nothing was called", "",
         "- **(a) In-domain routing:** the unchanged v1 classify prompt on the Bitext test split (n = "
         f"{c['sets']['a_bitext_test']:,}, SYNTHETIC, our split), scored against the Bitext -> v1 intent mapping "
-        "(in-domain mappings marked \"proposed, John to confirm\" in `intent_label_mapping.json`).",
+        "(in-domain mappings status \"fixed\", confirmed by John on 2026-12-08, in `intent_label_mapping.json`).",
         f"- **(b) Off-domain rejection only:** CLINC150 test oos rows (n = {b['clinc_oos_test']:,}) plus a seeded "
         f"(42), stratified Banking77 test sample (n = {b['banking77_sample']:,}, from the {b['banking77_pool_labels']} "
         "labels mapped 'default other'), scored only as 'other' vs 'any shop intent'.",
@@ -132,8 +132,8 @@ def _p2(p2: dict[str, Any]) -> list[str]:
               f"ledger must reserve it up front): max_tokens 2000 (v1 default) USD {worst['2000']:.2f}; max_tokens 512 "
               f"USD {worst['512']:.2f}."]
     if "mapping_rows" in p2:
-        lines += ["", "Test rows per mapped v1 intent (proposed mapping, `intent_label_mapping.json`, awaiting "
-                  "John's review):"]
+        lines += ["", "Test rows per mapped v1 intent (fixed mapping, `intent_label_mapping.json`, confirmed by "
+                  "John on 2026-12-08):"]
         for ds, counts in p2["mapping_rows"].items():
             lines.append(f"- {ds}: " + ", ".join(f"{k} {v:,}" for k, v in counts.items()))
     return lines

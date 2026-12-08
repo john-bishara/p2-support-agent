@@ -331,7 +331,7 @@
         "accuracy": 0.9957,
         "macro_f1": 0.7971
       },
-      "what": "MiniLM + LR trained on Bitext train relabelled to v1's 7 intents (proposed mapping), scored once on the Bitext test split (SYNTHETIC, our split)"
+      "what": "MiniLM + LR trained on Bitext train relabelled to v1's 7 intents (fixed mapping, confirmed by John 2026-12-08), scored once on the Bitext test split (SYNTHETIC, our split)"
     },
     "part_b_sets": {
       "clinc_oos_test": 1000,
