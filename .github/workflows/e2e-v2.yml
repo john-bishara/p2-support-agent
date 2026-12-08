@@ -1,0 +1,124 @@
+name: e2e-v2
+
+on:
+  push:
+    branches: [v2, main]
+  pull_request:
+    branches: [v2, main]
+
+permissions:
+  contents: read
+
+# Playwright end-to-end tests of the inspector (frontend/e2e). Actions are pinned by commit SHA (resolved from the tag
+# named in the comment with `gh api`), as in ci-v2.yml.
+# The stack: Postgres and Redis as service containers, the real api (offline model, $0, no key) started from the
+# backend with the learned guard served by frontend/e2e/ci/serve_api.py (replay / fake: no Wolf model in CI), and the
+# built frontend served by `vite preview`, which proxies /api and /ws like the nginx image does.
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: p2v2
+          POSTGRES_PASSWORD: p2v2  # local-only dev password  # pragma: allowlist secret
+          POSTGRES_DB: p2v2
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U p2v2 -d p2v2"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 56379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      CI: "true"
+      P2V2_DATABASE_URL: postgresql+asyncpg://p2v2:p2v2@127.0.0.1:55432/p2v2  # pragma: allowlist secret
+      P2V2_REDIS_URL: redis://127.0.0.1:56379/0
+      P2V2_JWT_SECRET: ci-only-throwaway-secret-at-least-32-bytes  # throwaway CI value  # pragma: allowlist secret
+      P2V2_ADMIN_TOKEN: ci-only-throwaway-admin-token-at-least-32-bytes  # throwaway CI value  # pragma: allowlist secret
+      P2V2_REFERENCE_DATE: "2026-12-01"
+      P2V2_LLM_MODE: offline  # templates and the knowledge base: no model call, no key, USD 0
+      P2V2_DEMO_LOGIN: "1"
+      P2V2_LEARNED_GUARD: "1"
+      P2V2_RPM_LIMIT: "1000"
+      P2V2_APPROVAL_OUTBOX_DIR: /tmp/p2v2-approval-outbox
+      E2E_ADMIN_TOKEN: ci-only-throwaway-admin-token-at-least-32-bytes  # same throwaway value  # pragma: allowlist secret
+      E2E_OUTBOX_DIR: /tmp/p2v2-approval-outbox
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86  # v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "22.23"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install the backend
+        run: uv sync --project backend --locked
+      - name: Migrate and seed the database (synthetic data)
+        run: |
+          uv run --project backend alembic -c backend/alembic.ini upgrade head
+          uv run --project backend python -m support_v2.db.seed
+      - name: Start the api (offline model, replayed learned guard)
+        run: |
+          nohup uv run --project backend python frontend/e2e/ci/serve_api.py > "$RUNNER_TEMP/api.log" 2>&1 &
+          for _ in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8022/api/health && exit 0
+            sleep 2
+          done
+          echo "the api did not become healthy"; cat "$RUNNER_TEMP/api.log"; exit 1
+
+      - name: Install and build the frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm run typecheck:e2e
+      - name: Serve the built frontend on 5182
+        working-directory: frontend
+        run: |
+          nohup npx vite preview --host 127.0.0.1 --port 5182 --strictPort > "$RUNNER_TEMP/web.log" 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -sf http://127.0.0.1:5182/api/health && exit 0
+            sleep 1
+          done
+          echo "the frontend did not come up"; cat "$RUNNER_TEMP/web.log"; exit 1
+
+      - name: Install Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Run the e2e tests
+        working-directory: frontend
+        run: npm run e2e
+
+      - name: Upload the Playwright report and traces (on failure)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: playwright-traces
+          path: |
+            frontend/node_modules/.e2e/test-results
+            frontend/node_modules/.e2e/report
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload the service logs (on failure)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: e2e-service-logs
+          path: |
+            ${{ runner.temp }}/api.log
+            ${{ runner.temp }}/web.log
+          if-no-files-found: ignore
+          retention-days: 14
