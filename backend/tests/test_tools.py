@@ -155,7 +155,7 @@ async def test_reschedule_to_past_slot_fails_and_slot_untouched(domain_factory, 
         ("lookup_order", {"order_id": "10011"}, "order_id must be a 4-digit order number"),
         ("lookup_order", {"order_id": "1001\n"}, "order_id must be a 4-digit order number"),
         ("lookup_order", {"order_id": "١٠٠١"}, "order_id must be a 4-digit order number"),  # Arabic-Indic digits
-        ("lookup_order", {"order_id": "1001", "verbose": True}, "unexpected argument: verbose"),
+        ("lookup_order", {"order_id": "1001", "verbose": True}, "unexpected argument"),
         ("reschedule_delivery_slot", {"order_id": "1001", "slot_id": "3"}, "wrong type for slot_id: expected integer"),
         ("reschedule_delivery_slot", {"order_id": "1001", "slot_id": True}, "wrong type for slot_id: expected integer"),
         ("reschedule_delivery_slot", {"order_id": "1001", "slot_id": 2**40}, "slot_id is out of range"),

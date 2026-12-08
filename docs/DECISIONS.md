@@ -185,3 +185,68 @@ The WS `tool_result` payload is `{tool, ok, needs_human, summary}`: `needs_human
 approval notices and backend outages. Booking takes `now` and the locking SELECT treats `starts_at <= now` as missing.
 At the tool layer, taken, missing and past slots all answer `slot_unavailable`, so nobody can probe others' bookings.
 Other DB errors and OSError become `{"error": "temporarily unavailable"}`; only the exception type is logged.
+
+## Chat tokens are streamed only after the evidence check (Task 8)
+The model's text deltas are buffered; `token` events go out from the `route` node, after the evidence verifier and the
+refund override. Trade-off: the first token arrives when the whole reply is done (higher time-to-first-token), but the
+customer never sees an amount, date or refund claim that is then withdrawn. Tool results (`tool_result`) still stream
+as they happen. Only the final model step's text (the one without tool calls) is the reply.
+
+## Evidence verifier: v1 facts plus times, slots and ISO datetimes (Task 8)
+`agent/evidence_verifier.py` composes v1 `extract_facts` / `tool_facts` / `unaccounted_numbers` (not `grounding.check`,
+which expects v1's JSON draft and v1 tool field names for date binding, so binding is not used). Added: clock times
+("10:00") and slot ids ("slot 3") must match tool data; dates and times inside ISO datetimes ("2026-12-02T10:00...") are
+added as evidence because v1's date pattern needs a word boundary before "T". Relative/vague dates always fail. A failed
+tool call's arguments are not evidence (e.g. the order id of a "not found"). Policy constants (EUR 50, 14 days) are a
+pseudo tool result with `_eur` / `_days` keys. A failure lists kinds only (`missing: ["amount"]`).
+
+## Refund outcomes are worded by code (Task 8)
+If `request_refund` returned `approved`, `pending_approval` or `already_exists`, the route node replaces the model's
+reply with the fixed sentence from `agent/prompts/templates.yaml`, so no model can claim an approval that did not
+happen. `approval_queued` carries `{ledger_id, order_id, amount_eur}`; the token only ever goes to the notifier.
+The override also wins after an evidence failure (the outcome is a fact); it is skipped on error/refused turns.
+
+## run_turn: graph in its own task, queue to the generator (Task 8)
+`run_turn` starts the graph in a task that owns the Langfuse span (OpenTelemetry context must enter and exit in one task,
+not across a generator `yield`) and pushes events into a queue. The task always ends with `error` (on failure) and then
+exactly one `done`; an early-exiting consumer cancels it. Storage runs before `done`: masked text only; a turn refused
+before masking stores a placeholder, never the raw input; a crashed turn stores no reply (it may be unverified).
+
+## FAQ answers: one verified sentence first, the full passage from the cache (Task 8)
+`faq_answer` serves v1's extractive answer (the best sentence, verified verbatim) and stores the exact-cache entry for its
+passage. A later exact hit serves the cached FAQ entry, which is the whole passage (also verbatim). Both are verified
+quotes; the repeat answer is longer. The template model's FAQ-free path asks for an order number instead.
+
+## Chat history and the token budget (Task 8)
+The model gets the session's last 10 stored messages (masked, user/assistant alternating) plus the new one. The verifier
+still only accepts facts from THIS turn's tools, so a fact repeated from history is a hand-off (strict on purpose). Tokens
+are charged after every model call; going over the budget mid-turn aborts the turn (refused), even after a tool ran.
+Flagged injection messages are stored as "[withheld: flagged as prompt injection]" and never enter the history, so an
+injected text cannot reach the model one turn later. Tool calls run under `asyncio.shield`: a client that disconnects
+mid-turn cannot cut a refund between its commit and the approval notice. Langfuse spans export in the background (no
+per-turn flush); the app calls `Tracer.shutdown()` at shutdown.
+
+## Task 8 review fixes
+- **Chat spend file** is `data/v2_chat_live_spend.json` (controller ruling): `data/v2_live_spend.json` is v1's eval_v2
+  benchmark spend file, and sharing it would mix two caps and block live chat at once.
+- **Refund wording needs a refund tool.** v1 MONEY_WORD plus DE/EN refund terms (refund, Erstattung, Gutschrift, money
+  back, Geld zurück, ...) in a reply fail the verifier unless this turn has an ok `evaluate_refund`/`request_refund`
+  call. The policy constants (EUR 50, 14 days) alone are no evidence of a refund; the system prompt says so.
+- **Money numbers must be tagged amounts.** In a sentence about money, every number must be part of a recognised fact
+  (an EUR amount equal to a tool amount, an order id, a date, ...); a bare "10" or a number word ("twelve", "zwölf")
+  fails even if those digits occur somewhere in the tool data.
+- **Failed tool calls are no evidence**, and the argument validator's messages are fixed strings ("unexpected
+  argument"), so model-chosen keys never reach events, summaries or evidence.
+- **Broken model calls are charged an estimate** (about 3 characters per token for the request plus the output seen) to
+  the token budget and, for Anthropic, to the spend meter, so errors and disconnects cannot be used to spend for free.
+- **Client events carry `injection_suspected` only**; rule names stay in the log. Replies are PII-masked before they
+  stream. History is read only after the rate and budget checks. A whole turn's model/tool loop has a deadline
+  (`P2V2_TURN_DEADLINE_S`, default 60 s); on timeout the client gets `error` + `done`. A refund created before an abort
+  is still reported with its fixed sentence and `approval_queued`.
+- **Refund turns are worded by code only** (controller ruling, review round 2). If a turn has an ok `evaluate_refund`
+  or `request_refund` result, the model's text is discarded and `route` (via `agent/refund_reply.py`) says the outcome
+  from templates: the request result per order, or for an order that was only evaluated, its eligibility ("eligible
+  for a standard refund" / "would need approval" / "not eligible", always "no refund has been requested yet"). Such
+  turns skip the verifier. Without such a result, any refund or compensation wording (refund, Erstattung, voucher,
+  Gutschein, store credit, Kulanz, Entschädigung, reversed charge, money returned, zurückgebucht, paid back, ...) is a
+  `refund_claim` hand-off. No non-refund prefix of the model text is kept (simpler and nothing unverified streams).

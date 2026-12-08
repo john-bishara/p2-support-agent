@@ -1,8 +1,8 @@
 """Tool schemas shown to the model (Anthropic tool format) and a strict validator for the model's arguments.
 
 No schema has an identity parameter: who the tools act for comes only from the server-side ToolContext. The
-validator rejects anything the schema does not allow (extra keys included) with an error message, never an exception,
-and never echoes argument values back.
+validator rejects anything the schema does not allow (extra keys included) with a FIXED error message, never an
+exception, and never echoes argument names or values back.
 """
 
 import re
@@ -15,7 +15,6 @@ PROMPTS_FILE = Path(__file__).parent / "prompts" / "tools.yaml"
 ORDER_ID_PATTERN = r"^\d{4}$"
 INT32_MAX = 2_147_483_647
 _ORDER_ID_RE = re.compile(r"\d{4}", re.ASCII)  # ASCII: "١٠٠١" (Arabic-Indic digits) is not an order number
-_MAX_NAME_IN_ERROR = 40
 
 # Argument names per tool, in order. Every argument is required.
 _ARGS: dict[str, tuple[str, ...]] = {
@@ -53,11 +52,6 @@ def _build_schemas(texts: dict[str, dict[str, str]]) -> list[dict[str, Any]]:
 TOOL_SCHEMAS: list[dict[str, Any]] = _build_schemas(yaml.safe_load(PROMPTS_FILE.read_text(encoding="utf-8")))
 
 
-def _short(name: object) -> str:
-    text = str(name)
-    return text if len(text) <= _MAX_NAME_IN_ERROR else text[:_MAX_NAME_IN_ERROR] + "..."
-
-
 def _check_value(arg: str, value: object) -> str | None:
     if arg == "order_id":
         if not isinstance(value, str):
@@ -75,9 +69,8 @@ def validate_args(name: object, args: object) -> str | None:
     if not isinstance(args, dict):
         return "arguments must be an object"
     allowed = _ARGS[name]
-    extra = sorted(str(k) for k in args if k not in allowed)
-    if extra:
-        return "unexpected argument: " + ", ".join(_short(k) for k in extra[:3])
+    if any(k not in allowed for k in args):
+        return "unexpected argument"  # fixed text: never echo a model-chosen key (it reaches events and evidence)
     for arg in allowed:
         if arg not in args:
             return f"missing argument: {arg}"

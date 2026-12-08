@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     cache_cosine: float = 0.94
     rpm_limit: int = 20
     token_budget: int = 30000
+    turn_deadline_s: float = 60.0  # P2V2_TURN_DEADLINE_S: whole model/tool loop of one chat turn
     langfuse_public_key: str | None = None
     langfuse_secret_key: str | None = None
     langfuse_host: str | None = None
