@@ -73,6 +73,7 @@ jobs:
       - name: Start the api (offline model, replayed learned guard)
         run: |
           nohup uv run --project backend python frontend/e2e/ci/serve_api.py > "$RUNNER_TEMP/api.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/api.pid"
           for _ in $(seq 1 60); do
             curl -sf http://127.0.0.1:8022/api/health && exit 0
             sleep 2
@@ -89,6 +90,7 @@ jobs:
         working-directory: frontend
         run: |
           nohup npx vite preview --host 127.0.0.1 --port 5182 --strictPort > "$RUNNER_TEMP/web.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/web.pid"
           for _ in $(seq 1 30); do
             curl -sf http://127.0.0.1:5182/api/health && exit 0
             sleep 1
@@ -112,6 +114,16 @@ jobs:
             frontend/node_modules/.e2e/report
           if-no-files-found: ignore
           retention-days: 14
+      # Stop the background api and frontend: a live `uv run` holds the uv cache lock, and setup-uv's
+      # post-job cache prune then waits 5 minutes and fails the job.
+      - name: Stop the background services
+        if: always()
+        run: |
+          for f in api web; do
+            [ -f "$RUNNER_TEMP/$f.pid" ] && kill "$(cat "$RUNNER_TEMP/$f.pid")" 2>/dev/null || true
+          done
+          pkill -f "frontend/e2e/ci/serve_api.py" || true
+          pkill -f "vite preview" || true
       - name: Upload the service logs (on failure)
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
