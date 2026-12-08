@@ -54,6 +54,8 @@ services:
       - "127.0.0.1:8022:8022"
     volumes:
       - approval_outbox:/repo/data/approval_outbox
+      # Live spend meter (P2V2_SPEND_CAP_USD, default $1): persisted so recreating the container does not reset it.
+      - live_spend:/repo/data/spend
       - fastembed_cache:/home/app/.cache/fastembed
     depends_on:
       postgres:
@@ -61,9 +63,20 @@ services:
       redis:
         condition: service_healthy
 
+  frontend:
+    # React inspector served by nginx on 5182; nginx proxies /api and /ws (WebSocket upgrade) to the api service.
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:5182:5182"
+    depends_on:
+      api:
+        condition: service_healthy
+
   # Task 12 adds the Langfuse stack here under `profiles: ["observability"]` (port 3022).
 
 volumes:
   pgdata:
   approval_outbox:
+  live_spend:
   fastembed_cache:

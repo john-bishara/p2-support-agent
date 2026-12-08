@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     anthropic_model: str = "claude-haiku-5-5"
     llm_mode: Literal["offline", "live"] = "offline"
     spend_cap_usd: float = 1.0
+    # P2V2_LIVE_SPEND_FILE: the live chat's spend meter. The api image points it at a compose volume, so the cap
+    # survives container recreation (the default resolves inside .venv in the installed image).
+    live_spend_file: Path = REPO_ROOT / "data" / "v2_chat_live_spend.json"
     cache_cosine: float = 0.94
     rpm_limit: int = 20
     token_budget: int = 30000

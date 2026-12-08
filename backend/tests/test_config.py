@@ -1,9 +1,10 @@
 from datetime import date
+from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from support_v2.core.config import MissingApiKeyError, load_settings
+from support_v2.core.config import REPO_ROOT, MissingApiKeyError, load_settings
 
 
 @pytest.fixture(autouse=True)
@@ -89,3 +90,16 @@ def test_compose_dev_jwt_default_is_long_enough() -> None:
     example = (REPO_ROOT / ".env.example").read_bytes().decode("utf-8")
     placeholder = re.search(r"^P2V2_JWT_SECRET=(\S*)", example, re.M)
     assert placeholder and len(placeholder.group(1).encode()) >= MIN_SECRET_BYTES
+
+
+def test_live_spend_file_env_override(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("P2V2_LIVE_SPEND_FILE", str(tmp_path / "spend.json"))
+    assert load_settings().live_spend_file == tmp_path / "spend.json"
+
+
+def test_api_image_keeps_live_spend_in_a_compose_volume() -> None:
+    """The $1 live cap must survive container recreation: the image points the meter at the mounted directory."""
+    dockerfile = (REPO_ROOT / "backend" / "Dockerfile").read_text(encoding="utf-8")
+    compose = (REPO_ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    assert "P2V2_LIVE_SPEND_FILE=/repo/data/spend/v2_chat_live_spend.json" in dockerfile
+    assert "live_spend:/repo/data/spend" in compose

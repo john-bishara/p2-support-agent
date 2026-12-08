@@ -165,3 +165,14 @@ async def test_template_model_is_a_pure_function_of_the_messages() -> None:
 
 def test_factory_picks_the_template_model_offline() -> None:
     assert isinstance(make_chat_model(settings()), TemplateChatModel)
+
+
+def test_spend_file_comes_from_settings(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Task 11 fix: P2V2_LIVE_SPEND_FILE moves the meter to a writable, persistent path (a compose volume)."""
+    target = tmp_path / "spend" / "chat.json"
+    model = AnthropicChatModel(settings(live_spend_file=target), client=object())
+    assert model._meter.path == target
+
+
+def test_default_spend_file_is_the_repo_data_file() -> None:
+    assert settings().live_spend_file == llm.LIVE_SPEND_FILE

@@ -19,14 +19,16 @@ COPY backend/alembic.ini backend/alembic.ini
 COPY fixtures fixtures
 COPY config config
 
-# Writable state for the app user: the SIMULATED approval outbox and fastembed's model cache (both volumes in compose).
-RUN mkdir -p /repo/data/approval_outbox /home/app/.cache/fastembed \
+# Writable state for the app user: the SIMULATED approval outbox, the live spend meter and fastembed's model cache
+# (all volumes in compose).
+RUN mkdir -p /repo/data/approval_outbox /repo/data/spend /home/app/.cache/fastembed \
     && chown -R app:app /repo/data /home/app/.cache
 
 USER app
 ENV PATH="/repo/backend/.venv/bin:$PATH"
 ENV P2V2_V1_FIXTURES_DIR=/repo/fixtures \
     P2V2_APPROVAL_OUTBOX_DIR=/repo/data/approval_outbox \
+    P2V2_LIVE_SPEND_FILE=/repo/data/spend/v2_chat_live_spend.json \
     FASTEMBED_CACHE_PATH=/home/app/.cache/fastembed
 EXPOSE 8022
 HEALTHCHECK --interval=5s --timeout=4s --start-period=60s --retries=12 \

@@ -1,0 +1,85 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { App } from "./App";
+import type { Api } from "./lib/api";
+import type { SocketLike } from "./lib/wsClient";
+
+class FakeSocket implements SocketLike {
+  readyState = 0;
+  sent: string[] = [];
+  onopen: (() => void) | null = null;
+  onmessage: ((e: { data: unknown }) => void) | null = null;
+  onclose: ((e: { code: number; reason: string }) => void) | null = null;
+  onerror: (() => void) | null = null;
+  constructor(public url: string) {}
+  send(d: string) {
+    this.sent.push(d);
+  }
+  close() {
+    this.readyState = 3;
+  }
+}
+
+function fakeApi(): Api {
+  return {
+    health: vi.fn(),
+    customers: vi.fn().mockResolvedValue([
+      { customer_id: "C001", tier: "gold", order_ids: ["A1001"] },
+      { customer_id: "C002", tier: "standard", order_ids: [] },
+    ]),
+    login: vi.fn().mockResolvedValue({ session_id: "sess1", jwt: "h.p.s", expires_in: 3600 }),
+    simulateWhatsApp: vi.fn(),
+  };
+}
+
+describe("App", () => {
+  it("logs in as the picked synthetic customer, streams a turn and updates the inspector", async () => {
+    const user = userEvent.setup();
+    const sockets: FakeSocket[] = [];
+    const api = fakeApi();
+    render(<App api={api} createSocket={(url) => (sockets.push(new FakeSocket(url)), sockets.at(-1)!)} location={{ protocol: "http:", host: "127.0.0.1:5182" }} />);
+
+    const picker = await screen.findByRole("combobox", { name: /synthetic customer/i });
+    await user.selectOptions(picker, "C002");
+    await user.click(screen.getByRole("button", { name: /start session/i }));
+    expect(api.login).toHaveBeenCalledWith("C002");
+
+    const ws = sockets.at(-1)!;
+    expect(ws.url).toBe("ws://127.0.0.1:5182/ws/v1/chat/sess1?token=h.p.s");
+    ws.readyState = 1;
+    ws.onopen?.();
+
+    await user.type(await screen.findByRole("textbox", { name: /message/i }), "What is the return window?{Enter}");
+    expect(ws.sent).toEqual([JSON.stringify({ text: "What is the return window?" })]);
+
+    const frames = [
+      { type: "cache_hit", payload: { kind: "policy", faq_id: "returns", score: 0.98 } },
+      { type: "token", payload: { text: "30 days." } },
+      { type: "done", payload: { status: "answered", cost_usd: 0.0004, cache_hit: true, source: "cache" } },
+    ];
+    for (const f of frames) ws.onmessage?.({ data: JSON.stringify(f) });
+
+    expect(await screen.findByTestId("assistant-bubble")).toHaveTextContent("30 days.");
+    expect(screen.getByTestId("running-cost")).toHaveTextContent("$0.000400");
+  });
+
+  it("labels the customers and the WhatsApp tab as simulated", async () => {
+    render(<App api={fakeApi()} createSocket={(url) => new FakeSocket(url)} location={{ protocol: "http:", host: "x" }} />);
+    expect(await screen.findByText(/synthetic customers/i)).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /whatsapp \(simulated\)/i })).toBeInTheDocument();
+  });
+
+  it("calls the customers and orders synthetic, but not the costs (live mode spends real money)", async () => {
+    render(<App api={fakeApi()} createSocket={(url) => new FakeSocket(url)} location={{ protocol: "http:", host: "x" }} />);
+    const note = await screen.findByText(/customers and orders are synthetic/i);
+    expect(note).not.toHaveTextContent(/cost/i);
+  });
+
+  it("explains a disabled demo login", async () => {
+    const api = fakeApi();
+    vi.mocked(api.customers).mockRejectedValue(new Error("Demo login is off on the server. Set P2V2_DEMO_LOGIN=1"));
+    render(<App api={api} createSocket={(url) => new FakeSocket(url)} location={{ protocol: "http:", host: "x" }} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("P2V2_DEMO_LOGIN=1");
+  });
+});

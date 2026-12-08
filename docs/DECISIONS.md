@@ -360,3 +360,55 @@ The image installs the backend non-editable, so `REPO_ROOT` points inside `.venv
 lifespan warms the semantic index in the background; on the very first start the model download (~0.22 GB) delays the
 first cacheable question by tens of seconds (seen once in the Task 10 smoke run: p50 over its first two turns was
 24.6 s); later starts reuse the volume.
+
+## Task 11: React split-screen inspector
+
+### The user's own text is shown only after the server's input guard cleared it
+The server never echoes the user's message; it only sends `guardrail_event {kind: "pii_masked", counts}`. The client
+keeps the typed text in memory and shows it once the turn moves past the input guard without `pii_masked`. That is
+an allow-list (fix round 1): token, tool_result, cache_hit, approval_queued, a post-guard guardrail kind, or a `done`
+that is answered/needs_human. An unknown guardrail kind keeps it hidden. With `pii_masked` the bubble shows the kinds
+and counts. A turn
+refused before the guard ran (rate limit, budget, length, Redis down) never shows it. The text is dropped from state
+once decided. The WhatsApp simulator gets no such signal, so its outgoing bubble is always a placeholder.
+
+### One pure reducer for both panels
+`lib/reducer.ts` folds `user_sent`, server events and `connection_lost` into turns. The chat bubbles and the
+inspector timeline render the same state, so they cannot disagree. It is easy to unit-test without a socket. Only
+`done` carries `cost_usd` (per turn), so the running cost is the sum over `done` events.
+
+### WebSocket backoff resets only after a stable connection
+The server accepts, then closes, so `onopen` fires even for 4401/4403/1011. 4401/4403 are final: show a message, no
+reconnect. Other closes back off exponentially with jitter, up to 6 attempts. The counter resets only after the
+socket stayed open 5 s. Resetting on open or on a message would hammer a server that sends `error` and closes 1011.
+A turn cut off mid-stream is marked interrupted and is never re-sent automatically.
+
+### GETs retry, POSTs do not
+Customer list and health retry network errors and 5xx (300 ms, 600 ms). Demo login and the WhatsApp simulator
+are POSTs: `/simulate` runs a whole agent turn, so a retry could answer twice. It gets a 90 s timeout (the turn
+deadline is 60 s). A 404 from a demo endpoint means P2V2_DEMO_LOGIN is off, and the UI says so.
+
+### nginx keeps URL tokens out of both of its logs
+The chat JWT travels as `/ws/...?token=`; the approval token is in the `/api/v1/approvals/` path. The access log's
+`log_format` uses `$uri` (never `$request` or `$args`), and approvals have no access log. The ERROR log is not governed
+by `log_format`: it always writes the full request line and upstream URL. So `/ws/` and `/api/v1/approvals/` set
+`error_log /dev/stderr crit`, and an unreachable api is not logged there. This was verified with a canary probe (fix
+round 1, after the review found tokens in `[error]` lines). Other paths keep `[error]`. `resolver 127.0.0.11` plus a
+`$api` variable re-resolves the api after it is recreated. `/ws` gets a 1 h read timeout. The CSP is
+`default-src 'self'` and is repeated in `/assets/`.
+
+### Costs are labelled by their real source
+In live mode the cost is real Claude spend, not synthetic data. The meter's caption comes from the turns'
+`done.source`: "anthropic <model>" gives "real Claude API spend"; otherwise "no model calls so far". Each answer gets
+a source badge. The header calls only customers and orders synthetic.
+
+### Live spend cap persists in a volume (fix round 1)
+`P2V2_LIVE_SPEND_FILE` (default `<repo>/data/v2_chat_live_spend.json`) sets the live chat's spend meter. In the api
+image the default resolved to `/repo/backend/.venv/lib/data/`, because the backend is installed non-editable. The
+`app` user cannot create that directory, so the meter could not record spend: each paid call then failed to write,
+and the $1 cap was never reached. The image sets the file to `/repo/data/spend/` and compose mounts the `live_spend`
+volume there, so the cap survives container recreation (not `down -v`).
+
+### Toolchain pins
+Exact versions with a committed `package-lock.json`. TypeScript is 6.0.3, not 7.x: typescript-eslint 8.75 supports
+`<6.1`. jsdom 31 needs Node >= 22.22.2, so CI and the Docker build use Node 22.23.

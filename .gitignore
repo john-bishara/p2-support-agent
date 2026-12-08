@@ -36,3 +36,6 @@ Thumbs.db
 
 .cache/
 _site/
+
+# frontend build output
+frontend/dist/

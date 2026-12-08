@@ -19,11 +19,11 @@ import anthropic
 from support_agent import costs  # type: ignore[import-untyped, unused-ignore]  # v1 has no py.typed
 from support_agent.llm import SpendMeter, usage_dict  # type: ignore[import-untyped, unused-ignore]
 
-from support_v2.core.config import REPO_ROOT, Settings
+from support_v2.core.config import Settings
 
 log = logging.getLogger("support_v2.llm")
 
-LIVE_SPEND_FILE = REPO_ROOT / "data" / "v2_chat_live_spend.json"  # not v1's eval file (data/v2_live_spend.json)
+LIVE_SPEND_FILE = Settings.model_fields["live_spend_file"].default  # not v1's eval file (data/v2_live_spend.json)
 TIMEOUT_S = 30.0
 MAX_RETRIES = 2  # SDK retries (connection errors, 408/429/5xx) happen before the first event, never mid-stream
 MAX_TOKENS = 800
@@ -96,14 +96,14 @@ class AnthropicChatModel:
         self,
         settings: Settings,
         client: Any = None,
-        spend_file: Path = LIVE_SPEND_FILE,
+        spend_file: Path | None = None,
         max_tokens: int = MAX_TOKENS,
     ) -> None:
         self._model = settings.anthropic_model
         self._client: Any = client or anthropic.AsyncAnthropic(
             api_key=settings.anthropic_api_key() or None, timeout=TIMEOUT_S, max_retries=MAX_RETRIES
         )
-        self._meter = SpendMeter(spend_file, settings.spend_cap_usd)
+        self._meter = SpendMeter(spend_file or settings.live_spend_file, settings.spend_cap_usd)
         self._max_tokens = max_tokens
         self.source = f"anthropic {self._model}"
 
