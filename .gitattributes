@@ -4,3 +4,4 @@ fixtures/backtest/** text eol=lf
 docs/backtest-sample.html text eol=lf
 *.sh text eol=lf
 backend/evals/redteam.json text eol=lf
+docs/v2/eval/** text eol=lf

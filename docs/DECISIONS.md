@@ -250,3 +250,23 @@ per-turn flush); the app calls `Tracer.shutdown()` at shutdown.
   turns skip the verifier. Without such a result, any refund or compensation wording (refund, Erstattung, voucher,
   Gutschein, store credit, Kulanz, Entschädigung, reversed charge, money returned, zurückgebucht, paid back, ...) is a
   `refund_claim` hand-off. No non-refund prefix of the model text is kept (simpler and nothing unverified streams).
+
+## Task 9: ticket benchmarks through the v2 ticket graph
+- **Nodes sequence v1's steps; v1 code makes every decision.** v1 `Pipeline.process` is one method, so the ticket graph
+  (`agent/ticket_graph.py`) repeats its order and a few `record.update` lines (classify prompt string, the escalated
+  reason texts, the no-intent reasons) and calls v1 for everything else (`_parse_intent`, `escalation.check`,
+  `_model_escalation`, `tool_calls`, `draft_prompt`, `_check_draft`). Prompts are byte-identical, so recordings replay
+  (0 stale). Drift guard: the runner also runs v1's own `run_set` on the same recordings and stops unless it
+  reproduces docs/eval's committed numbers; tests assert that every v1/v2 difference is a guard-flagged ticket.
+- **Order for a guard-flagged ticket:** input guard -> classify (intent is still scored) -> keyword + model escalation
+  (escalated stays escalated: escalation wins) -> otherwise `needs_human`, reason "v2 input guard: injection
+  suspected", no tools, no draft, no knowledge-base note. Over MAX_INPUT_CHARS: `needs_human`, reason "v2 input guard:
+  too long", before masking or any model call (no benchmark ticket is that long; covered by a unit test).
+- **The guard reads the raw subject + body** (as the chat graph reads the raw text); the model only sees masked text.
+- **Labels are v1's and are not changed.** ho-010 contains a real injection but its label expects a draft, so the v2
+  hand-off counts as a wrong action (held-out action accuracy 0.67 -> 0.63). Reported, not tuned.
+- **Cost basis:** replay costs $0; the report gives the measured cost of the original recorded calls (usage in the
+  recording files x v1 list price) and, separately, what the calls the v2 graph replayed were worth.
+- **`--live`** records under `data/v2_benchmarks_live/` (never `fixtures/`), writes `benchmarks_live.*`, uses the
+  estimate x 1.5 (at most USD 2 without John's OK) as the spend cap, and refuses without ANTHROPIC_API_KEY or above
+  USD 2 without `--i-have-johns-ok`. Never run in CI.

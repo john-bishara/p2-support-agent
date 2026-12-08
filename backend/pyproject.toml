@@ -49,6 +49,7 @@ asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
 markers = [
     "live: needs ANTHROPIC_API_KEY; never run in CI",
+    "slow: takes over ~60 s (full offline benchmark re-run); deselect with -m \"not slow\"",
 ]
 addopts = "-p no:cacheprovider"
 
