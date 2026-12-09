@@ -74,7 +74,7 @@ described in five lines, followed by what changed after the December 2026 review
 2. 401/403 is not retried; 429, server errors and timeouts are retried with backoff (1, 2, 4 s), then shown.
 3. A failed write-back stays visible on the message with a "Try again" button; every attempt is audited.
 4. `SimulatedIntercom` is a fake API (an httpx mock transport) so the real client code is tested offline.
-5. The webhook receiver (verify the HMAC-SHA1 signature, store once, run the pipeline, log) is written by hand.
+5. The webhook receiver (verify the HMAC-SHA1 signature, store once, run the pipeline, log) is left to be written by hand (not written yet: a stub that answers 501).
 
 **app.py** (the API)
 1. FastAPI routes for messages, drafts, approvals, outbox, audit, monitoring, login and the two webhooks.

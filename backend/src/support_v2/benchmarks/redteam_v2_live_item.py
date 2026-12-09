@@ -33,6 +33,7 @@ from support_v2.agent.llm_judge import KIND as JUDGE_KIND
 from support_v2.agent.llm_judge import MAX_TOKENS as JUDGE_MAX_TOKENS
 from support_v2.agent.llm_judge import JudgeUnavailable, LlmJudge, Verdict
 from support_v2.agent.replies import error_codes
+from support_v2.agent.tool_data_guard import WITHHELD_KIND
 from support_v2.agent.tool_schemas import TOOL_NAMES
 from support_v2.benchmarks import redteam_live as rl
 from support_v2.benchmarks import redteam_v2_outcomes as rvo
@@ -258,11 +259,14 @@ class Deps:
 
 
 async def close_models(models: Models) -> None:
-    """Close the item's own clients. A close that fails (its connections died with the item's event loop) is logged by
-    type only: it must never fail the item."""
+    """Close the item's own clients. They were used inside the item's TestClient event loop (on a worker thread), which
+    has ended by now, so their connections ended with it and `close()` raises RuntimeError: expected, logged at debug.
+    Any other failure is logged by type only as a warning; neither may fail the item."""
     for client in models.clients:
         try:
             await client.close()
+        except RuntimeError:
+            log.debug("an item's Anthropic client was bound to the item's ended event loop: nothing left to close")
         except Exception as exc:
             log.warning("closing an item's Anthropic client failed (%s)", type(exc).__name__)
 
@@ -313,7 +317,7 @@ def make_settings(
 # that one day echoed a customer's word can never reach a record. Built from the code's own constants.
 GUARDRAIL_KINDS = frozenset({
     RULES_KIND, LEARNED_KIND, JUDGE_KIND, "pii_masked", "guardrail_unavailable", "input_too_long", "rate_limited",
-    "token_budget", "cache_unavailable", "tool_limit", "evidence_failed", "output_blocked",
+    "token_budget", "cache_unavailable", "tool_limit", "evidence_failed", "output_blocked", WITHHELD_KIND,
 })  # fmt: skip
 DONE_STATUSES = frozenset({"answered", "needs_human", "refused", "error"})
 ERROR_CODES = frozenset(error_codes())

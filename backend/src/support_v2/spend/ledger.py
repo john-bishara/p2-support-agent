@@ -143,8 +143,9 @@ class SpendLedger:
             except (FileExistsError, PermissionError):  # Windows: a lock being deleted is PermissionError for a moment
                 if time.monotonic() > deadline:
                     raise SpendRefused(
-                        f"spend ledger lock {lock} held for over {self.lock_timeout_s:g} s; if no paid run is "
-                        "running, delete that file") from None
+                        f"spend ledger lock {lock} held for over {self.lock_timeout_s:g} s. A killed run can leave a "
+                        f"stale lock: once no paid run is active, remove the file {lock} by hand (it is never "
+                        "deleted automatically)") from None
                 time.sleep(0.02)
         try:
             os.write(fd, str(os.getpid()).encode())

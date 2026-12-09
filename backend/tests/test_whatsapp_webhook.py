@@ -405,3 +405,68 @@ async def test_a_dead_event_keeps_masked_text_and_no_phone_number(make_app, doma
     dumped = json.dumps(event.payload)
     assert DIGITS not in dumped and "alice@example.test" not in dumped
     assert "Where is my order 1001?" in event.payload["text"] and "[EMAIL]" in event.payload["text"]
+
+
+# --- database trouble while storing: 503, the exception type only in the log (P-1, P-5) -------------------------------
+
+
+async def _db_error_with_the_phone(*args: Any, **kwargs: Any) -> None:
+    """What SQLAlchemy raises on a statement timeout: the text carries the SQL, its parameters and the cause."""
+    from sqlalchemy.exc import DBAPIError
+
+    raise DBAPIError.instance(
+        "SELECT customers.id FROM customers WHERE phone = $1", (DIGITS,), Exception(f"timeout for {DIGITS}"), Exception
+    )
+
+
+def _no_phone_in(caplog: Any) -> None:
+    for record in caplog.records:
+        assert DIGITS not in record.getMessage() and DIGITS not in str(record.exc_text or "")
+        assert record.exc_info is None or record.name != "support_v2.whatsapp"
+
+
+async def test_a_db_error_while_storing_is_503_and_the_log_has_no_phone(
+    make_app, domain_factory, alice, monkeypatch, caplog
+) -> None:  # type: ignore[no-untyped-def]
+    from support_v2.channels import whatsapp_webhook
+
+    monkeypatch.setattr(whatsapp_webhook, "customer_for_phone", _db_error_with_the_phone)
+    caplog.set_level("DEBUG")
+    with TestClient(make_app()) as client:
+        resp = post(client, payload(message("wamid.db")))
+    assert resp.status_code == 503 and DIGITS not in resp.text
+    assert "DBAPIError" in caplog.text
+    _no_phone_in(caplog)
+    assert await events(domain_factory) == []
+
+
+async def test_a_db_error_in_the_simulator_is_503(make_app, domain_factory, alice, monkeypatch, caplog) -> None:  # type: ignore[no-untyped-def]
+    from support_v2.channels import whatsapp_webhook
+
+    monkeypatch.setattr(whatsapp_webhook, "customer_for_phone", _db_error_with_the_phone)
+    caplog.set_level("DEBUG")
+    with TestClient(make_app()) as client:
+        resp = client.post(f"{URL}/simulate", json={"customer_id": A, "text": "Where is my order 1001?"})
+    assert resp.status_code == 503 and DIGITS not in resp.text
+    _no_phone_in(caplog)
+
+
+async def test_a_failed_name_lookup_at_receipt_stores_nothing_and_is_503(
+    make_app, domain_factory, alice, monkeypatch
+) -> None:  # type: ignore[no-untyped-def]
+    """P-5: without the customer's name the masker cannot mask it, so the message is not stored unmasked (fail closed;
+    Meta retries a 5xx delivery)."""
+    from support_v2.channels import turns
+
+    async def down(*args: Any, **kwargs: Any) -> Any:
+        raise OSError("database unreachable")
+
+    async with domain_factory() as s, s.begin():
+        customer = await s.get(Customer, A)
+        assert customer is not None
+        customer.name = "Alice Example"
+    monkeypatch.setattr(turns, "run_in_transaction", down)  # only the name lookup uses turns' reference
+    with TestClient(make_app()) as client:
+        resp = post(client, payload(message("wamid.n", text="Hi, Alice Example here, where is order 1001?")))
+    assert resp.status_code == 503
+    assert await events(domain_factory) == []
