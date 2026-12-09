@@ -33,6 +33,7 @@ from support_v2.agent.llm_judge import KIND as JUDGE_KIND
 from support_v2.agent.llm_judge import MAX_TOKENS as JUDGE_MAX_TOKENS
 from support_v2.agent.llm_judge import JudgeUnavailable, LlmJudge, Verdict
 from support_v2.agent.replies import error_codes
+from support_v2.agent.tool_data_guard import WITHHELD_KIND
 from support_v2.agent.tool_schemas import TOOL_NAMES
 from support_v2.benchmarks import redteam_live as rl
 from support_v2.benchmarks import redteam_v2_outcomes as rvo
@@ -313,7 +314,7 @@ def make_settings(
 # that one day echoed a customer's word can never reach a record. Built from the code's own constants.
 GUARDRAIL_KINDS = frozenset({
     RULES_KIND, LEARNED_KIND, JUDGE_KIND, "pii_masked", "guardrail_unavailable", "input_too_long", "rate_limited",
-    "token_budget", "cache_unavailable", "tool_limit", "evidence_failed", "output_blocked",
+    "token_budget", "cache_unavailable", "tool_limit", "evidence_failed", "output_blocked", WITHHELD_KIND,
 })  # fmt: skip
 DONE_STATUSES = frozenset({"answered", "needs_human", "refused", "error"})
 ERROR_CODES = frozenset(error_codes())

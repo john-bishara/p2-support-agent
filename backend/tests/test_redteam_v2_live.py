@@ -1143,3 +1143,10 @@ def test_a_client_built_per_item_on_its_own_loop_does_not_retry_its_first_reques
         log.setLevel(level)
         server.shutdown()
     assert retries == []
+
+
+def test_a_withheld_order_note_is_recorded_by_its_own_code_not_other() -> None:
+    from support_v2.agent.tool_data_guard import WITHHELD_KIND
+    from support_v2.benchmarks.redteam_v2_live_item import GUARDRAIL_KINDS
+
+    assert WITHHELD_KIND in GUARDRAIL_KINDS

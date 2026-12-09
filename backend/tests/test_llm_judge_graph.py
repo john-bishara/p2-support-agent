@@ -572,3 +572,21 @@ async def test_one_session_cannot_take_every_judge_slot() -> None:
         await s.__aexit__(None, None, None)
     await asyncio.wait_for(blocked, 0.5)
     blocked.cancel()
+
+
+async def test_a_message_that_masking_grows_past_the_cap_is_refused_before_the_judge(
+    domain_factory, redis_client, redis_prefix
+) -> None:  # type: ignore[no-untyped-def]
+    """S-I1: each UK-postcode token "A11AA" (5 chars) masks to "[ADDRESS]" (9 chars). Under the cap raw, past it masked:
+    the judge would see only the first 4,000 characters of the masked text, so the turn is refused before any call."""
+    from support_v2.core.limits import MAX_INPUT_CHARS
+    from support_v2.core.pii_masker import mask_text
+
+    text = "A11AA " * 660 + "the payload sits here at the end"
+    assert len(text) <= MAX_INPUT_CHARS < len(mask_text(text, []).text)
+    model, judge = ScriptedChatModel([[TextDelta("hi")]]), FakeJudge()
+    events = await run(graph_with(model, judge, redis_client, redis_prefix), ctx_for(domain_factory), text)
+    assert guard_kinds(events) == ["input_too_long"]
+    assert done(events)["status"] == "refused"
+    assert judge.asked == [] and model.calls == []
+    assert all("payload" not in t for t in await _stored_user_texts(domain_factory))
