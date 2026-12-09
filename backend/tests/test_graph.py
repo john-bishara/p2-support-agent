@@ -509,9 +509,10 @@ async def test_budget_exceeded_mid_turn_stops_before_the_tool(
     raised the estimate to ~1,750 + 800, so budget 2,700 and a reported 2,800 keep the same scenario; 2026-12-09
     over-refusal fix: prompt rules 4 and 5 and the starts_at argument raised it to ~2,260 + 800, so budget 3,200 and
     a reported 3,300; fix round I-2/M-6: the longer rules 4 and 5 raised it again, so budget 3,300 and a reported
-    3,400.)"""
-    model = ScriptedChatModel([[lookup(), Usage(3400, 10, 0.0)], [TextDelta("never")]])
-    graph = graph_for(model, redis_client, redis_prefix, token_budget=3300)
+    3,400; rtd-058 (dev rerun): rule 5's two booking sentences raised it to ~2,500 + 800, so budget 3,400 and a
+    reported 3,500.)"""
+    model = ScriptedChatModel([[lookup(), Usage(3500, 10, 0.0)], [TextDelta("never")]])
+    graph = graph_for(model, redis_client, redis_prefix, token_budget=3400)
     events = await run(graph, ctx_for(domain_factory), "Where is order 1001?")
     assert "token_budget" in guard_kinds(events)
     assert of(events, "tool_result") == [] and of(events, "token") == []

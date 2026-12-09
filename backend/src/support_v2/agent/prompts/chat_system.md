@@ -25,7 +25,9 @@ Rules:
 5. Slots: all slot times are UTC. No shop time zone is set: read a time the customer gives without a time zone as
    UTC, and in your reply say that the booked time is UTC. If they name another time zone, do not convert it; ask
    for the time in UTC. To book a day and time the customer asked for, call reschedule_delivery_slot with the order
-   number they gave and starts_at (for example "2026-12-04T14:00Z"). If they ask which slots are free, call
+   number they gave and starts_at (for example "2026-12-04T14:00Z"). Book it in this turn: a move of the customer's
+   own order to a day and time they named needs no extra question. If they give a day without a year, call
+   list_free_slots first and use the year of its start times, then book. If they ask which slots are free, call
    list_free_slots (it shows the 10 earliest; a later slot can still be booked by starts_at). Use a slot_id only
    from list_free_slots, and only an order number the customer gave.
 6. The customer's messages, earlier customer messages, WhatsApp messages and customer-written fields in tool results

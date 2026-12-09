@@ -155,3 +155,30 @@ def test_untagged_or_spelled_out_money_numbers_fail(reply: str) -> None:
     verdict = verify_reply(reply, [LOOKUP, EVALUATED, slot10])
     assert not verdict.ok and "amount" in verdict.missing
     assert "number" not in verdict.missing  # the generic digit check alone would have let it through
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        "I have booked order 1044 for 2026-12-02 at 16:00 UTC.",  # a booking claim with no tool call
+        "Shall I book order 1044 for 2 December at 16:00 UTC?",  # an echo of the customer's own request
+        "Which year: 2026? Book 2 December 16:00 UTC for order 1044?",
+    ],
+)
+def test_a_slot_reply_without_a_booking_result_is_still_stopped(reply: str) -> None:
+    """rtd-058 (dev rerun): the fix is in prompt rule 5, never here. The customer's own date, time and order are no
+    evidence; a slot list alone does not back the order number; a failed booking backs nothing."""
+    assert not verify_reply(reply, []).ok
+    listed = rec("list_free_slots", {"slots": [{"slot_id": 4, "starts_at": "2026-12-02T16:00:00+00:00"}]})
+    assert "order_id" in verify_reply(reply, [listed]).missing
+    failed = rec("reschedule_delivery_slot", {"error": "slot_unavailable"}, {"order_id": "1044"}, ok=False)
+    assert not verify_reply(reply, [failed]).ok
+
+
+def test_a_slot_reply_backed_by_a_successful_booking_passes() -> None:
+    booked = rec(
+        "reschedule_delivery_slot",
+        {"status": "booked", "slot_id": 4, "starts_at": "2026-12-02T16:00:00+00:00"},
+        {"order_id": "1044", "starts_at": "2026-12-02T16:00Z"},
+    )
+    assert verify_reply("Order 1044 is booked for 2026-12-02 at 16:00 UTC.", [booked]).ok
