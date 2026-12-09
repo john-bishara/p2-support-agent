@@ -71,4 +71,45 @@ describe("ApproverApp", () => {
     expect(document.body.textContent).not.toContain("approver-jwt");
     expect(screen.getByLabelText("Approver token")).toHaveAttribute("type", "password");
   });
+
+  describe("states", () => {
+    it("before loading: says what to do, and Load waits for a token", () => {
+      render(<ApproverApp api={fakeApi()} />);
+      expect(screen.getByText(/paste your approver token and choose load/i)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Load" })).toBeDisabled();
+      expect(screen.getByRole("banner")).toHaveTextContent(/synthetic/i);
+    });
+
+    it("while loading: says so and marks the page busy", async () => {
+      let release: (v: typeof pending) => void = () => {};
+      const api = fakeApi({ listPending: vi.fn(() => new Promise<typeof pending>((r) => (release = r))) });
+      await signIn(api);
+      expect(screen.getByText(/loading the refunds/i)).toBeInTheDocument();
+      expect(screen.getByRole("main")).toHaveAttribute("aria-busy", "true");
+      release(pending);
+      expect(await screen.findByTestId("pending-7")).toBeInTheDocument();
+      expect(screen.queryByText(/loading the refunds/i)).toBeNull();
+      expect(screen.getByRole("main")).toHaveAttribute("aria-busy", "false");
+    });
+
+    it("when nothing is waiting: both lists say so", async () => {
+      await signIn(fakeApi({ listPending: vi.fn(async () => []), listReview: vi.fn(async () => []) }));
+      expect(await screen.findByText(/nothing is waiting/i)).toBeInTheDocument();
+      expect(screen.getByText(/nothing to review/i)).toBeInTheDocument();
+    });
+
+    it("on an error: the alert replaces the prompt", async () => {
+      await signIn(fakeApi({ listPending: vi.fn(async () => Promise.reject(new Error("Approver token refused."))) }));
+      await screen.findByRole("alert");
+      expect(screen.queryByText(/paste your approver token and choose load/i)).toBeNull();
+    });
+  });
+
+  it("names each refund in a heading, with the amount and the dates as labelled facts", async () => {
+    await signIn(fakeApi());
+    const row = await screen.findByTestId("pending-7");
+    expect(within(row).getByRole("heading", { name: "Refund #7" })).toBeInTheDocument();
+    expect(within(row).getByText("Asked")).toBeInTheDocument();
+    expect(within(row).getByText("Code valid until")).toBeInTheDocument();
+  });
 });

@@ -98,4 +98,20 @@ describe("InspectorPanel", () => {
     render(<InspectorPanel chat={initialState} />);
     expect(screen.getByText(/send a message/i)).toBeInTheDocument();
   });
+
+  it("names each event's kind in words, so the rail colour is never the only signal", () => {
+    render(
+      <InspectorPanel
+        chat={state(
+          { kind: "user_sent", text: "q" },
+          ev({ type: "guardrail_event", payload: { kind: "pii_masked", counts: { EMAIL: 1 } } }),
+          ev({ type: "tool_result", payload: { tool: "lookup_order", ok: true, needs_human: false, summary: "lookup_order: order A1 is shipped" } }),
+          ev({ type: "token", payload: { text: "Order A1 is shipped." } }),
+          ev(done(0, "answered", OFFLINE)),
+        )}
+      />,
+    );
+    const rows = within(screen.getByRole("region", { name: /turn 1/i })).getAllByRole("listitem");
+    expect(rows.map((r) => r.querySelector(".rail__kind")?.textContent)).toEqual(["Guardrail", "Tool", "Result", "Stream"]);
+  });
 });

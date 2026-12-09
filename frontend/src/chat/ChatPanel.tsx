@@ -33,16 +33,35 @@ function AssistantBubble({ turn }: { turn: Turn }) {
   const waiting = !turn.assistantText && !turn.error && !turn.done && !turn.interrupted;
   return (
     <div className="bubble bubble--agent" data-testid="assistant-bubble" aria-busy={waiting}>
-      {turn.cacheHit && <span className="badge badge--cache">From cache</span>}
-      {turn.done && sourceLabel(turn.done.source) && <span className="badge badge--source">{sourceLabel(turn.done.source)}</span>}
+      {(turn.cacheHit || (turn.done && sourceLabel(turn.done.source))) && (
+        <p className="badges">
+          {turn.cacheHit && <span className="badge badge--cache">From cache</span>}
+          {turn.done && sourceLabel(turn.done.source) && <span className="badge badge--source">{sourceLabel(turn.done.source)}</span>}
+        </p>
+      )}
       {turn.assistantText && <p className="bubble__text">{turn.assistantText}</p>}
-      {waiting && <span className="typing" aria-label="Agent is answering" />}
+      {waiting && (
+        <>
+          <span className="typing" aria-hidden="true" />
+          <span className="sr-only">Agent is answering</span>
+        </>
+      )}
       {turn.error && <p className="bubble__error">{turn.error.message}</p>}
       {turn.interrupted && <p className="bubble__note">Answer interrupted: the connection dropped.</p>}
       {turn.done?.status === "needs_human" && <p className="bubble__note">Handed to a person for review.</p>}
     </div>
   );
 }
+
+/** What the empty conversation says: what to do next, given the connection. */
+const EMPTY_TEXT: Record<SocketStatus, string | null> = {
+  idle: "Pick a synthetic customer above, then start a session.",
+  connecting: "Connecting to the agent…",
+  open: "Ask about an order, a refund or the return policy.",
+  reconnecting: "Reconnecting to the agent…",
+  failed: null, // the alert above says what happened and offers a new session
+  closed: "The session ended. Start a new session to keep chatting.",
+};
 
 const STATUS_TEXT: Record<SocketStatus, string> = {
   idle: "Pick a customer to start",
@@ -87,8 +106,13 @@ export function ChatPanel({ chat, status, statusMessage, customerId, onSend, onR
           </button>
         </div>
       )}
-      <ol className="thread" aria-label="Conversation" aria-live="polite">
-        {chat.turns.length === 0 && <li className="thread__empty">Ask about an order, a refund or the return policy.</li>}
+      {/* tabIndex: the thread scrolls on its own, so a keyboard user must be able to focus it to scroll. */}
+      <ol className="thread" aria-label="Conversation" aria-live="polite" tabIndex={0}>
+        {chat.turns.length === 0 && EMPTY_TEXT[status] && (
+          <li className={`empty${status === "connecting" || status === "reconnecting" ? " empty--loading" : ""}`} data-testid="thread-empty">
+            {EMPTY_TEXT[status]}
+          </li>
+        )}
         {chat.turns.map((turn) => (
           <li key={turn.id} className="thread__turn">
             <UserBubble view={turn.user} />
@@ -111,6 +135,7 @@ export function ChatPanel({ chat, status, statusMessage, customerId, onSend, onR
         </label>
         <textarea
           id="chat-input"
+          className="field"
           rows={2}
           maxLength={MAX_CHARS}
           value={draft}

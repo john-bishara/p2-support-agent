@@ -11,4 +11,8 @@ export default defineConfig({
   reporter: [["list"]],
   use: { baseURL: process.env.E2E_BASE_URL ?? "http://127.0.0.1:5182", viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } }],
+  // The approver page (admin side only), as in playwright.config.ts.
+  webServer: process.env.E2E_ADMIN_URL
+    ? undefined
+    : { command: "npm run admin", url: "http://127.0.0.1:5183/admin.html", reuseExistingServer: true, timeout: 60_000 },
 });

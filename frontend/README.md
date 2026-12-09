@@ -46,7 +46,15 @@ npm test           # Vitest + Testing Library
 npm run lint       # ESLint flat config (bans dangerouslySetInnerHTML / innerHTML)
 npm run typecheck
 npm run build
+npm run e2e        # Playwright against a running stack, incl. axe checks (e2e/README.md)
 ```
+
+## Look and accessibility
+
+The chat side and the approver page share one style: tokens, type roles and wireframes are in
+`docs/v2/UI-POLISH.md`. Every screen has loading, empty and error states, the layout works from 375 px up, and
+`e2e/a11y.e2e.ts` runs axe (WCAG 2.x A/AA) on the screens at 375 and 1440 px. Screenshots are in
+`docs/v2/screenshots/` (`npm run e2e:screenshots`).
 
 ## How it handles data
 
