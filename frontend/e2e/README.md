@@ -27,6 +27,6 @@ orders that already have a refund; when none is left, reset with `docker compose
 CI: `.github/workflows/e2e-v2.yml` (it uses `ci/serve_api.py`: the learned guard in replay mode, which refuses any
 text without a recorded score; record new e2e texts with `backend/scripts/record_wolf_replay.py`).
 
-Accessibility: `e2e/a11y.e2e.ts` runs axe (`@axe-core/playwright`, WCAG 2.x A/AA tags, no rule disabled) on every
-screen and state at 375 px and 1440 px, and checks sideways scroll, the focus ring and the tab order. It mocks the
+Accessibility: `e2e/a11y.e2e.ts` runs axe (`@axe-core/playwright`, WCAG 2.x A/AA tags, no rule disabled) on each
+screen and its main states at 375 px and 1440 px, and checks sideways scroll, the focus ring and the tab order. It mocks the
 empty, broken and approver-list states with `page.route`, so it uses up no refund order.

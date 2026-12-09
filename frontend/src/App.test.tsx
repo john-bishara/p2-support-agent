@@ -112,7 +112,7 @@ describe("App", () => {
       renderWith(api);
       const alert = await screen.findByRole("alert");
       expect(alert).toHaveTextContent("the api is unreachable");
-      expect(alert).toHaveTextContent(/check that the api is running/i);
+      expect(alert).toHaveTextContent(/fix that, then reload this page/i);
       expect(screen.queryByText(/loading synthetic customers/i)).toBeNull();
     });
   });

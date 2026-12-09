@@ -101,6 +101,7 @@ code {
 
 .skip-link:focus {
   top: 0.6rem;
+  outline-color: var(--focus-on-dark); /* it sits over the dark band */
 }
 
 /* --- the band: the title of each screen ------------------------------------------------------------------------ */

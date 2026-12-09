@@ -102,7 +102,7 @@ export function App(deps: SessionDeps) {
             <CustomerHint customers={customers} loadError={loadError} customer={customer} />
             {loadError && (
               <p className="notice notice--error" role="alert">
-                {loadError} Check that the api is running, then reload this page.
+                {loadError} Fix that, then reload this page.
               </p>
             )}
           </div>
