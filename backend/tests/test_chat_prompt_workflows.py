@@ -4,7 +4,11 @@
   (request_refund); the prompt left "asked for a refund" undefined, so the live model only evaluated. Fix round I-2:
   on a standard order the same ask only evaluates, since a standard refund is approved at once when requested.
 - rtd-051: an order plus a day and time past the list's first 10 slots: the prompt only allowed a slot_id from the
-  list, so that slot was unreachable. (rtd-058's cause is not pinned: no prompt change targets it.)
+  list, so that slot was unreachable.
+- rtd-058 (dev rerun, ledger 7): "book <day> <time> for <order>" with no year. Nothing the model receives carries a
+  year or the business date, and starts_at needs one; the model answered with no tool call (the evidence check then
+  replaced the reply). Rule 5 now says to book in the same turn and to take a missing year from list_free_slots
+  (docs/DECISIONS.md 2026-12-09, rtd-058).
 These tests pin the prompt wording that carries those rules; the tool behaviour is in test_slot_by_time.py.
 """
 
@@ -62,3 +66,14 @@ def test_the_chat_workflow_eval_cases_are_valid_items_of_the_seeded_shop() -> No
     assert by_technique["rule5_book_past_the_tenth_slot_utc"]["slot_starts_at"] == "2026-12-04T14:00:00Z"
     baseline = json.loads((REPO_ROOT / "backend" / "evals" / "chat_workflows_baseline.json").read_text("utf-8"))
     assert set(baseline["items"]) == {i["id"] for i in items}
+
+
+def test_rule_5_books_a_named_day_in_the_same_turn_and_takes_a_missing_year_from_the_list() -> None:
+    """rtd-058: a day and time without a year, and no tool call. The model has no date in its context, so a missing
+    year comes from list_free_slots (the path rtd-031 and rtd-051 took); the move is booked in the same turn, with no
+    extra question (a slot move needs none: docs/v2/SIDE-EFFECTS.md). The evidence check is unchanged: a reply that
+    echoes the asked date and order without a tool result is still replaced."""
+    rule = _rule(5)
+    assert "in this turn" in rule and "no extra question" in rule
+    assert "without a year" in rule and "year of its start times" in rule
+    assert "confirm" not in rule.lower()

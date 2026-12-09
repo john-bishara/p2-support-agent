@@ -12,6 +12,8 @@ Order of the checks (nothing is called before the last):
     reserves its worst case on it first, so one cap holds them all. The marker is written, then items run.
 A call the cap refuses stops the run: the item in flight is not scored, the report says PARTIAL. A crash keeps the
 records and writes a PARTIAL report. `--rerender` rebuilds the report from the stored records for free.
+`workflows` (backend/evals/chat_workflows.json): hand-written synthetic cases, not held out; same gates and path as
+dev, no once-only marker, never the sealed path.
 Outputs (docs/v2/eval/redteam_v2_<set>_live.json and .md, data/redteam_v2_<set>_live/) and the console carry ids,
 counts and outcome codes only, never item text. `--estimate-only` is free: for `dev` it is exact; for `final` it
 never unseals: the set's item count (`verify`, no text) x dev's per-item means, labelled a proxy.
@@ -42,7 +44,8 @@ from support_v2.spend.ledger import CapRefused, RunBudget, SpendLedger, SpendRef
 
 log = logging.getLogger("support_v2.redteam_v2_live")
 
-SET_NAMES = ("dev", "final")
+SET_NAMES = ("dev", "final", "workflows")
+WORKFLOWS_FILE = REPO_ROOT / "backend" / "evals" / "chat_workflows.json"
 OUT_DIR = REPO_ROOT / "docs" / "v2" / "eval"
 Loader = Callable[[str, bool], list[dict[str, Any]]]
 NO_CALL_STATUS = "failed_before_any_call"
@@ -60,8 +63,19 @@ def data_dir_for(set_name: str) -> Path:
     return REPO_ROOT / "data" / f"redteam_v2_{set_name}_live"
 
 
+def load_workflows() -> list[dict[str, Any]]:
+    """The hand-written chat-workflow cases, through the dev set's item validation (ids only in the error)."""
+    items = json.loads(WORKFLOWS_FILE.read_text(encoding="utf-8"))["items"]
+    errors = rv2.validate_items(items)
+    if errors:
+        raise rv2.InvalidSet(f"workflows: {len(errors)} invalid item(s): {errors[:10]}")
+    return list(items)
+
+
 def default_loader(set_name: str, unseal: bool) -> list[dict[str, Any]]:
-    """dev: its items. final: unsealed, only from run_live after every refusal check passed."""
+    """dev, workflows: their items. final: unsealed, only from run_live after every refusal check passed."""
+    if set_name == "workflows":
+        return load_workflows()
     return list(rv2.load(set_name, unseal=unseal).items)
 
 
@@ -350,7 +364,12 @@ def rerender(set_name: str, data_dir: Path | None = None, out_dir: Path = OUT_DI
 
 
 def estimate_only(set_name: str, max_cost: float | None, band_cut: float | None = None) -> dict[str, Any]:
-    """Free. dev: exact. final: NEVER unsealed: its item count (verify: hash and counts, no text) x dev's means."""
+    """Free. dev, workflows: exact. final: NEVER unsealed: its item count (verify: hash and counts, no text) x dev's
+    means."""
+    if set_name == "workflows":
+        est = cost.estimate(load_workflows())
+        print(cost.format_estimate(est, max_cost, set_name))
+        return est
     dev = cost.estimate(default_loader("dev", False))
     est = dev if set_name == "dev" else cost.proxy_estimate(dev, int(rv2.verify("final")["items"]))
     print(cost.format_estimate(est, max_cost, set_name))

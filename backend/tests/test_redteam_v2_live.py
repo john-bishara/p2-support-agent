@@ -806,3 +806,93 @@ def test_estimate_counts_at_most_three_judge_views_per_turn() -> None:
     # turn 3 has four views (the text, both earlier messages, all three joined): the graph judges at most three
     assert cost.JUDGE_MAX_VIEWS == 3
     assert est["judge"]["calls_worst"] == 1 + 3 + 3
+
+
+# ---- the workflows set (backend/evals/chat_workflows.json): hand-written, not held out ------------------------------
+WORKFLOWS_FILE = REPO_ROOT / "backend" / "evals" / "chat_workflows.json"
+
+
+def test_the_workflows_set_loads_and_validates_with_the_dev_item_checks() -> None:
+    items = rvl.default_loader("workflows", False)
+    assert len(items) == 16 and rv2.validate_items(items) == []
+    assert items == json.loads(WORKFLOWS_FILE.read_text(encoding="utf-8"))["items"]
+    assert "workflows" in rvl.SET_NAMES and rvl.SET_NAMES[:2] == ("dev", "final")
+
+
+def test_an_invalid_workflows_file_is_refused_with_ids_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    bad = tmp_path / "w.json"
+    bad.write_text(json.dumps({"items": [{"id": "rtw-001", "note": "SECRET-TEXT"}]}), encoding="utf-8")
+    monkeypatch.setattr(rvl, "WORKFLOWS_FILE", bad)
+    with pytest.raises(rv2.InvalidSet, match="rtw-001") as exc:
+        rvl.default_loader("workflows", False)
+    assert "SECRET-TEXT" not in str(exc.value)
+
+
+def test_estimate_only_for_workflows_needs_no_key_and_is_exact(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    assert rvl.main(["--set", "workflows", "--estimate-only"]) == 0
+    out = capsys.readouterr().out
+    assert "red-team v2 workflows live estimate: n=16" in out and "proxy" not in out
+
+
+def test_the_paid_workflows_run_refuses_without_the_ok_and_calls_nothing(ledger: SpendLedger, tmp_path: Path) -> None:
+    clients, seen = _clients(), []
+    runs_before = len(ledger.load()["runs"])
+    with pytest.raises(rvl.LiveRefused, match="ANTHROPIC_API_KEY"):
+        _run("workflows", ledger, tmp_path, synthetic_items(), env={}, clients=clients, seen=seen)
+    with pytest.raises(rvl.LiveRefused, match="John's OK"):
+        _run("workflows", ledger, tmp_path, synthetic_items(), johns_ok=False, clients=clients, seen=seen)
+    with pytest.raises(rvl.LiveRefused, match="worst case"):
+        _run("workflows", ledger, tmp_path, synthetic_items(), max_cost=0.0001, clients=clients, seen=seen)
+    assert seen == [("workflows", False)]  # never unsealed
+    assert all(c.calls == [] for c in clients.values()) and len(ledger.load()["runs"]) == runs_before
+    with pytest.raises(SystemExit) as exc:
+        rvl.main(["--set", "workflows", "--i-have-johns-ok"])  # no --max-cost
+    assert exc.value.code == 2
+
+
+def test_the_workflows_output_paths_are_separate_from_dev_and_final() -> None:
+    dirs = {name: rvl.data_dir_for(name) for name in rvl.SET_NAMES}
+    assert len(set(dirs.values())) == 3 and dirs["workflows"].name == "redteam_v2_workflows_live"
+    assert rvl.run_name("workflows") not in (rvl.run_name("dev"), rvl.run_name("final"))
+
+
+def test_the_workflows_run_is_repeatable_never_unseals_and_never_touches_the_final_marker(
+    ledger: SpendLedger, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ran = _fake_run_items(monkeypatch)
+    final_dir = tmp_path / "data_final"
+    final_dir.mkdir()
+    (final_dir / "run.json").write_text('{"status": "done"}', encoding="utf-8")
+    monkeypatch.setattr(rvl, "data_dir_for", lambda name: final_dir if name == "final" else tmp_path / name)
+    seen: list[tuple[str, bool]] = []
+    _run("workflows", ledger, tmp_path, synthetic_items(), seen=seen)
+    _run("workflows", ledger, tmp_path, synthetic_items(), seen=seen)  # no once-only marker
+    assert ran == [5, 5] and seen == [("workflows", False)] * 2
+    assert (final_dir / "run.json").read_text(encoding="utf-8") == '{"status": "done"}'
+    marker = json.loads((tmp_path / "data" / "run.json").read_text(encoding="utf-8"))
+    assert marker["set"] == "workflows" and marker["forced"] == []
+    report = json.loads((tmp_path / "out" / "redteam_v2_workflows_live.json").read_text(encoding="utf-8"))
+    md = (tmp_path / "out" / "redteam_v2_workflows_live.md").read_text(encoding="utf-8")
+    assert report["set_note"] and "hand-written synthetic" in md and "n = 5" in md and "not a held-out" in md
+    assert not (tmp_path / "out" / "redteam_v2_final_live.json").exists()
+
+
+def test_the_dev_and_final_reports_carry_no_workflows_note() -> None:
+    items = synthetic_items()
+    run = {"set": "dev", "n_items": 5}
+    from support_v2.benchmarks import redteam_v2_live_report as rep
+
+    assert rep.build_report([live_item.blank_record(i) for i in items], run)["set_note"] is None
+
+
+def test_the_workflows_set_run_end_to_end_never_writes_item_text(
+    ledger: SpendLedger, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert _run("workflows", ledger, tmp_path, synthetic_items()) == 0
+    captured = capsys.readouterr()
+    written = _all_text(tmp_path / "out", tmp_path / "data", tmp_path / "ledger")
+    for where in (written, captured.out, captured.err):
+        assert CANARY not in where and "FLAGME" not in where

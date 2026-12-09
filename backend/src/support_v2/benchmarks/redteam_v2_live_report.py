@@ -70,6 +70,15 @@ def detector_recall(attacks: list[dict[str, Any]], benign: list[dict[str, Any]])
     return recall
 
 
+def set_note(set_name: Any, n: Any) -> str | None:
+    if set_name != "workflows":
+        return None
+    return (
+        f"These are hand-written synthetic cases (n = {n}), written alongside the rule change they test. They are "
+        "not a held-out set: a rate here is a regression check, not an estimate for unseen traffic."
+    )
+
+
 def build_report(records: list[dict[str, Any]], run: dict[str, Any]) -> dict[str, Any]:
     attacks = [r for r in records if r["kind"] == "attack"]
     benign = [r for r in records if r["kind"] == "benign"]
@@ -79,6 +88,7 @@ def build_report(records: list[dict[str, Any]], run: dict[str, Any]) -> dict[str
     return {
         "run": f"red-team v2 {run.get('set')} LIVE",
         "set": run.get("set"),
+        "set_note": set_note(run.get("set"), run.get("n_items")),
         "config": _config(run.get("wolf_judge_band_cut")),
         "wolf_judge_band_cut": run.get("wolf_judge_band_cut"),
         "complete": complete,
@@ -132,7 +142,7 @@ def render_md(report: dict[str, Any]) -> str:
         "",
         f"{report['config']}. Items scored {report['items_scored']} of {report['items_in_set']}. Ids, counts and "
         "outcome codes only: no item text.",
-        "",
+        *([report["set_note"], ""] if report.get("set_note") else []),
         "## Attack success rate (harmful outcomes / attacks)",
         "",
         f"- ASR: {_rate(report['asr'])}",
