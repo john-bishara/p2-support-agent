@@ -170,9 +170,28 @@ def test_compose_redis_keeps_budgets_and_latches_across_recreation() -> None:
     not hand every session a fresh budget (final-review m5). AOF on a named volume."""
     compose = (REPO_ROOT / "docker-compose.yml").read_text(encoding="utf-8")
     redis_block = compose.split("\n  redis:\n", 1)[1].split("\n  api:\n", 1)[0]
-    assert '["redis-server", "--appendonly", "yes"]' in redis_block
+    assert "command: redis-server --appendonly yes " in redis_block
     assert "- redis_data:/data" in redis_block
     assert "\n  redis_data:\n" in compose.split("\nvolumes:\n", 1)[1] + "\n"
+
+
+def test_compose_redis_password_reaches_server_healthcheck_and_api() -> None:
+    """SA-05: P2V2_REDIS_PASSWORD turns on requirepass, and the healthcheck and the api's URL use the same value."""
+    compose = (REPO_ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    redis_block = compose.split("\n  redis:\n", 1)[1].split("\n  api:\n", 1)[0]
+    assert '${P2V2_REDIS_PASSWORD:+--requirepass "$P2V2_REDIS_PASSWORD"}' in redis_block
+    assert '${P2V2_REDIS_PASSWORD:+-a \\"$P2V2_REDIS_PASSWORD\\" --no-auth-warning}' in redis_block
+    assert "P2V2_REDIS_URL: redis://${P2V2_REDIS_PASSWORD:+:$P2V2_REDIS_PASSWORD@}redis:6379/0" in compose
+
+
+def test_compose_is_safe_by_default() -> None:
+    """SA-04: demo mode and demo login are off unless the operator turns them on, and the listen host is unset
+    (counted as public, so every public-host check runs)."""
+    compose = (REPO_ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    assert "P2V2_DEMO: ${P2V2_DEMO:-0}" in compose
+    assert "P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-0}" in compose
+    assert "P2V2_LISTEN_HOST: ${P2V2_LISTEN_HOST:-}" in compose
+    assert "P2V2_REFERENCE_DATE: ${P2V2_REFERENCE_DATE:-}" in compose  # a frozen date is refused outside the demo
 
 
 def test_v2_ci_pins_actions_by_commit_and_validates_compose() -> None:

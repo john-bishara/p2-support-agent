@@ -14,3 +14,21 @@ data
 outbox
 ui/.next
 docs
+# backend/Dockerfile copies only api/, backend/, fixtures/ and config/. Keep the rest (and local state) out of the context.
+.claude
+.cache
+.superpowers
+.playwright-mcp
+.github
+.secrets.baseline
+.pytest_cache
+frontend
+learning
+site
+ui
+scripts
+SPEND.md
+backend/tests
+backend/evals
+api/tests
+**/*.log

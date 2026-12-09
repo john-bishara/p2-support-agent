@@ -43,3 +43,4 @@ _site/
 
 # frontend build output
 frontend/dist/
+frontend/dist-admin/

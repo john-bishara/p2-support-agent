@@ -2,13 +2,29 @@
 # (v1's compose.yaml sits next to this file and docker prefers it by default.)
 name: p2v2
 
+# Container hardening shared by the long-running services (audit SA-01, SA-02; docs/v2/DEPLOY-HARDENING.md): no Linux
+# capabilities, no privilege gain through setuid binaries, and a read-only root filesystem. Each service lists the
+# few paths it must write (tmpfs or a volume) and the non-root user it runs as.
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
 services:
   postgres:
-    image: postgres:16-alpine
+    # Pinned by digest (tag + digest: change both together, `docker buildx imagetools inspect postgres:16-alpine`).
+    image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
+    <<: *hardening
+    user: "70:70"  # the image's postgres user; the data volume is already owned by it
+    tmpfs:
+      - /tmp
+      - /run/postgresql
     environment:
       # Local development only: throwaway credentials, bound to 127.0.0.1.
       POSTGRES_USER: p2v2
-      POSTGRES_PASSWORD: p2v2  # local-only dev password  # pragma: allowlist secret
+      # The published dev password is accepted only in the local demo (P2V2_DEMO=1 on loopback). Anything else needs
+      # its own P2V2_DB_PASSWORD (it is applied when the data volume is first created).
+      POSTGRES_PASSWORD: ${P2V2_DB_PASSWORD:-p2v2}  # local-only dev default  # pragma: allowlist secret
       POSTGRES_DB: p2v2
     ports:
       - "127.0.0.1:55432:5432"
@@ -24,16 +40,19 @@ services:
       start_period: 30s
 
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    <<: *hardening
+    user: "999:1000"  # the image's redis user; the AOF volume is already owned by it
     # AOF on a named volume: token budgets, budget latches, session owners and auth-throttle windows survive a
     # recreated container (otherwise every session would get a fresh 30,000-token budget).
-    command: ["redis-server", "--appendonly", "yes"]
+    # SA-05: set P2V2_REDIS_PASSWORD to turn on requirepass (the api refuses a password-less Redis on a public host).
+    command: redis-server --appendonly yes ${P2V2_REDIS_PASSWORD:+--requirepass "$P2V2_REDIS_PASSWORD"}
     volumes:
       - redis_data:/data
     ports:
       - "127.0.0.1:56379:6379"
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli ${P2V2_REDIS_PASSWORD:+-a \"$P2V2_REDIS_PASSWORD\" --no-auth-warning} ping"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -43,11 +62,18 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+    <<: *hardening
+    user: "1000:1000"  # the image's `app` user
+    # The root filesystem is read-only: /tmp is scratch, and the approval outbox, the spend files and the embedder
+    # cache are the volumes below. Nothing else is written.
+    tmpfs:
+      - /tmp
     environment:
-      P2V2_DATABASE_URL: postgresql+asyncpg://p2v2:p2v2@postgres:5432/p2v2  # pragma: allowlist secret
-      P2V2_REDIS_URL: redis://redis:6379/0
+      P2V2_DATABASE_URL: postgresql+asyncpg://p2v2:${P2V2_DB_PASSWORD:-p2v2}@postgres:5432/p2v2  # pragma: allowlist secret
+      P2V2_REDIS_URL: redis://${P2V2_REDIS_PASSWORD:+:$P2V2_REDIS_PASSWORD@}redis:6379/0
       P2V2_JWT_SECRET: ${P2V2_JWT_SECRET:-dev-only-change-me-not-a-real-secret-32b}  # pragma: allowlist secret
-      P2V2_REFERENCE_DATE: ${P2V2_REFERENCE_DATE:-2026-12-01}
+      # A frozen business date is for the demo and benchmarks only (the api refuses it otherwise); unset = the clock.
+      P2V2_REFERENCE_DATE: ${P2V2_REFERENCE_DATE:-}
       P2V2_LLM_MODE: ${P2V2_LLM_MODE:-offline}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       # Limits and model settings: passed through from .env so a value set there is not silently ignored.
@@ -61,8 +87,17 @@ services:
       P2V2_LEARNED_GUARD: ${P2V2_LEARNED_GUARD:-1}
       P2V2_GUARD_MODEL_DIR: /models/wolf_defender_small  # the mount target, not the host path
       P2V2_LEARNED_GUARD_TIMEOUT_S: ${P2V2_LEARNED_GUARD_TIMEOUT_S:-5}
-      # Local demo only (ports bind to 127.0.0.1): demo login for the synthetic customers.
-      P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-1}
+      # SA-04, safe by default: demo mode and demo login are OFF. Outside the demo the api refuses the published JWT
+      # placeholder and the dev database password, so set your own. The local demo is started explicitly
+      # (docs/v2/README-v2.md, "How to run it"): P2V2_DEMO=1 P2V2_LISTEN_HOST=127.0.0.1 P2V2_DEMO_LOGIN=1.
+      # P2V2_LISTEN_HOST is the HOST side of the published port below; unset counts as a public host (all checks on).
+      P2V2_DEMO: ${P2V2_DEMO:-0}
+      P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-0}
+      P2V2_LISTEN_HOST: ${P2V2_LISTEN_HOST:-}
+      P2V2_DEMO_RPM_PER_ADDRESS: ${P2V2_DEMO_RPM_PER_ADDRESS:-10}
+      # Unset = approvals/admin answer 503 (fail closed).
+      P2V2_APPROVER_SIGNING_KEY: ${P2V2_APPROVER_SIGNING_KEY:-}
+      P2V2_APPROVER_IDS: ${P2V2_APPROVER_IDS:-}
       # uvicorn takes the client address from X-Forwarded-For only from this peer: the frontend's nginx at its fixed
       # address on the `proxy` network (it overwrites the header). A direct caller on 8022 arrives from a Docker
       # gateway address, which is not trusted, so it cannot set its own address. The auth throttle keys on it.
@@ -89,8 +124,11 @@ services:
       # Wolf Defender small (Apache-2.0, rev 1e522b77), about 600 MB, never in git or the image. Fetch it with
       # `uv run --project backend python -I backend/scripts/fetch_wolf_guard.py` (no token, never the GPL l2/ folder).
       # P2V2_GUARD_MODEL_DIR in .env is the HOST folder here; inside the container it is always the target below.
+      # No machine-specific default is baked in: the fallback is a folder in this checkout, so `config` is valid on any
+      # host (CI included) and `up` fails with a clear "bind source path does not exist" until the model is there.
+      # On the Windows dev machine set P2V2_GUARD_MODEL_DIR in .env (see .env.example).
       - type: bind
-        source: ${P2V2_GUARD_MODEL_DIR:-G:/datasets/p2/_models/wolf_defender_small}
+        source: ${P2V2_GUARD_MODEL_DIR:-./data/models/wolf_defender_small}
         target: /models/wolf_defender_small
         read_only: true
         bind:
@@ -108,6 +146,17 @@ services:
     # React inspector served by nginx on 5182; nginx proxies /api and /ws (WebSocket upgrade) to the api service.
     build:
       context: ./frontend
+    <<: *hardening
+    user: "101:101"  # nginx-unprivileged's nginx user
+    # nginx's pid file and temp dirs, and the real_ip snippet written at start-up, all live under /tmp.
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5182/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
     environment:
       # Empty (the default): nginx trusts no X-Forwarded-For, so the api sees each browser's own address. Behind an
       # outer load balancer or TLS proxy, set it to that proxy's address(es), comma-separated: nginx's real_ip module
@@ -194,7 +243,7 @@ services:
       <<: *langfuse-env
 
   langfuse-postgres:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
     profiles: ["observability"]
     environment:
       POSTGRES_USER: langfuse
@@ -228,7 +277,7 @@ services:
       start_period: 5s
 
   langfuse-redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     profiles: ["observability"]
     command: ["redis-server", "--requirepass", "local-only-redis", "--maxmemory-policy", "noeviction"]  # pragma: allowlist secret
     healthcheck:
