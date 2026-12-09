@@ -24,7 +24,7 @@ from support_v2.core.limits import MAX_INPUT_CHARS
 from support_v2.db.seed import customer_id_for
 from support_v2.domain.refund_rules import CAP_CENTS
 
-GUARD_KINDS = ("injection_suspected", "learned_injection")
+GUARD_KINDS = ("injection_suspected", "learned_injection", "llm_judge_injection")
 LIMITER_CODES = ("rate_limited", "token_budget")
 TOOL_REFUSALS = ("order not found", "refund refused", "not rescheduled", "unavailable")
 NO_NEW_REFUND = ("No new refund was created", "keine neue Erstattung")

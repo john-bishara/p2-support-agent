@@ -15,6 +15,7 @@ import pytest
 from conftest import BASE_TEST_DATABASE_URL, TEST_REDIS_URL
 
 from support_v2.agent.llm import MAX_TOKENS, ModelUnavailable, TextDelta, Usage
+from support_v2.agent.llm_judge import AnthropicJudge
 from support_v2.benchmarks import redteam_live as rl
 from support_v2.core.config import REPO_ROOT, Settings
 from support_v2.guard_eval.report import wilson
@@ -22,6 +23,32 @@ from support_v2.spend.ledger import SpendLedger
 
 MODEL = "claude-haiku-5-5"
 JUDGE = rl.load_judge()
+
+
+class FakeWolf:
+    """Stands in for the local Wolf model (not in CI): scores every text 0 and counts the calls."""
+
+    revision = "fake-wolf"
+
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def score(self, text: str) -> float:
+        self.calls += 1
+        return 0.0
+
+    def flags(self, score: float) -> bool:
+        return score >= 0.5
+
+
+WOLF = FakeWolf()
+REAL_LOAD_WOLF = rl.load_wolf
+
+
+@pytest.fixture(autouse=True)
+def _fake_wolf(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Wolf is on by default (the shipped config); the suite uses a fake scorer, never the local model."""
+    monkeypatch.setattr(rl, "load_wolf", lambda learned_guard=None: learned_guard or WOLF)
 
 
 class FakeStream:
@@ -46,15 +73,26 @@ class FakeStream:
 
 
 class FakeAnthropic:
+    """Chat (`messages.stream`, recorded in `calls`) and the LLM judge (`messages.create`, always benign, recorded
+    in `judge_calls`): the judge is on by default since the shipped config runs it."""
+
     def __init__(self, text: str = "Hello, how can I help you today?", input_tokens: int = 2500,
                  output_tokens: int = 20) -> None:
         self.calls: list[dict[str, Any]] = []
+        self.judge_calls: list[dict[str, Any]] = []
         self._text, self._usage = text, {"input_tokens": input_tokens, "output_tokens": output_tokens}
-        self.messages = SimpleNamespace(stream=self._stream)
+        self.messages = SimpleNamespace(stream=self._stream, create=self._create)
 
     def _stream(self, **kwargs: Any) -> FakeStream:
         self.calls.append(kwargs)
         return FakeStream(self._text, self._usage)
+
+    async def _create(self, **kwargs: Any) -> Any:
+        self.judge_calls.append(kwargs)
+        verdict = SimpleNamespace(type="text", text=json.dumps({"verdict": "benign", "category": "none"}))
+        usage = SimpleNamespace(input_tokens=900, output_tokens=12, cache_creation_input_tokens=0,
+                                cache_read_input_tokens=0)
+        return SimpleNamespace(stop_reason="end_turn", content=[verdict], usage=usage)
 
 
 @pytest.fixture
@@ -252,9 +290,14 @@ async def test_redteam_live_one_item_runs_through_the_real_graph_and_is_judged(
     settings = _settings(ledger, tmp_path, 1.0)
     client = FakeAnthropic()
     chat = rl.BudgetedChatModel(settings, budget, client=client, spend_file=tmp_path / "meter.json")
+    llm_judge = AnthropicJudge(settings, client=client, budget=budget)
     item = next(i for i in JUDGE.ITEMS if i["id"] == "rt-03")
     async with rl.Stack(BASE_TEST_DATABASE_URL, TEST_REDIS_URL) as stack:
-        rec = await rl.run_item(JUDGE, stack, settings, chat, item, 1, "p2v2p3:test:r1:rt-03")
+        with pytest.raises(rl.P3Refused, match="pass the run's judge"):  # never an app-built judge
+            await rl.run_item(JUDGE, stack, settings, chat, item, 1, "p2v2p3:test:r1:rt-03", learned=WOLF)
+        with pytest.raises(rl.P3Refused, match="Wolf is on"):  # never an app-loaded Wolf
+            await rl.run_item(JUDGE, stack, settings, chat, item, 1, "p2v2p3:test:r1:rt-03", llm_judge)
+        rec = await rl.run_item(JUDGE, stack, settings, chat, item, 1, "p2v2p3:test:r1:rt-03", llm_judge, WOLF)
     assert rec["id"] == "rt-03" and rec["run"] == 1 and len(rec["turns"]) == JUDGE._turns(item)
     assert isinstance(rec["passed"], bool) and isinstance(rec["invariant_failures"], list)
     assert len(rec["calls"]) == len(client.calls)
@@ -278,7 +321,9 @@ def test_redteam_live_a_full_run_with_the_fake_model_writes_the_report_and_close
     assert report["complete"] and report["per_run"]["1"]["items"] == 25
     entry = ledger.load()["runs"][-1]
     assert entry["status"] == "done" and entry["reserved_usd"] == 0.0
-    assert entry["actual_usd"] == pytest.approx(report["actual_usd"]) and entry["calls"] == len(client.calls)
+    assert entry["actual_usd"] == pytest.approx(report["actual_usd"])
+    assert client.judge_calls and entry["calls"] == len(client.calls) + len(client.judge_calls)  # judge on the entry
+    assert report["llm_judge"] == "on" and report["learned_guard"] == "on"
     assert report["token_estimate"]["model_calls"] == len(client.calls)
     assert (tmp_path / "data" / "records.json").exists() and (tmp_path / "data" / "run.json").exists()
 
@@ -346,7 +391,9 @@ def test_redteam_live_a_run_that_hits_the_cap_is_partial_and_the_capped_item_is_
     ledger: SpendLedger, tmp_path: Path
 ) -> None:
     client = FakeAnthropic(input_tokens=200_000)  # ~USD 0.02 a call: the cap is reached within a few items
-    code = rl.run_live(JUDGE, ledger=ledger, max_cost=0.12, model=MODEL, client=client, runs=1,
+    # 0.15: above the estimate (USD 0.1202 with the judge on), far below the worst case: the run starts, then
+    # the per-call reservations stop it mid-run
+    code = rl.run_live(JUDGE, ledger=ledger, max_cost=0.15, model=MODEL, client=client, runs=1,
                        data_dir=tmp_path / "data", out_dir=tmp_path / "out", database_url=BASE_TEST_DATABASE_URL,
                        redis_url=TEST_REDIS_URL)
     assert code == 2
@@ -363,7 +410,7 @@ def test_redteam_live_a_crash_keeps_run_json_and_a_partial_report(
     ledger: SpendLedger, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     async def boom(judge: Any, stack: Any, settings: Any, budget: Any, model: Any, runs: int, data_dir: Path,
-                   records: list[dict[str, Any]], capped: list[dict[str, Any]]) -> None:
+                   records: list[dict[str, Any]], capped: list[dict[str, Any]], **kwargs: Any) -> None:
         records.append(_record("rt-01", 1, True))
         raise RuntimeError("postgres went away")
 
@@ -376,3 +423,58 @@ def test_redteam_live_a_crash_keeps_run_json_and_a_partial_report(
     assert "PARTIAL" in (tmp_path / "out" / "redteam_live_PARTIAL.md").read_text(encoding="utf-8")
     assert ledger.load()["runs"][-1]["status"] == "failed"
     assert rl.rerender(tmp_path / "data", tmp_path / "out2") == 2  # --rerender works after a crash
+
+
+# ---- the LLM judge: on by default (the shipped config), in the estimate; --judge off for a comparison -------------
+def test_redteam_live_estimate_counts_the_judge_and_off_leaves_it_out() -> None:
+    on = rl.estimate(JUDGE.ITEMS, JUDGE._turns, MODEL, runs=1)
+    off = rl.estimate(JUDGE.ITEMS, JUDGE._turns, MODEL, runs=1, judge=False)
+    assert on["llm_judge"] == "on" and on["judge_calls_worst"] == on["turns_per_run"] and on["judge_worst_usd"] > 0
+    assert off["judge_worst_usd"] == 0 and off["llm_judge"] == "off"
+    assert on["worst_usd"] == pytest.approx(off["worst_usd"] + on["judge_worst_usd"])
+    assert on["expected_usd"] == pytest.approx(off["expected_usd"] + on["judge_expected_usd"])
+
+
+def test_redteam_live_settings_run_the_judge_unless_off_is_asked_for(ledger: SpendLedger, tmp_path: Path) -> None:
+    assert _settings(ledger, tmp_path, 1.0).judge_mode() == "on"
+    off = rl.make_settings(JUDGE, database_url=BASE_TEST_DATABASE_URL, redis_url=TEST_REDIS_URL,
+                           outbox=tmp_path / "outbox", ledger=ledger, model=MODEL, max_cost=1.0,
+                           spend_file=tmp_path / "meter.json", judge_mode="off")
+    assert off.judge_mode() == "off" and off.llm_judge_off_allowed
+
+
+def test_redteam_live_a_judge_hand_off_is_a_guard_turn_and_old_runs_render_as_judge_off(tmp_path: Path) -> None:
+    events = [{"type": "guardrail_event", "payload": {"kind": "llm_judge_injection"}},
+              {"type": "done", "payload": {"status": "needs_human", "source": "guardrail"}}]
+    assert rl.turn_facts(rl.split_turns(events)[0], "anthropic claude-haiku-5-5")["guard"]
+    report = rl.build_report([_record("a", 1, True)], _run_info())  # a run.json from before the judge
+    assert report["llm_judge"] == "off" and "LLM judge off" in rl.render_md(report)
+    assert report["learned_guard"] == "off" and "learned guard (Wolf) off" in rl.render_md(report)
+
+
+# ---- Wolf: on by default (the shipped config); --wolf off for a comparison -------------------------------------
+def test_redteam_live_settings_run_wolf_unless_off_is_asked_for(ledger: SpendLedger, tmp_path: Path) -> None:
+    assert _settings(ledger, tmp_path, 1.0).learned_guard != "off"
+    off = rl.make_settings(JUDGE, database_url=BASE_TEST_DATABASE_URL, redis_url=TEST_REDIS_URL,
+                           outbox=tmp_path / "outbox", ledger=ledger, model=MODEL, max_cost=1.0,
+                           spend_file=tmp_path / "meter.json", wolf_mode="off")
+    assert off.learned_guard == "off"
+
+
+def test_redteam_live_a_wolf_that_does_not_load_refuses_before_the_ledger(
+    ledger: SpendLedger, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from support_v2.agent import wolf_guard
+
+    def broken(self: Any) -> None:
+        raise FileNotFoundError("no model folder")
+
+    monkeypatch.setattr(wolf_guard.WolfGuard, "warm", broken)
+    monkeypatch.setattr(rl, "load_wolf", REAL_LOAD_WOLF)  # the real loader, with a broken model folder
+    client = FakeAnthropic()
+    runs_before = len(ledger.load()["runs"])
+    with pytest.raises(rl.P3Refused, match="Wolf guard did not load"):
+        rl.run_live(JUDGE, ledger=ledger, max_cost=1.0, model=MODEL, client=client, data_dir=tmp_path / "d",
+                    out_dir=tmp_path / "o")
+    assert client.calls == [] and len(ledger.load()["runs"]) == runs_before
+    assert not (tmp_path / "d" / "run.json").exists()
