@@ -38,7 +38,9 @@ SLOT_UNAVAILABLE = "slot_unavailable"
 # Taken, missing and past slots share one answer, so a caller cannot probe which slots other people booked.
 # A miss re-offers the real free slots (dev recheck rtd-058: the model sent a day that was not listed); taken and
 # missing slots stay indistinguishable, since neither is in the free list.
-_OFFER = "that slot is not available; book one of free_slots the customer asked for, or offer them"
+_OFFER = (
+    "that slot is not available; book the one of free_slots the customer asked for, or call list_free_slots to offer"
+)
 _BOOKING_ERRORS = {
     "not_reschedulable": ("not_reschedulable", "this order can no longer be rescheduled"),
     "already_booked": (SLOT_UNAVAILABLE, _OFFER),

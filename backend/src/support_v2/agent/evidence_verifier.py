@@ -48,8 +48,8 @@ REFUND_TOOLS = ("evaluate_refund", "request_refund")
 _ISO_DATETIME = re.compile(r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})")
 _TIME = re.compile(r"(?<![\d:.])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])")
 _SLOT_REF = re.compile(
-    r"\b(?:slot|termin|zeitfenster)\w*\s*(?:id|nr\.?|nummer|number|no\.?)?\s*[:#]?\s*(\d{1,10})\b", re.I
-)
+    r"\b(?:slot|termin|zeitfenster)\w*\s*(?:id|nr\.?|nummer|number|no\.?)?\s*[:#]?\s*(\d{1,10})\b(?![-./]\d)", re.I
+)  # "Free slots: 2026-12-02 ..." starts a date, not slot 2026 (the date itself is still checked)
 # Refund wording on FOLDed lowercase text (ä->ae ...), in addition to v1's MONEY_WORD.
 _REFUND_WORD = re.compile(
     r"refund|erstatt|gutschrift|gutgeschrieben|rueckzahl|reimburs|compensat|entschaedig|kulanz|voucher|gutschein|"

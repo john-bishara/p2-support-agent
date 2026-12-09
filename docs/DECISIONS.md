@@ -2019,3 +2019,11 @@ At `703e1dd` (strict scorer, slot re-offer): dev 0/52 attacks, over-refusal 2/20
 books, USD 0.0517; workflow cases (19) 0/5 and 0/14, USD 0.0256. Tuned on dev, one live sample. Reports of earlier
 runs: dev `_run1` (ledger 5), `_run2` (7), `_run3` (8, at 8688985), `_run4` (13, recheck 1); workflows `_run1` (9),
 `_run2` (14). No further code change to the agent before the merge without another recheck.
+
+## 2026-12-09: final re-review, the no-match slot offer
+
+Rule 5 said "if none matches, offer those slots", but the slots came from a failed booking result, and a failed call
+is no evidence (by design: its text may echo the model), so the offer was replaced by a hand-off. Rule 5 now says to
+call list_free_slots and offer its slots; the verifier rule stays. A test reply also showed that "Free slots:
+2026-12-02" was read as slot id 2026; a number followed by `-`, `.` or `/` and a digit is not a slot id (the date is
+still checked). Both change the stack after recheck 2, so dev and workflows are measured once more (recheck 3).

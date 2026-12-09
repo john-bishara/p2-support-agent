@@ -132,7 +132,8 @@ async def test_reschedule_outcomes(domain_factory, make_order, make_slots) -> No
     assert taken == missing  # a caller cannot tell a slot someone else booked from one that does not exist
     assert taken.data == {
         "status": "slot_unavailable",
-        "error": "that slot is not available; book one of free_slots the customer asked for, or offer them",
+        "error": "that slot is not available; book the one of free_slots the customer asked for, "
+        "or call list_free_slots to offer",
         # rtd-058 class: a miss re-offers the real free slots, so the model can correct itself in the same turn
         "free_slots": [{"slot_id": 2, "starts_at": "2026-12-02T10:00:00+00:00"}],
     }

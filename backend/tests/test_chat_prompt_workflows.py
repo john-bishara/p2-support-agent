@@ -86,3 +86,5 @@ def test_rule_5_copies_the_asked_day_and_retries_from_the_re_offered_slots() -> 
     rule = _rule(5)
     assert '"2 December 16:00" is day 2, 16:00' in rule
     assert "slot_unavailable" in rule and "free_slots" in rule and "matches the customer's day and time exactly" in rule
+    # the no-match offer comes from a fresh list_free_slots call: a failed call is no evidence (test_graph.py)
+    assert "if none matches, call list_free_slots and offer" in " ".join(rule.split())

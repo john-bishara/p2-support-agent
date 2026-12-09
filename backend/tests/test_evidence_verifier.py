@@ -182,3 +182,12 @@ def test_a_slot_reply_backed_by_a_successful_booking_passes() -> None:
         {"order_id": "1044", "starts_at": "2026-12-02T16:00Z"},
     )
     assert verify_reply("Order 1044 is booked for 2026-12-02 at 16:00 UTC.", [booked]).ok
+
+
+def test_a_date_after_the_word_slots_is_not_a_slot_id() -> None:
+    """Final re-review (offering free slots): "Free slots: 2026-12-02" read 2026 as a slot id and handed over. The
+    date is still checked as a date: an unlisted one fails."""
+    listed = rec("list_free_slots", {"slots": [{"slot_id": 1, "starts_at": "2026-12-02T09:00:00+00:00"}]})
+    assert verify_reply("Free slots: 2026-12-02 09:00 UTC. Which one would you like?", [listed]).ok
+    assert not verify_reply("Free slots: 2026-12-03 09:00 UTC.", [listed]).ok
+    assert "slot" in verify_reply("Free slots: slot 7 at 09:00 UTC.", [listed]).missing

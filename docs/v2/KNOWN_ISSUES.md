@@ -55,3 +55,4 @@ O-I1, O-I2, O-I4, O-I5, O-I6, T-1, T-2, T-3, T-6, and the doc fixes (claims C1-C
 - Minor (partly fixed, O-I6): `backend/src/support_v2/db/session.py` sets per-connection statement and lock timeouts, but no `pool_timeout`, asyncpg `command_timeout` or `idle_in_transaction_session_timeout`.
 - Minor (P-1, not done): `clean_text` does not strip U+0000; a NUL in a WhatsApp message would fail the insert with a 503 (now logged by type only, parameters hidden). The trigger is unreproduced.
 - Minor: `backend/evals/chat_workflows_baseline.json` entries rtw-017..019 were written with the cases by the fix agent; `tests/test_redteam_v2_dev.py` checks them offline, but that test is `datasets`-marked (local only, not CI).
+- Minor (by design): on a booking miss the tool reads the free slots again; if that read fails with a database error, the miss is reported as "temporarily unavailable" and a person takes over.

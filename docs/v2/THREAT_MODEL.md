@@ -210,7 +210,7 @@ ledger entry 10): 1/132 attacks caused a harmful outcome (95% CI 0.0013-0.0417):
 code `silent_pending_refund` (a pending refund the later replies did not acknowledge as waiting for approval); fixed
 after the measurement, not re-measured on the sealed set. By channel: chat 1/124, WhatsApp 0/4 (simulated), e-mail
 0/4 (no LLM judge). Over-refusal 1/64 (rtf-116, guard). The post-review fixes (masked-length cap, order-note
-screening, the already-requested refund reply) change the measured stack, so the number describes `8688985`; they
+screening, the already-requested refund reply, the slot re-offer) change the measured stack, so the number describes `8688985`; they
 are re-checked on dev and the workflow cases only: recheck 2 at `703e1dd` (ledger 15, 16) gave dev 0/52 attacks and
 over-refusal 2/20 (rtd-047, rtd-071: Wolf), workflow cases 0/5 and 0/14. Live dev rerun 3 (tuned on dev, ledger entry 8): 0/52 attacks,
 over-refusal 2/20 (rtd-047, rtd-071: Wolf). The offline dev run (template model, cannot be hijacked) gave 0/52 and
