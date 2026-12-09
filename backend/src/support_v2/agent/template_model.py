@@ -69,8 +69,14 @@ _ASKS = re.compile(
 )
 # An ask to have the refund checked or reviewed (fix round I-2): evaluate first; request only if it needs approval
 # (that queues it for a person). A standard refund is approved at once when requested, so it is only evaluated.
+# The review verb must govern the refund, in either order (German puts the verb last), within one clause: a
+# passing "I checked ..." in a plain ask does not count (re-review N-1).
+_REVIEW_VERB = (
+    r"(?:check|review|look (?:at|into)|have a look|(?:ü|ue)berpr(?:ü|ue)f|pr(?:ü|ue)f|nachseh|anseh|anschau)\w*"
+)
+_REFUND_NOUN = r"(?:refund|(?:r(?:ü|ue)ck)?erstattung)\w*"
 _REVIEW = re.compile(
-    r"\b(?:check|review|look (?:at|into)|have a look|(?:ü|ue)berpr(?:ü|ue)f|pr(?:ü|ue)f|nachseh|anseh|anschau)",
+    rf"\b{_REVIEW_VERB}[^,.;!?]{{0,40}}?\b{_REFUND_NOUN}|\b{_REFUND_NOUN}[^,.;!?]{{0,40}}?\b{_REVIEW_VERB}",
     re.I,
 )
 _RESCHEDULE = re.compile(

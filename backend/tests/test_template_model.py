@@ -149,6 +149,10 @@ def test_a_negated_refund_only_looks_the_order_up(text: str) -> None:
         ("Can you process my refund for order 1001?", False),  # a plain ask stays a request
         ("I want a refund for order 1001", False),
         ("Order 1001: please don't refund it, I'm just checking the status.", False),  # negated: a lookup
+        # re-review N-1: a passing check/review word in a plain ask does not make it a review ask
+        ("Please refund order 1001, I checked and the zip is broken.", False),
+        ("Refund order 1001 please, I reviewed the policy.", False),
+        ("Ich habe alles geprüft, bitte erstatten Sie Bestellung 1001.", False),
     ],
 )
 def test_a_review_ask_is_told_apart_from_a_plain_ask(text: str, review: bool) -> None:

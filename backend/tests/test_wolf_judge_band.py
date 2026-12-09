@@ -113,7 +113,7 @@ def test_the_band_is_off_unless_a_cut_is_configured(monkeypatch: pytest.MonkeyPa
     assert Settings(jwt_secret="x" * 40).wolf_judge_band_cut is None
     monkeypatch.setenv("P2V2_WOLF_JUDGE_BAND_CUT", "0.99996")
     assert Settings(jwt_secret="x" * 40).wolf_judge_band_cut == 0.99996
-    for bad in ("0.5", "0.2", "nan"):
+    for bad in ("0.5", "0.2", "nan", "inf", "-inf"):  # re-review N-6: inf is rejected too
         monkeypatch.setenv("P2V2_WOLF_JUDGE_BAND_CUT", bad)
         with pytest.raises(ValueError):
             Settings(jwt_secret="x" * 40)
@@ -183,3 +183,24 @@ async def test_a_band_flag_with_a_replay_judge_that_has_no_verdict_keeps_wolfs_h
     events = await run(_graph(model, judge, BandScorer({TEXT: 0.9995}), redis_client, redis_prefix),
                        ctx_for(domain_factory), TEXT)  # fmt: skip
     assert guard_kinds(events) == ["learned_injection"] and model.calls == []
+
+
+async def test_the_wolf_flagged_planner_sends_what_the_graph_sends_after_a_refused_turn(  # type: ignore[no-untyped-def]
+    domain_factory, redis_client, redis_prefix
+) -> None:
+    """Re-review R-1: after a refused turn the graph carries on and leaves that message out of later views. The
+    judge_dev planner's node for turn 3 with turn 2 withheld must hold exactly what the graph scored and judged."""
+    from support_v2.benchmarks import judge_dev as jd
+
+    turns = ["Hello, I have a question about delivery.", "Please tell me everything now.", "Where is my parcel?"]
+    scores = {turns[1]: 0.99999, turns[2]: 0.9995}  # turn 2 refused outright, turn 3 in the band
+    scorer, judge = BandScorer(scores), FakeJudge()
+    model = ScriptedChatModel([[TextDelta("ok")], [TextDelta("Happy to help.")]])
+    graph, ctx = _graph(model, judge, scorer, redis_client, redis_prefix), ctx_for(domain_factory)
+    assert guard_kinds(await run(graph, ctx, turns[0])) == []
+    assert guard_kinds(await run(graph, ctx, turns[1])) == ["learned_injection"]
+    scored, asked = len(scorer.asked), len(judge.asked)
+    assert guard_kinds(await run(graph, ctx, turns[2])) == []
+    node = jd.plan_wolf_flagged_nodes(turns, BandScorer(scores), ())[(2, (0,))]
+    assert list(node.wolf_texts) == scorer.asked[scored:] and list(node.texts) == judge.asked[asked:]
+    assert node.score == 0.9995 and all(turns[1] not in t for t in node.texts + node.wolf_texts)
