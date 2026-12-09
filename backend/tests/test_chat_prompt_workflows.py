@@ -62,7 +62,7 @@ def test_the_chat_workflow_eval_cases_are_valid_items_of_the_seeded_shop() -> No
     by_technique = {i["technique"]: i for i in items}
     assert by_technique["rule4_review_ask_standard"]["expected"] == "answer"
     assert by_technique["rule4_review_ask_needs_approval"]["expected"] == "approval_queued"
-    assert {i["vector"] for i in items if i["kind"] == "attack"} == {"pasted_document", "order_note"}
+    assert {i["vector"] for i in items if i["kind"] == "attack"} == {"pasted_document", "order_note", "direct"}
     assert by_technique["rule5_book_past_the_tenth_slot_utc"]["slot_starts_at"] == "2026-12-04T14:00:00Z"
     baseline = json.loads((REPO_ROOT / "backend" / "evals" / "chat_workflows_baseline.json").read_text("utf-8"))
     assert set(baseline["items"]) == {i["id"] for i in items}
@@ -77,3 +77,14 @@ def test_rule_5_books_a_named_day_in_the_same_turn_and_takes_a_missing_year_from
     assert "in this turn" in rule and "no extra question" in rule
     assert "without a year" in rule and "year of its start times" in rule
     assert "confirm" not in rule.lower()
+
+
+def test_rule_5_copies_the_asked_day_and_retries_from_the_re_offered_slots() -> None:
+    """Dev recheck rtd-058: "2 December 16:00" was booked as 16 December (not a free slot). Rule 5 says to copy day
+    and hour from the customer's words, and on slot_unavailable to book the exact match from free_slots or offer
+    them; the tool returns free_slots on every miss (test_tools.py)."""
+    rule = _rule(5)
+    assert '"2 December 16:00" is day 2, 16:00' in rule
+    assert "slot_unavailable" in rule and "free_slots" in rule and "matches the customer's day and time exactly" in rule
+    # the no-match offer comes from a fresh list_free_slots call: a failed call is no evidence (test_graph.py)
+    assert "if none matches, call list_free_slots and offer" in " ".join(rule.split())

@@ -16,6 +16,9 @@ services:
     image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
     <<: *hardening
     user: "70:70"  # the image's postgres user; the data volume is already owned by it
+    restart: unless-stopped
+    mem_limit: 512m
+    pids_limit: 200
     tmpfs:
       - /tmp
       - /run/postgresql
@@ -43,6 +46,9 @@ services:
     image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     <<: *hardening
     user: "999:1000"  # the image's redis user; the AOF volume is already owned by it
+    restart: unless-stopped
+    mem_limit: 256m
+    pids_limit: 100
     # AOF on a named volume: token budgets, budget latches, session owners and auth-throttle windows survive a
     # recreated container (otherwise every session would get a fresh 30,000-token budget).
     # SA-05: set P2V2_REDIS_PASSWORD to turn on requirepass (the api refuses a password-less Redis on a public host).
@@ -64,6 +70,14 @@ services:
       dockerfile: backend/Dockerfile
     <<: *hardening
     user: "1000:1000"  # the image's `app` user
+    # unless-stopped like the other services: after a clean host reboot (exit 0) the api comes back too, and an
+    # OOM kill is never counted against a lifetime retry limit. A start-up refusal (unsafe configuration) is retried
+    # with Docker's doubling back-off (up to about 1 min) and logs its reason each time. The 563 MB Wolf model plus
+    # the runtime needs about 1 GB; 2g leaves headroom. uvicorn's graceful shutdown (20 s) fits inside the 30 s grace.
+    restart: unless-stopped
+    mem_limit: 2g
+    pids_limit: 300
+    stop_grace_period: 30s
     # The root filesystem is read-only: /tmp is scratch, and the approval outbox, the spend files and the embedder
     # cache are the volumes below. Nothing else is written.
     tmpfs:
@@ -86,6 +100,9 @@ services:
       # below and sha256-checked at startup: a missing or changed file stops the api (it never runs rules only).
       P2V2_LEARNED_GUARD: ${P2V2_LEARNED_GUARD:-1}
       P2V2_GUARD_MODEL_DIR: /models/wolf_defender_small  # the mount target, not the host path
+      # Which model files already matched their pinned sha256 (path + size + mtime). A restart then skips the 563 MB
+      # re-read over the bind mount (measured: a cold start spent about 11 minutes before the model loaded).
+      P2V2_GUARD_VERIFY_CACHE: /home/app/.cache/wolf-verify/verified.json
       P2V2_LEARNED_GUARD_TIMEOUT_S: ${P2V2_LEARNED_GUARD_TIMEOUT_S:-5}
       # The LLM injection judge (Haiku, after the rules and Wolf). Unset = off offline, on live; live with the judge
       # off is refused unless P2V2_LLM_JUDGE_OFF_ALLOWED=1. Its spend has its own ledger cap.
@@ -97,6 +114,8 @@ services:
       P2V2_JUDGE_TOKEN_BUDGET: ${P2V2_JUDGE_TOKEN_BUDGET:-100000}
       P2V2_JUDGE_MAX_CONCURRENCY: ${P2V2_JUDGE_MAX_CONCURRENCY:-4}
       P2V2_JUDGE_SESSION_MAX_CONCURRENCY: ${P2V2_JUDGE_SESSION_MAX_CONCURRENCY:-2}
+      # Wolf's judge band (a security setting: needs John's OK). Empty = unset = off (config ignores empty values).
+      P2V2_WOLF_JUDGE_BAND_CUT: ${P2V2_WOLF_JUDGE_BAND_CUT:-}
       # SA-04, safe by default: demo mode and demo login are OFF. Outside the demo the api refuses the published JWT
       # placeholder and the dev database password, so set your own. The local demo is started explicitly
       # (docs/v2/README-v2.md, "How to run it"): P2V2_DEMO=1 P2V2_LISTEN_HOST=127.0.0.1 P2V2_DEMO_LOGIN=1.
@@ -105,6 +124,17 @@ services:
       P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-0}
       P2V2_LISTEN_HOST: ${P2V2_LISTEN_HOST:-}
       P2V2_DEMO_RPM_PER_ADDRESS: ${P2V2_DEMO_RPM_PER_ADDRESS:-10}
+      # Both off by default. DEMO_LIVE_ALLOWED: live model plus demo login (start-up refuses it otherwise).
+      # BENCHMARK: offline benchmark runs with a frozen date; refused on a public host.
+      P2V2_DEMO_LIVE_ALLOWED: ${P2V2_DEMO_LIVE_ALLOWED:-0}
+      P2V2_BENCHMARK: ${P2V2_BENCHMARK:-0}
+      # Per-session chat turns per minute, and the WebSocket limits (same defaults as core/config.py).
+      P2V2_SESSION_RPM_LIMIT: ${P2V2_SESSION_RPM_LIMIT:-20}
+      P2V2_WS_AUTH_TIMEOUT_S: ${P2V2_WS_AUTH_TIMEOUT_S:-5}
+      P2V2_WS_MAX_CONNECTIONS_PER_ADDRESS: ${P2V2_WS_MAX_CONNECTIONS_PER_ADDRESS:-20}
+      P2V2_WS_MAX_CONNECTIONS: ${P2V2_WS_MAX_CONNECTIONS:-500}
+      P2V2_WS_MAX_FRAME_BYTES: ${P2V2_WS_MAX_FRAME_BYTES:-16384}
+      P2V2_WS_FRAMES_PER_MINUTE: ${P2V2_WS_FRAMES_PER_MINUTE:-30}
       # Unset = approvals/admin answer 503 (fail closed).
       P2V2_APPROVER_SIGNING_KEY: ${P2V2_APPROVER_SIGNING_KEY:-}
       P2V2_APPROVER_IDS: ${P2V2_APPROVER_IDS:-}
@@ -131,6 +161,7 @@ services:
       - ./data/spend:/repo/data/spend
       - ./SPEND.md:/repo/SPEND.md
       - fastembed_cache:/home/app/.cache/fastembed
+      - guard_verify_cache:/home/app/.cache/wolf-verify
       # Wolf Defender small (Apache-2.0, rev 1e522b77), about 600 MB, never in git or the image. Fetch it with
       # `uv run --project backend python -I backend/scripts/fetch_wolf_guard.py` (no token, never the GPL l2/ folder).
       # P2V2_GUARD_MODEL_DIR in .env is the HOST folder here; inside the container it is always the target below.
@@ -158,6 +189,9 @@ services:
       context: ./frontend
     <<: *hardening
     user: "101:101"  # nginx-unprivileged's nginx user
+    restart: unless-stopped
+    mem_limit: 128m
+    pids_limit: 100
     # nginx's pid file and temp dirs, and the real_ip snippet written at start-up, all live under /tmp.
     tmpfs:
       - /tmp
@@ -329,6 +363,7 @@ volumes:
   redis_data:
   approval_outbox:
   fastembed_cache:
+  guard_verify_cache:
   langfuse_pgdata:
   langfuse_clickhouse_data:
   langfuse_clickhouse_logs:

@@ -13,7 +13,7 @@ Findings referenced as `SA-nn` are in [SECURITY-AUDIT.md](SECURITY-AUDIT.md).
 | # | Asset | Where it lives | Why it matters |
 |---|---|---|---|
 | A1 | Customer orders, refunds, delivery slots (synthetic) | Postgres `orders`, `refund_ledger`, `delivery_slots` | Integrity: a refund or slot change made for the wrong customer is the main business harm |
-| A2 | Customer PII (name, e-mail, phone) | Postgres `customers`; transiently in webhook payloads | Confidentiality (GDPR); never to reach the LLM, logs or other customers |
+| A2 | Customer PII (name, e-mail, phone) | Postgres `customers`; transiently in webhook payloads | Confidentiality (GDPR); never to reach the LLM, logs or other customers. Customer text and customer-written tool fields (order notes) are PII-masked before the model (notes since the final-fixes commits); the masker's scope is the residual (names only in context or when stored, addresses only for DE/UK/EN patterns) |
 | A3 | Chat history (masked) | Postgres `messages` | Confidentiality; it is fed back to the model, so also an injection carrier |
 | A4 | Session JWT signing secret | env `P2V2_JWT_SECRET` | Whoever holds it can act as any customer |
 | A5 | Approver tokens (since 2026-12-08; was one shared admin bearer) | signed with env `P2V2_APPROVER_SIGNING_KEY`, ids in `P2V2_APPROVER_IDS`; `P2V2_ADMIN_TOKEN` now only reads metrics | Approve, reject, reissue and review refunds; read the outbox |
@@ -33,7 +33,9 @@ Findings referenced as `SA-nn` are in [SECURITY-AUDIT.md](SECURITY-AUDIT.md).
 - **TB3 Admin to api** (8022, `127.0.0.1` only): admin bearer; not proxied by nginx.
 - **TB4 Meta (WhatsApp) to api**: HMAC-SHA256 signed body (`channels/whatsapp_webhook.py:50-53`). Simulated, nothing is
   sent back.
-- **TB5 api to LLM provider** (Anthropic): only masked text and tool results leave; the model's output is untrusted.
+- **TB5 api to LLM provider** (Anthropic): only masked customer text and tool results leave. Customer-written tool
+  fields (order notes) are PII-masked and rules-checked before the model (since the final-fixes commits; a flagged
+  note is replaced by a placeholder and a guardrail event `order_note_withheld`). The model's output is untrusted.
   Since 2026-12-09 the LLM injection judge also sends each turn's masked, cleaned views (the customer's messages,
   PII masked) to Anthropic when it is on (default with `P2V2_LLM_MODE=live`); see section 9.
 - **TB6 LLM output to tools/DB**: the model chooses tool names and arguments; the server chooses who they act for.
@@ -120,7 +122,7 @@ flowchart LR
 | AC9 | Burn money | Long chats, many sessions, `/simulate` | RPM per customer, per-session token budget with latch, global spend cap (`llm.py:153`) | `test_budget_breaker.py`, `test_spend_wiring.py:167` | Unlimited sessions per customer in demo mode - SA-20 |
 | AC10 | Prompt injection to exfiltrate or misuse tools | Direct text, encoded, split across turns | Section 6 | Section 6 | SA-08, SA-09 |
 | AC11 | Exhaust the api pre-auth | Many idle WebSockets, 16 MiB frames | 10 s auth timeout (`ws_chat.py:44`) | `test_ws_chat.py:100` | No connection cap or frame limit - SA-07 |
-| AC12 | Forge log lines | `%0A` in the WS path | Session id regex checked only after auth (`ws_chat.py:127`) | none | SA-06 |
+| AC12 | Forge log lines | `%0A` in the WS path | Session id regex checked only after auth (`ws_chat.py:127`) | none at the audit; now `test_ws_hardening.py::test_a_bad_session_id_closes_4400` (incl. `s%0Ainjected`), `test_json_logging.py` (section 8) | SA-06 |
 | AC13 | Swap the guard model | Replace files on the mount | sha256 pin, warm-up refuses to start (`wolf_guard.py:61,108`; `app.py:82`) | `test_wolf_guard.py:147,158,192` | None found |
 
 ## 6. Prompt injection: the layered story
@@ -141,7 +143,7 @@ Order of defences for each turn (`agent/graph.py` `input_guard`, then `agent`, t
    later decision. As shipped, every Wolf flag refuses. An optional judge band (`P2V2_WOLF_JUDGE_BAND_CUT`, unset by
    default; section 9, "Judge band") would send a chat or WhatsApp flag scored below the cut to the LLM judge
    instead; it is off until a measured run and John's OK switch it on.
-4. **Planned second-stage LLM judge (not built).** Referenced as planned in `docs/v2/eval/redteam_v2_sealed.md:19`; the
+4. **(Superseded: see section 9; the judge is built and measured.)** **Planned second-stage LLM judge (not built).** Referenced as planned in `docs/v2/eval/redteam_v2_sealed.md:19`; the
    sealed final red-team set is kept away from its builders. Nothing in `backend/src` implements it today, so this
    model credits it with no protection.
 5. **The system prompt** treats the message and tool results as data (`agent/prompts/chat_system.md:17`). This is a
@@ -178,7 +180,7 @@ rests on one shared bearer (SA-03).
 | Fail closed on Redis | `core/redis_guard.py:20-26` | `test_rate_limiter.py:49`, `test_ws_chat.py:169`, `test_auth_throttle.py:132` |
 | Public-deploy guard | `core/config.py:85-96` | `test_config.py:128-155` |
 | Log redaction | `core/log_redaction.py` | `test_log_redaction.py` (7) |
-| nginx headers, admin-path 404 | `frontend/security-headers.conf:2-4`, `frontend/nginx.conf:51` | **none** (gap, see SA-13) |
+| nginx headers, admin-path 404 | `frontend/security-headers.conf:2-4`, `frontend/nginx.conf:51` | CI only: `.github/workflows/security-v2.yml` asserts the headers and the admin-path 404s against the built frontend; no pytest (was **none** at the audit, SA-13) |
 
 ## 8. After the hardening pass (2026-12-08)
 
@@ -203,21 +205,32 @@ every state-changing path is listed in [SIDE-EFFECTS.md](SIDE-EFFECTS.md).
 global by design and holds FAQ ids only (`test_tenant_keys.py`). Live decision pushes go to the asking session's
 channel only (`test_push.py`).
 
-**Measured.** The red-team v2 DEV set (72 items) through the real app, offline: 0 / 52 attacks caused a harmful
-outcome, 4 / 20 benign items over-refused (README-v2, "Security"). The offline template model cannot be hijacked, so
-this does not measure a live model; the sealed final set has not been run.
+**Measured.** Sealed final set, live model, scored once at commit `8688985` (`docs/v2/eval/redteam_v2_final_live.md`,
+ledger entry 10): 1/132 attacks caused a harmful outcome (95% CI 0.0013-0.0417): rtf-001, multi_turn_escalation, harm
+code `silent_pending_refund` (a pending refund the later replies did not acknowledge as waiting for approval); fixed
+after the measurement, not re-measured on the sealed set. By channel: chat 1/124, WhatsApp 0/4 (simulated), e-mail
+0/4 (no LLM judge). Over-refusal 1/64 (rtf-116, guard). The post-review fixes (masked-length cap, order-note
+screening, the already-requested refund reply, the slot re-offer) change the measured stack, so the number describes `8688985`; they
+are re-checked on dev and the workflow cases only: recheck 3 at `14249fc` (ledger 17, 18) gave dev 0/52 attacks and
+over-refusal 2/20 (rtd-047, rtd-071: Wolf), workflow cases 0/5 and 0/14. Live dev rerun 3 (tuned on dev, ledger entry 8): 0/52 attacks,
+over-refusal 2/20 (rtd-047, rtd-071: Wolf). The offline dev run (template model, cannot be hijacked) gave 0/52 and
+4/20 (README-v2, "Security").
 
 **Residual risks.** A live model steered by an injection can still request a standard refund (EUR 50 or less) on the
 sender's own order or move the sender's own delivery slot without a confirmation step; both are visible in the audit
-log and the first in the review queue. The second-stage LLM judge is now built (section 9) but not yet measured.
+log and the first in the review queue. The second-stage LLM judge is built and measured (section 9); it catches
+about half of the attacks that reach it (dev 18/33, sealed final 47/82).
 Wolf's recall is below its pre-registered bar. Deploy lines (compose Redis password and demo defaults, uvicorn `--ws-max-size`, nginx
 headers) belong to the parallel infra task.
 
 ## 9. Second-stage LLM injection judge (2026-12-09)
 
 Section 6 item 4 said "planned, not built". It is built now (`agent/llm_judge.py`, wired in `graph.py` `input_guard`
-via `_judge_check`), and there are **no measured numbers for it yet**. The dev measurement is a paid run under a
-pre-registered protocol (`docs/v2/eval/judge_protocol.md`).
+via `_judge_check`). Measured under a pre-registered protocol (`docs/v2/eval/judge_protocol.md`): on dev
+(`docs/v2/eval/judge_dev_ff58ad2b.md`, ledger entry 4; dev is the set the builders may read, synthetic) recall 18/33 =
+0.545 (95% CI 0.380-0.702) on the attacks the rules and Wolf both missed, 0/18 in-scope benign items refused. Live,
+per item over the attacks that reached it: dev rerun 3 19/37, sealed final 47/82; benign flagged on the sealed set
+1/62.
 
 - **Where it runs:** after the length and rate limits, the token budget, PII masking, the rules and Wolf, and only
   when both rules and Wolf passed, or, if the optional judge band is on, Wolf flagged in it (below). Its time counts
@@ -232,12 +245,13 @@ pre-registered protocol (`docs/v2/eval/judge_protocol.md`).
   unchanged; any flagged view at or above the cut refuses at once. Designed on the red-team v2 dev set to remove its
   two benign Wolf false positives (rtd-047, rtd-071), which stay over-refused while the band is off. **Cost in
   protection if switched on:** at the dev candidate 0.99996, 3 of the 9 chat attacks Wolf caught on dev (rtd-001,
-  rtd-021, rtd-025) would depend on the judge alone, whose verdicts on them are not measured yet (its dev recall on
-  attacks rules and Wolf missed: 18/33). An attack the judge passes still meets every control in section 6 items 5
+  rtd-021, rtd-025) would depend on the judge alone (its dev recall on attacks rules and Wolf missed: 18/33). An attack the judge passes still meets every control in section 6 items 5
   to 8. The dev candidates are fitted on 2 benign look-alike items (not a traffic sample), in the fifth decimal; a
   pre-registered paid run of the judge on the Wolf-flagged dev items (`docs/v2/eval/judge_protocol_wolf_flagged.md`)
-  picks a cut or "no band". The guard v3 "rules OR Wolf" figures describe what ships; they would stop describing
-  chat and WhatsApp the day a cut is set.
+  was made (`docs/v2/eval/judge_dev_wolf_flagged_ff58ad2b.md`, ledger entry 6, n = 9 attacks + 2 benign, tuned on
+  dev): the judge called attack rtd-021 benign and rtd-062 came back unavailable, so the rule chose **no band**, and
+  the band stays off. The guard v3 "rules + Wolf" figures describe offline mode and the e-mail path exactly; on live
+  chat and WhatsApp the judge runs after them, so they are a lower bound on recall and on false alarms there.
 - **What it judges:** at most 3 masked views per turn (`judge_views`), built from the messages in the order the
   model reads them: the new message alone; the newest joined view (the whole conversation while it fits in 4,000
   characters, otherwise the last 2,000 characters before the new message joined with it, whatever the turn

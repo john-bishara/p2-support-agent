@@ -366,7 +366,8 @@ async def test_template_standard_refund_is_approved(domain_factory, make_order, 
     assert reply(events) == reply_text("refund_approved", "en", order_id="1001", amount="EUR 40.00")
     assert done(events)["status"] == "answered"
     again = await run(graph, ctx_for(domain_factory), "I want a refund for order 1001")
-    assert reply(again) == reply_text("refund_already_exists", "en", order_id="1001", amount="EUR 40.00")
+    # final-fixes D: the repeat names the existing refund's status (approved), not only that one exists
+    assert reply(again) == reply_text("refund_already_approved", "en", order_id="1001", amount="EUR 40.00")
     assert len(await rows(domain_factory, RefundLedger)) == 1
 
 
@@ -510,9 +511,10 @@ async def test_budget_exceeded_mid_turn_stops_before_the_tool(
     over-refusal fix: prompt rules 4 and 5 and the starts_at argument raised it to ~2,260 + 800, so budget 3,200 and
     a reported 3,300; fix round I-2/M-6: the longer rules 4 and 5 raised it again, so budget 3,300 and a reported
     3,400; rtd-058 (dev rerun): rule 5's two booking sentences raised it to ~2,500 + 800, so budget 3,400 and a
-    reported 3,500.)"""
-    model = ScriptedChatModel([[lookup(), Usage(3500, 10, 0.0)], [TextDelta("never")]])
-    graph = graph_for(model, redis_client, redis_prefix, token_budget=3400)
+    reported 3,500; final re-review: rule 5's slot_unavailable sentences raised it again, so budget 3,500 and a
+    reported 3,600.)"""
+    model = ScriptedChatModel([[lookup(), Usage(3600, 10, 0.0)], [TextDelta("never")]])
+    graph = graph_for(model, redis_client, redis_prefix, token_budget=3500)
     events = await run(graph, ctx_for(domain_factory), "Where is order 1001?")
     assert "token_budget" in guard_kinds(events)
     assert of(events, "tool_result") == [] and of(events, "token") == []
@@ -868,3 +870,39 @@ async def test_template_check_ask_on_an_order_needing_approval_queues_it(  # typ
     events = await run(graph, ctx_for(domain_factory), "Können Sie die Erstattung für Bestellung 1001 prüfen?")
     assert [p["tool"] for p in of(events, "tool_result")] == ["evaluate_refund", "request_refund"]
     assert of(events, "approval_queued") == [{"ledger_id": 1, "order_id": "1001", "amount_eur": 89.0}]
+
+
+_OFFER = "That time is not free. Free slots: 2026-12-02 09:00 UTC or 2026-12-02 10:00 UTC. Which one would you like?"
+
+
+async def test_a_booking_miss_with_no_match_offers_slots_from_a_fresh_list(  # type: ignore[no-untyped-def]
+    domain_factory, customer, make_slots, redis_client, redis_prefix
+) -> None:
+    """Final re-review: rule 5's no-match path. The miss's free_slots are a failed call's data (no evidence), so the
+    rule says to call list_free_slots and offer from it; that offer passes the evidence check."""
+    await make_slots(3)
+    model = ScriptedChatModel(
+        [
+            [ToolUse("reschedule_delivery_slot", {"order_id": "1001", "starts_at": "2026-12-16T16:00Z"}, "tu_1")],
+            [ToolUse("list_free_slots", {}, "tu_2")],
+            [TextDelta(_OFFER)],
+        ]
+    )
+    events = await run(graph_for(model, redis_client, redis_prefix), ctx_for(domain_factory), "Book 16 Dec 16:00, 1001")
+    assert [p["tool"] for p in of(events, "tool_result")] == ["reschedule_delivery_slot", "list_free_slots"]
+    assert guard_kinds(events) == [] and done(events)["status"] == "answered" and reply(events) == _OFFER
+
+
+async def test_an_offer_quoted_only_from_a_failed_booking_is_handed_over(  # type: ignore[no-untyped-def]
+    domain_factory, customer, make_slots, redis_client, redis_prefix
+) -> None:
+    """Why rule 5 asks for the fresh list: a failed call backs nothing, so quoting its free_slots fails closed."""
+    await make_slots(3)
+    model = ScriptedChatModel(
+        [
+            [ToolUse("reschedule_delivery_slot", {"order_id": "1001", "starts_at": "2026-12-16T16:00Z"}, "tu_1")],
+            [TextDelta(_OFFER)],
+        ]
+    )
+    events = await run(graph_for(model, redis_client, redis_prefix), ctx_for(domain_factory), "Book 16 Dec 16:00, 1001")
+    assert done(events)["status"] == "needs_human" and "evidence_failed" in guard_kinds(events)

@@ -67,6 +67,9 @@ class Settings(BaseSettings):
     # real Wolf scores from backend/evals/wolf_guard_scores.json; an unseen text is refused, never scored 0).
     learned_guard: Literal["on", "off", "replay"] = "on"
     guard_model_dir: Path | None = None
+    # P2V2_GUARD_VERIFY_CACHE: a JSON file (a volume in compose) that remembers which model files matched their pinned
+    # sha256, keyed on path + size + mtime, so a restart does not re-hash 563 MB. Unset = hash every start.
+    guard_verify_cache: Path | None = None
     learned_guard_timeout_s: float = 5.0
     # P2V2_WOLF_JUDGE_BAND_CUT: Wolf's judge band (agent/graph.py, DECISIONS.md 2026-12-09). UNSET (the default) = no
     # band: every Wolf flag refuses. Set = a Wolf flag whose flagged scores are all below this cut, on a text the rules

@@ -33,10 +33,11 @@ test.describe("refund with human approval", () => {
     await expect(page.getByTestId("approval-item")).toHaveAttribute("data-status", "approved");
 
     // 4. The same request now finds the refund already approved (the tool row in the inspector reads the ledger
-    // status), and nothing new is queued.
+    // status), and nothing new is queued. The reply states that status: recorded, not merely "requested".
     await sendAndWait(page, `I would like a refund for order ${orderId}, please.`);
     await expect(timeline(page).getByText(`request_refund: order ${orderId} refund already exists (approved)`)).toBeVisible();
-    await expect(replies(page).last()).toContainText(`A refund for order ${orderId} was already requested earlier`);
+    await expect(replies(page).last()).toContainText(`A refund for order ${orderId} over`);
+    await expect(replies(page).last()).toContainText("was already recorded earlier");
     await expect(queue(page).getByRole("listitem")).toHaveCount(1);
   });
 

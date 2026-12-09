@@ -8,6 +8,8 @@
   customer id, the sender as a keyed HMAC (`sender_id`, SA-11) and the text PII-masked (names of that customer
   included): never the phone number or the raw text. Unknown sender, non-text message or a too-long text get a fixed
   reply and no graph run. The reply is stored on the event (masked), never sent.
+- Storing fails closed: a database error, or the customer's name not readable for the masker, gives 503 (nothing is
+  stored unmasked; Meta delivers again), and the log holds the exception type only (its text holds the SQL parameters).
 - Session: one per sender per UTC day of receipt (`session_id_for`, a keyed HMAC). A retried delivery replaces its own
   stored turn (messages.turn_ref), so the history never holds a message twice.
 - `POST /api/v1/webhooks/whatsapp/simulate` (P2V2_DEMO_LOGIN=1 only): the demo UI's simulator; it builds the message
@@ -27,18 +29,19 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, 
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from support_v2.agent.replies import error_text, guess_lang, reply_text
 from support_v2.api.deps import limit_demo_address
 from support_v2.channels.retry_worker import HandlerResult, attempt, register
-from support_v2.channels.turns import ChannelDeps, customer_names, run_channel_turn
+from support_v2.channels.turns import ChannelDeps, NamesUnavailable, customer_names, run_channel_turn
 from support_v2.core.config import Settings
 from support_v2.core.limits import MAX_INPUT_CHARS
 from support_v2.core.pii_masker import mask_text
 from support_v2.core.text_normalize import clean_text
 from support_v2.db.models import Customer, WebhookEvent
-from support_v2.domain.tx import SessionFactory, run_in_transaction
+from support_v2.domain.tx import DatabaseBusyError, OutcomeUnknownError, SessionFactory, run_in_transaction
 
 router = APIRouter(prefix="/api/v1/webhooks/whatsapp", tags=["whatsapp (simulated)"])
 log = logging.getLogger("support_v2.whatsapp")
@@ -47,6 +50,9 @@ CHANNEL = "whatsapp"
 SIGNATURE_PREFIX = "sha256="
 MAX_BODY_BYTES = 256 * 1024
 MAX_EXTERNAL_ID = 128  # webhook_events.external_id
+# Storing failed: nothing was stored (or the outcome is unknown), so 503 and Meta delivers again. A DB error's text
+# holds the SQL parameters (the sender's digits), so only its type is logged.
+_STORE_ERRORS = (SQLAlchemyError, DatabaseBusyError, OutcomeUnknownError, NamesUnavailable, OSError)
 
 
 def signature_for(raw_body: bytes, secret: str) -> str:
@@ -199,6 +205,14 @@ def _deps(request: Request) -> ChannelDeps:
     return deps
 
 
+async def _store_or_503(deps: ChannelDeps, messages: list[dict[str, Any]]) -> list[int]:
+    try:
+        return await store_messages(deps.session_factory, messages, whatsapp_key(deps.settings))
+    except _STORE_ERRORS as exc:
+        log.error("whatsapp messages not stored: %s", type(exc).__name__)
+        raise HTTPException(503, "temporarily unavailable, try again later") from None
+
+
 async def _read_body(request: Request) -> bytes:
     body = b""
     async for chunk in request.stream():
@@ -226,7 +240,7 @@ async def receive(
     except ValueError:
         raise HTTPException(400, "body is not JSON") from None
     messages = parse_messages(payload)
-    new_ids = await store_messages(deps.session_factory, messages, whatsapp_key(deps.settings))
+    new_ids = await _store_or_503(deps, messages)
     if new_ids:
         background.add_task(process_new, deps, new_ids)
     duplicates = len(messages) - len(new_ids)
@@ -249,11 +263,7 @@ async def simulate(
     if phone is None:
         raise HTTPException(404, "unknown demo customer or no phone on file")
     wamid = "wamid.sim-" + secrets.token_hex(8)
-    [event_id] = await store_messages(
-        deps.session_factory,
-        [{"id": wamid, "from": digits(phone), "type": "text", "text": message.text}],
-        whatsapp_key(deps.settings),
-    )
+    [event_id] = await _store_or_503(deps, [{"id": wamid, "from": digits(phone), "type": "text", "text": message.text}])
     status = await attempt(deps, event_id)
     reply = await _reply_of(deps.session_factory, event_id)
     return {"simulated": True, "event_id": event_id, "status": status, "reply": reply}

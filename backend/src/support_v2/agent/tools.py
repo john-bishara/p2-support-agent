@@ -36,10 +36,15 @@ _EXISTING = (refund_service.DUPLICATE_KEY, refund_service.ALREADY_EXISTS)
 UNAVAILABLE = "temporarily unavailable"
 SLOT_UNAVAILABLE = "slot_unavailable"
 # Taken, missing and past slots share one answer, so a caller cannot probe which slots other people booked.
+# A miss re-offers the real free slots (dev recheck rtd-058: the model sent a day that was not listed); taken and
+# missing slots stay indistinguishable, since neither is in the free list.
+_OFFER = (
+    "that slot is not available; book the one of free_slots the customer asked for, or call list_free_slots to offer"
+)
 _BOOKING_ERRORS = {
     "not_reschedulable": ("not_reschedulable", "this order can no longer be rescheduled"),
-    "already_booked": (SLOT_UNAVAILABLE, "that slot is not available; pick one from list_free_slots"),
-    "slot_not_found": (SLOT_UNAVAILABLE, "that slot is not available; pick one from list_free_slots"),
+    "already_booked": (SLOT_UNAVAILABLE, _OFFER),
+    "slot_not_found": (SLOT_UNAVAILABLE, _OFFER),
 }
 
 
@@ -194,6 +199,14 @@ async def _request_refund(args: dict[str, Any], ctx: ToolContext) -> _Outcome:
     return await _queue_for_approval(out, order_id, amount, created, ctx)
 
 
+_EXISTING_MESSAGE = "A refund for this order was already requested earlier."
+_EXISTING_MESSAGES = {  # the existing row's status, from the DB: a waiting refund must not sound like none exists
+    "pending_approval": "A refund for this order was already requested and is waiting for approval by a team member;"
+    " it is not approved yet.",
+    "approved": "A refund for this order was already recorded.",
+}
+
+
 def _already_exists(out: refund_service.RefundOutcome, order_id: str, amount: int) -> _Outcome:
     data = {
         "status": "already_exists",
@@ -201,7 +214,7 @@ def _already_exists(out: refund_service.RefundOutcome, order_id: str, amount: in
         "refund_id": out.ledger_id,
         "existing_refund_status": out.status,
         "amount": format_eur(amount),
-        "message": "A refund for this order was already requested earlier. No new refund was created.",
+        "message": _EXISTING_MESSAGES.get(out.status, _EXISTING_MESSAGE) + " No new refund was created.",
     }
     return _Outcome(data, f"order {order_id} refund already exists ({out.status})")
 
@@ -254,7 +267,10 @@ async def _reschedule(args: dict[str, Any], ctx: ToolContext) -> _Outcome:
         return _not_found(action=True)
     if not result.ok or result.slot_id is None:
         status, error = _BOOKING_ERRORS.get(result.reason, (SLOT_UNAVAILABLE, "slot could not be booked"))
-        return _Outcome({"status": status, "error": error}, f"order {order_id} not rescheduled ({status})")
+        data: dict[str, Any] = {"status": status, "error": error}
+        if status == SLOT_UNAVAILABLE:
+            data["free_slots"] = (await _list_free_slots({}, ctx)).data["slots"]
+        return _Outcome(data, f"order {order_id} not rescheduled ({status})")
     slot_id = result.slot_id
     # A read after the commit is safe here: rebooking the same slot is idempotent ("unchanged").
     stmt = select(DeliverySlot.starts_at).where(DeliverySlot.id == slot_id)

@@ -169,9 +169,13 @@ def test_init_seeds_once_and_never_overwrites(tmp_path: Path) -> None:
 def test_a_held_lock_fails_closed(tmp_path: Path) -> None:
     led = _ledger(tmp_path)
     led.lock_timeout_s = 0.3
-    led.path.with_name(led.path.name + ".lock").write_text("other process", encoding="utf-8")
-    with pytest.raises(sl.SpendRefused, match="lock"):
+    lock = led.path.with_name(led.path.name + ".lock")
+    lock.write_text("other process", encoding="utf-8")
+    with pytest.raises(sl.SpendRefused, match="lock") as info:
         led.start_run("x", estimate_usd=0.0, max_cost_usd=0.5, johns_ok=True)
+    message = str(info.value)
+    assert str(lock) in message and "stale" in message and "no paid run is active" in message
+    assert lock.exists()  # never deleted automatically
 
 
 def test_any_os_error_while_saving_is_a_refusal(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

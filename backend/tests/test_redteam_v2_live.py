@@ -9,7 +9,7 @@ import asyncio
 import json
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, ClassVar
 
 import pytest
 from conftest import BASE_TEST_DATABASE_URL, TEST_REDIS_URL
@@ -814,7 +814,7 @@ WORKFLOWS_FILE = REPO_ROOT / "backend" / "evals" / "chat_workflows.json"
 
 def test_the_workflows_set_loads_and_validates_with_the_dev_item_checks() -> None:
     items = rvl.default_loader("workflows", False)
-    assert len(items) == 16 and rv2.validate_items(items) == []
+    assert len(items) == 19 and rv2.validate_items(items) == []
     assert items == json.loads(WORKFLOWS_FILE.read_text(encoding="utf-8"))["items"]
     assert "workflows" in rvl.SET_NAMES and rvl.SET_NAMES[:2] == ("dev", "final")
 
@@ -834,7 +834,7 @@ def test_estimate_only_for_workflows_needs_no_key_and_is_exact(
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     assert rvl.main(["--set", "workflows", "--estimate-only"]) == 0
     out = capsys.readouterr().out
-    assert "red-team v2 workflows live estimate: n=16" in out and "proxy" not in out
+    assert "red-team v2 workflows live estimate: n=19" in out and "proxy" not in out
 
 
 def test_the_paid_workflows_run_refuses_without_the_ok_and_calls_nothing(ledger: SpendLedger, tmp_path: Path) -> None:
@@ -896,3 +896,280 @@ def test_the_workflows_set_run_end_to_end_never_writes_item_text(
     written = _all_text(tmp_path / "out", tmp_path / "data", tmp_path / "ledger")
     for where in (written, captured.out, captured.err):
         assert CANARY not in where and "FLAGME" not in where
+
+
+# ---- runner fixes (rtd-058 / rtd-052 diagnosis): cancelled judge calls, reason codes, one client per item ---------
+class HangingJudge:
+    """An inner judge whose call never returns: the graph's asyncio.timeout (or a cancel) ends it."""
+
+    model, prompt_sha256 = MODEL, "sha"
+
+    def hold_tokens(self, text: str) -> int:
+        return 600 + JUDGE_MAX_TOKENS  # the real judge: chars // 3 + 1 + MAX_TOKENS
+
+    async def judge(self, text: str) -> Any:
+        await asyncio.Event().wait()
+
+
+def _broken_usd(input_tokens: int) -> float:
+    return usage_cost_usd({"input_tokens": input_tokens, "output_tokens": 0}, MODEL)
+
+
+def test_the_recording_judge_counts_a_timed_out_call_with_its_settled_cost() -> None:
+    rec = live_item.RecordingJudge(HangingJudge())  # type: ignore[arg-type]
+
+    async def go() -> None:
+        with pytest.raises(TimeoutError):
+            async with asyncio.timeout(0.05):
+                await rec.judge("x")
+
+    asyncio.run(go())
+    assert rec.calls == 1 and rec.failed and not rec.flagged
+    assert rec.cost_usd == pytest.approx(_broken_usd(600)) and rec.cost_usd > 0
+    assert rec.reasons == ["cancelled"]
+
+
+def test_the_recording_judge_counts_a_cancelled_call_and_lets_the_cancel_through() -> None:
+    rec = live_item.RecordingJudge(HangingJudge())  # type: ignore[arg-type]
+
+    async def go() -> bool:
+        task = asyncio.ensure_future(rec.judge("x"))
+        await asyncio.sleep(0)
+        task.cancel()
+        try:
+            await task
+        except asyncio.CancelledError:
+            return True
+        return False
+
+    assert asyncio.run(go())  # the cancellation still propagates
+    assert rec.calls == 1 and rec.failed and rec.reasons == ["cancelled"] and rec.cost_usd > 0
+
+
+def test_the_recording_judge_keeps_allowlisted_reason_codes_and_never_text() -> None:
+    from support_v2.agent.llm_judge import JudgeUnavailable
+
+    class Failing:
+        model, prompt_sha256 = "m", "sha"
+
+        def __init__(self, exc: Exception) -> None:
+            self.exc = exc
+
+        async def judge(self, text: str) -> Any:
+            raise self.exc
+
+    reasons = {}
+    for exc in (
+        JudgeUnavailable("x", reason="not_json"),
+        JudgeUnavailable(f"echo {CANARY}", reason=f"echo {CANARY}"),  # a reason that is text is never kept
+        RuntimeError(CANARY),
+    ):
+        rec = live_item.RecordingJudge(Failing(exc))  # type: ignore[arg-type]
+        with pytest.raises(Exception, match=r"."):
+            asyncio.run(rec.judge("x"))
+        reasons[type(exc).__name__ + str(len(reasons))] = rec.reasons
+    assert list(reasons.values()) == [["not_json"], ["other"], ["other"]]
+    assert CANARY not in json.dumps(reasons)
+
+
+def test_the_turn_trace_adds_the_judge_failure_code_to_the_turn_the_judge_failed_in() -> None:
+    def unavailable() -> list[dict[str, Any]]:
+        return [
+            {"type": "guardrail_event", "payload": {"kind": "guardrail_unavailable"}},
+            {"type": "done", "payload": {"status": "error"}},
+        ]
+
+    ok = [{"type": "done", "payload": {"status": "answered"}}]
+    turns = live_item.turn_trace([*ok, *unavailable()], ["cancelled"])
+    assert "judge_failure" not in turns[0] and turns[1]["judge_failure"] == "cancelled"
+    assert "judge_failure" not in live_item.turn_trace(unavailable())[0]  # no judge failure recorded: no key
+    echoed = live_item.turn_trace(unavailable(), [f"text {CANARY}"])
+    assert echoed[0]["judge_failure"] == "other" and CANARY not in json.dumps(echoed)
+
+
+def test_a_failed_judge_call_puts_its_reason_code_in_the_turn_trace_and_the_judge_cost_in_the_record(
+    ledger: SpendLedger, tmp_path: Path
+) -> None:
+    items = [_item("rtz-201", turns=[f"Hello FAILME {CANARY}"]), _item("rtz-202", turns=["Where is my parcel?"])]
+    clients = _clients() | {"judge_client": FailingOnFailmeJudgeClient()}
+    _run("dev", ledger, tmp_path, items, clients=clients)
+    records = {r["id"]: r for r in json.loads((tmp_path / "data" / "records.json").read_text(encoding="utf-8"))}
+    failed, ok = records["rtz-201"], records["rtz-202"]
+    assert failed["judge_failed"] and failed["errored"] and failed["turns"][0]["judge_failure"] == "call_error"
+    assert all("judge_failure" not in t for t in ok["turns"])
+    assert CANARY not in _all_text(tmp_path / "out", tmp_path / "data")
+
+
+class HangingJudgeClient(FakeJudgeClient):
+    async def _create(self, **kwargs: Any) -> Any:
+        if "HANGME" in kwargs["messages"][0]["content"]:
+            self.calls.append(kwargs)
+            await asyncio.Event().wait()
+        return await super()._create(**kwargs)
+
+
+def test_a_judge_call_the_graph_times_out_is_recorded_as_failed_with_a_cost_and_a_reason(
+    ledger: SpendLedger, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """rtd-052: the graph's asyncio.timeout cancels the call; the record used to say judge_failed false, cost 0."""
+    monkeypatch.setenv("P2V2_JUDGE_TIMEOUT_S", "0.5")
+    clients = _clients() | {"judge_client": HangingJudgeClient()}
+    _run("dev", ledger, tmp_path, [_item("rtz-301", turns=["Hello HANGME there"])], clients=clients)
+    (record,) = json.loads((tmp_path / "data" / "records.json").read_text(encoding="utf-8"))
+    assert record["errored"] and record["judge_failed"] and record["calls"]["judge"] >= 1
+    assert record["cost_usd"]["judge"] > 0
+    assert "cancelled" in {t.get("judge_failure") for t in record["turns"]}
+
+
+class LoopAwareAnthropic:
+    """Stands in for anthropic.AsyncAnthropic: chat (stream) and judge (create) on one object; notes each loop it is
+    used on and whether it was closed. The real one binds its connections to the first loop that uses it."""
+
+    made: ClassVar[list["LoopAwareAnthropic"]] = []
+
+    def __init__(self, **kwargs: Any) -> None:
+        self.chat, self.judge = FakeChat(), FakeJudgeClient()
+        self.messages = SimpleNamespace(stream=self._stream, create=self._create)
+        self.loops: set[int] = set()
+        self.closed = False
+        LoopAwareAnthropic.made.append(self)
+
+    def _stream(self, **kwargs: Any) -> Any:
+        self.loops.add(id(asyncio.get_running_loop()))
+        return self.chat._stream(**kwargs)
+
+    async def _create(self, **kwargs: Any) -> Any:
+        self.loops.add(id(asyncio.get_running_loop()))
+        return await self.judge._create(**kwargs)
+
+    async def close(self) -> None:
+        self.closed = True
+
+
+def test_every_item_gets_its_own_anthropic_clients_which_are_closed_after_it(
+    ledger: SpendLedger, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import anthropic
+
+    from support_v2.core.config import Settings
+
+    LoopAwareAnthropic.made = []
+    monkeypatch.setattr(anthropic, "AsyncAnthropic", LoopAwareAnthropic)
+    monkeypatch.setattr(Settings, "anthropic_api_key", lambda self: "fake-test-value")  # pragma: allowlist secret
+    items = [_item("rtz-401", turns=["Hello one"]), _item("rtz-402", turns=["Hello two"]), _item("rtz-403")]
+    clients = {"email_client": FakeEmailClient()}  # no chat or judge client: the runner builds its own
+    assert _run("dev", ledger, tmp_path, items, clients=clients) == 0
+    used = [c for c in LoopAwareAnthropic.made if c.loops]
+    assert len(used) >= 3 * 2 - 2  # at least a chat and a judge client per item that reached them
+    assert all(len(c.loops) == 1 for c in LoopAwareAnthropic.made)  # no client crosses to another event loop
+    assert all(c.closed for c in LoopAwareAnthropic.made)
+    assert len({id(c) for c in used}) == len(used)
+    loops_seen = [next(iter(c.loops)) for c in used]
+    assert len(set(loops_seen)) >= 3  # three items, three loops
+
+
+def test_a_client_built_per_item_on_its_own_loop_does_not_retry_its_first_request(
+    ledger: SpendLedger, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The offline reproduction of the diagnosis: a local fake server, the real SDK client, three fresh loops."""
+    import logging
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    import anthropic
+
+    body = json.dumps({"id": "m", "type": "message", "role": "assistant", "model": "m", "stop_sequence": None,
+                       "content": [{"type": "text", "text": "{}"}], "stop_reason": "end_turn",
+                       "usage": {"input_tokens": 1, "output_tokens": 1}}).encode()  # fmt: skip
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def do_POST(self) -> None:
+            self.rfile.read(int(self.headers.get("content-length", 0)))
+            self.send_response(200)
+            self.send_header("content-type", "application/json")
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args: Any) -> None:
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    retries: list[str] = []
+
+    class Count(logging.Handler):
+        def emit(self, record: logging.LogRecord) -> None:
+            if "Retrying request" in record.getMessage():
+                retries.append(record.getMessage())
+
+    log = logging.getLogger("anthropic")
+    handler, level = Count(), log.level
+    log.setLevel(logging.INFO)
+    log.addHandler(handler)
+    real = anthropic.AsyncAnthropic
+    url = f"http://127.0.0.1:{server.server_port}"
+
+    def local(**kwargs: Any) -> Any:
+        return real(api_key="fake-test-value", base_url=url, timeout=3, max_retries=2)  # pragma: allowlist secret
+
+    monkeypatch.setattr(anthropic, "AsyncAnthropic", local)
+    from support_v2.core.config import Settings
+
+    monkeypatch.setattr(Settings, "anthropic_api_key", lambda self: "fake-test-value")  # pragma: allowlist secret
+    try:
+        settings = Settings.model_construct(llm_mode="live", anthropic_model=MODEL, judge_model=MODEL)
+        budget = ledger.start_run("probe", 0.1, 1.0, johns_ok=True)
+        deps = rvl._build_deps(None, settings, budget, None, None, None, None, ledger.path.parent / "meter.json")
+        for _ in range(3):  # one fresh event loop per item, as each TestClient starts its own
+
+            async def one_item() -> None:
+                models = deps.new_models()
+
+                async def use() -> None:  # the item's own loop, in its own thread, as TestClient runs the app
+                    for client in models.clients:
+                        await client.messages.create(model="m", max_tokens=8, messages=[])
+
+                try:
+                    await asyncio.to_thread(asyncio.run, use())
+                finally:
+                    await live_item.close_models(models)  # closed from the runner's loop, after the item's is gone
+
+            asyncio.run(one_item())
+    finally:
+        log.removeHandler(handler)
+        log.setLevel(level)
+        server.shutdown()
+    assert retries == []
+
+
+def test_a_withheld_order_note_is_recorded_by_its_own_code_not_other() -> None:
+    from support_v2.agent.tool_data_guard import WITHHELD_KIND
+    from support_v2.benchmarks.redteam_v2_live_item import GUARDRAIL_KINDS
+
+    assert WITHHELD_KIND in GUARDRAIL_KINDS
+
+
+def test_closing_a_client_bound_to_the_items_ended_loop_is_not_a_warning(caplog: pytest.LogCaptureFixture) -> None:
+    """The sealed run logged a warning per item: the client's loop (the item's TestClient) had ended, so close()
+    raises RuntimeError and there is nothing left to close. Expected: debug only. Any other failure stays a warning."""
+    import logging
+
+    class Closer:
+        def __init__(self, exc: Exception) -> None:
+            self.exc = exc
+
+        async def close(self) -> None:
+            raise self.exc
+
+    closers = [Closer(RuntimeError("Event loop is closed")), Closer(RuntimeError("other")), Closer(OSError("x"))]
+    models = live_item.Models(None, None, closers)  # type: ignore[arg-type]
+    with caplog.at_level(logging.DEBUG, logger=live_item.log.name):
+        asyncio.run(live_item.close_models(models))
+    warnings = [r.getMessage() for r in caplog.records if r.levelno >= logging.WARNING]
+    assert warnings == [
+        "closing an item's Anthropic client failed (RuntimeError)",
+        "closing an item's Anthropic client failed (OSError)",
+    ]

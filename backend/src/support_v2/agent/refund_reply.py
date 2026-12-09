@@ -1,7 +1,7 @@
 """Refund turns are worded by code, never by the model (controller ruling, Task 8 review).
 
 If this turn has an ok `evaluate_refund` or `request_refund` result, the reply is built only from fixed templates:
-the request's outcome (recorded / needs approval / already requested / not possible;
+the request's outcome (recorded / needs approval / already requested, with the existing refund's status / not possible;
 a refund created this turn wins), or, for an order that was only
 evaluated, its eligibility (stated as eligibility, never as done). The model's text for that turn is discarded.
 """
@@ -19,6 +19,12 @@ _REQUEST_TEMPLATES = {
     "pending_approval": "refund_pending_approval",
     "already_exists": "refund_already_exists",
     "refused": "refund_refused",
+}
+# "already_exists": the sentence follows the EXISTING refund's status (tool data), never the model's words. Any other
+# status (rejected, reversed) gets the neutral sentence: it must not claim the refund waits or was paid.
+_EXISTING_TEMPLATES = {
+    "pending_approval": "refund_already_pending",
+    "approved": "refund_already_approved",
 }
 _ELIGIBILITY_TEMPLATES = {
     "standard": "refund_eligible_standard",
@@ -71,6 +77,8 @@ def _request(out: RefundReply, order_id: str, data: dict[str, Any], lang: str) -
     if status == "pending_approval" and data.get("new_refund_created"):
         out.approvals.append({"ledger_id": data["refund_id"], "order_id": order_id, "amount_eur": eur(data["amount"])})
     template = _REQUEST_TEMPLATES.get(status)
+    if status == "already_exists":
+        template = _EXISTING_TEMPLATES.get(str(data.get("existing_refund_status")), template)
     if template:
         values = {"order_id": order_id, "amount": data.get("amount", ""), "reason": data.get("reason", "")}
         out.sentences.append(reply_text(template, lang, **values))

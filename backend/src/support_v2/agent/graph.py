@@ -2,7 +2,8 @@
 
 input_guard -> policy_cache -> faq_answer -> agent -> evidence_verifier -> route
 
-- input_guard: length cap, rate limit, token budget (both fail CLOSED), PII mask, injection rules, then the learned
+- input_guard: length cap, rate limit, token budget (both fail CLOSED), PII mask (the masked text is capped too: masking
+  can grow it), injection rules, then the learned
   layer (Wolf; only if the rules passed), then the LLM judge (only if both passed; it sees the masked views only).
   A failure or timeout of either refuses the turn. Flagged -> hand-off. Judge band (OFF unless
   P2V2_WOLF_JUDGE_BAND_CUT is set): a Wolf flag whose flagged scores are all below the cut goes to the judge for a
@@ -11,6 +12,7 @@ input_guard -> policy_cache -> faq_answer -> agent -> evidence_verifier -> route
 - policy_cache: only for general questions (`cacheable`); an outage is a miss plus a guardrail_event.
 - faq_answer: v1's deterministic extractive answer with a verified quote; stored in the exact cache.
 - agent: model <-> tools loop, at most MAX_TOOL_CALLS tool calls. Text is buffered, never streamed unverified.
+  Customer-written tool fields (the order note) reach the model rules-checked and PII-masked (tool_data_guard.py).
   Before each model call, that call's estimated input plus its output cap is reserved atomically in Redis and
   settled to the real usage afterwards; a session that once hit the budget stays refused (latch).
 - evidence_verifier: every fact in the reply must be in this turn's tool data (else hand-off).
@@ -50,13 +52,14 @@ from support_v2.agent.output_filter import OutputFilter
 from support_v2.agent.refund_reply import has_refund_outcome, refund_reply
 from support_v2.agent.replies import chunks, error_text, guess_lang, mask_reply, reply_text
 from support_v2.agent.spotlight import UNTRUSTED_FIELDS, new_nonce, source_for, wrap, wrap_tool_data
+from support_v2.agent.tool_data_guard import WITHHELD_KIND, screen_tool_data
 from support_v2.agent.tools import TOOL_SCHEMAS, ToolContext, run_tool
 from support_v2.cache.faq import FaqEntry, load_faq
 from support_v2.cache.rate_limiter import allow_request
 from support_v2.cache.redis_policy_cache import PolicyCache, cacheable
 from support_v2.core.budget_breaker import budget_state, reserve_tokens, settle_tokens
 from support_v2.core.config import Settings
-from support_v2.core.limits import InputTooLongError, check_input_length
+from support_v2.core.limits import MAX_INPUT_CHARS, InputTooLongError, check_input_length
 from support_v2.core.pii_masker import mask_text
 from support_v2.core.redis_guard import DEFAULT_PREFIX, GuardrailUnavailable
 from support_v2.core.text_normalize import clean_text, guard_views, judge_views, learned_views
@@ -214,6 +217,9 @@ class _Nodes:
             return refusal
         cleaned = clean_text(text)  # SA-08: what the model and the database see (NFKC, no zero-width/bidi)
         masked = mask_text(cleaned, list(runtime.context.customer_names))
+        if len(masked.text) > MAX_INPUT_CHARS:  # masking grows text ("A11AA" -> "[ADDRESS]"); the judge sees the cap
+            log.info("turn session=%s refused: masked input over %d characters", ctx.session_id, MAX_INPUT_CHARS)
+            return _refuse("input_too_long", "refused")
         lang = guess_lang(masked.text)
         events = []
         counts = Counter(span["kind"] for span in masked.spans)
@@ -425,7 +431,7 @@ class _Nodes:
                     handoff = reply_text("handoff", state["lang"])
                     return run.update(status="needs_human", reply=handoff, source=self.model.source)
                 calls += 1
-                results.append(await self._call_tool(use, ctx, run, nonce))
+                results.append(await self._call_tool(use, ctx, run, nonce, runtime.context.customer_names))
             messages.append({"role": "user", "content": results})
 
     def _fail(self, run: _Run, ctx: ToolContext, code: str) -> Update:
@@ -515,7 +521,9 @@ class _Nodes:
         run.events.extend(refusal.pop("events"))
         return run.update(**refusal)
 
-    async def _call_tool(self, use: ToolUse, ctx: ToolContext, run: _Run, nonce: str) -> dict[str, Any]:
+    async def _call_tool(
+        self, use: ToolUse, ctx: ToolContext, run: _Run, nonce: str, names: tuple[str, ...]
+    ) -> dict[str, Any]:
         # Shielded: if the turn is cancelled (client gone), a started write still finishes and reaches the notifier.
         result = await asyncio.shield(run_tool(use.name, use.args, ctx))
         run.events.append(emit("tool_result", result.event))
@@ -523,7 +531,12 @@ class _Nodes:
         evidence = {k: v for k, v in result.data.items() if k not in UNTRUSTED_FIELDS.get(use.name, ())}
         run.records.append(ToolRecord(tool=use.name, args=dict(use.args), data=evidence, ok=result.ok))
         run.needs_human = run.needs_human or bool(result.event["needs_human"])
-        content = json.dumps(wrap_tool_data(use.name, result.data, nonce), ensure_ascii=False)
+        # The model gets customer-written fields rules-checked and PII-masked (a flagged one is withheld).
+        screened = screen_tool_data(use.name, result.data, names)
+        for name, rules in screened.withheld.items():  # rule names only: the note never goes to the log
+            log.info("turn session=%s %s %s withheld: injection flagged %s", ctx.session_id, use.name, name, rules)
+            run.events.append(emit("guardrail_event", {"kind": WITHHELD_KIND}))
+        content = json.dumps(wrap_tool_data(use.name, screened.data, nonce), ensure_ascii=False)
         return {"type": "tool_result", "tool_use_id": use.id, "content": content, "is_error": not result.ok}
 
     # --- evidence_verifier / route ----------------------------------------------------------------------------

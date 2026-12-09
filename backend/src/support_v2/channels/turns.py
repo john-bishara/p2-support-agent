@@ -19,7 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from support_v2.agent.graph import TurnContext
 from support_v2.agent.notifier import ApprovalNotifier
 from support_v2.agent.tools import ToolContext
-from support_v2.agent.turn import run_turn
+from support_v2.agent.turn import failed_turn, run_turn
 from support_v2.core.clock import Clock
 from support_v2.core.config import Settings
 from support_v2.core.tracing import Tracer
@@ -30,6 +30,10 @@ from support_v2.domain.tx import SessionFactory, run_in_transaction
 log = logging.getLogger("support_v2.channels")
 
 Send = Callable[[dict[str, Any]], Awaitable[None]]
+
+
+class NamesUnavailable(RuntimeError):
+    """The customer's stored name could not be read, so it could not be masked: the turn must not run (fail closed)."""
 
 
 @dataclass(frozen=True)
@@ -101,10 +105,16 @@ async def run_channel_turn(
     forwarded, so a client that has seen `done` also sees the turn in /api/v1/metrics."""
     summary = TurnSummary()
     started = time.monotonic()
-    names = await customer_names(deps.session_factory, customer_id)
-    ctx = deps.turn_context(customer_id, session_id, turn_ref, names, "whatsapp" if channel == "whatsapp" else "chat")
+    try:
+        names = await customer_names(deps.session_factory, customer_id)
+    except NamesUnavailable:  # the internal error, no graph run: WhatsApp's retry worker tries the event again
+        stream = failed_turn("internal")
+    else:
+        source = "whatsapp" if channel == "whatsapp" else "chat"
+        ctx = deps.turn_context(customer_id, session_id, turn_ref, names, source)
+        stream = run_turn(deps.graph, ctx, session_id, text, deps.tracer)
     # aclosing: if `send` fails (client gone), the generator is closed and run_turn cancels its graph task.
-    async with aclosing(run_turn(deps.graph, ctx, session_id, text, deps.tracer)) as events:
+    async with aclosing(stream) as events:
         async for event in events:
             summary.feed(event)
             if event["type"] == "done":
@@ -116,8 +126,8 @@ async def run_channel_turn(
 
 
 async def customer_names(factory: SessionFactory, customer_id: str) -> tuple[str, ...]:
-    """The signed-in customer's stored name (SA-10: masked anywhere in a message). Empty if none or unreadable; the
-    turn then still masks introductions, sign-offs and salutations."""
+    """The signed-in customer's stored name (SA-10: masked anywhere in a message). Empty if none is stored. Unreadable
+    raises NamesUnavailable: the message would reach the model and the database with the name unmasked."""
 
     async def read(session: AsyncSession) -> str | None:
         stmt = select(Customer.name).where(Customer.id == customer_id)
@@ -125,9 +135,9 @@ async def customer_names(factory: SessionFactory, customer_id: str) -> tuple[str
 
     try:
         name = await run_in_transaction(factory, read)
-    except Exception as exc:  # the turn's own history read fails closed if the database is down
+    except Exception as exc:  # DB down, timeout, busy: the type only, never the text (it may hold parameters)
         log.warning("customer name for the masker not read: %s", type(exc).__name__)
-        return ()
+        raise NamesUnavailable("customer name not readable: the message cannot be masked") from exc
     return (name,) if name else ()
 
 

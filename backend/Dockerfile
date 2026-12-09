@@ -42,7 +42,7 @@ COPY --from=build /repo /repo
 
 # Writable state for the app user: the SIMULATED approval outbox, the live spend meter and fastembed's model cache
 # (all volumes in compose). The code and the virtualenv stay root-owned and read-only to the app user.
-RUN mkdir -p /repo/data/approval_outbox /repo/data/spend /home/app/.cache/fastembed \
+RUN mkdir -p /repo/data/approval_outbox /repo/data/spend /home/app/.cache/fastembed /home/app/.cache/wolf-verify \
     && chown -R app:app /repo/data /home/app/.cache
 
 USER app
@@ -56,7 +56,7 @@ ENV P2V2_V1_FIXTURES_DIR=/repo/fixtures \
     P2V2_SPEND_REPORT_FILE=/repo/SPEND.md \
     FASTEMBED_CACHE_PATH=/home/app/.cache/fastembed
 EXPOSE 8022
-HEALTHCHECK --interval=5s --timeout=4s --start-period=60s --retries=12 \
+HEALTHCHECK --interval=5s --timeout=4s --start-period=900s --retries=12 \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8022/api/health', timeout=3)"]
 # Migrate, seed (idempotent, synthetic data), then serve. The factory reads settings at start-up, not on import.
-CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && python -m support_v2.db.seed && exec uvicorn support_v2.app:create_app --factory --host 0.0.0.0 --port 8022 --ws-max-size 16384"]
+CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && python -m support_v2.db.seed && exec uvicorn support_v2.app:create_app --factory --host 0.0.0.0 --port 8022 --ws-max-size 16384 --timeout-graceful-shutdown 20"]

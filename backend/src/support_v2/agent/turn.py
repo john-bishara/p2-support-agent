@@ -55,6 +55,12 @@ async def run_turn(
                 await task
 
 
+async def failed_turn(code: str) -> AsyncGenerator[dict[str, Any]]:
+    """A turn refused before the graph runs: `error` with the fixed text for `code`, then `done` (status error)."""
+    yield _event("error", {"code": code, "message": error_text(code)})
+    yield _event("done", _done_payload({}, failed=True))
+
+
 async def _produce(
     graph: Any, ctx: TurnContext, user_text: str, tracer: Tracer, queue: "asyncio.Queue[dict[str, Any] | None]"
 ) -> None:

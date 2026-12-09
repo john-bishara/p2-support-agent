@@ -34,7 +34,7 @@ reschedule_delivery_slot:
     Move the delivery of one of the signed-in user's own orders to a free slot. Give exactly one of starts_at (the
     slot's start time in UTC, for example "2026-12-04T14:00Z", when a day and time were asked for) or slot_id
     (a slot_id returned by list_free_slots). Only orders that are still on their way (processing or shipped) can be
-    rescheduled. A slot that is taken, past or does not exist answers "slot_unavailable".
+    rescheduled. A slot that is taken, past or does not exist answers "slot_unavailable" with the free slots.
   order_id: The 4-digit order number, for example "1001".
   slot_id: The slot_id of a free slot returned by list_free_slots. Leave it out when you give starts_at.
   starts_at: The slot's start time in UTC as YYYY-MM-DDTHH:MMZ, for example "2026-12-04T14:00Z". Leave it out when you give slot_id.
