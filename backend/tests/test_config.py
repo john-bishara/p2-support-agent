@@ -9,7 +9,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from support_v2.core.config import REPO_ROOT, MissingApiKeyError, load_settings
+from support_v2.core.config import REPO_ROOT, MissingApiKeyError, Settings, load_settings
 
 
 @pytest.fixture(autouse=True)
@@ -192,6 +192,39 @@ def test_compose_is_safe_by_default() -> None:
     assert "P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-0}" in compose
     assert "P2V2_LISTEN_HOST: ${P2V2_LISTEN_HOST:-}" in compose
     assert "P2V2_REFERENCE_DATE: ${P2V2_REFERENCE_DATE:-}" in compose  # a frozen date is refused outside the demo
+
+
+def test_compose_forwards_the_documented_settings_and_bounds_resources(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Final review O-I1/O-I4: a setting documented in .env.example must reach the api container, an empty value
+    must mean unset, and the long-running services restart and have memory/pid limits."""
+    compose = yaml.safe_load((REPO_ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
+    services = compose["services"]
+    env = services["api"]["environment"]
+    for name in ("P2V2_WOLF_JUDGE_BAND_CUT", "P2V2_DEMO_LIVE_ALLOWED", "P2V2_BENCHMARK", "P2V2_SESSION_RPM_LIMIT",
+                 "P2V2_WS_AUTH_TIMEOUT_S", "P2V2_WS_MAX_CONNECTIONS_PER_ADDRESS", "P2V2_WS_MAX_CONNECTIONS",
+                 "P2V2_WS_MAX_FRAME_BYTES", "P2V2_WS_FRAMES_PER_MINUTE"):
+        assert env[name].startswith("${" + name + ":-"), name
+        assert name.removeprefix("P2V2_").lower() in Settings.model_fields, name
+    # The unset (empty) form of every new key must parse to the safe default.
+    for name in ("P2V2_WOLF_JUDGE_BAND_CUT", "P2V2_DEMO_LIVE_ALLOWED", "P2V2_BENCHMARK"):
+        monkeypatch.setenv(name, "")
+    settings = Settings(jwt_secret="x" * 32)
+    assert settings.wolf_judge_band_cut is None and not settings.demo_live_allowed and not settings.benchmark
+    assert env["P2V2_WOLF_JUDGE_BAND_CUT"] == "${P2V2_WOLF_JUDGE_BAND_CUT:-}"
+    assert env["P2V2_DEMO_LIVE_ALLOWED"] == "${P2V2_DEMO_LIVE_ALLOWED:-0}"
+    assert env["P2V2_BENCHMARK"] == "${P2V2_BENCHMARK:-0}"
+    for service in ("postgres", "redis", "api", "frontend"):
+        block = services[service]
+        assert block["restart"] in ("unless-stopped", "on-failure:3"), service
+        assert block["mem_limit"] and block["pids_limit"], service
+    assert services["api"]["stop_grace_period"] == "30s"
+    dockerfile = (REPO_ROOT / "backend" / "Dockerfile").read_text(encoding="utf-8")
+    assert "--timeout-graceful-shutdown 20" in dockerfile  # below the 30 s stop_grace_period
+
+
+def test_env_example_documents_benchmark_and_demo_live_allowed() -> None:
+    example = (REPO_ROOT / ".env.example").read_text(encoding="utf-8")
+    assert "# P2V2_BENCHMARK=0" in example and "# P2V2_DEMO_LIVE_ALLOWED=0" in example
 
 
 def test_v2_ci_pins_actions_by_commit_and_validates_compose() -> None:

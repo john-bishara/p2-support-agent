@@ -59,4 +59,4 @@ EXPOSE 8022
 HEALTHCHECK --interval=5s --timeout=4s --start-period=900s --retries=12 \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8022/api/health', timeout=3)"]
 # Migrate, seed (idempotent, synthetic data), then serve. The factory reads settings at start-up, not on import.
-CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && python -m support_v2.db.seed && exec uvicorn support_v2.app:create_app --factory --host 0.0.0.0 --port 8022 --ws-max-size 16384"]
+CMD ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && python -m support_v2.db.seed && exec uvicorn support_v2.app:create_app --factory --host 0.0.0.0 --port 8022 --ws-max-size 16384 --timeout-graceful-shutdown 20"]

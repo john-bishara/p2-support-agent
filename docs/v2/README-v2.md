@@ -64,9 +64,11 @@ Ports (all on 127.0.0.1): api 8022, frontend 5182, Postgres 55432, Redis 56379, 
 
 ```bash
 # Once: fetch the learned guard model (Wolf Defender small, Apache-2.0, about 600 MB, no token, pinned revision and
-# sha256) to G:/datasets/p2/_models/wolf_defender_small, or to P2V2_GUARD_MODEL_DIR if set. Without it the api
-# refuses to start (the guard is ON by default and never falls back to rules only).
-uv run --project backend python -I backend/scripts/fetch_wolf_guard.py
+# sha256). Compose bind-mounts ./data/models/wolf_defender_small unless P2V2_GUARD_MODEL_DIR is set, so put the model
+# THERE: --dest must match that path (the script's own default is G:/datasets/p2/_models/..., which compose does not
+# read). Without the model the api refuses to start (the guard is ON by default and never falls back to rules only).
+# If you fetched it elsewhere, either copy the folder here or set P2V2_GUARD_MODEL_DIR in .env to where it is.
+uv run --project backend python -I backend/scripts/fetch_wolf_guard.py --dest ./data/models/wolf_defender_small
 # The v2 stack. Always pass -f: v1's compose.yaml sits next to this file and docker prefers it.
 # P2V2_LLM_MODE=offline: no model call, cost $0 (answers come from templates, the knowledge base and the cache).
 # P2V2_DEMO=1 P2V2_DEMO_LOGIN=1: the local demo (published dev secrets, frozen date, demo login), allowed only when
@@ -77,6 +79,12 @@ P2V2_LLM_MODE=offline P2V2_DEMO=1 P2V2_LISTEN_HOST=127.0.0.1 P2V2_DEMO_LOGIN=1 P
 # the approver page (admin side only, never in the public image): cd frontend && npm run admin  -> http://127.0.0.1:5183
 # open http://127.0.0.1:5182 ; health: http://127.0.0.1:8022/api/health
 ```
+
+Watch the start with `docker compose -f docker-compose.yml ps` (the api shows `health: starting` until it is
+`healthy`; the frontend starts after it) and `docker compose -f docker-compose.yml logs -f api`. The FIRST start can take
+several minutes (measured: about 11 minutes; the healthcheck waits up to 900 s) because the api hashes the 563 MB Wolf
+model once against its pinned sha256. It records the result in the `guard_verify_cache` volume, so later starts skip
+that and are much faster. `up -d` itself waits for the api to be healthy before it starts the frontend, so on the first start it can look hung: open a second terminal and run `ps` and `logs -f api`.
 
 The command above is bash (Git Bash). In PowerShell, set the values first:
 
