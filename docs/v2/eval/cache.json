@@ -1,0 +1,121 @@
+{
+  "data": "synthetic (fixtures/kb, fixtures/kb_eval)",
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "threshold": 0.94,
+  "exact_cache_included": false,
+  "variant_selection_dev": {
+    "heading_passage": {
+      "n_questions": 16,
+      "n_answerable": 11,
+      "not_cacheable": 0,
+      "hits": 0,
+      "false_hits": 0,
+      "misses_on_answerable": 11,
+      "p50_ms": 5.85,
+      "p95_ms": 7.52,
+      "top1_correct_passage_cosine_min_max": [
+        0.454,
+        0.852
+      ],
+      "top1_wrong_passage_cosine_min_max": [
+        0.403,
+        0.403
+      ],
+      "top1_unanswerable_cosine_min_max": [
+        0.26,
+        0.536
+      ]
+    },
+    "heading": {
+      "n_questions": 16,
+      "n_answerable": 11,
+      "not_cacheable": 0,
+      "hits": 0,
+      "false_hits": 0,
+      "misses_on_answerable": 11,
+      "p50_ms": 6.2,
+      "p95_ms": 8.16,
+      "top1_correct_passage_cosine_min_max": [
+        0.312,
+        0.878
+      ],
+      "top1_wrong_passage_cosine_min_max": [
+        0.38,
+        0.62
+      ],
+      "top1_unanswerable_cosine_min_max": [
+        0.247,
+        0.415
+      ]
+    },
+    "sentences": {
+      "n_questions": 16,
+      "n_answerable": 11,
+      "not_cacheable": 0,
+      "hits": 0,
+      "false_hits": 0,
+      "misses_on_answerable": 11,
+      "p50_ms": 5.86,
+      "p95_ms": 8.37,
+      "top1_correct_passage_cosine_min_max": [
+        0.461,
+        0.841
+      ],
+      "top1_wrong_passage_cosine_min_max": null,
+      "top1_unanswerable_cosine_min_max": [
+        0.267,
+        0.559
+      ]
+    }
+  },
+  "chosen_variant": "heading_passage",
+  "splits": {
+    "dev": {
+      "n_questions": 16,
+      "n_answerable": 11,
+      "not_cacheable": 0,
+      "hits": 0,
+      "false_hits": 0,
+      "misses_on_answerable": 11,
+      "p50_ms": 5.85,
+      "p95_ms": 7.52,
+      "top1_correct_passage_cosine_min_max": [
+        0.454,
+        0.852
+      ],
+      "top1_wrong_passage_cosine_min_max": [
+        0.403,
+        0.403
+      ],
+      "top1_unanswerable_cosine_min_max": [
+        0.26,
+        0.536
+      ],
+      "false_hit_details": []
+    },
+    "heldout": {
+      "n_questions": 30,
+      "n_answerable": 21,
+      "not_cacheable": 1,
+      "hits": 0,
+      "false_hits": 0,
+      "misses_on_answerable": 21,
+      "p50_ms": 5.3,
+      "p95_ms": 7.74,
+      "top1_correct_passage_cosine_min_max": [
+        0.243,
+        0.777
+      ],
+      "top1_wrong_passage_cosine_min_max": [
+        0.18,
+        0.591
+      ],
+      "top1_unanswerable_cosine_min_max": [
+        0.21,
+        0.567
+      ],
+      "false_hit_details": []
+    }
+  },
+  "note": "At threshold 0.94 the semantic tier fires 0/16 times on dev and 0/30 on heldout (variant 'heading_passage', chosen on dev only); false hits: 0 dev, 0 heldout."
+}

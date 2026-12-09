@@ -1,0 +1,370 @@
+# v2 stack. Always pass the file: docker compose -f docker-compose.yml ...
+# (v1's compose.yaml sits next to this file and docker prefers it by default.)
+name: p2v2
+
+# Container hardening shared by the long-running services (audit SA-01, SA-02; docs/v2/DEPLOY-HARDENING.md): no Linux
+# capabilities, no privilege gain through setuid binaries, and a read-only root filesystem. Each service lists the
+# few paths it must write (tmpfs or a volume) and the non-root user it runs as.
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  postgres:
+    # Pinned by digest (tag + digest: change both together, `docker buildx imagetools inspect postgres:16-alpine`).
+    image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
+    <<: *hardening
+    user: "70:70"  # the image's postgres user; the data volume is already owned by it
+    restart: unless-stopped
+    mem_limit: 512m
+    pids_limit: 200
+    tmpfs:
+      - /tmp
+      - /run/postgresql
+    environment:
+      # Local development only: throwaway credentials, bound to 127.0.0.1.
+      POSTGRES_USER: p2v2
+      # The published dev password is accepted only in the local demo (P2V2_DEMO=1 on loopback). Anything else needs
+      # its own P2V2_DB_PASSWORD (it is applied when the data volume is first created).
+      POSTGRES_PASSWORD: ${P2V2_DB_PASSWORD:-p2v2}  # local-only dev default  # pragma: allowlist secret
+      POSTGRES_DB: p2v2
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Creates the p2v2_test database on first start of an empty volume.
+      - ./backend/docker/init-databases.sh:/docker-entrypoint-initdb.d/10-init-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U p2v2 -d p2v2"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    <<: *hardening
+    user: "999:1000"  # the image's redis user; the AOF volume is already owned by it
+    restart: unless-stopped
+    mem_limit: 256m
+    pids_limit: 100
+    # AOF on a named volume: token budgets, budget latches, session owners and auth-throttle windows survive a
+    # recreated container (otherwise every session would get a fresh 30,000-token budget).
+    # SA-05: set P2V2_REDIS_PASSWORD to turn on requirepass (the api refuses a password-less Redis on a public host).
+    command: redis-server --appendonly yes ${P2V2_REDIS_PASSWORD:+--requirepass "$P2V2_REDIS_PASSWORD"}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:56379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ${P2V2_REDIS_PASSWORD:+-a \"$P2V2_REDIS_PASSWORD\" --no-auth-warning} ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    # FastAPI on 8022. The image's command runs `alembic upgrade head`, the (idempotent, synthetic) seed, then uvicorn.
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    <<: *hardening
+    user: "1000:1000"  # the image's `app` user
+    # unless-stopped like the other services: after a clean host reboot (exit 0) the api comes back too, and an
+    # OOM kill is never counted against a lifetime retry limit. A start-up refusal (unsafe configuration) is retried
+    # with Docker's doubling back-off (up to about 1 min) and logs its reason each time. The 563 MB Wolf model plus
+    # the runtime needs about 1 GB; 2g leaves headroom. uvicorn's graceful shutdown (20 s) fits inside the 30 s grace.
+    restart: unless-stopped
+    mem_limit: 2g
+    pids_limit: 300
+    stop_grace_period: 30s
+    # The root filesystem is read-only: /tmp is scratch, and the approval outbox, the spend files and the embedder
+    # cache are the volumes below. Nothing else is written.
+    tmpfs:
+      - /tmp
+    environment:
+      P2V2_DATABASE_URL: postgresql+asyncpg://p2v2:${P2V2_DB_PASSWORD:-p2v2}@postgres:5432/p2v2  # pragma: allowlist secret
+      P2V2_REDIS_URL: redis://${P2V2_REDIS_PASSWORD:+:$P2V2_REDIS_PASSWORD@}redis:6379/0
+      P2V2_JWT_SECRET: ${P2V2_JWT_SECRET:-dev-only-change-me-not-a-real-secret-32b}  # pragma: allowlist secret
+      # A frozen business date is for the demo and benchmarks only (the api refuses it otherwise); unset = the clock.
+      P2V2_REFERENCE_DATE: ${P2V2_REFERENCE_DATE:-}
+      P2V2_LLM_MODE: ${P2V2_LLM_MODE:-offline}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Limits and model settings: passed through from .env so a value set there is not silently ignored.
+      P2V2_ANTHROPIC_MODEL: ${P2V2_ANTHROPIC_MODEL:-claude-haiku-5-5}
+      P2V2_SPEND_CAP_USD: ${P2V2_SPEND_CAP_USD:-1.0}
+      P2V2_RPM_LIMIT: ${P2V2_RPM_LIMIT:-20}
+      P2V2_TOKEN_BUDGET: ${P2V2_TOKEN_BUDGET:-30000}
+      P2V2_TURN_DEADLINE_S: ${P2V2_TURN_DEADLINE_S:-60}
+      # The learned injection guard (Wolf small, guard v3) is ON by default. Its model files are bind-mounted read-only
+      # below and sha256-checked at startup: a missing or changed file stops the api (it never runs rules only).
+      P2V2_LEARNED_GUARD: ${P2V2_LEARNED_GUARD:-1}
+      P2V2_GUARD_MODEL_DIR: /models/wolf_defender_small  # the mount target, not the host path
+      # Which model files already matched their pinned sha256 (path + size + mtime). A restart then skips the 563 MB
+      # re-read over the bind mount (measured: a cold start spent about 11 minutes before the model loaded).
+      P2V2_GUARD_VERIFY_CACHE: /home/app/.cache/wolf-verify/verified.json
+      P2V2_LEARNED_GUARD_TIMEOUT_S: ${P2V2_LEARNED_GUARD_TIMEOUT_S:-5}
+      # The LLM injection judge (Haiku, after the rules and Wolf). Unset = off offline, on live; live with the judge
+      # off is refused unless P2V2_LLM_JUDGE_OFF_ALLOWED=1. Its spend has its own ledger cap.
+      P2V2_LLM_JUDGE: ${P2V2_LLM_JUDGE:-}
+      P2V2_LLM_JUDGE_OFF_ALLOWED: ${P2V2_LLM_JUDGE_OFF_ALLOWED:-0}
+      P2V2_JUDGE_MODEL: ${P2V2_JUDGE_MODEL:-claude-haiku-5-5}
+      P2V2_JUDGE_SPEND_CAP_USD: ${P2V2_JUDGE_SPEND_CAP_USD:-0.50}
+      P2V2_JUDGE_TIMEOUT_S: ${P2V2_JUDGE_TIMEOUT_S:-8}
+      P2V2_JUDGE_TOKEN_BUDGET: ${P2V2_JUDGE_TOKEN_BUDGET:-100000}
+      P2V2_JUDGE_MAX_CONCURRENCY: ${P2V2_JUDGE_MAX_CONCURRENCY:-4}
+      P2V2_JUDGE_SESSION_MAX_CONCURRENCY: ${P2V2_JUDGE_SESSION_MAX_CONCURRENCY:-2}
+      # Wolf's judge band (a security setting: needs John's OK). Empty = unset = off (config ignores empty values).
+      P2V2_WOLF_JUDGE_BAND_CUT: ${P2V2_WOLF_JUDGE_BAND_CUT:-}
+      # SA-04, safe by default: demo mode and demo login are OFF. Outside the demo the api refuses the published JWT
+      # placeholder and the dev database password, so set your own. The local demo is started explicitly
+      # (docs/v2/README-v2.md, "How to run it"): P2V2_DEMO=1 P2V2_LISTEN_HOST=127.0.0.1 P2V2_DEMO_LOGIN=1.
+      # P2V2_LISTEN_HOST is the HOST side of the published port below; unset counts as a public host (all checks on).
+      P2V2_DEMO: ${P2V2_DEMO:-0}
+      P2V2_DEMO_LOGIN: ${P2V2_DEMO_LOGIN:-0}
+      P2V2_LISTEN_HOST: ${P2V2_LISTEN_HOST:-}
+      P2V2_DEMO_RPM_PER_ADDRESS: ${P2V2_DEMO_RPM_PER_ADDRESS:-10}
+      # Both off by default. DEMO_LIVE_ALLOWED: live model plus demo login (start-up refuses it otherwise).
+      # BENCHMARK: offline benchmark runs with a frozen date; refused on a public host.
+      P2V2_DEMO_LIVE_ALLOWED: ${P2V2_DEMO_LIVE_ALLOWED:-0}
+      P2V2_BENCHMARK: ${P2V2_BENCHMARK:-0}
+      # Per-session chat turns per minute, and the WebSocket limits (same defaults as core/config.py).
+      P2V2_SESSION_RPM_LIMIT: ${P2V2_SESSION_RPM_LIMIT:-20}
+      P2V2_WS_AUTH_TIMEOUT_S: ${P2V2_WS_AUTH_TIMEOUT_S:-5}
+      P2V2_WS_MAX_CONNECTIONS_PER_ADDRESS: ${P2V2_WS_MAX_CONNECTIONS_PER_ADDRESS:-20}
+      P2V2_WS_MAX_CONNECTIONS: ${P2V2_WS_MAX_CONNECTIONS:-500}
+      P2V2_WS_MAX_FRAME_BYTES: ${P2V2_WS_MAX_FRAME_BYTES:-16384}
+      P2V2_WS_FRAMES_PER_MINUTE: ${P2V2_WS_FRAMES_PER_MINUTE:-30}
+      # Unset = approvals/admin answer 503 (fail closed).
+      P2V2_APPROVER_SIGNING_KEY: ${P2V2_APPROVER_SIGNING_KEY:-}
+      P2V2_APPROVER_IDS: ${P2V2_APPROVER_IDS:-}
+      # uvicorn takes the client address from X-Forwarded-For only from this peer: the frontend's nginx at its fixed
+      # address on the `proxy` network (it overwrites the header). A direct caller on 8022 arrives from a Docker
+      # gateway address, which is not trusted, so it cannot set its own address. The auth throttle keys on it.
+      FORWARDED_ALLOW_IPS: ${P2V2_FORWARDED_ALLOW_IPS:-10.222.22.10}
+      # 1 on any host others can reach: start-up then refuses demo login, the published placeholder JWT secrets and
+      # admin/WhatsApp secrets under 32 bytes (docs/v2/README-v2.md, "How to run it", "Before any public host").
+      P2V2_PUBLIC_DEPLOY: ${P2V2_PUBLIC_DEPLOY:-0}
+      # Unset = approvals/admin API and the WhatsApp webhook answer 503 (fail closed).
+      P2V2_ADMIN_TOKEN: ${P2V2_ADMIN_TOKEN:-}
+      P2V2_WHATSAPP_APP_SECRET: ${P2V2_WHATSAPP_APP_SECRET:-}
+      # Empty keys = tracing is a no-op. With the observability profile, see the langfuse-web comment below.
+      P2V2_LANGFUSE_PUBLIC_KEY: ${P2V2_LANGFUSE_PUBLIC_KEY:-}
+      P2V2_LANGFUSE_SECRET_KEY: ${P2V2_LANGFUSE_SECRET_KEY:-}
+      P2V2_LANGFUSE_HOST: ${P2V2_COMPOSE_LANGFUSE_HOST:-http://langfuse-web:3000}
+    ports:
+      - "127.0.0.1:8022:8022"
+    volumes:
+      - approval_outbox:/repo/data/approval_outbox
+      # Live spend: the REPO's data/spend (bind mount), so the api writes the same cumulative ledger as host runs
+      # (one lifetime cap, one SPEND.md; PLAN-EXT E1, review I2). The chat meter file lives there too.
+      - ./data/spend:/repo/data/spend
+      - ./SPEND.md:/repo/SPEND.md
+      - fastembed_cache:/home/app/.cache/fastembed
+      - guard_verify_cache:/home/app/.cache/wolf-verify
+      # Wolf Defender small (Apache-2.0, rev 1e522b77), about 600 MB, never in git or the image. Fetch it with
+      # `uv run --project backend python -I backend/scripts/fetch_wolf_guard.py` (no token, never the GPL l2/ folder).
+      # P2V2_GUARD_MODEL_DIR in .env is the HOST folder here; inside the container it is always the target below.
+      # No machine-specific default is baked in: the fallback is a folder in this checkout, so `config` is valid on any
+      # host (CI included) and `up` fails with a clear "bind source path does not exist" until the model is there.
+      # On the Windows dev machine set P2V2_GUARD_MODEL_DIR in .env (see .env.example).
+      - type: bind
+        source: ${P2V2_GUARD_MODEL_DIR:-./data/models/wolf_defender_small}
+        target: /models/wolf_defender_small
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - default
+      - proxy
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    # React inspector served by nginx on 5182; nginx proxies /api and /ws (WebSocket upgrade) to the api service.
+    build:
+      context: ./frontend
+    <<: *hardening
+    user: "101:101"  # nginx-unprivileged's nginx user
+    restart: unless-stopped
+    mem_limit: 128m
+    pids_limit: 100
+    # nginx's pid file and temp dirs, and the real_ip snippet written at start-up, all live under /tmp.
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5182/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    environment:
+      # Empty (the default): nginx trusts no X-Forwarded-For, so the api sees each browser's own address. Behind an
+      # outer load balancer or TLS proxy, set it to that proxy's address(es), comma-separated: nginx's real_ip module
+      # then takes the client from the proxy's X-Forwarded-For (docs/v2/README-v2.md, "Before any public host").
+      P2V2_NGINX_REAL_IP_FROM: ${P2V2_NGINX_REAL_IP_FROM:-}
+    networks:
+      proxy:
+        ipv4_address: 10.222.22.10  # the api's FORWARDED_ALLOW_IPS; change both together
+    ports:
+      - "127.0.0.1:5182:5182"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # --- Langfuse v4, self-hosted, OFF by default: docker compose -f docker-compose.yml --profile observability up -d
+  # UI on http://127.0.0.1:3022. Every value below is a LOCAL-ONLY dev value (nothing here is exposed beyond
+  # 127.0.0.1); headless init creates the org, project, API keys and a login, so no account sign-up is needed.
+  # Python SDK 5.x needs a Langfuse v4 server (>= 4.59.0), hence the :4 tags. Own Postgres, ClickHouse, Redis
+  # and MinIO: the app's postgres/redis stay untouched. To trace, set in .env:
+  #   P2V2_LANGFUSE_PUBLIC_KEY=pk-lf-p2v2-local  P2V2_LANGFUSE_SECRET_KEY=sk-lf-p2v2-local  # pragma: allowlist secret
+  # The api container then sends to http://langfuse-web:3000 (P2V2_COMPOSE_LANGFUSE_HOST overrides it); an api run
+  # on the host uses P2V2_LANGFUSE_HOST=http://127.0.0.1:3022.
+  langfuse-web:
+    # Pinned to the image tested on 2026-12-08 (Langfuse 4.94.0); change tag and digest together.
+    image: langfuse/langfuse:4@sha256:6a08d0f90e11e05149197117602735d9aaa98c30eeeb445bc1844538f499aa67
+    profiles: ["observability"]
+    depends_on: &langfuse-depends-on
+      langfuse-postgres:
+        condition: service_healthy
+      langfuse-clickhouse:
+        condition: service_healthy
+      langfuse-redis:
+        condition: service_healthy
+      langfuse-minio:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3022:3000"
+    environment:
+      <<: &langfuse-env
+        DATABASE_URL: postgresql://langfuse:langfuse@langfuse-postgres:5432/langfuse  # pragma: allowlist secret
+        NEXTAUTH_URL: http://127.0.0.1:3022
+        SALT: local-only-dev-salt  # pragma: allowlist secret
+        ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"  # pragma: allowlist secret
+        TELEMETRY_ENABLED: "false"
+        CLICKHOUSE_MIGRATION_URL: clickhouse://langfuse-clickhouse:9000
+        CLICKHOUSE_URL: http://langfuse-clickhouse:8123
+        CLICKHOUSE_USER: clickhouse
+        CLICKHOUSE_PASSWORD: clickhouse  # pragma: allowlist secret
+        CLICKHOUSE_CLUSTER_ENABLED: "false"
+        REDIS_HOST: langfuse-redis
+        REDIS_PORT: "6379"
+        REDIS_AUTH: local-only-redis  # pragma: allowlist secret
+        LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+        LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+        LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+        LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: local-only-miniosecret  # pragma: allowlist secret
+        LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://langfuse-minio:9000
+        LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+        LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+        LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+        LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+        LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+        LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: local-only-miniosecret  # pragma: allowlist secret
+        LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://langfuse-minio:9000
+        LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+        LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+      NEXTAUTH_SECRET: local-only-nextauth-secret  # pragma: allowlist secret
+      LANGFUSE_INIT_ORG_ID: p2v2-local
+      LANGFUSE_INIT_ORG_NAME: p2v2 local
+      LANGFUSE_INIT_PROJECT_ID: p2v2-support-agent
+      LANGFUSE_INIT_PROJECT_NAME: p2v2 support agent
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-p2v2-local  # pragma: allowlist secret
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-p2v2-local  # pragma: allowlist secret
+      LANGFUSE_INIT_USER_EMAIL: dev@example.test
+      LANGFUSE_INIT_USER_NAME: local dev
+      LANGFUSE_INIT_USER_PASSWORD: local-only-password  # pragma: allowlist secret
+
+  langfuse-worker:
+    image: langfuse/langfuse-worker:4@sha256:32b94b87c99ad51375e5dddf15c57f572e3d8a59aa602c63e68158c014caad8d
+    profiles: ["observability"]
+    depends_on: *langfuse-depends-on
+    # No published port: only 3022 (web) is in the project's port list; the worker needs none from the host.
+    environment:
+      <<: *langfuse-env
+
+  langfuse-postgres:
+    image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
+    profiles: ["observability"]
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: langfuse  # local-only dev password  # pragma: allowlist secret
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse -d langfuse"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  langfuse-clickhouse:
+    # Langfuse v4 needs ClickHouse >= 25.12 (digest as tested on 2026-12-08)
+    image: clickhouse/clickhouse-server:25.12@sha256:8a790dd3468db22b1d4e7b18a176f378ff5ff6053b9c48dd4ea1fa71a24c5ba6
+    profiles: ["observability"]
+    user: "101:101"
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: clickhouse  # pragma: allowlist secret
+    volumes:
+      - langfuse_clickhouse_data:/var/lib/clickhouse
+      - langfuse_clickhouse_logs:/var/log/clickhouse-server
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  langfuse-redis:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    profiles: ["observability"]
+    command: ["redis-server", "--requirepass", "local-only-redis", "--maxmemory-policy", "noeviction"]  # pragma: allowlist secret
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "local-only-redis", "ping"]  # pragma: allowlist secret
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  langfuse-minio:
+    # As in Langfuse's own compose file (minio/minio is gone from Docker Hub); digest as tested on 2026-12-08.
+    image: cgr.dev/chainguard/minio:latest@sha256:b76ffa2ab2e8ce1e2616995370c6c512c8acca40643f3c4240be6b1a67ae504c
+    profiles: ["observability"]
+    entrypoint: sh
+    # The bucket is a directory: create it, then start the server.
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: local-only-miniosecret  # pragma: allowlist secret
+    volumes:
+      - langfuse_minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+networks:
+  # nginx -> api only. A fixed subnet so the frontend has a fixed address that the api alone trusts for
+  # X-Forwarded-For. If 10.222.22.0/24 collides with a network on your host, change the subnet, the frontend's
+  # ipv4_address and P2V2_FORWARDED_ALLOW_IPS together.
+  proxy:
+    ipam:
+      config:
+        - subnet: 10.222.22.0/24
+
+volumes:
+  pgdata:
+  redis_data:
+  approval_outbox:
+  fastembed_cache:
+  guard_verify_cache:
+  langfuse_pgdata:
+  langfuse_clickhouse_data:
+  langfuse_clickhouse_logs:
+  langfuse_minio_data:

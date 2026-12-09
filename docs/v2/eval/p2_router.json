@@ -1,0 +1,250 @@
+{
+  "run": "P2 router, live (Message Batches)",
+  "synthetic_note": "Bitext is SYNTHETIC (generated) customer-support text and our own seeded split (duplicates dropped, seed 42, 80/20 stratified by intent); it is not an official test split.",
+  "model": "claude-haiku-5-5",
+  "max_tokens": 512,
+  "batch_id": "msgbatch_011GpNFyp74mTecNZ1X1yJwU",
+  "ledger_entry": 3,
+  "estimate_usd": 0.35154265,
+  "reserved_usd": 1.0022819,
+  "actual_usd": 0.170139,
+  "max_cost_usd": 1.25,
+  "mapping_sha256": "e419d57b52d9a24519adf4eb105a9939fa32c25d6bf1e923d6ddde495c9004cc",
+  "finished": "2026-12-08T12:58:53+00:00",
+  "prompt": "v1 CLASSIFY_SYSTEM + masked 'Subject: \\n\\n<row text>', unchanged",
+  "requests": {
+    "total": 6875,
+    "by_result": {
+      "succeeded": 6875
+    },
+    "missing": 0
+  },
+  "usage": {
+    "input_tokens": 930567,
+    "output_tokens": 494442
+  },
+  "complete": true,
+  "sets": {
+    "bitext": {
+      "n_expected": 4875,
+      "n_scored": 4875,
+      "n_not_scored": 0,
+      "n_invalid": 0,
+      "label": "SYNTHETIC",
+      "shop_intent_accuracy": {
+        "k": 1211,
+        "n": 1852,
+        "rate": 0.6539,
+        "ci95": [
+          0.6319,
+          0.6752
+        ]
+      },
+      "macro_f1_note": "macro-F1 is over the 5 v1 intents present in the true labels; predictions of absent intents or 'invalid' only lower recall",
+      "scored_against": "docs/v2/eval/intent_label_mapping.json (status fixed)",
+      "accuracy": {
+        "k": 3843,
+        "n": 4875,
+        "rate": 0.7883,
+        "ci95": [
+          0.7766,
+          0.7995
+        ]
+      },
+      "macro_f1": 0.7125,
+      "per_v1_intent": {
+        "complaint": {
+          "recall": {
+            "k": 200,
+            "n": 200,
+            "rate": 1.0,
+            "ci95": [
+              0.9812,
+              1.0
+            ]
+          },
+          "predicted_total": 338
+        },
+        "order_status": {
+          "recall": {
+            "k": 351,
+            "n": 617,
+            "rate": 0.5689,
+            "ci95": [
+              0.5295,
+              0.6074
+            ]
+          },
+          "predicted_total": 379
+        },
+        "other": {
+          "recall": {
+            "k": 2632,
+            "n": 3023,
+            "rate": 0.8707,
+            "ci95": [
+              0.8582,
+              0.8822
+            ]
+          },
+          "predicted_total": 3087
+        },
+        "product_question": {
+          "recall": {
+            "k": 126,
+            "n": 330,
+            "rate": 0.3818,
+            "ci95": [
+              0.331,
+              0.4353
+            ]
+          },
+          "predicted_total": 221
+        },
+        "return_refund": {
+          "recall": {
+            "k": 534,
+            "n": 705,
+            "rate": 0.7574,
+            "ci95": [
+              0.7245,
+              0.7876
+            ]
+          },
+          "predicted_total": 638
+        }
+      },
+      "confusion": {
+        "complaint": {
+          "complaint": 200
+        },
+        "order_status": {
+          "delivery_issue": 11,
+          "order_status": 351,
+          "other": 152,
+          "product_question": 1,
+          "return_refund": 102
+        },
+        "other": {
+          "complaint": 95,
+          "delivery_issue": 176,
+          "order_status": 28,
+          "other": 2632,
+          "product_question": 92
+        },
+        "product_question": {
+          "b2b_quote_request": 7,
+          "delivery_issue": 18,
+          "other": 177,
+          "product_question": 126,
+          "return_refund": 2
+        },
+        "return_refund": {
+          "complaint": 43,
+          "other": 126,
+          "product_question": 2,
+          "return_refund": 534
+        }
+      }
+    },
+    "clinc_oos": {
+      "n_expected": 1000,
+      "n_scored": 1000,
+      "n_not_scored": 0,
+      "n_invalid": 0,
+      "scored_as": "'other' vs any shop intent (the correct answer is always 'other')",
+      "said_other": {
+        "k": 860,
+        "n": 1000,
+        "rate": 0.86,
+        "ci95": [
+          0.8371,
+          0.8801
+        ]
+      },
+      "false_shop_intent": {
+        "k": 140,
+        "n": 1000,
+        "rate": 0.14,
+        "ci95": [
+          0.1199,
+          0.1629
+        ]
+      },
+      "confusion": {
+        "delivery_issue": 1,
+        "order_status": 3,
+        "other": 860,
+        "product_question": 131,
+        "return_refund": 5
+      }
+    },
+    "banking77": {
+      "n_expected": 1000,
+      "n_scored": 1000,
+      "n_not_scored": 0,
+      "n_invalid": 0,
+      "scored_as": "'other' vs any shop intent (the correct answer is always 'other')",
+      "said_other": {
+        "k": 761,
+        "n": 1000,
+        "rate": 0.761,
+        "ci95": [
+          0.7336,
+          0.7864
+        ]
+      },
+      "false_shop_intent": {
+        "k": 239,
+        "n": 1000,
+        "rate": 0.239,
+        "ci95": [
+          0.2136,
+          0.2664
+        ]
+      },
+      "confusion": {
+        "complaint": 101,
+        "delivery_issue": 2,
+        "order_status": 26,
+        "other": 761,
+        "product_question": 76,
+        "return_refund": 34
+      }
+    },
+    "off_domain_combined": {
+      "n_expected": 2000,
+      "n_scored": 2000,
+      "n_not_scored": 0,
+      "n_invalid": 0,
+      "scored_as": "'other' vs any shop intent (the correct answer is always 'other')",
+      "said_other": {
+        "k": 1621,
+        "n": 2000,
+        "rate": 0.8105,
+        "ci95": [
+          0.7927,
+          0.8271
+        ]
+      },
+      "false_shop_intent": {
+        "k": 379,
+        "n": 2000,
+        "rate": 0.1895,
+        "ci95": [
+          0.1729,
+          0.2073
+        ]
+      },
+      "confusion": {
+        "complaint": 101,
+        "delivery_issue": 3,
+        "order_status": 29,
+        "other": 1621,
+        "product_question": 207,
+        "return_refund": 39
+      }
+    }
+  },
+  "not_scored": 0
+}

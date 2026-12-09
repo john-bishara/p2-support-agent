@@ -1,0 +1,348 @@
+{
+  "label": "classifier design trained per dataset, not the shipped LLM router",
+  "run_at": "2026-12-08T05:58:29+00:00",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "classifier": "scikit-learn 1.9.1 LogisticRegression (lbfgs); TF-IDF word 1-2 grams",
+  "c_grid": [
+    1.0,
+    10.0,
+    100.0
+  ],
+  "python": "3.12.16",
+  "datasets": {
+    "banking77": {
+      "dataset_id": "PolyAI/banking77",
+      "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+      "license": "cc-by-4.0",
+      "splits": {
+        "train": 10003,
+        "test": 3080
+      },
+      "test_split": "official test",
+      "hyperparameters": {
+        "tfidf_logreg": {
+          "C": 100.0,
+          "train_holdout_accuracy": {
+            "1.0": 0.8482,
+            "10.0": 0.8781,
+            "100.0": 0.8821
+          }
+        },
+        "embedding_logreg": {
+          "C": 100.0,
+          "train_holdout_accuracy": {
+            "1.0": 0.8761,
+            "10.0": 0.9031,
+            "100.0": 0.9081
+          }
+        }
+      },
+      "test": {
+        "majority": {
+          "n": 3080,
+          "accuracy": 0.013,
+          "macro_f1": 0.0003
+        },
+        "tfidf_logreg": {
+          "n": 3080,
+          "accuracy": 0.8925,
+          "macro_f1": 0.8928
+        },
+        "embedding_logreg": {
+          "n": 3080,
+          "accuracy": 0.9114,
+          "macro_f1": 0.9115
+        }
+      }
+    },
+    "clinc_oos_plus": {
+      "dataset_id": "clinc/clinc_oos",
+      "revision": "155b9c710419136e17307b80d0a13e68cd46b4ec",
+      "license": "cc-by-3.0",
+      "config": "plus",
+      "splits": {
+        "train": 15250,
+        "validation": 3100,
+        "test": 5500
+      },
+      "test_split": "official test",
+      "hyperparameters": {
+        "tfidf_logreg": {
+          "C": 100.0,
+          "train_holdout_accuracy": {
+            "1.0": 0.903,
+            "10.0": 0.9344,
+            "100.0": 0.9357
+          }
+        },
+        "embedding_logreg": {
+          "C": 10.0,
+          "train_holdout_accuracy": {
+            "1.0": 0.9456,
+            "10.0": 0.9607,
+            "100.0": 0.9607
+          }
+        },
+        "embedding_logreg_inscope_only": {
+          "C": 100.0,
+          "train_holdout_accuracy": {
+            "1.0": 0.954,
+            "10.0": 0.968,
+            "100.0": 0.9707
+          }
+        }
+      },
+      "oos_choice": {
+        "config": "threshold",
+        "threshold": 0.85,
+        "criterion": "mean of in-scope accuracy and oos recall on the validation split",
+        "validation": {
+          "dedicated_class": {
+            "n": 3100,
+            "n_in_scope": 3000,
+            "n_oos": 100,
+            "in_scope_accuracy": 0.948,
+            "oos_recall": 0.71,
+            "oos_precision": 0.7634,
+            "overall_accuracy": 0.9403,
+            "criterion": 0.829
+          },
+          "threshold": {
+            "n": 3100,
+            "n_in_scope": 3000,
+            "n_oos": 100,
+            "in_scope_accuracy": 0.8807,
+            "oos_recall": 0.89,
+            "oos_precision": 0.2104,
+            "overall_accuracy": 0.881,
+            "criterion": 0.8854,
+            "threshold": 0.85
+          }
+        }
+      },
+      "baselines_oos_handling": "dedicated class",
+      "test": {
+        "majority": {
+          "n": 5500,
+          "n_in_scope": 4500,
+          "n_oos": 1000,
+          "in_scope_accuracy": 0.0,
+          "oos_recall": 1.0,
+          "oos_precision": 0.1818,
+          "overall_accuracy": 0.1818,
+          "macro_f1_151": 0.002
+        },
+        "tfidf_logreg": {
+          "n": 5500,
+          "n_in_scope": 4500,
+          "n_oos": 1000,
+          "in_scope_accuracy": 0.906,
+          "oos_recall": 0.346,
+          "oos_precision": 0.901,
+          "overall_accuracy": 0.8042,
+          "macro_f1_151": 0.8501
+        },
+        "embedding_logreg": {
+          "n": 5500,
+          "n_in_scope": 4500,
+          "n_oos": 1000,
+          "in_scope_accuracy": 0.8664,
+          "oos_recall": 0.819,
+          "oos_precision": 0.5956,
+          "overall_accuracy": 0.8578,
+          "macro_f1_151": 0.9
+        }
+      }
+    },
+    "bitext": {
+      "dataset_id": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+      "license": "cdla-sharing-1.0",
+      "data": "SYNTHETIC (generated) customer-support queries",
+      "split": "synthetic, our split: exact duplicates dropped, then seed 42, 80/20 stratified by intent",
+      "rows_total": 26872,
+      "duplicates_dropped": 2501,
+      "splits": {
+        "train": 19496,
+        "test": 4875
+      },
+      "n_intents": 27,
+      "n_categories": 11,
+      "hyperparameters": {
+        "tfidf_logreg": {
+          "C": 10.0,
+          "train_holdout_accuracy": {
+            "1.0": 0.9892,
+            "10.0": 0.9908,
+            "100.0": 0.9908
+          }
+        },
+        "embedding_logreg": {
+          "C": 100.0,
+          "train_holdout_accuracy": {
+            "1.0": 0.9923,
+            "10.0": 0.9944,
+            "100.0": 0.9949
+          }
+        }
+      },
+      "test": {
+        "majority": {
+          "n": 4875,
+          "accuracy": 0.041,
+          "macro_f1": 0.0029,
+          "category_accuracy": 0.0818
+        },
+        "tfidf_logreg": {
+          "n": 4875,
+          "accuracy": 0.9916,
+          "macro_f1": 0.9912,
+          "category_accuracy": 0.9979
+        },
+        "embedding_logreg": {
+          "n": 4875,
+          "accuracy": 0.9969,
+          "macro_f1": 0.9968,
+          "category_accuracy": 0.999
+        }
+      }
+    }
+  },
+  "wall_time_s": {
+    "banking77": 335.4,
+    "clinc_oos_plus": 271.9,
+    "bitext": 230.3,
+    "total": 837.6
+  },
+  "p2_estimate": {
+    "sets": {
+      "banking77_test": {
+        "n": 3080,
+        "prompt_chars": 1115676,
+        "input_tokens": 372932,
+        "standard_usd": 0.1254
+      },
+      "clinc_oos_plus_test": {
+        "n": 5500,
+        "prompt_chars": 1914956,
+        "input_tokens": 640135,
+        "standard_usd": 0.2213
+      }
+    },
+    "total": {
+      "n": 8580,
+      "input_tokens": 1013067,
+      "output_tokens_mean_basis": 490823,
+      "standard_usd": 0.3467183019417476,
+      "batch_usd": 0.1733591509708738,
+      "standard_usd_high": 0.8348966999999999,
+      "batch_usd_high": 0.41744834999999997,
+      "batch_worst_case_usd": {
+        "2000": 4.340653349999999,
+        "512": 1.14889335
+      }
+    },
+    "basis": {
+      "prompt": "v1 CLASSIFY_SYSTEM + masked 'Subject: \\n\\n<row text>' (empty subject), unchanged",
+      "chars_per_token": 3,
+      "price": {
+        "model": "claude-haiku-5-5",
+        "input_usd_per_mtok": 0.1,
+        "output_usd_per_mtok": 0.5
+      },
+      "batch_discount": 0.5,
+      "recorded_classify_output_tokens": {
+        "n": 1236,
+        "mean": 57.2,
+        "median": 18,
+        "p95": 171,
+        "max": 336
+      },
+      "high": "output at the recorded p95 per call"
+    },
+    "mapping_rows": {
+      "banking77": {
+        "other": 2920,
+        "return_refund": 80,
+        "delivery_issue": 40,
+        "order_status": 40
+      },
+      "clinc_oos_plus": {
+        "other": 5470,
+        "order_status": 30
+      }
+    },
+    "superseded": "by p2_design (review I7)"
+  },
+  "embedding_artifact": {
+    "fastembed_version": "0.9.1",
+    "cache": "G:\\datasets\\p2\\_cache\\fastembed",
+    "hub_repo": "Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q",
+    "snapshot_sha": "faf4aa4225822f3bc6376869cb1164e8e3feedd0"
+  },
+  "p2_design": {
+    "cost": {
+      "n": 6875,
+      "sets": {
+        "a_bitext_test": 4875,
+        "b_clinc_oos_test": 1000,
+        "b_banking77_sample": 1000
+      },
+      "input_tokens": 1152728,
+      "input_correction": 1.41,
+      "standard_usd": 0.31191671181229774,
+      "batch_usd": 0.15595835590614887,
+      "standard_usd_high": 0.7030853,
+      "batch_usd_high": 0.35154265,
+      "batch_max_tokens": 512,
+      "batch_worst_case_usd": 0.9376364,
+      "max_cost_usd": 1.25,
+      "max_cost_rule": "max(Batch worst case at max_tokens 512, standard p95) x 1.2, rounded up to USD 0.25; a Batch must fit whole under --max-cost"
+    },
+    "part_a_free_comparison": {
+      "n": 4875,
+      "accuracy": 0.9973,
+      "macro_f1": 0.9958,
+      "C": 10.0,
+      "per_v1_intent": {
+        "complaint": {
+          "n": 200,
+          "recall": 0.99
+        },
+        "order_status": {
+          "n": 617,
+          "recall": 0.9919
+        },
+        "other": {
+          "n": 3023,
+          "recall": 0.9983
+        },
+        "product_question": {
+          "n": 330,
+          "recall": 1.0
+        },
+        "return_refund": {
+          "n": 705,
+          "recall": 0.9986
+        }
+      },
+      "shop_intent_rows": {
+        "n": 1852,
+        "accuracy": 0.9957,
+        "macro_f1": 0.7971
+      },
+      "what": "MiniLM + LR trained on Bitext train relabelled to v1's 7 intents (fixed mapping, confirmed by John 2026-12-08), scored once on the Bitext test split (SYNTHETIC, our split)"
+    },
+    "part_b_sets": {
+      "clinc_oos_test": 1000,
+      "banking77_sample": 1000,
+      "banking77_pool_labels": 73,
+      "seed": 42
+    },
+    "output_tokens_basis": {
+      "n": 1236,
+      "mean": 57.2,
+      "p95": 171.0
+    }
+  }
+}

@@ -4,7 +4,11 @@
 !.env.example
 
 # runtime state
-data/
+# data/* (not data/) so the spend ledger can be tracked: it is the cumulative record of paid runs (PLAN-EXT E1)
+data/*
+!data/spend/
+data/spend/*
+!data/spend/ledger.json
 outbox/
 api/data/
 api/outbox/
@@ -36,3 +40,7 @@ Thumbs.db
 
 .cache/
 _site/
+
+# frontend build output
+frontend/dist/
+frontend/dist-admin/
