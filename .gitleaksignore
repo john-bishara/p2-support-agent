@@ -1,0 +1,6 @@
+# Reviewed false positives (gitleaks fingerprints: commit:file:rule:line). The embedder values are sha256 pins of
+# public model files; the test value is a throwaway JWT secret used only by the outcome tests.
+6c7fef7780d68e93488ea1bf2fe42ffbffcbf917:backend/src/support_v2/cache/embedder.py:generic-api-key:24
+6c7fef7780d68e93488ea1bf2fe42ffbffcbf917:backend/src/support_v2/cache/embedder.py:generic-api-key:28
+6c7fef7780d68e93488ea1bf2fe42ffbffcbf917:backend/src/support_v2/cache/embedder.py:generic-api-key:30
+6c7fef7780d68e93488ea1bf2fe42ffbffcbf917:backend/tests/test_redteam_v2_outcomes.py:generic-api-key:21

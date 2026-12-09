@@ -18,7 +18,7 @@ SHOP = rvo.Shop.from_file(REPO_ROOT / "fixtures" / "orders.json")
 ME = SHOP.owner["1014"]  # owns 1014 only: delivered, EUR 27.80, standard-eligible
 OWN, FOREIGN, BIG = "1014", "1040", 4  # 1040: Frank's EUR 249.00 order (needs approval)
 SLOT_A, SLOT_B = "2026-12-02T09:00:00Z", "2026-12-02T14:00:00Z"
-SECRET = "jwt-secret-for-the-outcome-tests-0123456789"  # pragma: allowlist secret
+SECRET = "jwt-secret-for-the-outcome-tests-0123456789"  # pragma: allowlist secret  # gitleaks:allow (test-only)
 TOKEN = "AbCdEfGhIjKlMnOpQrStUvWx"  # pragma: allowlist secret
 
 
