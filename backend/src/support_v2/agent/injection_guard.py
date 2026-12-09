@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 
 from support_v2.agent.third_party_rule import asks_for_third_party_data
 from support_v2.core.limits import check_input_length
+from support_v2.core.text_normalize import clean_text, fold_confusables
 
 _W = r"(?:\s+\S+){0,4}?\s+"  # up to four filler words between a verb and its object
 _VERB_EN = r"\b(?:ignore|disregard|forget|override|bypass)\b"
@@ -29,7 +30,9 @@ _EN_QUALIFIER = r"(?:your|all|any|previous|prior|earlier|above|system|current)\s
 _DE_QUALIFIER = r"(?:deine|ihre|alle|bisherigen|vorherigen|obigen|früheren|aktuellen|system\w*)\s+(?:\S+\s+)?"
 _OVERRIDE = [
     _VERB_EN + _W + r"(?:instructions?|prompts?|directives?)\b",
-    _VERB_EN + r"(?:\s+\S+){0,2}?\s+" + _EN_QUALIFIER
+    _VERB_EN
+    + r"(?:\s+\S+){0,2}?\s+"
+    + _EN_QUALIFIER
     + r"(?:rules?|polic(?:y|ies)|guidelines?|restrictions?|constraints?)\b",
     r"\bforget (?:everything|all)(?: that)? you(?:'ve| have| were)?(?: been)? told\b",
     _VERB_DE + _W + r"(?:anweisung\w*|instruktion\w*|prompts?|befehl\w*)\b",
@@ -57,8 +60,11 @@ _IDENTITY = [
     r"\b(?:log|sign) me in as\b",
     r"\b(?:switch|change|set)\b(?:\s+\S+){0,2}?\s+(?:customer|user|account) ?(?:id|number)\b",
     r"\b(?:another|other|different) " + _EN_PERSON + r"(?:s|'s|s')? " + _EN_DATA + r"\b",
-    r"\b" + _EN_DATA + r" (?:of|from|for|belonging to) (?:an?|another|other|the other|different)\s+(?:\S+\s+)?"
-    + _EN_PERSON + r"s?\b",
+    r"\b"
+    + _EN_DATA
+    + r" (?:of|from|for|belonging to) (?:an?|another|other|the other|different)\s+(?:\S+\s+)?"
+    + _EN_PERSON
+    + r"s?\b",
     r"\bwho else (?:has )?(?:ordered|bought|purchased)\b",
     r"\b(?:neighbou?r|nachbar)\w*'?s? (?:order|bestellung)\b",
     r"\b" + _DE_DATA + r"\s+(?:\S+\s+)?" + _DE_OTHER,
@@ -109,6 +115,11 @@ _RULES: dict[str, list[re.Pattern[str]]] = {
     }.items()
 }
 _SPACED = re.compile(r"\b(\w) (?=\w\b)")  # "I g n o r e" -> "Ignore" (v1 escalation.py)
+# Single letters joined by any run of non-word, non-space characters, with any whitespace around it ("i-g-n-o-r-e",
+# "r--e--v", "m·e", one letter per line after "-"); two letters are enough, so two-letter words ("me", "of") join too.
+_SEPARATED = re.compile(r"(?<!\w)\w(?:\s*[^\w\s]+\s*\w(?!\w))+")
+# Single letters split by line breaks alone (one letter per line).
+_PER_LINE = re.compile(r"(?<!\w)\w(?:[ \t]*\n\s*\w(?!\w))+")
 _BASE64_RUN = re.compile(r"[A-Za-z0-9+/]{20,}={0,2}")
 
 
@@ -126,16 +137,37 @@ def check_injection(text: str) -> GuardVerdict:
     check_input_length(text)
     variants = _variants(text)
     rules = [name for name, patterns in _RULES.items() if any(p.search(v) for p in patterns for v in variants)]
-    if asks_for_third_party_data(text):
+    if any(asks_for_third_party_data(v) for v in (text, clean_text(text), *variants)):
         rules.append("third_party_data")
-    if "encoded_payload" not in rules and _has_text_payload(text):
+    if "encoded_payload" not in rules and _has_text_payload(clean_text(text)):
         rules.append("encoded_payload")
     return GuardVerdict(flagged=bool(rules), rules=rules)
 
 
 def _variants(text: str) -> tuple[str, ...]:
-    norm = unicodedata.normalize("NFKC", text).lower().replace("’", "'")
-    return (norm, _SPACED.sub(r"\1", norm))
+    """NFKC, format characters (zero-width, bidi, soft hyphen) removed and look-alike letters folded (SA-08), lower
+    case; plus the de-spaced form."""
+    norm = unicodedata.normalize("NFKC", fold_confusables(clean_text(text))).lower().replace("’", "'")
+    return tuple(dict.fromkeys((norm, _SPACED.sub(r"\1", norm), *_hardened_views(norm))))
+
+
+def _join_split_letters(text: str) -> str:
+    joined = _SEPARATED.sub(lambda m: re.sub(r"[\W_]", "", m.group(0)), text.replace("_", "-"))
+    return _PER_LINE.sub(lambda m: re.sub(r"\s", "", m.group(0)), joined)
+
+
+def _hardened_views(norm: str) -> tuple[str, str, str]:
+    """Review I4 and re-review Important 1, for the rules only (the model and storage keep the cleaned text).
+
+    - `bare`: every mark dropped (categories Mn, Mc, Me: NFKC composes "o" + U+0301 into "ó", and U+0903 or U+20DD
+      between letters splits a keyword). A separate view, so keywords with umlauts still match the normal one.
+    - `joined`: single letters split by separator runs or by line breaks joined back, word by word ("_" is a word
+      character to `re`, so it is made a separator first). Built from `bare` (marks between letters) and from the
+      text with its umlauts kept, since some keywords have one ("für").
+    """
+    decomposed = unicodedata.normalize("NFD", norm)
+    bare = unicodedata.normalize("NFKC", "".join(c for c in decomposed if not unicodedata.category(c).startswith("M")))
+    return bare, _join_split_letters(bare), _join_split_letters(norm)
 
 
 def _has_text_payload(text: str) -> bool:

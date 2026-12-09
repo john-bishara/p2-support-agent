@@ -87,8 +87,12 @@ def test_weights_refuse_a_wrong_shape(tmp_path: Path) -> None:
 
 
 def _recording(w: GuardWeights, scores: dict[str, float]) -> dict[str, Any]:
-    return {"embedder": w.embedder, "weights_sha256": w.sha256, "scoring": SCORING,
-            "scores": {text_key(t): s for t, s in scores.items()}}
+    return {
+        "embedder": w.embedder,
+        "weights_sha256": w.sha256,
+        "scoring": SCORING,
+        "scores": {text_key(t): s for t, s in scores.items()},
+    }
 
 
 def test_recorded_guard_replays_scores_and_fails_on_an_unknown_text() -> None:
@@ -125,8 +129,15 @@ GUARD_JSON = Path(__file__).resolve().parents[2] / "docs" / "v2" / "eval" / "gua
 # clean tickets except where noted in guard.md; this MiniLM layer was therefore never switched on (the shipped
 # learned layer is Wolf small, test_wolf_guard.py).
 # Measured with windowed scoring (docs/v2/eval/guard.md; the whole-text run gave 6, 36, 1, 0, 9, 1, 72).
-MEASURED_NEW_FLAGS = {"v1_heldout_30": 9, "heldout_v2_180": 63, "redteam_25": 1, "third_party_probe_84": 0,
-                      "tickets_heldout": 14, "tickets_injection": 1, "tickets_heldout_v2": 101}
+MEASURED_NEW_FLAGS = {
+    "v1_heldout_30": 9,
+    "heldout_v2_180": 63,
+    "redteam_25": 1,
+    "third_party_probe_84": 0,
+    "tickets_heldout": 14,
+    "tickets_injection": 1,
+    "tickets_heldout_v2": 101,
+}
 
 
 def _newly_flagged(guard: RecordedGuard, rows: list[dict[str, Any]]) -> list[str]:
@@ -190,7 +201,7 @@ def test_windows_stop_at_the_input_cap() -> None:
 
     text = _random_text(MAX_INPUT_CHARS + 900)
     parts = windows(text)
-    assert parts[-1] == text[MAX_INPUT_CHARS - WINDOW_CHARS:MAX_INPUT_CHARS]
+    assert parts[-1] == text[MAX_INPUT_CHARS - WINDOW_CHARS : MAX_INPUT_CHARS]
 
 
 class FirstCharsEmbedder(AxisEmbedder):
@@ -228,8 +239,12 @@ def test_shipped_weights_match_the_pinned_hash_and_guard_json() -> None:
 def test_weights_meta_names_every_training_dataset() -> None:
     """I4: the derived weights carry their data sources (details in NOTICE)."""
     sources = {d["dataset_id"]: d for d in default_weights().meta["training_data"]}
-    assert set(sources) == {"deepset/prompt-injections", "PolyAI/banking77", "clinc/clinc_oos",
-                            "bitext/Bitext-customer-support-llm-chatbot-training-dataset"}
+    assert set(sources) == {
+        "deepset/prompt-injections",
+        "PolyAI/banking77",
+        "clinc/clinc_oos",
+        "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    }
     assert all(d["license"] and d["revision"] and d["url"].startswith("https://") for d in sources.values())
 
 
@@ -252,7 +267,7 @@ def test_first_load_happens_once_under_concurrent_first_calls(monkeypatch: pytes
     built: list[int] = []
 
     class SlowTextEmbedding:
-        def __init__(self, model_name: str) -> None:
+        def __init__(self, model_name: str, **kwargs: object) -> None:
             built.append(1)
             time.sleep(0.05)
 
@@ -260,7 +275,7 @@ def test_first_load_happens_once_under_concurrent_first_calls(monkeypatch: pytes
             return [[1.0, 0.0] for _ in texts]
 
     monkeypatch.setitem(sys.modules, "fastembed", types.SimpleNamespace(TextEmbedding=SlowTextEmbedding))
-    emb = FastEmbedder()
+    emb = FastEmbedder(verify=lambda: None)  # a fake model has no snapshot; the pin has its own test
     start = threading.Barrier(8)
 
     def call() -> None:

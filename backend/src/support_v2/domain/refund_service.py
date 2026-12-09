@@ -24,8 +24,9 @@ from support_v2.domain.audit import AuditValue, record
 from support_v2.domain.refund_rules import OrderView, evaluate_refund
 from support_v2.domain.tx import SessionFactory, run_in_transaction
 
-RefundStatus = Literal["approved", "pending_approval", "rejected", "refused", "not_found"]
-ACTIVE_STATUSES = ("approved", "pending_approval")
+RefundStatus = Literal["approved", "pending_approval", "rejected", "reversed", "refused", "not_found"]
+# A reversed refund (SA-19) still blocks the order: asking again answers "already exists", never a new approval.
+ACTIVE_STATUSES = ("approved", "pending_approval", "reversed")
 DUPLICATE_KEY = "duplicate request (same idempotency key)"
 ALREADY_EXISTS = "refund already exists for order"
 
@@ -45,7 +46,7 @@ class RefundOutcome:
 
 
 def order_view(order: Order) -> OrderView:
-    return OrderView(order.id, order.customer_id, order.status, order.amount_cents, order.delivered_at)
+    return OrderView(order.id, order.customer_id, order.status, order.amount_cents, order.delivered_at, order.note)
 
 
 async def request_refund(
@@ -138,7 +139,13 @@ async def _conflicting_row(session: AsyncSession, order_id: str, key: str) -> Re
 async def _insert_ledger(session: AsyncSession, order_id: str, key: str, amount_cents: int, status: str) -> int | None:
     stmt = (
         insert(RefundLedger)
-        .values(order_id=order_id, idempotency_key=key, amount_cents=amount_cents, status=status)
+        .values(
+            order_id=order_id,
+            idempotency_key=key,
+            amount_cents=amount_cents,
+            status=status,
+            auto_approved=status == "approved",  # SA-19: only these may be reviewed or reversed as automatic
+        )
         .on_conflict_do_nothing()  # any unique backstop: same key, or a second active refund for the order
         .returning(RefundLedger.id)
     )

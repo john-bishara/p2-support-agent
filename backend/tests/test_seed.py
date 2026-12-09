@@ -65,3 +65,20 @@ async def test_slot_insert_without_id_after_seed(clean_db: AsyncEngine) -> None:
         await s.commit()
         total = (await s.execute(select(func.count()).select_from(DeliverySlot))).scalar_one()
     assert total == 13
+
+
+async def test_seed_stores_customer_names_also_on_an_older_database(clean_db: AsyncEngine) -> None:
+    """SA-10: the masker masks the signed-in customer's name, so the seed stores it; a database seeded before
+    migration 0005 (names NULL) gets them on the next seed run."""
+    from sqlalchemy import update
+
+    factory = async_sessionmaker(clean_db, expire_on_commit=False)
+    orders = json.loads((REPO_ROOT / "fixtures" / "orders.json").read_text(encoding="utf-8"))
+    first = orders[0]["customer"]
+    async with factory() as s:
+        await seed(s, REPO_ROOT / "fixtures")
+        await s.execute(update(Customer).values(name=None))
+        await s.commit()
+        await seed(s, REPO_ROOT / "fixtures")
+        name = (await s.execute(select(Customer.name).where(Customer.id == customer_id_for(first["email"])))).scalar()
+    assert name == first["name"]

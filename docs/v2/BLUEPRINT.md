@@ -25,7 +25,7 @@ Approved by John, 7 Dec 2026. The rules in `E:\ai-portfolio\_shared\V2-RULES.md`
    ▼
 [FastAPI streaming gateway] ─► verify session JWT ─► bind customer_id server-side
    1 input guardrail: rate limit + PII masking + injection filter + token budget
-   2 Redis policy cache: exact SHA-256, or cosine ≥ 0.94 on FAQ embeddings
+   2 Redis policy cache: exact SHA-256, or cosine ≥ 0.94 on FAQ embeddings — superseded 2026-12-08: exact-only (DESIGN.md, DECISIONS.md: 0/16 dev hits, 0/30 held-out)
        HIT  → stream the cached answer (<50 ms, $0)
        MISS → LangGraph agent
 [LangGraph support graph]

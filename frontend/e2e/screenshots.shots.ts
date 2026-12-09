@@ -25,7 +25,7 @@ test("chat and inspector: a policy question and an order-status question", async
 
 test("approval: a refund over the cap waits in the queue", async ({ page }) => {
   await queueRefund(page);
-  await expect(page.getByRole("region", { name: "Approval queue" })).toContainText("waiting for an admin");
+  await expect(page.getByRole("region", { name: "Approval queue" })).toContainText("waiting for an approver");
   await shot(page, "approval");
 });
 

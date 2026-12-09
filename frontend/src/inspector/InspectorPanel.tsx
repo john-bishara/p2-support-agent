@@ -41,6 +41,8 @@ function toRow(event: ChatEvent, i: number): Row | null {
       return { key, rail: "error", title: event.payload.message, code: event.payload.code };
     case "done":
       return { key, rail: "done", title: `Finished: ${event.payload.status.replace("_", " ")}`, code: event.payload.source || undefined, detail: formatUsd(event.payload.cost_usd) };
+    case "approval_decided":
+      return null; // never part of a turn: shown in the approval queue and the chat
   }
 }
 
@@ -102,13 +104,20 @@ export function InspectorPanel({ chat }: { chat: ChatState }) {
           <p className="muted">No refunds waiting. Refunds over €50 or older than 14 days queue here for a person.</p>
         ) : (
           <ul className="queue__list">
-            {chat.approvals.map((a) => (
-              <li key={a.ledger_id} className="queue__item">
-                <code>{a.order_id}</code>
-                <span className="queue__amount">{formatEur(a.amount_eur)}</span>
-                <span className="muted">Ledger #{a.ledger_id}, waiting for an admin (token sent to the simulated outbox)</span>
-              </li>
-            ))}
+            {chat.approvals.map((a) => {
+              const decided = chat.decisions.find((d) => d.refund_id === a.ledger_id);
+              return (
+                <li key={a.ledger_id} className="queue__item" data-testid="approval-item" data-status={decided?.status ?? "pending"}>
+                  <code>{a.order_id}</code>
+                  <span className="queue__amount">{formatEur(a.amount_eur)}</span>
+                  <span className="muted">
+                    {decided
+                      ? `Ledger #${a.ledger_id}, ${decided.status} by a person`
+                      : `Ledger #${a.ledger_id}, waiting for an approver (token sent to the approver's mailbox)`}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>

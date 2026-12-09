@@ -9,9 +9,20 @@ import path from "node:path";
 import { expect, type APIRequestContext, type Page } from "@playwright/test";
 
 export const API_URL = process.env.E2E_API_URL ?? "http://127.0.0.1:8022";
-const ADMIN_TOKEN = process.env.E2E_ADMIN_TOKEN ?? "";
+/** The approver page (admin side only; playwright.config.ts starts it with `npm run admin`). */
+export const ADMIN_URL = process.env.E2E_ADMIN_URL ?? "http://127.0.0.1:5183";
 const OUTBOX_DIR = process.env.E2E_OUTBOX_DIR ?? "";
 const REPO = path.resolve(import.meta.dirname, "..", "..");
+/** The approver's own mailbox (plaintext tokens, SA-03): E2E_MAILBOX_DIR, else the outbox's `mailbox` folder. */
+const MAILBOX_DIR = process.env.E2E_MAILBOX_DIR ?? (OUTBOX_DIR ? path.join(OUTBOX_DIR, "mailbox") : "");
+const APPROVER_TOKEN_FILE = process.env.E2E_APPROVER_TOKEN_FILE ?? path.join(REPO, "data", "e2e", "approver_token");
+
+/** A named approver's token (SA-03): E2E_APPROVER_TOKEN, else the file ci/serve_api.py writes. */
+export function approverToken(): string {
+  const token = process.env.E2E_APPROVER_TOKEN ?? (existsSync(APPROVER_TOKEN_FILE) ? readFileSync(APPROVER_TOKEN_FILE, "utf-8").trim() : "");
+  if (!token) throw new Error("set E2E_APPROVER_TOKEN (python -m support_v2.core.approver_auth issue <id>) or run ci/serve_api.py");
+  return token;
+}
 
 type FixtureOrder = { order_id: string; status: string; total_eur: number; customer: { email: string } };
 
@@ -89,29 +100,27 @@ export async function queueRefund(page: Page, skip: string[] = []): Promise<{ or
 
 // ---- the admin side: the approval token, then the admin API on the api's own port ----
 
-/** The simulated approval e-mail: E2E_OUTBOX_DIR if set (CI), else read from the compose api container. */
+/** The approver's simulated e-mail (the mailbox letter holds the token; the outbox only its hash): E2E_MAILBOX_DIR /
+ * E2E_OUTBOX_DIR if set (CI), else read from the compose api container. */
 export function approvalToken(ledgerId: number): string {
   let raw: string;
-  if (OUTBOX_DIR) {
-    const file = path.join(OUTBOX_DIR, `${ledgerId}.json`);
-    if (!existsSync(file)) throw new Error(`no outbox file ${file}`);
+  if (MAILBOX_DIR) {
+    const file = path.join(MAILBOX_DIR, `${ledgerId}.json`);
+    if (!existsSync(file)) throw new Error(`no mailbox letter ${file}`);
     raw = readFileSync(file, "utf-8");
   } else {
     raw = execFileSync(
       "docker",
-      ["compose", "-f", path.join(REPO, "docker-compose.yml"), "exec", "-T", "api", "cat", `/repo/data/approval_outbox/${ledgerId}.json`],
+      ["compose", "-f", path.join(REPO, "docker-compose.yml"), "exec", "-T", "api", "cat", `/repo/data/approval_outbox/mailbox/${ledgerId}.json`],
       { encoding: "utf-8", timeout: 30_000 },
     );
   }
   const token = (JSON.parse(raw) as { token?: unknown }).token;
-  if (typeof token !== "string") throw new Error("the outbox file has no token");
+  if (typeof token !== "string") throw new Error("the mailbox letter has no token");
   return token;
 }
 
-const adminHeaders = () => {
-  if (!ADMIN_TOKEN) throw new Error("set E2E_ADMIN_TOKEN to the api's P2V2_ADMIN_TOKEN");
-  return { authorization: `Bearer ${ADMIN_TOKEN}` };
-};
+const adminHeaders = () => ({ authorization: `Bearer ${approverToken()}` });
 
 export const redeem = (request: APIRequestContext, token: string) =>
   request.post(`${API_URL}/api/v1/approvals/redeem`, { headers: adminHeaders(), data: { token } });

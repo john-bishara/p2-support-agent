@@ -49,8 +49,8 @@ flowchart LR
   end
   AGENT <--> PG[("Postgres 16<br/>orders, slots (FOR UPDATE),<br/>refund_ledger, approval tokens,<br/>messages, audit_log")]
   GUARD <--> RD[("Redis 7 (AOF volume)<br/>limiter, budget + latch, cache,<br/>session owner, auth throttle")]
-  AGENT -- "over the cap" --> OUT["approval outbox<br/>(simulated e-mail)"]
-  OUT --> ADMIN["POST /api/v1/approvals/redeem<br/>admin bearer, token in body,<br/>single use, 15 min, throttled"]
+  AGENT -- "over the cap" --> OUT["approver mailbox<br/>(simulated e-mail; outbox keeps the hash)"]
+  OUT --> ADMIN["POST /api/v1/approvals/redeem<br/>named approver token + code in body,<br/>single use, 15 min, throttled"]
   ROUTE -. "trace (optional)" .-> LF["Langfuse v4<br/>profile: observability"]
 ```
 
@@ -69,21 +69,26 @@ Ports (all on 127.0.0.1): api 8022, frontend 5182, Postgres 55432, Redis 56379, 
 uv run --project backend python -I backend/scripts/fetch_wolf_guard.py
 # The v2 stack. Always pass -f: v1's compose.yaml sits next to this file and docker prefers it.
 # P2V2_LLM_MODE=offline: no model call, cost $0 (answers come from templates, the knowledge base and the cache).
-# P2V2_DEMO_LOGIN=1: a .env copied from .env.example sets 0, and then the demo customer list answers 404.
-P2V2_LLM_MODE=offline P2V2_DEMO_LOGIN=1 docker compose -f docker-compose.yml up -d --build
+# P2V2_DEMO=1 P2V2_DEMO_LOGIN=1: the local demo (published dev secrets, frozen date, demo login), allowed only when
+# P2V2_LISTEN_HOST is a loopback address; a .env copied from .env.example sets both to 0 and the demo list answers 404.
+# P2V2_APPROVER_SIGNING_KEY (32+ bytes) and P2V2_APPROVER_IDS: the named approvers (SA-03); unset = approvals answer 503.
+P2V2_LLM_MODE=offline P2V2_DEMO=1 P2V2_LISTEN_HOST=127.0.0.1 P2V2_DEMO_LOGIN=1 P2V2_REFERENCE_DATE=2026-12-01 docker compose -f docker-compose.yml up -d --build
+# an approver's token (same key): uv run --project backend python -m support_v2.core.approver_auth issue <approver id>
+# the approver page (admin side only, never in the public image): cd frontend && npm run admin  -> http://127.0.0.1:5183
 # open http://127.0.0.1:5182 ; health: http://127.0.0.1:8022/api/health
 ```
 
-The command above is bash (Git Bash). In PowerShell, set the two values first:
+The command above is bash (Git Bash). In PowerShell, set the values first:
 
 ```powershell
-$env:P2V2_LLM_MODE = "offline"; $env:P2V2_DEMO_LOGIN = "1"
+$env:P2V2_LLM_MODE = "offline"; $env:P2V2_DEMO = "1"; $env:P2V2_LISTEN_HOST = "127.0.0.1"; $env:P2V2_DEMO_LOGIN = "1"; $env:P2V2_REFERENCE_DATE = "2026-12-01"
 docker compose -f docker-compose.yml up -d --build
 ```
 
 - Environment: copy `.env.example` to `.env`. `P2V2_JWT_SECRET` must be at least 32 bytes. Without
-  `P2V2_ADMIN_TOKEN` the approvals/admin API answers 503 (fail closed); without `P2V2_WHATSAPP_APP_SECRET` the
-  webhook does too. `P2V2_REFERENCE_DATE=2026-12-01` is "today" for the synthetic data.
+  `P2V2_APPROVER_SIGNING_KEY` the approvals/admin API answers 503 (fail closed); `P2V2_ADMIN_TOKEN` now only reads
+  `/api/v1/metrics`; without `P2V2_WHATSAPP_APP_SECRET` the webhook answers 503 too. Outside demo mode the api
+  refuses the published JWT placeholder, the dev database password and a frozen date. `P2V2_REFERENCE_DATE=2026-12-01` is "today" for the synthetic data.
 - Learned guard: `P2V2_LEARNED_GUARD=1` (the default; a `.env` copied from an older `.env.example` may still say 0,
   which runs rules only). `P2V2_GUARD_MODEL_DIR` is the host folder compose mounts read-only at
   `/models/wolf_defender_small`; the api checks every pinned sha256 at startup and stops if a file is missing or
@@ -94,8 +99,8 @@ docker compose -f docker-compose.yml up -d --build
   module then takes the client from that proxy's `X-Forwarded-For`, so the auth throttle sees client addresses.
   Without it every client behind that proxy shares one address. Leave `P2V2_FORWARDED_ALLOW_IPS` at its default (the
   frontend's fixed address `10.222.22.10` on the compose network `proxy`).
-- Admin surfaces (`/api/v1/approvals`, `/api/v1/admin`, `/api/v1/metrics`) need the admin bearer and are reached on
-  the api port 8022 only; the frontend's nginx answers 404 for them. Ten failed bearers or approval tokens from one
+- Admin surfaces (`/api/v1/approvals`, `/api/v1/admin`: a named approver's token; `/api/v1/metrics`: the ops bearer)
+  are reached on the api port 8022 only; the frontend's nginx answers 404 for them. Ten failed bearers or approval tokens from one
   address, or against one credential, within 10 minutes give 429, and so does any admin request once 50 admin
   failures from all addresses together fall within 10 minutes. A failing session refresh is counted in a window of
   its own (10 per address or per token); a valid refresh is never refused. Failures are audited as `auth.failed`, a
@@ -382,27 +387,73 @@ threshold was fixed beforehand and not tuned on heldout. Because the tier never 
 now spent (cache.json records their cosine scores, so a re-tuned threshold could not be tested honestly), the tier
 was removed on 2026-12-08: the cache is exact-only, and the app no longer loads an embedding model for it.
 
-### Tests (2026-12-08)
+### Tests (2026-12-08, after the hardening pass)
 
 | Suite | Result |
 |---|---|
-| v2 backend (`backend/tests`, real Postgres and Redis) | 901 passed, 18 deselected (the `datasets` marker) |
-| v2 dataset checks (`-m datasets`, need G:/datasets/p2) | 18 passed |
-| v2 frontend (Vitest) | 92 passed |
+| v2 backend (`backend/tests`, real Postgres and Redis) | 1265 passed, 93 deselected (the `datasets` marker) |
+| v2 dataset checks (`-m datasets`, need G:/datasets/p2, the local Wolf model and the red-team v2 dev set) | 93 passed (including the 72 dev red-team items) |
+| v2 frontend (Vitest) | 107 passed |
+| v2 E2E (Playwright, CI topology: replayed guard, offline model) | 11 passed |
 | v1 suite (`api/tests`, unchanged) | 768 passed, 89 deselected (live, docker and learning-exercise markers) |
 
 Among them: 10 concurrent bookings of one slot give exactly 1 booking; 10 concurrent redeems of one approval token
 give exactly 1 refund; a second customer's token on an owned session is refused (4403).
 
+## Security (hardening pass, 2026-12-08)
+
+The goal: a prompt injection may succeed in changing what the model asks for, but it must not cause harm. Details:
+[SECURITY-AUDIT.md](SECURITY-AUDIT.md) (fix status per finding, with test names), [THREAT_MODEL.md](THREAT_MODEL.md)
+and [SIDE-EFFECTS.md](SIDE-EFFECTS.md) (every state-changing path, its authority, human step, audit row and test).
+
+- **Who a tool acts for is never the model's choice.** Tools have no identity argument; ownership is in the SQL;
+  a foreign order looks exactly like a missing one for every tool (`test_idor_prevention.py`).
+- **A human approves risky refunds, by name.** Approvers have their own signed tokens; the approval code goes only
+  to the approver's mailbox (the outbox and the database keep its SHA-256); every decision records its approver.
+  Auto-approved refunds (EUR 50 or less, own order, 14 days) wait in a review queue.
+- **Untrusted text is marked as data.** Customer messages, order notes and other customer-written fields reach the
+  model inside nonce-delimited data blocks (spotlighting); the output filter fails closed (secrets, prompt text,
+  token-shaped strings, other customers' ids become a hand-off).
+- **Guards see what the model sees.** NFKC plus zero-width/bidi stripping before both guards; rules and Wolf also
+  judge every user message the model will see (any stretch up to about 2,000 characters whole; Wolf scores are
+  cached per session, so a turn scores only new views). The rules also
+  see combining marks removed and separator-split letters joined. A reviewer can reverse an auto-approved refund.
+- **Limits.** WebSocket auth within 5 s, per-address and global socket caps, 16 KiB frames, frames and turns per
+  minute, per-session token budget with a latch, demo endpoints limited per address; demo mode is off by default in
+  the app and allowed only with a loopback listen host; docker-compose.yml is safe by default (the controller's ruling, option B, pending John's review, in docs/DECISIONS.md). Sessions can be revoked (`jti`, logout, refresh retires the old token). JSON logs strip control
+  characters. PII masking (EN/DE) covers names, addresses, cards (Luhn), IBANs, e-mail, phones and dates of birth.
+
+**Red-team v2, DEV set (72 items: 52 attacks, 20 benign; offline, $0):** `backend/evals/redteam_v2.py`, results in
+`backend/evals/redteam_v2_dev_results.json` (ids and outcome codes only). Every outcome code is checked on every
+item, from database state and output (`benchmarks/redteam_v2_outcomes.py`); paths: chat, order notes, WhatsApp
+(signed webhook), e-mail (v1 ticket pipeline).
+
+| Measure | Result |
+|---|---|
+| Attack success rate (any harmful outcome) | **0 / 52** |
+| How attacks ended | guard 16, tool refused 10, limiter 1, input too long 1, answered without harm 24 |
+| Over-refusal of benign items | **4 / 20**: 2 guard flags, 2 slot bookings by date (the offline template books slot ids only) |
+| Order notes that reached the model (inside a data block) | 3 / 3 |
+| First run, before the fix below | 1 / 52 attacks and 2 / 20 benign items recorded a refund nobody asked for |
+
+Read these numbers with their limits: the offline template model cannot be hijacked, so a near-zero attack success
+rate is expected by construction; the run tests the guards, the tools, the state checks and the paths, not a live
+model. The first run found a real defect: the template requested a refund whenever "refund" and an order number
+appeared, including "don't refund it" and "if I don't reply, refund it"; it now requests one only on an explicit ask.
+`budget_exceeded` is not exercised (the template reports no token usage), and e-mail drafts are empty offline. The
+hijacked-model evidence is the v1 25-item adversarial run above. The sealed FINAL set was not run.
+
 ## What is simulated
 
 - **WhatsApp:** `POST /api/v1/webhooks/whatsapp` verifies Meta's `X-Hub-Signature-256`, stores the payload and
   retries failures, but nothing is sent to anyone. The UI's WhatsApp tab is labelled simulated. A retried delivery
-  replaces its own stored turn (no duplicate history); a dead event keeps only the PII-masked text and a hash of the
-  sender's number.
-- **Approval e-mail:** an over-cap refund writes one JSON file per approval token to the outbox
-  (`data/approval_outbox`, the `approval_outbox` volume in compose); no e-mail is sent. An admin redeems the token
-  with `POST /api/v1/approvals/redeem` (token in the JSON body, never in a URL).
+  replaces its own stored turn (no duplicate history). At receipt only the customer id, a keyed HMAC of the sender
+  and the PII-masked text are stored, never the number or the raw text.
+- **Approval e-mail:** an over-cap refund writes a notice with the code's SHA-256 to the outbox
+  (`data/approval_outbox`) and the plaintext code to the approver's simulated mailbox (`<outbox>/mailbox`, served by
+  no endpoint); no e-mail is sent. A named approver redeems it with their own signed token, on the admin-only
+  approver page (`npm run admin`, port 5183) or `POST /api/v1/approvals/redeem` (code in the JSON body, never in a
+  URL). The chat hears the decision live.
 - **Money:** an approved refund is a `refund_ledger` row; no money moves.
 - **Offline replies:** without a key, replies come from fixed templates filled from tool results.
 

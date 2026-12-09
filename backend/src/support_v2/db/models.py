@@ -23,7 +23,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-REFUND_STATUSES = ("pending_approval", "approved", "rejected")
+REFUND_STATUSES = ("pending_approval", "approved", "rejected", "reversed")  # reversed: SA-19, migration 0006
 
 
 class Base(DeclarativeBase):
@@ -41,6 +41,7 @@ class Customer(Base):
     email: Mapped[str] = mapped_column(String(255), unique=True)
     phone: Mapped[str | None] = mapped_column(String(32))
     tier: Mapped[str] = mapped_column(String(16), default="standard")
+    name: Mapped[str | None] = mapped_column(String(120))  # migration 0005: masked anywhere in a message (SA-10)
 
 
 class Order(Base):
@@ -51,6 +52,8 @@ class Order(Base):
     status: Mapped[str] = mapped_column(String(32))
     amount_cents: Mapped[int] = mapped_column(BigInteger)
     delivered_at: Mapped[date | None] = mapped_column(Date)
+    # migration 0005: customer-controlled delivery note; untrusted data, spotlighted in the lookup tool's result
+    note: Mapped[str | None] = mapped_column(Text)
 
 
 class DeliverySlot(Base):
@@ -81,6 +84,16 @@ class RefundLedger(Base):
     amount_cents: Mapped[int] = mapped_column(BigInteger)
     status: Mapped[str] = mapped_column(Enum(*REFUND_STATUSES, name="refund_status"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=_now())
+    # migration 0005: who decided a pending refund (SA-03), who reviewed an auto-approved one (SA-19)
+    decided_by: Mapped[str | None] = mapped_column(String(64))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    reviewed_by: Mapped[str | None] = mapped_column(String(64))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # migration 0007 (re-review Minor 8, 10): approved by the rules alone (NULL on old rows a human may have
+    # approved: never reviewable or reversible as automatic), and who reversed it (the reviewer is kept).
+    auto_approved: Mapped[bool | None] = mapped_column(Boolean)
+    reversed_by: Mapped[str | None] = mapped_column(String(64))
+    reversed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class ApprovalToken(Base):

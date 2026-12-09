@@ -17,6 +17,7 @@ class OrderView:
     status: str
     amount_cents: int
     delivered_at: date | None
+    note: str | None = None  # customer-written delivery note (untrusted text; never used by the rules)
 
 
 @dataclass(frozen=True)

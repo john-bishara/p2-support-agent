@@ -234,8 +234,16 @@ def make_slots(domain_factory: async_sessionmaker[AsyncSession]):  # type: ignor
 
 # --- the FastAPI app (Task 10) ---------------------------------------------------------------------------------
 APP_JWT_SECRET = "app-test-jwt-secret-" + "x" * 24  # >= 32 bytes, throwaway  # pragma: allowlist secret
-APP_WHATSAPP_SECRET = "whatsapp-test-app-secret"  # throwaway  # pragma: allowlist secret
-APP_ADMIN_TOKEN = "admin-test-token"  # pragma: allowlist secret
+APP_WHATSAPP_SECRET = "whatsapp-test-app-secret-" + "w" * 8  # throwaway  # pragma: allowlist secret
+APP_ADMIN_TOKEN = "admin-test-token-" + "a" * 16  # pragma: allowlist secret
+APP_APPROVER_KEY = "approver-test-signing-key-" + "k" * 16  # throwaway  # pragma: allowlist secret
+
+
+def approver_auth(approver_id: str = "alice") -> dict[str, str]:
+    """Headers for the approvals and admin APIs: a named approver's token (SA-03)."""
+    from support_v2.core.approver_auth import issue_approver_token
+
+    return {"Authorization": f"Bearer {issue_approver_token(approver_id, APP_APPROVER_KEY)}"}
 
 
 @pytest.fixture
@@ -248,12 +256,12 @@ def make_app(clean_db, redis_client, redis_prefix, tmp_path):  # type: ignore[no
     from support_v2.app import AppOverrides, create_app
     from support_v2.core.config import Settings
 
-    def _make(chat_model=None, run_retry_worker: bool = False, learned_guard=None, **settings_kw):  # type: ignore[no-untyped-def]
+    def _make(chat_model=None, run_retry_worker: bool = False, learned_guard=None, guard_mode=None, **settings_kw):  # type: ignore[no-untyped-def]
         # The learned injection layer is ON in production (Wolf small, ~600 MB, not in CI). Tests never load it, and
         # arbitrary test text is not in its replay recording, so it is off here unless a test passes a scorer
         # (test_redteam passes the recorded real-model scores; test_wolf_guard passes fakes).
         values = {
-            "learned_guard": learned_guard is not None,
+            "learned_guard": guard_mode or (learned_guard is not None),  # guard_mode: "replay" (CI/E2E)
             "jwt_secret": APP_JWT_SECRET,
             "database_url": TEST_DATABASE_URL,
             "redis_url": TEST_REDIS_URL,
@@ -262,6 +270,11 @@ def make_app(clean_db, redis_client, redis_prefix, tmp_path):  # type: ignore[no
             "whatsapp_app_secret": APP_WHATSAPP_SECRET,
             "admin_token": APP_ADMIN_TOKEN,
             "demo_login": True,
+            "demo": True,  # a local demo: dev DB password, frozen date and demo login are allowed only so
+            "listen_host": "127.0.0.1",
+            "approver_signing_key": APP_APPROVER_KEY,
+            "approver_ids": "alice,bob",
+            "ws_max_connections_per_address": 1000,  # TestClient: every socket comes from one address
             "langfuse_public_key": None,
             "langfuse_secret_key": None,
         } | settings_kw

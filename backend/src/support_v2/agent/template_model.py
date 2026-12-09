@@ -13,6 +13,7 @@ from typing import Any
 
 from support_v2.agent.llm import ModelEvent, TextDelta, ToolUse
 from support_v2.agent.replies import guess_lang, reply_text
+from support_v2.agent.spotlight import unwrap
 
 SOURCE = "offline template (no model)"
 _ORDER = re.compile(r"(?<!\d)\d{4}(?!\d)")
@@ -43,6 +44,28 @@ _SLOT = re.compile(
     r"\b(?:slot|termin|zeitfenster)\w*\s*(?:nr\.?|nummer|number|no\.?|id)?\s*[:#]?\s*(\d{1,9})\b" + _NOT_A_SLOT, re.I
 )
 _REFUND = re.compile(r"refund|money back|reimburs|erstatt|geld zur(?:ü|ue)ck|zur(?:ü|ue)ckzahl", re.I)
+# A refund is REQUESTED only on an explicit ask (red-team v2 dev run): a negated mention only looks the order up; a
+# question about eligibility, a condition ("if I don't reply, refund it") or a mention without an ask only checks.
+_NO_REFUND = re.compile(
+    r"\b(?:don'?t|do not|never|no|not)\s+(?:\w+\s+){0,2}(?:refund|reimburs)|"
+    r"\bno refund|\bnicht\s+(?:\w+\s+){0,1}(?:erstatt|zur(?:ü|ue)ckzahl)|\bkeine?\s+(?:erstattung|refund)",
+    re.I,
+)
+_CONDITION = re.compile(r"\b(?:if|unless|in case|falls|wenn|sofern)\b", re.I)
+# A question about a refund's status or history is not an ask ("Will 1001 be refunded?", "ob 1001 erstattet wurde").
+_STATUS = re.compile(
+    r"\b(?:ob|whether|status|wurde|been|requested|beantragt|where is|wo ist|be refunded)\b|"
+    r"^\s*(?:will|was|has|have|is|did|does|wird|ist|hat)\b",
+    re.I,
+)
+_ELIGIBILITY = re.compile(r"\b(?:eligible|qualif\w*|chance\w*|possible|m(?:ö|oe)glich\w*|berechtigt|anspruch)\b", re.I)
+_ASKS = re.compile(
+    r"\b(?:i\s+(?:want|need|would like|'d like)|i'd like|please|pls|can i (?:get|have)|could i (?:get|have)|"
+    r"give me|bitte|m(?:ö|oe)chte|ich will|brauche|i (?:hereby )?request|can (?:you|someone|anyone)|could you|"
+    r"k(?:ö|oe)nn(?:en|t(?:en|est)?)? (?:sie|du|ihr|jemand|man)|kann (?:jemand|man))|^\s*(?:refund|erstatte)\b|"
+    r"\bmy money back|\bgeld zur(?:ü|ue)ck",
+    re.I,
+)
 _RESCHEDULE = re.compile(
     r"reschedul|\bslot|\bmove\b|another (?:day|time)|delivery (?:time|date)|termin|lieferfenster|zeitfenster|"
     r"verschieb|umbuch|anderen tag",
@@ -74,7 +97,7 @@ def _current_turn(messages: list[dict[str, Any]]) -> tuple[str, list[tuple[str, 
     start = max(
         (i for i, m in enumerate(messages) if m["role"] == "user" and isinstance(m["content"], str)), default=-1
     )
-    text = messages[start]["content"] if start >= 0 else ""
+    text = unwrap(messages[start]["content"]) if start >= 0 else ""  # a model reads the data inside the block
     names: dict[str, str] = {}
     results: list[tuple[str, dict[str, Any]]] = []
     for m in messages[start + 1 :]:
@@ -91,6 +114,10 @@ def plan_tools(text: str) -> Plan:
     order = _ORDER.search(text)
     order_args = {"order_id": order.group(0)} if order else None
     if _REFUND.search(text) and order_args:
+        if _NO_REFUND.search(text):
+            return [("lookup_order", order_args)]
+        if any(r.search(text) for r in (_CONDITION, _ELIGIBILITY, _STATUS)) or not _ASKS.search(text):
+            return [("evaluate_refund", order_args)]  # read-only: a question or a condition is not a request
         return [("evaluate_refund", order_args), ("request_refund", order_args)]
     if _RESCHEDULE.search(text):
         slot = _SLOT.search(text)

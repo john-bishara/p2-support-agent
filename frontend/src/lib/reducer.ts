@@ -8,7 +8,7 @@
  * "Moved past the guard" is an allow-list: only events the server emits AFTER masking reveal the text; an unknown
  * guardrail kind keeps the bubble hidden until `done` says the turn was answered.
  */
-import type { ApprovalPayload, CacheHitPayload, ChatEvent, DonePayload, ErrorPayload } from "./events";
+import type { ApprovalPayload, CacheHitPayload, ChatEvent, DecisionPayload, DonePayload, ErrorPayload } from "./events";
 
 export type UserView =
   | { state: "checking" }
@@ -30,6 +30,8 @@ export type Turn = {
 export type ChatState = {
   turns: Turn[];
   approvals: ApprovalPayload[];
+  /** Human decisions pushed live for this session's queued refunds, one per refund. */
+  decisions: DecisionPayload[];
   busy: boolean;
   /** Typed text of the open turn, held until the input guard has answered. Never rendered directly. */
   pendingText: string | null;
@@ -43,7 +45,7 @@ export type ChatAction =
   | { kind: "connection_lost" }
   | { kind: "reset" };
 
-export const initialState: ChatState = { turns: [], approvals: [], busy: false, pendingText: null, notice: null };
+export const initialState: ChatState = { turns: [], approvals: [], decisions: [], busy: false, pendingText: null, notice: null };
 
 /** Guardrail kinds that refuse a turn before the input guard masks anything. */
 export const PRE_GUARD_REFUSALS: ReadonlySet<string> = new Set([
@@ -130,6 +132,11 @@ function userAfter(turn: Turn, event: ChatEvent, pending: string | null): UserVi
 }
 
 function onEvent(state: ChatState, event: ChatEvent): ChatState {
+  if (event.type === "approval_decided") {
+    // Arrives whenever a person decides, not as part of a turn: it never touches the open turn.
+    const others = state.decisions.filter((d) => d.refund_id !== event.payload.refund_id);
+    return { ...state, decisions: [...others, event.payload] };
+  }
   const turn = openTurn(state);
   if (!turn) return event.type === "error" ? { ...state, notice: event.payload } : state;
   const next: Turn = { ...turn, events: [...turn.events, event], user: userAfter(turn, event, state.pendingText) };

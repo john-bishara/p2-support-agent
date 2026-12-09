@@ -1,13 +1,22 @@
 """Brute-force throttle for the credential-checking endpoints (approvals, admin, metrics, session refresh).
 
 Only FAILURES count: a wrong or missing admin bearer, an unknown or malformed approval token, a bad refresh token.
-Two endpoint classes keep separate windows, so failures on one never block the other:
-- ADMIN (approvals, admin, metrics on 8022). Checked BEFORE the bearer is compared, so a blocked client learns nothing.
+Three endpoint classes keep separate windows, so failures on one never block another:
+- ADMIN (approvals, admin, metrics on 8022). An approver token is verified FIRST (SA-21): a valid one never touches
+  the windows, so nobody can lock the real approver out. The ops bearer (metrics only) is checked against the
+  windows BEFORE it is compared (review #5), so once they are full a right guess is refused like a wrong one.
+- OPS (the metrics bearer): the same three windows as ADMIN, but its own (re-review Minor 7), so approver junk
+  never locks metrics out and guesses at metrics never lock approvers out. Being checked before the compare, it
+  needs Redis: metrics answer 503 while Redis is down.
+  A failing credential is checked against the windows (429 if one is full, so a blocked client learns nothing
+  more) and then counted. A valid approver who
+  submits unknown approval tokens is checked against his own credential window only (`credential_only`).
   Three Redis sliding windows: per client address, per credential (a keyed HMAC prefix of the supplied bearer, never
-  the value), and one GLOBAL window for the whole class. The global window is the hard bound on guessing: rotating
-  addresses or bearers cannot get past GLOBAL_FAIL_LIMIT failures per WINDOW_S. Its cost: anyone who can reach 8022
-  can keep the real admin locked out for as long as it keeps failing (every local caller shares the Docker gateway
-  address, so 10 failures already fill the admin's address window); the block ends WINDOW_S after the failures stop.
+  the value), and one GLOBAL window for the whole class, which slows rotating addresses or bearers to
+  GLOBAL_FAIL_LIMIT failures per WINDOW_S. The windows only slow guessing down; the real bound is that every
+  credential is unguessable: approver tokens are signed, and start-up refuses an ops bearer, approver key or
+  WhatsApp secret under 32 bytes (core/startup_safety.py). Because valid approver tokens skip the windows, filling
+  them blocks only further guesses, never the real approver.
 - REFRESH (`/api/v1/sessions/refresh`, through the frontend's nginx). A refresh token is a signed JWT, which cannot be
   guessed, so a VALID token is never throttled (it does not touch Redis); only failing refreshes are checked and
   counted, per address and per credential. Garbage from one client behind a shared address therefore never blocks
@@ -45,8 +54,9 @@ from support_v2.domain.tx import SessionFactory, run_in_transaction
 
 log = logging.getLogger("support_v2.auth_throttle")
 
-Group = Literal["admin", "refresh"]
+Group = Literal["admin", "ops", "refresh"]
 ADMIN: Group = "admin"
+OPS: Group = "ops"  # the metrics bearer: windows of its own (re-review Minor 7)
 REFRESH: Group = "refresh"
 
 FAIL_LIMIT = 10  # failures per window, per address and per credential
@@ -114,19 +124,32 @@ class AuthThrottle:
     global_limit: int = GLOBAL_FAIL_LIMIT
     fingerprint_key: bytes = field(default_factory=_random_key, repr=False)
 
-    def _windows(self, group: Group, address: str, credential: str) -> list[tuple[str, int]]:
+    def _windows(
+        self, group: Group, address: str, credential: str, credential_only: bool = False
+    ) -> list[tuple[str, int]]:
         base = f"{self.prefix}:authfail:{group}"
+        if credential_only:
+            return [(f"{base}:cred:{fingerprint(credential, self.fingerprint_key)}", self.limit)]
         windows = [
             (f"{base}:addr:{fingerprint(address, self.fingerprint_key)}", self.limit),
             (f"{base}:cred:{fingerprint(credential, self.fingerprint_key)}", self.limit),
         ]
-        if group == ADMIN:
+        if group in (ADMIN, OPS):
             windows.append((f"{base}:all", self.global_limit))
         return windows
 
-    async def check(self, group: Group, route: str, address: str, credential: str, now_ms: int | None = None) -> None:
-        """Raise 429 (with Retry-After) if a window of this class is full; 503 if Redis is unavailable."""
-        now, windows = _now_ms(now_ms), self._windows(group, address, credential)
+    async def check(
+        self,
+        group: Group,
+        route: str,
+        address: str,
+        credential: str,
+        now_ms: int | None = None,
+        credential_only: bool = False,
+    ) -> None:
+        """Raise 429 (with Retry-After) if a window of this class is full; 503 if Redis is unavailable.
+        `credential_only`: only the window of this (verified) credential, for a valid approver's token guesses."""
+        now, windows = _now_ms(now_ms), self._windows(group, address, credential, credential_only)
         script = self.redis.register_script(_CHECK)
         keys = [key for key, _ in windows] + [f"{key}:noted" for key, _ in windows]
         args = [now, self.window_s * 1000, *(limit for _, limit in windows)]

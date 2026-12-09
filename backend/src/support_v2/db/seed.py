@@ -14,7 +14,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import Table
+from sqlalchemy import Table, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -46,7 +46,12 @@ def customer_rows(orders: list[dict[str, Any]]) -> list[dict[str, Any]]:
         c = o["customer"]
         by_id.setdefault(
             customer_id_for(c["email"]),
-            {"email": c["email"], "phone": c.get("phone"), "tier": "b2b" if o["is_b2b"] else "standard"},
+            {
+                "email": c["email"],
+                "phone": c.get("phone"),
+                "tier": "b2b" if o["is_b2b"] else "standard",
+                "name": c.get("name"),
+            },
         )
     return [{"id": cid, **row} for cid, row in by_id.items()]
 
@@ -81,6 +86,14 @@ async def _insert_ignore(
     return len((await session.execute(stmt)).all())
 
 
+async def _fill_missing_names(session: AsyncSession, rows: list[dict[str, Any]]) -> None:
+    """A database seeded before migration 0005 has no names: fill them in (only where NULL)."""
+    for row in rows:
+        if row.get("name"):
+            stmt = update(Customer).where(Customer.id == row["id"], Customer.name.is_(None)).values(name=row["name"])
+            await session.execute(stmt)
+
+
 async def seed(session: AsyncSession, fixtures_dir: Path) -> SeedReport:
     orders = json.loads((Path(fixtures_dir) / "orders.json").read_text(encoding="utf-8"))
     report = SeedReport(
@@ -88,6 +101,7 @@ async def seed(session: AsyncSession, fixtures_dir: Path) -> SeedReport:
         orders=await _insert_ignore(session, Order, order_rows(orders)),
         slots=await _insert_ignore(session, DeliverySlot, slot_rows(), "starts_at"),
     )
+    await _fill_missing_names(session, customer_rows(orders))
     await session.commit()
     log.info("seed done: %s", report)
     return report

@@ -13,7 +13,6 @@ handler ran, the turn runs again after the lease. Retry timing uses real time, n
 """
 
 import asyncio
-import hashlib
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
@@ -135,13 +134,12 @@ async def _finish(
 
 
 def for_a_human(payload: dict[str, Any]) -> dict[str, Any]:
-    """A dead event is kept so a person can follow up, but not as raw personal data: the text is PII-masked (as in
-    `messages`) and the sender's number is replaced by a hash prefix (enough to match repeated failures)."""
+    """A dead event is kept so a person can follow up, but not as raw personal data. Since SA-12 the stored payload
+    already holds only the customer id, the keyed sender id and the masked text; a row stored before that may still
+    hold `from` and a raw text, so the text is masked again and the number dropped."""
     out = {k: v for k, v in payload.items() if k not in ("from", "text")}
     if "text" in payload:
         out["text"] = mask_text(str(payload["text"])[:MAX_INPUT_CHARS], []).text
-    if "from" in payload:
-        out["sender_hash"] = hashlib.sha256(str(payload["from"]).encode()).hexdigest()[:20]
     return out
 
 

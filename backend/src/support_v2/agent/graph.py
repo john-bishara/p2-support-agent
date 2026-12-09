@@ -33,13 +33,16 @@ from langgraph.runtime import Runtime
 from support_agent.knowledge import KnowledgeBase, answer  # type: ignore[import-untyped, unused-ignore]
 
 from support_v2.agent.evidence_verifier import ToolRecord, verify_reply
+from support_v2.agent.guard_scoring import ScoreCache, score_all
 from support_v2.agent.history import load_history
 from support_v2.agent.injection_guard import check_injection
 from support_v2.agent.learned_guard import KIND as LEARNED_KIND
 from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.agent.llm import MAX_TOKENS, ChatModel, ModelUnavailable, TextDelta, ToolUse, Usage, estimate_usage
+from support_v2.agent.output_filter import OutputFilter
 from support_v2.agent.refund_reply import has_refund_outcome, refund_reply
 from support_v2.agent.replies import chunks, error_text, guess_lang, mask_reply, reply_text
+from support_v2.agent.spotlight import UNTRUSTED_FIELDS, new_nonce, source_for, wrap, wrap_tool_data
 from support_v2.agent.tools import TOOL_SCHEMAS, ToolContext, run_tool
 from support_v2.cache.faq import FaqEntry, load_faq
 from support_v2.cache.rate_limiter import allow_request
@@ -49,6 +52,7 @@ from support_v2.core.config import Settings
 from support_v2.core.limits import InputTooLongError, check_input_length
 from support_v2.core.pii_masker import mask_text
 from support_v2.core.redis_guard import DEFAULT_PREFIX, GuardrailUnavailable
+from support_v2.core.text_normalize import clean_text, guard_views, learned_views
 
 log = logging.getLogger("support_v2.graph")
 
@@ -64,8 +68,9 @@ class TurnContext:
     """Server-side facts for one turn (LangGraph runtime context): the verified customer and the tools' context."""
 
     tool: ToolContext
-    customer_names: tuple[str, ...] = ()  # known names to mask (the schema stores none yet)
+    customer_names: tuple[str, ...] = ()  # the signed-in customer's known names (customers.name), masked anywhere
     turn_ref: str | None = None  # "<channel>:<delivery id>" for a retried delivery: its stored rows are replaced
+    channel: str = "chat"  # chat | whatsapp: names the source of the untrusted text for the model (spotlighting)
 
 
 class ChatState(TypedDict, total=False):
@@ -94,6 +99,24 @@ def emit(kind: str, payload: dict[str, Any]) -> dict[str, Any]:
     event = {"type": kind, "payload": payload}
     get_stream_writer()(event)
     return event
+
+
+def _handoff(kind: str, lang: str) -> Update:
+    """An injection flag: a guardrail event (kind only), the fixed hand-off text, the message withheld from history."""
+    event = emit("guardrail_event", {"kind": kind})
+    reply = reply_text("injection_handoff", lang)
+    return {"events": [event], "reply": reply, "status": "needs_human", "source": GUARD_SOURCE, "flagged": True}
+
+
+def _merge(update: Update, more: Update) -> Update:
+    return update | more | {"events": [*update.get("events", []), *more.get("events", [])]}
+
+
+def _rules_flag(ctx: ToolContext, text: str, what: str) -> bool:
+    verdict = check_injection(text)
+    if verdict.flagged:
+        log.info("turn session=%s injection flagged (%s): %s", ctx.session_id, what, verdict.rules)
+    return verdict.flagged
 
 
 def _refuse(code: str, status: str) -> Update:
@@ -142,6 +165,7 @@ class _Nodes:
         self.settings = settings
         self.prefix = prefix
         self.kb, self.faq = _knowledge(kb_dir)
+        self.output_filter = OutputFilter(settings)
 
     # --- input_guard -----------------------------------------------------------------------------------------
     async def input_guard(self, state: ChatState, runtime: Runtime[TurnContext]) -> Update:
@@ -149,6 +173,7 @@ class _Nodes:
         text = state["user_text"]
         try:
             check_input_length(text)
+            check_input_length(clean_text(text))  # NFKC can grow a text past the cap (a ligature -> 18 chars)
         except InputTooLongError:
             log.info("turn session=%s refused: input over %d characters", ctx.session_id, len(text))
             return _refuse("input_too_long", "refused")
@@ -156,53 +181,62 @@ class _Nodes:
         if refusal:
             log.info("turn session=%s refused by %s", ctx.session_id, refusal["events"][0]["payload"]["kind"])
             return refusal
-        masked = mask_text(text, list(runtime.context.customer_names))
+        cleaned = clean_text(text)  # SA-08: what the model and the database see (NFKC, no zero-width/bidi)
+        masked = mask_text(cleaned, list(runtime.context.customer_names))
         lang = guess_lang(masked.text)
         events = []
         counts = Counter(span["kind"] for span in masked.spans)
         if counts:  # kinds and counts only, never values
             events.append(emit("guardrail_event", {"kind": "pii_masked", "counts": dict(counts)}))
         update: Update = {"masked": masked.text, "lang": lang, "events": events}
-        verdict = check_injection(text)
-        if verdict.flagged:  # the rule names stay in the log: they would teach a probing client what tripped
-            log.info("turn session=%s injection flagged: %s", ctx.session_id, verdict.rules)
-            events.append(emit("guardrail_event", {"kind": "injection_suspected"}))
-            reply = reply_text("injection_handoff", lang)
-            return update | {"reply": reply, "status": "needs_human", "source": GUARD_SOURCE, "flagged": True}
+        if _rules_flag(ctx, text, "message"):  # rule names stay in the log: they would teach a probing client
+            return _merge(update, _handoff("injection_suspected", lang))
+        # History before the learned layer: SA-09 judges every user message the model will see (review I3: a last-K
+        # window was bypassed by filler turns). The rules see it in order, whole; the learned layer sees views
+        # anchored on messages, so only the views that reach the new text are scored (re-review Minor 5).
+        history = await load_history(ctx)
+        previous = [m["content"] for m in history if m["role"] == "user"]
+        if any(_rules_flag(ctx, view, "joined turns") for view in guard_views(previous, masked.text)):
+            return _merge(update, _handoff("injection_suspected", lang))
         if self.learned is not None:  # its time counts inside the turn deadline: the agent gets what is left
             deadline = asyncio.get_running_loop().time() + self.settings.turn_deadline_s
             update["deadline"] = deadline
-            learned = await self._learned_check(self.learned, ctx, text, lang, deadline)
+            # The raw text first (the replay recording is keyed on it), then what cleaning or joining changed.
+            texts = list(dict.fromkeys([text, cleaned, *learned_views(previous, masked.text)]))
+            learned = await self._learned_check(self.learned, ctx, texts, lang, deadline)
             if learned is not None:
-                return update | learned | {"events": events + learned["events"]}
-        # History only after the limits passed: a refused request costs no database read.
-        return update | {"history": await load_history(ctx)}
+                return _merge(update, learned)
+        return update | {"history": history}
 
     async def _learned_check(
-        self, scorer: InjectionScorer, ctx: ToolContext, text: str, lang: str, deadline: float
+        self, scorer: InjectionScorer, ctx: ToolContext, texts: list[str], lang: str, deadline: float
     ) -> Update | None:
-        """The learned layer on the raw text (local embedding, nothing leaves the process). Flagged -> hand-off like
-        a rule flag; an error or timeout refuses the turn and withholds the unjudged text from history. Its time
-        counts against the turn deadline. The score goes to the log only: a client never sees it (review M6)."""
+        """The learned layer (local model, nothing leaves the process) on each text; any flag -> hand-off like a
+        rule flag; an error or timeout refuses the turn and withholds the unjudged text from history. Its time counts
+        against the turn deadline. The score goes to the log only: a client never sees it (review M6)."""
         timeout = min(self.settings.learned_guard_effective_timeout_s(), deadline - asyncio.get_running_loop().time())
         try:
             async with asyncio.timeout(max(timeout, 0.0)):
-                score = await asyncio.to_thread(scorer.score, text)
-        except Exception as exc:  # TimeoutError included: fail closed, like a Redis outage
+                cache = ScoreCache(self.redis, self.prefix, ctx.session_id, getattr(scorer, "revision", None))
+                scores = await score_all(scorer, texts, cache)
+        except Exception as exc:  # TimeoutError and an unrecorded replay text included: fail closed
             log.warning("turn session=%s learned guard unavailable: %s", ctx.session_id, type(exc).__name__)
             return _refuse("guardrail_unavailable", "error") | {"unjudged": True}
-        if not scorer.flags(score):
+        flagged = [i for i, score in enumerate(scores) if scorer.flags(score)]
+        if not flagged:
             return None
-        log.info("turn session=%s learned guard flagged: score %.4f", ctx.session_id, score)
-        event = emit("guardrail_event", {"kind": LEARNED_KIND})
-        reply = reply_text("injection_handoff", lang)
-        return {"events": [event], "reply": reply, "status": "needs_human", "source": GUARD_SOURCE, "flagged": True}
+        log.info("turn session=%s learned guard flagged text %s: score %.4f", ctx.session_id, flagged, max(scores))
+        return _handoff(LEARNED_KIND, lang)
 
     async def _limits(self, ctx: ToolContext) -> Update | None:
         try:
             allowed = await allow_request(
                 self.redis, ctx.customer_id, limit=self.settings.rpm_limit, prefix=self.prefix
             )  # key "{prefix}:rl:{customer_id}"
+            if allowed:  # key "{prefix}:rl:session:{session_id}" (customer ids never start with "session:")
+                session_key = f"session:{ctx.session_id}"
+                limit = self.settings.session_rpm_limit
+                allowed = await allow_request(self.redis, session_key, limit=limit, prefix=self.prefix)
             if not allowed:
                 return _refuse("rate_limited", "refused")
             budget = await budget_state(self.redis, ctx.session_id, self.settings.token_budget, self.prefix)
@@ -241,7 +275,8 @@ class _Nodes:
     # --- agent ------------------------------------------------------------------------------------------------
     async def agent(self, state: ChatState, runtime: Runtime[TurnContext]) -> Update:
         ctx = runtime.context.tool
-        messages = [*state.get("history", []), {"role": "user", "content": state["masked"]}]
+        nonce = new_nonce()  # spotlighting: one random delimiter code per turn
+        messages = _model_messages(state, runtime.context.channel, nonce)
         run = _Run(cost=state.get("cost_usd", 0.0))
         calls = 0
         loop = asyncio.get_running_loop()
@@ -276,7 +311,7 @@ class _Nodes:
                     handoff = reply_text("handoff", state["lang"])
                     return run.update(status="needs_human", reply=handoff, source=self.model.source)
                 calls += 1
-                results.append(await self._call_tool(use, ctx, run))
+                results.append(await self._call_tool(use, ctx, run, nonce))
             messages.append({"role": "user", "content": results})
 
     def _fail(self, run: _Run, ctx: ToolContext, code: str) -> Update:
@@ -284,9 +319,7 @@ class _Nodes:
         run.events.append(emit("error", {"code": code, "message": error_text(code)}))
         return run.update(status="error", reply="", source=self.model.source)
 
-    async def _model_step(
-        self, messages: list[dict[str, Any]], ctx: ToolContext, reserved: int, run: _Run
-    ) -> _Step:
+    async def _model_step(self, messages: list[dict[str, Any]], ctx: ToolContext, reserved: int, run: _Run) -> _Step:
         """One complete model call. Tools run only after the call finished cleanly (never from a partial stream).
         On a failure the reservation is settled here (shielded, so a cancelled turn still settles): to the reported
         usage, to an estimate if the call may have run, or to 0 if no call was made (ModelUnavailable). A reported
@@ -360,13 +393,15 @@ class _Nodes:
         run.events.extend(refusal.pop("events"))
         return run.update(**refusal)
 
-    async def _call_tool(self, use: ToolUse, ctx: ToolContext, run: _Run) -> dict[str, Any]:
+    async def _call_tool(self, use: ToolUse, ctx: ToolContext, run: _Run, nonce: str) -> dict[str, Any]:
         # Shielded: if the turn is cancelled (client gone), a started write still finishes and reaches the notifier.
         result = await asyncio.shield(run_tool(use.name, use.args, ctx))
         run.events.append(emit("tool_result", result.event))
-        run.records.append(ToolRecord(tool=use.name, args=dict(use.args), data=result.data, ok=result.ok))
+        # Customer-written fields are no evidence for the verifier (an order note could plant an amount).
+        evidence = {k: v for k, v in result.data.items() if k not in UNTRUSTED_FIELDS.get(use.name, ())}
+        run.records.append(ToolRecord(tool=use.name, args=dict(use.args), data=evidence, ok=result.ok))
         run.needs_human = run.needs_human or bool(result.event["needs_human"])
-        content = json.dumps(result.data, ensure_ascii=False)
+        content = json.dumps(wrap_tool_data(use.name, result.data, nonce), ensure_ascii=False)
         return {"type": "tool_result", "tool_use_id": use.id, "content": content, "is_error": not result.ok}
 
     # --- evidence_verifier / route ----------------------------------------------------------------------------
@@ -391,8 +426,22 @@ class _Nodes:
             if not status:  # not verified, not aborted: the outcome is a fact from the tools
                 status = "needs_human" if state.get("needs_human") or not refund.sentences else "answered"
         reply = mask_reply(reply, runtime.context.customer_names)  # PII never streams, whatever the source
+        verdict = self.output_filter.check(reply, runtime.context.tool.customer_id)
+        if not verdict.ok:  # fail closed: the hand-off instead of the reply; the reasons stay in the log
+            log.warning("turn session=%s output blocked: %s", state.get("session_id"), verdict.reasons)
+            events.append(emit("guardrail_event", {"kind": "output_blocked"}))
+            reply, status = reply_text("handoff", state.get("lang", "en")), "needs_human"
         events.extend(emit("token", {"text": chunk}) for chunk in chunks(reply))
         return {"events": events, "reply": reply, "status": status}
+
+
+def _model_messages(state: ChatState, channel: str, nonce: str) -> list[dict[str, Any]]:
+    """History plus the current message, every customer text inside a spotlight block; our own replies stay plain."""
+    history = [
+        {**m, "content": wrap(m["content"], source_for("history"), nonce)} if m["role"] == "user" else m
+        for m in state.get("history", [])
+    ]
+    return [*history, {"role": "user", "content": wrap(state["masked"], source_for(channel), nonce)}]
 
 
 def _assistant_blocks(step: _Step) -> list[dict[str, Any]]:

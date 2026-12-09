@@ -2,7 +2,7 @@
 
 from datetime import UTC, date, datetime, timedelta
 
-from conftest import APP_ADMIN_TOKEN, chat_socket
+from conftest import approver_auth, chat_socket
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
@@ -45,7 +45,7 @@ async def _pending_refund(factory, make_order, issued_at: datetime) -> str:  # t
 async def test_token_expired_in_real_time_stays_expired_after_a_restart(make_app, make_order, domain_factory) -> None:  # type: ignore[no-untyped-def]
     """Issued 16 real minutes ago: two app starts (a 'restart') with P2V2_REFERENCE_DATE a week back both say 410."""
     token = await _pending_refund(domain_factory, make_order, datetime.now(UTC) - timedelta(minutes=16))
-    auth = {"Authorization": f"Bearer {APP_ADMIN_TOKEN}"}
+    auth = approver_auth()
     for _ in range(2):
         with TestClient(make_app()) as client:
             assert client.post("/api/v1/approvals/redeem", json={"token": token}, headers=auth).status_code == 410

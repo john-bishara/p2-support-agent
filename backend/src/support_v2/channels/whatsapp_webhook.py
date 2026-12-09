@@ -4,10 +4,12 @@
   `hmac.compare_digest`. No secret configured -> 503 (fail closed); bad or missing signature -> 401.
 - Each message is stored as a `webhook_events` row BEFORE processing; the unique (channel, external_id) makes a
   repeated delivery a no-op ("duplicates"). Processing runs after the response; failures go to the retry worker.
-- Session: one per sender per UTC day of receipt (`session_id_for`). A retried delivery replaces its own stored turn
-  (messages.turn_ref), so the history never holds a message twice.
-- Sender: the phone digits are matched against the seeded customer phones. Unknown sender, non-text message or a
-  too-long text get a fixed reply and no graph run. The reply is stored on the event (masked), never sent.
+- At receipt (SA-12) the sender's digits are matched against the seeded customer phones and the row stores only the
+  customer id, the sender as a keyed HMAC (`sender_id`, SA-11) and the text PII-masked (names of that customer
+  included): never the phone number or the raw text. Unknown sender, non-text message or a too-long text get a fixed
+  reply and no graph run. The reply is stored on the event (masked), never sent.
+- Session: one per sender per UTC day of receipt (`session_id_for`, a keyed HMAC). A retried delivery replaces its own
+  stored turn (messages.turn_ref), so the history never holds a message twice.
 - `POST /api/v1/webhooks/whatsapp/simulate` (P2V2_DEMO_LOGIN=1 only): the demo UI's simulator; it builds the message
   for a synthetic customer server-side and runs it through the same store-and-process path.
 """
@@ -28,9 +30,13 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from support_v2.agent.replies import error_text, guess_lang, reply_text
+from support_v2.api.deps import limit_demo_address
 from support_v2.channels.retry_worker import HandlerResult, attempt, register
-from support_v2.channels.turns import ChannelDeps, run_channel_turn
-from support_v2.core.limits import InputTooLongError, check_input_length
+from support_v2.channels.turns import ChannelDeps, customer_names, run_channel_turn
+from support_v2.core.config import Settings
+from support_v2.core.limits import MAX_INPUT_CHARS
+from support_v2.core.pii_masker import mask_text
+from support_v2.core.text_normalize import clean_text
 from support_v2.db.models import Customer, WebhookEvent
 from support_v2.domain.tx import SessionFactory, run_in_transaction
 
@@ -57,10 +63,20 @@ def digits(phone: str) -> str:
     return re.sub(r"\D", "", phone)
 
 
-def session_id_for(phone_digits: str, day: str) -> str:
+def whatsapp_key(settings: Settings) -> bytes:
+    """The HMAC key for sender and session ids (SA-11), derived from the server secret: stable across restarts, and
+    without the secret nobody can test which phone number a stored id belongs to."""
+    return hmac.new(settings.jwt_secret.encode(), b"p2v2 whatsapp sender v1", hashlib.sha256).digest()
+
+
+def sender_id(phone_digits: str, key: bytes) -> str:
+    return hmac.new(key, phone_digits.encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def session_id_for(sender: str, day: str, key: bytes) -> str:
     """One chat session per sender per UTC day (`day` = the ISO date the message was received), so the 24 h token
-    budget and its latch never bind a phone for longer than a day. The phone number never appears in ids or logs."""
-    return "wa-" + hashlib.sha256(f"{phone_digits}:{day}".encode()).hexdigest()[:20]
+    budget and its latch never bind a phone for longer than a day. `sender` is `sender_id` (never the number)."""
+    return "wa-" + hmac.new(key, f"{sender}:{day}".encode(), hashlib.sha256).hexdigest()[:32]
 
 
 def parse_messages(payload: Any) -> list[dict[str, Any]]:
@@ -94,18 +110,35 @@ def _message(m: Any) -> dict[str, Any] | None:
 
 
 # --- storing ---------------------------------------------------------------------------------------------------------
-async def store_messages(factory: SessionFactory, messages: list[dict[str, Any]]) -> list[int]:
+async def at_receipt(factory: SessionFactory, message: dict[str, Any], key: bytes) -> dict[str, Any]:
+    """What is stored for one inbound message (SA-12): no phone number, no raw text."""
+    phone = str(message.get("from", ""))
+    customer_id = await customer_for_phone(factory, phone)
+    text, too_long = str(message.get("text", "")), False
+    if message.get("type") != "text":
+        text = ""
+    elif len(text) > MAX_INPUT_CHARS or len(clean_text(text)) > MAX_INPUT_CHARS:  # NFKC can grow a text
+        text, too_long = "", True
+    else:
+        names = list(await customer_names(factory, customer_id)) if customer_id else []
+        text = mask_text(clean_text(text), names).text
+    return {"id": message["id"], "type": message.get("type"), "text": text, "too_long": too_long,
+            "customer_id": customer_id, "sender": sender_id(phone, key)}  # fmt: skip
+
+
+async def store_messages(factory: SessionFactory, messages: list[dict[str, Any]], key: bytes) -> list[int]:
     """Insert one row per message (ON CONFLICT DO NOTHING). Returns the ids of the NEW rows only."""
     if not messages:
         return []
     now = datetime.now(UTC)
+    prepared = [await at_receipt(factory, m, key) for m in messages]
 
     async def write(session: AsyncSession) -> list[int]:
         day = now.date().isoformat()  # fixed at receipt: a retry after midnight stays in the same session
         rows = [
             {"channel": CHANNEL, "external_id": m["id"], "payload": {**m, "day": day}, "status": "received",
              "next_attempt_at": now}
-            for m in messages
+            for m in prepared
         ]  # fmt: skip
         stmt = insert(WebhookEvent).values(rows).on_conflict_do_nothing().returning(WebhookEvent.id)
         return list((await session.execute(stmt)).scalars())
@@ -124,19 +157,16 @@ async def process_new(deps: ChannelDeps, event_ids: list[int]) -> None:
 
 # --- one attempt (registered with the retry worker) -------------------------------------------------------------------
 async def handle_message(deps: ChannelDeps, message: dict[str, Any]) -> HandlerResult:
-    text = str(message.get("text", ""))
+    text = str(message.get("text", ""))  # masked at receipt
     if message.get("type") != "text":
         return HandlerResult(reply_text("whatsapp_unsupported", guess_lang(text)), "unsupported_type")
-    try:
-        check_input_length(text)
-    except InputTooLongError:
+    if message.get("too_long"):
         return HandlerResult(error_text("input_too_long"), "input_too_long")
-    sender = str(message.get("from", ""))
-    customer_id = await customer_for_phone(deps.session_factory, sender)
-    if customer_id is None:
+    customer_id = message.get("customer_id")
+    if not isinstance(customer_id, str) or not customer_id:
         return HandlerResult(reply_text("whatsapp_unknown_sender", guess_lang(text)), "unknown_sender")
     day = str(message.get("day") or datetime.now(UTC).date().isoformat())
-    session_id = session_id_for(sender, day)
+    session_id = session_id_for(str(message.get("sender", "")), day, whatsapp_key(deps.settings))
     turn_ref = f"{CHANNEL}:{message.get('id', '')}"  # a retry of this delivery replaces its stored rows
     summary = await run_channel_turn(deps, CHANNEL, customer_id, session_id, text, turn_ref=turn_ref)
     if summary.status == "error":  # model/Redis/DB trouble: try again later
@@ -196,7 +226,7 @@ async def receive(
     except ValueError:
         raise HTTPException(400, "body is not JSON") from None
     messages = parse_messages(payload)
-    new_ids = await store_messages(deps.session_factory, messages)
+    new_ids = await store_messages(deps.session_factory, messages, whatsapp_key(deps.settings))
     if new_ids:
         background.add_task(process_new, deps, new_ids)
     duplicates = len(messages) - len(new_ids)
@@ -205,19 +235,24 @@ async def receive(
 
 class SimulatedMessage(BaseModel):
     customer_id: str = Field(min_length=1, max_length=32)
-    text: str = Field(min_length=1)
+    text: str = Field(min_length=1, max_length=MAX_INPUT_CHARS)  # SA-20
 
 
 @router.post("/simulate")
-async def simulate(message: SimulatedMessage, deps: Annotated[ChannelDeps, Depends(_deps)]) -> dict[str, Any]:
+async def simulate(
+    message: SimulatedMessage, request: Request, deps: Annotated[ChannelDeps, Depends(_deps)]
+) -> dict[str, Any]:
     if not deps.settings.demo_login:
         raise HTTPException(404, "not found")
+    await limit_demo_address(request)  # SA-20 (after the 404: no Redis write for a disabled route)
     phone = await _phone_of(deps.session_factory, message.customer_id)
     if phone is None:
         raise HTTPException(404, "unknown demo customer or no phone on file")
     wamid = "wamid.sim-" + secrets.token_hex(8)
     [event_id] = await store_messages(
-        deps.session_factory, [{"id": wamid, "from": digits(phone), "type": "text", "text": message.text}]
+        deps.session_factory,
+        [{"id": wamid, "from": digits(phone), "type": "text", "text": message.text}],
+        whatsapp_key(deps.settings),
     )
     status = await attempt(deps, event_id)
     reply = await _reply_of(deps.session_factory, event_id)

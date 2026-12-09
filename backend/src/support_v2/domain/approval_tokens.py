@@ -27,6 +27,8 @@ RedeemStatus = Literal["approved", "used", "expired", "unknown"]
 class RedeemResult:
     status: RedeemStatus
     refund_id: int | None
+    order_id: str | None = None
+    session_id: str | None = None  # the chat session that asked for the refund (live "approved" push)
 
 
 def hash_token(token: str) -> str:
@@ -47,21 +49,33 @@ async def issue_token(session: AsyncSession, refund_id: int, now: datetime) -> s
     return token
 
 
-async def redeem_token(factory: SessionFactory, token: str, now: datetime) -> RedeemResult:
-    """Redeem once, in one transaction. The token row is locked FOR UPDATE, so a double click approves once."""
+async def redeem_token(factory: SessionFactory, token: str, now: datetime, actor: str) -> RedeemResult:
+    """Redeem once, in one transaction. The token row is locked FOR UPDATE, so a double click approves once.
+    `actor` is the approver's id (SA-03): stored on the refund (decided_by) and in the audit row."""
     _require_aware(now)
-    return await run_in_transaction(factory, lambda s: _redeem(s, token, now))
+    if not actor:
+        raise ValueError("an approval needs the approver's id")
+    return await run_in_transaction(factory, lambda s: _redeem(s, token, now, actor))
 
 
-async def _redeem(session: AsyncSession, token: str, now: datetime) -> RedeemResult:
+async def _redeem(session: AsyncSession, token: str, now: datetime, actor: str) -> RedeemResult:
     stmt = select(ApprovalToken).where(ApprovalToken.token_hash == hash_token(token)).with_for_update()
     row = (await session.execute(stmt.execution_options(populate_existing=True))).scalar_one_or_none()
-    result = await _apply(session, row, now)
-    record(session, "approval.redeem", refund_id=result.refund_id, result=result.status)
+    result = await _apply(session, row, now, actor)
+    record(session, "approval.redeem", refund_id=result.refund_id, result=result.status, actor=actor)
+    if result.status == "approved" and result.refund_id is not None:
+        ledger = await session.get_one(RefundLedger, result.refund_id)
+        return RedeemResult(result.status, result.refund_id, ledger.order_id, session_of(ledger.idempotency_key))
     return result
 
 
-async def _apply(session: AsyncSession, row: ApprovalToken | None, now: datetime) -> RedeemResult:
+def session_of(idempotency_key: str) -> str | None:
+    """The chat tool keys a refund "<session_id>:<order_id>" (agent/tools.py)."""
+    session, sep, _ = idempotency_key.rpartition(":")
+    return session if sep and session else None
+
+
+async def _apply(session: AsyncSession, row: ApprovalToken | None, now: datetime, actor: str) -> RedeemResult:
     if row is None:
         return RedeemResult("unknown", None)
     if row.used_at is not None:
@@ -72,7 +86,7 @@ async def _apply(session: AsyncSession, row: ApprovalToken | None, now: datetime
     flipped = await session.execute(
         update(RefundLedger)
         .where(RefundLedger.id == row.refund_id, RefundLedger.status == "pending_approval")
-        .values(status="approved")
+        .values(status="approved", decided_by=actor, decided_at=now)
     )
     # A refund that is no longer pending (e.g. rejected) is never re-approved; the token is spent either way.
     return RedeemResult("approved" if flipped.rowcount == 1 else "used", row.refund_id)  # type: ignore[attr-defined]

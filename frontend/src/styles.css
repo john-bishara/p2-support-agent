@@ -568,3 +568,51 @@ code {
   color: var(--ink-soft);
   overflow-wrap: anywhere;
 }
+
+/* A person's decision on a queued refund, pushed live (approval_decided). */
+.decision {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border-left: 3px solid currentColor;
+  font-size: 0.9rem;
+}
+.decision--approved {
+  color: #166534;
+  background: #f0fdf4;
+}
+.decision--rejected {
+  color: #9a3412;
+  background: #fff7ed;
+}
+
+/* The approver page (admin side only). */
+.approver {
+  max-width: 60rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.approver__login {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.approver__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.approver__list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+.approver__warn {
+  color: var(--error);
+}

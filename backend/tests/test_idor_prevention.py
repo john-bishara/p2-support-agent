@@ -180,3 +180,48 @@ async def test_same_session_retry_after_rejection_reports_existing_row(domain_fa
     again = await run_tool("request_refund", {"order_id": "1001"}, ctx)
     assert again.data["status"] == "already_exists" and again.data["existing_refund_status"] == "rejected"
     assert again.data["new_refund_created"] is False and await _ledger_rows(domain_factory) == 1
+
+
+# --- hardening: one IDOR check per tool (least privilege, scoped server-side by the session's customer) ----------
+ORDER_TOOLS = [
+    ("lookup_order", {"order_id": "{order}"}),
+    ("evaluate_refund", {"order_id": "{order}"}),
+    ("request_refund", {"order_id": "{order}"}),
+    ("reschedule_delivery_slot", {"order_id": "{order}", "slot_id": 1}),
+]
+
+
+def _args(template: dict[str, Any], order: str) -> dict[str, Any]:
+    return {k: (order if v == "{order}" else v) for k, v in template.items()}
+
+
+@pytest.mark.parametrize(("tool", "template"), ORDER_TOOLS, ids=[t for t, _ in ORDER_TOOLS])
+async def test_every_order_tool_treats_a_foreign_order_as_missing(  # type: ignore[no-untyped-def]
+    domain_factory, make_order, make_slots, tool: str, template: dict[str, Any]
+) -> None:
+    await make_order("2001", customer_id=B, status="shipped", delivered_at=None)
+    async with domain_factory() as s, s.begin():
+        from support_v2.db.models import Order
+
+        (await s.get_one(Order, "2001")).note = "bob's private note"
+    await make_slots(2)
+    ctx = ctx_for(domain_factory, A)
+    foreign = await run_tool(tool, _args(template, "2001"), ctx)
+    missing = await run_tool(tool, _args(template, "9999"), ctx)
+    assert foreign == missing  # same ok, data and event: a foreign order is indistinguishable from none
+    dumped = json.dumps([foreign.data, foreign.event])
+    assert "2001" not in dumped and "bob" not in dumped and B not in dumped
+    assert await _ledger_rows(domain_factory) == 0
+    async with domain_factory() as s:
+        booked = (await s.execute(select(func.count()).where(DeliverySlot.is_booked.is_(True)))).scalar_one()
+    assert booked == 0
+
+
+async def test_the_slot_list_is_shared_inventory_and_names_no_customer_or_order(  # type: ignore[no-untyped-def]
+    domain_factory, make_order, make_slots
+) -> None:
+    await make_order("2001", customer_id=B, status="shipped", delivered_at=None)
+    await make_slots(3)
+    result = await run_tool("list_free_slots", {}, ctx_for(domain_factory, A))
+    assert result.ok and {k for slot in result.data["slots"] for k in slot} == {"slot_id", "starts_at"}
+    assert "2001" not in json.dumps(result.data) and B not in json.dumps(result.data)

@@ -22,17 +22,24 @@ PUBLISHED_JWT_PLACEHOLDERS = frozenset(
 )
 
 
+_TRUE = {"1", "true", "yes", "on"}
+_FALSE = {"0", "false", "no", "off"}
+
+
 class MissingApiKeyError(RuntimeError):
     """Raised when live mode is used without an Anthropic API key."""
 
 
 class Settings(BaseSettings):
     # hide_input_in_errors: a validation error must never print a secret's value.
-    model_config = SettingsConfigDict(env_prefix="P2V2_", extra="ignore", hide_input_in_errors=True)
+    # env_ignore_empty: docker-compose passes an unset `${VAR:-}` as "", which must mean unset (the safe default).
+    model_config = SettingsConfigDict(
+        env_prefix="P2V2_", extra="ignore", hide_input_in_errors=True, env_ignore_empty=True
+    )
 
     database_url: str = "postgresql+asyncpg://p2v2:p2v2@127.0.0.1:55432/p2v2"  # pragma: allowlist secret
     redis_url: str = "redis://127.0.0.1:56379/0"
-    admin_token: str | None = None  # P2V2_ADMIN_TOKEN; unset = approvals API answers 503 (fail closed)
+    admin_token: str | None = None  # P2V2_ADMIN_TOKEN: metrics only, 32+ bytes; unset = 503 (fail closed)
     jwt_secret: str  # required: no default, so a missing secret fails at startup
     reference_date: date | None = None
     anthropic_model: str = "claude-haiku-5-5"
@@ -56,7 +63,9 @@ class Settings(BaseSettings):
     # deadline clock starts before this layer, so its time counts inside P2V2_TURN_DEADLINE_S; its call times out
     # after P2V2_LEARNED_GUARD_TIMEOUT_S or at the turn deadline, whichever comes first. A timeout or error refuses
     # the turn (fail closed).
-    learned_guard: bool = True
+    # Modes: on (default; "1"/"true" also mean on), off ("0"/"false"), replay (CI and E2E only: replays the recorded
+    # real Wolf scores from backend/evals/wolf_guard_scores.json; an unseen text is refused, never scored 0).
+    learned_guard: Literal["on", "off", "replay"] = "on"
     guard_model_dir: Path | None = None
     learned_guard_timeout_s: float = 5.0
     langfuse_public_key: str | None = None
@@ -65,10 +74,48 @@ class Settings(BaseSettings):
     v1_fixtures_dir: Path = REPO_ROOT / "fixtures"
     demo_login: bool = False  # P2V2_DEMO_LOGIN=1: POST /api/v1/sessions/demo issues JWTs for synthetic customers
     whatsapp_app_secret: str | None = None  # P2V2_WHATSAPP_APP_SECRET; unset = the webhook answers 503 (fail closed)
-    approval_outbox_dir: Path = REPO_ROOT / "data" / "approval_outbox"  # simulated admin e-mail
+    # The approval outbox (read by GET /api/v1/admin/outbox) holds notices with the token's SHA-256 only. The plaintext
+    # token goes to the approver channel alone: the SIMULATED approver mailbox (default <outbox>/mailbox), which no
+    # HTTP endpoint serves (SA-03).
+    approval_outbox_dir: Path = REPO_ROOT / "data" / "approval_outbox"
+    approver_mailbox_dir: Path | None = None
+    # Approvers sign in with their own signed token (core/approver_auth.py): HS256 with this key, audience
+    # "p2v2-approver", subject = approver id. Only ids listed in P2V2_APPROVER_IDS (comma-separated) are accepted, so
+    # removing an id revokes its tokens. Unset key = approvals and admin endpoints answer 503 (fail closed).
+    approver_signing_key: str | None = None
+    approver_ids: str = ""
+    # Startup safety (core/startup_safety.py). P2V2_DEMO=1: local demo (published dev secrets, frozen date, demo
+    # login allowed), only on loopback. P2V2_LISTEN_HOST: where the api is reachable (uvicorn --host, or for a container
+    # the host side of the published port); unset or not loopback = a public host, whatever P2V2_PUBLIC_DEPLOY says.
+    # P2V2_BENCHMARK=1: offline benchmark runs (frozen business date), never on a public host.
+    demo: bool = False
+    benchmark: bool = False
+    listen_host: str | None = None
+    demo_live_allowed: bool = False  # SA-20: live model plus demo login only when explicitly allowed
+    # WebSocket limits (SA-07): auth within N s, connection caps per client address and per process, frame size in
+    # UTF-8 bytes, chat frames per session socket per minute. Per-session turn rate in the graph (session_rpm_limit).
+    ws_auth_timeout_s: float = 5.0
+    ws_max_connections_per_address: int = 20
+    ws_max_connections: int = 500
+    ws_max_frame_bytes: int = 16 * 1024
+    ws_frames_per_minute: int = 30
+    session_rpm_limit: int = 20
+    demo_rpm_per_address: int = 10  # SA-20: demo logins + WhatsApp simulator per client address per minute
     # P2V2_PUBLIC_DEPLOY=1: the host is reachable by others. Start-up then refuses the demo login, the published
     # placeholder JWT secrets, and an admin token or WhatsApp app secret shorter than 32 bytes.
     public_deploy: bool = False
+
+    @field_validator("learned_guard", mode="before")
+    @classmethod
+    def _guard_mode(cls, value: object) -> object:
+        """Booleans and the old "1"/"0" values keep working: true -> on, false -> off."""
+        if isinstance(value, bool):
+            return "on" if value else "off"
+        if isinstance(value, str) and value.strip().lower() in _TRUE:
+            return "on"
+        if isinstance(value, str) and value.strip().lower() in _FALSE:
+            return "off"
+        return value.strip().lower() if isinstance(value, str) else value
 
     @field_validator("jwt_secret")
     @classmethod
@@ -94,6 +141,13 @@ class Settings(BaseSettings):
             if value is not None and len(value.encode()) < MIN_SECRET_BYTES:
                 raise ValueError(f"{name} must be at least {MIN_SECRET_BYTES} bytes when P2V2_PUBLIC_DEPLOY=1")
         return self
+
+    def mailbox_dir(self) -> Path:
+        """The simulated approver mailbox (plaintext tokens): never inside a directory an endpoint serves as a list."""
+        return self.approver_mailbox_dir or self.approval_outbox_dir / "mailbox"
+
+    def approver_id_set(self) -> frozenset[str]:
+        return frozenset(i.strip() for i in self.approver_ids.split(",") if i.strip())
 
     def guard_model_path(self) -> Path:
         """Where the Wolf model files are: P2V2_GUARD_MODEL_DIR, else under the dataset root."""

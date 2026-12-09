@@ -121,4 +121,28 @@ describe("reduce", () => {
   it("ignores events that arrive with no turn open", () => {
     expect(run(ev({ type: "token", payload: { text: "stray" } }))).toEqual(initialState);
   });
+
+  it("records a human decision that arrives between turns and marks the queued refund", () => {
+    const state = run(
+      send("refund A1"),
+      ev({ type: "approval_queued", payload: { ledger_id: 7, order_id: "A1", amount_eur: 89 } }),
+      ev(done(0, { status: "needs_human" })),
+      ev({ type: "approval_decided", payload: { refund_id: 7, order_id: "A1", status: "approved" } }),
+    );
+    expect(state.decisions).toEqual([{ refund_id: 7, order_id: "A1", status: "approved" }]);
+    expect(state.turns).toHaveLength(1);
+    expect(state.busy).toBe(false);
+    expect(state.notice).toBeNull();
+  });
+
+  it("keeps one decision per refund (a repeated push is not shown twice)", () => {
+    const decided = ev({ type: "approval_decided", payload: { refund_id: 7, order_id: "A1", status: "rejected" } });
+    expect(run(decided, decided).decisions).toHaveLength(1);
+  });
+
+  it("does not let a decision touch the open turn", () => {
+    const state = run(send("hi"), ev({ type: "approval_decided", payload: { refund_id: 3, order_id: "B2", status: "approved" } }));
+    expect(state.turns[0]?.events).toEqual([]);
+    expect(state.busy).toBe(true);
+  });
 });

@@ -4,7 +4,8 @@ import { defineConfig, devices } from "@playwright/test";
 // .github/workflows/e2e-v2.yml). The stack is not started here: see e2e/README.md.
 //   E2E_BASE_URL     the frontend            (default http://127.0.0.1:5182)
 //   E2E_API_URL      the api's own port      (default http://127.0.0.1:8022; the admin routes live only there)
-//   E2E_ADMIN_TOKEN  the api's P2V2_ADMIN_TOKEN (needed by the approval tests)
+//   E2E_APPROVER_TOKEN  a named approver's token (SA-03); else the file e2e/ci/serve_api.py writes
+//   E2E_ADMIN_URL    the approver page (default http://127.0.0.1:5183, started below unless one is running)
 const baseURL = process.env.E2E_BASE_URL ?? "http://127.0.0.1:5182";
 const ci = Boolean(process.env.CI);
 
@@ -26,4 +27,8 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // The approver page is admin-side only (never in the public nginx image): the Vite dev server serves it here.
+  webServer: process.env.E2E_ADMIN_URL
+    ? undefined
+    : { command: "npm run admin", url: "http://127.0.0.1:5183/admin.html", reuseExistingServer: true, timeout: 60_000 },
 });

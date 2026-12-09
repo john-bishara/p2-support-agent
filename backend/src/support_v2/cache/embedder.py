@@ -3,12 +3,51 @@
 import hashlib
 import os
 import re
+import tempfile
 import threading
+from collections.abc import Callable
+from pathlib import Path
 from typing import Protocol
 
 import numpy as np
 
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"  # DESIGN.md ruling 2
+# SA-22: fastembed serves MODEL_NAME from this Hugging Face repo; the snapshot it downloaded must be this revision with
+# these files (sha256 of the snapshot in the evals' cache, <datasets>/_cache/fastembed). fastembed has no revision
+# argument, so the pin is checked on disk after the download and before the model is loaded, like the Wolf files.
+EMBEDDER_REPO_DIR = "models--Qdrant--paraphrase-multilingual-MiniLM-L12-v2-onnx-Q"
+EMBEDDER_REVISION = "faf4aa4225822f3bc6376869cb1164e8e3feedd0"  # pragma: allowlist secret (git commit sha)
+EMBEDDER_SHA256 = {
+    # pragma: allowlist nextline secret
+    "model_optimized.onnx": "634d0f66c29dc934c8fa72b8a4fe91dd4d420a22f1d82a241058d4316e659a99",
+    # pragma: allowlist nextline secret
+    "tokenizer.json": "fa685fc160bbdbab64058d4fc91b60e62d207e8dc60b9af5c002c5ab946ded00",
+    # pragma: allowlist nextline secret
+    "config.json": "c8ec081fdad2df991bf5abbf18418fec7a5cdaa421f60ffb060a30040b8c376f",
+    # pragma: allowlist nextline secret
+    "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+    # pragma: allowlist nextline secret
+    "tokenizer_config.json": "0666eebf692422757e1dddf3c9fb1ded73ba3dc726c5828671fc89e45bf3609f",
+}  # pragma: allowlist secret
+
+
+class EmbedderPinError(RuntimeError):
+    """The embedder snapshot is not the pinned revision, or a file differs from its pinned sha256."""
+
+
+def fastembed_cache() -> Path:
+    """fastembed's cache: FASTEMBED_CACHE_PATH, else `fastembed_cache` in the temp directory (fastembed's default)."""
+    return Path(os.environ.get("FASTEMBED_CACHE_PATH") or Path(tempfile.gettempdir()) / "fastembed_cache")
+
+
+def verify_snapshot(cache: Path, pins: dict[str, str] | None = None) -> None:
+    folder = cache / EMBEDDER_REPO_DIR / "snapshots" / EMBEDDER_REVISION
+    if not folder.is_dir():
+        raise EmbedderPinError(f"the embedder snapshot is not the pinned revision {EMBEDDER_REVISION[:8]}")
+    for name, expected in (EMBEDDER_SHA256 if pins is None else pins).items():
+        path = folder / name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise EmbedderPinError(f"embedder file {name} is missing or differs from its pinned sha256")
 
 
 class Embedder(Protocol):
@@ -33,8 +72,9 @@ def block_hf_token() -> None:
 class FastEmbedder:
     """fastembed ONNX model. Loaded lazily on first use; the first use downloads the model (~0.22 GB)."""
 
-    def __init__(self, model_name: str = MODEL_NAME) -> None:
+    def __init__(self, model_name: str = MODEL_NAME, verify: Callable[[], None] | None = None) -> None:
         self.model_name = model_name
+        self._verify = verify if verify is not None else lambda: verify_snapshot(fastembed_cache())
         self._model: object | None = None
         self._load_lock = threading.Lock()  # one load even when the cache warm-up and guard threads start together
 
@@ -45,7 +85,10 @@ class FastEmbedder:
                     block_hf_token()
                     from fastembed import TextEmbedding
 
-                    self._model = TextEmbedding(model_name=self.model_name)
+                    # lazy_load: download only; the ONNX session opens on the first embed, after the pin check.
+                    model = TextEmbedding(model_name=self.model_name, lazy_load=True)
+                    self._verify()  # SA-22: refuse a snapshot that is not the pinned one, before it is loaded
+                    self._model = model
         return self._model
 
     def embed(self, texts: list[str]) -> np.ndarray:

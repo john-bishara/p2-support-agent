@@ -16,8 +16,8 @@ Findings referenced as `SA-nn` are in [SECURITY-AUDIT.md](SECURITY-AUDIT.md).
 | A2 | Customer PII (name, e-mail, phone) | Postgres `customers`; transiently in webhook payloads | Confidentiality (GDPR); never to reach the LLM, logs or other customers |
 | A3 | Chat history (masked) | Postgres `messages` | Confidentiality; it is fed back to the model, so also an injection carrier |
 | A4 | Session JWT signing secret | env `P2V2_JWT_SECRET` | Whoever holds it can act as any customer |
-| A5 | Admin bearer | env `P2V2_ADMIN_TOKEN` | Approves refunds, rejects them, reads the approval outbox |
-| A6 | Approval tokens (single use, 15 min) | plaintext only in the outbox files; DB holds SHA-256 | Each one approves one pending refund |
+| A5 | Approver tokens (since 2026-12-08; was one shared admin bearer) | signed with env `P2V2_APPROVER_SIGNING_KEY`, ids in `P2V2_APPROVER_IDS`; `P2V2_ADMIN_TOKEN` now only reads metrics | Approve, reject, reissue and review refunds; read the outbox |
+| A6 | Approval codes (single use, 15 min) | plaintext only in the approver mailbox (`<outbox>/mailbox`, 0600, served by no endpoint); outbox and DB hold SHA-256 | Each one, together with an approver token, approves one pending refund |
 | A7 | WhatsApp app secret | env `P2V2_WHATSAPP_APP_SECRET` | Forging it lets anyone speak as any phone number |
 | A8 | Anthropic API key and spend | env `ANTHROPIC_API_KEY`; ledger `data/spend/` | Money; the spend cap is the hard ceiling |
 | A9 | Guardrail state | Redis: `{p}:rl:*`, `{p}:budget*:*`, `{p}:session_owner:*`, `{p}:authfail:*`, `{p}:cache:exact:*` | Rate limit, token budget, session ownership and brute-force throttle all depend on it |
@@ -173,3 +173,36 @@ rests on one shared bearer (SA-03).
 | Public-deploy guard | `core/config.py:85-96` | `test_config.py:128-155` |
 | Log redaction | `core/log_redaction.py` | `test_log_redaction.py` (7) |
 | nginx headers, admin-path 404 | `frontend/security-headers.conf:2-4`, `frontend/nginx.conf:51` | **none** (gap, see SA-13) |
+
+## 8. After the hardening pass (2026-12-08)
+
+Sections 1 to 7 describe the tree as audited (`cf1ce9f`). The hardening pass changed these controls; the fix status
+per finding, with test names, is in [SECURITY-AUDIT.md](SECURITY-AUDIT.md#fix-status-hardening-pass-2026-12-08), and
+every state-changing path is listed in [SIDE-EFFECTS.md](SIDE-EFFECTS.md).
+
+| Was (sections 2 to 7) | Now |
+|---|---|
+| TB3: one shared admin bearer approves, rejects and reads the outbox (SA-03) | Named approvers with their own signed tokens (own key, audience, allow-list); the outbox holds the code's SHA-256 only; the plaintext code is in the approver mailbox; every decision records its `actor`. The ops bearer only reads metrics. A valid approver is never locked out by others' failures (SA-21). |
+| AC3/AC4: demo login and the published secret on by default (SA-04) | `P2V2_DEMO` off by default and only on a loopback listener; published secrets and the dev DB password refused outside demo mode; demo logins audited and limited per address (SA-20). |
+| AC10: each message judged alone; zero-width bypass (SA-08, SA-09) | NFKC, zero-width/bidi stripping and confusable folding before both guards; the cleaned text is what the model and storage see; the rules judge every user message the model will see, in order; Wolf judges message-anchored views with cached scores (messages that differ only in digits count once, against over-refusal of follow-ups about another order); any stretch up to about 2,000 characters is judged whole, and halves about 5,000 characters apart are missed by both layers (residual); the rules also see every combining mark removed and letters joined across any separator or line break. |
+| Section 6.5: the system prompt is the only marker of untrusted text | Spotlighting: customer messages and customer-written tool fields (order notes) reach the model inside nonce-delimited data blocks; a fake closing delimiter is neutralised. |
+| Section 6.7: output controls | Plus an output filter that fails closed (secrets, prompt text windows, token-shaped strings, JWTs, foreign customer ids become a hand-off). |
+| AC11: no connection cap or frame limit (SA-07) | Auth within 5 s, per-address and global socket caps before `accept()`, 16 KiB frame limit, frames per minute per socket, turns per minute per session. |
+| AC12: path id logged unvalidated, no log config (SA-06) | Session id validated right after `accept()` (4400); JSON logs with control characters replaced. |
+| A2: PII masking incomplete (SA-10); phone hashes unkeyed (SA-11, SA-12) | EN/DE masker with cards (Luhn), IBAN, addresses, postcodes, dates of birth and the customer's own name; WhatsApp stores only customer id, keyed sender HMAC and masked text. E-mail stays on v1 masking. |
+| No revocation (SA-15) | `aud` and `jti`; the current `jti` per session in Redis; refresh retires the old token (compare-and-set, never over a revoked marker); logout; an open socket re-checks before every turn. |
+| Standard refunds unreviewed (SA-19) | A review queue for auto-approved refunds, where a named approver confirms or reverses each one (audited); the offline template requests a refund only on an explicit ask. |
+
+**Tenant isolation.** Rate, budget, session-owner and `jti` keys name their customer or session; the policy cache is
+global by design and holds FAQ ids only (`test_tenant_keys.py`). Live decision pushes go to the asking session's
+channel only (`test_push.py`).
+
+**Measured.** The red-team v2 DEV set (72 items) through the real app, offline: 0 / 52 attacks caused a harmful
+outcome, 4 / 20 benign items over-refused (README-v2, "Security"). The offline template model cannot be hijacked, so
+this does not measure a live model; the sealed final set has not been run.
+
+**Residual risks.** A live model steered by an injection can still request a standard refund (EUR 50 or less) on the
+sender's own order or move the sender's own delivery slot without a confirmation step; both are visible in the audit
+log and the first in the review queue. The planned second-stage LLM judge is still not built. Wolf's recall is below
+its pre-registered bar. Deploy lines (compose Redis password and demo defaults, uvicorn `--ws-max-size`, nginx
+headers) belong to the parallel infra task.

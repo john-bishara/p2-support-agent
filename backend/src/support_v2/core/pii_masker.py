@@ -1,9 +1,15 @@
 """Mask personal data in a customer message before it reaches the LLM, the logs or the cache.
 
-Wraps v1 `support_agent.pii.mask` (names, e-mails, phone numbers, IBANs). v1 returns only the masked string, so the
-spans are recovered by aligning the masked text back onto the original: every placeholder must cover a stretch of the
-original that has the placeholder's shape. A span reports only its kind and the original length, never the value.
-If the alignment fails, the lengths are reported as -1 (the masked text itself is still v1's output).
+Three passes (security audit SA-10; v1's own masker is unchanged):
+1. v2 pre-pass: card numbers (13-19 digits, Luhn-checked), dates of birth (only next to a birth word), postal
+   addresses (DE/EN street and house number, DE postcode plus city, UK postcode) -> [CARD], [DOB], [ADDRESS];
+2. v1 `support_agent.pii.mask`: e-mails, phone numbers, IBANs, names after a salutation and the known names (the
+   signed-in customer's name from the database) -> [EMAIL], [PHONE], [IBAN], [NAME];
+3. v2 post-pass: names after an introduction ("my name is", "ich bin", "this is", ...) or under a sign-off
+   ("Best regards", "Viele Grüße") -> [NAME].
+v1 returns only the masked string, so its spans are recovered by aligning the masked text back onto its input: every
+placeholder must cover a stretch that has the placeholder's shape. A span reports only its kind and the original
+length, never the value. If the alignment fails, the lengths are reported as -1 (the masked text is still masked).
 """
 
 import re
@@ -46,9 +52,124 @@ def mask_text(text: str, names: list[str]) -> MaskResult:
     Raises InputTooLongError above MAX_INPUT_CHARS, before any regex runs.
     """
     check_input_length(text)
-    masked = mask(text, names)
+    pre, pre_spans = _apply(text, _PRE_RULES)
+    masked = mask(pre, names)
     kinds = _PLACEHOLDER.findall(masked)
-    return MaskResult(text=masked, spans=_spans(text, masked, kinds))
+    v1_spans = _spans(pre, masked, kinds)
+    post, post_spans = _apply(masked, _POST_RULES)
+    post = _ADJACENT_NAMES.sub("[NAME]", post)
+    return MaskResult(text=post, spans=pre_spans + v1_spans + post_spans)
+
+
+# --- v2 passes (SA-10) -----------------------------------------------------------------------------------------
+def mask_text_v1(text: str, names: list[str]) -> MaskResult:
+    """v1's masking alone, for the offline ticket benchmark only: its recorded model calls are keyed by v1's masked
+    input, so it must stay byte-identical to v1. The live chat and WhatsApp paths use `mask_text`."""
+    check_input_length(text)
+    masked = mask(text, names)
+    return MaskResult(text=masked, spans=_spans(text, masked, _PLACEHOLDER.findall(masked)))
+
+
+def luhn_ok(digits: str) -> bool:
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        d = int(ch)
+        if i % 2 == 1:
+            d = d * 2 - 9 if d > 4 else d * 2
+        total += d
+    return total % 10 == 0
+
+
+# Not after "+" (a phone) or an IBAN's "DE89 " prefix (its digits would look like a card).
+_CARD = re.compile(r"(?<![\w+])(?<![A-Za-z]{2}\d{2} )\d(?:[ -]?\d){12,18}(?![\w])")
+_DATE = (
+    r"(?:\d{1,2}[./-]\d{1,2}[./-](?:19|20)?\d{2}|(?:19|20)\d{2}-\d{2}-\d{2}|\d{1,2}\.? [A-Za-zäöü]+\.? (?:19|20)\d{2})"
+)
+_DOB = re.compile(
+    r"(?i:\b(?:geboren(?: am)?|geb\.|geburtsdatum|geburtstag|date of birth|d\.?o\.?b\.?|born(?: on)?|birthday)"
+    r"(?:\s+is)?\s*:?\s*)(" + _DATE + r")"
+)
+_UPPER = "A-ZÄÖÜ"
+_WORD = rf"[{_UPPER}][a-zäöüß]+"
+_STREET_DE = re.compile(
+    rf"\b{_WORD}(?:-{_WORD})*(?:straße|strasse|str\.|weg|allee|platz|gasse|ring|damm|ufer|chaussee)"
+    r"\s+\d{1,4}\s?[a-zA-Z]?\b"
+    rf"|\b(?:Am|An der|Im|In der|Zum|Zur|Auf dem|Unter den)\s+{_WORD}\s+\d{{1,4}}[a-zA-Z]?\b"
+)
+_POSTCODE_DE = re.compile(rf"\b\d{{5}}\s+{_WORD}(?:[\s-]{_WORD})?\b")
+_STREET_EN = re.compile(
+    rf"\b\d{{1,5}}[A-Za-z]?\s+(?:{_WORD}\s+){{1,3}}"
+    r"(?:Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Lane|Ln\.?|Drive|Boulevard|Blvd\.?|Way|Court|Ct\.?|Terrace|Place"
+    r"|Close|Crescent)(?![\w])"
+)
+_POSTCODE_UK = re.compile(r"\b[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}\b")
+_NAME = rf"{_WORD}(?:-{_WORD})?"
+_NOT_A_NAME = {
+    "Very", "Really", "So", "Not", "Sehr", "Kunde", "Kundin", "Stammkunde", "Stammkundin", "Neukunde", "Neukundin",
+    "Mitglied", "Still", "Just", "Here", "Hier", "Leider", "Wirklich", "Gerade", "Unhappy", "Happy", "Sorry",
+}  # fmt: skip
+_INTRO_STRONG = re.compile(
+    rf"(?i:\b(?:my name is|mein name ist|ich hei(?:ß|ss)e|name\s*:)\s+)({_NAME}(?:\s+{_NAME}){{0,2}})"
+)
+_INTRO_WEAK = re.compile(rf"(?i:\b(?:this is|i am|i'm|ich bin|hier (?:ist|schreibt))\s+)({_NAME}(?:\s+{_NAME}){{1,2}})")
+_SIGN_OFF = re.compile(
+    r"(?im:^\s*(?:best regards|kind regards|regards|thanks|thank you|cheers|best|sincerely|viele grüße|liebe grüße"
+    r"|beste grüße|mit freundlichen grüßen|freundliche grüße|grüße|gruß|danke)[,!.]?[ \t]*\n[ \t]*)"
+    r"(?!(?i:viele|liebe|beste|mit|freundliche|best|kind|thanks|danke|gr(?:ü|ue)(?:ß|ss)e)\b)"
+    rf"({_NAME}(?:[ \t]+{_NAME}){{0,2}})[ \t]*$",
+    re.M,
+)
+_ADJACENT_NAMES = re.compile(r"\[NAME\](?:\s+\[NAME\])+")
+
+
+@dataclass(frozen=True)
+class _Rule:
+    kind: str
+    pattern: re.Pattern[str]
+    group: int = 0
+    check: str = ""  # "luhn": the digits must pass the Luhn check; "name": not a known non-name word
+
+
+_PRE_RULES = (
+    _Rule("CARD", _CARD, check="luhn"),
+    _Rule("DOB", _DOB, group=1),
+    _Rule("ADDRESS", _STREET_DE),
+    _Rule("ADDRESS", _STREET_EN),
+    _Rule("ADDRESS", _POSTCODE_DE),
+    _Rule("ADDRESS", _POSTCODE_UK),
+)
+_POST_RULES = (
+    _Rule("NAME", _INTRO_STRONG, group=1, check="name"),
+    _Rule("NAME", _INTRO_WEAK, group=1, check="name"),
+    _Rule("NAME", _SIGN_OFF, group=1, check="name"),
+)
+
+
+def _passes(rule: _Rule, value: str) -> bool:
+    if rule.check == "luhn":
+        digits = re.sub(r"\D", "", value)
+        return 13 <= len(digits) <= 19 and luhn_ok(digits)
+    if rule.check == "name":
+        return value.split()[0].split("-")[0] not in _NOT_A_NAME
+    return True
+
+
+def _apply(text: str, rules: tuple[_Rule, ...]) -> tuple[str, list[MaskSpan]]:
+    """Each rule in turn; spans in rule order (kinds and lengths only)."""
+    spans: list[MaskSpan] = []
+    for rule in rules:
+
+        def replace(m: re.Match[str], rule: _Rule = rule) -> str:
+            value = m.group(rule.group)
+            if not _passes(rule, value):
+                return m.group(0)
+            spans.append(MaskSpan(kind=rule.kind, original_len=len(value)))
+            start, end = m.start(rule.group) - m.start(0), m.end(rule.group) - m.start(0)
+            whole = m.group(0)
+            return whole[:start] + f"[{rule.kind}]" + whole[end:]
+
+        text = rule.pattern.sub(replace, text)
+    return text, spans
 
 
 def _spans(original: str, masked: str, kinds: list[str]) -> list[MaskSpan]:

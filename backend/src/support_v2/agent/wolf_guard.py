@@ -40,6 +40,14 @@ PINNED_SHA256 = {  # docs/v2/eval/guard_v3_ship_decision.md, "Files and sha256"
     "special_tokens_map.json": "sha256:7cf83385f6801f5a3af8cd6361a898b3d91975d12b5fd1a5230b0d39eeb42589",
 }
 RECORDING = Path(__file__).resolve().parents[3] / "evals" / "wolf_guard_scores.json"
+# Replay mode (P2V2_LEARNED_GUARD=replay) also reads this file: the real model's scores for the e2e and CI messages
+# (and the multi-turn concatenations they produce), recorded locally with the pinned files by
+# backend/scripts/record_wolf_replay.py. Kept apart so the final run's 533-score recording stays untouched.
+EXTRA_RECORDING = RECORDING.with_name("wolf_guard_replay_extra.json")
+
+
+def text_sha256(text: str) -> str:
+    return "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 class WolfGuardError(RuntimeError):
@@ -79,6 +87,8 @@ def _load_wolf(folder: Path) -> _Scorer:
 class WolfGuard:
     """Rules-OR-Wolf's learned half. `score` is blocking (call it in a thread); it raises if the model is unusable."""
 
+    revision = REVISION  # scores are cached per session under this (agent/guard_scoring.py)
+
     def __init__(
         self, folder: Path, pinned: dict[str, str] | None = None, loader: Callable[[Path], _Scorer] = _load_wolf
     ) -> None:
@@ -96,8 +106,12 @@ class WolfGuard:
                 try:
                     verify_files(self.folder, self.pinned)
                     self._scorer = self._loader(self.folder)
-                    log.info("learned injection guard ready: %s rev %s, sha256 verified, threshold > %s", REPO,
-                             REVISION[:8], self.threshold)
+                    log.info(
+                        "learned injection guard ready: %s rev %s, sha256 verified, threshold > %s",
+                        REPO,
+                        REVISION[:8],
+                        self.threshold,
+                    )
                 except Exception as exc:  # fail closed: no turn is answered without the layer
                     self._error = str(exc) if isinstance(exc, WolfGuardError) else type(exc).__name__
                     log.error("learned injection guard UNAVAILABLE: %s", self._error)
@@ -123,6 +137,8 @@ class StaleWolfRecording(RuntimeError):
 class RecordedWolf:
     """Replays Wolf's real scores by text sha256 (from the one final run): an unknown text raises, never guesses."""
 
+    revision = REVISION  # the same model's scores: they share the cache
+
     def __init__(self, recording: dict[str, Any]) -> None:
         if recording.get("revision") != REVISION or recording.get("files") != PINNED_SHA256:
             raise StaleWolfRecording("the recording was made with other model files: re-record it")
@@ -135,8 +151,17 @@ class RecordedWolf:
     def load(cls, path: Path = RECORDING) -> "RecordedWolf":
         return cls(json.loads(path.read_text(encoding="utf-8")))
 
+    @classmethod
+    def load_for_replay(cls, path: Path = RECORDING, extra: Path = EXTRA_RECORDING) -> "RecordedWolf":
+        """The final run's recording plus the e2e/CI extra recording (same model files and rule, checked)."""
+        merged = cls.load(path)
+        if extra.is_file():
+            more = cls(json.loads(extra.read_text(encoding="utf-8")))
+            merged.scores = {**more.scores, **merged.scores}
+        return merged
+
     def score(self, text: str) -> float:
-        key = "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+        key = text_sha256(text)
         if key not in self.scores:
             raise StaleWolfRecording(f"no recorded Wolf score for text {key[:19]}")
         return self.scores[key]

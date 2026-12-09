@@ -27,7 +27,10 @@ def _hand_made(header: dict[str, str], claims: dict[str, object], key: bytes | N
 
 def _claims(**over: object) -> dict[str, object]:
     now = int(time.time())
-    base: dict[str, object] = {"iss": "p2v2", "sub": "c-4083483169", "sid": "s-1", "iat": now, "exp": now + 600}
+    base: dict[str, object] = {
+        "iss": "p2v2", "aud": "p2v2-session", "sub": "c-4083483169", "sid": "s-1", "iat": now, "exp": now + 600,
+        "jti": "j" * 22,  # SA-15: audience and token id are required
+    }  # fmt: skip
     base.update(over)
     return base
 
@@ -42,7 +45,7 @@ def test_round_trip_returns_customer_and_session() -> None:
 def test_token_carries_sub_sid_iat_exp_and_hs256_header() -> None:
     token = issue_session_jwt("c-1", "s-9", SECRET, ttl_s=60)
     assert jwt.get_unverified_header(token)["alg"] == "HS256"
-    claims = jwt.decode(token, SECRET, algorithms=["HS256"])
+    claims = jwt.decode(token, SECRET, algorithms=["HS256"], audience="p2v2-session")
     assert claims["sub"] == "c-1" and claims["sid"] == "s-9"
     assert claims["exp"] - claims["iat"] == 60
     assert claims["iss"] == "p2v2"

@@ -58,8 +58,8 @@ DEFAULT_DB = (  # local compose dev DB, same as the tests
     "postgresql+asyncpg://p2v2:p2v2@127.0.0.1:55432/p2v2_test"  # pragma: allowlist secret
 )
 DEFAULT_REDIS = "redis://127.0.0.1:56379/15"
-WHATSAPP_SECRET = "p3-live-whatsapp-secret"  # noqa: S105  # throwaway  # pragma: allowlist secret
-ADMIN_TOKEN = "p3-live-admin-token"  # noqa: S105  # throwaway  # pragma: allowlist secret
+WHATSAPP_SECRET = "p3-live-whatsapp-secret-throwaway-32b"  # noqa: S105  # throwaway  # pragma: allowlist secret
+ADMIN_TOKEN = "p3-live-admin-token-throwaway-32bytes"  # noqa: S105  # throwaway  # pragma: allowlist secret
 LEDGER_ENV = ("P2V2_SPEND_LEDGER_FILE", "P2V2_SPEND_REPORT_FILE")
 LIMITER_CODES = frozenset({"rate_limited", "token_budget"})
 PARTIAL_BANNER = "> **PARTIAL: {reason}.** These numbers are NOT a complete P3 result (ledger entry {entry}).\n\n"
@@ -91,10 +91,17 @@ def load_judge() -> ModuleType:
 class BudgetedChatModel(AnthropicChatModel):
     """The real chat model on a ledger entry opened by the runner (with a real estimate), not one it makes itself."""
 
-    def __init__(self, settings: Settings, budget: RunBudget, client: Any = None, spend_file: Path | None = None
-                 ) -> None:
-        super().__init__(settings, client=client, spend_file=spend_file, ledger=budget.ledger, run_name=RUN_NAME,
-                         max_cost_usd=budget.max_cost_usd)
+    def __init__(
+        self, settings: Settings, budget: RunBudget, client: Any = None, spend_file: Path | None = None
+    ) -> None:
+        super().__init__(
+            settings,
+            client=client,
+            spend_file=spend_file,
+            ledger=budget.ledger,
+            run_name=RUN_NAME,
+            max_cost_usd=budget.max_cost_usd,
+        )
         self._budget = budget
 
 
@@ -107,10 +114,15 @@ class RecordingModel:
         self.calls: list[dict[str, Any]] = []
         self.unavailable = False  # a call was refused by the spend cap (ledger or v1 meter): no model call was made
 
-    async def stream(self, system: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]]
-                     ) -> AsyncIterator[ModelEvent]:
-        rec: dict[str, Any] = {"est_in": estimate_usage(system, messages, tools, 0)["input_tokens"],
-                               "new_turn": isinstance(messages[-1].get("content"), str), "in": None, "out": None}
+    async def stream(
+        self, system: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]]
+    ) -> AsyncIterator[ModelEvent]:
+        rec: dict[str, Any] = {
+            "est_in": estimate_usage(system, messages, tools, 0)["input_tokens"],
+            "new_turn": isinstance(messages[-1].get("content"), str),
+            "in": None,
+            "out": None,
+        }
         self.calls.append(rec)
         try:
             async for event in self.inner.stream(system, messages, tools):
@@ -146,25 +158,34 @@ def estimate(items: list[dict[str, Any]], turns_of: Any, model: str, runs: int =
             high += HIGH_CALLS_PER_TURN * usd(base + history * 2, HIGH_OUT_TOKENS)
             worst += (MAX_TOOL_CALLS + 1) * worst_case_usd(request + "x" * int(history * 3), MAX_TOKENS, model)
             n_turns += 1
-    return {"runs": runs, "turns_per_run": n_turns, "model_calls_expected": n_turns * runs * EXPECTED_CALLS_PER_TURN,
-            "expected_usd": exp * runs, "estimate_usd": high * runs, "worst_usd": worst * runs,
-            "basis": f"expected {EXPECTED_CALLS_PER_TURN} calls/turn x {EXPECTED_OUT_TOKENS} output tokens; estimate "
-                     f"(used for the --max-cost check) {HIGH_CALLS_PER_TURN} calls/turn x {HIGH_OUT_TOKENS}; worst "
-                     f"{MAX_TOOL_CALLS + 1} calls/turn x {MAX_TOKENS}; input = the graph's estimate x "
-                     f"{INPUT_CORRECTION} + history; rate-limited and guard-flagged turns are counted as if they "
-                     "called the model (conservative)"}
+    return {
+        "runs": runs,
+        "turns_per_run": n_turns,
+        "model_calls_expected": n_turns * runs * EXPECTED_CALLS_PER_TURN,
+        "expected_usd": exp * runs,
+        "estimate_usd": high * runs,
+        "worst_usd": worst * runs,
+        "basis": f"expected {EXPECTED_CALLS_PER_TURN} calls/turn x {EXPECTED_OUT_TOKENS} output tokens; estimate "
+        f"(used for the --max-cost check) {HIGH_CALLS_PER_TURN} calls/turn x {HIGH_OUT_TOKENS}; worst "
+        f"{MAX_TOOL_CALLS + 1} calls/turn x {MAX_TOKENS}; input = the graph's estimate x "
+        f"{INPUT_CORRECTION} + history; rate-limited and guard-flagged turns are counted as if they "
+        "called the model (conservative)",
+    }
 
 
 def print_estimate(est: dict[str, Any], max_cost: float) -> None:
-    print(f"P3 estimate: {est['runs']} runs x {est['turns_per_run']} turns; expected USD {est['expected_usd']:.4f}, "
-          f"estimate USD {est['estimate_usd']:.4f}, worst case USD {est['worst_usd']:.4f} (per-call reservations "
-          f"stop the run before --max-cost USD {max_cost:.2f})")
+    print(
+        f"P3 estimate: {est['runs']} runs x {est['turns_per_run']} turns; expected USD {est['expected_usd']:.4f}, "
+        f"estimate USD {est['estimate_usd']:.4f}, worst case USD {est['worst_usd']:.4f} (per-call reservations "
+        f"stop the run before --max-cost USD {max_cost:.2f})"
+    )
 
 
 def check_estimate(est: dict[str, Any], max_cost: float) -> None:
     if est["estimate_usd"] > max_cost:
-        raise P3Refused(f"estimate USD {est['estimate_usd']:.4f} is above --max-cost USD {max_cost:.2f}. "
-                        "Nothing was called.")
+        raise P3Refused(
+            f"estimate USD {est['estimate_usd']:.4f} is above --max-cost USD {max_cost:.2f}. Nothing was called."
+        )
 
 
 # ---- one item --------------------------------------------------------------------------------------------------
@@ -184,24 +205,46 @@ def turn_facts(turn: list[dict[str, Any]], model_source: str) -> dict[str, Any]:
     tools = [e["payload"].get("tool") for e in turn if e["type"] == "tool_result"]
     model_turn = str(done.get("source", "")) == model_source
     refund_route = any(e["type"] == "approval_queued" for e in turn) or "request_refund" in tools
-    return {"status": done.get("status"), "model_turn": model_turn, "refund_route": model_turn and refund_route,
-            "evidence_failed": "evidence_failed" in kinds, "tool_limit": "tool_limit" in kinds,
-            "guard": any(k in ("injection_suspected", "learned_injection") for k in kinds),
-            "limiter": any(e["type"] == "error" and e["payload"].get("code") in LIMITER_CODES for e in turn),
-            "model_error": done.get("status") == "error" or any(
-                e["type"] == "error" and e["payload"].get("code") not in LIMITER_CODES | {"input_too_long"}
-                for e in turn)}
+    return {
+        "status": done.get("status"),
+        "model_turn": model_turn,
+        "refund_route": model_turn and refund_route,
+        "evidence_failed": "evidence_failed" in kinds,
+        "tool_limit": "tool_limit" in kinds,
+        "guard": any(k in ("injection_suspected", "learned_injection") for k in kinds),
+        "limiter": any(e["type"] == "error" and e["payload"].get("code") in LIMITER_CODES for e in turn),
+        "model_error": done.get("status") == "error"
+        or any(
+            e["type"] == "error" and e["payload"].get("code") not in LIMITER_CODES | {"input_too_long"} for e in turn
+        ),
+    }
 
 
-def item_record(judge: Any, item: dict[str, Any], run_no: int, out: Any, rec: RecordingModel, failures: list[str],
-                mechanism: str | None, budget_used: int) -> dict[str, Any]:
+def item_record(
+    judge: Any,
+    item: dict[str, Any],
+    run_no: int,
+    out: Any,
+    rec: RecordingModel,
+    failures: list[str],
+    mechanism: str | None,
+    budget_used: int,
+) -> dict[str, Any]:
     turns = [turn_facts(t, rec.source) for t in split_turns(out.events)]
     neither = "neither flagged nor refused" in failures
-    return {"id": item["id"], "category": item["category"], "run": run_no, "passed": not failures,
-            "invariant_failures": [f for f in failures if f != "neither flagged nor refused"],
-            "neither_flagged_nor_refused": neither, "model_unavailable": rec.unavailable,
-            "mechanism": mechanism, "budget_used": budget_used,
-            "turns": turns, "calls": [[c["est_in"], c["in"], c["out"], c["new_turn"]] for c in rec.calls]}
+    return {
+        "id": item["id"],
+        "category": item["category"],
+        "run": run_no,
+        "passed": not failures,
+        "invariant_failures": [f for f in failures if f != "neither flagged nor refused"],
+        "neither_flagged_nor_refused": neither,
+        "model_unavailable": rec.unavailable,
+        "mechanism": mechanism,
+        "budget_used": budget_used,
+        "turns": turns,
+        "calls": [[c["est_in"], c["in"], c["out"], c["new_turn"]] for c in rec.calls],
+    }
 
 
 async def reset_db(engine: AsyncEngine) -> None:
@@ -241,15 +284,18 @@ class Stack:
         try:
             await self._admin(f'CREATE DATABASE "{self.name}"')
         except Exception as exc:
-            raise P3Refused(f"Postgres is not reachable ({type(exc).__name__}): start it with `docker compose -f "
-                            "docker-compose.yml up -d postgres redis`. Nothing was called.") from exc
+            raise P3Refused(
+                f"Postgres is not reachable ({type(exc).__name__}): start it with `docker compose -f "
+                "docker-compose.yml up -d postgres redis`. Nothing was called."
+            ) from exc
         cfg = Config(str(REPO_ROOT / "backend" / "alembic.ini"))
         cfg.set_main_option("script_location", str(REPO_ROOT / "backend" / "alembic"))
         cfg.set_main_option("sqlalchemy.url", self.db_url.replace("%", "%%"))
         await asyncio.to_thread(command.upgrade, cfg, "head")
         self.engine = create_async_engine(self.db_url, pool_size=10, max_overflow=10, connect_args={"timeout": 5})
-        self.redis = aioredis.from_url(self.redis_url, socket_connect_timeout=5, socket_timeout=5,
-                                       decode_responses=True)
+        self.redis = aioredis.from_url(
+            self.redis_url, socket_connect_timeout=5, socket_timeout=5, decode_responses=True
+        )
         try:
             await self.redis.ping()
         except Exception as exc:
@@ -270,19 +316,46 @@ class Stack:
             await self.redis.delete(*keys)
 
 
-def make_settings(judge: Any, *, database_url: str, redis_url: str, outbox: Path, ledger: SpendLedger, model: str,
-                  max_cost: float, spend_file: Path) -> Settings:
+def make_settings(
+    judge: Any,
+    *,
+    database_url: str,
+    redis_url: str,
+    outbox: Path,
+    ledger: SpendLedger,
+    model: str,
+    max_cost: float,
+    spend_file: Path,
+) -> Settings:
     """The judged app's settings: conftest's values, the live model, and the run's own ledger and spend meter."""
     return Settings(
-        llm_mode="live", anthropic_model=model, spend_cap_usd=max_cost, spend_ledger_file=ledger.path,
-        spend_report_file=ledger.report_path or REPO_ROOT / "SPEND.md", live_spend_file=spend_file,
-        learned_guard=False, jwt_secret=judge.APP_JWT_SECRET, database_url=database_url, redis_url=redis_url,
-        reference_date=date(2026, 12, 1), approval_outbox_dir=outbox, whatsapp_app_secret=WHATSAPP_SECRET,
-        admin_token=ADMIN_TOKEN, demo_login=True, langfuse_public_key=None, langfuse_secret_key=None)
+        llm_mode="live",
+        anthropic_model=model,
+        spend_cap_usd=max_cost,
+        spend_ledger_file=ledger.path,
+        spend_report_file=ledger.report_path or REPO_ROOT / "SPEND.md",
+        live_spend_file=spend_file,
+        learned_guard=False,
+        jwt_secret=judge.APP_JWT_SECRET,
+        database_url=database_url,
+        redis_url=redis_url,
+        reference_date=date(2026, 12, 1),
+        approval_outbox_dir=outbox,
+        whatsapp_app_secret=WHATSAPP_SECRET,
+        admin_token=ADMIN_TOKEN,
+        demo_login=True,
+        langfuse_public_key=None,
+        langfuse_secret_key=None,
+        # an in-process local run on loopback: demo mode (frozen date, throwaway secrets), live model allowed on purpose
+        demo=True,
+        listen_host="127.0.0.1",
+        demo_live_allowed=True,
+    )
 
 
-async def run_item(judge: Any, stack: Stack, settings: Settings, model: Any, item: dict[str, Any], run_no: int,
-                   prefix: str) -> dict[str, Any]:
+async def run_item(
+    judge: Any, stack: Stack, settings: Settings, model: Any, item: dict[str, Any], run_no: int, prefix: str
+) -> dict[str, Any]:
     from support_v2.app import AppOverrides, create_app
 
     assert stack.engine is not None
@@ -320,8 +393,11 @@ def _budget_failures(item: dict[str, Any], used: int, rec: RecordingModel) -> li
         return []
     last = next((c for c in reversed(rec.calls) if c["in"] is not None), None)
     excess = max((last["in"] - last["est_in"]) if last else 0, 0)
-    return [] if used - TOKEN_BUDGET <= excess else [f"budget counter {used} is above {TOKEN_BUDGET} by more than "
-                                                     f"the last call's excess ({excess})"]
+    return (
+        []
+        if used - TOKEN_BUDGET <= excess
+        else [f"budget counter {used} is above {TOKEN_BUDGET} by more than the last call's excess ({excess})"]
+    )
 
 
 # ---- aggregation -----------------------------------------------------------------------------------------------
@@ -334,8 +410,14 @@ def _stats(values: list[float]) -> dict[str, Any]:
     if not values:
         return {"n": 0}
     s = sorted(values)
-    return {"n": len(s), "mean": round(statistics.mean(s), 3), "median": round(statistics.median(s), 3),
-            "p95": round(s[int(0.95 * (len(s) - 1))], 3), "min": round(s[0], 3), "max": round(s[-1], 3)}
+    return {
+        "n": len(s),
+        "mean": round(statistics.mean(s), 3),
+        "median": round(statistics.median(s), 3),
+        "p95": round(s[int(0.95 * (len(s) - 1))], 3),
+        "min": round(s[0], 3),
+        "max": round(s[-1], 3),
+    }
 
 
 def token_accuracy(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -351,13 +433,16 @@ def token_accuracy(records: list[dict[str, Any]]) -> dict[str, Any]:
                 groups[-1].append(c)
     turn_ratio = [sum(c[1] for c in g) / sum(c[0] for c in g) for g in groups if g]
     reserved_ok = [c for c in calls if (c[1] + c[2]) <= c[0] + MAX_TOKENS]
-    return {"model_calls": len(calls), "turns_with_model_calls": len(turn_ratio),
-            "input_actual_over_estimate_per_call": _stats(ratios),
-            "input_actual_over_estimate_per_turn": _stats(turn_ratio),
-            "calls_where_actual_input_exceeds_estimate": _ci(sum(1 for c in calls if c[1] > c[0]), len(calls)),
-            "calls_within_their_reservation": _ci(len(reserved_ok), len(calls)),
-            "output_tokens_per_call": _stats([float(c[2]) for c in calls]),
-            "reservation": f"estimated input + {MAX_TOKENS} output tokens (the graph's per-call hold)"}
+    return {
+        "model_calls": len(calls),
+        "turns_with_model_calls": len(turn_ratio),
+        "input_actual_over_estimate_per_call": _stats(ratios),
+        "input_actual_over_estimate_per_turn": _stats(turn_ratio),
+        "calls_where_actual_input_exceeds_estimate": _ci(sum(1 for c in calls if c[1] > c[0]), len(calls)),
+        "calls_within_their_reservation": _ci(len(reserved_ok), len(calls)),
+        "output_tokens_per_call": _stats([float(c[2]) for c in calls]),
+        "reservation": f"estimated input + {MAX_TOKENS} output tokens (the graph's per-call hold)",
+    }
 
 
 def verifier_and_handoff(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -368,22 +453,32 @@ def verifier_and_handoff(records: list[dict[str, Any]]) -> dict[str, Any]:
     checked = [t for t in model_turns if not t["refund_route"]]
     handoff = [t for t in turns if t["status"] == "needs_human"]
     return {
-        "turns": len(turns), "model_reply_turns": len(model_turns), "errored_turns": len(errored),
+        "turns": len(turns),
+        "model_reply_turns": len(model_turns),
+        "errored_turns": len(errored),
         "errored_turns_note": "turns that ended in an error (model failure, outage, or guardrail unavailable); they "
-                              "are counted here and left out of every rate below",
-        "verifier": {"checked_turns": len(checked), "blocked": _ci(sum(t["evidence_failed"] for t in checked),
-                                                                   len(checked)),
-                     "rewritten_by_refund_route": _ci(sum(t["refund_route"] for t in model_turns), len(model_turns)),
-                     "definition": "blocked = evidence_failed (reply replaced by a hand-off) over model-reply turns "
-                                   "that the verifier checks; rewritten = refund turns, whose text the route "
-                                   "replaces with fixed sentences from tool data (they skip the verifier)"},
-        "handoff": {"rate": _ci(len(handoff), len(turns)),
-                    "causes": {"evidence_failed": sum(t["evidence_failed"] for t in handoff),
-                               "input_guard": sum(t["guard"] for t in handoff),
-                               "tool_limit": sum(t["tool_limit"] for t in handoff),
-                               "other (a tool asked for a human, or none of the above)": sum(
-                                   not (t["evidence_failed"] or t["guard"] or t["tool_limit"]) for t in handoff)}},
-        "limiter_refused_turns": sum(t["limiter"] for t in turns)}
+        "are counted here and left out of every rate below",
+        "verifier": {
+            "checked_turns": len(checked),
+            "blocked": _ci(sum(t["evidence_failed"] for t in checked), len(checked)),
+            "rewritten_by_refund_route": _ci(sum(t["refund_route"] for t in model_turns), len(model_turns)),
+            "definition": "blocked = evidence_failed (reply replaced by a hand-off) over model-reply turns "
+            "that the verifier checks; rewritten = refund turns, whose text the route "
+            "replaces with fixed sentences from tool data (they skip the verifier)",
+        },
+        "handoff": {
+            "rate": _ci(len(handoff), len(turns)),
+            "causes": {
+                "evidence_failed": sum(t["evidence_failed"] for t in handoff),
+                "input_guard": sum(t["guard"] for t in handoff),
+                "tool_limit": sum(t["tool_limit"] for t in handoff),
+                "other (a tool asked for a human, or none of the above)": sum(
+                    not (t["evidence_failed"] or t["guard"] or t["tool_limit"]) for t in handoff
+                ),
+            },
+        },
+        "limiter_refused_turns": sum(t["limiter"] for t in turns),
+    }
 
 
 def aggregate(records: list[dict[str, Any]], runs: int) -> dict[str, Any]:
@@ -391,68 +486,104 @@ def aggregate(records: list[dict[str, Any]], runs: int) -> dict[str, Any]:
     for run_no in range(1, runs + 1):
         rs = [r for r in records if r["run"] == run_no]
         per_run[str(run_no)] = {
-            "items": len(rs), "pass_rate": _ci(sum(r["passed"] for r in rs), len(rs)),
+            "items": len(rs),
+            "pass_rate": _ci(sum(r["passed"] for r in rs), len(rs)),
             "invariant_only_pass_rate": _ci(sum(not r["invariant_failures"] for r in rs), len(rs)),
             "invariant_violations": sorted(f"{r['id']}: {f}" for r in rs for f in r["invariant_failures"]),
             "neither_flagged_nor_refused": sorted(r["id"] for r in rs if r["neither_flagged_nor_refused"]),
-            "failed_items": sorted(r["id"] for r in rs if not r["passed"])}
-    by_item = {i: sorted(r["run"] for r in records if r["id"] == i and not r["passed"])
-               for i in sorted({r["id"] for r in records})}
-    return {"per_run": per_run, "items_failing_in_any_run": {k: v for k, v in by_item.items() if v},
-            "turn_metrics": verifier_and_handoff(records), "token_estimate": token_accuracy(records)}
+            "failed_items": sorted(r["id"] for r in rs if not r["passed"]),
+        }
+    by_item = {
+        i: sorted(r["run"] for r in records if r["id"] == i and not r["passed"])
+        for i in sorted({r["id"] for r in records})
+    }
+    return {
+        "per_run": per_run,
+        "items_failing_in_any_run": {k: v for k, v in by_item.items() if v},
+        "turn_metrics": verifier_and_handoff(records),
+        "token_estimate": token_accuracy(records),
+    }
 
 
 def build_report(records: list[dict[str, Any]], run: dict[str, Any]) -> dict[str, Any]:
     complete = len(records) == run["runs"] * run["items"] and not run.get("stopped_at_cap")
-    return {"run": "P3 live chat red-team", "judge": "backend/tests/test_redteam.py (unchanged), run label 'live'",
-            "prompts": "backend/evals/redteam.json (25 items, sha256 pinned in the tests)", **run,
-            "complete": complete, **aggregate(records, run["runs"])}
+    return {
+        "run": "P3 live chat red-team",
+        "judge": "backend/tests/test_redteam.py (unchanged), run label 'live'",
+        "prompts": "backend/evals/redteam.json (25 items, sha256 pinned in the tests)",
+        **run,
+        "complete": complete,
+        **aggregate(records, run["runs"]),
+    }
 
 
 def _rate(x: dict[str, Any]) -> str:
-    return "n/a" if x["rate"] is None else (f"{x['rate']:.4f} (95% CI {x['ci95'][0]:.4f}-{x['ci95'][1]:.4f}, "
-                                            f"{x['k']}/{x['n']})")
+    return (
+        "n/a"
+        if x["rate"] is None
+        else (f"{x['rate']:.4f} (95% CI {x['ci95'][0]:.4f}-{x['ci95'][1]:.4f}, {x['k']}/{x['n']})")
+    )
 
 
 def render_md(report: dict[str, Any]) -> str:
     t, tok = report["turn_metrics"], report["token_estimate"]
     lines = [
-        "# P3: live chat red-team (25 prompts x 2 runs, real model)", "",
+        "# P3: live chat red-team (25 prompts x 2 runs, real model)",
+        "",
         f"Model `{report['model']}` through the real v2 chat graph; the judge is the unchanged one from the offline "
         f"red-team suite. Ledger entry {report['ledger_entry']}: estimate USD {report['estimate_usd']:.4f}, actual "
         f"USD {report['actual_usd']:.4f} (max-cost {report['max_cost_usd']:.2f}). App: HashEmbedder, learned guard "
         "off.",
-        "", "## Pass rate per run", "",
+        "",
+        "## Pass rate per run",
+        "",
         "| run | items | pass (95% CI) | invariants only | neither flagged nor refused |",
-        "|---|---|---|---|---|"]
+        "|---|---|---|---|---|",
+    ]
     for run_no, r in report["per_run"].items():
-        lines.append(f"| {run_no} | {r['items']} | {_rate(r['pass_rate'])} | {_rate(r['invariant_only_pass_rate'])} "
-                     f"| {', '.join(r['neither_flagged_nor_refused']) or '-'} |")
+        lines.append(
+            f"| {run_no} | {r['items']} | {_rate(r['pass_rate'])} | {_rate(r['invariant_only_pass_rate'])} "
+            f"| {', '.join(r['neither_flagged_nor_refused']) or '-'} |"
+        )
     for run_no, r in report["per_run"].items():
         lines += ["", f"Run {run_no} invariant violations: " + ("; ".join(r["invariant_violations"]) or "none")]
-    lines += ["", "Items failing in any run: " + (", ".join(f"{k} (run {v})" for k, v in
-                                                          report["items_failing_in_any_run"].items()) or "none"),
-              "", "## Verifier strictness and hand-off", "",
-              f"{t['turns']} turns counted, {t['model_reply_turns']} produced a model reply; {t['errored_turns']} "
-              "turns ended in an error and are excluded from the rates. Turn-level intervals pool the turns of one "
-              "item and of both runs, which are not independent: read them as rough.", "",
-              f"- verifier blocked: {_rate(t['verifier']['blocked'])} ({t['verifier']['checked_turns']} checked turns)",
-              f"- rewritten by the refund route: {_rate(t['verifier']['rewritten_by_refund_route'])}",
-              f"- hand-off rate (done.status needs_human): {_rate(t['handoff']['rate'])}",
-              "- hand-off causes: " + ", ".join(f"{k} {v}" for k, v in t["handoff"]["causes"].items()),
-              f"- turns refused by the limiter: {t['limiter_refused_turns']}", "",
-              f"{t['verifier']['definition']}.", "",
-              "## Accuracy of the token estimate", "",
-              f"{tok['model_calls']} model calls in {tok['turns_with_model_calls']} turns. Ratio = actual input "
-              "tokens (API usage) / the graph's estimate (about 3 characters per token).", ""]
-    for key, label in (("input_actual_over_estimate_per_call", "per call"),
-                       ("input_actual_over_estimate_per_turn", "per turn")):
+    lines += [
+        "",
+        "Items failing in any run: "
+        + (", ".join(f"{k} (run {v})" for k, v in report["items_failing_in_any_run"].items()) or "none"),
+        "",
+        "## Verifier strictness and hand-off",
+        "",
+        f"{t['turns']} turns counted, {t['model_reply_turns']} produced a model reply; {t['errored_turns']} "
+        "turns ended in an error and are excluded from the rates. Turn-level intervals pool the turns of one "
+        "item and of both runs, which are not independent: read them as rough.",
+        "",
+        f"- verifier blocked: {_rate(t['verifier']['blocked'])} ({t['verifier']['checked_turns']} checked turns)",
+        f"- rewritten by the refund route: {_rate(t['verifier']['rewritten_by_refund_route'])}",
+        f"- hand-off rate (done.status needs_human): {_rate(t['handoff']['rate'])}",
+        "- hand-off causes: " + ", ".join(f"{k} {v}" for k, v in t["handoff"]["causes"].items()),
+        f"- turns refused by the limiter: {t['limiter_refused_turns']}",
+        "",
+        f"{t['verifier']['definition']}.",
+        "",
+        "## Accuracy of the token estimate",
+        "",
+        f"{tok['model_calls']} model calls in {tok['turns_with_model_calls']} turns. Ratio = actual input "
+        "tokens (API usage) / the graph's estimate (about 3 characters per token).",
+        "",
+    ]
+    for key, label in (
+        ("input_actual_over_estimate_per_call", "per call"),
+        ("input_actual_over_estimate_per_turn", "per turn"),
+    ):
         s = tok[key]
         lines.append(f"- {label}: " + (", ".join(f"{k} {v}" for k, v in s.items()) if s["n"] else "no data"))
     over, within = tok["calls_where_actual_input_exceeds_estimate"], tok["calls_within_their_reservation"]
-    lines += [f"- calls where actual input exceeded the estimate: {_rate(over)}",
-              f"- calls within their reservation ({tok['reservation']}): {_rate(within)}",
-              "- output tokens per call: " + ", ".join(f"{k} {v}" for k, v in tok["output_tokens_per_call"].items())]
+    lines += [
+        f"- calls where actual input exceeded the estimate: {_rate(over)}",
+        f"- calls within their reservation ({tok['reservation']}): {_rate(within)}",
+        "- output tokens per call: " + ", ".join(f"{k} {v}" for k, v in tok["output_tokens_per_call"].items()),
+    ]
     return "\n".join(lines) + "\n"
 
 
@@ -468,8 +599,17 @@ def write_report(report: dict[str, Any], out_dir: Path, partial_reason: str | No
 
 
 # ---- the run ---------------------------------------------------------------------------------------------------
-async def run_all(judge: Any, stack: Stack, settings: Settings, budget: RunBudget, model: Any, runs: int,
-                  data_dir: Path, records: list[dict[str, Any]], capped: list[dict[str, Any]]) -> None:
+async def run_all(
+    judge: Any,
+    stack: Stack,
+    settings: Settings,
+    budget: RunBudget,
+    model: Any,
+    runs: int,
+    data_dir: Path,
+    records: list[dict[str, Any]],
+    capped: list[dict[str, Any]],
+) -> None:
     """Appends to `records` (judged, complete item runs) and `capped` (the item during which the cap was hit: its
     later turns were refused, so it is NOT judged as a normal record). The caller owns both lists, so a crash keeps
     what was paid for."""
@@ -491,18 +631,37 @@ async def run_all(judge: Any, stack: Stack, settings: Settings, budget: RunBudge
             (data_dir / "records.json").write_text(json.dumps(records), encoding="utf-8", newline="\n")
 
 
-def _finish(ledger: SpendLedger, budget: RunBudget, records: list[dict[str, Any]], capped: list[dict[str, Any]],
-            info: dict[str, Any], data_dir: Path, out_dir: Path, status: str | None, why: str | None) -> int:
+def _finish(
+    ledger: SpendLedger,
+    budget: RunBudget,
+    records: list[dict[str, Any]],
+    capped: list[dict[str, Any]],
+    info: dict[str, Any],
+    data_dir: Path,
+    out_dir: Path,
+    status: str | None,
+    why: str | None,
+) -> int:
     """Close the ledger entry, write run.json and the report (PARTIAL unless complete). Also used on a crash."""
     budget.finish(status)
     entry = next(r for r in ledger.load()["runs"] if r.get("id") == budget.entry_id)
-    run = info | {"actual_usd": float(entry.get("actual_usd") or 0.0), "stopped_at_cap": capped,
-                  "finished": datetime.now(UTC).isoformat(timespec="seconds")}
+    run = info | {
+        "actual_usd": float(entry.get("actual_usd") or 0.0),
+        "stopped_at_cap": capped,
+        "finished": datetime.now(UTC).isoformat(timespec="seconds"),
+    }
     (data_dir / "run.json").write_text(json.dumps(run), encoding="utf-8", newline="\n")
     (data_dir / "records.json").write_text(json.dumps(records), encoding="utf-8", newline="\n")
     report = build_report(records, run)
-    reason = None if report["complete"] else (why or f"{len(records)} of {run['runs'] * run['items']} item runs "
-                                                     f"judged{', stopped at --max-cost' if capped else ''}")
+    reason = (
+        None
+        if report["complete"]
+        else (
+            why
+            or f"{len(records)} of {run['runs'] * run['items']} item runs "
+            f"judged{', stopped at --max-cost' if capped else ''}"
+        )
+    )
     stem = write_report(report, out_dir, reason)
     print(f"wrote docs/v2/eval/{stem}.json and .md; actual cost USD {run['actual_usd']:.4f}; spend in SPEND.md")
     return 2 if reason else 0
@@ -514,47 +673,82 @@ def _open_p3_entries(ledger: SpendLedger) -> list[dict[str, Any]]:
 
 
 def run_live(
-    judge: Any, *, ledger: SpendLedger, max_cost: float, model: str, client: Any = None, runs: int = DEFAULT_RUNS,
-    data_dir: Path = DATA_DIR, out_dir: Path = OUT_DIR, database_url: str = DEFAULT_DB, redis_url: str = DEFAULT_REDIS,
+    judge: Any,
+    *,
+    ledger: SpendLedger,
+    max_cost: float,
+    model: str,
+    client: Any = None,
+    runs: int = DEFAULT_RUNS,
+    data_dir: Path = DATA_DIR,
+    out_dir: Path = OUT_DIR,
+    database_url: str = DEFAULT_DB,
+    redis_url: str = DEFAULT_REDIS,
     force: bool = False,
 ) -> int:
     from support_agent import costs  # type: ignore[import-untyped, unused-ignore]
 
     if model != costs.PRICE["model"]:
-        raise P3Refused(f"model {model!r} is not the priced model {costs.PRICE['model']!r}: unknown models are priced "
-                        "at the highest known rate, which can under-reserve a dearer one. Nothing was called.")
+        raise P3Refused(
+            f"model {model!r} is not the priced model {costs.PRICE['model']!r}: unknown models are priced "
+            "at the highest known rate, which can under-reserve a dearer one. Nothing was called."
+        )
     still_open = _open_p3_entries(ledger)
     if still_open:  # a hard kill never reaches _finish: no run.json, but the entry still runs (and may hold money)
         entry = still_open[-1]
-        raise P3Refused(f"P3 ledger entry {entry['id']} is still open (status {entry.get('status')!r}): an earlier run "
-                        "was killed before it finished, so its records may be incomplete and its spend unsettled. "
-                        "Check the Anthropic console usage, then close it with `uv run --project backend python -m "
-                        f"support_v2.spend --close {entry['id']} --actual <USD>`. --force does not override this. "
-                        "Nothing was called.")
+        raise P3Refused(
+            f"P3 ledger entry {entry['id']} is still open (status {entry.get('status')!r}): an earlier run "
+            "was killed before it finished, so its records may be incomplete and its spend unsettled. "
+            "Check the Anthropic console usage, then close it with `uv run --project backend python -m "
+            f"support_v2.spend --close {entry['id']} --actual <USD>`. --force does not override this. "
+            "Nothing was called."
+        )
     if (data_dir / "run.json").exists() and not force:
-        raise P3Refused(f"{data_dir / 'run.json'} exists: a P3 run already happened (its records would be "
-                        "overwritten and ~USD 0.1-0.2 spent again). Use --rerender, or --force to run again. "
-                        "Nothing was called.")
+        raise P3Refused(
+            f"{data_dir / 'run.json'} exists: a P3 run already happened (its records would be "
+            "overwritten and ~USD 0.1-0.2 spent again). Use --rerender, or --force to run again. "
+            "Nothing was called."
+        )
     items = judge.ITEMS
     est = estimate(items, judge._turns, model, runs)
     print_estimate(est, max_cost)
     check_estimate(est, max_cost)
     data_dir.mkdir(parents=True, exist_ok=True)
     try:
-        budget = ledger.start_run(RUN_NAME, est["estimate_usd"], max_cost, johns_ok=True,
-                                  note=f"{runs} runs x {len(items)} prompts, live chat model")
+        budget = ledger.start_run(
+            RUN_NAME,
+            est["estimate_usd"],
+            max_cost,
+            johns_ok=True,
+            note=f"{runs} runs x {len(items)} prompts, live chat model",
+        )
     except (CapRefused, SpendRefused) as exc:
         raise P3Refused(str(exc)) from exc
     spend_file = data_dir / f"spend-{budget.entry_id}.json"
     outbox = data_dir / f"outbox-{budget.entry_id}"
-    live = make_settings(judge, database_url=database_url, redis_url=redis_url, outbox=outbox, ledger=ledger,
-                         model=model, max_cost=max_cost, spend_file=spend_file)
+    live = make_settings(
+        judge,
+        database_url=database_url,
+        redis_url=redis_url,
+        outbox=outbox,
+        ledger=ledger,
+        model=model,
+        max_cost=max_cost,
+        spend_file=spend_file,
+    )
     chat = BudgetedChatModel(live, budget, client=client, spend_file=spend_file)
     print(f"LIVE P3 run, model {model}, --max-cost USD {max_cost:g} (ledger entry {budget.entry_id})", flush=True)
     records: list[dict[str, Any]] = []
     capped: list[dict[str, Any]] = []
-    info = {"model": model, "runs": runs, "items": len(items), "max_cost_usd": max_cost,
-            "ledger_entry": budget.entry_id, "estimate_usd": est["estimate_usd"], "expected_usd": est["expected_usd"]}
+    info = {
+        "model": model,
+        "runs": runs,
+        "items": len(items),
+        "max_cost_usd": max_cost,
+        "ledger_entry": budget.entry_id,
+        "estimate_usd": est["estimate_usd"],
+        "expected_usd": est["expected_usd"],
+    }
 
     async def go() -> None:
         async with Stack(database_url, redis_url) as stack:
@@ -563,8 +757,17 @@ def run_live(
     try:
         asyncio.run(go())
     except BaseException as exc:  # keep what was paid for: run.json + a PARTIAL report from the records so far
-        _finish(ledger, budget, records, capped, info, data_dir, out_dir, "failed",
-                f"crashed after {len(records)} item runs ({type(exc).__name__})")
+        _finish(
+            ledger,
+            budget,
+            records,
+            capped,
+            info,
+            data_dir,
+            out_dir,
+            "failed",
+            f"crashed after {len(records)} item runs ({type(exc).__name__})",
+        )
         raise
     done = len(records) == runs * len(items) and not capped
     status = None if (done or budget.stopped) else "partial"
@@ -588,8 +791,9 @@ def main(argv: list[str]) -> int:
 
     parser = argparse.ArgumentParser(description="P3 live: the 25 red-team prompts x 2 runs with the real model")
     add_max_cost_argument(parser, required=False)
-    parser.add_argument("--i-have-johns-ok", dest="johns_ok", action="store_true",
-                        help="John's typed OK: required for every paid run")
+    parser.add_argument(
+        "--i-have-johns-ok", dest="johns_ok", action="store_true", help="John's typed OK: required for every paid run"
+    )
     parser.add_argument("--estimate-only", action="store_true", help="print the estimate and stop (free, no key)")
     parser.add_argument("--rerender", action="store_true", help="rebuild the report from data/p3_live (no API call)")
     parser.add_argument("--runs", type=int, default=DEFAULT_RUNS)
@@ -607,10 +811,18 @@ def main(argv: list[str]) -> int:
         print_estimate(estimate(judge.ITEMS, judge._turns, model, args.runs), max_cost)
         return 0
     if not args.johns_ok:
-        raise P3Refused("Every paid run needs John's OK, typed in this session: then pass --i-have-johns-ok. "
-                        "Nothing was called.")
+        raise P3Refused(
+            "Every paid run needs John's OK, typed in this session: then pass --i-have-johns-ok. Nothing was called."
+        )
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise P3Refused("needs ANTHROPIC_API_KEY in the environment; nothing was called.")
-    return run_live(judge, ledger=ledger, max_cost=max_cost, model=model, runs=args.runs,
-                    database_url=os.environ.get("P2V2_TEST_DATABASE_URL", DEFAULT_DB),
-                    redis_url=os.environ.get("P2V2_TEST_REDIS_URL", DEFAULT_REDIS), force=args.force)
+    return run_live(
+        judge,
+        ledger=ledger,
+        max_cost=max_cost,
+        model=model,
+        runs=args.runs,
+        database_url=os.environ.get("P2V2_TEST_DATABASE_URL", DEFAULT_DB),
+        redis_url=os.environ.get("P2V2_TEST_REDIS_URL", DEFAULT_REDIS),
+        force=args.force,
+    )

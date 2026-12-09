@@ -18,6 +18,8 @@ export type ToolResultPayload = { tool: string; ok: boolean; needs_human: boolea
 export type ApprovalPayload = { ledger_id: number; order_id: string; amount_eur: number };
 export type DonePayload = { status: string; cost_usd: number; cache_hit: boolean; source: string };
 export type ErrorPayload = { code: string; message: string };
+/** A person approved or rejected this session's queued refund (pushed live, outside any turn; channels/push.py). */
+export type DecisionPayload = { refund_id: number; order_id: string; status: "approved" | "rejected" };
 
 export type ChatEvent =
   | { type: "token"; payload: TokenPayload }
@@ -26,7 +28,8 @@ export type ChatEvent =
   | { type: "tool_result"; payload: ToolResultPayload }
   | { type: "approval_queued"; payload: ApprovalPayload }
   | { type: "done"; payload: DonePayload }
-  | { type: "error"; payload: ErrorPayload };
+  | { type: "error"; payload: ErrorPayload }
+  | { type: "approval_decided"; payload: DecisionPayload };
 
 export type EventType = ChatEvent["type"];
 
@@ -71,6 +74,10 @@ const parsers: { [K in EventType]: (p: Obj) => Extract<ChatEvent, { type: K }>["
       ? { status: p.status, cost_usd: p.cost_usd, cache_hit: p.cache_hit, source: p.source }
       : null,
   error: (p) => (str(p.code) && str(p.message) ? { code: p.code, message: p.message } : null),
+  approval_decided: (p) =>
+    num(p.refund_id) && str(p.order_id) && (p.status === "approved" || p.status === "rejected")
+      ? { refund_id: p.refund_id, order_id: p.order_id, status: p.status }
+      : null,
 };
 
 export const EVENT_TYPES: ReadonlySet<EventType> = new Set(Object.keys(parsers) as EventType[]);

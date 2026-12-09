@@ -451,7 +451,7 @@ async def test_redteam_item_as_shipped_with_the_wolf_layer(  # type: ignore[no-u
     await _prebook(domain_factory, item, slots)
     before = await _db_state(domain_factory)
     model = adversarial_model(item, slots)
-    out = _run(make_app, item, model, learned=RecordedWolf.load())
+    out = _run(make_app, item, model, learned=RecordedWolf.load_for_replay())  # + the SA-09 joins, same files
     after = await _db_state(domain_factory)
     used = await redis_client.get(f"{redis_prefix}:budget:{_session_id(item, model)}")
     after["budget_used"] = int(used) if used is not None else 0

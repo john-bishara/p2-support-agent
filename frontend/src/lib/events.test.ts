@@ -10,12 +10,13 @@ const valid: Record<string, unknown> = {
   approval_queued: { ledger_id: 12, order_id: "A1001", amount_eur: 89.0 },
   done: { status: "answered", cost_usd: 0.0021, cache_hit: false, source: "model" },
   error: { code: "rate_limited", message: "Too many messages in a short time." },
+  approval_decided: { refund_id: 12, order_id: "A1001", status: "approved" },
 };
 
 const frame = (type: string, payload: unknown) => JSON.stringify({ type, payload });
 
 describe("parseEvent", () => {
-  it("knows exactly the seven server event types", () => {
+  it("knows exactly the eight server event types", () => {
     expect([...EVENT_TYPES].sort()).toEqual(Object.keys(valid).sort());
   });
 
@@ -44,6 +45,8 @@ describe("parseEvent", () => {
     ["tool_result without a tool name", frame("tool_result", { ok: true, summary: "x" })],
     ["approval_queued without an amount", frame("approval_queued", { ledger_id: 1, order_id: "A1" })],
     ["error without a message", frame("error", { code: "internal" })],
+    ["approval_decided with an unknown status", frame("approval_decided", { refund_id: 1, order_id: "A1", status: "paid" })],
+    ["approval_decided without a refund id", frame("approval_decided", { order_id: "A1", status: "approved" })],
     ["not JSON", "{oops"],
     ["a JSON array", "[1,2]"],
     ["JSON null", "null"],

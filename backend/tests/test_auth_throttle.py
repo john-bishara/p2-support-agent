@@ -16,7 +16,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
-from support_v2.api.v1 import admin, approvals, sessions
+from support_v2.api.v1 import admin, approvals, metrics, sessions
+from support_v2.core.approver_auth import issue_approver_token
 from support_v2.core.auth_throttle import ADMIN as ADMIN_CLASS
 from support_v2.core.auth_throttle import (
     FAIL_LIMIT,
@@ -27,12 +28,15 @@ from support_v2.core.auth_throttle import (
     fingerprint,
     fingerprint_key_from,
 )
+from support_v2.core.auth_throttle import OPS as OPS_CLASS
 from support_v2.core.config import REPO_ROOT, Settings
 from support_v2.core.jwt_auth import issue_session_jwt
 from support_v2.db.models import AuditLog
 from support_v2.domain.tx import DatabaseBusyError, OutcomeUnknownError
 
-ADMIN = "admin-test-token-for-the-throttle"  # pragma: allowlist secret
+APPROVER_KEY = "approver-test-key-for-the-throttle-" + "k" * 12  # pragma: allowlist secret
+ADMIN = issue_approver_token("alice", APPROVER_KEY)  # SA-03: approvals and admin take a named approver token
+OPS = "ops-bearer-for-the-metrics-endpoint"  # pragma: allowlist secret
 AUTH = {"Authorization": f"Bearer {ADMIN}"}
 SECRET = "jwt-test-secret-" + "x" * 32  # pragma: allowlist secret
 REDEEM = "/api/v1/approvals/redeem"
@@ -43,7 +47,9 @@ KEY = fingerprint_key_from(SECRET)
 def _app(factory: async_sessionmaker[AsyncSession], redis: Any, prefix: str) -> FastAPI:
     app = FastAPI()
     app.state.session_factory = factory
-    app.state.settings = Settings(jwt_secret=SECRET, admin_token=ADMIN)
+    app.state.settings = Settings(
+        jwt_secret=SECRET, admin_token=OPS, approver_signing_key=APPROVER_KEY, approver_ids="alice,bob"
+    )
     app.state.auth_throttle = AuthThrottle(redis, factory, prefix, fingerprint_key=KEY)
     app.include_router(approvals.router)
     app.include_router(admin.router)
@@ -66,7 +72,7 @@ async def test_wrong_bearers_from_one_address_are_throttled_with_retry_after(cli
     for i in range(FAIL_LIMIT):
         r = await client.get("/api/v1/approvals", headers={"Authorization": f"Bearer guess-{i}"})
         assert r.status_code == 401
-    blocked = await client.get("/api/v1/approvals", headers=AUTH)  # even the right bearer: the address is blocked
+    blocked = await client.get("/api/v1/approvals", headers={"Authorization": "Bearer guess-next"})
     assert blocked.status_code == 429
     assert 0 < int(blocked.headers["Retry-After"]) <= WINDOW_S
     failed = await _audit(domain_factory, "auth.failed")
@@ -78,7 +84,22 @@ async def test_wrong_bearers_from_one_address_are_throttled_with_retry_after(cli
 async def test_admin_routes_share_the_throttle(client) -> None:  # type: ignore[no-untyped-def]
     for _ in range(FAIL_LIMIT):
         assert (await client.post("/api/v1/admin/refunds/1/reject")).status_code == 401
-    assert (await client.get("/api/v1/admin/outbox", headers=AUTH)).status_code == 429
+    wrong = {"Authorization": "Bearer guess"}
+    assert (await client.get("/api/v1/admin/outbox", headers=wrong)).status_code == 429
+
+
+async def test_a_valid_approver_is_never_locked_out_by_failures(client, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]
+    """SA-21: the credential is checked first; only failures meet the windows. Failures that fill the approver's
+    address window and the global window do not block a valid approver token."""
+    for i in range(FAIL_LIMIT):  # same address as the approver
+        wrong = {"Authorization": f"Bearer guess-{i}"}
+        assert (await client.get("/api/v1/approvals", headers=wrong)).status_code == 401
+    throttle = AuthThrottle(redis_client, None, redis_prefix, fingerprint_key=KEY)
+    for i in range(GLOBAL_FAIL_LIMIT):  # and the global admin window, from many addresses
+        await throttle.failed(ADMIN_CLASS, "r", f"10.7.{i}.1", f"guess-{i}", "bad_bearer")
+    assert (await client.get("/api/v1/approvals", headers={"Authorization": "Bearer guess-z"})).status_code == 429
+    assert (await client.get("/api/v1/approvals", headers=AUTH)).status_code == 200
+    assert (await client.get("/api/v1/admin/outbox", headers=AUTH)).status_code == 200
 
 
 async def test_guessing_approval_tokens_with_a_valid_bearer_is_throttled(client, domain_factory) -> None:  # type: ignore[no-untyped-def]
@@ -133,8 +154,10 @@ async def test_redis_down_fails_closed_with_503(domain_factory) -> None:  # type
     dead = aioredis.from_url("redis://127.0.0.1:1/0", socket_connect_timeout=0.5, socket_timeout=0.5)
     app = _app(domain_factory, dead, "p2v2-dead")
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
-        assert (await c.get("/api/v1/approvals", headers=AUTH)).status_code == 503
+        # A failure cannot be counted, so it is refused, never let through uncounted (fail closed).
         assert (await c.get("/api/v1/approvals", headers={"Authorization": "Bearer wrong"})).status_code == 503
+        # Redeeming checks the approver's own guess window first, so it fails closed too.
+        assert (await c.post(REDEEM, json={"token": "Z" * 43}, headers=AUTH)).status_code == 503
     await dead.aclose()
 
 
@@ -158,7 +181,7 @@ async def test_a_blocked_window_is_audited_once_not_per_request(client, domain_f
     for i in range(FAIL_LIMIT):
         await client.get("/api/v1/approvals", headers={"Authorization": f"Bearer guess-{i}"})
     for _ in range(5):
-        assert (await client.get("/api/v1/approvals", headers=AUTH)).status_code == 429
+        assert (await client.get("/api/v1/approvals", headers={"Authorization": "Bearer guess-x"})).status_code == 429
     assert len(await _audit(domain_factory, "auth.throttled")) == 1
 
 
@@ -230,16 +253,20 @@ async def test_a_direct_caller_cannot_spoof_its_address_but_nginx_forwards_the_c
         for i in range(FAIL_LIMIT):
             spoofed = {"Authorization": f"Bearer guess-{i}", "X-Forwarded-For": f"10.{i}.{i}.{i}"}
             assert (await direct.get("/api/v1/approvals", headers=spoofed)).status_code == 401
-        again = {**AUTH, "X-Forwarded-For": "10.99.99.99"}
+        again = {"Authorization": "Bearer guess-x", "X-Forwarded-For": "10.99.99.99"}
         assert (await direct.get("/api/v1/approvals", headers=again)).status_code == 429
+        # SA-21: the approver's valid token is never blocked by the failures on his address.
+        assert (
+            await direct.get("/api/v1/approvals", headers={**AUTH, "X-Forwarded-For": "10.9.9.9"})
+        ).status_code == 200
     async with caller(nginx) as proxy:
         for i in range(FAIL_LIMIT):
             bad = {"Authorization": f"Bearer other-{i}", "X-Forwarded-For": "203.0.113.5"}
             assert (await proxy.get("/api/v1/approvals", headers=bad)).status_code == 401
-        blocked = {**AUTH, "X-Forwarded-For": "203.0.113.5"}
+        blocked = {"Authorization": "Bearer other-x", "X-Forwarded-For": "203.0.113.5"}
         assert (await proxy.get("/api/v1/approvals", headers=blocked)).status_code == 429
-        other_client = {**AUTH, "X-Forwarded-For": "198.51.100.7"}
-        assert (await proxy.get("/api/v1/approvals", headers=other_client)).status_code == 200
+        other_client = {"Authorization": "Bearer other-y", "X-Forwarded-For": "198.51.100.7"}
+        assert (await proxy.get("/api/v1/approvals", headers=other_client)).status_code == 401  # its own window
 
 
 # --- fix round 2 (A-M3, A-M6) -------------------------------------------------------------------------------------
@@ -255,7 +282,7 @@ async def test_no_redis_key_is_an_unsalted_hash_of_the_admin_bearer(client, redi
         assert (await client.post(REDEEM, json={"token": token}, headers=AUTH)).status_code == 404
     for i in range(FAIL_LIMIT):  # and a block, so the :noted markers exist too
         await client.get("/api/v1/approvals", headers={"Authorization": f"Bearer guess-{i}"})
-    assert (await client.get("/api/v1/approvals", headers=AUTH)).status_code == 429
+    assert (await client.get("/api/v1/approvals", headers={"Authorization": "Bearer guess-x"})).status_code == 429
     keys = [k async for k in redis_client.scan_iter(match=f"{redis_prefix}:authfail:*")]
     assert any(k.endswith(":noted") for k in keys)
     plain = _plain_sha256_prefixes(ADMIN) | _plain_sha256_prefixes("127.0.0.1")
@@ -280,3 +307,48 @@ def test_the_check_script_declares_every_key_it_writes() -> None:
     from support_v2.core import auth_throttle
 
     assert ".. ':noted'" not in auth_throttle._CHECK and "KEYS[n + i]" in auth_throttle._CHECK
+
+
+# --- hardening fix round 1 (review #5) ----------------------------------------------------------------------------
+def _ops_app(factory: async_sessionmaker[AsyncSession], redis: Any, prefix: str) -> FastAPI:
+    app = _app(factory, redis, prefix)
+    app.include_router(metrics.router)
+    return app
+
+
+async def test_a_full_window_refuses_even_the_right_ops_bearer(domain_factory, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]
+    """Review #5: the ops bearer meets the throttle BEFORE it is compared. Once the guessing windows are full, the right
+    bearer also gets 429, so a guesser cannot tell a hit from a miss (an oracle that ignored the cap)."""
+    app = _ops_app(domain_factory, redis_client, redis_prefix)
+    throttle = AuthThrottle(redis_client, None, redis_prefix, fingerprint_key=KEY)
+    for i in range(GLOBAL_FAIL_LIMIT):  # rotating addresses and guesses fill the ops bearer's own global window
+        await throttle.failed(OPS_CLASS, "r", f"10.8.{i}.1", f"guess-{i}", "bad_bearer")
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        hit = await c.get("/api/v1/metrics", headers={"Authorization": f"Bearer {OPS}"})
+        miss = await c.get("/api/v1/metrics", headers={"Authorization": "Bearer ops-guess-0001"})
+    assert hit.status_code == miss.status_code == 429
+    assert hit.headers["Retry-After"] and miss.headers["Retry-After"]
+
+
+async def test_the_right_ops_bearer_passes_while_windows_are_free(domain_factory, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]
+    app = _ops_app(domain_factory, redis_client, redis_prefix)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        for _ in range(FAIL_LIMIT * 2):  # successes are never counted
+            assert (await c.get("/api/v1/metrics", headers={"Authorization": f"Bearer {OPS}"})).status_code == 200
+
+
+# --- hardening fix round 2 (re-review Minor 7) ---------------------------------------------------------------------
+async def test_approver_failures_never_lock_out_the_metrics_bearer(domain_factory, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]
+    """The ops bearer has windows of its own: junk on the approver endpoints (even a valid approver's malformed
+    approval tokens) fills the approvers' windows, never the one in front of metrics, and the reverse holds too."""
+    app = _ops_app(domain_factory, redis_client, redis_prefix)
+    throttle = AuthThrottle(redis_client, None, redis_prefix, fingerprint_key=KEY)
+    for i in range(GLOBAL_FAIL_LIMIT):
+        await throttle.failed(ADMIN_CLASS, "r", f"10.9.{i}.1", f"guess-{i}", "bad_bearer")
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        assert (await c.get("/api/v1/metrics", headers={"Authorization": f"Bearer {OPS}"})).status_code == 200
+        for i in range(FAIL_LIMIT):
+            guess = {"Authorization": f"Bearer ops-guess-{i}"}
+            assert (await c.get("/api/v1/metrics", headers=guess)).status_code == 401
+        assert (await c.get("/api/v1/metrics", headers={"Authorization": "Bearer ops-guess-x"})).status_code == 429
+        assert (await c.get("/api/v1/approvals", headers=AUTH)).status_code == 200

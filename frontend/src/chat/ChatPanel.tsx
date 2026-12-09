@@ -95,6 +95,15 @@ export function ChatPanel({ chat, status, statusMessage, customerId, onSend, onR
             <AssistantBubble turn={turn} />
           </li>
         ))}
+        {chat.decisions.map((d) => (
+          <li key={`decision-${d.refund_id}`} className="thread__turn">
+            <p className={`decision decision--${d.status}`} data-testid="decision-notice" data-status={d.status}>
+              {d.status === "approved"
+                ? `Good news: a person approved the refund for order ${d.order_id}.`
+                : `A person reviewed the refund for order ${d.order_id} and rejected it.`}
+            </p>
+          </li>
+        ))}
       </ol>
       <form className="composer" onSubmit={submit}>
         <label htmlFor="chat-input" className="sr-only">

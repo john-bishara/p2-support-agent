@@ -1,5 +1,6 @@
 """Task 7: agent tools, happy paths, argument validation, DB error mapping and the simulated approval outbox."""
 
+import hashlib
 import json
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -232,12 +233,24 @@ def test_context_requires_aware_now(domain_factory) -> None:  # type: ignore[no-
 
 
 async def test_outbox_notifier_writes_simulated_mail(tmp_path: Path) -> None:
-    outbox = OutboxApprovalNotifier(tmp_path / "outbox")
+    """SA-03: the outbox (served to the admin API) holds only the token's hash; the plaintext token goes to the
+    approver's mailbox, which no endpoint serves."""
+    outbox = OutboxApprovalNotifier(tmp_path / "outbox", tmp_path / "mailbox")
     await outbox.notify(7, "1001", 8900, "tok-abc")
     body = json.loads((tmp_path / "outbox" / "7.json").read_text(encoding="utf-8"))
-    assert body["token"] == "tok-abc" and body["order_id"] == "1001" and body["amount"] == "EUR 89.00"
+    assert "token" not in body and "tok-abc" not in json.dumps(body)
+    assert body["token_sha256"] == hashlib.sha256(b"tok-abc").hexdigest()
+    assert body["order_id"] == "1001" and body["amount"] == "EUR 89.00"
     assert body["simulated"] is True and body["created_at"]
     assert [p.name for p in (tmp_path / "outbox").iterdir()] == ["7.json"]
+    mail = json.loads((tmp_path / "mailbox" / "7.json").read_text(encoding="utf-8"))
+    assert mail["token"] == "tok-abc" and mail["ledger_id"] == 7 and mail["amount"] == "EUR 89.00"
+
+
+async def test_outbox_notifier_defaults_the_mailbox_next_to_the_outbox(tmp_path: Path) -> None:
+    await OutboxApprovalNotifier(tmp_path / "outbox").notify(3, "1001", 100, "tok-x")
+    assert "tok-x" not in (tmp_path / "outbox" / "3.json").read_text(encoding="utf-8")
+    assert json.loads((tmp_path / "outbox" / "mailbox" / "3.json").read_text(encoding="utf-8"))["token"] == "tok-x"
 
 
 async def test_outbox_file_is_owner_only(tmp_path: Path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -250,7 +263,7 @@ async def test_outbox_file_is_owner_only(tmp_path: Path, monkeypatch) -> None:  
 
     monkeypatch.setattr(notifier_mod.os, "open", spy)
     await OutboxApprovalNotifier(tmp_path).notify(1, "1001", 100, "tok")
-    assert modes == [0o600]
+    assert modes == [0o600, 0o600]  # the outbox notice and the mailbox letter
 
 
 async def test_outbox_failed_write_leaves_no_tmp_file(tmp_path: Path, monkeypatch) -> None:  # type: ignore[no-untyped-def]

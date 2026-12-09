@@ -14,23 +14,29 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from support_v2.api.v1.approvals import router
+from support_v2.core.approver_auth import issue_approver_token
 from support_v2.core.auth_throttle import AuthThrottle
 from support_v2.core.config import Settings
-from support_v2.db.models import ApprovalToken, RefundLedger
+from support_v2.core.jwt_auth import issue_session_jwt
+from support_v2.db.models import ApprovalToken, AuditLog, RefundLedger
 from support_v2.domain.approval_tokens import issue_token
 from support_v2.domain.tx import DatabaseBusyError, OutcomeUnknownError
 
-ADMIN = "admin-test-token"  # pragma: allowlist secret
+APPROVER_KEY = "approver-test-key-not-real-" + "k" * 16  # pragma: allowlist secret
+ADMIN = issue_approver_token("alice", APPROVER_KEY)  # SA-03: a named approver, not the shared ops bearer
 AUTH = {"Authorization": f"Bearer {ADMIN}"}
 SECRET = "jwt-test-secret-not-real-" + "x" * 16  # >= 32 bytes  # pragma: allowlist secret
+OPS = "ops-bearer-for-metrics-only"  # pragma: allowlist secret
 
 
 def _app(
-    factory: async_sessionmaker[AsyncSession], admin_token: str | None, redis: Any = None, prefix: str = "p2v2"
+    factory: async_sessionmaker[AsyncSession], approver_key: str | None, redis: Any = None, prefix: str = "p2v2"
 ) -> FastAPI:
     app = FastAPI()
     app.state.session_factory = factory
-    app.state.settings = Settings(jwt_secret=SECRET, admin_token=admin_token)
+    app.state.settings = Settings(
+        jwt_secret=SECRET, admin_token=OPS, approver_signing_key=approver_key, approver_ids="alice,bob"
+    )
     app.state.auth_throttle = AuthThrottle(redis, factory, prefix)
     app.include_router(router)
     return app
@@ -45,7 +51,7 @@ async def _client(app: FastAPI) -> AsyncIterator[httpx.AsyncClient]:
 async def client(
     domain_factory: async_sessionmaker[AsyncSession], redis_client: Any, redis_prefix: str
 ) -> AsyncIterator[httpx.AsyncClient]:
-    async for c in _client(_app(domain_factory, ADMIN, redis_client, redis_prefix)):
+    async for c in _client(_app(domain_factory, APPROVER_KEY, redis_client, redis_prefix)):
         yield c
 
 
@@ -124,7 +130,7 @@ async def test_missing_or_wrong_bearer_is_401(client, domain_factory, make_order
     assert await _status(domain_factory, refund_id) == "pending_approval"
 
 
-async def test_admin_token_unset_fails_closed_503(domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]
+async def test_approver_key_unset_fails_closed_503(domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]
     _, token = await _pending(domain_factory, make_order)
     async for c in _client(_app(domain_factory, None)):
         for resp in (
@@ -132,7 +138,7 @@ async def test_admin_token_unset_fails_closed_503(domain_factory, make_order) ->
             await c.get("/api/v1/approvals", headers=AUTH),
         ):
             assert resp.status_code == 503
-            assert "P2V2_ADMIN_TOKEN" in resp.json()["detail"]
+            assert "P2V2_APPROVER_SIGNING_KEY" in resp.json()["detail"]
 
 
 async def test_list_pending_has_no_secrets(client, domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]
@@ -185,3 +191,40 @@ async def test_token_never_logged(client, domain_factory, make_order, caplog) ->
 @pytest.mark.parametrize("token", ["A" * 43, "short"])
 async def test_unauthenticated_post_is_401_not_404(client, token) -> None:  # type: ignore[no-untyped-def]
     assert (await client.post("/api/v1/approvals/redeem", json={"token": token})).status_code == 401
+
+
+# --- SA-03: named approvers ----------------------------------------------------------------------------------
+
+
+async def _audit(factory, event: str) -> list[dict[str, Any]]:  # type: ignore[no-untyped-def]
+    async with factory() as s:
+        rows = (await s.execute(select(AuditLog).where(AuditLog.event == event).order_by(AuditLog.id))).scalars()
+        return [r.detail for r in rows]
+
+
+async def test_redeem_records_the_approver(client, domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]
+    refund_id, token = await _pending(domain_factory, make_order)
+    bob = {"Authorization": f"Bearer {issue_approver_token('bob', APPROVER_KEY)}"}
+    assert (await client.post("/api/v1/approvals/redeem", json={"token": token}, headers=bob)).status_code == 200
+    async with domain_factory() as s:
+        row = await s.get_one(RefundLedger, refund_id)
+    assert row.status == "approved" and row.decided_by == "bob" and row.decided_at is not None
+    assert [d["actor"] for d in await _audit(domain_factory, "approval.redeem")] == ["bob"]
+
+
+@pytest.mark.parametrize(
+    "bearer",
+    [
+        issue_session_jwt("c-alice", "s-1", SECRET),  # a customer's chat token
+        issue_session_jwt("alice", "s-1", APPROVER_KEY),  # a session-shaped token signed with the approver key
+        issue_approver_token("mallory", APPROVER_KEY),  # signed, but not a listed approver
+        issue_approver_token("alice", "another-key-of-the-same-length-" + "z" * 12),
+        OPS,  # the shared ops bearer no longer approves anything
+    ],
+)
+async def test_only_a_listed_approver_token_is_accepted(client, domain_factory, make_order, bearer) -> None:  # type: ignore[no-untyped-def]
+    refund_id, token = await _pending(domain_factory, make_order)
+    headers = {"Authorization": f"Bearer {bearer}"}
+    assert (await client.post("/api/v1/approvals/redeem", json={"token": token}, headers=headers)).status_code == 401
+    assert (await client.get("/api/v1/approvals", headers=headers)).status_code == 401
+    assert await _status(domain_factory, refund_id) == "pending_approval"

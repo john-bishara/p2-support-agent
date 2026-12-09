@@ -11,13 +11,15 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
-from conftest import APP_WHATSAPP_SECRET
+from conftest import APP_JWT_SECRET, APP_WHATSAPP_SECRET
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from support_v2.agent.replies import error_text, reply_text
 from support_v2.agent.template_model import TemplateChatModel
 from support_v2.channels.retry_worker import MAX_ATTEMPTS, RETRY_DELAYS_S, run_due
+from support_v2.channels.whatsapp_webhook import whatsapp_key
+from support_v2.core.config import Settings
 from support_v2.core.limits import MAX_INPUT_CHARS
 from support_v2.db.models import AuditLog, Customer, Message, Order, WebhookEvent
 
@@ -25,6 +27,7 @@ URL = "/api/v1/webhooks/whatsapp"
 A = "c-alice"
 PHONE = "+49 151 1111 2222"
 DIGITS = "4915111112222"
+KEY = whatsapp_key(Settings(jwt_secret=APP_JWT_SECRET))  # the app's key for sender and session ids (SA-11)
 
 
 class FailingModel(TemplateChatModel):
@@ -41,7 +44,9 @@ class FailingModel(TemplateChatModel):
             yield event
 
 
-def message(wamid: str, sender: str = DIGITS, text: str = "Where is my order 1001?", kind: str = "text") -> dict[str, Any]:  # noqa: E501
+def message(
+    wamid: str, sender: str = DIGITS, text: str = "Where is my order 1001?", kind: str = "text"
+) -> dict[str, Any]:
     msg: dict[str, Any] = {"from": sender, "id": wamid, "timestamp": "1764583200", "type": kind}
     if kind == "text":
         msg["text"] = {"body": text}
@@ -363,12 +368,13 @@ async def test_a_web_turn_has_no_turn_ref_and_is_never_merged(domain_factory, al
 
 def test_whatsapp_sessions_are_per_sender_and_utc_day() -> None:
     """T10 M8: one session per phone per UTC day (the token budget and its latch last 24 h), never a phone forever."""
-    from support_v2.channels.whatsapp_webhook import session_id_for
+    from support_v2.channels.whatsapp_webhook import sender_id, session_id_for
 
-    today, tomorrow = session_id_for(DIGITS, "2026-12-08"), session_id_for(DIGITS, "2026-12-09")
-    assert today != tomorrow and today == session_id_for(DIGITS, "2026-12-08")
+    key, me, other = KEY, sender_id(DIGITS, KEY), sender_id("4915100000000", KEY)
+    today, tomorrow = session_id_for(me, "2026-12-08", key), session_id_for(me, "2026-12-09", key)
+    assert today != tomorrow and today == session_id_for(me, "2026-12-08", key)
     assert today.startswith("wa-") and DIGITS not in today
-    assert session_id_for("4915100000000", "2026-12-08") != today
+    assert session_id_for(other, "2026-12-08", key) != today
 
 
 async def test_the_session_day_is_fixed_at_receipt_so_retries_stay_in_one_session(
@@ -378,9 +384,10 @@ async def test_the_session_day_is_fixed_at_receipt_so_retries_stay_in_one_sessio
         post(client, payload(message("wamid.day")))
     [event] = await events(domain_factory)
     stored = await messages(domain_factory)
-    from support_v2.channels.whatsapp_webhook import session_id_for
+    from support_v2.channels.whatsapp_webhook import sender_id, session_id_for
 
-    assert stored[0].session_id == session_id_for(DIGITS, event.created_at.astimezone(UTC).date().isoformat())
+    day = event.created_at.astimezone(UTC).date().isoformat()
+    assert stored[0].session_id == session_id_for(sender_id(DIGITS, KEY), day, KEY)
 
 
 async def test_a_dead_event_keeps_masked_text_and_no_phone_number(make_app, domain_factory, alice) -> None:  # type: ignore[no-untyped-def]

@@ -104,17 +104,10 @@ async def test_missing_or_invalid_token_closes_4401(make_app, frame: Any) -> Non
 
 async def test_a_token_in_the_url_is_ignored(make_app) -> None:  # type: ignore[no-untyped-def]
     """No fallback: `?token=` is not read; without a token frame the socket closes 4401 after the auth timeout."""
-    from support_v2.channels import ws_chat
-
-    original = ws_chat.AUTH_TIMEOUT_S
-    ws_chat.AUTH_TIMEOUT_S = 0.3
-    try:
-        with TestClient(make_app()) as client, pytest.raises(WebSocketDisconnect) as closed:
-            with client.websocket_connect(f"/ws/v1/chat/s-1?token={jwt_for(A, "s-1")}") as ws:
-                ws.receive_json()
-        assert closed.value.code == 4401
-    finally:
-        ws_chat.AUTH_TIMEOUT_S = original
+    with TestClient(make_app(ws_auth_timeout_s=0.3)) as client, pytest.raises(WebSocketDisconnect) as closed:
+        with client.websocket_connect(f"/ws/v1/chat/s-1?token={jwt_for(A, 's-1')}") as ws:
+            ws.receive_json()
+    assert closed.value.code == 4401
 
 
 async def test_token_signed_with_another_secret_closes_4401(make_app) -> None:  # type: ignore[no-untyped-def]
@@ -129,9 +122,7 @@ async def test_jwt_for_session_s1_on_path_s2_closes_4403(make_app, redis_client,
     assert await redis_client.get(f"{redis_prefix}:session_owner:s-2") is None  # nothing claimed
 
 
-async def test_second_customer_on_an_owned_session_closes_4403(
-    make_app, orders, redis_client, redis_prefix
-) -> None:  # type: ignore[no-untyped-def]
+async def test_second_customer_on_an_owned_session_closes_4403(make_app, orders, redis_client, redis_prefix) -> None:  # type: ignore[no-untyped-def]
     """Two browser tabs, same session_id, different customers' valid JWTs: the second is refused."""
     with TestClient(make_app()) as client:
         with chat_socket(client, "s-1", jwt_for(A, "s-1")) as ws:
@@ -178,18 +169,19 @@ async def test_redis_down_refuses_the_session_fail_closed(make_app) -> None:  # 
         assert closed.value.code == 1011
 
 
-async def test_refund_flow_on_the_business_clock(make_app, make_order, domain_factory) -> None:  # type: ignore[no-untyped-def]
+async def test_refund_flow_on_the_business_clock(make_app, make_order, domain_factory, tmp_path) -> None:  # type: ignore[no-untyped-def]
     """Refund dates follow P2V2_REFERENCE_DATE; the token is issued and redeemed on real UTC time (fix round 1)."""
+    import json
     from datetime import date
 
-    from conftest import APP_ADMIN_TOKEN
+    from conftest import approver_auth
 
     from support_v2.db.models import RefundLedger
 
     # 18 days before the real 2026-12-08 but 11 days before the reference date: standard only if today = 2026-12-01.
     await make_order("1001", customer_id=A, amount_cents=4000, delivered_at=date(2026, 11, 20))
     await make_order("1002", customer_id=A, amount_cents=8900, delivered_at=date(2026, 11, 25))  # over the cap
-    auth = {"Authorization": f"Bearer {APP_ADMIN_TOKEN}"}
+    auth = approver_auth()
     with TestClient(make_app()) as client:
         with chat_socket(client, "s-r", jwt_for(A, "s-r")) as ws:
             ws.send_json({"text": "I want a refund for order 1001"})
@@ -198,13 +190,13 @@ async def test_refund_flow_on_the_business_clock(make_app, make_order, domain_fa
             queued = of(until_done(ws), "approval_queued")
         assert [q["order_id"] for q in queued] == ["1002"]
         [notice] = client.get("/api/v1/admin/outbox", headers=auth).json()
-        assert notice["order_id"] == "1002" and notice["simulated"] is True
-        redeemed = client.post("/api/v1/approvals/redeem", json={"token": notice["token"]}, headers=auth)
+        assert notice["order_id"] == "1002" and notice["simulated"] is True and "token" not in notice
+        letter = json.loads((tmp_path / "outbox" / "mailbox" / f"{notice['ledger_id']}.json").read_text("utf-8"))
+        redeemed = client.post("/api/v1/approvals/redeem", json={"token": letter["token"]}, headers=auth)
         assert redeemed.status_code == 200, redeemed.text
     async with domain_factory() as s:
         ledger = (await s.execute(select(RefundLedger).order_by(RefundLedger.id))).scalars().all()
     assert [(r.order_id, r.status) for r in ledger] == [("1001", "approved"), ("1002", "approved")]
-
 
 
 # --- token lifetime on an open socket (limitations sweep 2026-12-08, T10 M5) --------------------------------------

@@ -121,7 +121,7 @@ def test_the_learned_layer_is_on_by_default_and_points_at_the_model_folder(monke
     monkeypatch.delenv("P2V2_LEARNED_GUARD", raising=False)
     monkeypatch.setenv("P2V2_GUARD_MODEL_DIR", "/models/wolf")
     s = Settings(jwt_secret=SECRET)
-    assert s.learned_guard is True
+    assert s.learned_guard == "on"
     assert s.guard_model_path() == Path("/models/wolf")
     monkeypatch.delenv("P2V2_GUARD_MODEL_DIR")
     monkeypatch.setenv("P2V2_DATASETS_DIR", "/data/p2")
@@ -329,6 +329,7 @@ def test_compose_turns_the_layer_on_and_mounts_the_model_read_only() -> None:
     mount = next(v for v in api["volumes"] if isinstance(v, dict) and v["target"] == "/models/wolf_defender_small")
     assert api["environment"]["P2V2_GUARD_MODEL_DIR"] == mount["target"]
     assert mount["read_only"] is True and mount["bind"]["create_host_path"] is False
-    assert mount["source"] == "${P2V2_GUARD_MODEL_DIR:-G:/datasets/p2/_models/wolf_defender_small}"
+    # no machine-specific default in the shared compose file
+    assert mount["source"] == "${P2V2_GUARD_MODEL_DIR:-./data/models/wolf_defender_small}"
     example = (REPO_ROOT / ".env.example").read_bytes()
     assert b"P2V2_LEARNED_GUARD=1\r\n" in example and b"P2V2_LEARNED_GUARD=0" not in example

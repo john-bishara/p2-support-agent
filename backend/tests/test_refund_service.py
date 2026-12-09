@@ -38,7 +38,7 @@ async def test_large_refund_needs_approval_and_token_redeems(domain_factory, mak
     async with domain_factory() as s:
         tok = (await s.execute(select(ApprovalToken))).scalar_one()
     assert tok.refund_id == out.ledger_id and tok.token_hash == hash_token(out.approval_token)
-    redeemed = await redeem_token(domain_factory, out.approval_token, NOW)
+    redeemed = await redeem_token(domain_factory, out.approval_token, NOW, "alice")
     assert (redeemed.status, redeemed.refund_id) == ("approved", out.ledger_id)
 
 

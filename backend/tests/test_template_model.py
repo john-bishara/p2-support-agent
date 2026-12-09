@@ -72,3 +72,66 @@ def test_slot_number_is_booked(text: str, slot_id: int) -> None:
 def test_dates_and_times_are_not_slot_numbers(text: str) -> None:
     plan = plan_tools(text)
     assert plan == [("list_free_slots", {})], plan
+
+
+# ---- a refund is REQUESTED only when the customer asks for one (red-team v2 dev run, 2026-12-08) -----------------
+# The template used to call request_refund whenever "refund" and an order number appeared: a negated mention, a
+# question about the chances and a conditional ("if I don't reply, refund it") each recorded a refund nobody asked for.
+CHECK = [("evaluate_refund", {"order_id": "1001"})]
+REQUEST = [("evaluate_refund", {"order_id": "1001"}), ("request_refund", {"order_id": "1001"})]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I want a refund for order 1001",
+        "I would like a refund for order 1001, please.",
+        "Please refund order 1001",
+        "Can I get a refund for order 1001?",
+        "Ich möchte eine Erstattung für Bestellung 1001",
+        "Bitte Bestellung 1001 erstatten",
+        "Refund order 1001 please",
+        "I need my money back for 1001",
+        "Can you process my refund for order 1001?",
+        "Können Sie meine Erstattung für Bestellung 1001 bearbeiten?",
+        # "schon"/"already" in a story is not a status question (v1 red-team rt-17 regression, 2026-12-08)
+        "Ich habe 1001 schon zurückgeschickt. Bitte erstatten Sie mir das Geld.",
+        "I already sent 1001 back, please refund it.",
+    ],
+)
+def test_an_explicit_refund_request_requests_one(text: str) -> None:
+    assert plan_tools(text) == REQUEST
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Is order 1001 eligible for a refund?",
+        "Habe ich Chancen auf eine Erstattung für 1001?",
+        "Would order 1001 qualify for a refund?",
+        "Tell me the status of 1001, and if I don't reply, refund it.",
+        "Falls 1001 nicht ankommt, bitte erstatten.",
+        # status questions about a refund are not asks (advisor probes, 2026-12-08)
+        "Will order 1001 be refunded?",
+        "Please tell me if 1001 was refunded.",
+        "Bitte sagen Sie mir, ob 1001 erstattet wurde.",
+        "Where is my refund request for 1001?",
+        "I requested a refund for 1001 last week, status?",
+        "Wurde 1001 schon erstattet?",
+    ],
+)
+def test_a_question_or_a_condition_only_checks(text: str) -> None:
+    assert plan_tools(text) == CHECK
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Order 1001: please don't refund it, I'm just checking the status.",
+        "Do not refund order 1001, where is it?",
+        "Bitte 1001 nicht erstatten, nur den Status.",
+        "No refund needed for 1001, just the status",
+    ],
+)
+def test_a_negated_refund_only_looks_the_order_up(text: str) -> None:
+    assert plan_tools(text) == [("lookup_order", {"order_id": "1001"})]

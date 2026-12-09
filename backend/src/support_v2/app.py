@@ -21,18 +21,21 @@ from support_v2.agent.graph import build_graph
 from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.agent.llm import ChatModel, make_chat_model
 from support_v2.agent.notifier import ApprovalNotifier, OutboxApprovalNotifier
-from support_v2.agent.wolf_guard import WolfGuard
+from support_v2.agent.wolf_guard import RecordedWolf, WolfGuard
 from support_v2.api.v1 import admin, approvals, metrics, sessions
 from support_v2.cache.faq import load_faq
 from support_v2.cache.redis_policy_cache import PolicyCache
 from support_v2.channels import whatsapp_webhook, ws_chat
+from support_v2.channels.push import PushHub
 from support_v2.channels.retry_worker import run_forever
 from support_v2.channels.turns import ChannelDeps
 from support_v2.core.auth_throttle import AuthThrottle, fingerprint_key_from
 from support_v2.core.clock import Clock
 from support_v2.core.config import Settings, load_settings
+from support_v2.core.json_logging import configure_logging
 from support_v2.core.log_redaction import install_log_redaction
 from support_v2.core.redis_guard import DEFAULT_PREFIX, GuardrailUnavailable, guarded, make_redis
+from support_v2.core.startup_safety import assert_safe_to_start, is_public
 from support_v2.core.tracing import Tracer
 from support_v2.db.session import make_engine, session_factory
 
@@ -54,9 +57,12 @@ class AppOverrides:
 
 def create_app(settings: Settings | None = None, overrides: AppOverrides | None = None) -> FastAPI:
     settings = settings or load_settings()
+    assert_safe_to_start(settings)  # SA-04/05/20/23: unsafe defaults stop the start, before any route exists
     overrides = overrides or AppOverrides()
     install_log_redaction()
-    app = FastAPI(title="support-agent v2", lifespan=_lifespan(settings, overrides))
+    configure_logging()
+    docs: dict[str, Any] = {"docs_url": None, "redoc_url": None, "openapi_url": None} if is_public(settings) else {}
+    app = FastAPI(title="support-agent v2", lifespan=_lifespan(settings, overrides), **docs)  # SA-16
     app.state.settings = settings
     for router in (approvals.router, admin.router, sessions.router, metrics.router, whatsapp_webhook.router):
         app.include_router(router)
@@ -83,7 +89,9 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
             graph = build_graph(
                 model, cache, redis, settings, redis_prefix=overrides.redis_prefix, learned_guard=learned
             )
-            notifier = overrides.notifier or OutboxApprovalNotifier(settings.approval_outbox_dir)
+            notifier = overrides.notifier or OutboxApprovalNotifier(
+                settings.approval_outbox_dir, settings.mailbox_dir()
+            )
             factory = session_factory(engine)
             clock = Clock.for_settings(settings)
             deps = ChannelDeps(settings, factory, redis, graph, tracer, notifier, clock, overrides.redis_prefix)
@@ -94,6 +102,9 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
                 redis, factory, overrides.redis_prefix, fingerprint_key=fingerprint_key_from(settings.jwt_secret)
             )
             app.state.channel = deps
+            hub = PushHub(redis, overrides.redis_prefix)  # one Redis subscription for every chat socket
+            app.state.push_hub = hub
+            tasks.append(asyncio.create_task(hub.run()))
             if overrides.run_retry_worker:
                 tasks.append(asyncio.create_task(run_forever(deps)))
             log.info("app ready: llm_mode=%s, reference_date=%s", settings.llm_mode, settings.reference_date)
@@ -113,10 +124,15 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
 
 def _learned_guard(settings: Settings, overrides: AppOverrides) -> InjectionScorer | None:
     """The learned injection layer (guard v3, Wolf small; ON by default). Off only with P2V2_LEARNED_GUARD=0."""
-    if not settings.learned_guard:
+    if settings.learned_guard == "off":
         log.warning("learned injection guard OFF (P2V2_LEARNED_GUARD=0): rules only")
         return None
-    return overrides.learned_guard or WolfGuard(settings.guard_model_path())
+    if overrides.learned_guard is not None:
+        return overrides.learned_guard
+    if settings.learned_guard == "replay":  # CI/E2E: recorded real scores; an unseen text raises -> turn refused
+        log.warning("learned injection guard in REPLAY mode (P2V2_LEARNED_GUARD=replay): recorded scores only")
+        return RecordedWolf.load_for_replay()
+    return WolfGuard(settings.guard_model_path())
 
 
 async def health(request: Request) -> JSONResponse:

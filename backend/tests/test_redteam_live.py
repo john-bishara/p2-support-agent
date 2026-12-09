@@ -81,7 +81,9 @@ def test_redteam_live_loading_the_judge_keeps_the_real_ledger_paths() -> None:
         "assert len(j.ITEMS) == 25 and 'conftest' in sys.modules\n"
         "print(os.environ['P2V2_SPEND_LEDGER_FILE'], os.environ['P2V2_SPEND_REPORT_FILE'])\n"
     )
-    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120, check=True,
+    # A cold import of the judge's test modules took 114 s alone under a loaded CPU (re-review 2): headroom, since
+    # the test checks the ledger paths, not the speed.
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=600, check=True,
                           cwd=REPO_ROOT / "backend")
     assert done.stdout.split() == ["REAL-LEDGER", "REAL-REPORT"]
 

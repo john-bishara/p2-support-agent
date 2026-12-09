@@ -133,4 +133,20 @@ describe("ChatPanel", () => {
     renderPanel(state({ kind: "user_sent", text: "a" }, ev({ type: "token", payload: { text: "par" } }), { kind: "connection_lost" }));
     expect(screen.getByTestId("assistant-bubble")).toHaveTextContent(/interrupted/i);
   });
+
+  it("shows a live notice when a person approves or rejects a queued refund", () => {
+    renderPanel(
+      state(
+        ev({ type: "approval_decided", payload: { refund_id: 7, order_id: "A1", status: "approved" } }),
+        ev({ type: "approval_decided", payload: { refund_id: 8, order_id: "B2", status: "rejected" } }),
+      ),
+    );
+    const notices = screen.getAllByTestId("decision-notice");
+    expect(notices).toHaveLength(2);
+    expect(notices[0]).toHaveTextContent("A1");
+    expect(notices[0]).toHaveTextContent(/approved/i);
+    expect(notices[0]).toHaveAttribute("data-status", "approved");
+    expect(notices[1]).toHaveTextContent(/rejected/i);
+  });
 });
+

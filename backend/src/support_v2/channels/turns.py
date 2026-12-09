@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import redis.asyncio as aioredis
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from support_v2.agent.graph import TurnContext
@@ -22,6 +23,7 @@ from support_v2.agent.turn import run_turn
 from support_v2.core.clock import Clock
 from support_v2.core.config import Settings
 from support_v2.core.tracing import Tracer
+from support_v2.db.models import Customer
 from support_v2.domain.audit import record
 from support_v2.domain.tx import SessionFactory, run_in_transaction
 
@@ -43,10 +45,17 @@ class ChannelDeps:
     clock: Clock
     redis_prefix: str
 
-    def turn_context(self, customer_id: str, session_id: str, turn_ref: str | None = None) -> TurnContext:
+    def turn_context(
+        self,
+        customer_id: str,
+        session_id: str,
+        turn_ref: str | None = None,
+        names: tuple[str, ...] = (),
+        channel: str = "chat",
+    ) -> TurnContext:
         now = self.clock.now()  # business time: date rules and slot checks only (tokens use real UTC)
         tool = ToolContext(customer_id, session_id, self.session_factory, now.date(), now, self.notifier)
-        return TurnContext(tool=tool, turn_ref=turn_ref)
+        return TurnContext(tool=tool, turn_ref=turn_ref, customer_names=names, channel=channel)
 
 
 @dataclass
@@ -92,7 +101,8 @@ async def run_channel_turn(
     forwarded, so a client that has seen `done` also sees the turn in /api/v1/metrics."""
     summary = TurnSummary()
     started = time.monotonic()
-    ctx = deps.turn_context(customer_id, session_id, turn_ref)
+    names = await customer_names(deps.session_factory, customer_id)
+    ctx = deps.turn_context(customer_id, session_id, turn_ref, names, "whatsapp" if channel == "whatsapp" else "chat")
     # aclosing: if `send` fails (client gone), the generator is closed and run_turn cancels its graph task.
     async with aclosing(run_turn(deps.graph, ctx, session_id, text, deps.tracer)) as events:
         async for event in events:
@@ -103,6 +113,22 @@ async def run_channel_turn(
             if send is not None:
                 await send(event)
     return summary
+
+
+async def customer_names(factory: SessionFactory, customer_id: str) -> tuple[str, ...]:
+    """The signed-in customer's stored name (SA-10: masked anywhere in a message). Empty if none or unreadable; the
+    turn then still masks introductions, sign-offs and salutations."""
+
+    async def read(session: AsyncSession) -> str | None:
+        stmt = select(Customer.name).where(Customer.id == customer_id)
+        return (await session.execute(stmt)).scalar_one_or_none()
+
+    try:
+        name = await run_in_transaction(factory, read)
+    except Exception as exc:  # the turn's own history read fails closed if the database is down
+        log.warning("customer name for the masker not read: %s", type(exc).__name__)
+        return ()
+    return (name,) if name else ()
 
 
 async def _audit_turn(

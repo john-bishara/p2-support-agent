@@ -146,6 +146,8 @@ async def _lookup_order(args: dict[str, Any], ctx: ToolContext) -> _Outcome:
         "delivered_at": order.delivered_at.isoformat() if order.delivered_at else None,
         "delivery_slot": {"slot_id": rows[0][0], "starts_at": rows[0][1].isoformat()} if rows else None,
     }
+    if order.note:  # customer-written: the graph hands it to the model only inside an untrusted-data block
+        data["note"] = order.note
     return _Outcome(data, f"order {order.order_id} is {order.status}")
 
 

@@ -17,6 +17,7 @@ from support_v2.agent.graph import SYSTEM_PROMPT, TurnContext, build_graph
 from support_v2.agent.llm import ScriptedChatModel, TextDelta, ToolUse, Usage, estimate_usage
 from support_v2.agent.notifier import MemoryApprovalNotifier
 from support_v2.agent.replies import reply_text
+from support_v2.agent.spotlight import source_for, unwrap, wrap
 from support_v2.agent.template_model import TemplateChatModel
 from support_v2.agent.tools import TOOL_SCHEMAS, ToolContext
 from support_v2.agent.turn import run_turn
@@ -307,7 +308,7 @@ async def test_previous_turns_are_given_to_the_model(domain_factory, customer, r
     await run(graph, ctx_for(domain_factory), "Hi, order 1001 here")
     await run(graph, ctx_for(domain_factory), "And order 1001 again")
     assert [m["role"] for m in model.calls[1]] == ["user", "assistant", "user"]
-    assert model.calls[1][0]["content"] == "Hi, order 1001 here"
+    assert unwrap(model.calls[1][0]["content"]) == "Hi, order 1001 here"  # inside a spotlight block (test_spotlight)
 
 
 async def test_a_crashing_graph_still_ends_with_error_and_one_done(domain_factory, customer) -> None:  # type: ignore[no-untyped-def]
@@ -504,9 +505,10 @@ async def test_budget_exceeded_mid_turn_stops_before_the_tool(
 ) -> None:  # type: ignore[no-untyped-def]
     """The call fits the pre-call reservation (estimate ~1,500 + 800), but reports more than the budget: the
     after-call charge still stops the turn before the tool runs. (Task 12: budget raised from 100 to 2,400 so the
-    reservation lets the first call through.)"""
-    model = ScriptedChatModel([[lookup(), Usage(2500, 10, 0.0)], [TextDelta("never")]])
-    graph = graph_for(model, redis_client, redis_prefix, token_budget=2400)
+    reservation lets the first call through; 2026-12-08 hardening: the spotlighting blocks and the longer system prompt
+    raised the estimate to ~1,750 + 800, so budget 2,700 and a reported 2,800 keep the same scenario.)"""
+    model = ScriptedChatModel([[lookup(), Usage(2800, 10, 0.0)], [TextDelta("never")]])
+    graph = graph_for(model, redis_client, redis_prefix, token_budget=2700)
     events = await run(graph, ctx_for(domain_factory), "Where is order 1001?")
     assert "token_budget" in guard_kinds(events)
     assert of(events, "tool_result") == [] and of(events, "token") == []
@@ -760,7 +762,8 @@ async def test_two_concurrent_turns_of_one_session_cannot_both_pass_the_budget_c
     """Two tabs on one session send at once with room for only one call: exactly one model call is made."""
     import asyncio
 
-    need = estimate_usage(SYSTEM_PROMPT, [{"role": "user", "content": "Where is order 1001?"}], TOOL_SCHEMAS, 0)
+    wrapped = wrap("Where is order 1001?", source_for("chat"), "a" * 12)  # what the model gets (spotlighting)
+    need = estimate_usage(SYSTEM_PROMPT, [{"role": "user", "content": wrapped}], TOOL_SCHEMAS, 0)
     room = need["input_tokens"] + 800
     await charge_tokens(redis_client, "s-1", 30000 - room - 1, prefix=redis_prefix)  # less than two reservations
     gate = asyncio.Event()

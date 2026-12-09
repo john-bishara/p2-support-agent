@@ -26,7 +26,7 @@ from support_v2.agent.injection_guard import check_injection
 from support_v2.agent.learned_guard import KIND as LEARNED_KIND
 from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.core.limits import InputTooLongError
-from support_v2.core.pii_masker import mask_text
+from support_v2.core.pii_masker import mask_text_v1
 
 GUARD_REASON = "v2 input guard: injection suspected"
 TOO_LONG_REASON = "v2 input guard: too long"
@@ -96,7 +96,7 @@ class _Nodes:
         text = f"Subject: {msg['subject']}\n\n{msg['body']}"
         try:
             verdict = check_injection(text)
-            masked = mask_text(text, [msg.get("from_name", ""), *self.p.known_names]).text  # = v1 masked_text
+            masked = mask_text_v1(text, [msg.get("from_name", ""), *self.p.known_names]).text  # = v1 masked_text
         except InputTooLongError:
             record.update(
                 reasons=[TOO_LONG_REASON],
