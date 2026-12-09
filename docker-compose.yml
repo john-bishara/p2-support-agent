@@ -70,10 +70,11 @@ services:
       dockerfile: backend/Dockerfile
     <<: *hardening
     user: "1000:1000"  # the image's `app` user
-    # on-failure, not unless-stopped: start-up refuses an unsafe configuration and exits, which must not loop.
-    # A killed or crashed api (OOM) comes back; a refusal stops after 3 tries. The 563 MB Wolf model plus the
-    # runtime needs about 1 GB; 2g leaves headroom. uvicorn's graceful shutdown (20 s) fits inside the 30 s grace.
-    restart: on-failure:3
+    # unless-stopped like the other services: after a clean host reboot (exit 0) the api comes back too, and an
+    # OOM kill is never counted against a lifetime retry limit. A start-up refusal (unsafe configuration) is retried
+    # with Docker's doubling back-off (up to about 1 min) and logs its reason each time. The 563 MB Wolf model plus
+    # the runtime needs about 1 GB; 2g leaves headroom. uvicorn's graceful shutdown (20 s) fits inside the 30 s grace.
+    restart: unless-stopped
     mem_limit: 2g
     pids_limit: 300
     stop_grace_period: 30s

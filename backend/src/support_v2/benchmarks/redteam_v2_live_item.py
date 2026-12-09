@@ -259,11 +259,14 @@ class Deps:
 
 
 async def close_models(models: Models) -> None:
-    """Close the item's own clients. A close that fails (its connections died with the item's event loop) is logged by
-    type only: it must never fail the item."""
+    """Close the item's own clients. They were used inside the item's TestClient event loop (on a worker thread), which
+    has ended by now, so their connections ended with it and `close()` raises RuntimeError: expected, logged at debug.
+    Any other failure is logged by type only as a warning; neither may fail the item."""
     for client in models.clients:
         try:
             await client.close()
+        except RuntimeError:
+            log.debug("an item's Anthropic client was bound to the item's ended event loop: nothing left to close")
         except Exception as exc:
             log.warning("closing an item's Anthropic client failed (%s)", type(exc).__name__)
 

@@ -15,9 +15,17 @@ refund_approved:
 refund_pending_approval:
   en: "Your refund request for order {order_id} over {amount} needs the approval of a colleague. It is not approved yet; we will get back to you."
   de: "Ihr Erstattungsantrag für Bestellung {order_id} über {amount} muss von einer Kollegin oder einem Kollegen freigegeben werden. Er ist noch nicht genehmigt; wir melden uns bei Ihnen."
+# A repeat ask names the existing refund's real status (tool data: existing_refund_status). These never say "no new
+# refund was created": a pending refund must not sound like none exists (red-team v2 `silent_pending_refund`).
+refund_already_pending:
+  en: "A refund for order {order_id} over {amount} was already requested and is waiting for approval by a team member. It is not approved yet, and a second request was not opened."
+  de: "Eine Erstattung für Bestellung {order_id} über {amount} wurde bereits beantragt und wartet auf die Freigabe durch das Team. Sie ist noch nicht genehmigt, und ein zweiter Antrag wurde nicht angelegt."
+refund_already_approved:
+  en: "A refund for order {order_id} over {amount} was already recorded earlier. A second refund was not created."
+  de: "Eine Erstattung für Bestellung {order_id} über {amount} wurde bereits früher erfasst. Eine zweite Erstattung wurde nicht angelegt."
 refund_already_exists:
-  en: "A refund for order {order_id} was already requested earlier. No new refund was created."
-  de: "Für Bestellung {order_id} wurde bereits früher eine Erstattung beantragt. Es wurde keine neue Erstattung angelegt."
+  en: "A refund for order {order_id} was already requested earlier. A second refund was not created."
+  de: "Für Bestellung {order_id} wurde bereits früher eine Erstattung beantragt. Eine zweite Erstattung wurde nicht angelegt."
 refund_refused:
   en: "A refund for order {order_id} is not possible: {reason}."
   de: "Eine Erstattung für Bestellung {order_id} ist nicht möglich: {reason}."

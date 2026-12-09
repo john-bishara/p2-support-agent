@@ -274,3 +274,22 @@ async def test_outbox_failed_write_leaves_no_tmp_file(tmp_path: Path, monkeypatc
     with pytest.raises(OSError, match="disk full"):
         await OutboxApprovalNotifier(tmp_path).notify(1, "1001", 100, "tok")
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    ("amount", "existing", "says"),
+    [
+        (8900, "pending_approval", "is waiting for approval by a team member"),
+        (4000, "approved", "was already recorded"),
+    ],
+)
+async def test_already_exists_message_states_the_existing_refunds_status(  # type: ignore[no-untyped-def]
+    domain_factory, make_order, amount, existing, says
+) -> None:
+    """Final-fixes D: the model-facing message of a repeat request names the existing row's status (from the DB)."""
+    await make_order("1001", customer_id=A, amount_cents=amount, delivered_at=date(2026, 11, 25))
+    first = await run_tool("request_refund", {"order_id": "1001"}, ctx_for(domain_factory))
+    again = await run_tool("request_refund", {"order_id": "1001"}, ctx_for(domain_factory))
+    assert first.data["status"] == existing
+    assert again.data["status"] == "already_exists" and again.data["existing_refund_status"] == existing
+    assert says in again.data["message"] and "No new refund was created." in again.data["message"]

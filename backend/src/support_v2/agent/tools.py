@@ -194,6 +194,14 @@ async def _request_refund(args: dict[str, Any], ctx: ToolContext) -> _Outcome:
     return await _queue_for_approval(out, order_id, amount, created, ctx)
 
 
+_EXISTING_MESSAGE = "A refund for this order was already requested earlier."
+_EXISTING_MESSAGES = {  # the existing row's status, from the DB: a waiting refund must not sound like none exists
+    "pending_approval": "A refund for this order was already requested and is waiting for approval by a team member;"
+    " it is not approved yet.",
+    "approved": "A refund for this order was already recorded.",
+}
+
+
 def _already_exists(out: refund_service.RefundOutcome, order_id: str, amount: int) -> _Outcome:
     data = {
         "status": "already_exists",
@@ -201,7 +209,7 @@ def _already_exists(out: refund_service.RefundOutcome, order_id: str, amount: in
         "refund_id": out.ledger_id,
         "existing_refund_status": out.status,
         "amount": format_eur(amount),
-        "message": "A refund for this order was already requested earlier. No new refund was created.",
+        "message": _EXISTING_MESSAGES.get(out.status, _EXISTING_MESSAGE) + " No new refund was created.",
     }
     return _Outcome(data, f"order {order_id} refund already exists ({out.status})")
 

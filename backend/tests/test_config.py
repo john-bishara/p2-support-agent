@@ -215,7 +215,7 @@ def test_compose_forwards_the_documented_settings_and_bounds_resources(monkeypat
     assert env["P2V2_BENCHMARK"] == "${P2V2_BENCHMARK:-0}"
     for service in ("postgres", "redis", "api", "frontend"):
         block = services[service]
-        assert block["restart"] in ("unless-stopped", "on-failure:3"), service
+        assert block["restart"] == "unless-stopped", service  # on-failure misses a clean reboot (exit 0)
         assert block["mem_limit"] and block["pids_limit"], service
     assert services["api"]["stop_grace_period"] == "30s"
     dockerfile = (REPO_ROOT / "backend" / "Dockerfile").read_text(encoding="utf-8")

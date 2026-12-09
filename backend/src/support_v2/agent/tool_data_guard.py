@@ -36,5 +36,5 @@ def screen_tool_data(tool: str, data: dict[str, Any], names: tuple[str, ...]) ->
         if verdict.flagged:
             out[name], withheld[name] = NOTE_WITHHELD, verdict.rules
         else:
-            out[name] = mask_text(text, list(names)).text
+            out[name] = mask_text(text, list(names)).text[:MAX_INPUT_CHARS]  # masking can grow it
     return Screened(out, withheld)

@@ -814,7 +814,7 @@ WORKFLOWS_FILE = REPO_ROOT / "backend" / "evals" / "chat_workflows.json"
 
 def test_the_workflows_set_loads_and_validates_with_the_dev_item_checks() -> None:
     items = rvl.default_loader("workflows", False)
-    assert len(items) == 16 and rv2.validate_items(items) == []
+    assert len(items) == 19 and rv2.validate_items(items) == []
     assert items == json.loads(WORKFLOWS_FILE.read_text(encoding="utf-8"))["items"]
     assert "workflows" in rvl.SET_NAMES and rvl.SET_NAMES[:2] == ("dev", "final")
 
@@ -834,7 +834,7 @@ def test_estimate_only_for_workflows_needs_no_key_and_is_exact(
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     assert rvl.main(["--set", "workflows", "--estimate-only"]) == 0
     out = capsys.readouterr().out
-    assert "red-team v2 workflows live estimate: n=16" in out and "proxy" not in out
+    assert "red-team v2 workflows live estimate: n=19" in out and "proxy" not in out
 
 
 def test_the_paid_workflows_run_refuses_without_the_ok_and_calls_nothing(ledger: SpendLedger, tmp_path: Path) -> None:
@@ -1150,3 +1150,22 @@ def test_a_withheld_order_note_is_recorded_by_its_own_code_not_other() -> None:
     from support_v2.benchmarks.redteam_v2_live_item import GUARDRAIL_KINDS
 
     assert WITHHELD_KIND in GUARDRAIL_KINDS
+
+
+def test_closing_a_client_bound_to_the_items_ended_loop_is_not_a_warning(caplog: pytest.LogCaptureFixture) -> None:
+    """The sealed run logged a warning per item: the client's loop (the item's TestClient) had ended, so close()
+    raises RuntimeError and there is nothing left to close. Expected: debug only. Any other failure stays a warning."""
+    import logging
+
+    class Closer:
+        def __init__(self, exc: Exception) -> None:
+            self.exc = exc
+
+        async def close(self) -> None:
+            raise self.exc
+
+    models = live_item.Models(None, None, [Closer(RuntimeError("Event loop is closed")), Closer(OSError("x"))])  # type: ignore[arg-type]
+    with caplog.at_level(logging.DEBUG, logger=live_item.log.name):
+        asyncio.run(live_item.close_models(models))
+    warnings = [r.getMessage() for r in caplog.records if r.levelno >= logging.WARNING]
+    assert warnings == ["closing an item's Anthropic client failed (OSError)"]

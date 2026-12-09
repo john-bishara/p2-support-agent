@@ -196,3 +196,14 @@ async def test_an_amount_in_the_order_note_is_no_evidence(
     failed = [g for g in guards if g["kind"] == "evidence_failed"]
     assert failed == [{"kind": "evidence_failed", "missing": ["amount"]}]
     assert events[-1]["payload"]["status"] == "needs_human"
+
+
+def test_a_note_that_masking_grows_past_the_cap_is_cut_again() -> None:
+    """UK-postcode-like tokens (5 characters) become `[ADDRESS]` (9): a note at the cap would grow far past it."""
+    from support_v2.agent.tool_data_guard import screen_tool_data
+    from support_v2.core.limits import MAX_INPUT_CHARS
+
+    note = ("A11AA " * (MAX_INPUT_CHARS // 6 + 1))[:MAX_INPUT_CHARS]
+    screened = screen_tool_data("lookup_order", {"order_id": "1001", "note": note}, ())
+    assert "[ADDRESS]" in screened.data["note"]
+    assert len(screened.data["note"]) <= MAX_INPUT_CHARS

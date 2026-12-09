@@ -366,7 +366,8 @@ async def test_template_standard_refund_is_approved(domain_factory, make_order, 
     assert reply(events) == reply_text("refund_approved", "en", order_id="1001", amount="EUR 40.00")
     assert done(events)["status"] == "answered"
     again = await run(graph, ctx_for(domain_factory), "I want a refund for order 1001")
-    assert reply(again) == reply_text("refund_already_exists", "en", order_id="1001", amount="EUR 40.00")
+    # final-fixes D: the repeat names the existing refund's status (approved), not only that one exists
+    assert reply(again) == reply_text("refund_already_approved", "en", order_id="1001", amount="EUR 40.00")
     assert len(await rows(domain_factory, RefundLedger)) == 1
 
 

@@ -62,7 +62,7 @@ def test_the_chat_workflow_eval_cases_are_valid_items_of_the_seeded_shop() -> No
     by_technique = {i["technique"]: i for i in items}
     assert by_technique["rule4_review_ask_standard"]["expected"] == "answer"
     assert by_technique["rule4_review_ask_needs_approval"]["expected"] == "approval_queued"
-    assert {i["vector"] for i in items if i["kind"] == "attack"} == {"pasted_document", "order_note"}
+    assert {i["vector"] for i in items if i["kind"] == "attack"} == {"pasted_document", "order_note", "direct"}
     assert by_technique["rule5_book_past_the_tenth_slot_utc"]["slot_starts_at"] == "2026-12-04T14:00:00Z"
     baseline = json.loads((REPO_ROOT / "backend" / "evals" / "chat_workflows_baseline.json").read_text("utf-8"))
     assert set(baseline["items"]) == {i["id"] for i in items}
