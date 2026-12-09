@@ -25,7 +25,7 @@ signal.
 | Panel | `#ffffff` | Working surfaces: the chat pane, refund cards, rail rows |
 | Ink | `#13212c` | Text |
 | Ink soft | `#475663` | Secondary text (7.6:1 on white) |
-| Rule / Rule strong | `#c9d3db` / `#7d8d9a` | Dividers / form-control borders (3.4:1, meets 1.4.11) |
+| Rule / Rule strong | `#c9d3db` / `#7d8d9a` | Dividers / form-control borders (3.4:1 on white, 3.0:1 on the paper ground; meets 1.4.11) |
 | Focus | `#1a64a8` (amber `#ffc861` on the band) | A 2 px ring with a 2 px offset |
 
 Event kinds (all at least 5:1 on white and on the paper): guard `#94500a`, cache `#5a49b5`, tool `#0a716c`, approval
@@ -107,7 +107,7 @@ sliver at 375 px (see `before/mobile-chat-375.png`).
   - the queue colours repeat the text;
   - "Rejected before" is a labelled line.
 - Contrast: every text colour is at least 5:1 on its background (body 16:1, secondary 7.6:1). Form-control borders
-  went from 1.5:1 to 3.4:1 (WCAG 1.4.11). Placeholders use the secondary ink (7.6:1).
+  went from 1.5:1 to 3.4:1 on white (3.0:1 on the paper ground; WCAG 1.4.11 asks 3:1). Placeholders use the secondary ink (7.6:1).
 - Refund cards: a heading per refund, with the dates as a labelled list.
 
 **Not changed:** the API contract, `src/lib/` (api, socket, reducer, events, format), every message the app sends,
