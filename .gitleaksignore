@@ -5,3 +5,4 @@
 6c7fef7780d68e93488ea1bf2fe42ffbffcbf917:backend/src/support_v2/cache/embedder.py:generic-api-key:30
 6c7fef7780d68e93488ea1bf2fe42ffbffcbf917:backend/tests/test_redteam_v2_outcomes.py:generic-api-key:21
 4f8989a372b7da683b1b97386fb2e1a59a74f74e:.secrets.baseline:generic-api-key:143
+f8a77a8e96d3359dd5e25c745fc6fa5b33e3712e:.secrets.baseline:generic-api-key:153
