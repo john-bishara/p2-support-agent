@@ -722,7 +722,8 @@ code {
 .rail__kind {
   grid-row: 1 / span 2;
   align-self: stretch;
-  padding: 0 0.6rem;
+  margin-block: -0.45rem; /* fill the row's height: the tag is the row's first column, not a chip */
+  padding: 0.45rem 0.6rem;
   background: var(--tint);
   color: var(--kind);
   font-family: var(--display);
