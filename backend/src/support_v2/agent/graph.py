@@ -4,7 +4,10 @@ input_guard -> policy_cache -> faq_answer -> agent -> evidence_verifier -> route
 
 - input_guard: length cap, rate limit, token budget (both fail CLOSED), PII mask, injection rules, then the learned
   layer (Wolf; only if the rules passed), then the LLM judge (only if both passed; it sees the masked views only).
-  A failure or timeout of either refuses the turn. Flagged -> hand-off.
+  A failure or timeout of either refuses the turn. Flagged -> hand-off. Judge band (OFF unless
+  P2V2_WOLF_JUDGE_BAND_CUT is set): a Wolf flag whose flagged scores are all below the cut goes to the judge for a
+  second opinion (benign -> the turn runs; injection or any judge failure -> hand-off); any flagged score at or above
+  the cut, or no judge, and Wolf refuses at once.
 - policy_cache: only for general questions (`cacheable`); an outage is a miss plus a guardrail_event.
 - faq_answer: v1's deterministic extractive answer with a verified quote; stored in the exact cache.
 - agent: model <-> tools loop, at most MAX_TOOL_CALLS tool calls. Text is buffered, never streamed unverified.
@@ -121,6 +124,17 @@ def _failure(exc: Exception) -> str:
     return type(exc).__name__
 
 
+BAND = "wolf_band"  # _learned_check's answer for flags all below the band cut: {BAND: the flagged texts} (no event)
+
+
+def _in_band(scorer: InjectionScorer, flagged_scores: list[float], cut: float | None) -> bool:
+    """Every flagged score below the configured cut (P2V2_WOLF_JUDGE_BAND_CUT), for a scorer that declares the band
+    (Wolf). No cut (the default), or a scorer without the band (the MiniLM layer, test fakes): every flag refuses."""
+    if cut is None or not getattr(scorer, "judge_band", False):
+        return False
+    return all(score < cut for score in flagged_scores)
+
+
 def _merge(update: Update, more: Update) -> Update:
     return update | more | {"events": [*update.get("events", []), *more.get("events", [])]}
 
@@ -221,14 +235,21 @@ class _Nodes:
         deadline = asyncio.get_running_loop().time() + self.settings.turn_deadline_s
         update["deadline"] = deadline
         views = learned_views(previous, masked.text)
+        band: list[str] = []  # Wolf's flags, all below the band cut: the judge decides; a failure keeps Wolf's flag
         if self.learned is not None:
             # The raw text first (the replay recording is keyed on it), then what cleaning or joining changed.
             texts = list(dict.fromkeys([text, cleaned, *views]))
             learned = await self._learned_check(self.learned, ctx, texts, lang, deadline)
-            if learned is not None:
+            band = learned.get(BAND, []) if learned is not None else []
+            if learned is not None and not band:
                 return _merge(update, learned)
         if self.judge is not None:  # only masked, cleaned text leaves the process (never `text` or `cleaned`)
-            judged = await self._judge_check(self.judge, ctx, judge_views(previous, masked.text), lang, deadline)
+            # In the band the judge also sees exactly the views Wolf flagged, masked: the raw and cleaned message map
+            # to the masked message (the judge never sees unmasked text); Wolf's joined views are built from masked
+            # messages already, and they can differ from judge_views (first-seen dedupe, digit-normalised).
+            flagged = [masked.text if t in (text, cleaned) else t for t in band]
+            judged_texts = list(dict.fromkeys([*judge_views(previous, masked.text), *flagged]))
+            judged = await self._judge_check(self.judge, ctx, judged_texts, lang, deadline, bool(band))
             if judged.get("status"):
                 return _merge(update, judged)
             update["cost_usd"] = judged["cost_usd"]
@@ -251,18 +272,35 @@ class _Nodes:
         flagged = [i for i, score in enumerate(scores) if scorer.flags(score)]
         if not flagged:
             return None
+        cut = self.settings.wolf_judge_band_cut
+        if self.judge is not None and _in_band(scorer, [scores[i] for i in flagged], cut):
+            log.info(
+                "turn session=%s learned guard flagged text %s below the band cut: score %.6f; the LLM judge "
+                "decides", ctx.session_id, flagged, max(scores),
+            )  # fmt: skip
+            return {BAND: [texts[i] for i in flagged]}
         log.info("turn session=%s learned guard flagged text %s: score %.4f", ctx.session_id, flagged, max(scores))
         return _handoff(LEARNED_KIND, lang)
 
     async def _judge_check(
-        self, judge: LlmJudge, ctx: ToolContext, texts: list[str], lang: str, deadline: float
+        self, judge: LlmJudge, ctx: ToolContext, texts: list[str], lang: str, deadline: float, band: bool = False
     ) -> Update:
-        """The LLM judge on each masked view (`judge_views`: at most 3): any `injection` -> hand-off like a rule flag;
+        """The LLM judge on each masked view (`judge_views`, at most 3, plus in Wolf's judge band every view Wolf
+        flagged, which past the history cap can be more; the judge token budget and the turn deadline bound the calls,
+        and both fail closed): any `injection` -> hand-off like a rule flag;
         any failure, timeout or spend refusal refuses the turn and withholds the unjudged text. The uncached calls'
         tokens are held in the judge's own session budget (P2V2_JUDGE_TOKEN_BUDGET, never latched; a refusal fails
         that turn closed and leaves the chat budget alone) and settled after (shielded). The verdict category and
         latency go to the log only; the client sees the kind, as for Wolf (review M6). Returns an update with
-        `status` to stop, else `cost_usd`."""
+        `status` to stop, else `cost_usd`. In Wolf's judge band (`band`), a failure keeps Wolf's own hand-off
+        (`learned_injection`) instead: Wolf flagged the text, and nothing overruled it."""
+
+        def unavailable(cost_usd: float = 0.0) -> Update:
+            if band:
+                log.info("turn session=%s no second opinion in the judge band: Wolf's flag stands", ctx.session_id)
+                return _handoff(LEARNED_KIND, lang) | {"cost_usd": cost_usd}
+            return _refuse("guardrail_unavailable", "error") | {"unjudged": True, "cost_usd": cost_usd}
+
         loop = asyncio.get_running_loop()
         started = loop.time()
         cache = VerdictCache(self.redis, self.prefix, ctx.session_id, judge)
@@ -275,10 +313,10 @@ class _Nodes:
                 need = sum(holds.values())
                 held = await reserve_tokens(self.redis, budget_id, need, budget, self.prefix, latch=False)
             except GuardrailUnavailable:
-                return _refuse("guardrail_unavailable", "error") | {"unjudged": True}
+                return unavailable()
             if not held.granted:  # this turn only: no latch, and the chat budget is untouched
                 log.warning("turn session=%s LLM judge unavailable: judge token budget", ctx.session_id)
-                return _refuse("guardrail_unavailable", "error") | {"unjudged": True}
+                return unavailable()
             reserved = held.tokens
         tally = Tally()
         try:
@@ -288,7 +326,7 @@ class _Nodes:
                 known |= await judge_all(judge, list(holds), cache, tally, slot)
         except Exception as exc:  # TimeoutError, JudgeUnavailable (API, refusal, bad JSON, spend) and the rest
             log.warning("turn session=%s LLM judge unavailable: %s", ctx.session_id, _failure(exc))
-            return _refuse("guardrail_unavailable", "error") | {"unjudged": True, "cost_usd": tally.cost_usd}
+            return unavailable(tally.cost_usd)
         finally:  # a cut-off call counts its whole hold
             if reserved:
                 used = sum(holds[t] if n is None else n for t, n in tally.tokens.items())

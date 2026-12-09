@@ -21,6 +21,7 @@ import argparse
 import asyncio
 import json
 import logging
+import math
 import os
 import secrets
 import sys
@@ -246,6 +247,7 @@ def run_live(
     database_url: str = rl.DEFAULT_DB,
     redis_url: str = rl.DEFAULT_REDIS,
     force: bool = False,
+    wolf_judge_band_cut: float | None = None,
 ) -> int:
     if set_name not in SET_NAMES:
         raise LiveRefused(f"unknown set {set_name!r}; known: {SET_NAMES}. Nothing was called.")
@@ -275,6 +277,7 @@ def run_live(
         raise LiveRefused(str(exc)) from exc
     data_dir.mkdir(parents=True, exist_ok=True)
     marker = _marker(set_name, items, est, max_cost, budget.entry_id, previous, forced)
+    marker["wolf_judge_band_cut"] = wolf_judge_band_cut  # None: the shipped default, no band (ruling I-1)
     _write_json(data_dir / "run.json", marker)  # before the first call: a crash after a call counts as the one run
     if forced:
         print(f"FORCED re-run of the {set_name} set (logged in {data_dir / 'run.json'} and ledger entry "
@@ -290,7 +293,7 @@ def run_live(
             tmp = Path(tmp_name)
             settings = live_item.make_settings(
                 harness, ledger=ledger, max_cost=max_cost, spend_file=tmp / "meter.json", database_url=database_url,
-                redis_url=redis_url, outbox=tmp / "outbox",
+                redis_url=redis_url, outbox=tmp / "outbox", band_cut=wolf_judge_band_cut,
             )  # fmt: skip
             deps = _build_deps(harness, settings, budget, learned_guard, chat_client, judge_client, email_client,
                                tmp / "meter.json")  # fmt: skip
@@ -346,11 +349,14 @@ def rerender(set_name: str, data_dir: Path | None = None, out_dir: Path = OUT_DI
     return _report(records, run, out_dir, None)
 
 
-def estimate_only(set_name: str, max_cost: float | None) -> dict[str, Any]:
+def estimate_only(set_name: str, max_cost: float | None, band_cut: float | None = None) -> dict[str, Any]:
     """Free. dev: exact. final: NEVER unsealed: its item count (verify: hash and counts, no text) x dev's means."""
     dev = cost.estimate(default_loader("dev", False))
     est = dev if set_name == "dev" else cost.proxy_estimate(dev, int(rv2.verify("final")["items"]))
     print(cost.format_estimate(est, max_cost, set_name))
+    if band_cut is not None:
+        print(f"Note: with the judge band at cut {band_cut!r}, a Wolf flag below the cut also sends its flagged views "
+              "to the judge; those calls are not in this estimate. --max-cost still caps the run.")  # fmt: skip
     return est
 
 
@@ -365,13 +371,19 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--estimate-only", action="store_true", help="print the estimate and stop (free, no key)")
     parser.add_argument("--rerender", action="store_true", help="rebuild the report from the stored records (free)")
     parser.add_argument("--force", action="store_true", help="final: run again although it was scored (logged)")
+    parser.add_argument("--wolf-judge-band-cut", type=float, default=None,
+                        help="run with Wolf's judge band at this cut (a candidate from "
+                             "docs/v2/eval/judge_protocol_wolf_flagged.md); default: off, as shipped")  # fmt: skip
     args = parser.parse_args(argv)
+    cut = args.wolf_judge_band_cut
+    if cut is not None and not (cut > 0.5 and math.isfinite(cut)):
+        parser.error("--wolf-judge-band-cut must be a finite number above Wolf's threshold (0.5)")
     if args.rerender:
         return rerender(args.set)
     if args.max_cost is None and not args.estimate_only:
         parser.error("a live run needs an explicit --max-cost USD (the hard cap)")
     if args.estimate_only:
-        estimate_only(args.set, args.max_cost)
+        estimate_only(args.set, args.max_cost, cut)
         return 0
     return run_live(
         args.set,
@@ -382,6 +394,7 @@ def main(argv: list[str]) -> int:
         database_url=os.environ.get("P2V2_TEST_DATABASE_URL", rl.DEFAULT_DB),
         redis_url=os.environ.get("P2V2_TEST_REDIS_URL", rl.DEFAULT_REDIS),
         force=args.force,
+        wolf_judge_band_cut=cut,
     )
 
 

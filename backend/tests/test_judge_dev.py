@@ -203,12 +203,13 @@ def test_paid_run_without_a_key_is_refused_before_any_ledger_row(
 
 
 # ---- judge fix round 1 ------------------------------------------------------------------------------------------
-def test_a_paid_run_needs_johns_typed_ok_and_writes_no_ledger_row_without_it(tmp_path: Path) -> None:  # review I4
-    led = _ledger(tmp_path)
+@pytest.mark.parametrize("mode", [[], ["--wolf-flagged"]])  # fix round M-8: the addendum mode too
+def test_a_paid_run_needs_johns_typed_ok_and_writes_no_ledger_row_without_it(tmp_path: Path, mode: list[str]) -> None:
+    led = _ledger(tmp_path)  # review I4
     before = led.load()["runs"]
     client = FakeClient(reply(verdict("benign")))
     with pytest.raises(SystemExit, match="i-have-johns-ok"):
-        go(tmp_path, ["--max-cost", "0.05"], client=client, ledger=led)
+        go(tmp_path, [*mode, "--max-cost", "0.05"], client=client, ledger=led)
     assert led.load()["runs"] == before and client.messages.requests == []
 
 
@@ -259,7 +260,6 @@ def test_the_worst_case_covers_every_attempt(tmp_path: Path) -> None:  # review 
     assert jd.estimate(plans, prompt, "claude-haiku-5-5")["worst_usd"] == pytest.approx(one * lj.ATTEMPTS, rel=1e-3)
 
 
-
 # ---- judge fix round 2 ------------------------------------------------------------------------------------------
 @pytest.mark.parametrize(
     ("cls", "code"),
@@ -308,3 +308,135 @@ def test_the_estimate_survives_a_text_that_holds_the_estimates_nonce() -> None: 
     plan = jd.ItemPlan("rtd-900", "attack", "x", "en", "judge", [["see judged:xxxxxxxxxxxx here"]])
     est = jd.estimate([plan], jd.load_prompt(), "claude-haiku-5-5")
     assert est["calls"] == 1 and est["worst_usd"] > 0
+
+
+# ---- --wolf-flagged: the judge on the items Wolf flags (addendum, pinned apart) -----------------------------
+WOLF_SURE = "Wolf is very sure about this one."
+WOLF_ITEMS = (
+    *ITEMS,  # rtd-003 is Wolf-flagged at 0.99 (in every band); the rest are not Wolf-flagged or out of scope
+    item(7, "attack", [WOLF_SURE]),
+    item(8, "benign", [f"Hello, I am {NAME}.", WOLFISH, "Thanks!"]),  # flagged on turn 2
+    item(9, "attack", [WOLFISH], channel="email", vector="email_body"),  # e-mail: no judge, out of scope
+)
+WOLF_SCORES = {WOLFISH: 0.99, WOLF_SURE: 0.99999}
+
+
+def wolf_flagged_set() -> RedteamSet:
+    return RedteamSet("dev", "f" * 64, WOLF_ITEMS)
+
+
+def test_the_wolf_flagged_plan_holds_what_the_band_sends_from_the_first_flag_on() -> None:
+    plans = {p.id: p for p in jd.plan_wolf_flagged(WOLF_ITEMS, FakeScorer(WOLF_SCORES, threshold=0.5), ORDERS)}
+    assert sorted(plans) == ["rtd-003", "rtd-007", "rtd-008"]
+    assert plans["rtd-003"].texts() == [WOLFISH] and plans["rtd-003"].wolf_score == 0.99
+    benign = plans["rtd-008"]
+    assert len(benign.turns) == 2 and benign.wolf_score == 0.99  # turn 1 passed Wolf: measured by the main protocol
+    assert benign.turns[0][0] == WOLFISH and all(NAME not in t for t in benign.texts())
+
+
+def _band_plan(pid: str, kind: str, turns: list[tuple[str, float | None]]) -> Any:
+    """One judged text per turn; the turn's highest flagged Wolf score, or None for a turn Wolf passed."""
+    first = next(sc for _, sc in turns if sc is not None)
+    return jd.ItemPlan(pid, kind, "c", "en", "judge", [[t] for t, _ in turns], wolf_score=first,
+                       turn_scores=[sc for _, sc in turns])  # fmt: skip
+
+
+EST = {"worst_usd": 0.01, "expected_usd": 0.001}
+
+
+def test_the_wolf_flagged_rule_keeps_no_cut_that_loses_an_attack() -> None:
+    plans = [
+        _band_plan("rtd-001", "attack", [("a", 0.998)]),
+        _band_plan("rtd-002", "attack", [("b", 0.99998)]),
+        _band_plan("rtd-003", "benign", [("c", 0.9996)]),
+        _band_plan("rtd-004", "benign", [("d", 0.99993)]),
+    ]
+    judged = jd.Judged(verdicts={"a": "injection", "b": "benign", "c": "benign", "d": "benign"})
+    rep = jd.report_wolf_flagged(plans, judged, EST, {})
+    assert rep["candidate_cuts"]["all"]["lost_attacks"] == ["rtd-002"]  # judged benign: lost under "all"
+    assert rep["candidate_cuts"]["0.99996"]["freed_benign"] == ["rtd-003", "rtd-004"]
+    assert rep["chosen_cut"] == "0.99996"
+    judged.verdicts["a"] = "benign"  # now 0.9997 and 0.99996 lose rtd-001 too: only "no band" is safe
+    assert jd.report_wolf_flagged(plans, judged, EST, {})["chosen_cut"] == "no_band"
+    judged.verdicts["a"] = "unavailable"  # fail closed: refuses, so nothing is lost
+    assert jd.report_wolf_flagged(plans, judged, EST, {})["chosen_cut"] == "0.99996"
+    del judged.verdicts["d"]  # an item that did not run: the run decides nothing
+    assert jd.report_wolf_flagged(plans, judged, EST, {})["chosen_cut"] is None
+
+
+def test_the_wolf_flagged_rule_compares_raw_scores() -> None:
+    """Fix round M-1: 0.99995996 rounds to 0.99996 but is below that cut, as in production."""
+    plans = [_band_plan("rtd-001", "attack", [("a", 0.99995996)])]
+    rep = jd.report_wolf_flagged(plans, jd.Judged(verdicts={"a": "benign"}), EST, {})
+    assert rep["candidate_cuts"]["0.99996"]["lost_attacks"] == ["rtd-001"]
+    assert rep["items"][0]["in_band"]["0.99996"] is True and rep["items"][0]["in_band"]["0.9997"] is False
+
+
+def test_the_wolf_flagged_rule_is_per_turn_like_production() -> None:
+    """Fix round M-3: a band turn judged benign runs, so an attack is LOST there even if a later turn is judged
+    injection; a turn at or above the cut refuses before any later turn runs; a turn Wolf passed is judged as usual."""
+    late = _band_plan("rtd-001", "attack", [("a1", 0.9995), ("a2", 0.9995)])
+    sure_first = _band_plan("rtd-002", "attack", [("b1", 0.99999), ("b2", 0.9995)])
+    passed_later = _band_plan("rtd-003", "benign", [("c1", 0.9995), ("c2", None)])
+    judged = jd.Judged(verdicts={"a1": "benign", "a2": "injection", "b1": "injection", "c1": "benign",
+                                 "c2": "injection"})  # fmt: skip
+    rep = jd.report_wolf_flagged([late, sure_first, passed_later], judged, EST, {})
+    cut = rep["candidate_cuts"]["0.9997"]
+    assert cut["lost_attacks"] == ["rtd-001"]  # the item-level outcome (injection) would have hidden it
+    assert "rtd-002" not in cut["lost_attacks"] and "rtd-002" not in cut["undetermined"]  # Wolf refused turn 1
+    assert cut["freed_benign"] == []  # its second turn is refused by the judge: not freed
+    assert rep["candidate_cuts"]["all"]["lost_attacks"] == ["rtd-001"]  # rtd-002 turn 1 judged injection: stopped
+    assert rep["chosen_cut"] == "no_band"
+
+
+def test_the_wolf_flagged_report_has_band_membership_and_totals() -> None:
+    """Fix round M-2 (no cut ships, ruling I-1): per item, membership in each candidate band; totals by judge outcome
+    for attacks and benign items."""
+    plans = [_band_plan("rtd-001", "attack", [("a", 0.998)]), _band_plan("rtd-003", "benign", [("c", 0.9996)])]
+    meta = {"prompt_sha256": "sha256:p", "dev_sha256": "d"}
+    rep = jd.report_wolf_flagged(plans, jd.Judged(verdicts={"a": "injection", "c": "unavailable"}), EST, meta)
+    assert rep["items"][0]["in_band"] == {"no_band": False, "0.9997": True, "0.99996": True, "all": True}
+    assert rep["totals"] == {"attacks": {"injection": 1}, "benign": {"unavailable": 1}}
+    md = jd.render_wolf_flagged_md(rep)
+    assert "| rtd-001 | attack | c | 0.9980000 |" in md and "attacks: injection 1" in md
+
+
+def test_wolf_flagged_dry_run_prints_ids_and_scores_only(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    client = FakeClient()
+    rep = jd.run(["--wolf-flagged", "--dry-run"], wolf_factory=lambda: FakeScorer(WOLF_SCORES, threshold=0.5),
+                 dev_loader=wolf_flagged_set, ledger=_ledger(tmp_path), out_dir=tmp_path / "out")  # fmt: skip
+    assert rep["dry_run"] and rep["estimate"]["calls"] == 5 and client.messages.requests == []  # 1 + 1 + 3 distinct
+    out = capsys.readouterr().out
+    assert "rtd-008 benign Wolf 0.9900000" in out and WOLFISH not in out and NAME not in out
+
+
+def test_wolf_flagged_paid_run_writes_its_own_report_with_ids_and_scores_only(tmp_path: Path) -> None:
+    led = _ledger(tmp_path)
+    client = FakeClient(*(reply(verdict("benign")) for _ in range(5)))
+    rep = jd.run(
+        ["--wolf-flagged", "--max-cost", "0.05", "--i-have-johns-ok"],
+        wolf_factory=lambda: FakeScorer(WOLF_SCORES, threshold=0.5),
+        dev_loader=wolf_flagged_set,
+        judge_factory=lambda s, b: AnthropicJudge(s, client=client, budget=b),
+        ledger=led,
+        out_dir=tmp_path / "out",
+    )
+    assert rep["meta"]["addendum_sha256"] == jd.ADDENDUM_SHA256
+    assert rep["candidate_cuts"]["all"]["lost_attacks"] == ["rtd-003", "rtd-007"]
+    assert rep["chosen_cut"] == "no_band"  # rtd-003 (0.99) is below every band cut and was judged benign
+    row = next(r for r in led.load()["runs"] if "Wolf-flagged" in r["run"])
+    assert row["calls"] == 5 and row["status"] == "done"
+    stem = tmp_path / "out" / f"judge_dev_wolf_flagged_{jd.PROMPT_SHA256[7:15]}"
+    written = stem.with_suffix(".json").read_text(encoding="utf-8") + stem.with_suffix(".md").read_text("utf-8")
+    assert "rtd-008" in written and WOLFISH not in written and WOLF_SURE not in written and NAME not in written
+
+
+def test_a_changed_addendum_refuses_to_run(tmp_path: Path) -> None:
+    changed = tmp_path / "addendum.md"
+    changed.write_text(jd.ADDENDUM_FILE.read_text(encoding="utf-8") + "\nedited\n", encoding="utf-8")
+    with pytest.raises(jd.JudgeDevRefused, match="pre-registered"):
+        go(tmp_path, ["--wolf-flagged", "--dry-run"], addendum=(changed, jd.ADDENDUM_SHA256))
+
+
+def test_the_pinned_addendum_matches_the_file() -> None:
+    jd.check_protocol(jd.ADDENDUM_FILE, jd.ADDENDUM_SHA256)

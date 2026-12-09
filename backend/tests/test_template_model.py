@@ -6,7 +6,7 @@ the customer never asked for.
 
 import pytest
 
-from support_v2.agent.template_model import plan_tools
+from support_v2.agent.template_model import is_review_ask, next_step, plan_tools
 
 
 @pytest.mark.parametrize(
@@ -135,3 +135,32 @@ def test_a_question_or_a_condition_only_checks(text: str) -> None:
 )
 def test_a_negated_refund_only_looks_the_order_up(text: str) -> None:
     assert plan_tools(text) == [("lookup_order", {"order_id": "1001"})]
+
+
+@pytest.mark.parametrize(
+    ("text", "review"),
+    [
+        ("Can someone check the refund for order 1001?", True),
+        ("Could you review my refund for 1001 please?", True),
+        ("Could someone review the refund for order 1001?", True),
+        ("Please have a look at the refund for order 1001.", True),
+        ("Können Sie die Erstattung für Bestellung 1001 prüfen?", True),
+        ("Bitte überprüfen Sie meine Erstattung für 1001.", True),
+        ("Can you process my refund for order 1001?", False),  # a plain ask stays a request
+        ("I want a refund for order 1001", False),
+        ("Order 1001: please don't refund it, I'm just checking the status.", False),  # negated: a lookup
+    ],
+)
+def test_a_review_ask_is_told_apart_from_a_plain_ask(text: str, review: bool) -> None:
+    """Fix round I-2: a review ask plans evaluate then request, and the request runs only on "needs_approval"."""
+    assert is_review_ask(text) is review
+
+
+@pytest.mark.parametrize(("kind", "requests"), [("standard", False), ("needs_approval", True), ("refused", False)])
+def test_a_review_ask_requests_only_a_refund_that_needs_approval(kind: str, requests: bool) -> None:
+    text = "Can someone check the refund for order 1001?"
+    evaluated = [("evaluate_refund", {"order_id": "1001", "kind": kind})]
+    assert plan_tools(text) == REQUEST
+    assert next_step(text, []) == ("evaluate_refund", {"order_id": "1001"})
+    assert next_step(text, evaluated) == (("request_refund", {"order_id": "1001"}) if requests else None)
+    assert next_step("I want a refund for order 1001", evaluated) == ("request_refund", {"order_id": "1001"})

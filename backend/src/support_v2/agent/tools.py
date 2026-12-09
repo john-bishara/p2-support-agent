@@ -17,7 +17,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from support_v2.agent.notifier import ApprovalNotifier, format_eur
-from support_v2.agent.tool_schemas import TOOL_NAMES, TOOL_SCHEMAS, validate_args
+from support_v2.agent.tool_schemas import TOOL_NAMES, TOOL_SCHEMAS, parse_starts_at, validate_args
 from support_v2.core.pii_masker import mask_text
 from support_v2.db.models import DeliverySlot, Order
 from support_v2.domain import booking_service, refund_service
@@ -240,15 +240,22 @@ async def _all(session: AsyncSession, stmt: Any) -> list[Any]:
 
 
 async def _reschedule(args: dict[str, Any], ctx: ToolContext) -> _Outcome:
-    order_id, slot_id = args["order_id"], args["slot_id"]
-    result = await booking_service.reschedule_delivery_slot(
-        ctx.session_factory, ctx.customer_id, order_id, slot_id, now=ctx.now
-    )
+    """By slot_id or by starts_at (UTC; validated, so it parses). Both give the same answers (one locked path)."""
+    order_id, factory = args["order_id"], ctx.session_factory
+    if "starts_at" in args:
+        asked = parse_starts_at(args["starts_at"])
+        assert asked is not None  # validate_args accepted it
+        result = await booking_service.reschedule_to_start(factory, ctx.customer_id, order_id, asked, now=ctx.now)
+    else:
+        result = await booking_service.reschedule_delivery_slot(
+            factory, ctx.customer_id, order_id, args["slot_id"], now=ctx.now
+        )
     if result.reason == "not_found":
         return _not_found(action=True)
-    if not result.ok:
+    if not result.ok or result.slot_id is None:
         status, error = _BOOKING_ERRORS.get(result.reason, (SLOT_UNAVAILABLE, "slot could not be booked"))
         return _Outcome({"status": status, "error": error}, f"order {order_id} not rescheduled ({status})")
+    slot_id = result.slot_id
     # A read after the commit is safe here: rebooking the same slot is idempotent ("unchanged").
     stmt = select(DeliverySlot.starts_at).where(DeliverySlot.id == slot_id)
     starts_at: datetime = await run_in_transaction(ctx.session_factory, lambda s: _scalar(s, stmt))

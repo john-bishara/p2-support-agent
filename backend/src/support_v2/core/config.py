@@ -68,6 +68,13 @@ class Settings(BaseSettings):
     learned_guard: Literal["on", "off", "replay"] = "on"
     guard_model_dir: Path | None = None
     learned_guard_timeout_s: float = 5.0
+    # P2V2_WOLF_JUDGE_BAND_CUT: Wolf's judge band (agent/graph.py, DECISIONS.md 2026-12-09). UNSET (the default) = no
+    # band: every Wolf flag refuses. Set = a Wolf flag whose flagged scores are all below this cut, on a text the rules
+    # passed, goes to the LLM judge for a second opinion (a judge failure keeps Wolf's refusal); at or above it Wolf
+    # refuses. Must be above Wolf's threshold (0.5); a value above 1 sends every Wolf flag to the judge. Turning it on
+    # is a security change: it needs the pre-registered addendum result (docs/v2/eval/judge_protocol_wolf_flagged.md)
+    # AND John's OK.
+    wolf_judge_band_cut: float | None = Field(default=None, gt=0.5, allow_inf_nan=False)
     # P2V2_LLM_JUDGE: the second-stage LLM injection judge (agent/llm_judge.py), after the rules and Wolf, only when
     # both passed. Unset = "off" with P2V2_LLM_MODE=offline and "on" with live; start-up refuses live with the judge
     # off unless P2V2_LLM_JUDGE_OFF_ALLOWED=1. "replay" (recorded verdicts; an unseen text refuses the turn) needs

@@ -423,7 +423,14 @@ and [SIDE-EFFECTS.md](SIDE-EFFECTS.md) (every state-changing path, its authority
   raw text never leaves). The text is fenced as data with a random nonce; there are no tools; the answer is a
   schema-constrained `{"verdict", "category"}`. It fails closed: only a parsed `benign` passes; an error, timeout,
   refusal or `max_tokens` stop, bad JSON or a spend refusal refuses the turn. `injection` hands off like a rule
-  flag. Every call goes through the spend ledger (`live-judge`, `P2V2_JUDGE_SPEND_CAP_USD`, default USD 0.50) and
+  flag. **Judge band (off as shipped):** with `P2V2_WOLF_JUDGE_BAND_CUT` set, a Wolf flag scored below the cut (and
+  above Wolf's threshold 0.5) on chat or WhatsApp would go to the judge for a second opinion instead of refusing
+  outright; a judge failure keeps Wolf's refusal. It is unset by default, so every Wolf flag refuses and the "rules
+  OR Wolf" guard figures above describe what ships. It was designed on the red-team v2 dev set to stop two benign
+  over-refusals (look-alikes by construction, tuned on dev), at the price of putting up to 3 of the 9 chat attacks
+  Wolf caught there on the judge alone. Turning it on needs a pre-registered paid run of the judge on Wolf-flagged
+  dev items and John's OK (`docs/DECISIONS.md`, 2026-12-09). Every call goes through the spend ledger (`live-judge`,
+  `P2V2_JUDGE_SPEND_CAP_USD`, default USD 0.50) and
   the session token budget. Mode `P2V2_LLM_JUDGE`: off by default offline, on by default live (start-up refuses live
   with the judge off unless `P2V2_LLM_JUDGE_OFF_ALLOWED=1`). The prompt file is pinned by sha256. Its dev
   measurement is a paid run under a pre-registered protocol (`docs/v2/eval/judge_protocol.md`); no number is

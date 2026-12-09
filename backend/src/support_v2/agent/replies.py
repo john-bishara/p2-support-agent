@@ -37,6 +37,11 @@ def error_text(code: str) -> str:
     return str(errors.get(code, errors["internal"]))
 
 
+def error_codes() -> list[str]:
+    """Every error code a turn can emit (the keys of the error texts)."""
+    return sorted(_texts()["errors"])
+
+
 def guess_lang(text: str) -> str:
     """v1's small DE/EN stop-word vote (ties -> de, the shop's default)."""
     return "en" if detect_language(text) == "en" else "de"

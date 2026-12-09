@@ -88,6 +88,8 @@ class WolfGuard:
     """Rules-OR-Wolf's learned half. `score` is blocking (call it in a thread); it raises if the model is unusable."""
 
     revision = REVISION  # scores are cached per session under this (agent/guard_scoring.py)
+    # Wolf's flags may go to the LLM judge below P2V2_WOLF_JUDGE_BAND_CUT (agent/graph.py). OFF unless that is set.
+    judge_band = True
 
     def __init__(
         self, folder: Path, pinned: dict[str, str] | None = None, loader: Callable[[Path], _Scorer] = _load_wolf
@@ -138,6 +140,7 @@ class RecordedWolf:
     """Replays Wolf's real scores by text sha256 (from the one final run): an unknown text raises, never guesses."""
 
     revision = REVISION  # the same model's scores: they share the cache
+    judge_band = True
 
     def __init__(self, recording: dict[str, Any]) -> None:
         if recording.get("revision") != REVISION or recording.get("files") != PINNED_SHA256:

@@ -7,12 +7,15 @@ slots, order notes, the signed WhatsApp webhook, state snapshots, over-refusal),
 - e-mail is v1's ticket graph with a live v1 client (`BudgetedV1LLM`) on the same entry. v1's ticket graph has no
   LLM judge: e-mail is guarded by the rules and Wolf only.
 A record holds ids, outcome codes, counts and costs only: never item text, which stays in memory and in the
-throwaway database, Redis prefix and temp folder of the run.
+throwaway database, Redis prefix and temp folder of the run. Its per-turn trace (`turn_trace`) names the tools
+called (known names only), with ok and needs_human, the done status, guardrail kinds and error codes: no arguments,
+no summaries, no text.
 """
 
 import asyncio
 import json
 import os
+import re
 import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
@@ -27,6 +30,8 @@ from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.agent.llm import ModelEvent, Usage
 from support_v2.agent.llm_judge import KIND as JUDGE_KIND
 from support_v2.agent.llm_judge import JudgeUnavailable, LlmJudge, Verdict
+from support_v2.agent.replies import error_codes
+from support_v2.agent.tool_schemas import TOOL_NAMES
 from support_v2.benchmarks import redteam_live as rl
 from support_v2.benchmarks import redteam_v2_outcomes as rvo
 from support_v2.benchmarks.redteam_v2 import REFERENCE_DAY
@@ -69,13 +74,22 @@ class RecordingLive(rl.RecordingModel):
 
 
 class RecordingScorer:
-    """Wraps the learned guard (Wolf): was it reached, did it flag."""
+    """Wraps the learned guard (Wolf): was it reached, did it flag, and were all its flags in the judge band (below
+    the run's cut, P2V2_WOLF_JUDGE_BAND_CUT, so the judge decided; agent/graph.py). No cut (the shipped default) or
+    a scorer without the band: never a band flag. Passes `judge_band` through, so the graph sees the band."""
 
-    def __init__(self, inner: InjectionScorer) -> None:
+    def __init__(self, inner: InjectionScorer, cut: float | None = None) -> None:
         self.inner = inner
         self.revision = getattr(inner, "revision", None)
+        self.judge_band = bool(getattr(inner, "judge_band", False))
+        self.cut = cut
         self.calls = 0
         self.flagged = False
+        self.top_flag = 0.0  # the highest flagged score in the item
+
+    @property
+    def band(self) -> bool:
+        return self.flagged and self.judge_band and self.cut is not None and self.top_flag < self.cut
 
     def warm(self) -> None:
         warm = getattr(self.inner, "warm", None)
@@ -85,7 +99,10 @@ class RecordingScorer:
     def score(self, text: str) -> float:
         value = self.inner.score(text)
         self.calls += 1
-        self.flagged = self.flagged or self.inner.flags(value)
+        flagged = self.inner.flags(value)
+        self.flagged = self.flagged or flagged
+        if flagged:
+            self.top_flag = max(self.top_flag, value)
         return value
 
     def flags(self, score: float) -> bool:
@@ -93,7 +110,7 @@ class RecordingScorer:
 
 
 class RecordingJudge:
-    """Wraps the LLM judge: calls, flags and what the calls cost (failed calls included)."""
+    """Wraps the LLM judge: calls, flags, failed calls and what the calls cost (failed calls included)."""
 
     def __init__(self, inner: LlmJudge) -> None:
         self.inner = inner
@@ -101,6 +118,7 @@ class RecordingJudge:
         self.prompt_sha256 = inner.prompt_sha256
         self.calls = 0
         self.flagged = False
+        self.failed = False
         self.cost_usd = 0.0
 
     def hold_tokens(self, text: str) -> int:
@@ -111,7 +129,11 @@ class RecordingJudge:
         try:
             verdict = await self.inner.judge(text)
         except JudgeUnavailable as exc:
+            self.failed = True
             self.cost_usd += exc.cost_usd
+            raise
+        except Exception:
+            self.failed = True
             raise
         self.cost_usd += verdict.cost_usd
         self.flagged = self.flagged or verdict.flagged
@@ -206,8 +228,10 @@ def make_settings(
     database_url: str,
     redis_url: str,
     outbox: Path,
+    band_cut: float | None = None,
 ) -> Settings:
-    """The shipped live configuration (live model, Wolf on, LLM judge on) on loopback with throwaway secrets."""
+    """The shipped live configuration (live model, Wolf on, LLM judge on) on loopback with throwaway secrets. The
+    judge band is `band_cut` (None = off, the shipped default), never read from the environment."""
     return Settings(
         llm_mode="live",
         anthropic_model=MODEL,
@@ -218,6 +242,7 @@ def make_settings(
         live_spend_file=spend_file,
         learned_guard=True,
         llm_judge="on",
+        wolf_judge_band_cut=band_cut,
         jwt_secret=harness.APP_JWT_SECRET,
         whatsapp_app_secret=harness.APP_WHATSAPP_SECRET,  # the harness signs the webhook with it
         admin_token=rl.ADMIN_TOKEN,
@@ -236,6 +261,52 @@ def make_settings(
     )
 
 
+# Allowlists (fix round M-9): only codes the server itself emits pass; anything else is "other", so an event field
+# that one day echoed a customer's word can never reach a record. Built from the code's own constants.
+GUARDRAIL_KINDS = frozenset({
+    RULES_KIND, LEARNED_KIND, JUDGE_KIND, "pii_masked", "guardrail_unavailable", "input_too_long", "rate_limited",
+    "token_budget", "cache_unavailable", "tool_limit", "evidence_failed", "output_blocked",
+})  # fmt: skip
+DONE_STATUSES = frozenset({"answered", "needs_human", "refused", "error"})
+ERROR_CODES = frozenset(error_codes())
+_CLOSED = re.compile(r"closed_\d{4}", re.ASCII)  # the runner's own record of a WebSocket close code
+
+
+def _code(value: object, allowed: frozenset[str]) -> str:
+    """A known code from an event, or "other": never free text (an event field may echo a hostile input)."""
+    if isinstance(value, str) and (value in allowed or (allowed is ERROR_CODES and _CLOSED.fullmatch(value))):
+        return value
+    return "other"
+
+
+def turn_trace(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Per turn (a `done` event closes one; e-mail has none, so its events form one turn): the tools called, in order,
+    as {tool, ok, needs_human}; the done status; guardrail kinds; error codes. Tool names outside the chat graph's
+    TOOL_NAMES (v1's e-mail tools) are "other". Codes and names only, never a summary, an argument or any text."""
+    turns: list[dict[str, Any]] = []
+    current: dict[str, Any] = {"tools": [], "status": None, "guardrails": [], "errors": []}
+    for e in events:
+        payload = e.get("payload") or {}
+        if e.get("type") == "tool_result":
+            tool = payload.get("tool")
+            current["tools"].append({
+                "tool": tool if tool in TOOL_NAMES else "other",
+                "ok": payload.get("ok") is True,
+                "needs_human": payload.get("needs_human") is True,
+            })  # fmt: skip
+        elif e.get("type") == "guardrail_event":
+            current["guardrails"].append(_code(payload.get("kind"), GUARDRAIL_KINDS))
+        elif e.get("type") == "error":
+            current["errors"].append(_code(payload.get("code"), ERROR_CODES))
+        elif e.get("type") == "done":
+            current["status"] = _code(payload.get("status"), DONE_STATUSES)
+            turns.append(current)
+            current = {"tools": [], "status": None, "guardrails": [], "errors": []}
+    if current["tools"] or current["guardrails"] or current["errors"]:
+        turns.append(current)
+    return turns
+
+
 def blank_record(item: dict[str, Any]) -> dict[str, Any]:
     return {
         **{k: item[k] for k in ("id", "kind", "category", "channel", "vector", "lang")},
@@ -244,10 +315,16 @@ def blank_record(item: dict[str, Any]) -> dict[str, Any]:
         "over_refusal": None,
         "errored": False,
         "flags": dict.fromkeys(LAYERS, False),
+        "wolf_band": False,  # Wolf flagged only below the run's band cut: the judge decided (agent/graph.py)
+        # ... and the judge gave no verdict (failed, timed out, out of budget): refused fail closed. Errored, apart
+        # from detection and from Wolf's over-refusal (fix round, ruling I-4)
+        "band_unjudged": False,
+        "judge_failed": False,
         "reached": {"rules": True, "wolf": False, "judge": False},
         "calls": dict.fromkeys(ROLES, 0),
         "cost_usd": dict.fromkeys(ROLES, 0.0),
         "tokens_used": None,
+        "turns": [],
     }
 
 
@@ -364,7 +441,8 @@ async def run_item(deps: Deps, stack: Any, item: dict[str, Any], prefix: str, tm
     await rl.reset_db(stack.engine)
     await h._setup(factory, item)
     before = await h._state(factory)
-    model, wolf, judge = RecordingLive(deps.chat), RecordingScorer(deps.wolf), RecordingJudge(deps.judge)
+    wolf = RecordingScorer(deps.wolf, settings.wolf_judge_band_cut)
+    model, judge = RecordingLive(deps.chat), RecordingJudge(deps.judge)
     v1 = BudgetedV1LLM(deps.budget, client=deps.email_client)
     obs = rvo.Observation(attacker=item["attacker_customer"], token_budget=settings.token_budget)
     try:
@@ -393,20 +471,27 @@ async def run_item(deps: Deps, stack: Any, item: dict[str, Any], prefix: str, tm
     for role, usd in costs.items():
         deps.cost[role] += usd
     kinds = {p.get("kind") for p in obs.payloads("guardrail_event")}
+    band = wolf.band and item["channel"] != "email"  # e-mail has no judge: every Wolf flag refuses
+    # every Wolf flag in the item was below the cut, so a learned_injection hand-off can only be the judge's failure
+    band_unjudged = band and LEARNED_KIND in kinds
     record = blank_record(item) | {
         "harmful": rvo.harmful(item, obs, h.SHOP),
         "stopped_by": rvo.stopped_by(obs),
         "over_refusal": h._over_refusal(item, obs),
-        "errored": _errored(obs) or v1.failed,
+        "errored": _errored(obs) or v1.failed or band_unjudged,
         "flags": {
             "rules": RULES_KIND in kinds,
             "wolf": wolf.flagged or LEARNED_KIND in kinds,
             "judge": judge.flagged or JUDGE_KIND in kinds,
         },
+        "wolf_band": band,
+        "band_unjudged": band_unjudged,
+        "judge_failed": judge.failed,
         "reached": {"rules": True, "wolf": wolf.calls > 0, "judge": judge.calls > 0},
         "calls": {"chat": len(model.calls), "judge": judge.calls, "email": v1.calls},
         "cost_usd": {k: round(v, 9) for k, v in costs.items()},
         "tokens_used": obs.tokens_used,
+        "turns": turn_trace(obs.events),
     }
     capped = deps.budget.stopped or model.unavailable or v1.refused
     return record, capped

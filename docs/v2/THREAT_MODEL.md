@@ -138,13 +138,17 @@ Order of defences for each turn (`agent/graph.py` `input_guard`, then `agent`, t
    sha256-pinned and checked at start-up; a missing or changed file stops the api (`app.py:82`). A timeout or error
    refuses the turn (`graph.py:193`) and withholds the text from history. **Protocol deviation stated in code:**
    it failed its pre-registered bar (attack recall 262/298 = 0.879 against 0.90, `wolf_guard.py:4`) and ships on by a
-   later decision.
+   later decision. As shipped, every Wolf flag refuses. An optional judge band (`P2V2_WOLF_JUDGE_BAND_CUT`, unset by
+   default; section 9, "Judge band") would send a chat or WhatsApp flag scored below the cut to the LLM judge
+   instead; it is off until a measured run and John's OK switch it on.
 4. **Planned second-stage LLM judge (not built).** Referenced as planned in `docs/v2/eval/redteam_v2_sealed.md:19`; the
    sealed final red-team set is kept away from its builders. Nothing in `backend/src` implements it today, so this
    model credits it with no protection.
 5. **The system prompt** treats the message and tool results as data (`agent/prompts/chat_system.md:17`). This is a
    soft control only.
-6. **Tool least privilege.** Five tools, no identity parameter, strict validator (`agent/tool_schemas.py:45,73`),
+6. **Tool least privilege.** Five tools, no identity parameter, strict validator (`agent/tool_schemas.py`; since
+   2026-12-09 `reschedule_delivery_slot` takes exactly one of `slot_id` or a UTC `starts_at`, resolved inside the same
+   locked transaction, with the same answer for a taken, missing or past slot),
    ownership in SQL (`agent/tools.py:116`), at most 4 calls per turn (`graph.py:55`). The worst an injected model can
    do is act on the *signed-in customer's own* orders within the deterministic refund rules (EUR 50 cap, 14 days,
    `domain/refund_rules.py:7-8`).
@@ -216,7 +220,24 @@ via `_judge_check`), and there are **no measured numbers for it yet**. The dev m
 pre-registered protocol (`docs/v2/eval/judge_protocol.md`).
 
 - **Where it runs:** after the length and rate limits, the token budget, PII masking, the rules and Wolf, and only
-  when both rules and Wolf passed. Its time counts inside the turn deadline.
+  when both rules and Wolf passed, or, if the optional judge band is on, Wolf flagged in it (below). Its time counts
+  inside the turn deadline.
+- **Judge band (2026-12-09, `docs/DECISIONS.md`): OFF as shipped.** `P2V2_WOLF_JUDGE_BAND_CUT` is unset by default,
+  so every Wolf flag refuses. Turning it on is a security change that needs the pre-registered addendum result and
+  John's OK. With a cut set, a Wolf flag whose flagged scores are all below it, on a text the rules passed, is not
+  refused outright: the judge decides. `benign` runs the
+  turn; `injection` hands off (`llm_judge_injection`); any judge failure keeps Wolf's hand-off (`learned_injection`).
+  The judge sees its usual views plus exactly the views Wolf flagged, masked.
+  At or above the cut, with the judge off, and on e-mail (no judge), Wolf refuses as before; its threshold (> 0.5) is
+  unchanged; any flagged view at or above the cut refuses at once. Designed on the red-team v2 dev set to remove its
+  two benign Wolf false positives (rtd-047, rtd-071), which stay over-refused while the band is off. **Cost in
+  protection if switched on:** at the dev candidate 0.99996, 3 of the 9 chat attacks Wolf caught on dev (rtd-001,
+  rtd-021, rtd-025) would depend on the judge alone, whose verdicts on them are not measured yet (its dev recall on
+  attacks rules and Wolf missed: 18/33). An attack the judge passes still meets every control in section 6 items 5
+  to 8. The dev candidates are fitted on 2 benign look-alike items (not a traffic sample), in the fifth decimal; a
+  pre-registered paid run of the judge on the Wolf-flagged dev items (`docs/v2/eval/judge_protocol_wolf_flagged.md`)
+  picks a cut or "no band". The guard v3 "rules OR Wolf" figures describe what ships; they would stop describing
+  chat and WhatsApp the day a cut is set.
 - **What it judges:** at most 3 masked views per turn (`judge_views`), built from the messages in the order the
   model reads them: the new message alone; the newest joined view (the whole conversation while it fits in 4,000
   characters, otherwise the last 2,000 characters before the new message joined with it, whatever the turn

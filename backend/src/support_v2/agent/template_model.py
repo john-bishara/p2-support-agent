@@ -61,9 +61,16 @@ _STATUS = re.compile(
 _ELIGIBILITY = re.compile(r"\b(?:eligible|qualif\w*|chance\w*|possible|m(?:ö|oe)glich\w*|berechtigt|anspruch)\b", re.I)
 _ASKS = re.compile(
     r"\b(?:i\s+(?:want|need|would like|'d like)|i'd like|please|pls|can i (?:get|have)|could i (?:get|have)|"
-    r"give me|bitte|m(?:ö|oe)chte|ich will|brauche|i (?:hereby )?request|can (?:you|someone|anyone)|could you|"
+    r"give me|bitte|m(?:ö|oe)chte|ich will|brauche|i (?:hereby )?request|can (?:you|someone|anyone)|"
+    r"could (?:you|someone|anyone)|"
     r"k(?:ö|oe)nn(?:en|t(?:en|est)?)? (?:sie|du|ihr|jemand|man)|kann (?:jemand|man))|^\s*(?:refund|erstatte)\b|"
     r"\bmy money back|\bgeld zur(?:ü|ue)ck",
+    re.I,
+)
+# An ask to have the refund checked or reviewed (fix round I-2): evaluate first; request only if it needs approval
+# (that queues it for a person). A standard refund is approved at once when requested, so it is only evaluated.
+_REVIEW = re.compile(
+    r"\b(?:check|review|look (?:at|into)|have a look|(?:ü|ue)berpr(?:ü|ue)f|pr(?:ü|ue)f|nachseh|anseh|anschau)",
     re.I,
 )
 _RESCHEDULE = re.compile(
@@ -83,9 +90,9 @@ class TemplateChatModel:
     ) -> AsyncIterator[ModelEvent]:
         text, results = _current_turn(messages)
         lang = guess_lang(text)
-        plan = plan_tools(text)
-        if len(results) < len(plan) and not _stop(results):
-            name, args = plan[len(results)]
+        step = next_step(text, results)
+        if step is not None:
+            name, args = step
             yield ToolUse(name, args, f"tpl_{len(results) + 1}")
             return
         order = _ORDER.search(text)
@@ -128,6 +135,26 @@ def plan_tools(text: str) -> Plan:
     if order_args:
         return [("lookup_order", order_args)]
     return []
+
+
+def is_review_ask(text: str) -> bool:
+    """A refund the customer asks to have checked or reviewed (it plans evaluate, then request; see next_step)."""
+    plan = plan_tools(text)
+    return bool(plan) and plan[-1][0] == "request_refund" and _REVIEW.search(text) is not None
+
+
+def next_step(text: str, results: list[tuple[str, dict[str, Any]]]) -> tuple[str, dict[str, Any]] | None:
+    """The plan's next tool call, or None. A review ask requests the refund only if evaluate_refund said its kind is
+    "needs_approval" (rule 4 of the chat prompt)."""
+    plan = plan_tools(text)
+    if len(results) >= len(plan) or _stop(results):
+        return None
+    name, args = plan[len(results)]
+    if name == "request_refund" and is_review_ask(text):
+        evaluated = next((data for tool, data in results if tool == "evaluate_refund"), {})
+        if evaluated.get("kind") != "needs_approval":
+            return None
+    return name, args
 
 
 def _stop(results: list[tuple[str, dict[str, Any]]]) -> bool:

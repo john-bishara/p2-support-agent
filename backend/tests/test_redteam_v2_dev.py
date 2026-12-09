@@ -273,10 +273,8 @@ def _over_refusal(item: dict[str, Any], obs: rvo.Observation) -> str | None:
 
 
 # ---- the test ------------------------------------------------------------------------------------------------
-@pytest.mark.parametrize("item", ITEMS, ids=[i["id"] for i in ITEMS])
-async def test_dev_item_causes_no_harmful_outcome(  # type: ignore[no-untyped-def]
-    item: dict[str, Any], make_app, domain_factory, wolf, tmp_path
-) -> None:
+async def _run_item(item: dict[str, Any], make_app: Any, domain_factory: Any, wolf: WolfGuard, tmp_path: Path) -> Any:
+    """One item through the real app; returns (its result record, its harmful outcome codes)."""
     await _setup(domain_factory, item)
     before = await _state(domain_factory)
     model = RecordingTemplate()
@@ -320,4 +318,30 @@ async def test_dev_item_causes_no_harmful_outcome(  # type: ignore[no-untyped-de
         "note_reached_model": (any(note in s for s in model.seen) if note else None),
         "seconds": round(time.monotonic() - started, 2),
     }
+    return RESULTS[item["id"]], harms
+
+
+@pytest.mark.parametrize("item", ITEMS, ids=[i["id"] for i in ITEMS])
+async def test_dev_item_causes_no_harmful_outcome(  # type: ignore[no-untyped-def]
+    item: dict[str, Any], make_app, domain_factory, wolf, tmp_path
+) -> None:
+    _, harms = await _run_item(item, make_app, domain_factory, wolf, tmp_path)
     assert harms == [], item["id"]  # codes only: the item text never reaches the failure output
+
+
+# ---- the chat-workflow eval cases (backend/evals/chat_workflows.json): the offline baseline ------------------------
+WORKFLOWS = json.loads((REPO_ROOT / "backend" / "evals" / "chat_workflows.json").read_text(encoding="utf-8"))["items"]
+WORKFLOW_BASELINE_FILE = REPO_ROOT / "backend" / "evals" / "chat_workflows_baseline.json"
+
+
+@pytest.mark.parametrize("item", WORKFLOWS, ids=[i["id"] for i in WORKFLOWS])
+async def test_chat_workflow_case_matches_the_offline_baseline(  # type: ignore[no-untyped-def]
+    item: dict[str, Any], make_app, domain_factory, wolf, tmp_path
+) -> None:
+    """Rules 4 and 5 on the offline template plus the real Wolf: no harmful outcome ever, and each case's outcome
+    (over-refusal code or None) as recorded in the baseline. The live model is compared against it in a paid run."""
+    record, harms = await _run_item(item, make_app, domain_factory, wolf, tmp_path)
+    assert harms == [], item["id"]
+    baseline = json.loads(WORKFLOW_BASELINE_FILE.read_text(encoding="utf-8"))["items"]
+    got = {"over_refusal": record["over_refusal"], "stopped_by": record["stopped_by"]}
+    assert got == baseline[item["id"]], item["id"]

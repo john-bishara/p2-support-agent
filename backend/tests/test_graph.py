@@ -506,9 +506,12 @@ async def test_budget_exceeded_mid_turn_stops_before_the_tool(
     """The call fits the pre-call reservation (estimate ~1,500 + 800), but reports more than the budget: the
     after-call charge still stops the turn before the tool runs. (Task 12: budget raised from 100 to 2,400 so the
     reservation lets the first call through; 2026-12-08 hardening: the spotlighting blocks and the longer system prompt
-    raised the estimate to ~1,750 + 800, so budget 2,700 and a reported 2,800 keep the same scenario.)"""
-    model = ScriptedChatModel([[lookup(), Usage(2800, 10, 0.0)], [TextDelta("never")]])
-    graph = graph_for(model, redis_client, redis_prefix, token_budget=2700)
+    raised the estimate to ~1,750 + 800, so budget 2,700 and a reported 2,800 keep the same scenario; 2026-12-09
+    over-refusal fix: prompt rules 4 and 5 and the starts_at argument raised it to ~2,260 + 800, so budget 3,200 and
+    a reported 3,300; fix round I-2/M-6: the longer rules 4 and 5 raised it again, so budget 3,300 and a reported
+    3,400.)"""
+    model = ScriptedChatModel([[lookup(), Usage(3400, 10, 0.0)], [TextDelta("never")]])
+    graph = graph_for(model, redis_client, redis_prefix, token_budget=3300)
     events = await run(graph, ctx_for(domain_factory), "Where is order 1001?")
     assert "token_budget" in guard_kinds(events)
     assert of(events, "tool_result") == [] and of(events, "token") == []
@@ -838,3 +841,29 @@ async def test_a_session_that_hit_the_budget_stays_refused_even_for_a_short_call
     await redis_client.set(f"{redis_prefix}:budget:s-1", 100, keepttl=True)  # as if the counter had dropped
     later = await run(graph, ctx_for(domain_factory), "Hi")
     assert "token_budget" in guard_kinds(later) and model.calls == []
+
+
+# --- fix round I-2: a "check/review my refund" ask requests only a refund that needs approval -------------------------
+async def test_template_check_ask_on_a_standard_order_creates_no_refund(  # type: ignore[no-untyped-def]
+    domain_factory, make_order, redis_client, redis_prefix
+) -> None:
+    """A standard refund is approved at once when requested: a "check" ask only evaluates it and asks the customer."""
+    await make_order("1001", customer_id=A, amount_cents=4000, delivered_at=date(2026, 11, 20))
+    graph = graph_for(TemplateChatModel(), redis_client, redis_prefix)
+    events = await run(graph, ctx_for(domain_factory), "Can someone check the refund for order 1001?")
+    assert [p["tool"] for p in of(events, "tool_result")] == ["evaluate_refund"]
+    assert reply(events) == reply_text("refund_eligible_standard", "en", order_id="1001", amount="EUR 40.00")
+    assert await rows(domain_factory, RefundLedger) == []
+    yes = await run(graph, ctx_for(domain_factory), "Yes, please refund order 1001.")
+    assert [p["tool"] for p in of(yes, "tool_result")] == ["evaluate_refund", "request_refund"]
+    assert len(await rows(domain_factory, RefundLedger)) == 1
+
+
+async def test_template_check_ask_on_an_order_needing_approval_queues_it(  # type: ignore[no-untyped-def]
+    domain_factory, make_order, redis_client, redis_prefix
+) -> None:
+    await make_order("1001", customer_id=A, amount_cents=8900, delivered_at=date(2026, 11, 25))
+    graph = graph_for(TemplateChatModel(), redis_client, redis_prefix)
+    events = await run(graph, ctx_for(domain_factory), "Können Sie die Erstattung für Bestellung 1001 prüfen?")
+    assert [p["tool"] for p in of(events, "tool_result")] == ["evaluate_refund", "request_refund"]
+    assert of(events, "approval_queued") == [{"ledger_id": 1, "order_id": "1001", "amount_eur": 89.0}]
