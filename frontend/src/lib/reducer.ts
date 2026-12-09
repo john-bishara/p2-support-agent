@@ -59,6 +59,7 @@ export const PRE_GUARD_REFUSALS: ReadonlySet<string> = new Set([
 export const POST_GUARD_KINDS: ReadonlySet<string> = new Set([
   "injection_suspected",
   "learned_injection",
+  "llm_judge_injection",
   "cache_unavailable",
   "tool_limit",
   "evidence_failed",

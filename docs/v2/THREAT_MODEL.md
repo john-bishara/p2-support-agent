@@ -34,6 +34,8 @@ Findings referenced as `SA-nn` are in [SECURITY-AUDIT.md](SECURITY-AUDIT.md).
 - **TB4 Meta (WhatsApp) to api**: HMAC-SHA256 signed body (`channels/whatsapp_webhook.py:50-53`). Simulated, nothing is
   sent back.
 - **TB5 api to LLM provider** (Anthropic): only masked text and tool results leave; the model's output is untrusted.
+  Since 2026-12-09 the LLM injection judge also sends each turn's masked, cleaned views (the customer's messages,
+  PII masked) to Anthropic when it is on (default with `P2V2_LLM_MODE=live`); see section 9.
 - **TB6 LLM output to tools/DB**: the model chooses tool names and arguments; the server chooses who they act for.
 - **TB7 api to Postgres/Redis**: compose-internal plus `127.0.0.1` host ports; no auth on Redis.
 - **TB8 api to Langfuse** (optional profile): span metadata only.
@@ -55,7 +57,7 @@ flowchart LR
       W["WS /ws/v1/chat/:sid<br/>first frame = JWT"]
       H["webhook whatsapp<br/>HMAC over body"]
       AD["approvals, admin, metrics<br/>admin bearer + throttle"]
-      G["LangGraph turn<br/>input_guard: length, rate, budget, PII mask, rules, Wolf<br/>then cache/FAQ, agent, verifier, route"]
+      G["LangGraph turn<br/>input_guard: length, rate, budget, PII mask, rules, Wolf, LLM judge<br/>then cache/FAQ, agent, verifier, route"]
       T["Tools: ctx.customer_id only"]
       O[("approval outbox files 0600")]
     end
@@ -203,6 +205,68 @@ this does not measure a live model; the sealed final set has not been run.
 
 **Residual risks.** A live model steered by an injection can still request a standard refund (EUR 50 or less) on the
 sender's own order or move the sender's own delivery slot without a confirmation step; both are visible in the audit
-log and the first in the review queue. The planned second-stage LLM judge is still not built. Wolf's recall is below
-its pre-registered bar. Deploy lines (compose Redis password and demo defaults, uvicorn `--ws-max-size`, nginx
+log and the first in the review queue. The second-stage LLM judge is now built (section 9) but not yet measured.
+Wolf's recall is below its pre-registered bar. Deploy lines (compose Redis password and demo defaults, uvicorn `--ws-max-size`, nginx
 headers) belong to the parallel infra task.
+
+## 9. Second-stage LLM injection judge (2026-12-09)
+
+Section 6 item 4 said "planned, not built". It is built now (`agent/llm_judge.py`, wired in `graph.py` `input_guard`
+via `_judge_check`), and there are **no measured numbers for it yet**. The dev measurement is a paid run under a
+pre-registered protocol (`docs/v2/eval/judge_protocol.md`).
+
+- **Where it runs:** after the length and rate limits, the token budget, PII masking, the rules and Wolf, and only
+  when both rules and Wolf passed. Its time counts inside the turn deadline.
+- **What it judges:** at most 3 masked views per turn (`judge_views`), built from the messages in the order the
+  model reads them: the new message alone; the newest joined view (the whole conversation while it fits in 4,000
+  characters, otherwise the last 2,000 characters before the new message joined with it, whatever the turn
+  boundaries); and past 4,000 characters one window of the last 4,000 characters. It never sees the raw text or the
+  unmasked cleaned text. Residual: past 4,000 characters, two halves of an attack more than about 2,000 characters
+  apart (beyond the reach of view 2), whose first half is also outside the last 4,000 characters, are not joined for
+  the judge. The rules see every window of the whole history; Wolf sees every message boundary.
+- **New data flow (TB5):** with the judge on, each judged view leaves the process to Anthropic. A view is the masked,
+  NFKC-cleaned customer text: one message, or several of the session's messages joined. The model answers with a
+  JSON verdict only. Its output is parsed against a closed schema and is never shown to anyone.
+  - With `P2V2_LLM_MODE=offline` the judge is off by default and nothing extra leaves. Forcing it on with a demo
+    login needs `P2V2_DEMO_LIVE_ALLOWED=1`, as for the live model, and forcing it on without `ANTHROPIC_API_KEY` is
+    refused at start-up.
+  - Masking is the existing EN/DE masker. Any PII it misses now reaches the judge too, not only the chat model
+    (residual, as for the chat model).
+- **Its own injection surface:** the judged text is delimited as data with a random nonce that does not occur in it,
+  and a fixed instruction follows the closing marker. Look-alike delimiters are neutralised. There are no tools. The output is a schema-constrained enum, so a hijacked judge can at most say
+  `benign`. The rules, Wolf and every control in section 6 items 5 to 8 still hold behind it.
+- **Fail closed:** only a parsed `benign` with category `none` from an `end_turn` reply passes (`benign` with an
+  attack category is a contradiction and fails closed). These all refuse the turn
+  (`guardrail_unavailable`), and the text is withheld from history as not judged:
+  - an error or a timeout;
+  - a refusal or `max_tokens` stop;
+  - bad JSON, or an unknown verdict or category;
+  - a spend-ledger refusal, or a judge token budget that the turn's calls do not fit.
+
+  `injection` hands off like a rule flag (`llm_judge_injection`).
+- **Denial of wallet:**
+  - every call reserves its worst case, times its 3 possible SDK attempts, in the spend ledger (`live-judge`,
+    `P2V2_JUDGE_SPEND_CAP_USD`, default 0.50). A call cancelled during its reservation releases it.
+  - each turn's uncached calls are held in the judge's own per-session token budget (`P2V2_JUDGE_TOKEN_BUDGET`,
+    default 100,000; a 30-turn session needs about 75,000 to 85,000), apart from the chat budget. When they do not fit,
+    that turn is refused; nothing is latched. The USD 0.50 judge ledger cap still bounds the total spend.
+  - at most 3 calls per turn, each about 1,000 tokens of fixed prompt plus the view (up to 4,000 characters) and
+    64 output tokens. The first message costs 1 call; later turns usually 2. With the default budget a 30-turn session
+    of 400-character messages is never refused (measured in `test_llm_judge_graph.py`). A longer session is refused
+    turn by turn once its holds no longer fit (an availability cost, chosen over running unjudged).
+  - at most `P2V2_JUDGE_MAX_CONCURRENCY` (default 4) judge calls in flight per process, and at most
+    `P2V2_JUDGE_SESSION_MAX_CONCURRENCY` (default 2, at most 3) per session. Residual: a few sessions together can
+    still keep every process slot busy; other turns then wait out the judge timeout and are refused (fail closed, an
+    availability cost). The process limit should be sized from a load test.
+  - per-session verdict caching means an earlier view is not judged again.
+
+  When the judge's cap is reached, every live turn is refused until a person acts. That is an availability cost,
+  chosen over running unjudged.
+- **Configuration:** start-up refuses `P2V2_LLM_MODE=live` with the judge off unless `P2V2_LLM_JUDGE_OFF_ALLOWED=1`.
+  Replay (recorded verdicts) is allowed only in demo or benchmark mode.
+- **Logs and audit:**
+  - the verdict category and the latency go to the server log;
+  - the client and the audit `guardrails` counts see only the kind (`llm_judge_injection` or
+    `guardrail_unavailable`);
+  - neither the judged text nor the raw model output is logged.
+- **Supply chain:** the prompt file is pinned by sha256 (over LF line endings). A changed prompt stops the start.

@@ -87,6 +87,16 @@ services:
       P2V2_LEARNED_GUARD: ${P2V2_LEARNED_GUARD:-1}
       P2V2_GUARD_MODEL_DIR: /models/wolf_defender_small  # the mount target, not the host path
       P2V2_LEARNED_GUARD_TIMEOUT_S: ${P2V2_LEARNED_GUARD_TIMEOUT_S:-5}
+      # The LLM injection judge (Haiku, after the rules and Wolf). Unset = off offline, on live; live with the judge
+      # off is refused unless P2V2_LLM_JUDGE_OFF_ALLOWED=1. Its spend has its own ledger cap.
+      P2V2_LLM_JUDGE: ${P2V2_LLM_JUDGE:-}
+      P2V2_LLM_JUDGE_OFF_ALLOWED: ${P2V2_LLM_JUDGE_OFF_ALLOWED:-0}
+      P2V2_JUDGE_MODEL: ${P2V2_JUDGE_MODEL:-claude-haiku-5-5}
+      P2V2_JUDGE_SPEND_CAP_USD: ${P2V2_JUDGE_SPEND_CAP_USD:-0.50}
+      P2V2_JUDGE_TIMEOUT_S: ${P2V2_JUDGE_TIMEOUT_S:-8}
+      P2V2_JUDGE_TOKEN_BUDGET: ${P2V2_JUDGE_TOKEN_BUDGET:-100000}
+      P2V2_JUDGE_MAX_CONCURRENCY: ${P2V2_JUDGE_MAX_CONCURRENCY:-4}
+      P2V2_JUDGE_SESSION_MAX_CONCURRENCY: ${P2V2_JUDGE_SESSION_MAX_CONCURRENCY:-2}
       # SA-04, safe by default: demo mode and demo login are OFF. Outside the demo the api refuses the published JWT
       # placeholder and the dev database password, so set your own. The local demo is started explicitly
       # (docs/v2/README-v2.md, "How to run it"): P2V2_DEMO=1 P2V2_LISTEN_HOST=127.0.0.1 P2V2_DEMO_LOGIN=1.

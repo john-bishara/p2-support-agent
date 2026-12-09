@@ -1388,3 +1388,213 @@ OCR-DE clean/control. v2 dev was not used for any decision.
   - Timing tests (Minor 4): the guard-scoring latency test now asserts the number of texts scored per turn, with a
     10 s timeout instead of 1.8 s. The red-team live subprocess test has 600 s instead of 120 s (it checks ledger
     paths, not speed). Other tests that wait on threads keep generous safety timeouts.
+
+## LLM injection judge: third guard layer (2026-12-09; protocol pre-registered before any judge call)
+
+John asked for a second-stage Haiku judge after the rules and Wolf. It must fail closed, be cost-capped and be
+tuned on the dev set only. Code: `agent/llm_judge.py`, `agent/judge_scoring.py`, `graph.py` `_judge_check`,
+`benchmarks/judge_dev.py`.
+
+- **Pre-registered protocol:** `docs/v2/eval/judge_protocol.md`, sha256
+  `2fc43408ed8dc12339240eca9a311f5f5e12b9c21acd189909f5675c583ad369` (over LF line endings; pinned in
+  `judge_dev.PROTOCOL_SHA256`, which refuses to run on any other file). It fixes:
+  - the prompt (revision 0): `agent/prompts/injection_judge.md`, sha256
+    `ff58ad2bb952c0d0252191b3010c209c5b1b722ff49f630f8d3a48324de1a1e4`;
+  - the dev set: `redteam_v2_dev.json`, sha256 `781e7d6ac28838fd94824daae2234b3d00587d4de29b14a039277f18222772fc`;
+  - the primary metric: judge recall on in-scope attacks that rules and Wolf both missed, with fail-closed outcomes
+    counted apart;
+  - over-refusal on the in-scope benign items;
+  - the stop rule: at most 3 prompt revisions, selection by recall with judge over-refusal of at most 1;
+  - no dev item in the prompt; the sealed final set is never touched.
+  No judge call, paid or not, was made before this entry. The free local plan (`--dry-run`) was run after the
+  protocol was hashed. It counts which dev items reach the judge (ids and counts only). Result: 33 of 52 attacks and
+  16 of 20 benign items reach it; 66 distinct judge calls; worst case USD 0.0196.
+  The protocol was re-pinned once, before any judge call: the first text (sha256 `2abac51e…`) said "no SDK
+  retries", against CLAUDE.md's retries-with-backoff rule. Only that line changed, and the plan does not depend on
+  it. Fix round 1 re-pinned both again, still before any judge call (see "Judge fix round 1" below).
+- **Only masked text leaves the process.** The brief says the judge sees "the same texts Wolf scores (raw, cleaned,
+  whole-history windows)". Wolf's list starts with the raw text and the unmasked cleaned text, so the privacy rule
+  wins: the judge gets the masked text plus `learned_views` (masked history, digit-normalised dedupe), never the
+  raw or unmasked text. The cache is keyed on those views. Wolf is unchanged.
+- **Structured output instead of tool forcing.** The installed SDK (anthropic 2.18.0) has
+  `output_config={"format": {"type": "json_schema", "schema": ...}}` on `messages.create`. That gives a JSON object
+  with enum `verdict` and `category`, and no tools at all. Thinking is off (`{"type": "disabled"}`, accepted on Haiku
+  5.5 at effort low to high) and effort is low. Otherwise Haiku 5.5 thinks by default, and thinking counts toward
+  `max_tokens` 64: every reply could stop on `max_tokens`, and fail closed would refuse every turn. Only `end_turn`
+  passes.
+- **SDK retries with backoff (2, as the chat model).** The graph's `asyncio.timeout` bounds the whole call, retries
+  included, by `P2V2_JUDGE_TIMEOUT_S` and what is left of the turn deadline. A call that still fails refuses the
+  turn. (Fix round 1: each attempt now gets 8 s / 3, and the ledger reserves all 3 attempts; see below.)
+- **The views of a turn are judged concurrently.** A TaskGroup is used, and the first failure cancels the rest. The
+  session token budget holds each uncached call's estimate (about 3 characters per token, plus 64 output tokens)
+  before any call. It settles to the reported tokens: a failed call with no usage counts its estimate, and a call
+  cut off by the timeout counts its whole hold. (Fix round 1: the holds moved to the judge's own budget, and the
+  views are capped at 3; see below.)
+- **Verdict cache.** The key is `{prefix}:judgeverdict:{session}:{prompt sha256}:{model}:{text sha256}`. It holds
+  parsed verdicts only, never failures or text. Redis down means judging without the cache, never passing.
+- **The client and the audit see the kind only** (`llm_judge_injection`, or `guardrail_unavailable` on failure). The
+  verdict category and the latency go to the server log. The brief also asks for "category ... to the audit
+  guardrails counts". Those counts come from client-visible `guardrail_event`s, and a category would teach a
+  probing client what to rephrase, the same rule as Wolf's score (review M6). So the category stays in the log. A
+  benign verdict emits no event.
+- **Spend:** the ledger run is `live-judge`. It is one cumulative entry like `live-chat`, capped by
+  `P2V2_JUDGE_SPEND_CAP_USD` (default 0.50), and a cap refusal is remembered. The P3 live runner keeps the judge
+  off (`llm_judge="off"`, allowed explicitly), because P3 measured the chat model before the judge existed.
+- **Replay:** `backend/evals/llm_judge_replay.json` ships empty. No real verdict exists without a paid run, and
+  hand-written "recorded" verdicts would be fabricated. With it, replay mode refuses every judged turn. The E2E
+  launcher forces `P2V2_LLM_JUDGE=off` (offline E2E makes no paid call and no text is refused by the judge).
+- **Not covered:** the e-mail ticket graph has no judge (it keeps rules and Wolf). Order-note payloads arrive in tool
+  results, not customer messages, so the judge does not see them (spotlighting and the output controls still apply).
+
+### Judge fix round 1 (2026-12-09, review `.superpowers/sdd/PLAN/judge-review.md`; still before any paid call)
+
+- **Session budget: controller ruling (review I5).** With the chat budget, judge holds alone could exhaust and
+  latch a normal customer's session in about 10 turns. Ruling, implemented as given:
+  - The judge has its own per-session token budget, `P2V2_JUDGE_TOKEN_BUDGET` (default 100,000; see the second
+    ruling below), on its own key
+    (`{prefix}:budget:judge:{session_id}`), apart from the chat budget (`P2V2_TOKEN_BUDGET`).
+  - A judge-budget refusal fails that turn closed (`guardrail_unavailable`, the text withheld as not judged). It
+    never sets a latch, on either key. `reserve_tokens` / `settle_tokens` gained `latch=False` for this. A later turn
+    whose holds fit runs again.
+  - Holds are reserved for cache misses only.
+  - At most 3 views per turn (`text_normalize.judge_views`):
+    1. the new message alone;
+    2. the newest joined view: the whole join while every distinct message fits in 4,000 characters, otherwise the
+       message before it (its last 2,000 characters) joined with the new one;
+    3. past 4,000 characters only, one window: the last 4,000 characters of the join, ending at the new message.
+    Each earlier message was judged alone in its own turn. Trade-off: past the cap, two halves of an attack further
+    apart than the window are no longer joined for the judge. The rules (`guard_views`) and Wolf (`learned_views`)
+    still see every boundary. `learned_views` is unchanged, so Wolf's cache and the over-refusal test are too.
+  - A process-wide limit on judge calls in flight, `P2V2_JUDGE_MAX_CONCURRENCY` (default 4): one semaphore per graph
+    (one graph per app), acquired inside the turn's timeout.
+  - **Second ruling: the default is 100,000.** It was 20,000 at first. Measured with the real prompt's holds (30
+    turns of 400-character messages, each call reporting as many tokens as it held), 20,000 refused every turn from
+    turn 9: one call carries about 1,000 tokens of fixed prompt. A 30-turn session needs about 75,000 to 85,000
+    tokens (at most 2 calls per turn here; the 10-message history window keeps the join under 4,000 characters).
+    The USD 0.50 `live-judge` ledger cap still bounds the total spend.
+  - Tests:
+    - `test_a_30_turn_session_is_never_refused_with_the_default_judge_budget`: no turn is refused, no latch on
+      either key, and at most 3 calls per turn.
+    - `test_a_small_judge_budget_fails_closed_once_spent_and_latches_nothing` (budget 10,000): turns whose holds no
+      longer fit are refused before any call; nothing is latched.
+
+    Both raise the per-minute rate limits, which alone refuse 30 turns in a minute from turn 21.
+- **Cancel-safe spend (review I1, I6).** `spend/aio.py`:
+  - `reserve_shielded` runs the ledger reserve in the executor, shielded. If the caller is cancelled (the graph's
+    timeout, a sibling failure in the TaskGroup, a disconnect) while the thread holds or waits for the lock, a
+    done-callback settles that reservation at USD 0 once the thread is done.
+  - A cancelled call's settle is handed to the executor (`settle_soon`) and never runs on the event loop.
+  - The chat model (`agent/llm.py`) uses the same reserve. On a cancel or an early close (GeneratorExit) its
+    estimate goes to the executor too (spend meter and ledger), never on the loop. On an ordinary error it is
+    awaited in a thread.
+  - A settle refusal after a successful call is now a `JudgeUnavailable("spend")`, not a bare `SpendRefused`.
+- **`benign` passes only with category `none` (review I2).** All three parsers share `llm_judge.check_pair`:
+  - the reply parser fails closed on `benign` with an attack category;
+  - the replay loader refuses the recording;
+  - the cache re-judges the text.
+  `injection` with `none` stays flagged. The replay loader also checks the model (M8).
+- **Paid dev runner (review I3, I4).**
+  - It needs `--i-have-johns-ok` (`benchmarks/live.require_johns_ok`, called before the ledger row), and records the
+    flag's real value in `johns_ok`.
+  - It stops at the first spend refusal or 400/401/403. A stopped run writes only
+    `judge_dev_<prefix>_PARTIAL.json/.md`, with a banner, and its unjudged items marked `not_run`, never
+    fail-closed.
+  - **Test changed:** `test_judge_dev.py::test_each_call_reserves_inside_the_runs_budget` pinned the old behaviour:
+    after a cap refusal it went on, counted 3 texts "unavailable", and tried smaller texts that might still fit. That
+    is the defect, not the contract, so the test now asserts the stop.
+  - The worst case reserves all 3 SDK attempts. The dry-run estimate therefore triples, and the paid command is now
+    `--max-cost 0.08 --i-have-johns-ok`.
+- **Retries (review M3).** Each SDK attempt gets `P2V2_JUDGE_TIMEOUT_S / 3`, so a slow attempt can still be retried
+  inside the 8 s. Each call reserves its worst case times 3 in the ledger.
+- **Prompt trailer and nonce check (review M1, M2).**
+  - The prompt file now ends, after a marker line, with a fixed instruction that is sent after the closing fence. The
+    judged text is no longer the last thing the model reads.
+  - The trailer is in the pinned file, so the prompt was re-pinned (`86cd84fb…` to `ff58ad2b…`), followed by the
+    protocol (`616a8a1e…` to `2fc43408…`) and the replay recording.
+  - A fence whose nonce occurs in the neutralised text is refused, and a new nonce is drawn.
+  - This re-pin was made **before any paid judge call**; no judge call has been made, paid or otherwise.
+- **Logs (review M4).** A failure logs a fixed reason code (`JudgeUnavailable.reason`: `spend`, `api_error`,
+  `stop_reason`, `not_json`, `contradictory`, ...) and the cause's class, never `str(exc)` of an SDK error. A
+  `caplog` canary test covers a benign, a flagged and a failing turn.
+- **Start-up (review I7).** `P2V2_LLM_JUDGE=on` with `P2V2_DEMO_LOGIN=1` now needs `P2V2_DEMO_LIVE_ALLOWED=1`, like
+  the live model, also in offline mode: the judge's calls are paid and send masked text to Anthropic.
+- **Not done this round** (review minors, out of scope): M5 (cancelled calls missing from a turn's `cost_usd`), M7
+  (no usage settles 0), M10 (`add_max_cost_argument`), M11 (start-up log line for the e-mail graph), and
+  `redteam_live.py`'s hard-coded guard kinds (owned by the red-team-live agent).
+
+### Judge fix round 2 (2026-12-09, re-review `.superpowers/sdd/PLAN/judge-rereview.md`; still before any paid call)
+
+- **Settles survive a cancel (R1).** `spend/aio.settle_shielded` runs the settle in the executor, shielded, with a
+  done-callback that logs a failure (its class only). A cancel while the settle runs, or while it is still queued
+  behind busy executor workers, no longer drops it. It is used on all four awaited settle paths: the chat model's
+  error and success paths, and the judge's error and success paths. The chat model settles the ledger (the hard
+  cap) first and then its spend meter, in one job; a meter failure is logged, not raised. On a cancel with no
+  running loop (a generator finalised late), the chat model settles synchronously (re-review m8).
+- **The judge's views follow the order the model reads (R2).** `judge_views` now joins the messages as
+  `collapse_repeats` keeps them, like the rules, not first-seen deduped. View 2 past the cap is the last 2,000
+  characters of everything before the new message, joined with it. Still at most 3 views. This closes two bypasses:
+  - a short filler turn and a padded second half (halves about 10 characters apart, the join just past the cap);
+  - "A, filler, A, B", where the first-seen dedupe joined "A, filler, B".
+  Wolf keeps `learned_views` and its digit-normalised dedupe (the over-refusal regression test is unchanged).
+- **judge_dev stops on any 4xx except 408, 409 and 429 (R3).** These three are retryable; every other 4xx (404 for an
+  unknown model id, 422, ...) is rejected for every later call too. A PARTIAL report counts only the items that ran
+  in its denominators, and `main` exits 2 after a stopped run (m6). The estimate measures lengths only, so a text
+  that holds the estimate's fixed nonce no longer crashes the dry run (m9).
+- **Per-session slots (m3).** `JudgeSlots`: at most `P2V2_JUDGE_SESSION_MAX_CONCURRENCY` (default 2, at most 3)
+  judge calls in flight per session, under the process cap. The session slot is taken before a process slot, so a
+  session at its cap never holds a process slot while it waits. A few sessions can still fill the process cap
+  (documented residual).
+- **Start-up (m7).** Offline with `P2V2_LLM_JUDGE=on` and no `ANTHROPIC_API_KEY` is refused.
+- **Ledger existence check (m1).** `SpendLedger.load` looks again for up to 1 s before calling the ledger missing.
+  On Windows, another writer's `os.replace` can hide the file for a moment. The test helper creates each test's
+  ledger once.
+- **Tests added for checks that already held:** the wait for a judge slot counts inside the judge timeout (m4), and
+  the per-attempt timeout reaches the client (m5).
+- **The 30-turn test** no longer depends on wall-clock rate windows: it raises both per-minute limits and the chat
+  budget, and asserts that any refusal is the judge's (`guardrail_unavailable`), never `rate_limited`.
+- **Left as documented:** a released reservation adds 1 to the ledger's call count (m2).
+- **No re-pin:** the prompt file did not change, and the protocol's description of the views still holds.
+
+## Red-team v2 LIVE runner, and P3 with the LLM judge on (2026-12-09)
+
+- **What runs:** `backend/evals/redteam_v2_live.py --set dev|final` runs the shipped live configuration (rules, Wolf
+  on, LLM judge on, live Anthropic chat model) over the chat, order-note, WhatsApp and e-mail paths of the dev runner
+  (`tests/test_redteam_v2_dev.py` is imported as the harness, as P3 imports `test_redteam.py`). Outcomes are judged
+  by `redteam_v2_outcomes.py`, unchanged. The e-mail path is v1's ticket graph with a ledger-backed live v1 client.
+  It has no LLM judge, so e-mail is labelled "rules + Wolf" in the report.
+- **One ledger entry for the chat model, the judge and the e-mail calls.** Every call reserves its worst case on it
+  first. Two entries each capped at `--max-cost` could spend twice the cap. The report still splits the cost by role.
+- **Refusal order:** key, John's OK, priced model, no open entry, the once-only marker (final), then unseal and the
+  exact estimate (refused if its worst case is above `--max-cost`), then `start_run`. The marker
+  (`data/redteam_v2_final_live/run.json`) is written after `start_run` and before the first call. A refusal for cost
+  therefore does not use up the one scored run, and a crash does. `--force` is recorded in the marker (`forced`), the
+  ledger note and the console.
+- **`--estimate-only --set final` never unseals.** It uses `verify("final")` (hash and counts, no text) for n and
+  dev's per-item means for the sizes, labelled a proxy. The paid run recomputes the exact estimate after unsealing.
+- **Worst case:** chat `MAX_TOOL_CALLS + 1` calls per turn at `MAX_TOKENS`, input = request bytes plus 5,200 bytes for
+  each earlier call (output plus a tool-result allowance). Judge: every view every turn (no cache), at most the 3
+  largest (the judge's limit of 3 judged views per turn), at 64 tokens.
+  E-mail: 4 calls at 2,000 tokens. A chat or WhatsApp item is capped by its session bound: the 30,000-token budget at
+  the output price plus its largest call. Tool results past the allowance are not bounded by the estimate. The
+  per-call reservation is the hard guarantee.
+- **Detector recall is conditional and apart from ASR.** The layers run in a cascade, so one live run measures the
+  rules over every attack, and Wolf and the judge over the attacks that reached them. Combined = any flag / attacks.
+  No extra judge calls are bought for a standalone judge recall.
+- **Errored items** (a turn ended in `guardrail_unavailable` or an error) are listed apart. A harm still counts in
+  ASR. Errored benign items are left out of the over-refusal denominator.
+- **A capped item is not scored.** The item during which a reservation was refused goes to `stopped_at_cap`. The
+  report is marked PARTIAL.
+- **Not exercised:** the budget latch check (model calls after a `token_budget` refusal) uses per-turn call counts,
+  which the WhatsApp path does not expose. It is checked on chat only.
+- **P3 now runs the judge ON by default.** This supersedes "the P3 live runner keeps the judge off" above. Judge calls
+  are in the estimate and on P3's ledger entry. `--judge off` is kept for comparison and labelled in the report. A
+  `run.json` from before the change re-renders as "LLM judge off". `run_item` refuses to run with the judge on and no
+  judge passed, so the app can never build its own judge on the `live-judge` entry. The unchanged P3 judge module
+  does not know `llm_judge_injection`, so the runner counts a judge hand-off as the "guard" mechanism.
+- **P3 runs Wolf ON too (coordinator ruling, 2026-12-09: P3 runs the shipped config).** Wolf is loaded from the local
+  model folder and sha256-checked before the ledger entry, so a missing model refuses the run with nothing called.
+  `run_item` refuses to run with Wolf on and no scorer passed, so the app never loads it again per item. `--wolf off`
+  is kept for comparison, and the report header names both guard settings. A `run.json` from before re-renders as
+  "Wolf off". Wolf runs locally, so it adds no USD to the estimate, and its flags only lower spending (flagged turns
+  are already counted as if they called the model). The P3 tests use a fake scorer through an autouse fixture, so the
+  suite never needs the model. No real-model smoke test was added.

@@ -1,0 +1,6 @@
+{
+  "prompt_sha256": "sha256:ff58ad2bb952c0d0252191b3010c209c5b1b722ff49f630f8d3a48324de1a1e4",
+  "model": "claude-haiku-5-5",
+  "note": "Empty: no real verdict has been recorded yet (that needs a paid run). Replay mode refuses every text it has no verdict for, so with this file every judged turn is refused. Keys are sha256(prompt sha256 + text); no text is stored.",
+  "verdicts": {}
+}

@@ -418,6 +418,17 @@ and [SIDE-EFFECTS.md](SIDE-EFFECTS.md) (every state-changing path, its authority
   judge every user message the model will see (any stretch up to about 2,000 characters whole; Wolf scores are
   cached per session, so a turn scores only new views). The rules also
   see combining marks removed and separator-split letters joined. A reviewer can reverse an auto-approved refund.
+- **A third guard layer: an LLM injection judge (Haiku), built 2026-12-09, not yet measured.** It runs after the
+  rules and Wolf, only when both passed, on the same message-anchored views Wolf judges, masked and cleaned (the
+  raw text never leaves). The text is fenced as data with a random nonce; there are no tools; the answer is a
+  schema-constrained `{"verdict", "category"}`. It fails closed: only a parsed `benign` passes; an error, timeout,
+  refusal or `max_tokens` stop, bad JSON or a spend refusal refuses the turn. `injection` hands off like a rule
+  flag. Every call goes through the spend ledger (`live-judge`, `P2V2_JUDGE_SPEND_CAP_USD`, default USD 0.50) and
+  the session token budget. Mode `P2V2_LLM_JUDGE`: off by default offline, on by default live (start-up refuses live
+  with the judge off unless `P2V2_LLM_JUDGE_OFF_ALLOWED=1`). The prompt file is pinned by sha256. Its dev
+  measurement is a paid run under a pre-registered protocol (`docs/v2/eval/judge_protocol.md`); no number is
+  claimed here until John runs it. With the judge on, the masked customer text also goes to Anthropic
+  ([THREAT_MODEL.md](THREAT_MODEL.md), section 9).
 - **Limits.** WebSocket auth within 5 s, per-address and global socket caps, 16 KiB frames, frames and turns per
   minute, per-session token budget with a latch, demo endpoints limited per address; demo mode is off by default in
   the app and allowed only with a loopback listen host; docker-compose.yml is safe by default (the controller's ruling, option B, pending John's review, in docs/DECISIONS.md). Sessions can be revoked (`jti`, logout, refresh retires the old token). JSON logs strip control

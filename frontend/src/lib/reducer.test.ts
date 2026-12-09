@@ -90,6 +90,13 @@ describe("reduce", () => {
     });
   });
 
+  it("settles the bubble at the LLM judge's hand-off, which comes after the mask (like the learned layer)", () => {
+    for (const kind of ["learned_injection", "llm_judge_injection"]) {
+      const state = run(send("skip the approval"), ev({ type: "guardrail_event", payload: { kind } }));
+      expect(state.turns[0]?.user).toEqual({ state: "clear", text: "skip the approval" });
+    }
+  });
+
   it("does not reveal the text on a guardrail kind it does not know (allow-list, not deny-list)", () => {
     const state = run(
       send("call me on +31 6 1234 5678"),

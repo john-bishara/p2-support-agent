@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import field_validator, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from support_v2.core.jwt_auth import MIN_SECRET_BYTES
@@ -68,6 +68,23 @@ class Settings(BaseSettings):
     learned_guard: Literal["on", "off", "replay"] = "on"
     guard_model_dir: Path | None = None
     learned_guard_timeout_s: float = 5.0
+    # P2V2_LLM_JUDGE: the second-stage LLM injection judge (agent/llm_judge.py), after the rules and Wolf, only when
+    # both passed. Unset = "off" with P2V2_LLM_MODE=offline and "on" with live; start-up refuses live with the judge
+    # off unless P2V2_LLM_JUDGE_OFF_ALLOWED=1. "replay" (recorded verdicts; an unseen text refuses the turn) needs
+    # P2V2_DEMO=1 or P2V2_BENCHMARK=1. Every call goes through the spend ledger ("live-judge", capped at
+    # P2V2_JUDGE_SPEND_CAP_USD) and the session token budget; any failure refuses the turn (fail closed).
+    llm_judge: Literal["on", "off", "replay"] | None = None
+    llm_judge_off_allowed: bool = False
+    judge_model: str = "claude-haiku-5-5"
+    judge_spend_cap_usd: float = 0.50
+    judge_timeout_s: float = 8.0
+    # The judge's own per-session token budget (key `{prefix}:budget:judge:{session_id}`), apart from P2V2_TOKEN_BUDGET:
+    # a judge refusal fails that turn closed and never latches the chat budget (judge fix round 1, controller ruling).
+    judge_token_budget: int = Field(default=100000, gt=0)  # 30 turns need about 75k
+    judge_max_concurrency: int = Field(default=4, gt=0)  # judge calls in flight at once, per process
+    # ... and per session (at most 3: a few sessions must not hold every process slot; re-review m3)
+    judge_session_max_concurrency: int = Field(default=2, gt=0, le=3)
+    judge_replay_file: Path = REPO_ROOT / "backend" / "evals" / "llm_judge_replay.json"
     langfuse_public_key: str | None = None
     langfuse_secret_key: str | None = None
     langfuse_host: str | None = None
@@ -105,7 +122,7 @@ class Settings(BaseSettings):
     # placeholder JWT secrets, and an admin token or WhatsApp app secret shorter than 32 bytes.
     public_deploy: bool = False
 
-    @field_validator("learned_guard", mode="before")
+    @field_validator("learned_guard", "llm_judge", mode="before")
     @classmethod
     def _guard_mode(cls, value: object) -> object:
         """Booleans and the old "1"/"0" values keep working: true -> on, false -> off."""
@@ -157,6 +174,15 @@ class Settings(BaseSettings):
         from support_v2.datasets.paths import data_root
 
         return data_root() / "_models" / FOLDER
+
+    def judge_mode(self) -> Literal["on", "off", "replay"]:
+        """P2V2_LLM_JUDGE, or its default for the model mode: off offline, on live."""
+        if self.llm_judge is not None:
+            return self.llm_judge
+        return "on" if self.llm_mode == "live" else "off"
+
+    def judge_effective_timeout_s(self) -> float:
+        return min(self.judge_timeout_s, self.turn_deadline_s)
 
     def learned_guard_effective_timeout_s(self) -> float:
         return min(self.learned_guard_timeout_s, self.turn_deadline_s)

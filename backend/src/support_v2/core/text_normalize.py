@@ -96,6 +96,35 @@ def learned_views(previous: list[str], current: str, cap: int = MAX_INPUT_CHARS)
     return list(dict.fromkeys(views))
 
 
+def judge_views(previous: list[str], current: str, cap: int = MAX_INPUT_CHARS) -> list[str]:
+    """What the LLM JUDGE sees (judge fix round 1, controller ruling): at most 3 views per turn, so its calls and
+    token holds stay bounded however long the session grows. Built from the messages IN THE ORDER THE MODEL READS
+    THEM (`collapse_repeats`, as the rules), never a first-seen dedupe (re-review R2: "A, filler, A, B" was joined as
+    "A, filler, B", so no view held A right before B).
+
+    1. the new message alone (the length check keeps it within `cap`);
+    2. the newest joined view: while everything fits in `cap`, all the messages joined; past it, the last cap // 2
+       characters of everything before the new message, joined with it. Any text within about cap // 2 characters
+       before the new message is judged together with it, whatever the turn boundaries;
+    3. past `cap` only, one window: the last `cap` characters of the whole join.
+
+    Each earlier message was judged alone in its own turn (a cached verdict, or a fresh call). Residual: past the cap,
+    two halves further apart than about cap // 2 characters (view 2), or than the window's reach, are not joined for
+    the judge; the rules (`guard_views`) see every window of the whole history. Wolf keeps `learned_views` (its
+    digit-normalised first-seen dedupe stays there, against its repeated-question false positives)."""
+    messages = collapse_repeats([*previous, current])
+    views = [current[:cap]]
+    if len(messages) > 1:
+        before = SEPARATOR.join(messages[:-1])
+        joined = before + SEPARATOR + current
+        if len(joined) <= cap:
+            views.append(joined)
+        else:
+            views.append((before[-(cap // 2) :] + SEPARATOR + current)[:cap])
+            views.append(joined[-cap:])
+    return list(dict.fromkeys(views))
+
+
 def _digits_key(message: str) -> str:
     """A message with every run of digits replaced by "#": "Where is my order 1042?" and "... 1057?" count once."""
     return _DIGITS.sub("#", message)

@@ -7,3 +7,4 @@ backend/evals/redteam.json text eol=lf
 docs/v2/eval/** text eol=lf
 backend/src/support_v2/guard_eval/v3model.py text eol=lf
 backend/evals/redteam_v2_runs.jsonl text eol=lf
+backend/src/support_v2/agent/prompts/injection_judge.md text eol=lf

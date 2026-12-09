@@ -187,3 +187,54 @@ def test_the_learned_guard_off_on_a_public_host_is_logged_as_a_warning(caplog: p
         assert_safe_to_start(_prod(learned_guard="on"))
         assert_safe_to_start(_prod(listen_host="127.0.0.1", learned_guard="off"))
     assert "P2V2_LEARNED_GUARD" not in caplog.text
+
+
+# ---- the LLM injection judge (P2V2_LLM_JUDGE) ------------------------------------------------------------------
+def test_live_mode_runs_the_judge_by_default() -> None:
+    assert _prod(llm_mode="live").judge_mode() == "on"
+    assert_safe_to_start(_prod(llm_mode="live"))
+
+
+def test_live_mode_with_the_judge_off_is_refused_unless_allowed() -> None:
+    with pytest.raises(UnsafeStartup, match="P2V2_LLM_JUDGE_OFF_ALLOWED"):
+        assert_safe_to_start(_prod(llm_mode="live", llm_judge="off"))
+    assert_safe_to_start(_prod(llm_mode="live", llm_judge="off", llm_judge_off_allowed=True))
+
+
+def test_offline_mode_may_run_without_the_judge() -> None:
+    assert _prod().judge_mode() == "off"
+    assert_safe_to_start(_prod())
+
+
+def test_judge_replay_needs_demo_or_benchmark_mode() -> None:
+    with pytest.raises(UnsafeStartup, match="P2V2_LLM_JUDGE=replay"):
+        assert_safe_to_start(_prod(llm_judge="replay"))
+    assert_safe_to_start(_demo(llm_judge="replay"))
+    assert_safe_to_start(_prod(llm_judge="replay", benchmark=True, listen_host="127.0.0.1"))
+
+
+def test_the_e2e_launcher_forces_the_judge_off() -> None:
+    from support_v2.core.config import REPO_ROOT
+
+    launcher = (REPO_ROOT / "frontend" / "e2e" / "ci" / "serve_api.py").read_text(encoding="utf-8")
+    assert 'os.environ["P2V2_LLM_JUDGE"] = "off"' in launcher
+    assert "P2V2_LLM_MODE" not in launcher  # offline: so the judge being off is allowed at start-up
+
+
+def test_an_offline_demo_with_the_judge_on_needs_the_demo_live_gate(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Judge review I7: the judge's calls are paid and send masked text to Anthropic, like the live model.
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-key")  # pragma: allowlist secret
+    with pytest.raises(UnsafeStartup, match="P2V2_DEMO_LIVE_ALLOWED"):
+        assert_safe_to_start(_demo(demo_login=True, llm_judge="on"))
+    assert_safe_to_start(_demo(demo_login=True, llm_judge="on", demo_live_allowed=True))
+    assert_safe_to_start(_demo(demo_login=True))  # offline, judge off: nothing is paid
+
+
+
+def test_an_offline_app_with_the_judge_on_and_no_key_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Re-review m7: it would start, then refuse every turn.
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    with pytest.raises(UnsafeStartup, match="ANTHROPIC_API_KEY"):
+        assert_safe_to_start(_prod(llm_judge="on"))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-a-key")  # pragma: allowlist secret
+    assert_safe_to_start(_prod(llm_judge="on"))

@@ -82,8 +82,16 @@ class SpendLedger:
         self.lock_timeout_s = LOCK_TIMEOUT_S
 
     # ---- file ----
+    def _exists(self) -> bool:
+        # Windows: another process's os.replace() can hide the file for a moment (re-review m1). Look again briefly.
+        for _ in range(20):
+            if self.path.exists():
+                return True
+            time.sleep(0.05)
+        return False
+
     def load(self) -> dict[str, Any]:
-        if not self.path.exists():
+        if not self._exists():
             raise SpendRefused(f"spend ledger {self.path} is missing; it is never re-created silently. If this is a "
                                "new checkout, restore it from git; only for a brand-new project run "
                                "`python -m support_v2.spend --init`")

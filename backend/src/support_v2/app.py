@@ -20,6 +20,7 @@ from sqlalchemy import text
 from support_v2.agent.graph import build_graph
 from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.agent.llm import ChatModel, make_chat_model
+from support_v2.agent.llm_judge import LlmJudge, make_judge
 from support_v2.agent.notifier import ApprovalNotifier, OutboxApprovalNotifier
 from support_v2.agent.wolf_guard import RecordedWolf, WolfGuard
 from support_v2.api.v1 import admin, approvals, metrics, sessions
@@ -50,6 +51,7 @@ class AppOverrides:
 
     chat_model: ChatModel | None = None
     learned_guard: InjectionScorer | None = None  # replaces the default (WolfGuard on P2V2_GUARD_MODEL_DIR)
+    llm_judge: LlmJudge | None = None  # replaces the default (make_judge: off, replay or the live Haiku judge)
     notifier: ApprovalNotifier | None = None
     redis_prefix: str = DEFAULT_PREFIX
     run_retry_worker: bool = True
@@ -86,8 +88,16 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
                 # Load the model before serving (review I3): no turn waits on, or times out during, the first load.
                 # A missing folder, a sha256 mismatch or a load error stops the app here (M5): never rules only.
                 await asyncio.to_thread(learned.warm)
+            # A changed judge prompt, a missing replay recording or live mode without a key stops the app here.
+            judge = overrides.llm_judge if overrides.llm_judge is not None else make_judge(settings)
             graph = build_graph(
-                model, cache, redis, settings, redis_prefix=overrides.redis_prefix, learned_guard=learned
+                model,
+                cache,
+                redis,
+                settings,
+                redis_prefix=overrides.redis_prefix,
+                learned_guard=learned,
+                llm_judge=judge,
             )
             notifier = overrides.notifier or OutboxApprovalNotifier(
                 settings.approval_outbox_dir, settings.mailbox_dir()
@@ -107,7 +117,12 @@ def _lifespan(settings: Settings, overrides: AppOverrides) -> Any:
             tasks.append(asyncio.create_task(hub.run()))
             if overrides.run_retry_worker:
                 tasks.append(asyncio.create_task(run_forever(deps)))
-            log.info("app ready: llm_mode=%s, reference_date=%s", settings.llm_mode, settings.reference_date)
+            log.info(
+                "app ready: llm_mode=%s, llm_judge=%s, reference_date=%s",
+                settings.llm_mode,
+                settings.judge_mode(),
+                settings.reference_date,
+            )
             yield
         finally:
             for task in tasks:

@@ -14,6 +14,7 @@ import json
 import logging
 from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -22,6 +23,7 @@ from support_agent import costs  # type: ignore[import-untyped, unused-ignore]  
 from support_agent.llm import SpendMeter, usage_dict  # type: ignore[import-untyped, unused-ignore]
 
 from support_v2.core.config import Settings
+from support_v2.spend.aio import reserve_shielded, settle_shielded, settle_soon
 from support_v2.spend.ledger import (
     CapReached,
     CapRefused,
@@ -155,7 +157,7 @@ class AnthropicChatModel:
         request = system + json.dumps(messages, ensure_ascii=False) + json.dumps(tools)
         worst = worst_case_usd(request, self._max_tokens, self._model)
         try:
-            budget, held = await asyncio.to_thread(self._reserve, worst)
+            budget, held = await reserve_shielded(partial(self._reserve, worst))  # judge review I1: cancel-safe
         except (CapReached, SpendRefused) as exc:
             raise ModelUnavailable(f"spend ledger: {exc}") from exc
         seen = 0  # characters of output received so far (for the estimate if the stream breaks)
@@ -170,18 +172,25 @@ class AnthropicChatModel:
                         yield mapped
                 final = await stream.get_final_message()
         except BaseException as exc:  # error, cancel or early close: the call may still be billed, so count it
-            # Synchronous on purpose: an async generator must not await after GeneratorExit / cancellation.
             broken = estimate_usage(system, messages, tools, seen)
-            self._meter.add(broken, self._model)
-            budget.settle(held, usage_cost_usd(broken, self._model))
+            cost = usage_cost_usd(broken, self._model)
+            meter = partial(self._meter.add, broken, self._model)
+            if isinstance(exc, Exception):  # an ordinary error: ledger then meter in one shielded job (R1)
+                await settle_shielded(budget, held, cost, then=meter)
+            else:  # cancel or GeneratorExit: no await allowed, and the ledger's file lock must not block the loop
+                try:
+                    settle_soon(budget, held, cost, asyncio.get_running_loop(), then=meter)
+                except RuntimeError:  # finalised with no running loop (re-review m8): settle here, synchronously
+                    budget.settle(held, cost)
+                    meter()
             log.error("anthropic stream ended early (%s); estimated usage charged", type(exc).__name__)
             if isinstance(exc, anthropic.APIError):  # the type only: API error bodies may echo the prompt
                 raise ModelError(f"model call failed ({type(exc).__name__})") from exc
             raise
         usage = usage_dict(final.usage)
-        await asyncio.to_thread(self._meter.add, usage, self._model)
         cost = float(costs.usage_cost_usd(usage, self._model))
-        await asyncio.to_thread(budget.settle, held, cost)
+        # The ledger first (the hard cap), then the meter, in one shielded job: a cancel cannot skip the settle (R1).
+        await settle_shielded(budget, held, cost, then=partial(self._meter.add, usage, self._model))
         yield Usage(int(costs.input_tokens(usage)), int(usage.get("output_tokens", 0)), cost)
 
 

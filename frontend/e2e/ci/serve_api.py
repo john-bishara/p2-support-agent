@@ -30,6 +30,7 @@ WS_MAX_BYTES = 16384  # SA-07: the same frame limit as the Dockerfile's --ws-max
 
 def configure() -> Path:
     os.environ["P2V2_LEARNED_GUARD"] = "replay"  # forced: this launcher never runs without the learned layer
+    os.environ["P2V2_LLM_JUDGE"] = "off"  # forced: offline E2E makes no paid call and no text is refused by the judge
     os.environ.setdefault("P2V2_DEMO", "1")
     os.environ.setdefault("P2V2_LISTEN_HOST", "127.0.0.1")
     os.environ.setdefault("P2V2_DEMO_RPM_PER_ADDRESS", "120")  # every spec logs in from 127.0.0.1

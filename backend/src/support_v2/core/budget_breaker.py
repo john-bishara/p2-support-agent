@@ -8,6 +8,8 @@ latch (`{prefix}:budget_latch:{session_id}`, expiring with the counter).
 - The latch is a kill switch: it is set the first time a reservation does not fit or a charge passes the budget, and
   from then on every check refuses, even if a shorter call would fit again (DECISIONS "Token budget: atomic
   reservation and a session latch").
+- `latch=False` (the LLM judge's own budget, `judge:{session_id}`): the same atomic counter, but a refusal or an
+  overrun refuses only that turn and never sets a latch (judge fix round 1, controller ruling).
 """
 
 from dataclasses import dataclass
@@ -26,7 +28,7 @@ local function latch(counter, key, ttl_s)
 end
 """
 
-# KEYS: counter, latch. ARGV: tokens, budget, ttl. Returns {used, latched}.
+# KEYS: counter, latch. ARGV: tokens, budget, ttl, latch (1/0). Returns {used, latched}.
 _CHARGE = (
     _LATCH
     + """
@@ -36,19 +38,19 @@ if used < 0 then  -- a settle whose reservation expired with the counter: never 
   redis.call('SET', KEYS[1], 0, 'KEEPTTL')
 end
 redis.call('EXPIRE', KEYS[1], tonumber(ARGV[3]), 'NX')
-if used > tonumber(ARGV[2]) then latch(KEYS[1], KEYS[2], tonumber(ARGV[3])) end
+if used > tonumber(ARGV[2]) and ARGV[4] == '1' then latch(KEYS[1], KEYS[2], tonumber(ARGV[3])) end
 return {used, redis.call('EXISTS', KEYS[2])}
 """
 )
 
-# KEYS: counter, latch. ARGV: need, budget, ttl. Returns {granted (0/1), used}.
+# KEYS: counter, latch. ARGV: need, budget, ttl, latch (1/0). Returns {granted (0/1), used}.
 _RESERVE = (
     _LATCH
     + """
 local used = tonumber(redis.call('GET', KEYS[1]) or '0')
 if redis.call('EXISTS', KEYS[2]) == 1 then return {0, used} end
 if used + tonumber(ARGV[1]) > tonumber(ARGV[2]) then
-  latch(KEYS[1], KEYS[2], tonumber(ARGV[3]))
+  if ARGV[4] == '1' then latch(KEYS[1], KEYS[2], tonumber(ARGV[3])) end
   return {0, used}
 end
 used = redis.call('INCRBY', KEYS[1], tonumber(ARGV[1]))
@@ -95,29 +97,40 @@ async def settle_tokens(
     actual: int,
     budget: int = 30000,
     prefix: str = DEFAULT_PREFIX,
+    latch: bool = True,
 ) -> BudgetState:
     """Replace a reservation by the call's real usage (`actual - reserved` may be negative)."""
     if reserved < 0 or actual < 0:
         raise ValueError("reserved and actual must be >= 0")
-    return await _apply(redis, session_id, actual - reserved, budget, prefix)
+    return await _apply(redis, session_id, actual - reserved, budget, prefix, latch)
 
 
-async def _apply(redis: aioredis.Redis, session_id: str, delta: int, budget: int, prefix: str) -> BudgetState:
+async def _apply(
+    redis: aioredis.Redis, session_id: str, delta: int, budget: int, prefix: str, latch: bool = True
+) -> BudgetState:
     keys = [_key(prefix, session_id), _latch_key(prefix, session_id)]
     script = redis.register_script(_CHARGE)  # EVALSHA, with a transparent EVAL fallback
-    used, latched = await guarded(script(keys=keys, args=[delta, budget, BUDGET_TTL_S]), "the token budget")
+    args = [delta, budget, BUDGET_TTL_S, int(latch)]
+    used, latched = await guarded(script(keys=keys, args=args), "the token budget")
     return BudgetState(used=int(used), exceeded=int(used) > budget or bool(int(latched)))
 
 
 async def reserve_tokens(
-    redis: aioredis.Redis, session_id: str, need: int, budget: int = 30000, prefix: str = DEFAULT_PREFIX
+    redis: aioredis.Redis,
+    session_id: str,
+    need: int,
+    budget: int = 30000,
+    prefix: str = DEFAULT_PREFIX,
+    latch: bool = True,
 ) -> Reservation:
-    """Atomically add `need` if it still fits (and the latch is not set); otherwise set the latch and add nothing."""
+    """Atomically add `need` if it still fits (and the latch is not set); otherwise set the latch (unless
+    `latch=False`) and add nothing."""
     if need < 0:
         raise ValueError("need must be >= 0")
     keys = [_key(prefix, session_id), _latch_key(prefix, session_id)]
     script = redis.register_script(_RESERVE)
-    granted, used = await guarded(script(keys=keys, args=[need, budget, BUDGET_TTL_S]), "the token budget")
+    args = [need, budget, BUDGET_TTL_S, int(latch)]
+    granted, used = await guarded(script(keys=keys, args=args), "the token budget")
     return Reservation(granted=bool(int(granted)), tokens=need if int(granted) else 0, used=int(used))
 
 

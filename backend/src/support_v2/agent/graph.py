@@ -3,7 +3,8 @@
 input_guard -> policy_cache -> faq_answer -> agent -> evidence_verifier -> route
 
 - input_guard: length cap, rate limit, token budget (both fail CLOSED), PII mask, injection rules, then the learned
-  layer (E3; only if the rules passed; its failure or timeout refuses the turn). Flagged -> hand-off.
+  layer (Wolf; only if the rules passed), then the LLM judge (only if both passed; it sees the masked views only).
+  A failure or timeout of either refuses the turn. Flagged -> hand-off.
 - policy_cache: only for general questions (`cacheable`); an outage is a miss plus a guardrail_event.
 - faq_answer: v1's deterministic extractive answer with a verified quote; stored in the exact cache.
 - agent: model <-> tools loop, at most MAX_TOOL_CALLS tool calls. Text is buffered, never streamed unverified.
@@ -21,7 +22,7 @@ import logging
 import operator
 from collections import Counter
 from dataclasses import dataclass, field
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
 from typing import Annotated, Any, TypedDict
 
@@ -36,9 +37,12 @@ from support_v2.agent.evidence_verifier import ToolRecord, verify_reply
 from support_v2.agent.guard_scoring import ScoreCache, score_all
 from support_v2.agent.history import load_history
 from support_v2.agent.injection_guard import check_injection
+from support_v2.agent.judge_scoring import JudgeSlots, Tally, VerdictCache, judge_all, judge_budget_id
 from support_v2.agent.learned_guard import KIND as LEARNED_KIND
 from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.agent.llm import MAX_TOKENS, ChatModel, ModelUnavailable, TextDelta, ToolUse, Usage, estimate_usage
+from support_v2.agent.llm_judge import KIND as JUDGE_KIND
+from support_v2.agent.llm_judge import JudgeUnavailable, LlmJudge
 from support_v2.agent.output_filter import OutputFilter
 from support_v2.agent.refund_reply import has_refund_outcome, refund_reply
 from support_v2.agent.replies import chunks, error_text, guess_lang, mask_reply, reply_text
@@ -52,7 +56,7 @@ from support_v2.core.config import Settings
 from support_v2.core.limits import InputTooLongError, check_input_length
 from support_v2.core.pii_masker import mask_text
 from support_v2.core.redis_guard import DEFAULT_PREFIX, GuardrailUnavailable
-from support_v2.core.text_normalize import clean_text, guard_views, learned_views
+from support_v2.core.text_normalize import clean_text, guard_views, judge_views, learned_views
 
 log = logging.getLogger("support_v2.graph")
 
@@ -108,6 +112,15 @@ def _handoff(kind: str, lang: str) -> Update:
     return {"events": [event], "reply": reply, "status": "needs_human", "source": GUARD_SOURCE, "flagged": True}
 
 
+def _failure(exc: Exception) -> str:
+    """The judge failure for the log: a fixed reason code and the cause's class, never the message (an SDK error
+    message may echo the judged text)."""
+    if isinstance(exc, JudgeUnavailable):
+        cause = type(exc.__cause__).__name__ if exc.__cause__ is not None else type(exc).__name__
+        return f"{exc.reason} ({cause})"
+    return type(exc).__name__
+
+
 def _merge(update: Update, more: Update) -> Update:
     return update | more | {"events": [*update.get("events", []), *more.get("events", [])]}
 
@@ -157,9 +170,13 @@ class _Nodes:
         prefix: str,
         kb_dir: Path,
         learned_guard: InjectionScorer | None = None,
+        llm_judge: LlmJudge | None = None,
     ) -> None:
         self.model = model
         self.learned = learned_guard
+        self.judge = llm_judge
+        # One per graph (one graph per app process): binds to the running loop on first use, not at import.
+        self.judge_slots = JudgeSlots(settings.judge_max_concurrency, settings.judge_session_max_concurrency)
         self.cache = policy_cache
         self.redis = redis
         self.settings = settings
@@ -198,14 +215,23 @@ class _Nodes:
         previous = [m["content"] for m in history if m["role"] == "user"]
         if any(_rules_flag(ctx, view, "joined turns") for view in guard_views(previous, masked.text)):
             return _merge(update, _handoff("injection_suspected", lang))
-        if self.learned is not None:  # its time counts inside the turn deadline: the agent gets what is left
-            deadline = asyncio.get_running_loop().time() + self.settings.turn_deadline_s
-            update["deadline"] = deadline
+        if self.learned is None and self.judge is None:
+            return update | {"history": history}
+        # The guards' time counts inside the turn deadline: the agent gets what is left.
+        deadline = asyncio.get_running_loop().time() + self.settings.turn_deadline_s
+        update["deadline"] = deadline
+        views = learned_views(previous, masked.text)
+        if self.learned is not None:
             # The raw text first (the replay recording is keyed on it), then what cleaning or joining changed.
-            texts = list(dict.fromkeys([text, cleaned, *learned_views(previous, masked.text)]))
+            texts = list(dict.fromkeys([text, cleaned, *views]))
             learned = await self._learned_check(self.learned, ctx, texts, lang, deadline)
             if learned is not None:
                 return _merge(update, learned)
+        if self.judge is not None:  # only masked, cleaned text leaves the process (never `text` or `cleaned`)
+            judged = await self._judge_check(self.judge, ctx, judge_views(previous, masked.text), lang, deadline)
+            if judged.get("status"):
+                return _merge(update, judged)
+            update["cost_usd"] = judged["cost_usd"]
         return update | {"history": history}
 
     async def _learned_check(
@@ -227,6 +253,56 @@ class _Nodes:
             return None
         log.info("turn session=%s learned guard flagged text %s: score %.4f", ctx.session_id, flagged, max(scores))
         return _handoff(LEARNED_KIND, lang)
+
+    async def _judge_check(
+        self, judge: LlmJudge, ctx: ToolContext, texts: list[str], lang: str, deadline: float
+    ) -> Update:
+        """The LLM judge on each masked view (`judge_views`: at most 3): any `injection` -> hand-off like a rule flag;
+        any failure, timeout or spend refusal refuses the turn and withholds the unjudged text. The uncached calls'
+        tokens are held in the judge's own session budget (P2V2_JUDGE_TOKEN_BUDGET, never latched; a refusal fails
+        that turn closed and leaves the chat budget alone) and settled after (shielded). The verdict category and
+        latency go to the log only; the client sees the kind, as for Wolf (review M6). Returns an update with
+        `status` to stop, else `cost_usd`."""
+        loop = asyncio.get_running_loop()
+        started = loop.time()
+        cache = VerdictCache(self.redis, self.prefix, ctx.session_id, judge)
+        known = await cache.get_many(texts)
+        holds = {t: judge.hold_tokens(t) for t in texts if t not in known}
+        reserved = 0
+        budget_id, budget = judge_budget_id(ctx.session_id), self.settings.judge_token_budget
+        if sum(holds.values()) > 0:  # cache misses only
+            try:
+                need = sum(holds.values())
+                held = await reserve_tokens(self.redis, budget_id, need, budget, self.prefix, latch=False)
+            except GuardrailUnavailable:
+                return _refuse("guardrail_unavailable", "error") | {"unjudged": True}
+            if not held.granted:  # this turn only: no latch, and the chat budget is untouched
+                log.warning("turn session=%s LLM judge unavailable: judge token budget", ctx.session_id)
+                return _refuse("guardrail_unavailable", "error") | {"unjudged": True}
+            reserved = held.tokens
+        tally = Tally()
+        try:
+            timeout = min(self.settings.judge_effective_timeout_s(), deadline - loop.time())
+            async with asyncio.timeout(max(timeout, 0.0)):  # waiting for the semaphore counts too
+                slot = partial(self.judge_slots.slot, ctx.session_id)
+                known |= await judge_all(judge, list(holds), cache, tally, slot)
+        except Exception as exc:  # TimeoutError, JudgeUnavailable (API, refusal, bad JSON, spend) and the rest
+            log.warning("turn session=%s LLM judge unavailable: %s", ctx.session_id, _failure(exc))
+            return _refuse("guardrail_unavailable", "error") | {"unjudged": True, "cost_usd": tally.cost_usd}
+        finally:  # a cut-off call counts its whole hold
+            if reserved:
+                used = sum(holds[t] if n is None else n for t, n in tally.tokens.items())
+                await self._settle_quietly(ctx, reserved, used, budget_id, budget, latch=False)
+        verdicts = [known[t] for t in texts]
+        flagged = [i for i, v in enumerate(verdicts) if v.flagged]
+        log.info(
+            "turn session=%s LLM judge: %d texts (%d called, %d cached), flagged %s %s, %d ms",
+            ctx.session_id, len(texts), len(holds), len(texts) - len(holds), flagged,
+            sorted({v.category for v in verdicts if v.flagged}), round((loop.time() - started) * 1000),
+        )  # fmt: skip
+        if flagged:
+            return _handoff(JUDGE_KIND, lang) | {"cost_usd": tally.cost_usd}
+        return {"cost_usd": tally.cost_usd}
 
     async def _limits(self, ctx: ToolContext) -> Update | None:
         try:
@@ -349,12 +425,20 @@ class _Nodes:
         step.text = "".join(parts)
         return step
 
-    async def _settle_quietly(self, ctx: ToolContext, reserved: int, actual: int) -> None:
-        """Settle after a failed call; the turn is already failing, so Redis trouble is only logged."""
+    async def _settle_quietly(
+        self,
+        ctx: ToolContext,
+        reserved: int,
+        actual: int,
+        budget_id: str | None = None,
+        budget: int | None = None,
+        latch: bool = True,
+    ) -> None:
+        """Settle after a call (the chat budget unless `budget_id` names another); Redis trouble is only logged."""
+        sid = budget_id or ctx.session_id
+        limit = self.settings.token_budget if budget is None else budget
         try:  # shielded: a cancelled turn still records what it may have used
-            await asyncio.shield(
-                settle_tokens(self.redis, ctx.session_id, reserved, actual, self.settings.token_budget, self.prefix)
-            )
+            await asyncio.shield(settle_tokens(self.redis, sid, reserved, actual, limit, self.prefix, latch))
         except GuardrailUnavailable:
             log.error("turn session=%s could not settle the token reservation (Redis unavailable)", ctx.session_id)
 
@@ -486,9 +570,10 @@ def build_graph(
     redis_prefix: str = DEFAULT_PREFIX,
     kb_dir: Path | None = None,
     learned_guard: InjectionScorer | None = None,
+    llm_judge: LlmJudge | None = None,
 ) -> CompiledStateGraph[Any, Any, Any, Any]:
     kb = kb_dir or settings.v1_fixtures_dir / "kb"
-    nodes = _Nodes(model, policy_cache, redis, settings, redis_prefix, kb, learned_guard)
+    nodes = _Nodes(model, policy_cache, redis, settings, redis_prefix, kb, learned_guard, llm_judge)
     g = StateGraph(ChatState, context_schema=TurnContext)
     g.add_node("input_guard", nodes.input_guard)
     g.add_node("policy_cache", nodes.policy_cache)

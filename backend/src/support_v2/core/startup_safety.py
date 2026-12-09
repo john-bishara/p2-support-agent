@@ -18,11 +18,14 @@ value.
   refused (`create_app` also turns the OpenAPI docs off there).
 - **Frozen business date** (`P2V2_REFERENCE_DATE`) only in demo or benchmark mode; production uses the clock.
 - **Live model plus demo login** (anyone may spend the cap) only with `P2V2_DEMO_LIVE_ALLOWED=1`.
+- **LLM injection judge**: live mode with the judge off only with `P2V2_LLM_JUDGE_OFF_ALLOWED=1` (live never runs
+  with the judge silently off); judge replay (recorded verdicts) only with P2V2_DEMO=1 or P2V2_BENCHMARK=1.
 - **Warned, not refused**: the learned injection guard off (`P2V2_LEARNED_GUARD=0`) on a public host.
 """
 
 import ipaddress
 import logging
+import os
 
 from sqlalchemy.engine import make_url
 
@@ -87,12 +90,17 @@ def problems(settings: Settings) -> list[str]:
         found.append(
             "P2V2_LEARNED_GUARD=replay (recorded scores, CI and E2E only) needs P2V2_DEMO=1 or P2V2_BENCHMARK=1"
         )
+    found += _judge_mode(settings)
     found += _short_secrets(settings)
     if public:
         found += _public_host(settings)
     if settings.llm_mode == "live" and settings.demo_login and not settings.demo_live_allowed:
         found.append(
             "P2V2_LLM_MODE=live with P2V2_DEMO_LOGIN=1 lets anyone spend the cap: set P2V2_DEMO_LIVE_ALLOWED=1"
+        )
+    elif settings.judge_mode() == "on" and settings.demo_login and not settings.demo_live_allowed:
+        found.append(  # judge review I7: the judge's calls are paid and send masked text to Anthropic
+            "P2V2_LLM_JUDGE=on with P2V2_DEMO_LOGIN=1 lets anyone spend the judge cap: set P2V2_DEMO_LIVE_ALLOWED=1"
         )
     return found
 
@@ -104,6 +112,19 @@ def _default_secrets(settings: Settings) -> list[str]:
     if _url_password(settings.database_url) in DEV_DATABASE_PASSWORDS:
         found.append("P2V2_DATABASE_URL uses the published dev database password (or set P2V2_DEMO=1 on loopback)")
     return found
+
+
+def _judge_mode(settings: Settings) -> list[str]:
+    mode = settings.judge_mode()
+    if mode == "off" and settings.llm_mode == "live" and not settings.llm_judge_off_allowed:
+        return ["P2V2_LLM_MODE=live with P2V2_LLM_JUDGE=off runs without the LLM injection judge: turn it on, or set "
+                "P2V2_LLM_JUDGE_OFF_ALLOWED=1 to accept that"]  # fmt: skip
+    if mode == "on" and settings.llm_mode == "offline" and not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        # re-review m7: it would start, then refuse every turn
+        return ["P2V2_LLM_JUDGE=on needs ANTHROPIC_API_KEY in the environment (offline mode does not check it)"]
+    if mode == "replay" and not (settings.demo or settings.benchmark):
+        return ["P2V2_LLM_JUDGE=replay (recorded verdicts, CI and demo only) needs P2V2_DEMO=1 or P2V2_BENCHMARK=1"]
+    return []
 
 
 def _short_secrets(settings: Settings) -> list[str]:

@@ -50,6 +50,11 @@ def _neutralise(text: str) -> str:
     return _LOOK_ALIKE.sub(lambda m: m.group(0).replace("<<", "«").replace(">>", "»"), text)
 
 
+def neutralise(text: str) -> str:
+    """Public for the LLM injection judge's own fence (agent/llm_judge.py)."""
+    return _neutralise(text)
+
+
 def wrap(text: str, source: str, nonce: str) -> str:
     t = _texts()
     opener = t["open"].format(nonce=nonce, source=source)
