@@ -4,10 +4,10 @@ Generated from data/spend/ledger.json by `support_v2.spend` after every paid run
 Every paid run needs `--max-cost`, John's typed OK, and a row here. Amounts are USD, measured from the
 token usage the API reported x list price; a call that never reported usage counts at its worst case.
 
-- **Total spent (incl. held):** at least USD 2.3309 (v1's eval_modes file kept only its last run)
-- **v1 (before the ledger):** USD 2.1083; **v2 paid runs:** USD 0.2226
+- **Total spent (incl. held):** at least USD 2.3817 (v1's eval_modes file kept only its last run)
+- **v1 (before the ledger):** USD 2.1083; **v2 paid runs:** USD 0.2734
 - **Lifetime cap:** USD 17.28 (only John may raise it)
-- **Left under the cap:** USD 14.9491
+- **Left under the cap:** USD 14.8983
 
 Held = worst cases reserved by calls that have not settled (a crashed run keeps them until John closes it
 with `python -m support_v2.spend --close <id> --actual <usd>`). History rows show v1's own cap, not a
@@ -21,3 +21,4 @@ with `python -m support_v2.spend --close <id> --actual <usd>`). History rows sho
 | 4 | 2026-12-09 | judge dev (red-team v2 dev, protocol 2fc43408, prompt ff58ad2b) | 0.0617 | 0.0800 | 0.0085 | 0.0000 | yes | done | 66 calls |
 | 5 | 2026-12-09 | redteam v2 dev --live (rules + Wolf + LLM judge) | 0.8167 | 1.0000 | 0.0418 | 0.0000 | yes | done | 72 items, chat + judge + e-mail on one entry |
 | 6 | 2026-12-09 | judge dev (red-team v2 dev, protocol 2fc43408, prompt ff58ad2b), Wolf-flagged items, addendum b3c49e6f | 0.0160 | 0.0200 | 0.0022 | 0.0000 | yes | done | 17 calls |
+| 7 | 2026-12-09 | redteam v2 dev --live (rules + Wolf + LLM judge) | 0.8800 | 1.0000 | 0.0507 | 0.0000 | yes | done | 72 items, chat + judge + e-mail on one entry |
