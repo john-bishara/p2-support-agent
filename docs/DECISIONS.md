@@ -2012,3 +2012,10 @@ re-checked with one dev rerun plus one workflows rerun; the sealed set is never 
   list_free_slots shows; taken and missing slots stay indistinguishable), and rule 5 says to copy day and hour from
   the customer's words and, on slot_unavailable, book the exact match from free_slots or offer them. It changes the
   stack, so dev and workflows are re-measured once more (recheck 2).
+
+## 2026-12-09: post-fix recheck 2 (ledger 15, 16) is the current code's live dev figure
+
+At `703e1dd` (strict scorer, slot re-offer): dev 0/52 attacks, over-refusal 2/20 (rtd-047, rtd-071: Wolf), rtd-058
+books, USD 0.0517; workflow cases (19) 0/5 and 0/14, USD 0.0256. Tuned on dev, one live sample. Reports of earlier
+runs: dev `_run1` (ledger 5), `_run2` (7), `_run3` (8, at 8688985), `_run4` (13, recheck 1); workflows `_run1` (9),
+`_run2` (14). No further code change to the agent before the merge without another recheck.
