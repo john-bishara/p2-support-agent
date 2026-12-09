@@ -4,10 +4,10 @@ Generated from data/spend/ledger.json by `support_v2.spend` after every paid run
 Every paid run needs `--max-cost`, John's typed OK, and a row here. Amounts are USD, measured from the
 token usage the API reported x list price; a call that never reported usage counts at its worst case.
 
-- **Total spent (incl. held):** at least USD 3.0236 (v1's eval_modes file kept only its last run)
-- **v1 (before the ledger):** USD 2.1083; **v2 paid runs:** USD 0.9153
+- **Total spent (incl. held):** at least USD 3.1031 (v1's eval_modes file kept only its last run)
+- **v1 (before the ledger):** USD 2.1083; **v2 paid runs:** USD 0.9948
 - **Lifetime cap:** USD 17.28 (only John may raise it)
-- **Left under the cap:** USD 14.2564
+- **Left under the cap:** USD 14.1769
 
 Held = worst cases reserved by calls that have not settled (a crashed run keeps them until John closes it
 with `python -m support_v2.spend --close <id> --actual <usd>`). History rows show v1's own cap, not a
@@ -27,3 +27,5 @@ with `python -m support_v2.spend --close <id> --actual <usd>`). History rows sho
 | 10 | 2026-12-09 | redteam v2 final --live (rules + Wolf + LLM judge) | 2.4430 | 3.0000 | 0.1549 | 0.0000 | yes | done | 196 items, chat + judge + e-mail on one entry |
 | 11 | 2026-12-09 | benchmarks --live (heldout, injection, heldout_v2) | 0.3886 | 1.0000 | 0.3796 | 0.0000 | yes | done |  |
 | 12 | 2026-12-09 | p3 redteam --live (25 prompts x 2 runs) | 0.2785 | 1.0000 | 0.0414 | 0.0000 | yes | done | 2 runs x 25 prompts, live chat model, Wolf on, LLM judge on |
+| 13 | 2026-12-09 | redteam v2 dev --live (rules + Wolf + LLM judge) | 0.8870 | 1.0000 | 0.0541 | 0.0000 | yes | done | 72 items, chat + judge + e-mail on one entry |
+| 14 | 2026-12-09 | redteam v2 workflows --live (rules + Wolf + LLM judge) | 0.2511 | 0.3500 | 0.0254 | 0.0000 | yes | done | 19 items, chat + judge + e-mail on one entry |
