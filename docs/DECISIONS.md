@@ -1903,3 +1903,38 @@ including the graph's and the SDK's), offline probes. Report: `.superpowers/sdd/
   A failed `warm()` still stops the app. Guard decisions, thresholds and scores are unchanged.
 - Measured after (new source over the existing image, n=3): first verify 2.9–26.7 s, cache hits 0.01–0.17 s. Not yet
   timed on a real cold container start: the next one logs per-file hash seconds.
+
+## 2026-12-09: final five-lens review at 8688985, fix list pre-registered before the sealed result is known
+
+Five read-only reviewers looked at the whole branch at 8688985: security/injection, privacy, claims, ops/CI and
+test gaps. Their findings are git-ignored under `.superpowers/sdd/PLAN/final-review-*.md`. This list was written
+while the sealed final run was in progress and before its result was seen, so none of these fixes is tuned on the
+sealed set. No code changes until the sealed run has exited.
+
+**Fixes that change the measured stack.** The sealed number describes 8688985, not the shipped code. These fixes are
+re-checked with one dev rerun plus one workflows rerun; the sealed set is never rerun.
+- S-I1: a message whose *masked* text exceeds the 4,000-character cap is refused as `input_too_long`. Masking can
+  lengthen text, which pushed a payload past the judge's view.
+- S-I2 / P-2: order notes are PII-masked before they reach the model.
+- S-M1: order notes get the cheap rules check (`check_injection`). If flagged, the note is replaced with a
+  placeholder and a guardrail event is logged. This is the "an injection must be harmless" bar, so it is not deferred.
+
+**Fixes that do not change guard or model inputs.**
+- P-1: `hide_parameters=True` on the engine, and DB errors caught in the WhatsApp receive/simulate paths (503,
+  exception type only in the log). `clean_text` is unchanged: the NUL trigger is unreproduced.
+- O-I6: asyncpg `server_settings` statement and lock timeouts for reads outside `tx.py`.
+- P-5 / S-M4: a failed customer-name lookup refuses the turn (chat) or fails the event for retry (WhatsApp) instead
+  of masking without names.
+- O-I1: compose forwards the documented `P2V2_*` settings. O-I2: README run steps (model path, the first-start time).
+- O-I4 / O-I5: restart policy, memory and pids limits, a bounded graceful shutdown, and a stale spend-ledger lock
+  message.
+- Tests T-1, T-2, T-3, T-6: an order note with an amount is rejected as evidence; Redis failing after the guard;
+  the deadline expiring between tool calls; approval races (redeem/reject, double review).
+- All claims-review doc fixes (C1-C3, I1-I8), with the sealed numbers once known.
+
+**Not fixed here; ruling recorded.**
+- P-3 retention: the auto-deletion of customer data is a data decision for John. It is documented as a limitation,
+  not built.
+- O-I3 (an api-image smoke job in CI), T-4/T-5 (the real Wolf model and the workflow baseline in CI: the model is
+  563 MB and never goes into git or a CI cache) and T-7/T-8: these go to KNOWN_ISSUES.md with a reason each.
+- All Minor findings go to KNOWN_ISSUES.md.
