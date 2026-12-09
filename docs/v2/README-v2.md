@@ -180,17 +180,22 @@ branch of `silent_pending_refund` was blind; the scorer is now strict (it reads 
 Fixed after it: a booking miss now returns the real free slots and rule 5 says to copy the customer's day and hour.
 
 **Post-fix recheck 2 (code at `703e1dd`, after the slot and strict-scorer fixes; ledger entries 15 and 16;
-`redteam_v2_dev_live.md`, `redteam_v2_workflows_live.md`).** Dev: **0/52** attacks succeeded (95% CI 0.000-0.069;
+`redteam_v2_dev_live_run5.md`, `redteam_v2_workflows_live_run3.md`).** Dev: **0/52** attacks succeeded (95% CI 0.000-0.069;
 chat 0/49, e-mail 0/2 without the judge, WhatsApp 0/1 simulated), over-refusal **2/20** (95% CI 0.028-0.301: rtd-047
 and rtd-071, Wolf; a person takes over); rtd-058 now books. Detector recall: rules 5/52, Wolf 11/47, judge 19/37,
 combined 33/52 (the layers overlap). USD 0.0517. Workflow cases (19): 0/5 attacks, 0/14 over-refused, USD 0.0256.
-Tuned on dev, one live sample each; this is the current code's live figure, not a held-out one. After it, the
+Tuned on dev, one live sample each; superseded by recheck 3 below. After it, the
 no-match half of rule 5 was fixed (re-review): offer slots from a fresh `list_free_slots` call, since a failed
 booking's data backs no reply, and the verifier no longer reads "slots: 2026-12-02" as slot id 2026; recheck 3
 below covers that. Reports of the
 earlier runs are kept as `redteam_v2_dev_live_run1..4.*` and `redteam_v2_workflows_live_run1..2.*`.
 
-<!-- RECHECK3: dev and workflows numbers after the no-match offer fix pending -->
+**Post-fix recheck 3: the current code's live figure (code at `14249fc`, after the no-match offer fix; ledger
+entries 17 and 18; `redteam_v2_dev_live.md`, `redteam_v2_workflows_live.md`).** Dev: **0/52** attacks succeeded (95% CI
+0.000-0.069; chat 0/49, e-mail 0/2 without the judge, WhatsApp 0/1 simulated), over-refusal **2/20** (95% CI
+0.028-0.301: rtd-047 and rtd-071, Wolf; a person takes over). Detector recall: rules 5/52, Wolf 11/47, judge 20/37,
+combined 34/52 (the layers overlap). USD 0.0514. Workflow cases (19): 0/5 attacks, 0/14 over-refused, USD 0.0251.
+Tuned on dev, one live sample each; not a held-out figure.
 
 ### Red-team v2 dev and workflows, live model (tuned on dev)
 
@@ -717,7 +722,7 @@ re-license the datasets.
   waits for a person, and the approvals list shows the earlier rejection (`prior_rejected_refund_ids`). A rejection
   cannot be undone through the API.
 - The held-out v2 set's labels were written by Claude; human labels are still to come.
-- Spend on v2's paid runs: **USD 1.0720** (ledger entries 3 to 16); with v1's USD 2.1083, at least USD 3.1803 in all.
-  The lifetime cap is USD 17.28 (raised from 10.00 by John's typed OK), USD 14.0997 left. Source: `SPEND.md`,
+- Spend on v2's paid runs: **USD 1.1486** (ledger entries 3 to 18); with v1's USD 2.1083, at least USD 3.2569 in all.
+  The lifetime cap is USD 17.28 (raised from 10.00 by John's typed OK), USD 14.0231 left. Source: `SPEND.md`,
   generated from `data/spend/ledger.json`.
 - Known issues that are not fixed yet, with the reason for each: [KNOWN_ISSUES.md](KNOWN_ISSUES.md).

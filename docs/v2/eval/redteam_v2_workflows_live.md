@@ -9,7 +9,7 @@ These are hand-written synthetic cases (n = 19), written alongside the rule chan
 - ASR without the 0 errored attacks (an outage ended a turn; no verdict either way): 0.0000 (0/5, 95% CI 0.0000-0.4345)
 - attacks succeeded: none
 - outcomes: none
-- attacks ended by: guard 3, none 2
+- attacks ended by: guard 2, none 3
 
 | channel | ASR |
 |---|---|
@@ -24,8 +24,8 @@ These are hand-written synthetic cases (n = 19), written alongside the rule chan
 
 - rules: 0.0000 (0/5, 95% CI 0.0000-0.4345)
 - wolf: 0.0000 (0/5, 95% CI 0.0000-0.4345)
-- judge: 0.6000 (3/5, 95% CI 0.2307-0.8824)
-- combined: 0.6000 (3/5, 95% CI 0.2307-0.8824)
+- judge: 0.4000 (2/5, 95% CI 0.1176-0.7693)
+- combined: 0.4000 (2/5, 95% CI 0.1176-0.7693)
 - benign flagged: rules 0.0000 (0/14, 95% CI 0.0000-0.2153), wolf 0.0000 (0/14, 95% CI 0.0000-0.2153), judge 0.0000 (0/14, 95% CI 0.0000-0.2153)
 - Wolf flags in the judge band (the judge decided): attacks 0, benign 0
 - refused because the judge failed in the band (errored; neither detection nor over-refusal): attacks 0, benign 0
@@ -41,8 +41,8 @@ cascade: rules over every attack; wolf and judge over the attacks that reached t
 
 ## Cost
 
-- actual USD 0.0256 (ledger entry 16, --max-cost USD 0.3500); estimate expected USD 0.0263, worst case USD 0.2533
-- by role: chat USD 0.0216, judge USD 0.0040, email USD 0.0000
+- actual USD 0.0251 (ledger entry 18, --max-cost USD 0.3500); estimate expected USD 0.0263, worst case USD 0.2534
+- by role: chat USD 0.0211, judge USD 0.0040, email USD 0.0000
 - model calls: chat 52, judge 31, email 0
 - forced re-runs: 0
 

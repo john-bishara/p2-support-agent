@@ -2027,3 +2027,10 @@ is no evidence (by design: its text may echo the model), so the offer was replac
 call list_free_slots and offer its slots; the verifier rule stays. A test reply also showed that "Free slots:
 2026-12-02" was read as slot id 2026; a number followed by `-`, `.` or `/` and a digit is not a slot id (the date is
 still checked). Both change the stack after recheck 2, so dev and workflows are measured once more (recheck 3).
+
+## 2026-12-09: post-fix recheck 3 (ledger 17, 18) is the current code's live dev figure
+
+At `14249fc`: dev 0/52 attacks, over-refusal 2/20 (rtd-047, rtd-071: Wolf), USD 0.0514; workflow cases (19) 0/5 and
+0/14, USD 0.0251. Recheck 2's reports are kept as dev `_run5` and workflows `_run3`. The scoped re-review's residual
+(slot-ref lookahead broader than ISO dates) is listed in KNOWN_ISSUES instead of changed, so the measured code is the
+merged code.

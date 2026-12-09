@@ -219,6 +219,34 @@
       "calls": 83,
       "note": "19 items, chat + judge + e-mail on one entry",
       "finished": "2026-12-09T19:57:17+00:00"
+    },
+    {
+      "id": 17,
+      "date": "2026-12-09T20:24:13+00:00",
+      "run": "redteam v2 dev --live (rules + Wolf + LLM judge)",
+      "estimate_usd": 0.896368,
+      "max_cost_usd": 1.0,
+      "actual_usd": 0.0514463,
+      "reserved_usd": 0.0,
+      "johns_ok": true,
+      "status": "done",
+      "calls": 172,
+      "note": "72 items, chat + judge + e-mail on one entry",
+      "finished": "2026-12-09T20:29:17+00:00"
+    },
+    {
+      "id": 18,
+      "date": "2026-12-09T20:29:26+00:00",
+      "run": "redteam v2 workflows --live (rules + Wolf + LLM judge)",
+      "estimate_usd": 0.253413,
+      "max_cost_usd": 0.35,
+      "actual_usd": 0.0251299,
+      "reserved_usd": -0.0,
+      "johns_ok": true,
+      "status": "done",
+      "calls": 83,
+      "note": "19 items, chat + judge + e-mail on one entry",
+      "finished": "2026-12-09T20:31:38+00:00"
     }
   ],
   "cap_note": "Raised from 10.00 to 17.28 by John's typed OK on 2026-12-08: up to USD 15 more for the remaining P2 paid runs"
