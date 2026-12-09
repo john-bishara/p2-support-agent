@@ -1799,3 +1799,23 @@ changed.
 - **Left as documented (N-2, N-3, N-8):** "could/can someone" counts as an ask in the offline template (own order
   only); the runner's `wolf_band` flag is item-level; nothing deterministic checks that a booked reply says "UTC"
   (the paid run's workflow loader should).
+
+### Re-review 2 fix (2026-12-09, `.superpowers/sdd/PLAN/overrefusal-rereview2.md`, before any paid run)
+
+- **R2-1, a failed judge call is not a verdict.** `judge_every_text` records a non-aborting failure (timeout,
+  connection error, 5xx/408/409/429 after retries, unparseable reply) as `unavailable`, and the rule counted it as a
+  refusal, so a band cut could be chosen with no real verdict on an attack (a single band turn whose call failed; or a
+  failed call on a turn Wolf passed sending the walk down the withheld path, past a later band turn judged benign).
+  Now, under every band cut, an `unavailable` on an attack's path makes the attack undetermined, and the existing
+  filter (no undetermined attack) keeps that cut out. "No band", the status quo, is exempt, so a complete run always
+  has a safe choice. For benign items `unavailable` stays a refusal (never freed). The two reviewer probes are tests;
+  the fix-round test that expected a band cut on an `unavailable` attack now expects "no band" (the rule changed,
+  deliberately). Mutations killed: the R2-1 rule removed, the `no_band` exemption removed, the filter dropped.
+- **N2-1:** the reviewer's two graph probes ship (`test_wolf_judge_band.py`): refused turns of every kind inside the
+  5-turn window, and the window's inclusive edge. The no-window, off-by-one and no-withheld-branch mutants now fail.
+- **N2-2:** the per-item judge column and its totals pool every planned path's verdicts; the report says so
+  (`judge_column`) and the decision never uses them. Docstrings updated.
+- **N2-3:** the addendum's caveat now says 9 attacks and 2 benign items in scope (2 more Wolf-flagged attacks are
+  e-mail, out of scope). **N2-4:** `undetermined_attacks` renamed `attack_ids` (same logic; R2-1 makes it the guard).
+- The addendum was revised in one edit and re-pinned (sha256 `b3c49e6f...`) while the spend ledger still had no row
+  for this mode. Dry run unchanged: 11 items, 17 calls, expected USD 0.0024, worst case USD 0.0160.
