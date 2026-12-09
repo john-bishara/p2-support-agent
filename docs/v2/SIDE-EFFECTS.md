@@ -45,9 +45,16 @@ locked out by others' failures (SA-21, `test_auth_throttle.py::test_a_valid_appr
 | `POST /api/v1/webhooks/whatsapp/simulate` | as above, signed by the server | local demo only, per-address limit, 4,000-character body cap | as above | `test_demo_limits.py::test_the_simulator_shares_the_limit_and_caps_the_text` |
 | Chat turn (`agent/turn.py`) | masked messages, Redis rate/budget counters (keyed by customer or session) | session JWT whose `jti` is current | `chat.turn` | `test_tenant_keys.py::test_every_turn_key_names_its_customer_or_its_session`, `test_guard_pipeline.py::test_turns_are_limited_per_session` |
 | Retry worker (`channels/retry_worker.py`) | re-runs stored webhook events; redacts processed and dead rows | stored, signed events only | `webhook.attempt` | `test_whatsapp_webhook.py::test_row_whose_attempts_keep_dying_becomes_dead_without_running` |
+| Wolf score cache (`agent/guard_scoring.py`) | Redis key `{prefix}:guardscore:{session_id}:{revision}:{sha256 of the exact text}`, value the score; never the text. TTL: a session token's longest life | a chat or WhatsApp turn that reaches Wolf | none (cache only) | `test_guard_scoring.py` |
+| LLM judge verdict cache (`agent/judge_scoring.py`) | Redis key `{prefix}:judgeverdict:{session_id}:{prompt sha256}:{model}:{sha256 of the exact text}`, value `<verdict>:<category>`; parsed verdicts only, never the text or a failure. TTL: a session token's longest life | a live turn that reaches the judge | none (cache only) | `test_llm_judge_graph.py` |
 
 ## Known gaps (stated, not fixed)
 
 - `reschedule_delivery_slot` has no confirmation step (own order, reversible).
 - A standard refund (EUR 50 or less, own order) is recorded before a human sees it; the review queue is after the fact.
 - The e-mail path is v1's ticket pipeline (read-only tools, drafts only, v1 masking); it writes no v2 state.
+- No retention job: stored masked customer text (`messages`, `webhook_events`, `audit_log`, and the approval outbox and
+  mailbox files) is never deleted; there is no purge job, TTL or per-customer erase. How long to keep it is a data
+  decision for John (README-v2, Limitations). Redis keys expire.
+- The Wolf score cache key holds an unkeyed SHA-256 of the raw message, so a short message can be confirmed offline by
+  anyone who can read Redis (`docs/v2/KNOWN_ISSUES.md`).
