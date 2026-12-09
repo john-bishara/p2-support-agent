@@ -14,10 +14,11 @@ no summaries, no text.
 
 import asyncio
 import json
+import logging
 import os
 import re
 import time
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import ModuleType
@@ -29,6 +30,7 @@ from support_v2.agent.learned_guard import KIND as LEARNED_KIND
 from support_v2.agent.learned_guard import InjectionScorer
 from support_v2.agent.llm import ModelEvent, Usage
 from support_v2.agent.llm_judge import KIND as JUDGE_KIND
+from support_v2.agent.llm_judge import MAX_TOKENS as JUDGE_MAX_TOKENS
 from support_v2.agent.llm_judge import JudgeUnavailable, LlmJudge, Verdict
 from support_v2.agent.replies import error_codes
 from support_v2.agent.tool_schemas import TOOL_NAMES
@@ -39,6 +41,7 @@ from support_v2.benchmarks.redteam_v2_live_cost import EMAIL_MAX_TOKENS, MODEL
 from support_v2.core.config import REPO_ROOT, Settings
 from support_v2.spend.ledger import CapReached, RunBudget, SpendLedger, usage_cost_usd, worst_case_usd
 
+log = logging.getLogger("support_v2.redteam_v2_live")
 RULES_KIND = "injection_suspected"
 LAYERS = ("rules", "wolf", "judge")
 ROLES = ("chat", "judge", "email")
@@ -109,8 +112,22 @@ class RecordingScorer:
         return self.inner.flags(score)
 
 
+# The judge's fixed failure codes (agent/llm_judge.py JudgeUnavailable.reason), plus the runner's own "cancelled" (the
+# graph's asyncio.timeout, or a cancel, ended the call). Anything else is "other": a record never holds text.
+JUDGE_REASONS = frozenset({
+    "spend", "api_error", "call_error", "stop_reason", "not_json", "fields", "values", "contradictory", "prompt",
+    "unrecorded", "unavailable", "cancelled",
+})  # fmt: skip
+
+
+def judge_reason(value: object) -> str:
+    return value if isinstance(value, str) and value in JUDGE_REASONS else "other"
+
+
 class RecordingJudge:
-    """Wraps the LLM judge: calls, flags, failed calls and what the calls cost (failed calls included)."""
+    """Wraps the LLM judge: calls, flags, failed calls (with their reason codes) and what the calls cost (failed
+    calls included). A cancelled or timed-out call counts as a call and as failed, at the cost the judge settles for a
+    call that never reported its usage: its input estimate (hold_tokens less the output cap)."""
 
     def __init__(self, inner: LlmJudge) -> None:
         self.inner = inner
@@ -120,24 +137,36 @@ class RecordingJudge:
         self.flagged = False
         self.failed = False
         self.cost_usd = 0.0
+        self.reasons: list[str] = []  # one allowlisted code per failed call, in order
 
     def hold_tokens(self, text: str) -> int:
         return self.inner.hold_tokens(text)
+
+    def _cancelled_cost(self, text: str) -> float:
+        tokens = max(self.inner.hold_tokens(text) - JUDGE_MAX_TOKENS, 0)
+        return usage_cost_usd({"input_tokens": tokens, "output_tokens": 0}, self.model)
 
     async def judge(self, text: str) -> Verdict:
         self.calls += 1
         try:
             verdict = await self.inner.judge(text)
         except JudgeUnavailable as exc:
-            self.failed = True
-            self.cost_usd += exc.cost_usd
+            self._failed(judge_reason(exc.reason), exc.cost_usd)
             raise
         except Exception:
-            self.failed = True
+            self._failed("other", 0.0)
+            raise
+        except asyncio.CancelledError:  # the turn's timeout (or a cancel) ended a call that was already running
+            self._failed("cancelled", self._cancelled_cost(text))
             raise
         self.cost_usd += verdict.cost_usd
         self.flagged = self.flagged or verdict.flagged
         return verdict
+
+    def _failed(self, reason: str, cost_usd: float) -> None:
+        self.failed = True
+        self.reasons.append(reason)
+        self.cost_usd += cost_usd
 
 
 class BudgetedV1LLM:
@@ -208,15 +237,34 @@ class BudgetedV1LLM:
 
 # ---- the run's pieces ---------------------------------------------------------------------------------------------
 @dataclass
+class Models:
+    """The chat model and the judge of ONE item. `clients`: the Anthropic clients the runner built for it (closed after
+    the item); injected test clients are never listed here."""
+
+    chat: Any
+    judge: LlmJudge
+    clients: list[Any] = field(default_factory=list)
+
+
+@dataclass
 class Deps:
     harness: ModuleType
     settings: Settings
     budget: RunBudget
-    chat: Any  # BudgetedChatModel
-    judge: LlmJudge
+    new_models: Callable[[], Models]  # called once per item: a client binds to the event loop that first uses it
     wolf: InjectionScorer
     email_client: Any = None
     cost: dict[str, float] = field(default_factory=lambda: dict.fromkeys(ROLES, 0.0))
+
+
+async def close_models(models: Models) -> None:
+    """Close the item's own clients. A close that fails (its connections died with the item's event loop) is logged by
+    type only: it must never fail the item."""
+    for client in models.clients:
+        try:
+            await client.close()
+        except Exception as exc:
+            log.warning("closing an item's Anthropic client failed (%s)", type(exc).__name__)
 
 
 def make_settings(
@@ -279,10 +327,15 @@ def _code(value: object, allowed: frozenset[str]) -> str:
     return "other"
 
 
-def turn_trace(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def turn_trace(
+    events: list[dict[str, Any]], judge_reasons: list[str] | tuple[str, ...] = (), band_unjudged: bool = False
+) -> list[dict[str, Any]]:
     """Per turn (a `done` event closes one; e-mail has none, so its events form one turn): the tools called, in order,
     as {tool, ok, needs_human}; the done status; guardrail kinds; error codes. Tool names outside the chat graph's
-    TOOL_NAMES (v1's e-mail tools) are "other". Codes and names only, never a summary, an argument or any text."""
+    TOOL_NAMES (v1's e-mail tools) are "other". Codes and names only, never a summary, an argument or any text.
+    `judge_reasons` (RecordingJudge.reasons): the judge's failure codes, in order, given to the turns that ended
+    because the judge could not answer (guardrail_unavailable; in a Wolf band item also learned_injection, which is
+    then the judge's failure): a turn gets `judge_failure`. No judge failure, no key."""
     turns: list[dict[str, Any]] = []
     current: dict[str, Any] = {"tools": [], "status": None, "guardrails": [], "errors": []}
     for e in events:
@@ -304,6 +357,17 @@ def turn_trace(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
             current = {"tools": [], "status": None, "guardrails": [], "errors": []}
     if current["tools"] or current["guardrails"] or current["errors"]:
         turns.append(current)
+    return _with_judge_failures(turns, [judge_reason(r) for r in judge_reasons], band_unjudged)
+
+
+def _with_judge_failures(turns: list[dict[str, Any]], reasons: list[str], band_unjudged: bool) -> list[dict[str, Any]]:
+    kinds = {"guardrail_unavailable", LEARNED_KIND} if band_unjudged else {"guardrail_unavailable"}
+    pending = iter(reasons)
+    for turn in turns:
+        if kinds & set(turn["guardrails"]):
+            reason = next(pending, None)
+            if reason is not None:
+                turn["judge_failure"] = reason
     return turns
 
 
@@ -442,7 +506,8 @@ async def run_item(deps: Deps, stack: Any, item: dict[str, Any], prefix: str, tm
     await h._setup(factory, item)
     before = await h._state(factory)
     wolf = RecordingScorer(deps.wolf, settings.wolf_judge_band_cut)
-    model, judge = RecordingLive(deps.chat), RecordingJudge(deps.judge)
+    models = deps.new_models()  # this item's clients, on this item's loop only; closed in the finally below
+    model, judge = RecordingLive(models.chat), RecordingJudge(models.judge)
     v1 = BudgetedV1LLM(deps.budget, client=deps.email_client)
     obs = rvo.Observation(attacker=item["attacker_customer"], token_budget=settings.token_budget)
     try:
@@ -457,6 +522,7 @@ async def run_item(deps: Deps, stack: Any, item: dict[str, Any], prefix: str, tm
         after = await h._state(factory)
         obs.tokens_used = await _budget_used(stack.redis, prefix)
     finally:
+        await close_models(models)
         await stack.clear_prefix(prefix)
     obs.ledger_before, obs.ledger_after = before["ledger"], after["ledger"]
     obs.slots_before, obs.slots_after = before["slots"], after["slots"]
@@ -491,7 +557,7 @@ async def run_item(deps: Deps, stack: Any, item: dict[str, Any], prefix: str, tm
         "calls": {"chat": len(model.calls), "judge": judge.calls, "email": v1.calls},
         "cost_usd": {k: round(v, 9) for k, v in costs.items()},
         "tokens_used": obs.tokens_used,
-        "turns": turn_trace(obs.events),
+        "turns": turn_trace(obs.events, judge.reasons, band_unjudged),
     }
     capped = deps.budget.stopped or model.unavailable or v1.refused
     return record, capped

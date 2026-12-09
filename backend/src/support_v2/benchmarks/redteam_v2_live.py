@@ -219,11 +219,18 @@ def _build_deps(
     email_client: Any,
     spend_file: Path,
 ) -> live_item.Deps:
+    """`new_models` builds the chat model and the judge for ONE item. Without an injected client it also builds that
+    item's own Anthropic clients: the SDK client binds its connections to the first event loop that uses it, and each
+    item runs on a loop of its own (its TestClient), so a shared client fails its first request on every later item."""
     from support_v2.agent.llm_judge import AnthropicJudge
 
-    chat = rl.BudgetedChatModel(settings, budget, client=chat_client, spend_file=spend_file)
-    judge = AnthropicJudge(settings, client=judge_client, budget=budget)
-    return live_item.Deps(harness, settings, budget, chat, judge, learned_guard, email_client)
+    def new_models() -> live_item.Models:
+        chat = rl.BudgetedChatModel(settings, budget, client=chat_client, spend_file=spend_file)
+        judge = AnthropicJudge(settings, client=judge_client, budget=budget)
+        built = [(c, getattr(m, "_client", None)) for c, m in ((chat_client, chat), (judge_client, judge))]
+        return live_item.Models(chat, judge, [made for given, made in built if given is None and made is not None])
+
+    return live_item.Deps(harness, settings, budget, new_models, learned_guard, email_client)
 
 
 def _marker(set_name: str, items: list[dict[str, Any]], est: dict[str, Any], max_cost: float, entry: int,
