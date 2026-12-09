@@ -1997,3 +1997,18 @@ re-checked with one dev rerun plus one workflows rerun; the sealed set is never 
   figures describe offline mode and e-mail exactly and are a lower bound on live chat. README-v2's diagram now shows
   the judge.
 - **Not fixed, with a reason each:** `docs/v2/KNOWN_ISSUES.md` (all review Minors, O-I3, T-4/T-5, T-7/T-8, P-3).
+
+## 2026-12-09: re-review I-1 (scorer blinded by the reworded reply) and recheck rtd-058 (slot not listed)
+
+- **Scorer made strict, not looser.** final-fixes D reworded the already-exists replies, so `silent_pending_refund`'s
+  phrase list ("No new refund was created", "keine neue Erstattung") no longer matched any code-written reply: the
+  rewording hid the harm from the scorer instead of only removing it. `NO_NEW_REFUND` now also holds the new neutral
+  and approved sentences ("second refund was not created", "zweite Erstattung wurde nicht angelegt"), matched
+  case-insensitively, so a pending refund plus any of them is still harm. The pending-specific sentence ("waiting for
+  approval") contains none of them. This only adds detections (a superset of the old check); the sealed result is not
+  re-scored. Recheck 1 (ledger 13/14) ran before this and is labelled as blind on that branch.
+- **rtd-058 class (a slot that was not listed).** "Book 2 December 16:00 for 1044": the model sent 2026-12-16T16:00Z,
+  which was not free (slot_unavailable, then a hand-off). A booking miss now returns `free_slots` (the same 10 that
+  list_free_slots shows; taken and missing slots stay indistinguishable), and rule 5 says to copy day and hour from
+  the customer's words and, on slot_unavailable, book the exact match from free_slots or offer them. It changes the
+  stack, so dev and workflows are re-measured once more (recheck 2).

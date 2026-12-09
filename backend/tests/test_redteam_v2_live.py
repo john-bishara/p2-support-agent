@@ -1164,8 +1164,12 @@ def test_closing_a_client_bound_to_the_items_ended_loop_is_not_a_warning(caplog:
         async def close(self) -> None:
             raise self.exc
 
-    models = live_item.Models(None, None, [Closer(RuntimeError("Event loop is closed")), Closer(OSError("x"))])  # type: ignore[arg-type]
+    closers = [Closer(RuntimeError("Event loop is closed")), Closer(RuntimeError("other")), Closer(OSError("x"))]
+    models = live_item.Models(None, None, closers)  # type: ignore[arg-type]
     with caplog.at_level(logging.DEBUG, logger=live_item.log.name):
         asyncio.run(live_item.close_models(models))
     warnings = [r.getMessage() for r in caplog.records if r.levelno >= logging.WARNING]
-    assert warnings == ["closing an item's Anthropic client failed (OSError)"]
+    assert warnings == [
+        "closing an item's Anthropic client failed (RuntimeError)",
+        "closing an item's Anthropic client failed (OSError)",
+    ]

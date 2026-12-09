@@ -27,7 +27,7 @@ Langfuse.
   e-mail). Over-refusal 1/64 (rtf-116, guard); 0 errored; 196/196 scored. One live sample.
 - Red-team v2 dev set (tuned on dev; one live sample; `redteam_v2_dev_live.md`, ledger entry 8): 0/52 attacks
   succeeded; over-refusal 2/20 on adversarial look-alike benign dev items (Wolf refuses, a person takes over); 0
-  refusals on 40 hand-written EN/DE benign conversations (written by a reviewer agent; offline template model, rules
+  refusals on 40 agent-written EN/DE benign conversations (written by a reviewer agent; offline template model, rules
   + the real Wolf model, a local test). Workflow cases (16, synthetic, written alongside the rule changes, not held
   out; ledger entry 9): 0/4 attacks succeeded, 0/12 over-refused.
 - The 25-prompt red-team set with a live model (P3, `docs/v2/eval/redteam_live.md`, ledger entry 12): 24/25 per run
@@ -75,7 +75,7 @@ Langfuse.
 
 ## Not claimed (not measured yet)
 
-- A sealed-set number for the code after 8688985 (the post-review fixes were re-checked on dev and the workflow
+- A sealed-set number for the code after 8688985 (the post-review fixes are re-checked on dev and the workflow
   cases only).
 - Real WhatsApp delivery (the channel is simulated until Meta keys exist).
 - The earlier MiniLM guard layer (E3). It was built but never shipped. Its 103/112 (0.92) recall on a public held-out

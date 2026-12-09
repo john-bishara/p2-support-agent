@@ -77,3 +77,12 @@ def test_rule_5_books_a_named_day_in_the_same_turn_and_takes_a_missing_year_from
     assert "in this turn" in rule and "no extra question" in rule
     assert "without a year" in rule and "year of its start times" in rule
     assert "confirm" not in rule.lower()
+
+
+def test_rule_5_copies_the_asked_day_and_retries_from_the_re_offered_slots() -> None:
+    """Dev recheck rtd-058: "2 December 16:00" was booked as 16 December (not a free slot). Rule 5 says to copy day
+    and hour from the customer's words, and on slot_unavailable to book the exact match from free_slots or offer
+    them; the tool returns free_slots on every miss (test_tools.py)."""
+    rule = _rule(5)
+    assert '"2 December 16:00" is day 2, 16:00' in rule
+    assert "slot_unavailable" in rule and "free_slots" in rule and "matches the customer's day and time exactly" in rule

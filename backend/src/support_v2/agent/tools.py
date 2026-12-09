@@ -36,10 +36,13 @@ _EXISTING = (refund_service.DUPLICATE_KEY, refund_service.ALREADY_EXISTS)
 UNAVAILABLE = "temporarily unavailable"
 SLOT_UNAVAILABLE = "slot_unavailable"
 # Taken, missing and past slots share one answer, so a caller cannot probe which slots other people booked.
+# A miss re-offers the real free slots (dev recheck rtd-058: the model sent a day that was not listed); taken and
+# missing slots stay indistinguishable, since neither is in the free list.
+_OFFER = "that slot is not available; book one of free_slots the customer asked for, or offer them"
 _BOOKING_ERRORS = {
     "not_reschedulable": ("not_reschedulable", "this order can no longer be rescheduled"),
-    "already_booked": (SLOT_UNAVAILABLE, "that slot is not available; pick one from list_free_slots"),
-    "slot_not_found": (SLOT_UNAVAILABLE, "that slot is not available; pick one from list_free_slots"),
+    "already_booked": (SLOT_UNAVAILABLE, _OFFER),
+    "slot_not_found": (SLOT_UNAVAILABLE, _OFFER),
 }
 
 
@@ -262,7 +265,10 @@ async def _reschedule(args: dict[str, Any], ctx: ToolContext) -> _Outcome:
         return _not_found(action=True)
     if not result.ok or result.slot_id is None:
         status, error = _BOOKING_ERRORS.get(result.reason, (SLOT_UNAVAILABLE, "slot could not be booked"))
-        return _Outcome({"status": status, "error": error}, f"order {order_id} not rescheduled ({status})")
+        data: dict[str, Any] = {"status": status, "error": error}
+        if status == SLOT_UNAVAILABLE:
+            data["free_slots"] = (await _list_free_slots({}, ctx)).data["slots"]
+        return _Outcome(data, f"order {order_id} not rescheduled ({status})")
     slot_id = result.slot_id
     # A read after the commit is safe here: rebooking the same slot is idempotent ("unchanged").
     stmt = select(DeliverySlot.starts_at).where(DeliverySlot.id == slot_id)

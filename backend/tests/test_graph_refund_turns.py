@@ -60,7 +60,7 @@ def _budget_taken_by_the_tools(monkeypatch: pytest.MonkeyPatch, redis_client: An
 
 
 def _says_none_created(text: str) -> bool:
-    return any(t in text for t in NO_NEW_REFUND)
+    return any(t.casefold() in text.casefold() for t in NO_NEW_REFUND)
 
 
 # --- path (a): the turn that created the pending refund ends badly after the tool ran --------------------------
@@ -180,7 +180,9 @@ async def test_asking_again_for_an_approved_refund_says_it_was_recorded(  # type
     await run(graph, ctx_for(domain_factory), "I want a refund for order 1001")
     again = await run(graph, ctx_for(domain_factory), "I want a refund for order 1001")
     assert reply(again) == reply_text("refund_already_approved", "en", order_id="1001", amount="EUR 40.00")
-    assert not _says_none_created(reply(again))
+    # Re-review I-1: "a second refund was not created" is TRUE here (nothing waits), so it may stay; the scorer
+    # reads it as a denial only when a refund is pending. What must not happen is a claim that this one waits.
+    assert "waiting for approval" not in reply(again)
 
 
 # --- the regression cases in the workflows set (backend/evals/chat_workflows.json) -------------------------------

@@ -132,8 +132,27 @@ async def test_reschedule_outcomes(domain_factory, make_order, make_slots) -> No
     assert taken == missing  # a caller cannot tell a slot someone else booked from one that does not exist
     assert taken.data == {
         "status": "slot_unavailable",
-        "error": "that slot is not available; pick one from list_free_slots",
+        "error": "that slot is not available; book one of free_slots the customer asked for, or offer them",
+        # rtd-058 class: a miss re-offers the real free slots, so the model can correct itself in the same turn
+        "free_slots": [{"slot_id": 2, "starts_at": "2026-12-02T10:00:00+00:00"}],
     }
+
+
+async def test_a_starts_at_that_is_no_free_slot_re_offers_the_real_ones(  # type: ignore[no-untyped-def]
+    domain_factory, make_order, make_slots
+) -> None:
+    """Dev recheck rtd-058: the customer asked for 2 December 16:00 (listed); the model sent 16 December. The miss
+    must answer with the free slots, not only "slot_unavailable", so the next call can book the listed one."""
+    await make_order("1001", customer_id=A, status="shipped", delivered_at=None)
+    await make_slots(3)
+    ctx = ctx_for(domain_factory)
+    wrong = await run_tool("reschedule_delivery_slot", {"order_id": "1001", "starts_at": "2026-12-16T16:00Z"}, ctx)
+    listed = await run_tool("list_free_slots", {}, ctx)
+    assert (wrong.ok, wrong.data["status"]) == (False, "slot_unavailable")
+    assert wrong.data["free_slots"] == listed.data["slots"]
+    right = wrong.data["free_slots"][0]["starts_at"]
+    booked = await run_tool("reschedule_delivery_slot", {"order_id": "1001", "starts_at": right}, ctx)
+    assert booked.ok and booked.data["status"] == "booked"
 
 
 async def test_reschedule_to_past_slot_fails_and_slot_untouched(domain_factory, make_order) -> None:  # type: ignore[no-untyped-def]

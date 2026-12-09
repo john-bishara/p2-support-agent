@@ -265,8 +265,11 @@ async def close_models(models: Models) -> None:
     for client in models.clients:
         try:
             await client.close()
-        except RuntimeError:
-            log.debug("an item's Anthropic client was bound to the item's ended event loop: nothing left to close")
+        except RuntimeError as exc:
+            if "event loop" not in str(exc).lower():  # only the ended-loop case is expected (re-review minor 7)
+                log.warning("closing an item's Anthropic client failed (%s)", type(exc).__name__)
+            else:
+                log.debug("an item's Anthropic client was bound to the item's ended event loop: nothing left to close")
         except Exception as exc:
             log.warning("closing an item's Anthropic client failed (%s)", type(exc).__name__)
 
