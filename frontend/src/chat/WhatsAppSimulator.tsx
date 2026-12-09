@@ -48,13 +48,19 @@ export function WhatsAppSimulator({ customerId, simulate }: Props) {
         <h2 id="wa-title">WhatsApp (simulated)</h2>
         <p>Messages go to the local webhook as customer {customerId}. Nothing is sent to WhatsApp; replies are stored, not delivered. The inspector shows the web chat only.</p>
       </header>
-      <ol className="thread thread--wa" aria-label="Simulated WhatsApp conversation">
+      <ol className="thread thread--wa" aria-label="Simulated WhatsApp conversation" tabIndex={0}>
+        {log.length === 0 && <li className="empty">No simulated messages yet. Send one to see the reply the webhook stores.</li>}
         {log.map((x) => (
           <li key={x.id} className="thread__turn">
             <div className="bubble bubble--user">
               <span className="muted">Message sent to the webhook (your text is not echoed).</span>
             </div>
-            {x.status === "waiting" && <div className="bubble bubble--agent"><span className="typing" aria-label="Webhook is processing" /></div>}
+            {x.status === "waiting" && (
+              <div className="bubble bubble--agent">
+                <span className="typing" aria-hidden="true" />
+                <span className="sr-only">Webhook is processing</span>
+              </div>
+            )}
             {x.status === "done" && (
               <div className="bubble bubble--agent">
                 <p className="bubble__text">{x.reply ?? "No reply stored."}</p>
@@ -76,7 +82,7 @@ export function WhatsAppSimulator({ customerId, simulate }: Props) {
         <label htmlFor="wa-input" className="sr-only">
           WhatsApp message
         </label>
-        <textarea id="wa-input" rows={2} maxLength={4000} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Write a simulated WhatsApp message" />
+        <textarea id="wa-input" className="field" rows={2} maxLength={4000} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Write a simulated WhatsApp message" />
         <button type="submit" className="btn" disabled={busy || !draft.trim()}>
           Send
         </button>

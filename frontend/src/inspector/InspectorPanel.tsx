@@ -4,6 +4,17 @@ import { totalCostUsd, type ChatState, type Turn } from "../lib/reducer";
 
 type Rail = "guard" | "cache" | "tool" | "approval" | "error" | "done";
 
+/** The written name of each kind: the rail's colour is never the only signal. */
+const KIND_LABEL: Record<Rail | "stream", string> = {
+  guard: "Guardrail",
+  cache: "Cache",
+  tool: "Tool",
+  approval: "Approval",
+  error: "Error",
+  done: "Result",
+  stream: "Stream",
+};
+
 type Row = { key: string; rail: Rail; title: string; code?: string; detail?: string };
 
 const GUARD_TITLES: Record<string, string> = {
@@ -60,6 +71,7 @@ function TurnLog({ turn }: { turn: Turn }) {
       <ol className="rail">
         {rows.map((r) => (
           <li key={r.key} className={`rail__row rail__row--${r.rail}`}>
+            <span className="rail__kind">{KIND_LABEL[r.rail]}</span>
             <span className="rail__title">{r.title}</span>
             {r.code && <code className="rail__code">{r.code}</code>}
             {r.detail && <span className="rail__detail">{r.detail}</span>}
@@ -67,6 +79,7 @@ function TurnLog({ turn }: { turn: Turn }) {
         ))}
         {chunks > 0 && (
           <li className="rail__row rail__row--stream">
+            <span className="rail__kind">{KIND_LABEL.stream}</span>
             <span className="rail__title">Reply streamed</span>
             <span className="rail__detail">
               {chunks} chunks, {turn.assistantText.length} characters (masked by the server)
@@ -102,7 +115,7 @@ export function InspectorPanel({ chat }: { chat: ChatState }) {
       <section className="queue" aria-label="Approval queue">
         <h2>Approval queue</h2>
         {chat.approvals.length === 0 ? (
-          <p className="muted">No refunds waiting. Refunds over €50 or older than 14 days queue here for a person.</p>
+          <p className="empty">No refunds waiting. Refunds over €50 or older than 14 days queue here for a person.</p>
         ) : (
           <ul className="queue__list">
             {chat.approvals.map((a) => {
@@ -126,7 +139,7 @@ export function InspectorPanel({ chat }: { chat: ChatState }) {
       <section className="timeline" aria-label="Turn timeline">
         <h2>What the agent did</h2>
         {chat.turns.length === 0 ? (
-          <p className="muted">Send a message to see guardrails, cache hits, tool calls and cost for each turn.</p>
+          <p className="empty">Send a message to see guardrails, cache hits, tool calls and cost for each turn.</p>
         ) : (
           [...chat.turns].reverse().map((t) => <TurnLog key={t.id} turn={t} />)
         )}
