@@ -86,6 +86,9 @@ services:
       # below and sha256-checked at startup: a missing or changed file stops the api (it never runs rules only).
       P2V2_LEARNED_GUARD: ${P2V2_LEARNED_GUARD:-1}
       P2V2_GUARD_MODEL_DIR: /models/wolf_defender_small  # the mount target, not the host path
+      # Which model files already matched their pinned sha256 (path + size + mtime). A restart then skips the 563 MB
+      # re-read over the bind mount (measured: a cold start spent about 11 minutes before the model loaded).
+      P2V2_GUARD_VERIFY_CACHE: /home/app/.cache/wolf-verify/verified.json
       P2V2_LEARNED_GUARD_TIMEOUT_S: ${P2V2_LEARNED_GUARD_TIMEOUT_S:-5}
       # The LLM injection judge (Haiku, after the rules and Wolf). Unset = off offline, on live; live with the judge
       # off is refused unless P2V2_LLM_JUDGE_OFF_ALLOWED=1. Its spend has its own ledger cap.
@@ -131,6 +134,7 @@ services:
       - ./data/spend:/repo/data/spend
       - ./SPEND.md:/repo/SPEND.md
       - fastembed_cache:/home/app/.cache/fastembed
+      - guard_verify_cache:/home/app/.cache/wolf-verify
       # Wolf Defender small (Apache-2.0, rev 1e522b77), about 600 MB, never in git or the image. Fetch it with
       # `uv run --project backend python -I backend/scripts/fetch_wolf_guard.py` (no token, never the GPL l2/ folder).
       # P2V2_GUARD_MODEL_DIR in .env is the HOST folder here; inside the container it is always the target below.
@@ -329,6 +333,7 @@ volumes:
   redis_data:
   approval_outbox:
   fastembed_cache:
+  guard_verify_cache:
   langfuse_pgdata:
   langfuse_clickhouse_data:
   langfuse_clickhouse_logs:

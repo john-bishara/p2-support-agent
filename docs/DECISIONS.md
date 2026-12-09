@@ -1886,3 +1886,20 @@ including the graph's and the SDK's), offline probes. Report: `.superpowers/sdd/
   - **Timeout budget, for John's ruling:** no change proposed. Each attempt gets 2.67 s (8 s / 3); healthy calls
     took up to about 3.0 s including the artifact retry. There is no evidence that an attempt was cut by its own
     timeout.
+
+## 2026-12-09: api cold start, verified-hash cache for the Wolf model
+
+- **Measured:** the exited api log showed 11 min 15 s with no output between "Waiting for application startup" and
+  the first onnxruntime line; the only work there is the sha256 of the 563 MB model plus a 34 MB tokenizer, read over
+  the Windows bind mount after a Docker restart. A warm hash inside the container took 2.6–5.6 s (n=3), so the cost
+  is the cold read. The hash runs once per process; compose called the api unhealthy because the HEALTHCHECK allowed
+  only 120 s.
+- **Fix:** a verified-hash cache (`agent/verify_cache.py`, `P2V2_GUARD_VERIFY_CACHE`, named volume
+  `guard_verify_cache`). A file is skipped only if its stamp (size, mtime, ctime, inode, device) and the pinned digest
+  are unchanged since a full match. The stamp is taken before the hash and recorded only if unchanged after it, so a
+  file swapped mid-hash is never cached. A broken or unwritable cache is a full hash. Unset = no cache.
+- **Limit (accepted):** someone with root on the host can forge a stamp; the container mounts the model read-only.
+- HEALTHCHECK start-period raised from 60 s to 900 s, so a cold first start is reported as starting, not unhealthy.
+  A failed `warm()` still stops the app. Guard decisions, thresholds and scores are unchanged.
+- Measured after (new source over the existing image, n=3): first verify 2.9–26.7 s, cache hits 0.01–0.17 s. Not yet
+  timed on a real cold container start: the next one logs per-file hash seconds.

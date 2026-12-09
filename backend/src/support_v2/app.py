@@ -147,7 +147,7 @@ def _learned_guard(settings: Settings, overrides: AppOverrides) -> InjectionScor
     if settings.learned_guard == "replay":  # CI/E2E: recorded real scores; an unseen text raises -> turn refused
         log.warning("learned injection guard in REPLAY mode (P2V2_LEARNED_GUARD=replay): recorded scores only")
         return RecordedWolf.load_for_replay()
-    return WolfGuard(settings.guard_model_path())
+    return WolfGuard(settings.guard_model_path(), verify_cache=settings.guard_verify_cache)
 
 
 async def health(request: Request) -> JSONResponse:

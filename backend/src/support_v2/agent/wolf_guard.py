@@ -22,9 +22,12 @@ import hashlib
 import json
 import logging
 import threading
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
+
+from support_v2.agent.verify_cache import VerifyCache, stamp
 
 log = logging.getLogger("support_v2.wolf_guard")
 
@@ -66,16 +69,27 @@ def file_sha256(path: Path) -> str:
     return "sha256:" + h.hexdigest()
 
 
-def verify_files(folder: Path, pinned: dict[str, str]) -> None:
-    """Raise WolfGuardError naming the first file that is missing or differs from its pinned sha256."""
+def verify_files(folder: Path, pinned: dict[str, str], cache: VerifyCache | None = None) -> None:
+    """Raise WolfGuardError naming the first file that is missing or differs from its pinned sha256.
+
+    With a cache, a file whose path, size and mtime are those of an earlier full match of the same pinned digest is
+    not hashed again (agent/verify_cache.py); anything else is hashed in full."""
     if not folder.is_dir():
         raise WolfGuardError(f"the guard model folder {folder} is missing (backend/scripts/fetch_wolf_guard.py)")
     for name, expected in pinned.items():
         path = folder / name
         if not path.is_file():
             raise WolfGuardError(f"{name} is missing under the guard model folder {folder}")
+        if cache is not None and cache.is_verified(path, expected):
+            log.info("model file %s: pinned sha256 verified earlier, file unchanged (cache hit)", name)
+            continue
+        before = stamp(path)
+        started = time.perf_counter()
         if file_sha256(path) != expected:
             raise WolfGuardError(f"{name} has another sha256 than the pinned one: the model files were changed")
+        log.info("model file %s: sha256 verified in %.1f s", name, time.perf_counter() - started)
+        if cache is not None:
+            cache.record(path, expected, before)
 
 
 def _load_wolf(folder: Path) -> _Scorer:
@@ -92,12 +106,17 @@ class WolfGuard:
     judge_band = True
 
     def __init__(
-        self, folder: Path, pinned: dict[str, str] | None = None, loader: Callable[[Path], _Scorer] = _load_wolf
+        self,
+        folder: Path,
+        pinned: dict[str, str] | None = None,
+        loader: Callable[[Path], _Scorer] = _load_wolf,
+        verify_cache: Path | None = None,
     ) -> None:
         self.folder = folder
         self.pinned = dict(PINNED_SHA256 if pinned is None else pinned)
         self.threshold = THRESHOLD
         self._loader = loader
+        self._cache = VerifyCache(verify_cache) if verify_cache is not None else None
         self._lock = threading.Lock()
         self._scorer: _Scorer | None = None
         self._error: str | None = None
@@ -106,7 +125,7 @@ class WolfGuard:
         with self._lock:  # one load, ever; a failure is remembered (no 563 MB re-hash on every turn)
             if self._scorer is None and self._error is None:
                 try:
-                    verify_files(self.folder, self.pinned)
+                    verify_files(self.folder, self.pinned, self._cache)
                     self._scorer = self._loader(self.folder)
                     log.info(
                         "learned injection guard ready: %s rev %s, sha256 verified, threshold > %s",
