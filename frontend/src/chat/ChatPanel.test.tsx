@@ -148,5 +148,39 @@ describe("ChatPanel", () => {
     expect(notices[0]).toHaveAttribute("data-status", "approved");
     expect(notices[1]).toHaveTextContent(/rejected/i);
   });
+
+  describe("the empty conversation says what to do next", () => {
+    it.each([
+      ["idle", /pick a synthetic customer above, then start a session/i],
+      ["connecting", /connecting to the agent/i],
+      ["open", /ask about an order, a refund or the return policy/i],
+      ["reconnecting", /reconnecting to the agent/i],
+      ["closed", /the session ended/i],
+    ] as const)("%s", (status, text) => {
+      renderPanel(initialState, { status });
+      expect(screen.getByTestId("thread-empty")).toHaveTextContent(text);
+    });
+
+    it("failed: no empty-state line, the alert says what happened", () => {
+      renderPanel(initialState, { status: "failed", statusMessage: "The api is unreachable." });
+      expect(screen.queryByTestId("thread-empty")).toBeNull();
+      expect(screen.getByRole("alert")).toHaveTextContent("The api is unreachable.");
+    });
+
+    it("goes away with the first message", () => {
+      renderPanel(state({ kind: "user_sent", text: "hi" }));
+      expect(screen.queryByTestId("thread-empty")).toBeNull();
+    });
+  });
+
+  it("announces a running answer in words, not only with the animated dots", () => {
+    renderPanel(state({ kind: "user_sent", text: "hi" }));
+    expect(within(screen.getByTestId("assistant-bubble")).getByText("Agent is answering")).toBeInTheDocument();
+  });
+
+  it("keeps the scrolling conversation reachable from the keyboard", () => {
+    renderPanel(initialState);
+    expect(screen.getByRole("list", { name: "Conversation" })).toHaveAttribute("tabindex", "0");
+  });
 });
 

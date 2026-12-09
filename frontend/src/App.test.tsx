@@ -85,4 +85,64 @@ describe("App", () => {
     render(<App api={api} createSocket={(url) => new FakeSocket(url)} location={{ protocol: "http:", host: "x" }} />);
     expect(await screen.findByRole("alert")).toHaveTextContent("P2V2_DEMO_LOGIN=1");
   });
+
+  describe("states of the customer list", () => {
+    const renderWith = (api: Api) => render(<App api={api} createSocket={(url) => new FakeSocket(url)} location={{ protocol: "http:", host: "x" }} />);
+
+    it("says it is loading while the list is on its way, and nothing can start yet", () => {
+      const api = fakeApi();
+      vi.mocked(api.customers).mockReturnValue(new Promise(() => {}));
+      renderWith(api);
+      expect(screen.getByText(/loading synthetic customers/i)).toBeInTheDocument();
+      expect(screen.getByRole("combobox", { name: /synthetic customer/i })).toBeDisabled();
+      expect(screen.getByRole("button", { name: /start session/i })).toBeDisabled();
+    });
+
+    it("explains an empty database and how to fill it", async () => {
+      const api = fakeApi();
+      vi.mocked(api.customers).mockResolvedValue([]);
+      renderWith(api);
+      expect(await screen.findByText(/no synthetic customers in the database yet/i)).toHaveTextContent("support_v2.db.seed");
+      expect(screen.getByRole("button", { name: /start session/i })).toBeDisabled();
+    });
+
+    it("says what to do when the list could not load", async () => {
+      const api = fakeApi();
+      vi.mocked(api.customers).mockRejectedValue(new Error("/api/v1/sessions/demo/customers: the api is unreachable."));
+      renderWith(api);
+      const alert = await screen.findByRole("alert");
+      expect(alert).toHaveTextContent("the api is unreachable");
+      expect(alert).toHaveTextContent(/check that the api is running/i);
+      expect(screen.queryByText(/loading synthetic customers/i)).toBeNull();
+    });
+  });
+
+  it("moves between the channel tabs with the arrow keys; only the selected tab is in the tab order", async () => {
+    const user = userEvent.setup();
+    render(<App api={fakeApi()} createSocket={(url) => new FakeSocket(url)} location={{ protocol: "http:", host: "x" }} />);
+    const web = screen.getByRole("tab", { name: "Web chat" });
+    const wa = screen.getByRole("tab", { name: /whatsapp/i });
+    expect(web).toHaveAttribute("tabindex", "0");
+    expect(wa).toHaveAttribute("tabindex", "-1");
+    web.focus();
+    await user.keyboard("{ArrowRight}");
+    expect(wa).toHaveAttribute("aria-selected", "true");
+    expect(wa).toHaveFocus();
+    await user.keyboard("{ArrowRight}"); // wraps around
+    expect(web).toHaveAttribute("aria-selected", "true");
+    expect(web).toHaveFocus();
+    await user.keyboard("{End}");
+    expect(wa).toHaveFocus();
+    await user.keyboard("{Home}");
+    expect(web).toHaveFocus();
+  });
+
+  it("has a banner, a main landmark and a skip link to the inspector", async () => {
+    render(<App api={fakeApi()} createSocket={(url) => new FakeSocket(url)} location={{ protocol: "http:", host: "x" }} />);
+    expect(screen.getByRole("banner")).toHaveTextContent("Support agent inspector");
+    expect(screen.getByRole("main")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /skip to the inspector/i })).toHaveAttribute("href", "#inspector");
+    expect(screen.getByRole("region", { name: "Inspector" })).toHaveAttribute("id", "inspector");
+    await screen.findByText(/synthetic customers \(simulated data\)/i);
+  });
 });

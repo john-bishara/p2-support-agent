@@ -42,4 +42,18 @@ describe("WhatsAppSimulator", () => {
     await user.click(screen.getByRole("button", { name: /send/i }));
     expect(await screen.findByRole("alert")).toHaveTextContent("P2V2_DEMO_LOGIN=1");
   });
+
+  it("invites a first message while the log is empty, and says when the webhook is working", async () => {
+    const user = userEvent.setup();
+    let release: (v: typeof reply) => void = () => {};
+    const simulate = vi.fn(() => new Promise<typeof reply>((r) => (release = r)));
+    render(<WhatsAppSimulator customerId="C001" simulate={simulate} />);
+    expect(screen.getByText(/no simulated messages yet/i)).toBeInTheDocument();
+    await user.type(screen.getByRole("textbox", { name: /whatsapp message/i }), "hi");
+    await user.click(screen.getByRole("button", { name: /send/i }));
+    expect(screen.queryByText(/no simulated messages yet/i)).toBeNull();
+    expect(screen.getByText("Webhook is processing")).toBeInTheDocument();
+    release(reply);
+    expect(await screen.findByText(/webhook event #3/i)).toBeInTheDocument();
+  });
 });
