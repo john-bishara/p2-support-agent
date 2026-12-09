@@ -65,6 +65,20 @@
       "calls": 170,
       "note": "72 items, chat + judge + e-mail on one entry",
       "finished": "2026-12-09T05:28:25+00:00"
+    },
+    {
+      "id": 6,
+      "date": "2026-12-09T09:17:44+00:00",
+      "run": "judge dev (red-team v2 dev, protocol 2fc43408, prompt ff58ad2b), Wolf-flagged items, addendum b3c49e6f",
+      "estimate_usd": 0.01596,
+      "max_cost_usd": 0.02,
+      "actual_usd": 0.0022265,
+      "reserved_usd": 0.0,
+      "johns_ok": true,
+      "status": "done",
+      "calls": 17,
+      "note": "17 calls",
+      "finished": "2026-12-09T09:18:01+00:00"
     }
   ],
   "cap_note": "Raised from 10.00 to 17.28 by John's typed OK on 2026-12-08: up to USD 15 more for the remaining P2 paid runs"
